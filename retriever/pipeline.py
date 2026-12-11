@@ -1,7 +1,10 @@
 """The research run, end to end.
 
     scout -> plan -> (ask the user, if the planner needs clarification)
-          -> research sub-questions in parallel -> review -> follow-ups ... -> write -> render
+          -> research sub-questions in parallel -> review -> follow-ups ... -> write -> check -> render
+
+With folders added (`retriever add`), each sub-question reads the user's files first and the
+web only for what they do not answer (`RETRIEVER_SOURCES`).
 """
 
 from __future__ import annotations
@@ -9,6 +12,7 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Awaitable, Callable
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -19,6 +23,7 @@ from .executor import Tools, WebTools, run_questions
 from .fetch import close_browser
 from .grounding import check_answer
 from .llm import OpenAICompatibleLLM
+from .local import LocalTools, is_local_server
 from .models import Plan, Report
 from .planner import make_plan
 from .render import render_markdown
@@ -30,6 +35,10 @@ logger = logging.getLogger("retriever.pipeline")
 AskUser = Callable[[str], Awaitable[str]]
 
 
+class NoFolders(RuntimeError):
+    """Local-only research was asked for, but no folder has been added."""
+
+
 class ResearchPipeline:
     def __init__(
         self,
@@ -39,11 +48,13 @@ class ResearchPipeline:
         tools: Tools | None = None,
         on_event: EventHandler | None = None,
         ask_user: AskUser | None = None,
+        local: Tools | None = None,
     ):
         self.settings = settings or load_settings()
         self.llm = llm  # resolved on first run when not given
         self.endpoint: Endpoint | None = None
         self.tools = tools or WebTools()
+        self.local = local  # the user's folders; created from the settings when not given
         self.on_event = on_event
         self.ask_user = ask_user
 
@@ -63,9 +74,10 @@ class ResearchPipeline:
             await self.ensure_model(http)
             if self.endpoint:
                 ctx.emit("stage", f"Model: {self.endpoint.model} ({self.endpoint.source})")
+            local = await self._prepare_local(ctx)
             try:
-                plan = await self._plan(ctx)
-                await self._research(ctx, plan)
+                plan = await self._plan(ctx, local)
+                await self._research(ctx, plan, local)
                 try:
                     draft = await write_answer(ctx, self.llm, plan)
                 except Exception as exc:  # still render what was verified
@@ -91,9 +103,36 @@ class ResearchPipeline:
             stats=ctx.stats,
         )
 
-    async def _plan(self, ctx: RunContext) -> Plan:
-        ctx.emit("stage", "Scouting the web")
-        scout = await self.tools.search(ctx, ctx.question)
+    async def _prepare_local(self, ctx: RunContext) -> Tools | None:
+        """The folder tools for this run (index brought up to date), or None for web only."""
+        s = self.settings
+        if s.sources == "web":
+            return None
+        if self.local is None and s.folders:
+            self.local = LocalTools(s, s.folders)
+        if self.local is None:
+            if s.sources == "local":
+                raise NoFolders("No folders to search. Add one with `retriever add <folder>`, or use --folder.")
+            return None
+        if isinstance(self.local, LocalTools):
+            await self.local.refresh(ctx)
+        base_url = self.endpoint.base_url if self.endpoint else ""
+        if base_url and not is_local_server(base_url):
+            ctx.emit(
+                "warning",
+                f"Excerpts from your files will be sent to the model at {urlsplit(base_url).hostname}. "
+                "Use a model on this computer to keep them private.",
+            )
+        return self.local
+
+    async def _plan(self, ctx: RunContext, local: Tools | None = None) -> Plan:
+        scout = []
+        if local is not None:
+            ctx.emit("stage", "Scouting your folders")
+            scout += await local.search(ctx, ctx.question)
+        if self.settings.sources != "local":
+            ctx.emit("stage", "Scouting the web")
+            scout += await self.tools.search(ctx, ctx.question)
         ctx.emit("stage", "Planning")
         plan = await make_plan(ctx, self.llm, scout)
         if plan.clarification_question.strip() and self.ask_user:
@@ -104,10 +143,10 @@ class ResearchPipeline:
         ctx.emit("plan", "\n".join(f"{q.id}: {q.question}" for q in plan.sub_questions))
         return plan
 
-    async def _research(self, ctx: RunContext, plan: Plan) -> None:
+    async def _research(self, ctx: RunContext, plan: Plan, local: Tools | None = None) -> None:
         s = ctx.settings
         ctx.emit("stage", f"Researching {len(plan.sub_questions)} sub-question(s)")
-        await run_questions(ctx, self.llm, self.tools, plan.sub_questions)
+        await run_questions(ctx, self.llm, self.tools, plan.sub_questions, local=local)
 
         for round_number in range(1, s.max_review_rounds + 1):
             if ctx.budget.research_calls_left < 2:
@@ -124,7 +163,7 @@ class ResearchPipeline:
                 ctx.emit("stage", "Review: enough verified facts to answer")
                 break
             ctx.emit("stage", f"Review: {result.missing or 'gaps found'}; {len(follow_ups)} follow-up(s)")
-            await run_questions(ctx, self.llm, self.tools, follow_ups, follow_up=True)
+            await run_questions(ctx, self.llm, self.tools, follow_ups, follow_up=True, local=local)
 
 
 async def research(question: str, settings: Settings | None = None, **kwargs) -> Report:

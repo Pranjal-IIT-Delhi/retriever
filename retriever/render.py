@@ -29,6 +29,8 @@ def fragment_url(claim: VerifiedClaim | SourceRef) -> str:
     url = claim.url
     if claim.page is not None:
         return f"{url.split('#')[0]}#page={claim.page}"
+    if url.startswith("file:"):
+        return url  # browsers do not highlight text in local files; the line number is shown instead
     words = claim.quote.split()
     if not words:
         return url
@@ -41,6 +43,15 @@ def fragment_url(claim: VerifiedClaim | SourceRef) -> str:
     return f"{url}#:~:{directive}"
 
 
+def _where(claim: VerifiedClaim | SourceRef) -> str:
+    """Where the quote is: the site, or the file with its page or line."""
+    if claim.page:
+        return f"{claim.domain}, p. {claim.page}"
+    if claim.line:
+        return f"{claim.domain}, line {claim.line}"
+    return claim.domain
+
+
 def _esc_cell(text: str) -> str:
     return " ".join(text.replace("|", "\\|").split())
 
@@ -48,10 +59,16 @@ def _esc_cell(text: str) -> str:
 class _Citations:
     """Numbers claims in order of first use and renders citation links."""
 
-    def __init__(self, claims: dict[str, VerifiedClaim], collapsible: bool = True):
+    def __init__(self, claims: dict[str, VerifiedClaim], collapsible: bool = True, link_files: bool = True):
         self.claims = claims
         self.collapsible = collapsible
+        self.link_files = link_files
         self.order: list[str] = []
+
+    def link(self, text: str, claim: VerifiedClaim | SourceRef) -> str:
+        if not self.link_files and claim.url.startswith("file:"):
+            return text
+        return f"[{text}]({fragment_url(claim)})"
 
     def number(self, cid: str) -> int:
         if cid not in self.order:
@@ -62,7 +79,7 @@ class _Citations:
         ids = [c for c in ids if c in self.claims]
         if not ids:
             return ""
-        links = "".join(f"[[{self.number(c)}]]({fragment_url(self.claims[c])})" for c in ids)
+        links = "".join(self.link(f"[{self.number(c)}]", self.claims[c]) for c in ids)
         return f" {links}" + (" _(1 source)_" if self.single_source(ids) else "")
 
     def single_source(self, ids: list[str]) -> bool:
@@ -76,11 +93,14 @@ def render_markdown(
     findings: list[Finding],
     stats: RunStats,
     collapsible: bool = True,
+    link_files: bool = True,
 ) -> str:
+    """`link_files=False` shows citations to local files without links, for viewers (such as the
+    terminal) that refuse `file:` links."""
     if draft is None:
         return _render_no_answer(question, findings, stats)
 
-    cite = _Citations(claims, collapsible)
+    cite = _Citations(claims, collapsible, link_files)
     out: list[str] = [f"# {draft.title.strip() or question}", ""]
     tldr_marks = cite.marks(draft.tldr.claims)
     out += [f"> **{draft.tldr.text.strip()}**{tldr_marks}", ""]
@@ -91,10 +111,9 @@ def render_markdown(
     evidence = []
     for n, cid in enumerate(cite.order, 1):
         c = claims[cid]
-        where = f", p. {c.page}" if c.page else ""
-        line = f"{n}. “{c.quote}” — [{c.title or c.domain}]({fragment_url(c)}) ({c.domain}{where})"
+        line = f"{n}. “{c.quote}” — {cite.link(c.title or c.domain, c)} ({_where(c)})"
         if c.also:
-            line += " · also: " + ", ".join(f"[{ref.domain}]({fragment_url(ref)})" for ref in c.also)
+            line += " · also: " + ", ".join(cite.link(_where(ref), ref) for ref in c.also)
         evidence.append(line)
     out += _collapsible(_evidence_title(claims, cite.order), evidence, collapsible)
     out += ["", _stats_line(stats)]
@@ -104,7 +123,11 @@ def render_markdown(
 def _evidence_title(claims: dict[str, VerifiedClaim], order: list[str]) -> str:
     quotes = sum(1 + len(claims[c].also) for c in order)
     sites = {d for c in order for d in claims[c].domains}
-    return f"Evidence: {quotes} quotes from {len(sites)} sites"
+    return f"Evidence: {_plural(quotes, 'quote')} from {_plural(len(sites), 'source')}"
+
+
+def _plural(n: int, word: str) -> str:
+    return f"{n} {word}" if n == 1 else f"{n} {word}s"
 
 
 def _collapsible(title: str, lines: list[str], collapsible: bool) -> list[str]:
@@ -328,7 +351,6 @@ def render_html(
     evidence = []
     for n, cid in enumerate(cite.order, 1):
         c = claims[cid]
-        where = f", p. {c.page}" if c.page else ""
         also = ""
         if c.also:
             also = " <span class=muted>&middot; also: " + ", ".join(
@@ -337,7 +359,7 @@ def render_html(
             ) + "</span>"
         evidence.append(
             f'<li value="{n}"><q>{_e(c.quote)}</q> &mdash; <a href="{html.escape(fragment_url(c))}" target="_blank" '
-            f'rel="noopener noreferrer">{_e(c.title or c.domain)}</a> <span class=muted>({_e(c.domain)}{where})</span>{also}</li>'
+            f'rel="noopener noreferrer">{_e(c.title or c.domain)}</a> <span class=muted>({_e(_where(c))})</span>{also}</li>'
         )
     out.append(
         f"<details><summary>{_e(_evidence_title(claims, cite.order))}</summary>"

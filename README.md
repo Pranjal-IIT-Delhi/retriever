@@ -84,8 +84,26 @@ retriever                                              # interactive mode
 | `-d quick` / `-d thorough` | Research less or more (default `standard`) |
 | `-o answer.md` | Also save the answer as Markdown |
 | `--json` | Print the full report: plan, findings, verified quotes, stats |
+| `retriever add ~/notes` | Search this folder before the web (see below) |
+| `--folder PATH` | Also search a folder for this question only |
+| `--sources local` / `--sources web` | Only your folders / only the web (default: folders first, then the web) |
 | `retriever setup` | Pick a hosted model, add a search key, set a default depth |
 | `retriever doctor` | Check the model, search and page reading, and say how to fix what fails |
+
+## Your own files
+
+```bash
+retriever add ~/notes ~/papers       # index these folders and search them first
+retriever folders                    # what is indexed
+retriever remove ~/papers
+retriever --sources local "What did we decide about the budget?"   # never search the web
+```
+
+- **Formats:** PDF, Word (.docx), Markdown, text and HTML. Hidden folders and build folders (such as `node_modules`) are skipped.
+- **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer.
+- **Same checks:** quotes from files are checked against the file, and citations name the file and its page (PDF) or line (text and Markdown).
+- **Kept up to date:** the index (one SQLite file next to the config file) re-reads only files that changed.
+- **Privacy:** with a model on your computer and `--sources local`, nothing leaves your machine. With a hosted model, excerpts of your files are sent to it, and retriever says so. In the default mode, web search queries are written by the model after it has seen your files' titles and snippets, so they can contain words from them.
 
 ## Settings
 
@@ -154,6 +172,7 @@ retriever/
   fetch.py      page download; HTML via trafilatura, PDF via pypdfium2, optional headless browser
   evidence.py   passage splitting, BM25, optional reranking, diversity
   verify.py     quote matching and optional support checking
+  local.py      your folders: file reading, the SQLite index, local search
   planner.py    scout search + model-made research plan
   executor.py   runs sub-questions in parallel; extract → verify
   reviewer.py   decides whether to stop or research follow-ups

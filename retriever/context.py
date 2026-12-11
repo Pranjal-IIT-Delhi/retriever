@@ -14,7 +14,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import httpx
 from rapidfuzz import fuzz
@@ -66,6 +66,9 @@ def same_fact(a: str, b: str, threshold: float = 90) -> bool:
 
 
 def domain_of(url: str) -> str:
+    """The site of a web page; for a local file, its file name (each file is its own source)."""
+    if url.startswith("file:"):
+        return unquote(urlsplit(url).path.rsplit("/", 1)[-1])
     host = urlsplit(url).netloc.lower()
     return host.removeprefix("www.")
 
@@ -116,7 +119,10 @@ class RunContext:
             if same_fact(existing.claim, claim.claim):
                 if claim.url != existing.url and all(ref.url != claim.url for ref in existing.also):
                     existing.also.append(
-                        SourceRef(quote=claim.quote, url=claim.url, title=claim.title, domain=claim.domain, page=claim.page)
+                        SourceRef(
+                            quote=claim.quote, url=claim.url, title=claim.title, domain=claim.domain,
+                            page=claim.page, line=claim.line,
+                        )
                     )
                     self.stats.claims_merged += 1
                 return existing

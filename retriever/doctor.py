@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 from dataclasses import dataclass
+from pathlib import Path
 
 import httpx
 from pydantic import BaseModel
@@ -92,7 +93,20 @@ async def run_checks(settings: Settings) -> list[Check]:
         else:
             checks.append(Check("Reading pages", "fail", f"could not read {TEST_PAGE}", "Check your internet connection or proxy."))
 
-    # 5. Optional upgrades
+    # 5. Your folders
+    if settings.folders:
+        from .local import LocalIndex, index_path, normalize_folder
+
+        counts = LocalIndex(index_path(settings), settings).stats()
+        for folder in (normalize_folder(f) for f in settings.folders):
+            found = Path(folder).is_dir()
+            checks.append(Check(f"Folder {folder}", "ok" if found else "fail",
+                                f"{counts.get(folder, 0)} files indexed" if found else "not found",
+                                "" if found else f"Remove it with `retriever remove {folder}`"))
+    else:
+        checks.append(Check("Your folders", "info", "none", "Optional: `retriever add <folder>` to search your files first"))
+
+    # 6. Optional upgrades
     checks.append(Check("Support check (MiniCheck)", "info", "installed" if _installed("minicheck") else "not installed",
                         "" if _installed("minicheck") else "Optional: install with the `verify` extra"))
     checks.append(Check("Reranker", "info", "installed" if _installed("sentence_transformers") else "not installed",

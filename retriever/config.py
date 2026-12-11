@@ -121,6 +121,19 @@ class Settings(BaseSettings):
     jina_api_key: str = ""
     searxng_url: str = Field(default="", description="Base URL of a self-hosted SearXNG instance")
 
+    # --- Your folders (searched before the web) ---
+    folders: list[str] = Field(default_factory=list, description="Folders to search; managed by `retriever add`")
+    sources: Literal["auto", "local", "web"] = Field(
+        default="auto",
+        description="auto: your folders first, the web for what they do not answer; local: folders only; web: web only",
+    )
+    index_file: str = Field(default="", description="Empty: index.sqlite3 next to the config file")
+    max_file_mb: float = Field(default=50.0, gt=0, description="Larger files are not indexed")
+    local_max_pdf_pages: int = Field(default=2000, ge=1)
+    local_min_match: float = Field(
+        default=0.5, ge=0, le=1, description="Share of a query's words a file must contain to be read"
+    )
+
     # --- Fetching pages ---
     pages_per_subquestion: int = Field(default=5, ge=1, le=20)
     fetch_concurrency: int = Field(default=8, ge=1, le=64)

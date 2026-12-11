@@ -45,7 +45,7 @@ def merge_results(result_lists: list[list[SearchHit]], settings: Settings, limit
             if rank >= len(results):
                 continue
             hit = results[rank]
-            if not hit.url.startswith(("http://", "https://")) or is_skipped(hit.url, settings):
+            if not hit.url.startswith(("http://", "https://", "file:")) or is_skipped(hit.url, settings):
                 continue
             key = normalize_url(hit.url)
             if key in seen:

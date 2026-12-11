@@ -210,6 +210,55 @@ and the checklist matches the run's saved stats.
 Done when, on the test folder: facts present locally are cited from local files; at least 80%
 of planted contradictions are found with at most 10% false alarms (targets can be tuned).
 
+**Approach (decided 2026-12-11): use open-source parts, not a whole pipeline.** Complete RAG
+systems exist (LlamaIndex, Haystack, RAGFlow, kotaemon, PrivateGPT, AnythingLLM, Khoj), but they
+split and often rewrite text into chunks, which breaks the check that a quote is really in the
+file at a given page and position, and they are heavy installs. Parts are plugged in where web
+pages already become plain text with offsets (`Document`), so passage selection, extraction,
+quote checks and answer checks stay the same:
+
+| Job | Part | How it fits |
+|---|---|---|
+| Read files | Built in: text, Markdown, HTML (trafilatura), PDF (pypdfium2), DOCX (standard library). Later, optional: Docling (IBM, MIT) or MarkItDown (Microsoft, MIT) for more formats | Output is a normal `Document` with page offsets |
+| Keyword search | SQLite FTS5 (in Python's standard library) for files, then the existing BM25 for passages | No new dependency; only changed files are read again |
+| Meaning search (optional extra) | sqlite-vec or LanceDB with a small embedding model such as model2vec | Keeps the base install light (decision 6) |
+| Scanned pages (optional extra) | OCR | Later |
+
+Check each part's current version, licence and install size before adding it.
+
+What 2a does (`retriever/local.py`):
+
+- `retriever add <folder>...`, `retriever remove <folder>...`, `retriever folders`; the list is
+  kept in the config file (`RETRIEVER_FOLDERS`). `--folder PATH` adds one for a single question;
+  `--sources auto|local|web` chooses where to look. `retriever doctor` lists the folders.
+- Index: one SQLite file with an FTS5 table. A file is read again only when its size or
+  modification time changed, and re-indexed only when its hash changed. Files are text,
+  Markdown, HTML, PDF and DOCX (DOCX read with the standard library). Hidden and build folders
+  are skipped.
+- Search: the query's words as prefixes ("released" finds "release"), ranked by BM25; a file must
+  contain at least half of them (`RETRIEVER_LOCAL_MIN_MATCH`), so a folder that is off-topic
+  costs no extraction call.
+- Each sub-question reads files first; only if they give no verified fact is the web searched
+  (`sources=auto`). With `sources=local` the web is never used, not even to scout.
+- Citations: the file name is the source (so "1 source" counts files), with the page for PDFs
+  and the line for text and Markdown (their text is stored unchanged so lines match). The
+  terminal shows file citations without links, since its Markdown viewer refuses `file:` links.
+- A warning names the host when a model that is not on this computer or network will receive
+  file excerpts. In `auto` mode the model writes web queries after seeing file snippets; this is
+  documented in the README.
+
+Still open in 2a: tried only on a fake model and small test folders; nothing measured on a
+real folder yet. The web page links to files with `file:` URLs, which browsers block from a
+`http://localhost` page; the viewer in 2b replaces them.
+
+Slices:
+- **2a (done 2026-12-11):** folder list and commands, the index, local-first research,
+  citations to file, page and line, a warning when a hosted model receives file excerpts.
+- **2b:** a viewer in `retriever web` that opens a local file at the quote and highlights it;
+  web cross-checks of key local claims (short answer, numbers, dates).
+- **2c:** contradictions between local and web facts (decision 4).
+- **2d (optional extras):** more formats, meaning search, OCR.
+
 ### Phase 3: Fallback model
 
 - Settings: `RETRIEVER_FALLBACK_BASE_URL`, `RETRIEVER_FALLBACK_MODEL`,
@@ -234,6 +283,29 @@ Done when: the numbers are good enough to publish in the README.
 
 Conversations that reuse facts already verified (better answers, fewer tokens). Needed before
 the teaching mode.
+
+**Approach (decided 2026-12-11).** Chat apps with large models keep the whole conversation in
+the context window and summarise old parts; a local 7-14B model cannot afford that. Instead, the
+memory of a conversation is its **verified facts** (each with its checked quote and the date it
+was found) plus a short summary of the dialogue. Each follow-up:
+
+1. **Condense:** rewrite the follow-up into a standalone question ("and how tall is it?" ->
+   "How tall is the Eiffel Tower?"), folded into the planning call with the last question and a
+   one-line summary of the last answer ("condensed-query RAG").
+2. **Check what is known:** keyword search over the conversation's verified facts; the reviewer
+   decides whether they already answer it.
+3. **Research only the gap:** new searches only for what is missing (close to "corrective" or
+   "adaptive" retrieval).
+4. **Write** from old and new facts together; every statement is still checked against quotes.
+
+Tokens per turn stay bounded (question, short summary, relevant facts: about 1-3k), and follow-ups
+answered by known facts need no search. Old facts can be refreshed by date; a new fact that
+contradicts an old one is shown, not hidden.
+
+Not chosen: embedding the raw chat history and retrieving past turns ("vector-cached rolling
+history"), since verified facts are smaller and already checked; Self-RAG, which needs a model
+trained to emit its special reflection tokens and so does not work with the user's own model.
+Phase 2 comes first: the fact store and its search are shared.
 
 ### Phase 6: Reach
 
@@ -314,7 +386,7 @@ to their source sentence.
 - [x] Phase 1: stop wasting tokens (measurement waits for Phase 0)
 - [x] Phase 1b: close the remaining ways to answer from memory (real-model run pending)
 - [ ] Phase 1c: live plan checklist (web and CLI)
-- [ ] Phase 2: local folders
+- [ ] Phase 2: local folders (2a done; 2b-2d to do)
 - [ ] Phase 3: fallback model
 - [ ] Phase 4: proof against Google
 - [ ] Phase 5: follow-up questions

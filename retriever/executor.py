@@ -123,35 +123,61 @@ def read_for_similar_question(ctx: RunContext, question: str) -> set[tuple[str, 
 
 
 async def research_subquestion(
-    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False
+    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False, local: Tools | None = None
 ) -> tuple[Finding, list[VerifiedClaim]]:
-    s = ctx.settings
+    """Research one sub-question. With `local` (the user's folders), those are read first and
+    the web only for what they do not answer (unless the sources are set to local only)."""
     finding = Finding(subquestion_id=sq.id, question=sq.question)
     ctx.emit("subquestion", f"{sq.id}: {sq.question}")
 
     queries = await _queries_for(ctx, llm, sq)
     finding.queries = queries
+    if local is not None:
+        claims = await _read_and_extract(ctx, llm, local, sq, queries, finding, follow_up, "files")
+        if claims or ctx.settings.sources == "local":
+            return finding, claims
+        ctx.emit("read", f"{sq.id}: not answered by your files; searching the web")
+        local_pages = finding.pages_read
+        finding.status, finding.note = "answered", ""
+        claims = await _read_and_extract(ctx, llm, tools, sq, queries, finding, follow_up, "pages")
+        finding.pages_read = local_pages + finding.pages_read
+        return finding, claims
+    return finding, await _read_and_extract(ctx, llm, tools, sq, queries, finding, follow_up, "pages")
+
+
+async def _read_and_extract(
+    ctx: RunContext,
+    llm,
+    tools: Tools,
+    sq: PlannedQuestion,
+    queries: list[str],
+    finding: Finding,
+    follow_up: bool,
+    what: str,
+) -> list[VerifiedClaim]:
+    """Search, read, select passages, extract and verify claims; records the outcome in `finding`."""
+    s = ctx.settings
     hit_lists = await asyncio.gather(*(tools.search(ctx, q) for q in queries))
     hits = merge_results(list(hit_lists), s, limit=s.pages_per_subquestion)
     if not hits:
-        finding.status, finding.note = "no_pages", "search returned nothing"
-        return finding, []
+        finding.status, finding.note = "no_pages", f"no matching {what}" if what == "files" else "search returned nothing"
+        return []
 
     docs_list = await asyncio.gather(*(tools.fetch(ctx, h.url, h.title) for h in hits))
     docs = {d.url: d for d in docs_list if d is not None}
     finding.pages_read = list(docs)
-    ctx.emit("read", f"{sq.id}: read {len(docs)} of {len(hits)} pages")
+    ctx.emit("read", f"{sq.id}: read {len(docs)} of {len(hits)} {what}")
     if not docs:
-        finding.status, finding.note = "no_pages", "no page could be read"
-        return finding, []
+        finding.status, finding.note = "no_pages", f"no {what[:-1]} could be read"
+        return []
 
     focus = " ".join([sq.question, *queries])
     exclude = read_for_similar_question(ctx, sq.question) if follow_up else None
     passages = await select_passages(focus, list(docs.values()), s, exclude=exclude)
     if not passages:
         finding.status = "no_evidence"
-        finding.note = "only passages already read for a similar question" if exclude else "pages had no relevant passages"
-        return finding, []
+        finding.note = "only passages already read for a similar question" if exclude else f"{what} had no relevant passages"
+        return []
     seen = seen_passages(ctx)
     for p in passages:
         seen.setdefault(passage_key(p), []).append(sq.question)
@@ -161,8 +187,8 @@ async def research_subquestion(
     ctx.emit("verified", f"{sq.id}: {len(supported)} of {extracted} claims verified")
     if not supported:
         finding.status = "no_verified_claims"
-        finding.note = "no extracted claim matched its source" if extracted else "pages did not answer it"
-    return finding, supported
+        finding.note = "no extracted claim matched its source" if extracted else f"{what} did not answer it"
+    return supported
 
 
 async def _extract(
@@ -200,10 +226,10 @@ def _register(ctx: RunContext, finding: Finding, claims: list[VerifiedClaim]) ->
 
 
 async def _safe_research(
-    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False
+    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False, local: Tools | None = None
 ) -> tuple[Finding, list[VerifiedClaim]]:
     try:
-        return await research_subquestion(ctx, llm, tools, sq, follow_up)
+        return await research_subquestion(ctx, llm, tools, sq, follow_up, local)
     except BudgetExceeded as exc:
         return Finding(subquestion_id=sq.id, question=sq.question, status="error", note=str(exc)), []
     except Exception as exc:  # one failing sub-question must not sink the run
@@ -213,7 +239,12 @@ async def _safe_research(
 
 
 async def run_questions(
-    ctx: RunContext, llm, tools: Tools, questions: list[PlannedQuestion], follow_up: bool = False
+    ctx: RunContext,
+    llm,
+    tools: Tools,
+    questions: list[PlannedQuestion],
+    follow_up: bool = False,
+    local: Tools | None = None,
 ) -> list[Finding]:
     """Run sub-questions level by level; each level runs in parallel.
 
@@ -225,7 +256,7 @@ async def run_questions(
     """
     results: list[Finding] = []
     for level in dependency_levels(questions, already_done=set(ctx.findings)):
-        outcomes = await asyncio.gather(*(_safe_research(ctx, llm, tools, sq, follow_up) for sq in level))
+        outcomes = await asyncio.gather(*(_safe_research(ctx, llm, tools, sq, follow_up, local) for sq in level))
         for finding, claims in outcomes:
             _register(ctx, finding, claims)
             ctx.findings[finding.subquestion_id] = finding

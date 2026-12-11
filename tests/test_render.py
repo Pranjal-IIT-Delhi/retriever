@@ -45,7 +45,7 @@ def test_render_numbers_citations_in_order_of_use_and_marks_single_source():
     assert "> **Short answer.** [[1]](https://other.net/a#:~:text=" in md
     assert "- **Point**: Detail. [[2]](https://example.org/page#:~:text=" in md
     assert "_(1 source)_" in md  # the key point rests on one site
-    assert "Evidence: 2 quotes from 2 sites" in md
+    assert "Evidence: 2 quotes from 2 sources" in md
     assert "“second quote here”" in md
 
 
@@ -81,7 +81,7 @@ def test_html_escapes_everything_and_links_citations():
     assert "&lt;script&gt;" in page and "A&amp;B" in page
     assert page.count('class="cite" href="https://example.org/page#:~:text=') == 2
     assert 'rel="noopener noreferrer"' in page
-    assert "Evidence: 1 quotes from 1 sites" in page
+    assert "Evidence: 1 quote from 1 source" in page
 
 
 def test_html_no_answer_page():

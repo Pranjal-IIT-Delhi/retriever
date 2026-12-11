@@ -64,6 +64,17 @@ Budgets are limits, not decisions: the model still decides how many sub-question
 
 Free search (`ddgs`) needs no key and is always available as the last provider.
 
+## Your folders
+
+| Setting | Default | What it does |
+|---|---|---|
+| `folders` | `[]` | Folders searched before the web, as a JSON list; managed by `retriever add` and `retriever remove` |
+| `sources` | `auto` | `auto`: your folders first, the web for what they do not answer; `local`: folders only; `web`: web only |
+| `index_file` | next to the config file | Where the folder index (SQLite) is kept |
+| `max_file_mb` | 50 | Larger files are not indexed |
+| `local_max_pdf_pages` | 2000 | Pages read from each local PDF |
+| `local_min_match` | 0.5 | Share of a search's words a file must contain to be read, so a file matching one common word costs no model call |
+
 ## Reading pages
 
 | Setting | Default | What it does |

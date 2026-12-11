@@ -95,6 +95,13 @@ def locate_quote(quote: str, text: str, threshold: float) -> tuple[int, int, flo
     return original_start, original_end, score
 
 
+def line_for_offset(doc: Document, offset: int) -> int | None:
+    """Line number of a quote in a local text or Markdown file (its text is the file, unchanged)."""
+    if doc.kind != "text" or not doc.url.startswith("file:"):
+        return None
+    return doc.text.count("\n", 0, offset) + 1
+
+
 def page_for_offset(doc: Document, offset: int) -> int | None:
     if doc.kind != "pdf" or not doc.page_offsets:
         return None
@@ -149,6 +156,7 @@ def _verified(
         title=passage.title or doc.title,
         domain=domain_of(passage.url),
         page=page_for_offset(doc, start),
+        line=line_for_offset(doc, start),
         start=start,
         subquestion_id=subquestion_id,
         quote_score=round(score, 1),

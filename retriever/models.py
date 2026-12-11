@@ -190,7 +190,7 @@ class Document(BaseModel):
     url: str
     title: str = ""
     text: str
-    kind: Literal["html", "pdf", "text"] = "html"
+    kind: Literal["html", "pdf", "text", "docx"] = "html"
     page_offsets: list[int] = Field(default_factory=list, description="Start offset of each PDF page in text")
 
 
@@ -211,6 +211,7 @@ class SourceRef(BaseModel):
     title: str = ""
     domain: str = ""
     page: int | None = None
+    line: int | None = None
 
 
 class VerifiedClaim(BaseModel):
@@ -221,6 +222,7 @@ class VerifiedClaim(BaseModel):
     title: str = ""
     domain: str = ""
     page: int | None = None
+    line: int | None = Field(default=None, description="Line of the quote in a local text or Markdown file")
     start: int | None = Field(default=None, description="Offset of the quote in the source text")
     subquestion_id: str = ""
     quote_score: float = 100.0

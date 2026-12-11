@@ -48,7 +48,7 @@ def test_merged_sources_render_without_the_single_source_mark(ctx):
     md = render_markdown("q", d, ctx.claims, [], RunStats())
     assert "(1 source)" not in md
     assert "also: [b.org](https://b.org/y#:~:text=" in md
-    assert "Evidence: 2 quotes from 2 sites" in md
+    assert "Evidence: 2 quotes from 2 sources" in md
     page = render_html("q", d, ctx.claims, [], RunStats())
     assert "1 source" not in page and "also: " in page
 
