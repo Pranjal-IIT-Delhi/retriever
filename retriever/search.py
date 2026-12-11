@@ -1,0 +1,223 @@
+"""Web search across several providers at once.
+
+All configured providers run concurrently. Their result lists are merged by taking the
+first result of each provider, then the second of each, and so on, so no single engine
+dominates. Duplicate URLs are dropped.
+
+With no configuration, search uses `ddgs`, a free metasearch library that queries several
+engines (Wikipedia, Brave, Yahoo, Mojeek, ...). It scrapes public result pages, so it can be
+rate-limited; retriever backs off and retries, and caps how many free searches run at once.
+For heavier use, add a Brave Search API key or point to a SearXNG instance.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import random
+import threading
+from urllib.parse import urlsplit, urlunsplit
+
+from .config import Settings
+from .context import RunContext, domain_of
+from .models import SearchHit
+
+logger = logging.getLogger("retriever.search")
+
+
+def normalize_url(url: str) -> str:
+    parts = urlsplit(url.strip())
+    path = parts.path.rstrip("/") or "/"
+    return urlunsplit((parts.scheme.lower(), parts.netloc.lower().removeprefix("www."), path, parts.query, ""))
+
+
+def is_skipped(url: str, settings: Settings) -> bool:
+    domain = domain_of(url)
+    return any(domain == d or domain.endswith("." + d) for d in settings.skip_domains)
+
+
+def merge_results(result_lists: list[list[SearchHit]], settings: Settings, limit: int) -> list[SearchHit]:
+    merged: list[SearchHit] = []
+    seen: set[str] = set()
+    depth = max((len(r) for r in result_lists), default=0)
+    for rank in range(depth):
+        for results in result_lists:
+            if rank >= len(results):
+                continue
+            hit = results[rank]
+            if not hit.url.startswith(("http://", "https://")) or is_skipped(hit.url, settings):
+                continue
+            key = normalize_url(hit.url)
+            if key in seen:
+                continue
+            seen.add(key)
+            merged.append(hit)
+            if len(merged) >= limit:
+                return merged
+    return merged
+
+
+async def _brave(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
+    s = ctx.settings
+    resp = await ctx.http.get(
+        "https://api.search.brave.com/res/v1/web/search",
+        params={"q": query, "count": min(limit, 20)},
+        headers={"X-Subscription-Token": s.brave_api_key, "Accept": "application/json"},
+        timeout=s.search_timeout,
+    )
+    resp.raise_for_status()
+    return [
+        SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("description") or "", provider="brave")
+        for r in (resp.json().get("web") or {}).get("results", [])
+    ]
+
+
+async def _exa(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
+    s = ctx.settings
+    resp = await ctx.http.post(
+        "https://api.exa.ai/search",
+        headers={"x-api-key": s.exa_api_key},
+        json={"query": query, "numResults": limit, "type": "auto", "contents": {"text": {"maxCharacters": 800}}},
+        timeout=s.search_timeout,
+    )
+    resp.raise_for_status()
+    return [
+        SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("text") or "", provider="exa")
+        for r in resp.json().get("results", [])
+    ]
+
+
+async def _tavily(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
+    s = ctx.settings
+    resp = await ctx.http.post(
+        "https://api.tavily.com/search",
+        headers={"Authorization": f"Bearer {s.tavily_api_key}"},
+        json={"query": query, "max_results": limit, "search_depth": "basic"},
+        timeout=s.search_timeout,
+    )
+    resp.raise_for_status()
+    return [
+        SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("content") or "", provider="tavily")
+        for r in resp.json().get("results", [])
+    ]
+
+
+async def _jina(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
+    s = ctx.settings
+    resp = await ctx.http.get(
+        "https://s.jina.ai/",
+        params={"q": query},
+        headers={"Authorization": f"Bearer {s.jina_api_key}", "Accept": "application/json", "X-Respond-With": "no-content"},
+        timeout=s.search_timeout,
+    )
+    resp.raise_for_status()
+    items = resp.json().get("data", [])[:limit]
+    return [
+        SearchHit(
+            title=r.get("title") or "",
+            url=r.get("url") or "",
+            snippet=r.get("description") or r.get("content") or "",
+            provider="jina",
+        )
+        for r in items
+    ]
+
+
+async def _searxng(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
+    s = ctx.settings
+    resp = await ctx.http.get(
+        s.searxng_url.rstrip("/") + "/search", params={"q": query, "format": "json"}, timeout=s.search_timeout
+    )
+    if resp.status_code == 403:
+        raise RuntimeError("SearXNG refused JSON output: enable `json` under search.formats in its settings.yml")
+    resp.raise_for_status()
+    return [
+        SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("content") or "", provider="searxng")
+        for r in resp.json().get("results", [])[:limit]
+    ]
+
+
+_ddgs_slots: threading.BoundedSemaphore | None = None
+_ddgs_slots_size = 0
+
+
+def _ddgs_gate(size: int) -> threading.BoundedSemaphore:
+    """Process-wide cap on concurrent free searches, so parallel research does not trip rate limits."""
+    global _ddgs_slots, _ddgs_slots_size
+    if _ddgs_slots is None or _ddgs_slots_size != size:
+        _ddgs_slots, _ddgs_slots_size = threading.BoundedSemaphore(size), size
+    return _ddgs_slots
+
+
+async def _ddgs(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
+    """Free metasearch (Wikipedia, Brave, Yahoo, Mojeek, ... picked by ddgs), with backoff on rate limits."""
+    from ddgs import DDGS
+    from ddgs.exceptions import DDGSException, RatelimitException, TimeoutException
+
+    s = ctx.settings
+    gate = _ddgs_gate(s.ddgs_concurrency)
+
+    def run() -> list[dict]:
+        with gate:
+            return list(DDGS(timeout=int(s.search_timeout)).text(query, max_results=limit))
+
+    raw: list[dict] = []
+    for attempt in range(s.ddgs_retries + 1):
+        try:
+            raw = await asyncio.to_thread(run)
+            break
+        except (RatelimitException, TimeoutException) as exc:
+            if attempt == s.ddgs_retries:
+                ctx.emit("warning", "Free search is rate-limited right now; results may be thin. "
+                         "A Brave Search key or SearXNG avoids this (see `retriever setup`).")
+                raise
+            wait = 2.0 * (2**attempt) + random.uniform(0, 1)
+            ctx.emit("warning", f"Free search is rate-limiting ({type(exc).__name__}); retrying in {wait:.0f}s")
+            await asyncio.sleep(wait)
+        except DDGSException as exc:
+            if "no results" in str(exc).lower():
+                return []
+            raise
+    return [
+        SearchHit(title=r.get("title") or "", url=r.get("href") or r.get("url") or "", snippet=r.get("body") or "", provider="ddgs")
+        for r in raw
+    ]
+
+
+PROVIDERS = {"brave": _brave, "searxng": _searxng, "exa": _exa, "tavily": _tavily, "jina": _jina, "ddgs": _ddgs}
+
+
+def enabled_providers(s: Settings) -> list[str]:
+    available = {
+        "brave": bool(s.brave_api_key),
+        "searxng": bool(s.searxng_url),
+        "exa": bool(s.exa_api_key),
+        "tavily": bool(s.tavily_api_key),
+        "jina": bool(s.jina_api_key),
+        "ddgs": True,
+    }
+    return [p for p in s.search_providers if available.get(p)]
+
+
+async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> list[SearchHit]:
+    query = query.strip()
+    if not query:
+        return []
+    if query in ctx.search_cache:
+        return ctx.search_cache[query]
+    s = ctx.settings
+    limit = limit or s.search_results_per_query
+    names = enabled_providers(s)
+
+    async def one(name: str) -> list[SearchHit]:
+        try:
+            return await PROVIDERS[name](ctx, query, limit)
+        except Exception as exc:  # one failing provider must not sink the search
+            logger.warning("search provider %s failed for %r: %s", name, query, exc)
+            return []
+
+    result_lists = await asyncio.gather(*(one(n) for n in names))
+    hits = merge_results(list(result_lists), s, limit)
+    ctx.stats.searches += 1
+    ctx.search_cache[query] = hits
+    return hits

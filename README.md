@@ -1,116 +1,181 @@
-# Retrieval-First Research Agent
+# retriever
 
-An analytical research agent built on a deterministic pipeline. It answers complex multi-step analytical questions by actively searching and extracting information from the web, retaining zero parametric world knowledge between tasks, and coordinating execution using a compact ledger pad.
+**A research agent where every sentence links to the exact quote that backs it, and the quote is checked before you see it.** It runs on a small local model.
 
----
+Ask a question. retriever searches the web, reads the pages, and writes a short, structured answer. Every statement carries a citation that opens the source **scrolled to the supporting sentence and highlighted**. A claim whose quote cannot be found on the page is dropped, so nothing reaches the answer unverified.
 
-## Key Architectural Principles
-
-1. **Deterministic Pipeline Over Free-Form Agents**:
-   - Python code strictly governs control flow, topological task ordering (DAG), recursion depth, and context isolation.
-   - LLMs are reserved for narrow, single-purpose roles (Query Writer, Fact Extractor, Sufficiency Checker, Record Formatter, Roll-up, and Final Synthesizer).
-2. **Strict Pydantic Validation**:
-   - No brittle regex parsing or JSON string stripping. All structured outputs utilize native schema decoding and Pydantic models.
-3. **Compact Ledger Pad**:
-   - Each completed task collapses into a 30–40 token summary line containing question, finding, source count, confidence, and caveats.
-   - The ledger never exceeds 12 lines (~450 tokens), allowing small models (e.g., 7B) to maintain global situational awareness.
-4. **Resilient Web Search & Fetching**:
-   - DuckDuckGo search with exponential backoff and jitter for rate-limit protection.
-   - Fast HTML text extraction with `httpx` and `trafilatura`, with MIME type filtering to skip binaries/heavy downloads.
-5. **Global Circuit Breakers**:
-   - Enforces hard caps on total tasks, LLM calls, and recursion depth to prevent runaway execution.
-
----
-
-## Installation & Setup
-
-This project is managed with [`uv`](https://github.com/astral-sh/uv).
-
-### 1. Clone & Install Dependencies
-```bash
-uv sync
 ```
-
-### 2. Configure Environment (`.env`)
-Copy `.env.example` to `.env` and configure your LLM endpoint and model:
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env`:
-```ini
-# LLM Endpoint Configuration (OpenAI, vLLM, Ollama, OpenRouter, etc.)
-LLM_BASE_URL=http://localhost:8000/v1
-LLM_API_KEY=your-api-key-here
-LLM_MODEL=my-7b
-
-# Pipeline Limits & Caps
-MAX_TOP_LEVEL_TASKS=12
-MAX_SUBTASKS_PER_TASK=3
-MAX_DEPTH=3
-MAX_SEARCH_ROUNDS=4
-MAX_CHARS_PER_PAGE=6000
-
-# Global Circuit Breakers
-GLOBAL_MAX_TASKS=40
-GLOBAL_MAX_LLM_CALLS=150
-
-# Network & Search
-SEARCH_MAX_RESULTS=8
-SEARCH_MAX_RETRIES=4
-SEARCH_BACKOFF_FACTOR=2.0
-HTTP_TIMEOUT=15.0
-
-# Telemetry
-LOG_FILE=research_agent.log
+retriever "How does a Bloom filter work, and why can it give false positives?"
 ```
 
 ---
 
-## Usage
+## Why
 
-### Interactive Mode
-```bash
-uv run python main.py
+Most research agents cite a page and hope the page says what the model wrote. retriever enforces it in code:
+
+1. **The model must quote.** For every fact it extracts, the model copies the exact words from the source.
+2. **The quote is checked.** Code finds that quote in the downloaded page (fuzzy match ≥ 90/100). No match, no claim.
+3. **Optionally, support is checked.** With the `verify` extra, [MiniCheck](https://github.com/Liyan06/MiniCheck) checks that the quote actually *supports* the claim, not just that it exists.
+4. **Citations point at the quote.** Links use [text fragments](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments) (`#:~:text=`) so the browser highlights the sentence. PDF citations open the right page.
+
+It also answers in a format built for understanding:
+
+- **The answer comes first**, in at most 25 words.
+- **The model picks the format that fits the question**: a comparison table, numbered steps, pros and cons, key figures with units and dates, a worked example.
+- **Single-source points are marked** `(1 source)`, so you can see how solid each one is.
+- **Extra depth, definitions and the evidence list are collapsed**, so the answer stays short.
+
+## How it works
+
+```
+question
+  │
+  ├─ Scout      one web search on the raw question (no model call)
+  ├─ Plan       the model decides how to split the research: often one sub-question,
+  │             one per item when comparing, with dependencies when one needs another.
+  │             It asks you a clarifying question only if the request is ambiguous.
+  ├─ Research   independent sub-questions run in parallel:
+  │               search (all providers at once) → fetch pages (parallel)
+  │               → split into passages → BM25 → optional reranker → top 8 passages
+  │               → the model extracts claims + exact quotes → code verifies the quotes
+  ├─ Review     the model reads the verified facts and decides: done, or which follow-ups to run
+  ├─ Write      the model arranges verified facts into answer blocks (citing fact ids)
+  └─ Render     code drops anything uncited and renders Markdown with highlight links
 ```
 
-### Command-Line Query
+There are no keyword rules deciding whether a question is "simple" or "deep". A plan with one sub-question *is* the fast path. Budgets (set by `--depth`) only stop runaway runs.
+
+Pages are read in full **by code**, not by the model: only the best ~1,000 words of passages per sub-question are sent to the model, which keeps token use low enough for a 7B model.
+
+## Install
+
+You need two things: a language model and retriever itself.
+
+**1. A model.** The simplest is [Ollama](https://ollama.com), which is free and runs on your computer:
+
 ```bash
-uv run python main.py "How did global lithium pricing dynamics between 2022 and 2024 affect EV battery pack costs?"
+ollama pull qwen2.5:7b-instruct
 ```
 
-Save the final report to a specific file:
+(The model is a separate ~4.7 GB download. Prefer a hosted model? Skip this step and run `retriever setup` after installing.)
+
+**2. retriever** (about 150 MB, needs [uv](https://docs.astral.sh/uv/)):
+
 ```bash
-uv run python main.py "Compare sodium-ion and LFP battery chemistries for grid storage" -o grid_storage_report.md
+uv tool install git+https://github.com/Pranjal-IIT-Delhi/retriever
 ```
 
----
+No uv yet? Install it first with `curl -LsSf https://astral.sh/uv/install.sh | sh` (macOS, Linux) or `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"` (Windows). uv brings its own Python, so you do not need one installed.
 
-## Running Tests
+That is all the setup. retriever finds Ollama, LM Studio, llama.cpp or vLLM running on your computer and uses the first chat model it offers. It searches the web for free without any key.
 
-Run the test suite using `uv`:
+## Use
+
 ```bash
-uv run pytest
+retriever "Compare LFP and NMC battery chemistries"   # answer in the terminal
+retriever web                                          # the same in your browser
+retriever                                              # interactive mode
 ```
 
----
+| Command / flag | What it does |
+|---|---|
+| `-d quick` / `-d thorough` | Research less or more (default `standard`) |
+| `-o answer.md` | Also save the answer as Markdown |
+| `--json` | Print the full report: plan, findings, verified quotes, stats |
+| `retriever setup` | Pick a hosted model, add a search key, set a default depth |
+| `retriever doctor` | Check the model, search and page reading, and say how to fix what fails |
 
-## Project Structure
+## Settings
+
+Most people need none. The three that matter, as environment variables or via `retriever setup`:
+
+| Setting | Default | Example |
+|---|---|---|
+| `RETRIEVER_LLM_BASE_URL` | the local server it finds | `https://openrouter.ai/api/v1` |
+| `RETRIEVER_LLM_MODEL` | the first chat model offered | `qwen/qwen-2.5-72b-instruct` |
+| `RETRIEVER_LLM_API_KEY` | none | your provider's key |
+
+`RETRIEVER_DEPTH` (`quick`, `standard`, `thorough`) sets every research budget at once. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
+
+## Optional upgrades
+
+| Upgrade | Why | How |
+|---|---|---|
+| Brave Search key | Free search can be rate-limited when used heavily; an API key avoids that | Get a key at [brave.com/search/api](https://brave.com/search/api/) (check its current free allowance), then `retriever setup` |
+| Your own SearXNG | Unlimited metasearch over Google, Bing and others, if you already run it | Enable the `json` format in its `settings.yml`, then set `RETRIEVER_SEARXNG_URL` |
+| `verify` extra | MiniCheck checks that each quote *supports* its claim, not just that it exists | `uv tool install "retriever[verify] @ git+https://github.com/Pranjal-IIT-Delhi/retriever"` |
+| `rerank` extra | A cross-encoder picks better passages | same, with `[rerank]` |
+| `browser` extra | Reads pages that only show text after running JavaScript | same, with `[browser]`, then `retriever setup` to fetch the headless browser |
+
+The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB. The base install stays small without them.
+
+### From Python
+
+```python
+import asyncio
+from retriever import research
+
+report = asyncio.run(research("Why is the sky blue?"))
+print(report.markdown)
+for claim in report.claims:
+    print(claim.id, claim.claim, "|", claim.quote, "|", claim.url)
+```
+
+## Measuring quality
+
+`evals/` holds 30 questions (facts, comparisons, explanations, how-tos, open questions) and a script that reports:
+
+- **verified ratio**: the share of extracted claims whose quotes were found in the source
+- **correct**: whether the direct answer contains the expected fact
+- **understood**: whether a reader model, given *only* the rendered answer, can state the fact
+- answer length, readability, tokens, model calls and time
+
+```bash
+uv run --extra evals python evals/run_evals.py --depth standard
+```
+
+## Project layout
 
 ```
 retriever/
-├── config.py             # Pydantic Settings reading .env
-├── models.py             # Pydantic schemas (TaskSpec, Plan, Record, etc.)
-├── prompts.py            # Targeted system prompts for narrow LLM roles
-├── tools.py              # Search (DuckDuckGo with backoff) & fetch (trafilatura)
-├── llm.py                # LLM client with structured parsing & telemetry
-├── pipeline.py           # DAG sorting, isolated task runner, rollup & synthesis
-├── main.py               # Rich CLI interface and report generation
-├── tests/
-│   ├── test_agent.py             # Unit tests for models, DAG sort, and tools
-│   └── test_pipeline_mock.py     # End-to-end mocked pipeline integration test
-├── pyproject.toml        # uv project configuration and dependencies
-├── .env.example          # Environment configuration template
-└── .env                  # Local environment file (API keys and models)
+  config.py     settings, depth presets, user config file
+  endpoint.py   finds the model server and model
+  context.py    per-run state: budget, caches, verified claims
+  llm.py        async OpenAI-compatible client with validated JSON output and repair
+  search.py     parallel multi-provider search (free search with backoff, Brave, SearXNG, ...)
+  fetch.py      page download; HTML via trafilatura, PDF via pypdfium2, optional headless browser
+  evidence.py   passage splitting, BM25, optional reranking, diversity
+  verify.py     quote matching and optional support checking
+  planner.py    scout search + model-made research plan
+  executor.py   runs sub-questions in parallel; extract → verify
+  reviewer.py   decides whether to stop or research follow-ups
+  writer.py     answer blocks; code drops anything not backed by a verified fact
+  render.py     Markdown and HTML with highlight links
+  pipeline.py   the run, end to end
+  cli.py        command line
+  web.py        local web page (`retriever web`), standard library only
+  wizard.py     `retriever setup`
+  doctor.py     `retriever doctor`
+evals/          question set and evaluation script
+tests/          offline tests (no network, no model needed)
 ```
+
+## Development
+
+```bash
+git clone https://github.com/Pranjal-IIT-Delhi/retriever
+cd retriever
+uv sync
+uv run pytest
+```
+
+The tests use a fake model and fake web, so they run offline in a few seconds.
+
+## Credits
+
+retriever adapts ideas from [open_deep_research](https://github.com/langchain-ai/open_deep_research) (MIT), [GPT Researcher](https://github.com/assafelovic/gpt-researcher) (Apache-2.0) and [STORM](https://github.com/stanford-oval/storm) (MIT); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). It builds on [trafilatura](https://github.com/adbar/trafilatura), [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), [bm25s](https://github.com/xhluca/bm25s), [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) and [ddgs](https://github.com/deedy5/ddgs).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

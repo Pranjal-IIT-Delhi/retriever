@@ -1,0 +1,210 @@
+"""Data shapes.
+
+Two kinds live here:
+
+* **Model-facing schemas** (`Plan`, `ClaimExtraction`, `Review`, `AnswerDraft`, ...) are what
+  the language model must return. They are kept shallow and explicit so small local
+  models can fill them reliably.
+* **Internal records** (`SearchHit`, `Document`, `Passage`, `VerifiedClaim`, ...) are built
+  by code and never produced by the model directly.
+"""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+# ---------------------------------------------------------------------------
+# Model-facing schemas
+# ---------------------------------------------------------------------------
+
+
+class PlannedQuestion(BaseModel):
+    id: str = Field(description="Short id such as S1, S2")
+    question: str = Field(description="A standalone question, no unexplained acronyms")
+    search_queries: list[str] = Field(
+        default_factory=list, description="1 to 3 plain-language web search queries"
+    )
+    depends_on: list[str] = Field(
+        default_factory=list, description="Ids of sub-questions whose answers are needed first"
+    )
+
+
+class Plan(BaseModel):
+    understanding: str = Field(description="One sentence: what the user wants to know")
+    language: str = Field(description="Language the user wrote in, e.g. English")
+    clarification_question: str = Field(
+        description="A question to ask the user ONLY if the request is too ambiguous to research; otherwise empty"
+    )
+    sub_questions: list[PlannedQuestion] = Field(default_factory=list)
+
+
+class QueryRewrite(BaseModel):
+    search_queries: list[str] = Field(default_factory=list)
+
+
+class ExtractedClaim(BaseModel):
+    claim: str = Field(description="One self-contained factual sentence")
+    quote: str = Field(description="Exact words copied from the passage that state this fact")
+    passage_id: str = Field(description="Id of the passage the quote was copied from, e.g. P3")
+
+
+class ClaimExtraction(BaseModel):
+    claims: list[ExtractedClaim] = Field(default_factory=list)
+
+
+class SupportItem(BaseModel):
+    claim_id: str
+    supported: bool
+
+
+class SupportJudgement(BaseModel):
+    items: list[SupportItem] = Field(default_factory=list)
+
+
+class Review(BaseModel):
+    done: bool = Field(description="True if the verified facts already answer the question well")
+    missing: str = Field(description="What is still unknown, or empty if done")
+    follow_ups: list[PlannedQuestion] = Field(default_factory=list)
+
+
+# --- Answer blocks -----------------------------------------------------------
+
+SectionName = Literal[
+    "key_points", "numbers", "table", "steps", "tradeoffs", "example", "caveats", "details", "glossary"
+]
+
+
+class Cited(BaseModel):
+    text: str
+    claims: list[str] = Field(default_factory=list, description="Ids of the verified facts used, e.g. C1")
+
+
+class KeyPoint(BaseModel):
+    term: str = Field(description="The 1-4 word idea this point is about (shown in bold)")
+    text: str
+    claims: list[str] = Field(default_factory=list)
+
+
+class NumberFact(BaseModel):
+    label: str
+    value: str
+    unit: str = ""
+    as_of: str = Field(default="", description="Date or period the figure applies to, if stated")
+    claims: list[str] = Field(default_factory=list)
+
+
+class TableRow(BaseModel):
+    cells: list[str]
+    claims: list[str] = Field(default_factory=list)
+
+
+class Table(BaseModel):
+    title: str
+    columns: list[str]
+    rows: list[TableRow] = Field(default_factory=list)
+
+
+class Tradeoffs(BaseModel):
+    pros: list[Cited] = Field(default_factory=list)
+    cons: list[Cited] = Field(default_factory=list)
+
+
+class Term(BaseModel):
+    term: str
+    definition: str
+
+
+class AnswerDraft(BaseModel):
+    title: str = Field(description="Short title for the answer")
+    tldr: Cited = Field(description="The direct answer in at most 25 words")
+    sections: list[SectionName] = Field(
+        default_factory=list, description="Blocks to show, in display order. Only blocks that help."
+    )
+    key_points: list[KeyPoint] = Field(default_factory=list)
+    numbers: list[NumberFact] = Field(default_factory=list)
+    table: Table | None = None
+    steps: list[Cited] = Field(default_factory=list)
+    tradeoffs: Tradeoffs | None = None
+    example: Cited | None = None
+    caveats: list[Cited] = Field(default_factory=list)
+    details: list[Cited] = Field(default_factory=list)
+    glossary: list[Term] = Field(default_factory=list)
+
+
+# ---------------------------------------------------------------------------
+# Internal records
+# ---------------------------------------------------------------------------
+
+
+class SearchHit(BaseModel):
+    title: str = ""
+    url: str
+    snippet: str = ""
+    provider: str = ""
+
+
+class Document(BaseModel):
+    url: str
+    title: str = ""
+    text: str
+    kind: Literal["html", "pdf", "text"] = "html"
+    page_offsets: list[int] = Field(default_factory=list, description="Start offset of each PDF page in text")
+
+
+class Passage(BaseModel):
+    id: str = ""
+    url: str
+    title: str = ""
+    text: str
+    start: int = Field(description="Offset of the passage inside its document text")
+    score: float = 0.0
+
+
+class VerifiedClaim(BaseModel):
+    id: str = ""
+    claim: str
+    quote: str = Field(description="The exact span of source text that matched")
+    url: str
+    title: str = ""
+    domain: str = ""
+    page: int | None = None
+    subquestion_id: str = ""
+    quote_score: float = 100.0
+    support_score: float | None = None
+
+
+class Finding(BaseModel):
+    subquestion_id: str
+    question: str
+    queries: list[str] = Field(default_factory=list)
+    pages_read: list[str] = Field(default_factory=list)
+    claim_ids: list[str] = Field(default_factory=list)
+    status: Literal["answered", "no_pages", "no_evidence", "no_verified_claims", "error"] = "answered"
+    note: str = ""
+
+
+class RunStats(BaseModel):
+    llm_calls: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    searches: int = 0
+    pages_fetched: int = 0
+    pages_failed: int = 0
+    claims_extracted: int = 0
+    claims_verified: int = 0
+    claims_quote_not_found: int = 0
+    claims_unsupported: int = 0
+    review_rounds: int = 0
+    seconds: float = 0.0
+
+
+class Report(BaseModel):
+    question: str
+    markdown: str
+    draft: AnswerDraft | None = None
+    plan: Plan | None = None
+    findings: list[Finding] = Field(default_factory=list)
+    claims: list[VerifiedClaim] = Field(default_factory=list)
+    stats: RunStats = Field(default_factory=RunStats)

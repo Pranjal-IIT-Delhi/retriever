@@ -1,0 +1,30 @@
+{"id": "fact-eiffel", "kind": "fact", "question": "When was the Eiffel Tower completed?", "expected_any": ["1889"]}
+{"id": "fact-light", "kind": "fact", "question": "What is the speed of light in a vacuum, in metres per second?", "expected_any": ["299,792,458", "299792458", "299 792 458"]}
+{"id": "fact-austen", "kind": "fact", "question": "Who wrote the novel Pride and Prejudice?", "expected_any": ["Jane Austen"]}
+{"id": "fact-kilimanjaro", "kind": "fact", "question": "What is the tallest mountain in Africa?", "expected_any": ["Kilimanjaro"]}
+{"id": "fact-apollo", "kind": "fact", "question": "In what year did Apollo 11 land on the Moon?", "expected_any": ["1969"]}
+{"id": "fact-canberra", "kind": "fact", "question": "What is the capital of Australia?", "expected_any": ["Canberra"]}
+{"id": "fact-bones", "kind": "fact", "question": "How many bones are in the adult human body?", "expected_any": ["206"]}
+{"id": "fact-boiling", "kind": "fact", "question": "What is the boiling point of water at sea level in degrees Fahrenheit?", "expected_any": ["212"]}
+{"id": "fact-python", "kind": "fact", "question": "Who created the Python programming language?", "expected_any": ["Guido van Rossum", "van Rossum"]}
+{"id": "fact-jupiter", "kind": "fact", "question": "What is the largest planet in the Solar System?", "expected_any": ["Jupiter"]}
+{"id": "fact-c14", "kind": "fact", "question": "What is the half-life of carbon-14?", "expected_any": ["5,730", "5730", "5,700", "5700"]}
+{"id": "fact-brazil", "kind": "fact", "question": "What is the official language of Brazil?", "expected_any": ["Portuguese"]}
+{"id": "fact-www", "kind": "fact", "question": "In which year did Tim Berners-Lee propose the World Wide Web at CERN?", "expected_any": ["1989"]}
+{"id": "fact-challenger", "kind": "fact", "question": "What is the deepest known point in Earth's oceans?", "expected_any": ["Challenger Deep"]}
+{"id": "fact-everest", "kind": "fact", "question": "On the border of which two countries is Mount Everest?", "expected_any": ["Nepal"]}
+{"id": "cmp-tcp-udp", "kind": "compare", "question": "Compare TCP and UDP for real-time video calls.", "expected_any": ["latency", "retransmi", "reliab"]}
+{"id": "cmp-sqlite-pg", "kind": "compare", "question": "SQLite vs PostgreSQL: which suits a small single-user desktop app, and why?", "expected_any": ["SQLite"]}
+{"id": "cmp-lfp-nmc", "kind": "compare", "question": "Compare LFP and NMC lithium-ion battery chemistries on cycle life and energy density.", "expected_any": ["cycle"]}
+{"id": "cmp-http3", "kind": "compare", "question": "What are the main differences between HTTP/2 and HTTP/3?", "expected_any": ["QUIC"]}
+{"id": "cmp-python-go", "kind": "compare", "question": "Python vs Go for a high-concurrency network service: what are the key differences?", "expected_any": ["goroutine", "GIL"]}
+{"id": "exp-bloom", "kind": "explain", "question": "How does a Bloom filter work, and why can it give false positives?", "expected_any": ["false positive", "hash"]}
+{"id": "exp-sky", "kind": "explain", "question": "Why is the sky blue?", "expected_any": ["Rayleigh", "scatter"]}
+{"id": "exp-crispr", "kind": "explain", "question": "What is CRISPR-Cas9 and how does it edit genes?", "expected_any": ["Cas9", "guide RNA"]}
+{"id": "exp-mrna", "kind": "explain", "question": "How do mRNA vaccines work?", "expected_any": ["protein"]}
+{"id": "exp-seasons", "kind": "explain", "question": "What causes the seasons on Earth?", "expected_any": ["tilt"]}
+{"id": "how-venv", "kind": "howto", "question": "How do I create a Python virtual environment with venv?", "expected_any": ["python -m venv", "venv"]}
+{"id": "how-git-undo", "kind": "howto", "question": "How do I undo my last git commit but keep the changes?", "expected_any": ["reset --soft", "git reset"]}
+{"id": "how-compound", "kind": "howto", "question": "How do you calculate compound interest?", "expected_any": ["principal", "rate"]}
+{"id": "open-rag", "kind": "open", "question": "What are the main approaches to reducing hallucinations in retrieval-augmented generation?", "expected_any": []}
+{"id": "open-monolith", "kind": "open", "question": "What are the trade-offs of microservices versus a modular monolith?", "expected_any": []}

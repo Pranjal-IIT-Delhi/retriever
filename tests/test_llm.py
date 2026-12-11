@@ -1,114 +1,79 @@
-from unittest.mock import MagicMock, patch
+from types import SimpleNamespace
+
+import httpx
 import openai
 import pytest
-from pydantic import BaseModel
 
-from llm import CallTelemetry, get_client, llm_structured, llm_text, log_telemetry, telemetry
-
-
-class DummySchema(BaseModel):
-    name: str
-    value: int
+from retriever.context import BudgetExceeded
+from retriever.llm import OpenAICompatibleLLM, extract_json
+from retriever.models import QueryRewrite
 
 
-def test_call_telemetry():
-    t = CallTelemetry()
-    assert t.total_llm_calls == 0
-    t.record_call(100, 50)
-    assert t.total_llm_calls == 1
-    assert t.total_prompt_tokens == 100
-    assert t.total_completion_tokens == 50
+class FakeCompletions:
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.requests = []
+
+    async def create(self, **kwargs):
+        self.requests.append(kwargs)
+        reply = self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content=reply))],
+            usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5),
+        )
 
 
-def test_get_client():
-    client = get_client()
-    assert client is not None
+def make_llm(settings, replies):
+    completions = FakeCompletions(replies)
+    client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
+    return OpenAICompatibleLLM(settings, client=client), completions
 
 
-def test_llm_text_success():
-    mock_resp = MagicMock()
-    mock_resp.choices = [MagicMock()]
-    mock_resp.choices[0].message.content = "Text output from mock."
-    mock_resp.usage = MagicMock(prompt_tokens=15, completion_tokens=8)
-
-    mock_client = MagicMock()
-    mock_client.chat.completions.create.return_value = mock_resp
-
-    with patch("llm.get_client", return_value=mock_client):
-        result = llm_text("System", "User prompt", max_tokens=100)
-        assert result == "Text output from mock."
-        assert mock_client.chat.completions.create.called
+def bad_request():
+    request = httpx.Request("POST", "http://localhost/v1/chat/completions")
+    return openai.BadRequestError("response_format not supported", response=httpx.Response(400, request=request), body=None)
 
 
-def test_llm_structured_parse_success():
-    dummy = DummySchema(name="Test", value=42)
-    mock_resp = MagicMock()
-    mock_resp.choices = [MagicMock()]
-    mock_resp.choices[0].message.parsed = dummy
-    mock_resp.usage = MagicMock(prompt_tokens=25, completion_tokens=10)
-
-    mock_client = MagicMock()
-    mock_client.beta.chat.completions.parse.return_value = mock_resp
-
-    with patch("llm.get_client", return_value=mock_client):
-        res = llm_structured("Sys", "Prompt", DummySchema)
-        assert res.name == "Test"
-        assert res.value == 42
+def test_extract_json_strips_reasoning_and_fences():
+    assert extract_json('<think>{"no": 1}</think>\n```json\n{"a": 1}\n```') == '{"a": 1}'
+    with pytest.raises(ValueError):
+        extract_json("no json here")
 
 
-def test_llm_structured_json_fallback_success():
-    mock_client = MagicMock()
-    # beta parse throws exception
-    mock_client.beta.chat.completions.parse.side_effect = Exception("Beta parse unsupported")
-
-    mock_fallback_resp = MagicMock()
-    mock_fallback_resp.choices = [MagicMock()]
-    mock_fallback_resp.choices[0].message.content = '```json\n{"name": "Fallback", "value": 99}\n```'
-    mock_fallback_resp.usage = MagicMock(prompt_tokens=30, completion_tokens=15)
-    mock_client.chat.completions.create.return_value = mock_fallback_resp
-
-    with patch("llm.get_client", return_value=mock_client):
-        res = llm_structured("Sys", "Prompt", DummySchema)
-        assert res.name == "Fallback"
-        assert res.value == 99
+@pytest.mark.asyncio
+async def test_valid_reply_is_parsed_and_counted(ctx):
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": ["a", "b"]}'])
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert out.search_queries == ["a", "b"]
+    assert completions.requests[0]["response_format"]["type"] == "json_schema"
+    assert ctx.stats.llm_calls == 1 and ctx.stats.prompt_tokens == 10
 
 
-def test_log_telemetry_file_write():
-    with patch("builtins.open", create=True) as mock_open:
-        log_telemetry("sys", "user", "out", 10, 20, 0.5, "DummySchema")
-        assert mock_open.called
+@pytest.mark.asyncio
+async def test_invalid_reply_is_repaired_with_error_feedback(ctx):
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": "oops"}', '{"search_queries": ["fixed"]}'])
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert out.search_queries == ["fixed"]
+    assert "not valid" in completions.requests[1]["messages"][1]["content"]
 
 
-def test_llm_text_rate_limit_retry():
-    mock_client = MagicMock()
-    mock_resp = MagicMock()
-    mock_resp.choices = [MagicMock()]
-    mock_resp.choices[0].message.content = "Success after retry."
-    mock_resp.usage = MagicMock(prompt_tokens=10, completion_tokens=5)
-
-    # First attempt raises RateLimitError, second succeeds
-    rate_err = openai.RateLimitError("Rate limit exceeded. Please try again in 0.1s", response=MagicMock(status_code=429), body={})
-    mock_client.chat.completions.create.side_effect = [rate_err, mock_resp]
-
-    with patch("llm.get_client", return_value=mock_client), \
-         patch("time.sleep", return_value=None):
-        ans = llm_text("sys", "user", retries=2)
-        assert ans == "Success after retry."
+@pytest.mark.asyncio
+async def test_server_without_json_schema_switches_to_json_object(ctx):
+    llm, completions = make_llm(ctx.settings, [bad_request(), '{"search_queries": ["x"]}'])
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert out.search_queries == ["x"]
+    assert completions.requests[1]["response_format"] == {"type": "json_object"}
+    assert "JSON Schema" in completions.requests[1]["messages"][0]["content"]
+    assert llm.mode == "json_object"
 
 
-def test_llm_structured_bad_request_retry():
-    mock_client = MagicMock()
-    dummy = DummySchema(name="Recovered", value=100)
-    mock_resp = MagicMock()
-    mock_resp.choices = [MagicMock()]
-    mock_resp.choices[0].message.parsed = dummy
-    mock_resp.usage = MagicMock(prompt_tokens=15, completion_tokens=10)
-
-    bad_req_err = openai.BadRequestError("Failed to generate JSON", response=MagicMock(status_code=400), body={"failed_generation": "{ bad"})
-    # First attempt raises BadRequestError, second succeeds
-    mock_client.beta.chat.completions.parse.side_effect = [bad_req_err, mock_resp]
-
-    with patch("llm.get_client", return_value=mock_client):
-        res = llm_structured("sys", "user", DummySchema, retries=2)
-        assert res.name == "Recovered"
-        assert res.value == 100
+@pytest.mark.asyncio
+async def test_budget_is_enforced_and_reserve_kept_for_the_answer(ctx):
+    ctx.budget.max_llm_calls = 3  # 2 are reserved for writing the answer
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'] * 3)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    with pytest.raises(BudgetExceeded):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, reserved=True)
