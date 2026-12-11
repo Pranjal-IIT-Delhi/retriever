@@ -61,6 +61,12 @@ Each phase ends with a check that must pass before moving on.
 Done when: a baseline report exists for correctness, citation precision and recall, tokens per
 question and time per question.
 
+Status (2026-12-11): partly done. The 30-question Groq run (results under "Phase 1") is a first
+baseline for correctness (28/28), tokens (about 6,200), model calls (3.0) and time (about 40 s)
+per question. Still missing: tokens per stage, the token budget, the log summary script, the
+larger question set (SimpleQA and FRAMES samples, unanswerable questions, the test folder) and
+citation precision and recall, which need a judge model and about 100 human-labelled pairs.
+
 ### Phase 1: Stop wasting tokens (implemented; savings not yet measured)
 
 What was done:
@@ -168,9 +174,7 @@ more and could let a key word ("illegal") through, so it was not done.
 
 Still to do:
 - Measure the new call on Groq (tokens per question with `RETRIEVER_ANSWER_CHECK=llm`).
-- Step 3 of the chain: a local checker as an optional extra (HHEM-2.1-Open, LettuceDetect,
-  or MiniCheck, already wired) so most questions spend 0 tokens on checking. Compare them on
-  the saved answers. LettuceDetect also marks which words are unsupported.
+- A local checker is deferred (see "Ideas for later").
 - Comparisons have the lowest verified ratios (0.625 for cmp-sqlite-pg and cmp-python-go):
   read their call logs to see why quotes are not found.
 
@@ -244,6 +248,13 @@ to their source sentence.
 
 ## Ideas for later
 
+- **A local answer checker (deferred 2026-12-11, may be needed later).** An optional extra that
+  sits between the free words check and the model call, so most questions spend 0 tokens on
+  checking: HHEM-2.1-Open (Vectara, about 110M parameters, Apache-2.0, under 1.5 s on a desktop
+  CPU), LettuceDetect (MIT, 149M or 395M; also marks which words are unsupported, which would
+  allow highlighting instead of removing), or MiniCheck (already wired; 0.4B RoBERTa/DeBERTa,
+  or 770M Flan-T5). All need PyTorch, so it must stay an optional extra. Compare them on the
+  saved answers first. Revisit if the model call's token cost is too high in practice.
 - **A small model trained for this pipeline.** Fine-tune a small open model (about 1-4B
   parameters) on the pipeline's own steps (extract with exact quotes or sentence ids, say "not
   in the passages" when it is not, fill the JSON schemas), using outputs that passed
@@ -299,7 +310,7 @@ to their source sentence.
 
 - [x] v2: verified-quote pipeline, model-made plans, structured answers
 - [x] Zero-config install, depth presets, `web`, `setup`, `doctor`, CI
-- [ ] Phase 0: measure
+- [ ] Phase 0: measure (partial: 30-question baseline; per-stage tokens and citation precision missing)
 - [x] Phase 1: stop wasting tokens (measurement waits for Phase 0)
 - [x] Phase 1b: close the remaining ways to answer from memory (real-model run pending)
 - [ ] Phase 1c: live plan checklist (web and CLI)
