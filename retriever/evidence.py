@@ -1,0 +1,161 @@
+"""Turn fetched pages into a small set of the most relevant passages.
+
+1. Split every page into passages of roughly `PASSAGE_WORDS` words, along line and
+   sentence boundaries. Each passage remembers where it sits in its page.
+2. Rank all passages with BM25 (keyword relevance) and keep the best `BM25_CANDIDATES`.
+3. If sentence-transformers is installed, re-score those with a cross-encoder reranker.
+4. Keep the top `PASSAGES_PER_SUBQUESTION`, at most `MAX_PASSAGES_PER_SOURCE` from one page,
+   skipping near-duplicates.
+
+All of this runs locally and costs no model tokens: only the final passages are shown
+to the language model.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import re
+from functools import lru_cache
+
+from rapidfuzz import fuzz
+
+from .config import Settings
+from .models import Document, Passage
+
+logger = logging.getLogger("retriever.evidence")
+
+_LINE_RE = re.compile(r"[^\n]+")
+_SENTENCE_RE = re.compile(r"[^.!?\n]+(?:[.!?]+|$)")
+
+
+def _segments(text: str, max_words: int) -> list[tuple[int, int]]:
+    """(start, end) spans of lines, with over-long lines split into sentences."""
+    spans: list[tuple[int, int]] = []
+    for line in _LINE_RE.finditer(text):
+        if not line.group().strip():
+            continue
+        if len(line.group().split()) <= max_words:
+            spans.append((line.start(), line.end()))
+            continue
+        for sentence in _SENTENCE_RE.finditer(line.group()):
+            if sentence.group().strip():
+                spans.append((line.start() + sentence.start(), line.start() + sentence.end()))
+    return spans
+
+
+def split_passages(doc: Document, target_words: int) -> list[Passage]:
+    passages: list[Passage] = []
+    group: list[tuple[int, int]] = []
+    words = 0
+
+    def flush() -> None:
+        nonlocal group, words
+        if group:
+            start, end = group[0][0], group[-1][1]
+            body = doc.text[start:end].strip()
+            if len(body.split()) >= 8:
+                passages.append(Passage(url=doc.url, title=doc.title, text=body, start=start + _lstrip_len(doc.text[start:end])))
+        group, words = [], 0
+
+    for span in _segments(doc.text, max_words=target_words * 2):
+        n = len(doc.text[span[0] : span[1]].split())
+        if group and words + n > target_words * 1.5:
+            flush()
+        group.append(span)
+        words += n
+        if words >= target_words:
+            flush()
+    flush()
+    return passages
+
+
+def _lstrip_len(s: str) -> int:
+    return len(s) - len(s.lstrip())
+
+
+def bm25_rank(query: str, passages: list[Passage], k: int) -> list[Passage]:
+    if not passages:
+        return []
+    import bm25s
+
+    stemmer = _stemmer()
+    corpus = bm25s.tokenize([p.text for p in passages], stopwords="en", stemmer=stemmer, show_progress=False)
+    retriever = bm25s.BM25()
+    retriever.index(corpus, show_progress=False)
+    query_tokens = bm25s.tokenize([query], stopwords="en", stemmer=stemmer, show_progress=False)
+    k = min(k, len(passages))
+    try:
+        indices, scores = retriever.retrieve(query_tokens, k=k, show_progress=False)
+    except Exception as exc:  # e.g. a query made only of stopwords
+        logger.info("bm25 retrieval failed (%s); keeping page order", exc)
+        return passages[:k]
+    ranked = []
+    for idx, score in zip(indices[0], scores[0]):
+        passage = passages[int(idx)].model_copy()
+        passage.score = float(score)
+        ranked.append(passage)
+    return ranked
+
+
+@lru_cache(maxsize=1)
+def _stemmer():
+    try:
+        import Stemmer
+
+        return Stemmer.Stemmer("english")
+    except ImportError:
+        return None
+
+
+@lru_cache(maxsize=2)
+def _cross_encoder(model_name: str):
+    try:
+        from sentence_transformers import CrossEncoder
+    except ImportError:
+        return None
+    try:
+        return CrossEncoder(model_name)
+    except Exception as exc:  # model download blocked, no disk, ...
+        logger.warning("reranker %s unavailable (%s); using BM25 order", model_name, exc)
+        return None
+
+
+async def rerank(query: str, passages: list[Passage], settings: Settings) -> list[Passage]:
+    if settings.rerank == "off" or len(passages) < 2:
+        return passages
+    model = await asyncio.to_thread(_cross_encoder, settings.rerank_model)
+    if model is None:
+        return passages
+    scores = await asyncio.to_thread(model.predict, [(query, p.text) for p in passages])
+    rescored = []
+    for passage, score in zip(passages, scores):
+        p = passage.model_copy()
+        p.score = float(score)
+        rescored.append(p)
+    return sorted(rescored, key=lambda p: p.score, reverse=True)
+
+
+def diversify(passages: list[Passage], limit: int, per_source: int) -> list[Passage]:
+    chosen: list[Passage] = []
+    per_url: dict[str, int] = {}
+    for p in passages:
+        if per_url.get(p.url, 0) >= per_source:
+            continue
+        if any(fuzz.token_set_ratio(p.text, c.text) >= 92 for c in chosen):
+            continue
+        chosen.append(p)
+        per_url[p.url] = per_url.get(p.url, 0) + 1
+        if len(chosen) >= limit:
+            break
+    return chosen
+
+
+async def select_passages(query: str, docs: list[Document], settings: Settings) -> list[Passage]:
+    passages = [p for doc in docs for p in split_passages(doc, settings.passage_words)]
+    candidates = await asyncio.to_thread(bm25_rank, query, passages, settings.bm25_candidates)
+    ranked = await rerank(query, candidates, settings)
+    selected = diversify(ranked, settings.passages_per_subquestion, settings.max_passages_per_source)
+    for i, p in enumerate(selected, 1):
+        p.id = f"P{i}"
+    return selected

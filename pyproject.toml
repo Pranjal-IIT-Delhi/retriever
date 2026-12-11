@@ -1,32 +1,68 @@
 [project]
 name = "retriever"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "A research agent where every sentence links to a verified, highlighted quote from its source. Runs on small local models."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Pranjal Choubay" }]
 requires-python = ">=3.12"
+keywords = ["research-agent", "deep-research", "rag", "citations", "fact-checking", "llm", "local-llm"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
+    "bm25s>=0.3.17",
     "ddgs>=9.16.1",
     "httpx>=0.28.1",
     "openai>=3.48.0",
     "pydantic>=2.14.3",
     "pydantic-settings>=2.16.2",
-    "python-dotenv>=1.2.4",
+    "pypdfium2>=5.15.2",
+    "pystemmer>=3.2.1",
+    "rapidfuzz>=3.14.7",
     "rich>=15.0.0",
     "trafilatura>=2.3.1",
 ]
 
+[project.optional-dependencies]
+# Cross-encoder reranking of passages (downloads a ~90 MB model on first use).
+rerank = ["sentence-transformers>=6.3.0"]
+# MiniCheck: checks that each quote actually supports its claim (downloads a model on first use).
+verify = ["minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"]
+# Readability scores in the evaluation script.
+evals = ["textstat>=0.7.13"]
+
+[project.scripts]
+retriever = "retriever.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["retriever"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
+    "respx>=0.23.1",
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
 testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.coverage.run]
-omit = [
-    "main.py",
-    "tests/*",
-]
+source = ["retriever"]
+
+[tool.ruff]
+line-length = 120
