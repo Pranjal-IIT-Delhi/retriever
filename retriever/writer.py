@@ -17,6 +17,7 @@ from .reviewer import facts_listing
 
 logger = logging.getLogger("retriever.writer")
 
+NO_DIRECT_ANSWER = "The verified facts below do not give a direct answer."
 DEFAULT_ORDER = ["key_points", "numbers", "table", "steps", "tradeoffs", "example", "caveats", "details", "glossary"]
 LIMITS = {"key_points": 5, "numbers": 6, "steps": 8, "caveats": 4, "details": 6, "glossary": 6, "pros": 5, "cons": 5, "rows": 12}
 
@@ -90,6 +91,8 @@ def sanitize(draft: AnswerDraft, valid: set[str]) -> AnswerDraft:
         draft.example.claims = _ids(draft.example.claims, valid)
         if not draft.example.claims:
             draft.example = None
+    for g in draft.glossary:
+        g.claims = _ids(g.claims, valid)
     draft.glossary = [g for g in draft.glossary if g.term.strip() and g.definition.strip()][: LIMITS["glossary"]]
 
     draft.tldr.claims = _ids(draft.tldr.claims, valid)
@@ -98,6 +101,8 @@ def sanitize(draft: AnswerDraft, valid: set[str]) -> AnswerDraft:
         if replacement:
             logger.info("tldr cited no verified fact; using the first cited point instead")
             draft.tldr = replacement
+        else:  # never show the model's own uncited text as the answer
+            draft.tldr = Cited(text=NO_DIRECT_ANSWER, claims=[])
 
     present = {name for name in DEFAULT_ORDER if _has(draft, name)}
     order = [name for name in dict.fromkeys(draft.sections) if name in present]

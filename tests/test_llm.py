@@ -88,7 +88,7 @@ async def test_server_without_json_schema_switches_to_json_object(ctx):
 
 @pytest.mark.asyncio
 async def test_budget_is_enforced_and_reserve_kept_for_the_answer(ctx):
-    ctx.budget.max_llm_calls = 3  # 2 are reserved for writing the answer
+    ctx.budget.max_llm_calls = 4  # 3 are reserved for writing and checking the answer
     llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'] * 3)
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
     with pytest.raises(BudgetExceeded):

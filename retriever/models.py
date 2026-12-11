@@ -148,6 +148,9 @@ class Tradeoffs(ModelReply):
 class Term(ModelReply):
     term: str
     definition: str
+    claims: list[str] = Field(
+        default_factory=list, description="Ids of facts that define the term; empty if the definition is general knowledge"
+    )
 
 
 class AnswerDraft(ModelReply):
@@ -252,6 +255,9 @@ class RunStats(BaseModel):
     claims_unsupported: int = 0
     claims_merged: int = Field(default=0, description="Repeated facts merged into an earlier one as extra sources")
     review_rounds: int = 0
+    statements_checked: int = Field(default=0, description="Answer statements checked against their cited quotes")
+    statements_removed: int = Field(default=0, description="Answer statements removed: not supported by their quotes")
+    answer_check: str = Field(default="", description="Which answer checks ran, e.g. 'numbers and llm'")
     seconds: float = 0.0
 
 

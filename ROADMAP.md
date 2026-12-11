@@ -121,13 +121,43 @@ question; Phase 0 replaces this with measured numbers):
 Done when: at least 30% fewer tokens per question, with correctness and citation precision no
 worse than the baseline.
 
-### Phase 1b: Close the remaining ways the model can answer from memory
+### Phase 1b: Close the remaining ways the model can answer from memory (implemented; real-model run pending)
 
-- The writer's sentences are not yet checked against the facts they cite: a sentence can cite a
-  real fact while adding words the fact does not support. Check each answer item against its
-  cited claims (MiniCheck, or one batched light model call), and drop or flag what fails.
-- The claim-versus-quote support check is off unless MiniCheck is installed. Decide whether the
-  batched `llm` check should be the default, once Phase 0 shows its token cost.
+Before this, code checked that each answer item cited a verified fact, but not that the item
+said only what the fact says. The writer could cite a real quote and add a date, a figure or a
+cause from memory, and the citation number made it look checked.
+
+What was done (`retriever/grounding.py`):
+
+- Every answer statement (direct answer, key points, numbers, table rows, steps, trade-offs,
+  example, caveats, details, cited glossary entries) is checked against the **quotes** of the
+  facts it cites, the same text the reader sees in the evidence list.
+- Numbers check, free and always on: every number must appear in the cited quotes or the
+  question. Rounded forms count (8,849 for 8,848.86), years must match exactly, fractions are
+  read ("23 1/2"), counts up to 10 are left to the model check.
+- Meaning check (`RETRIEVER_ANSWER_CHECK`): one batched light model call (`llm`, about
+  1,500-2,500 tokens) or MiniCheck. Default `auto`: MiniCheck if installed, else `llm`, except
+  numbers only at quick depth (quick is the cheap mode).
+- What fails is removed; the stats line says how many statements were checked and removed. If
+  the direct answer fails, the first statement that passed replaces it; if none passed, a fixed
+  sentence says the facts give no direct answer (the model's uncited text is never shown).
+- The same free numbers check runs on extracted claims (a number in a claim must be in its
+  quote), whatever `RETRIEVER_SUPPORT_CHECK` says.
+- Glossary entries may cite facts; uncited ones are kept but marked "general definition, not
+  from the sources".
+- One model call more is reserved for the end of the run (3 instead of 2).
+
+Tried on the 30 saved answers from the 2026-12-11 Groq run: the numbers check flags 6 of 198
+statements. 5 are real additions from memory (wavelengths of blue and red light, 3,000-5,000
+battery cycles "not specified in the sources", a survey year, a computed range); 1 is a
+worked example ("6% -> 0.06"). Worked examples with numbers the sources do not give will be
+removed: strict on purpose, since their arithmetic is the model's own and unchecked.
+
+Still to do:
+- Run the evals with `RETRIEVER_ANSWER_CHECK=llm` to measure its token cost and how many
+  statements it removes, then confirm the quick-depth default.
+- Comparisons have the lowest verified ratios (0.625 for cmp-sqlite-pg and cmp-python-go):
+  read their call logs to see why quotes are not found.
 
 ### Phase 1c: Live plan checklist
 
@@ -256,7 +286,7 @@ to their source sentence.
 - [x] Zero-config install, depth presets, `web`, `setup`, `doctor`, CI
 - [ ] Phase 0: measure
 - [x] Phase 1: stop wasting tokens (measurement waits for Phase 0)
-- [ ] Phase 1b: close the remaining ways to answer from memory
+- [x] Phase 1b: close the remaining ways to answer from memory (real-model run pending)
 - [ ] Phase 1c: live plan checklist (web and CLI)
 - [ ] Phase 2: local folders
 - [ ] Phase 3: fallback model

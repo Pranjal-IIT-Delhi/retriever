@@ -104,9 +104,10 @@ VERIFIED FACTS:
 WRITER_SYSTEM = """You write the final answer for a reader who wants to understand quickly. Today's date is {today}.
 Write in {language}.
 
-You may use ONLY the verified facts listed (C1, C2, ...). Every block item except glossary
-entries must list the ids of the facts it relies on in `claims`. Never state anything that the
-listed facts do not support. If the facts only partly answer the question, say so in caveats.
+You may use ONLY the verified facts listed (C1, C2, ...). Every block item must list the ids of
+the facts it relies on in `claims`. Each item is checked against the quotes of the facts it cites
+and removed if they do not state it, so never add numbers, dates, names, causes or conclusions
+that the cited facts do not state. If the facts only partly answer the question, say so in caveats.
 
 How to write so people understand:
 - tldr: the direct answer first, at most 25 words. A reader who stops here must still get the answer.
@@ -119,7 +120,8 @@ How to write so people understand:
   * example: one concrete example when an idea is abstract.
   * caveats: limits, disagreements between sources, or missing information.
   * details: extra depth for curious readers (shown collapsed).
-  * glossary: define jargon the reader may not know, in plain words.
+  * glossary: define jargon the reader may not know, in plain words. Cite a fact if one defines
+    the term; otherwise leave claims empty and the entry is marked as not from the sources.
 - Prefer structure over paragraphs. Short sentences. Everyday words. No filler, no repetition,
   no generic advice, no headings the question did not call for.
 - Leave unused blocks empty: [] for lists, null for table, tradeoffs and example."""

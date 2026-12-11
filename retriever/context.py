@@ -32,7 +32,7 @@ class BudgetExceeded(RuntimeError):
 @dataclass
 class Budget:
     max_llm_calls: int
-    reserved_for_answer: int = 2
+    reserved_for_answer: int = 3  # writing (with one retry) and checking the answer
     llm_calls: int = 0
 
     def charge(self, *, reserved: bool = False) -> None:

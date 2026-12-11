@@ -160,6 +160,12 @@ class Settings(BaseSettings):
     support_check: Literal["auto", "minicheck", "llm", "off"] = "auto"
     minicheck_model: str = "flan-t5-large"
     support_threshold: float = Field(default=0.5, ge=0, le=1)
+    answer_check: Literal["auto", "llm", "minicheck", "numbers", "off"] = Field(
+        default="auto",
+        description="Check each answer statement against its cited quotes. numbers: free check that every "
+        "number is in the quotes; llm: also one batched model call; minicheck: also MiniCheck; auto: minicheck "
+        "if installed, else llm, except numbers only at quick depth",
+    )
 
     @model_validator(mode="after")
     def _apply_depth(self) -> Settings:

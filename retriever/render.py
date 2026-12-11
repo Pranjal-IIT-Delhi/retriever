@@ -16,6 +16,8 @@ from urllib.parse import quote as urlquote
 from .models import AnswerDraft, Finding, RunStats, SourceRef, VerifiedClaim
 
 FRAGMENT_MAX_WORDS = 8
+NOT_FROM_SOURCES = "general definition, not from the sources"
+NOT_FROM_SOURCES_MD = f"_({NOT_FROM_SOURCES})_"
 
 
 def _encode(text: str) -> str:
@@ -80,7 +82,7 @@ def render_markdown(
 
     cite = _Citations(claims, collapsible)
     out: list[str] = [f"# {draft.title.strip() or question}", ""]
-    tldr_marks = cite.marks(draft.tldr.claims) if draft.tldr.claims else " _(summary; not tied to a single source)_"
+    tldr_marks = cite.marks(draft.tldr.claims)
     out += [f"> **{draft.tldr.text.strip()}**{tldr_marks}", ""]
 
     for name in draft.sections:
@@ -168,7 +170,10 @@ def _details(d: AnswerDraft, cite: _Citations) -> list[str]:
 
 
 def _glossary(d: AnswerDraft, cite: _Citations) -> list[str]:
-    body = [f"- **{g.term.strip()}**: {g.definition.strip()}" for g in d.glossary]
+    body = [
+        f"- **{g.term.strip()}**: {g.definition.strip()}{cite.marks(g.claims) or ' ' + NOT_FROM_SOURCES_MD}"
+        for g in d.glossary
+    ]
     return _collapsible("Terms used", body, cite.collapsible)
 
 
@@ -189,9 +194,15 @@ def _stats_text(stats: RunStats) -> str:
     extracted = stats.claims_extracted
     dropped = stats.claims_quote_not_found + stats.claims_unsupported
     merged = f", {stats.claims_merged} repeats merged" if stats.claims_merged else ""
+    checked = ""
+    if stats.statements_checked:
+        checked = (
+            f" \u00b7 {stats.statements_checked} answer statements checked ({stats.answer_check}),"
+            f" {stats.statements_removed} removed"
+        )
     return (
         f"{stats.claims_verified} facts verified against their sources"
-        f" ({dropped} of {extracted} extracted claims dropped{merged}) \u00b7 {stats.searches} searches"
+        f" ({dropped} of {extracted} extracted claims dropped{merged}){checked} \u00b7 {stats.searches} searches"
         f" \u00b7 {stats.pages_fetched} pages read \u00b7 {stats.llm_calls} model calls"
         f" \u00b7 {stats.prompt_tokens + stats.completion_tokens:,} tokens \u00b7 {stats.seconds:.0f}s"
     )
@@ -307,7 +318,11 @@ def render_html(
             items = "".join(f"<li>{_e(d.text)}{cite.marks(d.claims)}</li>" for d in draft.details)
             out.append(f"<details><summary>More detail</summary><ul>{items}</ul></details>")
         elif name == "glossary":
-            items = "".join(f"<dt>{_e(g.term)}</dt><dd>{_e(g.definition)}</dd>" for g in draft.glossary)
+            items = "".join(
+                f"<dt>{_e(g.term)}</dt><dd>{_e(g.definition)}"
+                f"{cite.marks(g.claims) or f' <span class=unchecked>{NOT_FROM_SOURCES}</span>'}</dd>"
+                for g in draft.glossary
+            )
             out.append(f"<details><summary>Terms used</summary><dl>{items}</dl></details>")
 
     evidence = []

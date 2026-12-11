@@ -90,6 +90,7 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | `extraction_citations` | `quote` | `quote`: the model copies the exact words, and code finds them on the page. `sentence`: the model cites numbered sentences and code builds the quote, which spends fewer output tokens; pair it with a support check, since the copying step no longer forces the model to read closely |
 | `quote_match_threshold` | 90 | How closely a quote must match the page (50-100) |
 | `min_quote_words` | 4 | Shorter quotes are rejected |
-| `support_check` | `auto` | `minicheck`, `llm`, `off`, or `auto` (MiniCheck if the `verify` extra is installed, else off) |
+| `support_check` | `auto` | Checks each extracted claim against its quote: `minicheck`, `llm`, `off`, or `auto` (MiniCheck if the `verify` extra is installed, else off). Whatever the setting, a claim with a number that is not in its quote is dropped |
+| `answer_check` | `auto` | Checks each statement of the written answer against the quotes it cites, and removes what they do not state. `numbers`: free check that every number is in the quotes; `llm`: also one batched model call (about 1,500-2,500 tokens); `minicheck`: also MiniCheck; `off`. `auto`: MiniCheck if installed, else `llm`, except `numbers` only at quick depth |
 | `minicheck_model` | `flan-t5-large` | |
 | `support_threshold` | 0.5 | Minimum support score |

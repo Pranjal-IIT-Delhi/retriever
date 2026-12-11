@@ -6,7 +6,8 @@ Two checks:
    (fuzzy match, default >= 90/100 after normalising case, whitespace, quotes and dashes).
    The exact matching span of the *source* is kept, not the model's copy, so the
    highlight link points at real page text.
-2. **The quote supports the claim** (optional). With `RETRIEVER_SUPPORT_CHECK=minicheck` the
+2. **The quote supports the claim.** Every number in the claim must appear in the quote (free,
+   always on). Optionally, with `RETRIEVER_SUPPORT_CHECK=minicheck` the
    MiniCheck fact-checking model scores whether the passage entails the claim; with
    `RETRIEVER_SUPPORT_CHECK=llm` the language model judges it in one batched call.
 
@@ -225,8 +226,24 @@ For each item, answer supported=true only if the excerpt itself states the claim
 A claim that adds numbers, dates, names or conclusions not present in the excerpt is NOT supported."""
 
 
+def _numbers_in_quote(ctx: RunContext, pairs: list[tuple[VerifiedClaim, str]]) -> list[tuple[VerifiedClaim, str]]:
+    """Free check, always on: every number in a claim must be in its quote (or the page title)."""
+    from .grounding import unsupported_numbers
+
+    kept = []
+    for claim, context in pairs:
+        extra = unsupported_numbers(claim.claim, [claim.quote, claim.title])
+        if extra:
+            logger.info("dropping claim %r: numbers %s are not in its quote", claim.claim, extra)
+            ctx.stats.claims_unsupported += 1
+        else:
+            kept.append((claim, context))
+    return kept
+
+
 async def check_support(ctx: RunContext, llm, pairs: list[tuple[VerifiedClaim, str]]) -> list[VerifiedClaim]:
     """Drop claims whose source does not support them. Returns the surviving claims."""
+    pairs = _numbers_in_quote(ctx, pairs)
     mode = ctx.settings.support_check
     if mode == "auto":
         mode = "minicheck" if minicheck_installed() else "off"

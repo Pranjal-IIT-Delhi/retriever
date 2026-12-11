@@ -17,6 +17,7 @@ from .context import BudgetExceeded, EventHandler, RunContext
 from .endpoint import Endpoint, resolve_endpoint
 from .executor import Tools, WebTools, run_questions
 from .fetch import close_browser
+from .grounding import check_answer
 from .llm import OpenAICompatibleLLM
 from .models import Plan, Report
 from .planner import make_plan
@@ -71,6 +72,9 @@ class ResearchPipeline:
                     logger.warning("writing failed: %s", exc)
                     ctx.emit("error", f"could not write the answer: {exc}")
                     draft = None
+                if draft is not None:
+                    ctx.emit("stage", "Checking the answer against its sources")
+                    draft = await check_answer(ctx, self.llm, draft)
             finally:
                 await close_browser(ctx)
 

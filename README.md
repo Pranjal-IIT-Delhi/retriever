@@ -17,7 +17,8 @@ Most research agents cite a page and hope the page says what the model wrote. re
 1. **The model must quote.** For every fact it extracts, the model copies the exact words from the source.
 2. **The quote is checked.** Code finds that quote in the downloaded page (fuzzy match ≥ 90/100). No match, no claim.
 3. **Optionally, support is checked.** With the `verify` extra, [MiniCheck](https://github.com/Liyan06/MiniCheck) checks that the quote actually *supports* the claim, not just that it exists.
-4. **Citations point at the quote.** Links use [text fragments](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments) (`#:~:text=`) so the browser highlights the sentence. PDF citations open the right page.
+4. **The answer is checked against its quotes.** Each sentence of the written answer is compared with the quotes it cites; one that adds a number, date or conclusion the quotes do not state is removed, and the answer says how many were removed.
+5. **Citations point at the quote.** Links use [text fragments](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments) (`#:~:text=`) so the browser highlights the sentence. PDF citations open the right page.
 
 It also answers in a format built for understanding:
 
@@ -157,6 +158,7 @@ retriever/
   executor.py   runs sub-questions in parallel; extract → verify
   reviewer.py   decides whether to stop or research follow-ups
   writer.py     answer blocks; code drops anything not backed by a verified fact
+  grounding.py  checks each answer sentence against the quotes it cites
   render.py     Markdown and HTML with highlight links
   pipeline.py   the run, end to end
   cli.py        command line
