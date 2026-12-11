@@ -177,3 +177,15 @@ async def test_runs_do_not_share_state(settings):
     second = await pipeline.run("Alpha vs Beta?")
     assert first.stats.llm_calls == second.stats.llm_calls
     assert [c.id for c in second.claims] == ["C1", "C2", "C3"]
+
+
+def test_cli_treats_command_words_inside_questions_as_questions(monkeypatch):
+    from retriever import cli
+
+    seen = []
+    monkeypatch.setattr(cli, "_command", lambda name, argv: seen.append(("cmd", name)))
+    monkeypatch.setattr(cli, "_ask", lambda argv: seen.append(("ask", argv)))
+    cli.main(["doctor"])
+    cli.main(["web", "--port", "9000"])
+    cli.main(["setup", "a", "vpn", "on", "linux?"])
+    assert seen == [("cmd", "doctor"), ("cmd", "web"), ("ask", ["setup", "a", "vpn", "on", "linux?"])]

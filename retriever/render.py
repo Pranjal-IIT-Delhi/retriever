@@ -9,6 +9,7 @@ An item backed by a single website is marked "(1 source)".
 
 from __future__ import annotations
 
+import html
 from urllib.parse import quote as urlquote
 
 from .models import AnswerDraft, Finding, RunStats, VerifiedClaim
@@ -173,15 +174,19 @@ _SECTION_RENDERERS = {
 }
 
 
-def _stats_line(stats: RunStats) -> str:
+def _stats_text(stats: RunStats) -> str:
     extracted = stats.claims_extracted
     dropped = stats.claims_quote_not_found + stats.claims_unsupported
     return (
-        f"<sub>{stats.claims_verified} facts verified against their sources"
-        f" ({dropped} of {extracted} extracted claims dropped) · {stats.searches} searches"
-        f" · {stats.pages_fetched} pages read · {stats.llm_calls} model calls"
-        f" · {stats.prompt_tokens + stats.completion_tokens:,} tokens · {stats.seconds:.0f}s</sub>"
+        f"{stats.claims_verified} facts verified against their sources"
+        f" ({dropped} of {extracted} extracted claims dropped) \u00b7 {stats.searches} searches"
+        f" \u00b7 {stats.pages_fetched} pages read \u00b7 {stats.llm_calls} model calls"
+        f" \u00b7 {stats.prompt_tokens + stats.completion_tokens:,} tokens \u00b7 {stats.seconds:.0f}s"
     )
+
+
+def _stats_line(stats: RunStats) -> str:
+    return f"<sub>{_stats_text(stats)}</sub>"
 
 
 def _render_no_answer(question: str, findings: list[Finding], stats: RunStats) -> str:
@@ -198,3 +203,113 @@ def _render_no_answer(question: str, findings: list[Finding], stats: RunStats) -
         lines.append(f"- {f.question} — {f.status.replace('_', ' ')} (searched: {queries})")
     lines += ["", _stats_line(stats)]
     return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------------------
+# HTML (used by the local web interface). Built from the answer blocks directly;
+# every piece of text is escaped.
+# ---------------------------------------------------------------------------
+
+
+class _HtmlCitations(_Citations):
+    def marks(self, ids: list[str]) -> str:
+        ids = [c for c in ids if c in self.claims]
+        if not ids:
+            return ""
+        links = "".join(
+            f'<a class="cite" href="{html.escape(fragment_url(self.claims[c]))}" target="_blank" rel="noopener noreferrer"'
+            f' title="{html.escape(self.claims[c].domain)}: {html.escape(self.claims[c].quote[:160])}">{self.number(c)}</a>'
+            for c in ids
+        )
+        single = len({self.claims[c].domain for c in ids}) == 1
+        return f'<span class="cites">{links}</span>' + ('<span class="single">1 source</span>' if single else "")
+
+
+def _e(text: str) -> str:
+    return html.escape(" ".join(text.split()))
+
+
+def render_html(
+    question: str,
+    draft: AnswerDraft | None,
+    claims: dict[str, VerifiedClaim],
+    findings: list[Finding],
+    stats: RunStats,
+) -> str:
+    if draft is None:
+        tried = "".join(
+            f"<li>{_e(f.question)} <span class=muted>({_e(f.status.replace('_', ' '))}; searched: "
+            f"{_e('; '.join(f.queries) or 'nothing')})</span></li>"
+            for f in findings
+        )
+        return (
+            f"<h1>{_e(question)}</h1><p class=tldr><strong>No verified answer.</strong> None of the pages read "
+            f"contained a quote that could be checked against this question.</p><h2>What was tried</h2><ul>{tried}</ul>"
+            f"<p class=stats>{_e(_stats_text(stats))}</p>"
+        )
+
+    cite = _HtmlCitations(claims)
+    out = [f"<h1>{_e(draft.title or question)}</h1>"]
+    tldr_marks = cite.marks(draft.tldr.claims) if draft.tldr.claims else ""
+    out.append(f"<p class=tldr><strong>{_e(draft.tldr.text)}</strong>{tldr_marks}</p>")
+
+    for name in draft.sections:
+        if name == "key_points":
+            items = "".join(
+                f"<li>{'<strong>' + _e(k.term) + '</strong>: ' if k.term.strip() else ''}{_e(k.text)}{cite.marks(k.claims)}</li>"
+                for k in draft.key_points
+            )
+            out.append(f"<h2>Key points</h2><ul>{items}</ul>")
+        elif name == "numbers":
+            rows = "".join(
+                f"<tr><td>{_e(n.label)}</td><td><strong>{_e(n.value)}</strong> {_e(n.unit)}</td>"
+                f"<td>{_e(n.as_of) or '&mdash;'}</td><td>{cite.marks(n.claims)}</td></tr>"
+                for n in draft.numbers
+            )
+            out.append(f"<h2>In numbers</h2><table><tr><th></th><th>Value</th><th>As of</th><th>Source</th></tr>{rows}</table>")
+        elif name == "table" and draft.table:
+            t = draft.table
+            head = "".join(f"<th>{_e(c)}</th>" for c in t.columns) + "<th>Source</th>"
+            rows = "".join(
+                "<tr>" + "".join(f"<td>{_e(c)}</td>" for c in r.cells) + f"<td>{cite.marks(r.claims)}</td></tr>" for r in t.rows
+            )
+            out.append(f"<h2>{_e(t.title or 'Comparison')}</h2><table><tr>{head}</tr>{rows}</table>")
+        elif name == "steps":
+            items = "".join(f"<li>{_e(s.text)}{cite.marks(s.claims)}</li>" for s in draft.steps)
+            out.append(f"<h2>Steps</h2><ol>{items}</ol>")
+        elif name == "tradeoffs" and draft.tradeoffs:
+            pros = "".join(f"<li>{_e(p.text)}{cite.marks(p.claims)}</li>" for p in draft.tradeoffs.pros)
+            cons = "".join(f"<li>{_e(c.text)}{cite.marks(c.claims)}</li>" for c in draft.tradeoffs.cons)
+            out.append(
+                "<h2>Trade-offs</h2><div class=tradeoffs>"
+                + (f"<div><h3>For</h3><ul class=pros>{pros}</ul></div>" if pros else "")
+                + (f"<div><h3>Against</h3><ul class=cons>{cons}</ul></div>" if cons else "")
+                + "</div>"
+            )
+        elif name == "example" and draft.example:
+            out.append(f"<h2>Example</h2><p>{_e(draft.example.text)}{cite.marks(draft.example.claims)}</p>")
+        elif name == "caveats":
+            items = "".join(f"<li>{_e(c.text)}{cite.marks(c.claims)}</li>" for c in draft.caveats)
+            out.append(f"<h2>Keep in mind</h2><ul>{items}</ul>")
+        elif name == "details":
+            items = "".join(f"<li>{_e(d.text)}{cite.marks(d.claims)}</li>" for d in draft.details)
+            out.append(f"<details><summary>More detail</summary><ul>{items}</ul></details>")
+        elif name == "glossary":
+            items = "".join(f"<dt>{_e(g.term)}</dt><dd>{_e(g.definition)}</dd>" for g in draft.glossary)
+            out.append(f"<details><summary>Terms used</summary><dl>{items}</dl></details>")
+
+    evidence = []
+    for n, cid in enumerate(cite.order, 1):
+        c = claims[cid]
+        where = f", p. {c.page}" if c.page else ""
+        evidence.append(
+            f'<li value="{n}"><q>{_e(c.quote)}</q> &mdash; <a href="{html.escape(fragment_url(c))}" target="_blank" '
+            f'rel="noopener noreferrer">{_e(c.title or c.domain)}</a> <span class=muted>({_e(c.domain)}{where})</span></li>'
+        )
+    domains = {claims[c].domain for c in cite.order}
+    out.append(
+        f"<details><summary>Evidence: {len(cite.order)} quotes from {len(domains)} sites</summary>"
+        f"<ol class=evidence>{''.join(evidence)}</ol></details>"
+    )
+    out.append(f"<p class=stats>{_e(_stats_text(stats))}</p>")
+    return "\n".join(out)

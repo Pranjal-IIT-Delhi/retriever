@@ -64,3 +64,29 @@ def test_terminal_mode_has_no_html():
     md = render_markdown("q", d, {"C1": claim("C1", "quote text here")}, [], RunStats(), collapsible=False)
     assert "<details>" not in md
     assert "## More detail" in md
+
+
+def test_html_escapes_everything_and_links_citations():
+    from retriever.render import render_html
+
+    claims = {"C1": claim("C1", 'quote with <b>tags</b> & "marks"')}
+    d = AnswerDraft.model_validate({
+        "title": "<script>alert(1)</script>",
+        "tldr": {"text": "Use <img src=x onerror=alert(1)>.", "claims": ["C1"]},
+        "sections": ["key_points"],
+        "key_points": [{"term": "A&B", "text": "Detail.", "claims": ["C1", "C9"]}],
+    })
+    page = render_html("q", d, claims, [], RunStats(claims_verified=1))
+    assert "<script>" not in page and "<img" not in page and "<b>tags" not in page
+    assert "&lt;script&gt;" in page and "A&amp;B" in page
+    assert page.count('class="cite" href="https://example.org/page#:~:text=') == 2
+    assert 'rel="noopener noreferrer"' in page
+    assert "Evidence: 1 quotes from 1 sites" in page
+
+
+def test_html_no_answer_page():
+    from retriever.render import render_html
+
+    f = Finding(subquestion_id="S1", question="<What>", queries=["q1"], status="no_pages")
+    page = render_html("<What>", None, {}, [f], RunStats())
+    assert "No verified answer" in page and "&lt;What&gt;" in page and "q1" in page

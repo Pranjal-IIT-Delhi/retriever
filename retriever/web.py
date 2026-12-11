@@ -1,0 +1,175 @@
+"""A small local web interface: `retriever web`.
+
+Uses only the Python standard library. The server listens on 127.0.0.1, checks the Host
+header (so other websites cannot reach it through DNS tricks) and requires a random token
+that is embedded in the page it serves, so only that page can start research.
+Progress is streamed with server-sent events; the answer is rendered server-side.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import secrets
+import threading
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
+
+from .config import load_settings
+from .endpoint import NoModelServer
+from .pipeline import ResearchPipeline
+from .render import render_html
+
+PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>retriever</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1d1d1f;--muted:#6b6b70;--line:#e3e3e0;--accent:#2457d6;--card:#fff;--tag:#f0f0ee}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececee;--muted:#9a9aa2;--line:#2c2c31;--accent:#7aa2ff;--card:#1c1c20;--tag:#26262b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:32px 20px 80px}
+form{display:flex;gap:8px;margin-bottom:8px}input[type=text]{flex:1;padding:12px 14px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+select,button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+button{background:var(--accent);border-color:var(--accent);color:#fff;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+.brand{font-weight:600;font-size:18px;margin-bottom:16px}.brand span{color:var(--muted);font-weight:400}
+#progress{color:var(--muted);font-size:14px;margin:12px 0;white-space:pre-line}
+#answer h1{font-size:26px;line-height:1.25;margin:24px 0 12px}#answer h2{font-size:18px;margin:28px 0 8px}#answer h3{font-size:15px;margin:8px 0}
+.tldr{font-size:19px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
+ul,ol{padding-left:22px}li{margin:6px 0}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.cites{white-space:nowrap}.cite{display:inline-block;min-width:20px;margin-left:3px;padding:0 5px;font-size:12px;line-height:18px;text-align:center;border-radius:9px;background:var(--tag);color:var(--accent);text-decoration:none;vertical-align:1px}
+.cite:hover{background:var(--accent);color:#fff}.single{margin-left:6px;font-size:12px;color:var(--muted)}
+.tradeoffs{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:600px){.tradeoffs{grid-template-columns:1fr}}
+details{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card)}summary{cursor:pointer;font-weight:600}
+.evidence q{font-style:italic}.muted,.stats{color:var(--muted)}.stats{font-size:13px;margin-top:24px}
+.tools{display:flex;gap:8px;margin-top:16px}.tools button{background:var(--card);color:var(--fg);border-color:var(--line);font-size:14px;padding:6px 12px}
+.error{color:#c2412d}
+</style></head><body><main>
+<div class="brand">retriever <span>&middot; answers backed by verified quotes</span></div>
+<form id="f"><input type="text" id="q" placeholder="Ask a question" autofocus required>
+<select id="depth" title="How much research to do"><option value="quick">Quick</option><option value="standard" selected>Standard</option><option value="thorough">Thorough</option></select>
+<button id="go">Ask</button></form>
+<div id="progress"></div><div id="answer"></div>
+<div class="tools" id="tools" hidden><button id="copy">Copy Markdown</button><button id="save">Save .md</button></div>
+</main><script>
+const TOKEN = "__TOKEN__";
+const f = document.getElementById('f'), q = document.getElementById('q'), go = document.getElementById('go');
+const progress = document.getElementById('progress'), answer = document.getElementById('answer'), tools = document.getElementById('tools');
+let markdown = '';
+f.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const question = q.value.trim(); if (!question) return;
+  go.disabled = true; answer.innerHTML = ''; tools.hidden = true; progress.textContent = 'Starting...';
+  const params = new URLSearchParams({q: question, depth: document.getElementById('depth').value, token: TOKEN});
+  const es = new EventSource('/api/ask?' + params);
+  es.addEventListener('progress', (ev) => { progress.textContent = JSON.parse(ev.data).message; });
+  es.addEventListener('answer', (ev) => {
+    const data = JSON.parse(ev.data); answer.innerHTML = data.html; markdown = data.markdown;
+    progress.textContent = ''; tools.hidden = false; go.disabled = false; es.close();
+  });
+  es.addEventListener('failure', (ev) => {
+    progress.innerHTML = ''; const p = document.createElement('p'); p.className = 'error';
+    p.textContent = JSON.parse(ev.data).message; answer.replaceChildren(p); go.disabled = false; es.close();
+  });
+  es.onerror = () => { if (go.disabled) { progress.textContent = 'Connection lost.'; go.disabled = false; } es.close(); };
+});
+document.getElementById('copy').onclick = () => navigator.clipboard.writeText(markdown);
+document.getElementById('save').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([markdown], {type: 'text/markdown'}));
+  a.download = 'answer.md'; a.click();
+};
+</script></body></html>
+"""
+
+
+class _Handler(BaseHTTPRequestHandler):
+    server: ResearchServer
+
+    def log_message(self, format: str, *args) -> None:  # keep the terminal quiet
+        return
+
+    def _host_ok(self) -> bool:
+        port = self.server.server_address[1]
+        return self.headers.get("Host", "") in {f"127.0.0.1:{port}", f"localhost:{port}"}
+
+    def _send(self, status: int, body: str, content_type: str = "text/plain; charset=utf-8") -> None:
+        data = body.encode()
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self) -> None:
+        if not self._host_ok():
+            self._send(403, "forbidden")
+            return
+        url = urlsplit(self.path)
+        if url.path == "/":
+            page = PAGE.replace("__TOKEN__", self.server.token)
+            self._send(200, page, "text/html; charset=utf-8")
+        elif url.path == "/api/ask":
+            params = {k: v[0] for k, v in parse_qs(url.query).items()}
+            if not secrets.compare_digest(params.get("token", ""), self.server.token):
+                self._send(403, "forbidden")
+                return
+            question = params.get("q", "").strip()[:2000]
+            depth = params.get("depth", "")
+            if not question or depth not in ("", "quick", "standard", "thorough"):
+                self._send(400, "bad request")
+                return
+            self._stream_answer(question, depth or None)
+        else:
+            self._send(404, "not found")
+
+    def _event(self, name: str, payload: dict) -> None:
+        self.wfile.write(f"event: {name}\ndata: {json.dumps(payload)}\n\n".encode())
+        self.wfile.flush()
+
+    def _stream_answer(self, question: str, depth: str | None) -> None:
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+
+        def on_event(kind: str, message: str) -> None:
+            try:
+                self._event("progress", {"kind": kind, "message": message})
+            except OSError:
+                pass  # the browser tab was closed; finish quietly
+
+        try:
+            settings = self.server.settings_factory(depth)
+            report = asyncio.run(ResearchPipeline(settings, on_event=on_event).run(question))
+            body = render_html(report.question, report.draft, {c.id: c for c in report.claims}, report.findings, report.stats)
+            self._event("answer", {"html": body, "markdown": report.markdown})
+        except NoModelServer as exc:
+            self._event("failure", {"message": str(exc)})
+        except OSError:
+            pass
+        except Exception as exc:  # report, do not crash the server
+            self._event("failure", {"message": f"{type(exc).__name__}: {exc}"})
+
+
+class ResearchServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self, port: int, settings_factory=None):
+        super().__init__(("127.0.0.1", port), _Handler)
+        self.token = secrets.token_urlsafe(24)
+        self.settings_factory = settings_factory or (lambda depth: load_settings(depth=depth))
+
+
+def serve(port: int = 8765, open_browser: bool = True) -> None:
+    server = ResearchServer(port)
+    url = f"http://127.0.0.1:{server.server_address[1]}/"
+    print(f"retriever is running at {url}  (Ctrl+C to stop)")
+    if open_browser:
+        threading.Timer(0.5, webbrowser.open, args=(url,)).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
