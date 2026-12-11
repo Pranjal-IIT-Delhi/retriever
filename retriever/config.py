@@ -1,15 +1,24 @@
-"""Runtime settings, read from environment variables or a local `.env` file.
+"""Runtime settings.
 
-Everything here is either a connection setting or a *safety limit* (a budget).
-None of these values decide what kind of question was asked or how to answer
-it: those decisions are made by the model in the planner and reviewer.
+Settings are read, in increasing priority, from: the user config file written by
+`retriever setup`, a `.env` file in the current folder, environment variables prefixed
+`RETRIEVER_`, and finally explicit arguments (such as `--depth`).
+
+Everything here is a connection setting or a *budget*. None of these values decide what
+kind of question was asked or how to answer it: the model decides that.
+
+Most people need none of this: the model server and model are detected automatically,
+and `RETRIEVER_DEPTH` (quick / standard / thorough) sets all budgets at once.
 """
 
 from __future__ import annotations
 
+import os
+import sys
+from pathlib import Path
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEFAULT_SKIP_DOMAINS = [
@@ -22,31 +31,83 @@ DEFAULT_SKIP_DOMAINS = [
     "facebook.com",
     "x.com",
     "twitter.com",
+    # AI-generated encyclopedia: not primary evidence for a verified quote.
+    "grokipedia.com",
 ]
+
+Depth = Literal["quick", "standard", "thorough"]
+
+# Each depth is a set of budgets. Settings given explicitly always win over the preset.
+DEPTH_PRESETS: dict[str, dict[str, int]] = {
+    "quick": {
+        "max_llm_calls": 20,
+        "max_subquestions": 2,
+        "max_review_rounds": 0,
+        "pages_per_subquestion": 3,
+        "passages_per_subquestion": 6,
+    },
+    "standard": {
+        "max_llm_calls": 50,
+        "max_subquestions": 4,
+        "max_review_rounds": 1,
+        "pages_per_subquestion": 5,
+        "passages_per_subquestion": 8,
+    },
+    "thorough": {
+        "max_llm_calls": 120,
+        "max_subquestions": 8,
+        "max_review_rounds": 3,
+        "pages_per_subquestion": 8,
+        "passages_per_subquestion": 10,
+    },
+}
+
+
+def config_dir() -> Path:
+    """Per-user folder for the config file written by `retriever setup`."""
+    if override := os.environ.get("RETRIEVER_CONFIG_DIR"):
+        return Path(override)
+    if sys.platform == "win32":
+        base = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming")
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library" / "Application Support"
+    else:
+        base = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    return base / "retriever"
+
+
+def config_file() -> Path:
+    return config_dir() / "config.env"
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(env_prefix="RETRIEVER_", env_file_encoding="utf-8", extra="ignore")
 
-    # --- Language model (any OpenAI-compatible server: Ollama, vLLM, llama.cpp, OpenRouter, OpenAI...) ---
-    llm_base_url: str = "http://localhost:11434/v1"
+    # --- How much research to do: sets all budgets below at once ---
+    depth: Depth = "standard"
+
+    # --- Language model (any OpenAI-compatible server: Ollama, LM Studio, vLLM, llama.cpp, OpenRouter, OpenAI) ---
+    llm_base_url: str = Field(default="", description="Empty: detect a local server automatically")
     llm_api_key: str = "not-needed"
-    llm_model: str = "qwen2.5:7b-instruct"
+    llm_model: str = Field(default="", description="Empty: use the first chat model the server offers")
     llm_concurrency: int = Field(default=4, ge=1, le=64, description="Model calls allowed in flight at once")
     llm_timeout: float = Field(default=180.0, ge=5)
     structured_output: Literal["auto", "json_schema", "json_object"] = "auto"
     llm_log_file: str = Field(default="", description="Optional JSONL file recording every model call")
 
-    # --- Budgets (safety limits, not decisions) ---
-    max_llm_calls: int = Field(default=60, ge=5, le=2000)
-    max_subquestions: int = Field(default=6, ge=1, le=50)
-    max_review_rounds: int = Field(default=2, ge=0, le=10)
+    # --- Budgets (safety limits, not decisions); defaults are the "standard" depth ---
+    max_llm_calls: int = Field(default=50, ge=5, le=2000)
+    max_subquestions: int = Field(default=4, ge=1, le=50)
+    max_review_rounds: int = Field(default=1, ge=0, le=10)
     max_followups_per_round: int = Field(default=3, ge=0, le=20)
 
     # --- Search ---
-    search_providers: list[str] = Field(default_factory=lambda: ["exa", "tavily", "jina", "searxng", "ddgs"])
+    search_providers: list[str] = Field(default_factory=lambda: ["brave", "searxng", "exa", "tavily", "jina", "ddgs"])
     search_results_per_query: int = Field(default=6, ge=1, le=20)
     search_timeout: float = Field(default=15.0, ge=2)
+    ddgs_retries: int = Field(default=2, ge=0, le=6, description="Retries with backoff when free search is rate-limited")
+    ddgs_concurrency: int = Field(default=2, ge=1, le=8, description="Free searches in flight at once")
+    brave_api_key: str = ""
     exa_api_key: str = ""
     tavily_api_key: str = ""
     jina_api_key: str = ""
@@ -60,6 +121,9 @@ class Settings(BaseSettings):
     max_page_bytes: int = Field(default=8_000_000, ge=100_000)
     max_pdf_pages: int = Field(default=60, ge=1)
     min_document_chars: int = Field(default=200, ge=0)
+    browser_fallback: Literal["auto", "off"] = Field(
+        default="auto", description="Render script-heavy pages in a headless browser if the `browser` extra is installed"
+    )
     reader_fallback: Literal["jina", "none"] = Field(
         default="jina", description="Retry pages that fail locally through the Jina Reader service"
     )
@@ -84,6 +148,15 @@ class Settings(BaseSettings):
     minicheck_model: str = "flan-t5-large"
     support_threshold: float = Field(default=0.5, ge=0, le=1)
 
+    @model_validator(mode="after")
+    def _apply_depth(self) -> Settings:
+        for name, value in DEPTH_PRESETS[self.depth].items():
+            if name not in self.model_fields_set:
+                setattr(self, name, value)
+        return self
+
 
 def load_settings(**overrides) -> Settings:
-    return Settings(**overrides)
+    """Settings from the user config file, `./.env`, `RETRIEVER_*` variables, then `overrides`."""
+    overrides = {k: v for k, v in overrides.items() if v is not None}
+    return Settings(_env_file=(config_file(), Path(".env")), **overrides)

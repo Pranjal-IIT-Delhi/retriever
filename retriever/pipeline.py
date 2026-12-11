@@ -14,7 +14,9 @@ import httpx
 
 from .config import Settings, load_settings
 from .context import BudgetExceeded, EventHandler, RunContext
+from .endpoint import Endpoint, resolve_endpoint
 from .executor import Tools, WebTools, run_questions
+from .fetch import close_browser
 from .llm import OpenAICompatibleLLM
 from .models import Plan, Report
 from .planner import make_plan
@@ -38,10 +40,18 @@ class ResearchPipeline:
         ask_user: AskUser | None = None,
     ):
         self.settings = settings or load_settings()
-        self.llm = llm or OpenAICompatibleLLM(self.settings)
+        self.llm = llm  # resolved on first run when not given
+        self.endpoint: Endpoint | None = None
         self.tools = tools or WebTools()
         self.on_event = on_event
         self.ask_user = ask_user
+
+    async def ensure_model(self, http: httpx.AsyncClient) -> None:
+        """Find the model server and model (raises NoModelServer with setup help)."""
+        if self.llm is None:
+            self.endpoint = await resolve_endpoint(self.settings, http)
+            ep = self.endpoint
+            self.llm = OpenAICompatibleLLM(self.settings, base_url=ep.base_url, model=ep.model, api_key=ep.api_key)
 
     async def run(self, question: str) -> Report:
         started = time.monotonic()
@@ -49,14 +59,20 @@ class ResearchPipeline:
         headers = {"User-Agent": self.settings.user_agent}
         async with httpx.AsyncClient(headers=headers, follow_redirects=True) as http:
             ctx.http = http
-            plan = await self._plan(ctx)
-            await self._research(ctx, plan)
+            await self.ensure_model(http)
+            if self.endpoint:
+                ctx.emit("stage", f"Model: {self.endpoint.model} ({self.endpoint.source})")
             try:
-                draft = await write_answer(ctx, self.llm, plan)
-            except Exception as exc:
-                logger.warning("writing failed: %s", exc)
-                ctx.emit("error", f"could not write the answer: {exc}")
-                draft = None
+                plan = await self._plan(ctx)
+                await self._research(ctx, plan)
+                try:
+                    draft = await write_answer(ctx, self.llm, plan)
+                except Exception as exc:  # still render what was verified
+                    logger.warning("writing failed: %s", exc)
+                    ctx.emit("error", f"could not write the answer: {exc}")
+                    draft = None
+            finally:
+                await close_browser(ctx)
 
         ctx.stats.seconds = time.monotonic() - started
         findings = list(ctx.findings.values())

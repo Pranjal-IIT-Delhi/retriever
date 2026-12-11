@@ -18,6 +18,7 @@ def settings() -> Settings:
         reader_fallback="none",
         search_providers=["ddgs"],
         max_llm_calls=40,
+        max_review_rounds=2,
     )
 
 

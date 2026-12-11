@@ -6,9 +6,9 @@ Two checks:
    (fuzzy match, default >= 90/100 after normalising case, whitespace, quotes and dashes).
    The exact matching span of the *source* is kept, not the model's copy, so the
    highlight link points at real page text.
-2. **The quote supports the claim** (optional). With `SUPPORT_CHECK=minicheck` the
+2. **The quote supports the claim** (optional). With `RETRIEVER_SUPPORT_CHECK=minicheck` the
    MiniCheck fact-checking model scores whether the passage entails the claim; with
-   `SUPPORT_CHECK=llm` the language model judges it in one batched call.
+   `RETRIEVER_SUPPORT_CHECK=llm` the language model judges it in one batched call.
 
 Claims failing either check are dropped and counted in the run statistics.
 """

@@ -50,12 +50,20 @@ def extract_json(text: str) -> str:
 
 
 class OpenAICompatibleLLM:
-    def __init__(self, settings: Settings, client: AsyncOpenAI | None = None):
+    def __init__(
+        self,
+        settings: Settings,
+        client: AsyncOpenAI | None = None,
+        *,
+        base_url: str | None = None,
+        model: str | None = None,
+        api_key: str | None = None,
+    ):
         self.settings = settings
-        self.model = settings.llm_model
+        self.model = model or settings.llm_model
         self.client = client or AsyncOpenAI(
-            base_url=settings.llm_base_url,
-            api_key=settings.llm_api_key,
+            base_url=base_url or settings.llm_base_url,
+            api_key=api_key or settings.llm_api_key or "not-needed",
             timeout=settings.llm_timeout,
             max_retries=3,  # the SDK backs off on 429 / 5xx by itself
         )
