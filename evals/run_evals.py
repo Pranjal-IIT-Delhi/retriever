@@ -33,9 +33,10 @@ from rich.table import Table
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from retriever import ResearchPipeline, load_settings  # noqa: E402
-from retriever.context import RunContext  # noqa: E402
-from retriever.llm import OpenAICompatibleLLM  # noqa: E402
+from retriever import ResearchPipeline, load_settings
+from retriever.context import RunContext
+from retriever.endpoint import resolve_endpoint
+from retriever.llm import OpenAICompatibleLLM
 
 HERE = Path(__file__).parent
 console = Console()
@@ -131,6 +132,7 @@ async def main() -> None:
     parser.add_argument("--only", nargs="*", help="Question ids to run")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--questions", default=str(HERE / "questions.jsonl"))
+    parser.add_argument("--depth", choices=["quick", "standard", "thorough"])
     args = parser.parse_args()
 
     items = [json.loads(line) for line in Path(args.questions).read_text().splitlines() if line.strip()]
@@ -139,7 +141,11 @@ async def main() -> None:
     if args.limit:
         items = items[: args.limit]
 
-    settings = load_settings()
+    settings = load_settings(depth=args.depth)
+    # Pin the model once so every question (and the reader check) uses the same one.
+    endpoint = await resolve_endpoint(settings)
+    settings.llm_base_url, settings.llm_model, settings.llm_api_key = endpoint.base_url, endpoint.model, endpoint.api_key
+    console.print(f"Model: {endpoint.model} ({endpoint.source}), depth: {settings.depth}")
     rows = []
     for item in items:
         console.print(f"[cyan]{item['id']}[/cyan] {item['question']}")
@@ -152,6 +158,7 @@ async def main() -> None:
     out_file = out_dir / f"{time.strftime('%Y%m%d-%H%M%S')}.json"
     summary = {
         "model": settings.llm_model,
+        "depth": settings.depth,
         "questions": len(rows),
         "errors": sum(1 for r in rows if "error" in r),
         "verified_ratio": mean([r.get("verified_ratio") for r in rows]),

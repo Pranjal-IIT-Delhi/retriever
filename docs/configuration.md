@@ -1,0 +1,92 @@
+# Configuration
+
+retriever works with no configuration. This page lists every setting for when you want to change something.
+
+## Where settings come from
+
+From lowest to highest priority:
+
+1. The user config file written by `retriever setup`:
+   - Linux: `~/.config/retriever/config.env` (or `$XDG_CONFIG_HOME/retriever/config.env`)
+   - macOS: `~/Library/Application Support/retriever/config.env`
+   - Windows: `%APPDATA%\retriever\config.env`
+   - Anywhere else: set `RETRIEVER_CONFIG_DIR`
+2. A `.env` file in the current folder
+3. Environment variables
+4. Command-line flags such as `--depth`
+
+Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_calls` is `RETRIEVER_MAX_LLM_CALLS`. Lists are written as JSON, for example `RETRIEVER_SEARCH_PROVIDERS='["brave","ddgs"]'`.
+
+`retriever doctor` shows which config file is in use and checks each part of the setup.
+
+## Depth
+
+`depth` (`quick`, `standard`, `thorough`; default `standard`) sets the research budgets below at once. A budget you set yourself always wins over the preset.
+
+| Budget | quick | standard | thorough |
+|---|---|---|---|
+| `max_llm_calls` | 20 | 50 | 120 |
+| `max_subquestions` | 2 | 4 | 8 |
+| `max_review_rounds` | 0 | 1 | 3 |
+| `pages_per_subquestion` | 3 | 5 | 8 |
+| `passages_per_subquestion` | 6 | 8 | 10 |
+
+Budgets are limits, not decisions: the model still decides how many sub-questions a question needs, and a one-item plan stays fast at any depth.
+
+## Language model
+
+| Setting | Default | What it does |
+|---|---|---|
+| `llm_base_url` | empty | OpenAI-compatible endpoint. Empty: look for Ollama (:11434), LM Studio (:1234), llama.cpp (:8080) or vLLM (:8000) on this computer |
+| `llm_model` | empty | Model id. Empty: the first chat model the server lists (embedding models are skipped) |
+| `llm_api_key` | `not-needed` | Key for hosted providers |
+| `llm_concurrency` | 4 | Model calls in flight at once (raise it for vLLM; Ollama serves `OLLAMA_NUM_PARALLEL` at a time) |
+| `llm_timeout` | 180 | Seconds per model call |
+| `structured_output` | `auto` | `json_schema`, `json_object`, or `auto` (try the schema, fall back if the server refuses it) |
+| `llm_log_file` | empty | Write every model call (prompt and reply) to this JSONL file |
+| `max_followups_per_round` | 3 | Follow-up questions the reviewer may add per round |
+
+## Search
+
+| Setting | Default | What it does |
+|---|---|---|
+| `search_providers` | `["brave","searxng","exa","tavily","jina","ddgs"]` | Providers to use, if configured. All configured ones are queried in parallel |
+| `brave_api_key` | empty | [Brave Search API](https://brave.com/search/api/) |
+| `searxng_url` | empty | Your SearXNG instance; `json` must be listed under `search.formats` in its `settings.yml` |
+| `exa_api_key`, `tavily_api_key`, `jina_api_key` | empty | Other search APIs |
+| `ddgs_retries` | 2 | Retries with backoff when free search is rate-limited |
+| `ddgs_concurrency` | 2 | Free searches in flight at once |
+| `search_results_per_query` | 6 | Results kept per query |
+| `search_timeout` | 15 | Seconds |
+| `skip_domains` | video and social sites, grokipedia.com | Never read these sites |
+
+Free search (`ddgs`) needs no key and is always available as the last provider.
+
+## Reading pages
+
+| Setting | Default | What it does |
+|---|---|---|
+| `fetch_concurrency` | 8 | Pages downloaded at once |
+| `per_host_concurrency` | 2 | Pages downloaded at once from one site |
+| `fetch_timeout` | 15 | Seconds per page |
+| `max_page_bytes` | 8000000 | Larger pages are skipped |
+| `max_pdf_pages` | 60 | PDF pages read |
+| `min_document_chars` | 200 | Pages with less text are treated as failed |
+| `browser_fallback` | `auto` | With the `browser` extra, render pages that need JavaScript in headless Chromium; `off` to disable |
+| `reader_fallback` | `jina` | Retry failed pages through the Jina Reader service, or `none` |
+| `user_agent` | a desktop Chrome string | Sent with every request |
+
+## Evidence and verification
+
+| Setting | Default | What it does |
+|---|---|---|
+| `passage_words` | 120 | Words per passage |
+| `bm25_candidates` | 30 | Passages kept by keyword ranking before reranking |
+| `max_passages_per_source` | 3 | So one site cannot fill the evidence |
+| `rerank` | `auto` | Use the cross-encoder if the `rerank` extra is installed; `off` to disable |
+| `rerank_model` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | |
+| `quote_match_threshold` | 90 | How closely a quote must match the page (50-100) |
+| `min_quote_words` | 4 | Shorter quotes are rejected |
+| `support_check` | `auto` | `minicheck`, `llm`, `off`, or `auto` (MiniCheck if the `verify` extra is installed, else off) |
+| `minicheck_model` | `flan-t5-large` | |
+| `support_threshold` | 0.5 | Minimum support score |

@@ -44,42 +44,71 @@ question
   └─ Render     code drops anything uncited and renders Markdown with highlight links
 ```
 
-There are no keyword rules deciding whether a question is "simple" or "deep". A plan with one sub-question *is* the fast path. Budgets (`MAX_LLM_CALLS`, `MAX_SUBQUESTIONS`, ...) only stop runaway runs.
+There are no keyword rules deciding whether a question is "simple" or "deep". A plan with one sub-question *is* the fast path. Budgets (set by `--depth`) only stop runaway runs.
 
 Pages are read in full **by code**, not by the model: only the best ~1,000 words of passages per sub-question are sent to the model, which keeps token use low enough for a 7B model.
 
-## Quick start
+## Install
 
-Requires Python 3.12+ and [uv](https://github.com/astral-sh/uv).
+You need two things: a language model and retriever itself.
 
-```bash
-git clone https://github.com/Pranjal-IIT-Delhi/retriever
-cd retriever
-uv sync
-cp .env.example .env   # then point it at your model
-```
-
-With [Ollama](https://ollama.com) (the default settings):
+**1. A model.** The simplest is [Ollama](https://ollama.com), which is free and runs on your computer:
 
 ```bash
 ollama pull qwen2.5:7b-instruct
-uv run retriever "Compare LFP and NMC battery chemistries on cycle life and energy density"
 ```
 
-Any OpenAI-compatible server works (vLLM, llama.cpp, LM Studio, OpenRouter, OpenAI): set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` in `.env`.
+(The model is a separate ~4.7 GB download. Prefer a hosted model? Skip this step and run `retriever setup` after installing.)
+
+**2. retriever** (about 150 MB, needs [uv](https://docs.astral.sh/uv/)):
 
 ```bash
-uv run retriever                     # interactive mode
-uv run retriever "question" -o answer.md
-uv run retriever "question" --json   # full report: plan, findings, verified claims, stats
+uv tool install git+https://github.com/Pranjal-IIT-Delhi/retriever
 ```
 
-Optional extras:
+No uv yet? Install it first with `curl -LsSf https://astral.sh/uv/install.sh | sh` (macOS, Linux) or `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"` (Windows). uv brings its own Python, so you do not need one installed.
+
+That is all the setup. retriever finds Ollama, LM Studio, llama.cpp or vLLM running on your computer and uses the first chat model it offers. It searches the web for free without any key.
+
+## Use
 
 ```bash
-uv sync --extra rerank   # cross-encoder reranking of passages
-uv sync --extra verify   # MiniCheck support checking
+retriever "Compare LFP and NMC battery chemistries"   # answer in the terminal
+retriever web                                          # the same in your browser
+retriever                                              # interactive mode
 ```
+
+| Command / flag | What it does |
+|---|---|
+| `-d quick` / `-d thorough` | Research less or more (default `standard`) |
+| `-o answer.md` | Also save the answer as Markdown |
+| `--json` | Print the full report: plan, findings, verified quotes, stats |
+| `retriever setup` | Pick a hosted model, add a search key, set a default depth |
+| `retriever doctor` | Check the model, search and page reading, and say how to fix what fails |
+
+## Settings
+
+Most people need none. The three that matter, as environment variables or via `retriever setup`:
+
+| Setting | Default | Example |
+|---|---|---|
+| `RETRIEVER_LLM_BASE_URL` | the local server it finds | `https://openrouter.ai/api/v1` |
+| `RETRIEVER_LLM_MODEL` | the first chat model offered | `qwen/qwen-2.5-72b-instruct` |
+| `RETRIEVER_LLM_API_KEY` | none | your provider's key |
+
+`RETRIEVER_DEPTH` (`quick`, `standard`, `thorough`) sets every research budget at once. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
+
+## Optional upgrades
+
+| Upgrade | Why | How |
+|---|---|---|
+| Brave Search key | Free search can be rate-limited when used heavily; an API key avoids that | Get a key at [brave.com/search/api](https://brave.com/search/api/) (check its current free allowance), then `retriever setup` |
+| Your own SearXNG | Unlimited metasearch over Google, Bing and others, if you already run it | Enable the `json` format in its `settings.yml`, then set `RETRIEVER_SEARXNG_URL` |
+| `verify` extra | MiniCheck checks that each quote *supports* its claim, not just that it exists | `uv tool install "retriever[verify] @ git+https://github.com/Pranjal-IIT-Delhi/retriever"` |
+| `rerank` extra | A cross-encoder picks better passages | same, with `[rerank]` |
+| `browser` extra | Reads pages that only show text after running JavaScript | same, with `[browser]`, then `retriever setup` to fetch the headless browser |
+
+The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB. The base install stays small without them.
 
 ### From Python
 
@@ -93,21 +122,6 @@ for claim in report.claims:
     print(claim.id, claim.claim, "|", claim.quote, "|", claim.url)
 ```
 
-## Configuration
-
-All settings are environment variables (or `.env`); see [`.env.example`](.env.example) and [`retriever/config.py`](retriever/config.py).
-
-| Setting | Default | What it does |
-|---|---|---|
-| `LLM_CONCURRENCY` | 4 | Model calls in flight at once (raise for vLLM) |
-| `EXA_API_KEY`, `TAVILY_API_KEY`, `JINA_API_KEY`, `SEARXNG_URL` | empty | Extra search providers, queried in parallel with DuckDuckGo |
-| `PAGES_PER_SUBQUESTION` | 5 | Pages read per sub-question |
-| `PASSAGES_PER_SUBQUESTION` | 8 | Passages shown to the model per sub-question |
-| `QUOTE_MATCH_THRESHOLD` | 90 | How closely a quote must match the page (0-100) |
-| `SUPPORT_CHECK` | auto | `minicheck`, `llm`, `off`, or `auto` (MiniCheck if installed) |
-| `READER_FALLBACK` | jina | Retry pages that fail locally via Jina Reader, or `none` |
-| `MAX_LLM_CALLS` | 60 | Hard budget per question (2 calls are always kept for writing the answer) |
-
 ## Measuring quality
 
 `evals/` holds 30 questions (facts, comparisons, explanations, how-tos, open questions) and a script that reports:
@@ -118,27 +132,31 @@ All settings are environment variables (or `.env`); see [`.env.example`](.env.ex
 - answer length, readability, tokens, model calls and time
 
 ```bash
-uv run --extra evals python evals/run_evals.py
+uv run --extra evals python evals/run_evals.py --depth standard
 ```
 
 ## Project layout
 
 ```
 retriever/
-  config.py     settings and budgets
+  config.py     settings, depth presets, user config file
+  endpoint.py   finds the model server and model
   context.py    per-run state: budget, caches, verified claims
   llm.py        async OpenAI-compatible client with validated JSON output and repair
-  search.py     parallel multi-provider search
-  fetch.py      page download; HTML via trafilatura, PDF via pypdfium2
+  search.py     parallel multi-provider search (free search with backoff, Brave, SearXNG, ...)
+  fetch.py      page download; HTML via trafilatura, PDF via pypdfium2, optional headless browser
   evidence.py   passage splitting, BM25, optional reranking, diversity
   verify.py     quote matching and optional support checking
   planner.py    scout search + model-made research plan
   executor.py   runs sub-questions in parallel; extract → verify
   reviewer.py   decides whether to stop or research follow-ups
   writer.py     answer blocks; code drops anything not backed by a verified fact
-  render.py     Markdown with highlight links
+  render.py     Markdown and HTML with highlight links
   pipeline.py   the run, end to end
   cli.py        command line
+  web.py        local web page (`retriever web`), standard library only
+  wizard.py     `retriever setup`
+  doctor.py     `retriever doctor`
 evals/          question set and evaluation script
 tests/          offline tests (no network, no model needed)
 ```
@@ -146,10 +164,13 @@ tests/          offline tests (no network, no model needed)
 ## Development
 
 ```bash
+git clone https://github.com/Pranjal-IIT-Delhi/retriever
+cd retriever
+uv sync
 uv run pytest
 ```
 
-The tests use a fake model and fake web, so they run offline in about a second.
+The tests use a fake model and fake web, so they run offline in a few seconds.
 
 ## Credits
 
