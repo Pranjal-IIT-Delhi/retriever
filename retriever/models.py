@@ -11,16 +11,39 @@ Two kinds live here:
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal, get_origin
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 # ---------------------------------------------------------------------------
 # Model-facing schemas
 # ---------------------------------------------------------------------------
 
 
-class PlannedQuestion(BaseModel):
+class ModelReply(BaseModel):
+    """Base for everything the language model fills in.
+
+    Models often write `null` for "nothing" where the schema has an empty list or empty text,
+    and not every server enforces the schema. Reading `null` as empty here avoids a whole
+    repair call for a difference that means nothing.
+    """
+
+    @model_validator(mode="before")
+    @classmethod
+    def _null_means_empty(cls, data: Any) -> Any:
+        if not isinstance(data, dict):
+            return data
+        cleaned = dict(data)
+        for name, field in cls.model_fields.items():
+            if name in cleaned and cleaned[name] is None:
+                if get_origin(field.annotation) is list or field.annotation is list:
+                    cleaned[name] = []
+                elif field.annotation is str:
+                    cleaned[name] = ""
+        return cleaned
+
+
+class PlannedQuestion(ModelReply):
     id: str = Field(description="Short id such as S1, S2")
     question: str = Field(description="A standalone question, no unexplained acronyms")
     search_queries: list[str] = Field(
@@ -31,7 +54,7 @@ class PlannedQuestion(BaseModel):
     )
 
 
-class Plan(BaseModel):
+class Plan(ModelReply):
     understanding: str = Field(description="One sentence: what the user wants to know")
     language: str = Field(description="Language the user wrote in, e.g. English")
     clarification_question: str = Field(
@@ -40,41 +63,41 @@ class Plan(BaseModel):
     sub_questions: list[PlannedQuestion] = Field(default_factory=list)
 
 
-class QueryRewrite(BaseModel):
+class QueryRewrite(ModelReply):
     search_queries: list[str] = Field(default_factory=list)
 
 
-class SentenceClaim(BaseModel):
+class SentenceClaim(ModelReply):
     claim: str = Field(description="One self-contained factual sentence")
     sentences: list[str] = Field(
         default_factory=list, description="Ids of the 1-3 consecutive sentences that state this fact, e.g. P2.3"
     )
 
 
-class SentenceExtraction(BaseModel):
+class SentenceExtraction(ModelReply):
     claims: list[SentenceClaim] = Field(default_factory=list)
 
 
-class ExtractedClaim(BaseModel):
+class ExtractedClaim(ModelReply):
     claim: str = Field(description="One self-contained factual sentence")
     quote: str = Field(description="Exact words copied from the passage that state this fact")
     passage_id: str = Field(description="Id of the passage the quote was copied from, e.g. P3")
 
 
-class ClaimExtraction(BaseModel):
+class ClaimExtraction(ModelReply):
     claims: list[ExtractedClaim] = Field(default_factory=list)
 
 
-class SupportItem(BaseModel):
+class SupportItem(ModelReply):
     claim_id: str
     supported: bool
 
 
-class SupportJudgement(BaseModel):
+class SupportJudgement(ModelReply):
     items: list[SupportItem] = Field(default_factory=list)
 
 
-class Review(BaseModel):
+class Review(ModelReply):
     done: bool = Field(description="True if the verified facts already answer the question well")
     missing: str = Field(description="What is still unknown, or empty if done")
     follow_ups: list[PlannedQuestion] = Field(default_factory=list)
@@ -87,18 +110,18 @@ SectionName = Literal[
 ]
 
 
-class Cited(BaseModel):
+class Cited(ModelReply):
     text: str
     claims: list[str] = Field(default_factory=list, description="Ids of the verified facts used, e.g. C1")
 
 
-class KeyPoint(BaseModel):
+class KeyPoint(ModelReply):
     term: str = Field(description="The 1-4 word idea this point is about (shown in bold)")
     text: str
     claims: list[str] = Field(default_factory=list)
 
 
-class NumberFact(BaseModel):
+class NumberFact(ModelReply):
     label: str
     value: str
     unit: str = ""
@@ -106,28 +129,28 @@ class NumberFact(BaseModel):
     claims: list[str] = Field(default_factory=list)
 
 
-class TableRow(BaseModel):
+class TableRow(ModelReply):
     cells: list[str]
     claims: list[str] = Field(default_factory=list)
 
 
-class Table(BaseModel):
+class Table(ModelReply):
     title: str
     columns: list[str]
     rows: list[TableRow] = Field(default_factory=list)
 
 
-class Tradeoffs(BaseModel):
+class Tradeoffs(ModelReply):
     pros: list[Cited] = Field(default_factory=list)
     cons: list[Cited] = Field(default_factory=list)
 
 
-class Term(BaseModel):
+class Term(ModelReply):
     term: str
     definition: str
 
 
-class AnswerDraft(BaseModel):
+class AnswerDraft(ModelReply):
     title: str = Field(description="Short title for the answer")
     tldr: Cited = Field(description="The direct answer in at most 25 words")
     sections: list[SectionName] = Field(

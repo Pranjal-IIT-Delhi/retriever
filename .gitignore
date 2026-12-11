@@ -14,7 +14,7 @@ htmlcov/
 # Local configuration and logs
 .env
 *.log
-llm_calls.jsonl
+llm_calls*.jsonl
 
 # Eval outputs and saved answers
 evals/results/

@@ -122,7 +122,7 @@ How to write so people understand:
   * glossary: define jargon the reader may not know, in plain words.
 - Prefer structure over paragraphs. Short sentences. Everyday words. No filler, no repetition,
   no generic advice, no headings the question did not call for.
-- Leave unused blocks empty (empty lists, null)."""
+- Leave unused blocks empty: [] for lists, null for table, tradeoffs and example."""
 
 WRITER_USER = """QUESTION:
 {question}
