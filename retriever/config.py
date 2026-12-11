@@ -93,6 +93,11 @@ class Settings(BaseSettings):
     llm_concurrency: int = Field(default=4, ge=1, le=64, description="Model calls allowed in flight at once")
     llm_timeout: float = Field(default=180.0, ge=5)
     structured_output: Literal["auto", "json_schema", "json_object"] = "auto"
+    llm_reasoning: Literal["auto", "default"] = Field(
+        default="auto",
+        description="auto: ask the server to skip hidden reasoning on mechanical steps (extraction, checks); "
+        "default: never send reasoning settings",
+    )
     llm_log_file: str = Field(default="", description="Optional JSONL file recording every model call")
 
     # --- Budgets (safety limits, not decisions); defaults are the "standard" depth ---
@@ -142,6 +147,11 @@ class Settings(BaseSettings):
     rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
     # --- Claim verification ---
+    extraction_citations: Literal["quote", "sentence"] = Field(
+        default="quote",
+        description="quote: the model copies the exact words; sentence: the model cites numbered sentences "
+        "and code builds the quote (fewer output tokens)",
+    )
     quote_match_threshold: float = Field(default=90.0, ge=50, le=100)
     min_quote_words: int = Field(default=4, ge=1)
     support_check: Literal["auto", "minicheck", "llm", "off"] = "auto"
