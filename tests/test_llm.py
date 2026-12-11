@@ -4,9 +4,25 @@ import httpx
 import openai
 import pytest
 
+from retriever import llm as llm_module
 from retriever.context import BudgetExceeded
-from retriever.llm import OpenAICompatibleLLM, extract_json
+from retriever.llm import OpenAICompatibleLLM, RateLimited, extract_json, parse_duration
 from retriever.models import QueryRewrite
+
+
+@pytest.fixture(autouse=True)
+def no_real_waiting(monkeypatch):
+    """Record rate-limit sleeps instead of sleeping, and start every test with no pause pending."""
+    slept = []
+
+    async def fake_sleep(seconds):
+        slept.append(seconds)
+        llm_module._RESUME_AT.clear()
+
+    monkeypatch.setattr(llm_module.asyncio, "sleep", fake_sleep)
+    llm_module._RESUME_AT.clear()
+    yield slept
+    llm_module._RESUME_AT.clear()
 
 
 class FakeCompletions:
@@ -120,15 +136,33 @@ async def test_light_calls_ask_the_server_to_skip_reasoning(ctx):
 
 
 @pytest.mark.asyncio
-async def test_server_that_rejects_reasoning_settings_is_not_sent_them_again(ctx):
+async def test_server_that_rejects_none_gets_low_reasoning(ctx):
+    # gpt-oss accepts only low / medium / high.
     llm, completions = make_llm(
         ctx.settings,
-        [bad_request("Unrecognized request argument supplied: chat_template_kwargs"), '{"search_queries": []}', '{"search_queries": []}'],
+        [bad_request("reasoning_effort must be one of low, medium, high"), '{"search_queries": []}', '{"search_queries": []}'],
     )
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
-    assert "reasoning_effort" not in completions.requests[1] and "reasoning_effort" not in completions.requests[2]
+    for request in completions.requests[1:]:
+        assert request["reasoning_effort"] == "low" and "extra_body" not in request
     assert llm.mode == "json_schema"  # the json_schema mode was not blamed
+
+
+@pytest.mark.asyncio
+async def test_server_that_rejects_all_reasoning_settings_is_sent_none(ctx):
+    llm, completions = make_llm(
+        ctx.settings,
+        [
+            bad_request("Unrecognized request argument supplied: chat_template_kwargs"),
+            bad_request("Unsupported parameter: reasoning_effort"),
+            '{"search_queries": []}',
+            '{"search_queries": []}',
+        ],
+    )
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    assert "reasoning_effort" not in completions.requests[2] and "reasoning_effort" not in completions.requests[3]
 
 
 @pytest.mark.asyncio
@@ -137,3 +171,45 @@ async def test_reasoning_settings_can_be_turned_off(ctx):
     llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'])
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
     assert "reasoning_effort" not in completions.requests[0]
+
+
+def rate_limited(headers):
+    request = httpx.Request("POST", "http://localhost/v1/chat/completions")
+    response = httpx.Response(429, headers=headers, request=request)
+    return openai.RateLimitError("Rate limit reached: tokens per minute", response=response, body=None)
+
+
+def test_parse_duration():
+    assert parse_duration("7.66s") == 7.66
+    assert parse_duration("2m59.5s") == 179.5
+    assert parse_duration("250ms") == 0.25
+    assert parse_duration("12") == 12.0
+    assert parse_duration("soon") is None
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_waits_as_long_as_the_provider_asks(ctx, no_real_waiting):
+    events = []
+    ctx.on_event = lambda kind, message: events.append(kind)
+    llm, _ = make_llm(ctx.settings, [rate_limited({"x-ratelimit-reset-tokens": "20s"}), '{"search_queries": ["ok"]}'])
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert out.search_queries == ["ok"]
+    assert len(no_real_waiting) == 1 and 20 < no_real_waiting[0] < 22
+    assert "warning" in events
+    assert ctx.stats.llm_calls == 1  # the refused request is not counted as a model call
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_longer_than_allowed_gives_up_clearly(ctx):
+    ctx.settings.llm_rate_limit_wait = 60
+    llm, _ = make_llm(ctx.settings, [rate_limited({"retry-after": "3600"})])
+    with pytest.raises(RateLimited, match="daily quota"):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_pause_is_shared_by_parallel_calls(ctx, no_real_waiting):
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'])
+    llm_module._RESUME_AT[llm.server] = llm_module.time.monotonic() + 30
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert len(no_real_waiting) == 1 and 29 < no_real_waiting[0] <= 30

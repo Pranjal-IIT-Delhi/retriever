@@ -92,6 +92,9 @@ class Settings(BaseSettings):
     llm_model: str = Field(default="", description="Empty: use the first chat model the server offers")
     llm_concurrency: int = Field(default=4, ge=1, le=64, description="Model calls allowed in flight at once")
     llm_timeout: float = Field(default=180.0, ge=5)
+    llm_rate_limit_wait: float = Field(
+        default=300.0, ge=0, description="Longest total wait (seconds) on the provider's rate limits for one call"
+    )
     structured_output: Literal["auto", "json_schema", "json_object"] = "auto"
     llm_reasoning: Literal["auto", "default"] = Field(
         default="auto",

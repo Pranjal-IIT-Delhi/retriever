@@ -42,8 +42,9 @@ Budgets are limits, not decisions: the model still decides how many sub-question
 | `llm_api_key` | `not-needed` | Key for hosted providers |
 | `llm_concurrency` | 4 | Model calls in flight at once (raise it for vLLM; Ollama serves `OLLAMA_NUM_PARALLEL` at a time) |
 | `llm_timeout` | 180 | Seconds per model call |
+| `llm_rate_limit_wait` | 300 | When the provider rate-limits (HTTP 429), all calls to it wait as long as it asks; this is the most one call will wait in total before giving up (for example when a daily quota is used up) |
 | `structured_output` | `auto` | `json_schema`, `json_object`, or `auto` (try the schema, fall back if the server refuses it) |
-| `llm_reasoning` | `auto` | `auto`: ask the server to skip hidden reasoning on mechanical steps (extraction, query rewriting, checks), which saves many tokens with "thinking" models; servers that reject it are detected and not asked again. `default`: never send reasoning settings |
+| `llm_reasoning` | `auto` | `auto`: ask the server to skip hidden reasoning on mechanical steps (extraction, query rewriting, checks), which saves many tokens with "thinking" models. It tries `reasoning_effort: "none"` first, then `"low"` (gpt-oss accepts only low, medium or high), then nothing; each rejection happens once. `default`: never send reasoning settings |
 | `llm_log_file` | empty | Write every model call (prompt and reply) to this JSONL file |
 | `max_followups_per_round` | 3 | Follow-up questions the reviewer may add per round |
 
