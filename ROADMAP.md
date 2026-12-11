@@ -41,6 +41,10 @@ We will not beat Google on speed, index size or freshness, and we should not cla
    MiniCheck, OCR, embeddings) is an optional extra.
 7. **Prove before claiming.** No README claim (for example "beats Google") without the eval
    numbers behind it.
+8. **Show the plan while it runs.** Every interface (web, CLI, any future app) shows the
+   model's plan as a checklist before research starts, and ticks items off live. People trust
+   what they can watch: they see what will be looked up, what is being done now, and what
+   finished or failed, instead of a spinner.
 
 ## Phases
 
@@ -86,6 +90,12 @@ First real measurement (Groq, gpt-oss, `fact-eiffel`, quick depth, before these 
 tokens over 4 calls, of which the eval's reader check is about 1,000. Most of the rest is the
 source text the model must read (about 6 passages) and hidden reasoning.
 
+After these fixes (same setup, 4 fact questions, 2026-12-11): 5,200-6,400 tokens and 3 calls per
+question (the reader check, about 250-300 tokens, is counted separately), 26-38 s, all 4
+correct, 0.8-1.0 of extracted claims verified. Next saving to try: let the plan ask for fewer
+passages on simple facts, and log the prompt/reasoning/answer split per call to see where the
+rest goes.
+
 Still to do: measure the savings once Phase 0 exists, then decide the default citation mode.
 
 Found by reading the code (estimate today: about 10 calls and 20-30k tokens for a standard
@@ -110,6 +120,23 @@ worse than the baseline.
   cited claims (MiniCheck, or one batched light model call), and drop or flag what fails.
 - The claim-versus-quote support check is off unless MiniCheck is installed. Decide whether the
   batched `llm` check should be the default, once Phase 0 shows its token cost.
+
+### Phase 1c: Live plan checklist
+
+Decision 8 in practice. The plan already exists as data (sub-questions with dependencies); today
+the web page shows only one progress line that keeps being replaced.
+
+- Pipeline events carry structure, not just text: the plan (id and text per sub-question), then
+  status changes per item (waiting, searching, reading, done with N verified facts, nothing
+  found), plus review follow-ups added as new items and the writing step.
+- Web: a checklist above the answer; the current item highlighted, finished ones ticked, items
+  with nothing found marked as such (and later, Phase 3, marked "sent to external model").
+  Collapsed to one summary line once the answer is shown, expandable.
+- CLI: the same checklist redrawn in place on a terminal, plain lines when output is piped.
+- Optional detail per item: the searches made and the pages read.
+
+Done when: a run on the web page and in the CLI shows every planned item and its final state,
+and the checklist matches the run's saved stats.
 
 ### Phase 2: Local folders (main feature)
 
@@ -222,6 +249,7 @@ to their source sentence.
 - [ ] Phase 0: measure
 - [x] Phase 1: stop wasting tokens (measurement waits for Phase 0)
 - [ ] Phase 1b: close the remaining ways to answer from memory
+- [ ] Phase 1c: live plan checklist (web and CLI)
 - [ ] Phase 2: local folders
 - [ ] Phase 3: fallback model
 - [ ] Phase 4: proof against Google
