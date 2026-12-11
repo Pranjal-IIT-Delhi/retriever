@@ -7,8 +7,10 @@ from memory, a cause, a comparison). This module checks each answer statement ag
 
 1. **Numbers (free, always on).** Every number in a statement must appear in its cited quotes
    (or in the question). A number that appears in none of them was added by the model.
-2. **Meaning (`RETRIEVER_ANSWER_CHECK`).** One batched model call (`llm`) or MiniCheck
-   (`minicheck`) judges whether the cited quotes state what each statement says.
+2. **Words (free).** A statement whose meaningful words all appear in its cited quotes, with no
+   negation or comparison the quotes lack, passes without a model. Only the others go on.
+3. **Meaning (`RETRIEVER_ANSWER_CHECK`).** For the statements step 2 could not settle, MiniCheck
+   (`minicheck`) or one small model call (`llm`) that returns only the ids that fail.
 
 Statements that fail are removed, and the count is shown with the answer. If the direct answer
 fails, the first statement that passed takes its place.
@@ -24,7 +26,7 @@ from dataclasses import dataclass
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal, InvalidOperation
 
 from .context import BudgetExceeded, RunContext
-from .models import AnswerDraft, Cited, SupportJudgement, VerifiedClaim
+from .models import AnswerDraft, Cited, UnsupportedStatements, VerifiedClaim
 from .writer import NO_DIRECT_ANSWER, sanitize
 
 logger = logging.getLogger("retriever.grounding")
@@ -120,6 +122,91 @@ def unsupported_numbers(text: str, sources: list[str], allowed: list[str] = ()) 
 
 
 # ---------------------------------------------------------------------------
+# Words
+# ---------------------------------------------------------------------------
+
+
+def _wordset(text: str) -> frozenset[str]:
+    return frozenset(text.split())
+
+
+_STOPWORDS = _wordset(
+    """
+    a an the and or but if then than that this these those there here it its it's they them their
+    he she his her we our you your i is are was were be been being am do does did done has have had
+    of in on at to for from by with as into onto over under about after before during between
+    through per via within up down out off also too very just both each either neither any some
+    such can could may might must shall should will would which who whom whose what when where why
+    how one ones another other same own approximately roughly around nearly almost generally
+    usually typically often called known named e.g i.e etc use uses used using run runs ran lie
+    lies sit sits give gives gave offer offers provide provides make makes made include includes
+    including get gets got take takes took become becomes became commonly reported noted cited
+    according considered described defined listed found
+    """
+)
+# Words that change meaning even when every other word matches the quote: a statement that uses
+# one the quotes do not is always checked by meaning.
+_NEGATIONS = _wordset(
+    """
+    not no never none nor cannot can't isn't aren't wasn't weren't doesn't don't didn't won't
+    without
+    """
+)
+_RELATIONS = _wordset(
+    """
+    more less most least fewer greater higher lower larger smaller bigger better worse best worst
+    faster slower older newer earlier later unlike whereas while because since therefore thus hence
+    so cause causes caused causing lead leads led due result results resulting only first last
+    always all every
+    """
+)
+_WORD_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
+
+
+def _words(text: str) -> list[str]:
+    return [w.lower().replace("’", "'") for w in _WORD_RE.findall(unicodedata.normalize("NFKC", text))]
+
+
+def _stem(word: str) -> str:
+    word = word.removesuffix("'s")
+    for suffix in ("ing", "ed", "es", "s", "ly"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            word = word[: -len(suffix)]
+            break
+    return word[:6]
+
+
+
+def new_words(text: str, sources: list[str], allowed_names: list[str] = ()) -> list[str]:
+    """Words of `text` that its sources do not contain, plus meaning-changing words they lack.
+
+    Empty means every meaningful word of the statement is in the quotes: nothing new was added
+    in words, so no model is needed. Word forms are compared loosely ("completed" matches
+    "completion"), but a synonym is a new word: rewording costs a meaning check, never a free
+    pass. Names from `allowed_names` (the question's capitalised words) count as present, so
+    restating the subject is not "new"; other question words do not, so an answer cannot pass by
+    echoing the question.
+    """
+    source_words = {w for s in sources for w in _words(s)}
+    source_stems = {_stem(w) for w in source_words}
+    names = {w.lower() for t in allowed_names for w in re.findall(r"\b[A-Z][\w'-]+", t)}
+    statement_words = _words(text)
+    out = []
+    for word in statement_words:
+        if word in _NEGATIONS or word in _RELATIONS:
+            if word not in source_words:
+                out.append(word)
+        elif word in _STOPWORDS or len(word) < 2 or word in names:
+            continue
+        elif word not in source_words and _stem(word) not in source_stems:
+            out.append(word)
+    # A negation in the quotes that the statement dropped can flip the meaning.
+    if not _NEGATIONS & set(statement_words):
+        out += sorted(_NEGATIONS & source_words)
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Statements of an answer
 # ---------------------------------------------------------------------------
 
@@ -186,15 +273,14 @@ def remove(draft: AnswerDraft, keys: set[str], valid: set[str]) -> AnswerDraft:
 # The check
 # ---------------------------------------------------------------------------
 
-ANSWER_CHECK_SYSTEM = """You check an answer against its sources. Use no outside knowledge.
-Each numbered statement lists the source excerpts it cites. Set supported=true only if those
-excerpts state everything the statement says. Rewording, summarising and combining the excerpts
-is fine. Anything they do not state (an extra number, date, name, cause, comparison, opinion or
-conclusion) means supported=false."""
+ANSWER_CHECK_SYSTEM = """Check statements against the excerpts they cite. No outside knowledge.
+A statement is unsupported if it says anything its excerpts do not state (a number, date, name,
+cause, comparison or conclusion). Rewording and combining excerpts is fine.
+Return the numbers of the unsupported statements only; an empty list if all are supported."""
 
 
 def _source_text(claim: VerifiedClaim) -> str:
-    return f"({claim.title or claim.domain}) {claim.quote}"
+    return f"({(claim.title or claim.domain)[:80]}) {claim.quote}"
 
 
 def resolve_mode(ctx: RunContext) -> str:
@@ -202,9 +288,7 @@ def resolve_mode(ctx: RunContext) -> str:
 
     mode = ctx.settings.answer_check
     if mode == "auto":
-        if minicheck_installed():
-            return "minicheck"
-        return "numbers" if ctx.settings.depth == "quick" else "llm"
+        return "minicheck" if minicheck_installed() else "llm"
     return mode
 
 
@@ -223,21 +307,32 @@ async def check_answer(ctx: RunContext, llm, draft: AnswerDraft) -> AnswerDraft:
             logger.info("removing %s: numbers %s are not in its sources", st.key, extra)
             failed.add(st.key)
 
-    remaining = [st for st in items if st.key not in failed]
     checked_by = "numbers"
-    if mode in ("llm", "minicheck") and remaining:
-        try:
-            verdicts = await (_by_model(ctx, llm, remaining) if mode == "llm" else _by_minicheck(ctx, remaining))
-        except BudgetExceeded:
-            verdicts = None
-            ctx.emit("warning", "No model calls left to check the answer's wording; only its numbers were checked")
-        except Exception as exc:
-            verdicts = None
-            logger.warning("answer check failed: %s", exc)
-            ctx.emit("warning", f"Could not check the answer's wording ({exc}); only its numbers were checked")
-        if verdicts is not None:
-            checked_by = f"numbers and {mode}"
-            failed |= {st.key for st, ok in zip(remaining, verdicts) if not ok}
+    if mode in ("llm", "minicheck"):
+        # Only statements that add words their quotes lack need a meaning check.
+        unsettled = []
+        for st in items:
+            if st.key in failed:
+                continue
+            cited = [claims[c] for c in st.claims if c in claims]
+            added = new_words(st.text, [_source_text(c) for c in cited], [ctx.question])
+            if added:
+                logger.debug("%s adds %s; checking its meaning", st.key, added)
+                unsettled.append(st)
+        checked_by = "numbers, words"
+        if unsettled:
+            try:
+                verdicts = await (_by_model(ctx, llm, unsettled) if mode == "llm" else _by_minicheck(ctx, unsettled))
+            except BudgetExceeded:
+                verdicts = None
+                ctx.emit("warning", "No model calls left to check the answer's wording; only numbers and words were checked")
+            except Exception as exc:
+                verdicts = None
+                logger.warning("answer check failed: %s", exc)
+                ctx.emit("warning", f"Could not check the answer's wording ({exc}); only numbers and words were checked")
+            if verdicts is not None:
+                checked_by = f"numbers, words, {mode} on {len(unsettled)}"
+                failed |= {st.key for st, ok in zip(unsettled, verdicts) if not ok}
 
     ctx.stats.statements_checked = len(items)
     ctx.stats.statements_removed = len(failed)
@@ -250,22 +345,19 @@ async def check_answer(ctx: RunContext, llm, draft: AnswerDraft) -> AnswerDraft:
 
 async def _by_model(ctx: RunContext, llm, items: list[Statement]) -> list[bool]:
     used = list(dict.fromkeys(c for st in items for c in st.claims if c in ctx.claims))
-    sources = "\n".join(f"[{c}] {_source_text(ctx.claims[c])}" for c in used)
-    listing = "\n".join(f"[{i}] {st.text} (cites {', '.join(st.claims)})" for i, st in enumerate(items))
-    judgement = await llm.structured(
+    sources = "\n".join(f"{c}: {_source_text(ctx.claims[c])}" for c in used)
+    listing = "\n".join(f"{i}. {st.text} [{', '.join(st.claims)}]" for i, st in enumerate(items, 1))
+    reply = await llm.structured(
         ctx,
         system=ANSWER_CHECK_SYSTEM,
-        user=(
-            f"SOURCE EXCERPTS:\n{sources}\n\nSTATEMENTS:\n{listing}\n\n"
-            "Return one item per statement, using the number in brackets as claim_id."
-        ),
-        schema=SupportJudgement,
-        max_tokens=100 + 25 * len(items),
+        user=f"EXCERPTS:\n{sources}\n\nSTATEMENTS:\n{listing}",
+        schema=UnsupportedStatements,
+        max_tokens=400,  # reasoning models spend part of this before the short reply
         reserved=True,
         light=True,
     )
-    verdicts = {item.claim_id.strip("[] "): item.supported for item in judgement.items}
-    return [verdicts.get(str(i), False) for i in range(len(items))]
+    failing = {re.sub(r"\D", "", str(i)) for i in reply.unsupported}
+    return [str(i) not in failing for i in range(1, len(items) + 1)]
 
 
 async def _by_minicheck(ctx: RunContext, items: list[Statement]) -> list[bool] | None:

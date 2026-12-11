@@ -91,6 +91,6 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | `quote_match_threshold` | 90 | How closely a quote must match the page (50-100) |
 | `min_quote_words` | 4 | Shorter quotes are rejected |
 | `support_check` | `auto` | Checks each extracted claim against its quote: `minicheck`, `llm`, `off`, or `auto` (MiniCheck if the `verify` extra is installed, else off). Whatever the setting, a claim with a number that is not in its quote is dropped |
-| `answer_check` | `auto` | Checks each statement of the written answer against the quotes it cites, and removes what they do not state. `numbers`: free check that every number is in the quotes; `llm`: also one batched model call (about 1,500-2,500 tokens); `minicheck`: also MiniCheck; `off`. `auto`: MiniCheck if installed, else `llm`, except `numbers` only at quick depth |
+| `answer_check` | `auto` | Checks each statement of the written answer against the quotes it cites, and removes what they do not state. `numbers`: only the free check that every number is in the quotes. `llm` / `minicheck`: also a free word check; statements that add words their quotes lack (a synonym, a name, a negation or comparison) then go to one small model call that returns only the failing ids, or to MiniCheck. `off`. `auto`: MiniCheck if installed, else `llm` |
 | `minicheck_model` | `flan-t5-large` | |
 | `support_threshold` | 0.5 | Minimum support score |

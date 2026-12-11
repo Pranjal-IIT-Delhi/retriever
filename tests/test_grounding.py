@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 
 from retriever import grounding
-from retriever.grounding import check_answer, find_numbers, resolve_mode, unsupported_numbers
+from retriever.grounding import check_answer, find_numbers, new_words, resolve_mode, unsupported_numbers
 from retriever.models import AnswerDraft, RunStats, VerifiedClaim
 from retriever.render import render_html, render_markdown
 from retriever.verify import check_support
@@ -79,29 +79,66 @@ async def test_nothing_supported_gives_a_fixed_sentence_not_model_text(ctx):
     assert "31 March" not in markdown
 
 
+COMPLETED = "(Paris landmarks) The tower was completed in March 1889"
+PAINTED = "(Paris landmarks) The tower is not painted gold"
+
+
+@pytest.mark.parametrize(
+    ("text", "source", "new"),
+    [
+        ("The Eiffel Tower was completed in March 1889.", COMPLETED, []),  # names from the question count
+        ("The tower's completion was in March 1889.", COMPLETED, []),  # word forms match
+        ("The tower was finished in March 1889.", COMPLETED, ["finished"]),  # a synonym is a new word
+        ("The tower was completed in Lyon.", COMPLETED, ["lyon"]),
+        ("It was completed earlier than the Louvre.", COMPLETED, ["earlier", "louvre"]),
+        ("The tower is safe.", COMPLETED, ["safe"]),  # echoing a question word is not a free pass
+        ("The tower is never completed.", COMPLETED, ["never"]),  # a negation the quote lacks
+        ("It is not painted gold.", PAINTED, []),
+        ("The tower is painted gold.", PAINTED, ["not"]),  # the quote's negation was dropped
+    ],
+)
+def test_word_check_finds_what_the_quotes_do_not_say(text, source, new):
+    assert new_words(text, [source], ["Is the Eiffel Tower safe?"]) == new
+
+
 @pytest.mark.asyncio
-async def test_model_check_removes_what_the_quotes_do_not_state(ctx):
+async def test_statements_settled_by_words_need_no_model_call(ctx):
+    claims_ctx(ctx)
+    ctx.settings.answer_check = "llm"
+    llm = FakeLLM({})
+    draft = await check_answer(ctx, llm, answer(tldr={"text": "It was completed in 1889.", "claims": ["C1"]}, key_points=[]))
+    assert draft.tldr.text == "It was completed in 1889."
+    assert llm.calls == []
+    assert ctx.stats.answer_check == "numbers, words"
+
+
+@pytest.mark.asyncio
+async def test_model_checks_only_what_words_could_not_settle(ctx):
     claims_ctx(ctx)
     ctx.settings.answer_check = "llm"
     seen = []
 
     def judge(user):
         seen.append(user)
-        return {"items": [{"claim_id": "0", "supported": True}, {"claim_id": "[1]", "supported": False}]}
+        return {"unsupported": ["1"]}
 
-    llm = FakeLLM({"SupportJudgement": judge})
+    llm = FakeLLM({"UnsupportedStatements": judge})
     draft = await check_answer(
         ctx,
         llm,
         answer(
             tldr={"text": "Completed in 1889.", "claims": ["C1"]},
-            key_points=[{"term": "Why", "text": "Built to show off French steel.", "claims": ["C1"]}],
+            key_points=[
+                {"term": "Why", "text": "Built to show off French steel.", "claims": ["C1"]},
+                {"term": "Height", "text": "The tower stands 330 metres high.", "claims": ["C2"]},
+            ],
         ),
     )
-    assert draft.key_points == []
+    assert [k.term for k in draft.key_points] == ["Height"]
     assert draft.tldr.text == "Completed in 1889."
-    assert ctx.stats.answer_check == "numbers and llm"
-    assert llm.light == ["SupportJudgement"]
+    assert ctx.stats.answer_check == "numbers, words, llm on 2"
+    assert llm.light == ["UnsupportedStatements"]
+    assert "Completed in 1889" not in seen[0]  # settled for free, not sent
     assert "The tower was completed in March 1889" in seen[0]  # judged against the quote
 
 
@@ -111,19 +148,20 @@ async def test_failed_model_check_keeps_the_answer_and_says_so(ctx):
     ctx.settings.answer_check = "llm"
     events = []
     ctx.on_event = lambda kind, message: events.append(kind)
-    draft = await check_answer(ctx, FakeLLM({}), answer(key_points=[], tldr={"text": "Completed in 1889.", "claims": ["C1"]}))
-    assert draft.tldr.text == "Completed in 1889."
-    assert ctx.stats.answer_check == "numbers"
+    draft = await check_answer(
+        ctx, FakeLLM({}), answer(key_points=[{"term": "Why", "text": "Built to show off French steel.", "claims": ["C1"]}])
+    )
+    assert [k.term for k in draft.key_points] == ["Why"]
+    assert ctx.stats.answer_check == "numbers, words"
     assert "warning" in events
 
 
-def test_auto_mode_follows_depth(settings, ctx, monkeypatch):
-    monkeypatch.setattr("retriever.verify.minicheck_installed", lambda: False)
+def test_auto_mode_uses_minicheck_when_installed(ctx, monkeypatch):
     ctx.settings.answer_check = "auto"
-    ctx.settings.depth = "quick"
-    assert resolve_mode(ctx) == "numbers"
-    ctx.settings.depth = "standard"
+    monkeypatch.setattr("retriever.verify.minicheck_installed", lambda: False)
     assert resolve_mode(ctx) == "llm"
+    monkeypatch.setattr("retriever.verify.minicheck_installed", lambda: True)
+    assert resolve_mode(ctx) == "minicheck"
 
 
 @pytest.mark.asyncio

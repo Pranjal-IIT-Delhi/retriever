@@ -97,6 +97,10 @@ class SupportJudgement(ModelReply):
     items: list[SupportItem] = Field(default_factory=list)
 
 
+class UnsupportedStatements(ModelReply):
+    unsupported: list[int | str] = Field(default_factory=list, description="Numbers of the unsupported statements")
+
+
 class Review(ModelReply):
     done: bool = Field(description="True if the verified facts already answer the question well")
     missing: str = Field(description="What is still unknown, or empty if done")

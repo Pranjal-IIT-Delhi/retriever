@@ -163,8 +163,8 @@ class Settings(BaseSettings):
     answer_check: Literal["auto", "llm", "minicheck", "numbers", "off"] = Field(
         default="auto",
         description="Check each answer statement against its cited quotes. numbers: free check that every "
-        "number is in the quotes; llm: also one batched model call; minicheck: also MiniCheck; auto: minicheck "
-        "if installed, else llm, except numbers only at quick depth",
+        "number is in the quotes; llm / minicheck: also a free word check, then a model call or MiniCheck only "
+        "for statements that add words their quotes lack; auto: minicheck if installed, else llm",
     )
 
     @model_validator(mode="after")

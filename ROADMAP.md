@@ -135,9 +135,13 @@ What was done (`retriever/grounding.py`):
 - Numbers check, free and always on: every number must appear in the cited quotes or the
   question. Rounded forms count (8,849 for 8,848.86), years must match exactly, fractions are
   read ("23 1/2"), counts up to 10 are left to the model check.
-- Meaning check (`RETRIEVER_ANSWER_CHECK`): one batched light model call (`llm`, about
-  1,500-2,500 tokens) or MiniCheck. Default `auto`: MiniCheck if installed, else `llm`, except
-  numbers only at quick depth (quick is the cheap mode).
+- Words check, free: a statement whose meaningful words all appear in its cited quotes (word
+  forms compared loosely, the question's names allowed) passes without a model. A synonym, a new
+  name, or a negation or comparison the quotes lack sends it on; so does a negation in the
+  quotes that the statement dropped. Echoing other question words is never a free pass.
+- Meaning check (`RETRIEVER_ANSWER_CHECK`), only for statements the words check could not
+  settle: one small light model call that returns only the failing ids (`llm`), or MiniCheck.
+  Default `auto`: MiniCheck if installed, else `llm`, at every depth.
 - What fails is removed; the stats line says how many statements were checked and removed. If
   the direct answer fails, the first statement that passed replaces it; if none passed, a fixed
   sentence says the facts give no direct answer (the model's uncited text is never shown).
@@ -153,9 +157,20 @@ battery cycles "not specified in the sources", a survey year, a computed range);
 worked example ("6% -> 0.06"). Worked examples with numbers the sources do not give will be
 removed: strict on purpose, since their arithmetic is the model's own and unchecked.
 
+First real measurement (Groq gpt-oss-120b, 2 fact questions, before the words check): the
+model check sent every statement and cost about 826 tokens and one call per question, and
+removed nothing. Target set by the user: validation under 200-400 tokens.
+
+On the 30 saved answers, the words check settles 47 of 198 statements (24%) and 6 of 30
+questions need no model call. Rewording is common, so most statements still go to the model,
+but in a much shorter call. Allowing one reworded word per long statement would settle only 4
+more and could let a key word ("illegal") through, so it was not done.
+
 Still to do:
-- Run the evals with `RETRIEVER_ANSWER_CHECK=llm` to measure its token cost and how many
-  statements it removes, then confirm the quick-depth default.
+- Measure the new call on Groq (tokens per question with `RETRIEVER_ANSWER_CHECK=llm`).
+- Step 3 of the chain: a local checker as an optional extra (HHEM-2.1-Open, LettuceDetect,
+  or MiniCheck, already wired) so most questions spend 0 tokens on checking. Compare them on
+  the saved answers. LettuceDetect also marks which words are unsupported.
 - Comparisons have the lowest verified ratios (0.625 for cmp-sqlite-pg and cmp-python-go):
   read their call logs to see why quotes are not found.
 
