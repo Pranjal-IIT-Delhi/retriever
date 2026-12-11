@@ -77,6 +77,15 @@ What was done:
 - Sentence-id citations are available (`RETRIEVER_EXTRACTION_CITATIONS=sentence`), but the
   default stays `quote` until the evals compare the two.
 
+- Reasoning settings fall back to `reasoning_effort: "low"` for models that reject `"none"`
+  (gpt-oss on Groq did, and then reasoned at its default medium level on every call).
+- Rate limits: all calls to a provider wait as long as it asks after a 429, instead of failing
+  after a few quick retries. The eval script saves after every question and can `--resume`.
+
+First real measurement (Groq, gpt-oss, `fact-eiffel`, quick depth, before these fixes): 8,012
+tokens over 4 calls, of which the eval's reader check is about 1,000. Most of the rest is the
+source text the model must read (about 6 passages) and hidden reasoning.
+
 Still to do: measure the savings once Phase 0 exists, then decide the default citation mode.
 
 Found by reading the code (estimate today: about 10 calls and 20-30k tokens for a standard

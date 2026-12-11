@@ -135,6 +135,12 @@ for claim in report.claims:
 uv run --extra evals python evals/run_evals.py --depth standard
 ```
 
+Results are saved after every question; `--resume <results file>` continues an interrupted run. On a provider with a small rate limit (such as a free tier with 8,000 tokens per minute), start small and run one model call at a time:
+
+```bash
+uv run --extra evals python evals/run_evals.py --limit 5 --depth quick --llm-concurrency 1
+```
+
 ## Project layout
 
 ```

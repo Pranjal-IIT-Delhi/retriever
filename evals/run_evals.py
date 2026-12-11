@@ -3,7 +3,12 @@
 Usage:
     uv run python evals/run_evals.py                      # all questions
     uv run python evals/run_evals.py --only fact-eiffel   # one question
-    uv run python evals/run_evals.py --limit 5
+    uv run python evals/run_evals.py --limit 5 --depth quick
+    uv run python evals/run_evals.py --resume evals/results/20261211-101500.json
+
+On a provider with a small rate limit (for example 8,000 tokens per minute), run one model call
+at a time and a few questions first:
+    uv run python evals/run_evals.py --limit 5 --depth quick --llm-concurrency 1
 
 Metrics per question:
 * verified_ratio : verified claims / claims the model extracted (how often quotes hold up)
@@ -12,9 +17,12 @@ Metrics per question:
                    (tests whether the answer communicates, not just contains, the fact)
 * words          : length of the visible answer (evidence and collapsed sections excluded)
 * reading_ease   : Flesch reading ease of the visible answer (needs the `evals` extra)
-* tokens, llm_calls, seconds
+* tokens, llm_calls, seconds : what retriever itself used to answer
+* reader_tokens  : what the "understood" check used (evaluation cost, not part of an answer)
 
-Results are written to evals/results/<timestamp>.json and summarised in a table.
+Results are written to evals/results/<timestamp>.json after every question, so an interrupted
+run keeps what it finished. `--resume <file>` continues that file: questions already answered
+are skipped, and questions that ended in an error are run again.
 """
 
 from __future__ import annotations
@@ -67,7 +75,8 @@ def reading_ease(text: str) -> float | None:
     return round(textstat.flesch_reading_ease(text), 1)
 
 
-async def reader_check(settings, question: str, visible: str) -> str:
+async def reader_check(settings, question: str, visible: str) -> tuple[str, int]:
+    """(the reader's answer, tokens the check used)."""
     llm = OpenAICompatibleLLM(settings)
     ctx = RunContext(settings=settings, question=question)
     reply = await llm.structured(
@@ -76,8 +85,9 @@ async def reader_check(settings, question: str, visible: str) -> str:
         user=f"TEXT:\n{visible}\n\nQUESTION: {question}",
         schema=ReaderAnswer,
         max_tokens=200,
+        light=True,
     )
-    return reply.answer
+    return reply.answer, ctx.stats.prompt_tokens + ctx.stats.completion_tokens
 
 
 async def evaluate(item: dict, settings) -> dict:
@@ -107,13 +117,18 @@ async def evaluate(item: dict, settings) -> dict:
         direct = report.draft.tldr.text if report.draft else ""
         row["correct"] = contains_any(direct, expected) or contains_any(visible[:600], expected)
         try:
-            reader = await reader_check(settings, item["question"], visible)
+            reader, row["reader_tokens"] = await reader_check(settings, item["question"], visible)
             row["reader_answer"] = reader
             row["understood"] = contains_any(reader, expected)
         except Exception as exc:
             row["understood"] = None
             row["reader_error"] = str(exc)
     row["markdown"] = report.markdown
+    # retriever degrades gracefully when the model or the web fails (it says "no verified answer"),
+    # but for an evaluation that is a failed run, not a result: mark it so --resume runs it again.
+    failed = [f"{f.subquestion_id}: {f.note}" for f in report.findings if f.status == "error"]
+    if failed or row.get("reader_error"):
+        row["error"] = "; ".join(failed) or f"reader check: {row['reader_error']}"
     return row
 
 
@@ -127,36 +142,8 @@ def rate(values: list) -> str:
     return f"{sum(values)}/{len(values)}" if values else "-"
 
 
-async def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--only", nargs="*", help="Question ids to run")
-    parser.add_argument("--limit", type=int)
-    parser.add_argument("--questions", default=str(HERE / "questions.jsonl"))
-    parser.add_argument("--depth", choices=["quick", "standard", "thorough"])
-    args = parser.parse_args()
-
-    items = [json.loads(line) for line in Path(args.questions).read_text().splitlines() if line.strip()]
-    if args.only:
-        items = [i for i in items if i["id"] in set(args.only)]
-    if args.limit:
-        items = items[: args.limit]
-
-    settings = load_settings(depth=args.depth)
-    # Pin the model once so every question (and the reader check) uses the same one.
-    endpoint = await resolve_endpoint(settings)
-    settings.llm_base_url, settings.llm_model, settings.llm_api_key = endpoint.base_url, endpoint.model, endpoint.api_key
-    console.print(f"Model: {endpoint.model} ({endpoint.source}), depth: {settings.depth}")
-    rows = []
-    for item in items:
-        console.print(f"[cyan]{item['id']}[/cyan] {item['question']}")
-        row = await evaluate(item, settings)
-        rows.append(row)
-        console.print(f"  -> {({k: v for k, v in row.items() if k != 'markdown'})}", highlight=False)
-
-    out_dir = HERE / "results"
-    out_dir.mkdir(exist_ok=True)
-    out_file = out_dir / f"{time.strftime('%Y%m%d-%H%M%S')}.json"
-    summary = {
+def summarize(rows: list[dict], settings) -> dict:
+    return {
         "model": settings.llm_model,
         "depth": settings.depth,
         "questions": len(rows),
@@ -167,10 +154,65 @@ async def main() -> None:
         "avg_words": mean([r.get("words") for r in rows]),
         "avg_reading_ease": mean([r.get("reading_ease") for r in rows]),
         "avg_tokens": mean([r.get("tokens") for r in rows]),
+        "avg_llm_calls": mean([r.get("llm_calls") for r in rows]),
         "avg_seconds": mean([r.get("seconds") for r in rows]),
+        "eval_reader_tokens": sum(r.get("reader_tokens") or 0 for r in rows),
     }
-    out_file.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2, ensure_ascii=False))
 
+
+def save(path: Path, rows: list[dict], settings) -> dict:
+    """Write results atomically, so a crash never leaves a half-written file."""
+    summary = summarize(rows, settings)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)
+    return summary
+
+
+async def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", nargs="*", help="Question ids to run")
+    parser.add_argument("--limit", type=int)
+    parser.add_argument("--questions", default=str(HERE / "questions.jsonl"))
+    parser.add_argument("--depth", choices=["quick", "standard", "thorough"])
+    parser.add_argument("--llm-concurrency", type=int, help="Model calls in flight at once (1 for small rate limits)")
+    parser.add_argument("--resume", help="Continue an earlier results file")
+    args = parser.parse_args()
+
+    items = [json.loads(line) for line in Path(args.questions).read_text(encoding="utf-8").splitlines() if line.strip()]
+    if args.only:
+        items = [i for i in items if i["id"] in set(args.only)]
+    if args.limit:
+        items = items[: args.limit]
+
+    settings = load_settings(depth=args.depth, llm_concurrency=args.llm_concurrency)
+    # Pin the model once so every question (and the reader check) uses the same one.
+    endpoint = await resolve_endpoint(settings)
+    settings.llm_base_url, settings.llm_model, settings.llm_api_key = endpoint.base_url, endpoint.model, endpoint.api_key
+
+    rows: list[dict] = []
+    if args.resume:
+        out_file = Path(args.resume)
+        rows = [r for r in json.loads(out_file.read_text(encoding="utf-8")).get("rows", []) if "error" not in r]
+    else:
+        out_dir = HERE / "results"
+        out_dir.mkdir(exist_ok=True)
+        out_file = out_dir / f"{time.strftime('%Y%m%d-%H%M%S')}.json"
+    done = {r["id"] for r in rows}
+    todo = [i for i in items if i["id"] not in done]
+    console.print(
+        f"Model: {endpoint.model} ({endpoint.source}), depth: {settings.depth}, "
+        f"{len(todo)} to run, {len(done)} already done. Saving to {out_file}"
+    )
+
+    for item in todo:
+        console.print(f"[cyan]{item['id']}[/cyan] {item['question']}")
+        row = await evaluate(item, settings)
+        rows.append(row)
+        save(out_file, rows, settings)
+        console.print(f"  -> {({k: v for k, v in row.items() if k != 'markdown'})}", highlight=False)
+
+    summary = save(out_file, rows, settings)
     table = Table(title=f"retriever evals ({settings.llm_model})")
     for key in summary:
         table.add_column(key)
