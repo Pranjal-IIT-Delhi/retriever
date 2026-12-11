@@ -8,7 +8,8 @@
    skipping near-duplicates.
 
 All of this runs locally and costs no model tokens: only the final passages are shown
-to the language model.
+to the language model. Passages the model has already read in this run can be excluded,
+so follow-up research spends tokens only on new text.
 """
 
 from __future__ import annotations
@@ -27,6 +28,29 @@ logger = logging.getLogger("retriever.evidence")
 
 _LINE_RE = re.compile(r"[^\n]+")
 _SENTENCE_RE = re.compile(r"[^.!?\n]+(?:[.!?]+|$)")
+_SENTENCE_SPLIT_RE = re.compile(r"[^.!?\n]+(?:[.!?]+[\"'”’)\]]*|$)")
+
+
+def passage_key(p: Passage) -> tuple[str, int]:
+    return (p.url, p.start)
+
+
+def sentence_spans(text: str) -> list[tuple[int, int]]:
+    """(start, end) of each sentence in `text`, without surrounding spaces."""
+    spans = []
+    for m in _SENTENCE_SPLIT_RE.finditer(text):
+        chunk = m.group()
+        if not chunk.strip():
+            continue
+        start = m.start() + (len(chunk) - len(chunk.lstrip()))
+        end = m.end() - (len(chunk) - len(chunk.rstrip()))
+        spans.append((start, end))
+    return spans
+
+
+def numbered_sentences(p: Passage) -> str:
+    """Passage text with each sentence prefixed by its id, e.g. [P2.3]."""
+    return " ".join(f"[{p.id}.{i}] {p.text[a:b]}" for i, (a, b) in enumerate(sentence_spans(p.text), 1))
 
 
 def _segments(text: str, max_words: int) -> list[tuple[int, int]]:
@@ -151,8 +175,13 @@ def diversify(passages: list[Passage], limit: int, per_source: int) -> list[Pass
     return chosen
 
 
-async def select_passages(query: str, docs: list[Document], settings: Settings) -> list[Passage]:
+async def select_passages(
+    query: str, docs: list[Document], settings: Settings, exclude: set[tuple[str, int]] | None = None
+) -> list[Passage]:
+    """The best passages for `query`. Passages whose key is in `exclude` are left out."""
     passages = [p for doc in docs for p in split_passages(doc, settings.passage_words)]
+    if exclude:
+        passages = [p for p in passages if passage_key(p) not in exclude]
     candidates = await asyncio.to_thread(bm25_rank, query, passages, settings.bm25_candidates)
     ranked = await rerank(query, candidates, settings)
     selected = diversify(ranked, settings.passages_per_subquestion, settings.max_passages_per_source)

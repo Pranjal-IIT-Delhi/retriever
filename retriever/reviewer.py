@@ -17,7 +17,7 @@ def facts_listing(ctx: RunContext, with_sources: bool = False) -> str:
         return "(none yet)"
     lines = []
     for claim in ctx.claims.values():
-        source = f" [{claim.domain}]" if with_sources else ""
+        source = f" [{', '.join(claim.domains)}]" if with_sources else ""
         lines.append(f"{claim.id}{source}: {claim.claim}")
     return "\n".join(lines)
 

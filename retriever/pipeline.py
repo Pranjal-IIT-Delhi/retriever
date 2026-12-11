@@ -120,7 +120,7 @@ class ResearchPipeline:
                 ctx.emit("stage", "Review: enough verified facts to answer")
                 break
             ctx.emit("stage", f"Review: {result.missing or 'gaps found'}; {len(follow_ups)} follow-up(s)")
-            await run_questions(ctx, self.llm, self.tools, follow_ups)
+            await run_questions(ctx, self.llm, self.tools, follow_ups, follow_up=True)
 
 
 async def research(question: str, settings: Settings | None = None, **kwargs) -> Report:

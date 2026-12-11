@@ -4,7 +4,8 @@ Layout, top to bottom: the direct answer, then the blocks the writer chose, then
 extras (details, terms, evidence). Every statement carries numbered citations; each number
 links to the source page with a text fragment (`#:~:text=`) so supporting browsers scroll to
 and highlight the exact quote. PDF citations link to the page number instead.
-An item backed by a single website is marked "(1 source)".
+An item backed by a single website is marked "(1 source)". A fact stated by several sites
+keeps one number; the evidence list shows its other sources.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ from __future__ import annotations
 import html
 from urllib.parse import quote as urlquote
 
-from .models import AnswerDraft, Finding, RunStats, VerifiedClaim
+from .models import AnswerDraft, Finding, RunStats, SourceRef, VerifiedClaim
 
 FRAGMENT_MAX_WORDS = 8
 
@@ -22,7 +23,7 @@ def _encode(text: str) -> str:
     return urlquote(text, safe="").replace("-", "%2D")
 
 
-def fragment_url(claim: VerifiedClaim) -> str:
+def fragment_url(claim: VerifiedClaim | SourceRef) -> str:
     url = claim.url
     if claim.page is not None:
         return f"{url.split('#')[0]}#page={claim.page}"
@@ -60,8 +61,10 @@ class _Citations:
         if not ids:
             return ""
         links = "".join(f"[[{self.number(c)}]]({fragment_url(self.claims[c])})" for c in ids)
-        single = len({self.claims[c].domain for c in ids}) == 1
-        return f" {links}" + (" _(1 source)_" if single else "")
+        return f" {links}" + (" _(1 source)_" if self.single_source(ids) else "")
+
+    def single_source(self, ids: list[str]) -> bool:
+        return len({d for c in ids for d in self.claims[c].domains}) == 1
 
 
 def render_markdown(
@@ -87,11 +90,19 @@ def render_markdown(
     for n, cid in enumerate(cite.order, 1):
         c = claims[cid]
         where = f", p. {c.page}" if c.page else ""
-        evidence.append(f"{n}. “{c.quote}” — [{c.title or c.domain}]({fragment_url(c)}) ({c.domain}{where})")
-    domains = {claims[c].domain for c in cite.order}
-    out += _collapsible(f"Evidence: {len(cite.order)} quotes from {len(domains)} sites", evidence, collapsible)
+        line = f"{n}. “{c.quote}” — [{c.title or c.domain}]({fragment_url(c)}) ({c.domain}{where})"
+        if c.also:
+            line += " · also: " + ", ".join(f"[{ref.domain}]({fragment_url(ref)})" for ref in c.also)
+        evidence.append(line)
+    out += _collapsible(_evidence_title(claims, cite.order), evidence, collapsible)
     out += ["", _stats_line(stats)]
     return "\n".join(out).rstrip() + "\n"
+
+
+def _evidence_title(claims: dict[str, VerifiedClaim], order: list[str]) -> str:
+    quotes = sum(1 + len(claims[c].also) for c in order)
+    sites = {d for c in order for d in claims[c].domains}
+    return f"Evidence: {quotes} quotes from {len(sites)} sites"
 
 
 def _collapsible(title: str, lines: list[str], collapsible: bool) -> list[str]:
@@ -177,9 +188,10 @@ _SECTION_RENDERERS = {
 def _stats_text(stats: RunStats) -> str:
     extracted = stats.claims_extracted
     dropped = stats.claims_quote_not_found + stats.claims_unsupported
+    merged = f", {stats.claims_merged} repeats merged" if stats.claims_merged else ""
     return (
         f"{stats.claims_verified} facts verified against their sources"
-        f" ({dropped} of {extracted} extracted claims dropped) \u00b7 {stats.searches} searches"
+        f" ({dropped} of {extracted} extracted claims dropped{merged}) \u00b7 {stats.searches} searches"
         f" \u00b7 {stats.pages_fetched} pages read \u00b7 {stats.llm_calls} model calls"
         f" \u00b7 {stats.prompt_tokens + stats.completion_tokens:,} tokens \u00b7 {stats.seconds:.0f}s"
     )
@@ -221,7 +233,7 @@ class _HtmlCitations(_Citations):
             f' title="{html.escape(self.claims[c].domain)}: {html.escape(self.claims[c].quote[:160])}">{self.number(c)}</a>'
             for c in ids
         )
-        single = len({self.claims[c].domain for c in ids}) == 1
+        single = self.single_source(ids)
         return f'<span class="cites">{links}</span>' + ('<span class="single">1 source</span>' if single else "")
 
 
@@ -302,13 +314,18 @@ def render_html(
     for n, cid in enumerate(cite.order, 1):
         c = claims[cid]
         where = f", p. {c.page}" if c.page else ""
+        also = ""
+        if c.also:
+            also = " <span class=muted>&middot; also: " + ", ".join(
+                f'<a href="{html.escape(fragment_url(ref))}" target="_blank" rel="noopener noreferrer">{_e(ref.domain)}</a>'
+                for ref in c.also
+            ) + "</span>"
         evidence.append(
             f'<li value="{n}"><q>{_e(c.quote)}</q> &mdash; <a href="{html.escape(fragment_url(c))}" target="_blank" '
-            f'rel="noopener noreferrer">{_e(c.title or c.domain)}</a> <span class=muted>({_e(c.domain)}{where})</span></li>'
+            f'rel="noopener noreferrer">{_e(c.title or c.domain)}</a> <span class=muted>({_e(c.domain)}{where})</span>{also}</li>'
         )
-    domains = {claims[c].domain for c in cite.order}
     out.append(
-        f"<details><summary>Evidence: {len(cite.order)} quotes from {len(domains)} sites</summary>"
+        f"<details><summary>{_e(_evidence_title(claims, cite.order))}</summary>"
         f"<ol class=evidence>{''.join(evidence)}</ol></details>"
     )
     out.append(f"<p class=stats>{_e(_stats_text(stats))}</p>")

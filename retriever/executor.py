@@ -3,6 +3,11 @@
 Sub-questions whose dependencies are finished run concurrently. Inside one sub-question,
 all searches run concurrently and all pages are fetched concurrently (bounded by the
 fetch and per-host limits in the settings).
+
+Follow-up questions from the reviewer skip passages the model has already read *for a similar
+question* in this run. A rephrased follow-up then reads only new text instead of paying again
+for passages that already failed to answer it. A passage read for a different question is still
+shown, because it may hold the answer that the earlier question did not ask for.
 """
 
 from __future__ import annotations
@@ -11,13 +16,25 @@ import asyncio
 import logging
 from typing import Protocol
 
+from rapidfuzz import fuzz
+
 from .context import BudgetExceeded, RunContext
-from .evidence import select_passages
-from .models import ClaimExtraction, Document, Finding, PlannedQuestion, QueryRewrite, SearchHit, VerifiedClaim
+from .evidence import numbered_sentences, passage_key, select_passages
+from .models import (
+    ClaimExtraction,
+    Document,
+    Finding,
+    Passage,
+    PlannedQuestion,
+    QueryRewrite,
+    SearchHit,
+    SentenceExtraction,
+    VerifiedClaim,
+)
 from .planner import dependency_levels
-from .prompts import EXTRACT_SYSTEM, EXTRACT_USER, QUERY_REWRITE_SYSTEM
+from .prompts import EXTRACT_SENTENCES_SYSTEM, EXTRACT_SYSTEM, EXTRACT_USER, QUERY_REWRITE_SYSTEM
 from .search import merge_results
-from .verify import check_quotes, check_support
+from .verify import check_quotes, check_support, claims_from_sentences
 
 logger = logging.getLogger("retriever.executor")
 
@@ -58,8 +75,9 @@ def facts_for(ctx: RunContext, subquestion_ids: list[str]) -> str:
 
 
 def ledger_line(finding: Finding, ctx: RunContext) -> str:
-    domains = {ctx.claims[c].domain for c in finding.claim_ids}
-    head = f"[{finding.subquestion_id}] {finding.question}"
+    domains = {d for c in finding.claim_ids for d in ctx.claims[c].domains}
+    searched = f" (searched: {'; '.join(finding.queries)})" if finding.queries else ""
+    head = f"[{finding.subquestion_id}] {finding.question}{searched}"
     if finding.status == "answered":
         return f"{head} -> {len(finding.claim_ids)} verified fact(s) from {len(domains)} site(s)"
     return f"{head} -> {finding.status.replace('_', ' ')}{': ' + finding.note if finding.note else ''}"
@@ -76,6 +94,7 @@ async def _queries_for(ctx: RunContext, llm, sq: PlannedQuestion) -> list[str]:
             user=f"SUB-QUESTION: {sq.question}\n\nFACTS ALREADY FOUND:\n{known}\n\nCURRENT QUERIES: {sq.search_queries}",
             schema=QueryRewrite,
             max_tokens=300,
+            light=True,
         )
         queries = [q.strip() for q in rewrite.search_queries if q.strip()][:3]
         return queries or sq.search_queries
@@ -86,8 +105,25 @@ async def _queries_for(ctx: RunContext, llm, sq: PlannedQuestion) -> list[str]:
         return sq.search_queries
 
 
+SIMILAR_QUESTION = 85  # rapidfuzz token_set_ratio
+
+
+def seen_passages(ctx: RunContext) -> dict[tuple[str, int], list[str]]:
+    """Passages already shown to the model in this run, with the questions they were read for."""
+    return ctx.extras.setdefault("seen_passages", {})
+
+
+def read_for_similar_question(ctx: RunContext, question: str) -> set[tuple[str, int]]:
+    q = question.lower()
+    return {
+        key
+        for key, questions in seen_passages(ctx).items()
+        if any(fuzz.token_set_ratio(q, earlier.lower()) >= SIMILAR_QUESTION for earlier in questions)
+    }
+
+
 async def research_subquestion(
-    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion
+    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False
 ) -> tuple[Finding, list[VerifiedClaim]]:
     s = ctx.settings
     finding = Finding(subquestion_id=sq.id, question=sq.question)
@@ -110,29 +146,49 @@ async def research_subquestion(
         return finding, []
 
     focus = " ".join([sq.question, *queries])
-    passages = await select_passages(focus, list(docs.values()), s)
+    exclude = read_for_similar_question(ctx, sq.question) if follow_up else None
+    passages = await select_passages(focus, list(docs.values()), s, exclude=exclude)
     if not passages:
-        finding.status, finding.note = "no_evidence", "pages had no relevant passages"
+        finding.status = "no_evidence"
+        finding.note = "only passages already read for a similar question" if exclude else "pages had no relevant passages"
         return finding, []
+    seen = seen_passages(ctx)
+    for p in passages:
+        seen.setdefault(passage_key(p), []).append(sq.question)
 
-    passages_text = "\n\n".join(f"[{p.id}] (from {p.title or p.url})\n{p.text}" for p in passages)
-    extraction = await llm.structured(
-        ctx,
-        system=EXTRACT_SYSTEM.format(max_claims=MAX_CLAIMS_PER_SUBQUESTION),
-        user=EXTRACT_USER.format(question=ctx.question, subquestion=sq.question, passages=passages_text),
-        schema=ClaimExtraction,
-        max_tokens=2000,
-    )
-    extracted = extraction.claims[:MAX_CLAIMS_PER_SUBQUESTION]
-    ctx.stats.claims_extracted += len(extracted)
-
-    quoted = check_quotes(ctx, extracted, passages, docs, sq.id)
+    quoted, extracted = await _extract(ctx, llm, sq, passages, docs)
     supported = await check_support(ctx, llm, quoted)
-    ctx.emit("verified", f"{sq.id}: {len(supported)} of {len(extracted)} claims verified")
+    ctx.emit("verified", f"{sq.id}: {len(supported)} of {extracted} claims verified")
     if not supported:
         finding.status = "no_verified_claims"
         finding.note = "no extracted claim matched its source" if extracted else "pages did not answer it"
     return finding, supported
+
+
+async def _extract(
+    ctx: RunContext, llm, sq: PlannedQuestion, passages: list[Passage], docs: dict[str, Document]
+) -> tuple[list[tuple[VerifiedClaim, str]], int]:
+    """Ask the model for claims; keep those whose quotes are found. Returns (kept, number extracted)."""
+    by_sentence = ctx.settings.extraction_citations == "sentence"
+    if by_sentence:
+        passages_text = "\n\n".join(f"[{p.id}] (from {p.title or p.url})\n{numbered_sentences(p)}" for p in passages)
+    else:
+        passages_text = "\n\n".join(f"[{p.id}] (from {p.title or p.url})\n{p.text}" for p in passages)
+    extraction = await llm.structured(
+        ctx,
+        system=(EXTRACT_SENTENCES_SYSTEM if by_sentence else EXTRACT_SYSTEM).format(max_claims=MAX_CLAIMS_PER_SUBQUESTION),
+        user=EXTRACT_USER.format(question=ctx.question, subquestion=sq.question, passages=passages_text),
+        schema=SentenceExtraction if by_sentence else ClaimExtraction,
+        max_tokens=1200 if by_sentence else 2000,
+        light=True,
+    )
+    extracted = extraction.claims[:MAX_CLAIMS_PER_SUBQUESTION]
+    ctx.stats.claims_extracted += len(extracted)
+    if by_sentence:
+        quoted = claims_from_sentences(ctx, extracted, passages, docs, sq.id)
+    else:
+        quoted = check_quotes(ctx, extracted, passages, docs, sq.id)
+    return quoted, len(extracted)
 
 
 def _register(ctx: RunContext, finding: Finding, claims: list[VerifiedClaim]) -> None:
@@ -144,10 +200,10 @@ def _register(ctx: RunContext, finding: Finding, claims: list[VerifiedClaim]) ->
 
 
 async def _safe_research(
-    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion
+    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False
 ) -> tuple[Finding, list[VerifiedClaim]]:
     try:
-        return await research_subquestion(ctx, llm, tools, sq)
+        return await research_subquestion(ctx, llm, tools, sq, follow_up)
     except BudgetExceeded as exc:
         return Finding(subquestion_id=sq.id, question=sq.question, status="error", note=str(exc)), []
     except Exception as exc:  # one failing sub-question must not sink the run
@@ -156,15 +212,20 @@ async def _safe_research(
         return Finding(subquestion_id=sq.id, question=sq.question, status="error", note=note), []
 
 
-async def run_questions(ctx: RunContext, llm, tools: Tools, questions: list[PlannedQuestion]) -> list[Finding]:
+async def run_questions(
+    ctx: RunContext, llm, tools: Tools, questions: list[PlannedQuestion], follow_up: bool = False
+) -> list[Finding]:
     """Run sub-questions level by level; each level runs in parallel.
+
+    `follow_up` marks the reviewer's follow-up questions: they skip passages already read for a
+    similar question.
 
     Claims are registered after each level, in plan order, so claim ids (and therefore
     citation numbers) do not depend on which request happened to finish first.
     """
     results: list[Finding] = []
     for level in dependency_levels(questions, already_done=set(ctx.findings)):
-        outcomes = await asyncio.gather(*(_safe_research(ctx, llm, tools, sq) for sq in level))
+        outcomes = await asyncio.gather(*(_safe_research(ctx, llm, tools, sq, follow_up) for sq in level))
         for finding, claims in outcomes:
             _register(ctx, finding, claims)
             ctx.findings[finding.subquestion_id] = finding

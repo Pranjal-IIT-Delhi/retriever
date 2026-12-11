@@ -44,6 +44,17 @@ class QueryRewrite(BaseModel):
     search_queries: list[str] = Field(default_factory=list)
 
 
+class SentenceClaim(BaseModel):
+    claim: str = Field(description="One self-contained factual sentence")
+    sentences: list[str] = Field(
+        default_factory=list, description="Ids of the 1-3 consecutive sentences that state this fact, e.g. P2.3"
+    )
+
+
+class SentenceExtraction(BaseModel):
+    claims: list[SentenceClaim] = Field(default_factory=list)
+
+
 class ExtractedClaim(BaseModel):
     claim: str = Field(description="One self-contained factual sentence")
     quote: str = Field(description="Exact words copied from the passage that state this fact")
@@ -162,6 +173,16 @@ class Passage(BaseModel):
     score: float = 0.0
 
 
+class SourceRef(BaseModel):
+    """Another source stating the same fact as a verified claim."""
+
+    quote: str
+    url: str
+    title: str = ""
+    domain: str = ""
+    page: int | None = None
+
+
 class VerifiedClaim(BaseModel):
     id: str = ""
     claim: str
@@ -170,9 +191,19 @@ class VerifiedClaim(BaseModel):
     title: str = ""
     domain: str = ""
     page: int | None = None
+    start: int | None = Field(default=None, description="Offset of the quote in the source text")
     subquestion_id: str = ""
     quote_score: float = 100.0
     support_score: float | None = None
+    also: list[SourceRef] = Field(default_factory=list, description="Other sources that state the same fact")
+
+    @property
+    def domains(self) -> list[str]:
+        out = [self.domain]
+        for ref in self.also:
+            if ref.domain not in out:
+                out.append(ref.domain)
+        return out
 
 
 class Finding(BaseModel):
@@ -196,6 +227,7 @@ class RunStats(BaseModel):
     claims_verified: int = 0
     claims_quote_not_found: int = 0
     claims_unsupported: int = 0
+    claims_merged: int = Field(default=0, description="Repeated facts merged into an earlier one as extra sources")
     review_rounds: int = 0
     seconds: float = 0.0
 

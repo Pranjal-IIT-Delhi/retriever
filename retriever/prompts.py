@@ -58,6 +58,21 @@ Rules:
 - If a passage says something is unknown, undisclosed or disputed, that is a valid claim too.
 - Return at most {max_claims} claims, most useful first. Return an empty list if nothing is relevant."""
 
+EXTRACT_SENTENCES_SYSTEM = """You extract facts from source passages to answer a research question.
+
+Each passage is split into numbered sentences such as [P2.3].
+
+Rules:
+- Use ONLY the passages. Never add facts from memory.
+- Each claim is one short, self-contained sentence that helps answer the question.
+- For every claim, list in `sentences` the ids of the 1 to 3 consecutive sentences that state the
+  fact (for example ["P2.3"] or ["P2.3", "P2.4"]). Cite only sentence ids that appear above.
+- The claim must say nothing that its cited sentences do not say.
+- Keep the subject exact: never attribute a fact about one thing to a different thing that the
+  passage merely mentions nearby.
+- If a passage says something is unknown, undisclosed or disputed, that is a valid claim too.
+- Return at most {max_claims} claims, most useful first. Return an empty list if nothing is relevant."""
+
 EXTRACT_USER = """OVERALL QUESTION: {question}
 SUB-QUESTION: {subquestion}
 

@@ -43,6 +43,7 @@ Budgets are limits, not decisions: the model still decides how many sub-question
 | `llm_concurrency` | 4 | Model calls in flight at once (raise it for vLLM; Ollama serves `OLLAMA_NUM_PARALLEL` at a time) |
 | `llm_timeout` | 180 | Seconds per model call |
 | `structured_output` | `auto` | `json_schema`, `json_object`, or `auto` (try the schema, fall back if the server refuses it) |
+| `llm_reasoning` | `auto` | `auto`: ask the server to skip hidden reasoning on mechanical steps (extraction, query rewriting, checks), which saves many tokens with "thinking" models; servers that reject it are detected and not asked again. `default`: never send reasoning settings |
 | `llm_log_file` | empty | Write every model call (prompt and reply) to this JSONL file |
 | `max_followups_per_round` | 3 | Follow-up questions the reviewer may add per round |
 
@@ -85,6 +86,7 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | `max_passages_per_source` | 3 | So one site cannot fill the evidence |
 | `rerank` | `auto` | Use the cross-encoder if the `rerank` extra is installed; `off` to disable |
 | `rerank_model` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | |
+| `extraction_citations` | `quote` | `quote`: the model copies the exact words, and code finds them on the page. `sentence`: the model cites numbered sentences and code builds the quote, which spends fewer output tokens; pair it with a support check, since the copying step no longer forces the model to read closely |
 | `quote_match_threshold` | 90 | How closely a quote must match the page (50-100) |
 | `min_quote_words` | 4 | Shorter quotes are rejected |
 | `support_check` | `auto` | `minicheck`, `llm`, `off`, or `auto` (MiniCheck if the `verify` extra is installed, else off) |

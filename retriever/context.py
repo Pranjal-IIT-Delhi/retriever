@@ -8,6 +8,7 @@ any number of questions without one run's usage leaking into the next.
 from __future__ import annotations
 
 import asyncio
+import re
 from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -16,9 +17,10 @@ from typing import Any
 from urllib.parse import urlsplit
 
 import httpx
+from rapidfuzz import fuzz
 
 from .config import Settings
-from .models import Document, Finding, RunStats, SearchHit, VerifiedClaim
+from .models import Document, Finding, RunStats, SearchHit, SourceRef, VerifiedClaim
 
 EventHandler = Callable[[str, str], None]
 
@@ -43,6 +45,24 @@ class Budget:
     @property
     def research_calls_left(self) -> int:
         return max(0, self.max_llm_calls - self.reserved_for_answer - self.llm_calls)
+
+
+_NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
+_NEGATIONS = {"not", "no", "never", "none", "without", "cannot", "isn't", "wasn't", "doesn't", "don't", "didn't"}
+
+
+def same_fact(a: str, b: str, threshold: float = 90) -> bool:
+    """True when two claim sentences state the same fact in nearly the same words.
+
+    Conservative on purpose: claims with different numbers, or where only one is negated,
+    are never merged, because those differences are exactly what a reader needs to see.
+    """
+    a_low, b_low = a.lower(), b.lower()
+    if _NUMBER_RE.findall(a_low) != _NUMBER_RE.findall(b_low):
+        return False
+    if bool(_NEGATIONS & set(re.findall(r"[\w']+", a_low))) != bool(_NEGATIONS & set(re.findall(r"[\w']+", b_low))):
+        return False
+    return fuzz.token_sort_ratio(a_low, b_low) >= threshold
 
 
 def domain_of(url: str) -> str:
@@ -83,9 +103,22 @@ class RunContext:
             self.on_event(kind, message)
 
     def add_claim(self, claim: VerifiedClaim) -> VerifiedClaim:
-        """Register a verified claim and give it a stable id (C1, C2, ...)."""
+        """Register a verified claim and give it a stable id (C1, C2, ...).
+
+        A claim that repeats a fact already registered is not added again: its source is
+        attached to the existing claim instead. One fact with several sources keeps the
+        prompts for the reviewer and the writer short, and shows the reader how many sites agree.
+        """
         for existing in self.claims.values():
             if existing.url == claim.url and existing.quote == claim.quote:
+                return existing
+        for existing in self.claims.values():
+            if same_fact(existing.claim, claim.claim):
+                if claim.url != existing.url and all(ref.url != claim.url for ref in existing.also):
+                    existing.also.append(
+                        SourceRef(quote=claim.quote, url=claim.url, title=claim.title, domain=claim.domain, page=claim.page)
+                    )
+                    self.stats.claims_merged += 1
                 return existing
         claim.id = f"C{len(self.claims) + 1}"
         self.claims[claim.id] = claim

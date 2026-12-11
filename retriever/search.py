@@ -199,12 +199,18 @@ def enabled_providers(s: Settings) -> list[str]:
     return [p for p in s.search_providers if available.get(p)]
 
 
+def query_key(query: str) -> str:
+    """Queries that differ only in case, spacing or end punctuation are the same search."""
+    return " ".join(query.lower().split()).strip(" ?!.,;:")
+
+
 async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> list[SearchHit]:
     query = query.strip()
-    if not query:
+    key = query_key(query)
+    if not key:
         return []
-    if query in ctx.search_cache:
-        return ctx.search_cache[query]
+    if key in ctx.search_cache:
+        return ctx.search_cache[key]
     s = ctx.settings
     limit = limit or s.search_results_per_query
     names = enabled_providers(s)
@@ -219,5 +225,5 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
     result_lists = await asyncio.gather(*(one(n) for n in names))
     hits = merge_results(list(result_lists), s, limit)
     ctx.stats.searches += 1
-    ctx.search_cache[query] = hits
+    ctx.search_cache[key] = hits
     return hits
