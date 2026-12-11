@@ -1,0 +1,182 @@
+# Roadmap
+
+This file keeps the plan and the decisions behind it, so they survive between work sessions.
+Update it when a phase finishes or a decision changes.
+
+## Goal
+
+An answer engine that beats AI search answers (such as Google's AI Overviews) on what can be measured:
+
+- every statement traceable to the exact sentence that supports it, checked in code;
+- answers structured for understanding (short answer first, tables, steps, trade-offs);
+- your own files as the primary source, the web as a fallback and a cross-check, and any
+  disagreement between them reported.
+
+We will not beat Google on speed, index size or freshness, and we should not claim to.
+
+## Decisions (keep these unless deliberately changed)
+
+1. **No hard-coded routing.** The model decides how to split and how deep to research. Code
+   only enforces budgets, and acts on *results* (for example "no verified fact was found"),
+   never on guesses about the kind of question.
+2. **Only checked quotes are citations.** A citation means code found the quote in the source.
+   Nothing else may look like a citation.
+3. **Local files first.** When folders are added, they are searched first. The web fills gaps
+   and cross-checks key claims (short answer, numbers, dates).
+4. **Contradictions are reported, collapsed by default.** One summary line (for example
+   "2 disagreements between your files and the web"); opening it shows both quotes side by side,
+   labelled *conflict*, *outdated* or *different scope*.
+5. **Fallback model: the user's choice, one cheap call, clearly labelled.**
+   - The user picks any provider and model and supplies the key (OpenAI-compatible settings,
+     like the main model). We do not require or favour any provider.
+   - It runs only for sub-questions that ended with no verified fact, as one plain call with no
+     tools and no web search (tools would multiply its token use). Its prompt carries a short
+     summary of what was already tried and found, so it does not repeat work.
+   - Its text is shown in a different colour with a label such as "From an external model
+     (name). Not checked against a source." It is never shown as a citation, never counted as
+     verified, and never merged into verified points.
+   - If its text contradicts a verified fact, the verified fact wins and the disagreement is
+     listed with the other contradictions.
+6. **Light install.** The base install stays near 150 MB. Anything heavy (browser, reranker,
+   MiniCheck, OCR, embeddings) is an optional extra.
+7. **Prove before claiming.** No README claim (for example "beats Google") without the eval
+   numbers behind it.
+
+## Phases
+
+Each phase ends with a check that must pass before moving on.
+
+### Phase 0: Measure
+
+- Token use per stage (plan, extract, review, write, support check) in `RunStats` and `--json`.
+- A token budget next to the call budget.
+- A script that summarises the model-call log (`RETRIEVER_LLM_LOG_FILE`).
+- Evals v2 (see "How we test" below): test folder, public question samples, unanswerable
+  questions. Record the baseline.
+
+Done when: a baseline report exists for correctness, citation precision and recall, tokens per
+question and time per question.
+
+### Phase 1: Stop wasting tokens
+
+Found by reading the code (estimate today: about 10 calls and 20-30k tokens for a standard
+question; Phase 0 replaces this with measured numbers):
+
+| Waste | Where | Fix |
+|---|---|---|
+| Repair retry resends the whole prompt, passages included | `llm.py` `structured()` | Repair with only the broken JSON, the error and the schema |
+| The same passages are sent again for overlapping sub-questions and follow-ups | `executor.py` `research_subquestion()` | Remember which passages the model has seen; send only new ones |
+| Follow-up queries are not checked against queries already run | `reviewer.py`, `executor.py` | Skip repeated queries |
+| "Thinking" models spend hidden reasoning tokens on simple extraction | `llm.py` `_complete()` | Turn reasoning off or low where the server supports it |
+| Claims whose quotes fail the check are wasted output | `prompts.py` `EXTRACT_*`, `verify.py` | Try citing numbered sentence ids instead of copying quotes; keep whichever the evals prefer |
+| Near-duplicate facts from several sites lengthen the review and writer prompts | `context.py` `add_claim()`, `reviewer.py` | Merge into one fact with several sources (also makes "1 source" accurate) |
+
+Done when: at least 30% fewer tokens per question, with correctness and citation precision no
+worse than the baseline.
+
+### Phase 2: Local folders (main feature)
+
+- `retriever add <folder>`, `retriever remove <folder>`, `retriever folders`.
+- Index on disk, updated when files change (by modification time and hash). Formats: PDF,
+  DOCX, Markdown, text, HTML. OCR for scanned PDFs only as an extra.
+- Keyword search (BM25) by default; semantic search as an optional extra.
+- Each sub-question searches local files first; the web fills gaps and cross-checks key claims.
+- Citations to files: file, page and line, with a viewer in `retriever web` that highlights the
+  quote (browsers cannot highlight text in local files).
+- Contradiction detection between local and web facts, rendered as in decision 4.
+- A warning when a hosted model would receive excerpts from local files.
+
+Done when, on the test folder: facts present locally are cited from local files; at least 80%
+of planted contradictions are found with at most 10% false alarms (targets can be tuned).
+
+### Phase 3: Fallback model
+
+- Settings: `RETRIEVER_FALLBACK_BASE_URL`, `RETRIEVER_FALLBACK_MODEL`,
+  `RETRIEVER_FALLBACK_API_KEY` (off when empty). `retriever setup` offers it.
+- Behaviour exactly as in decision 5.
+- Renderers (Markdown, terminal, web) show its text in a separate, labelled style.
+
+Done when: an automatic test proves fallback text never appears as a citation or in the
+verified count; the "no answer" rate drops; its token use shows in the stats.
+
+### Phase 4: Proof against Google
+
+- Blind side-by-side on 100 questions against saved Google AI Overviews, judged by people and
+  by a judge model from a different model family; answers shuffled and unbranded.
+- The same citation-support check on both systems.
+- Layout tests, screenshots (light, dark, phone width) and an accessibility check (axe).
+- A small reading test: 5-10 people read an answer for 60 seconds, then answer questions.
+
+Done when: the numbers are good enough to publish in the README.
+
+### Phase 5: Follow-up questions
+
+Conversations that reuse facts already verified (better answers, fewer tokens). Needed before
+the teaching mode.
+
+### Phase 6: Reach
+
+- `retriever check`: verify text someone else wrote (an AI answer, an article, a draft) against
+  its cited sources; each claim marked supported, not found on the cited page, or contradicted.
+- An MCP server exposing `research` and `verify_claims` to other AI tools.
+
+### Phase 7: Teaching mode
+
+A course folder as the source; explanations at a chosen level; quizzes whose answers each link
+to their source sentence.
+
+## How we test
+
+**Useful and correct**
+- Questions with known answers (expanded `evals/`, samples of SimpleQA for facts and FRAMES for
+  multi-step questions) and questions with no answer, which must not be guessed.
+- A test folder we write ourselves, with facts only in the folder, planted contradictions with
+  the web, and outdated facts. Measures: correct answer, local sources used when they had the
+  answer, contradictions found and false alarms.
+
+**Citations correct**
+- Quote exists: enforced in code.
+- Quote supports the sentence: MiniCheck plus a judge model from another family, checked against
+  about 100 human-labelled pairs. Report citation precision (citations that support their
+  sentence) and recall (sentences with a supporting citation), as in the ALCE benchmark.
+- Links land: a browser test opens each highlight link and checks the quote is visible. For
+  local files, check that file, page and position point at the exact text.
+
+**Easy to understand**
+- Layout rules tested on every change: short answer first and at most 25 words; comparisons
+  give a table; how-to questions give steps; no uncited sentence; the contradictions section
+  collapsed; fallback text in its own labelled style.
+- The existing "understood" check: a reader model given only the rendered answer must state the
+  expected fact.
+- The reading test from Phase 4.
+
+## Evidence behind the direction (checked December 2026)
+
+- AI search cites badly: Columbia's Tow Center found eight AI search tools wrong on over 60% of
+  queries ([CJR](https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php)).
+- Google AI Overviews: about 91% correct, but 56% of correct answers were not backed by their
+  sources ([Search Engine Land](https://searchengineland.com/google-ai-overviews-accuracy-2026));
+  about 11% of checkable claims unsupported or contradicted
+  ([WashU](https://source.washu.edu/2026/09/washu-research-finds-gaps-in-google-ai-overview-citations-claims/)).
+- Courts: over 2,000 logged cases with AI-fabricated material
+  ([Thomson Reuters](https://www.thomsonreuters.com/en/institute/articles/genai-hallucinations)).
+- Research papers: fabricated citations in accepted NeurIPS papers
+  ([Fortune](https://fortune.com/2026/01/21/neurips-ai-conferences-research-papers-hallucinations/),
+  [arXiv 2607.00738](https://arxiv.org/abs/2607.00738)).
+- Similar tools are closed or research demos: browser extensions such as AI Fact Checker and
+  Verity; open projects such as [Loki](https://www.github.com/Libr-AI/OpenFactVerification).
+  "Chat with your documents" tools (NotebookLM, AnythingLLM, Khoj, Open WebUI) do not check
+  quotes or report local-versus-web contradictions.
+
+## Status
+
+- [x] v2: verified-quote pipeline, model-made plans, structured answers
+- [x] Zero-config install, depth presets, `web`, `setup`, `doctor`, CI
+- [ ] Phase 0: measure
+- [ ] Phase 1: stop wasting tokens
+- [ ] Phase 2: local folders
+- [ ] Phase 3: fallback model
+- [ ] Phase 4: proof against Google
+- [ ] Phase 5: follow-up questions
+- [ ] Phase 6: `retriever check`, MCP server
+- [ ] Phase 7: teaching mode
