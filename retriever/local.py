@@ -327,7 +327,7 @@ class LocalIndex:
     def _label(path: str, folders: list[str], title: str) -> str:
         for folder in folders:
             if under(path, folder):
-                relative = os.path.relpath(path, folder)
+                relative = Path(os.path.relpath(path, folder)).as_posix()
                 return relative if title in ("", Path(path).name) else f"{title} ({relative})"
         return title or Path(path).name
 
