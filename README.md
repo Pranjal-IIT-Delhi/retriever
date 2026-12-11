@@ -100,7 +100,7 @@ retriever --sources local "What did we decide about the budget?"   # never searc
 ```
 
 - **Formats:** PDF, Word (.docx), Markdown, text and HTML. Hidden folders and build folders (such as `node_modules`) are skipped.
-- **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer.
+- **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer. If the files answer only part of it, the web search covers just the missing part, and is written without names, numbers or other details from your files.
 - **Same checks:** quotes from files are checked against the file, and citations name the file and its page (PDF) or line (text and Markdown).
 - **Kept up to date:** the index (one SQLite file next to the config file) re-reads only files that changed.
 - **Privacy:** with a model on your computer and `--sources local`, nothing leaves your machine. With a hosted model, excerpts of your files are sent to it, and retriever says so. In the default mode, web search queries are written by the model after it has seen your files' titles and snippets, so they can contain words from them.
@@ -158,6 +158,12 @@ Results are saved after every question; `--resume <results file>` continues an i
 
 ```bash
 uv run --extra evals python evals/run_evals.py --limit 5 --depth quick --llm-concurrency 1
+```
+
+For your-files search, `evals/folder` holds the notes of a made-up company and `evals/folder_questions.jsonl` asks 10 questions about them: 4 answered by the files, 2 by the web only, and 4 that need both. Besides correctness, it reports **sources ok**: whether the facts came from where each question needs.
+
+```bash
+uv run --extra evals python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder --depth quick --llm-concurrency 1
 ```
 
 ## Project layout

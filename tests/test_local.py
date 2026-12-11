@@ -8,9 +8,11 @@ import pytest
 
 from retriever import cli
 from retriever.config import load_settings
+from retriever.executor import safe_gap, uncovered_names
 from retriever.local import LocalIndex, LocalTools, coverage, docx_to_text, file_url, is_local_server, query_terms
-from retriever.models import SearchHit
+from retriever.models import SearchHit, VerifiedClaim
 from retriever.pipeline import NoFolders, ResearchPipeline
+from retriever.planner import format_scout
 from tests.conftest import FakeLLM, FakeTools
 
 PLAN_MD = """# Project Zephyr
@@ -288,3 +290,95 @@ async def test_a_hosted_model_receiving_file_excerpts_is_announced(settings, ind
     pipeline.endpoint = Endpoint(base_url="https://api.groq.com/openai/v1", model="m", api_key="k", source="configured")
     await pipeline.run("What budget was approved for Zephyr?")
     assert any(kind == "warning" and "api.groq.com" in message for kind, message in events)
+
+
+# --- going to the web for what the files do not answer -----------------------------
+
+
+
+def test_the_gap_query_never_carries_details_from_the_files():
+    question = "How does the Zephyr budget compare with the industry average?"
+    private = ["The Zephyr budget was approved at 42,000 euros on 3 May by Ingrid Halvorsen."]
+    gap = safe_gap(question, "industry average project budget Halvorsen 42,000 euros", private)
+    assert gap == "industry average project budget"
+    assert safe_gap(question, "Halvorsen 42,000", private) == ""  # nothing safe left to search for
+
+
+def test_names_no_fact_mentions_are_found():
+    claim = VerifiedClaim(claim="The Zephyr budget is 42,000 euros.", quote="Zephyr budget was approved", url="file:///x")
+    assert uncovered_names("How does Zephyr's budget compare with Acme's in Q3?", [claim]) == ["Acme", "Q3"]
+    assert uncovered_names("What is the Zephyr budget?", [claim]) == []
+
+
+def test_the_planner_sees_which_results_are_files():
+    text = format_scout([SearchHit(url="file:///a", title="plan.md", snippet="budget", provider="local"),
+                         SearchHit(url="https://w", title="Web", snippet="average")])
+    assert text.splitlines() == ["- [your file] plan.md: budget", "- Web: average"]
+
+
+def compare_plan(user):
+    return {"understanding": "compare", "language": "English", "clarification_question": "", "sub_questions": [
+        {"id": "S1", "question": "How does the Zephyr budget compare with the industry average?",
+         "search_queries": ["Zephyr budget industry average"]}]}
+
+
+def partial_extract(missing):
+    def handler(user):
+        if "42,000 euros" in user:  # the file
+            return {"claims": [{"claim": "The Zephyr budget was approved at 42,000 euros.",
+                                "quote": "The Zephyr budget was approved at 42,000 euros on 3 May", "passage_id": "P1"}],
+                    "missing": missing}
+        if "50,000 euros" in user:  # the web page
+            return {"claims": [{"claim": "A council approved 50,000 euros.",
+                                "quote": "approved by the council at 50,000 euros", "passage_id": "P1"}], "missing": None}
+        return {"claims": []}
+    return handler
+
+
+def run_with(settings, index, folder, extract, plan=compare_plan, events=None):
+    settings.folders = [str(folder)]
+    web = web_tools()
+    llm = FakeLLM({"Plan": plan, "ClaimExtraction": extract, "AnswerDraft": writer_handler,
+                   "Review": lambda u: {"done": True, "missing": "", "follow_ups": []}})
+    pipeline = ResearchPipeline(settings, llm=llm, tools=web, local=LocalTools(settings, settings.folders, index),
+                                on_event=(lambda k, m: events.append(m)) if events is not None else None)
+    return web, pipeline
+
+
+@pytest.mark.asyncio
+async def test_a_partial_answer_from_files_searches_the_web_for_the_missing_part_only(settings, index, folder):
+    events = []
+    web, pipeline = run_with(settings, index, folder, partial_extract("industry average budget 42,000 euros"), events=events)
+    report = await pipeline.run("How does the Zephyr budget compare with the industry average?")
+    assert web.searched[-1] == "industry average budget"  # the file's figure was stripped
+    assert [c.url.split(":")[0] for c in report.claims] == ["file", "https"]
+    assert any("your files do not say: industry average budget" in m for m in events)
+
+
+@pytest.mark.asyncio
+async def test_files_that_answer_fully_keep_the_web_out(settings, index, folder):
+    web, pipeline = run_with(settings, index, folder, partial_extract(""), plan=plan_handler)
+    report = await pipeline.run("What budget was approved for Zephyr?")
+    assert web.fetched == [] and [c.url.split(":")[0] for c in report.claims] == ["file"]
+
+
+@pytest.mark.asyncio
+async def test_a_name_the_files_never_mention_sends_the_question_to_the_web(settings, index, folder):
+    def acme_plan(user):
+        return {"understanding": "x", "language": "English", "clarification_question": "", "sub_questions": [
+            {"id": "S1", "question": "How does the Zephyr budget compare with Acme's budget?",
+             "search_queries": ["Zephyr budget Acme budget"]}]}
+
+    web, pipeline = run_with(settings, index, folder, partial_extract(""), plan=acme_plan)
+    report = await pipeline.run("How does the Zephyr budget compare with Acme's?")
+    assert web.fetched == ["https://web.example/zephyr"]
+    assert len(report.claims) == 2
+
+
+@pytest.mark.asyncio
+async def test_local_only_records_the_gap_without_searching(settings, index, folder):
+    settings.sources = "local"
+    web, pipeline = run_with(settings, index, folder, partial_extract("industry average budget"))
+    report = await pipeline.run("How does the Zephyr budget compare with the industry average?")
+    assert web.searched == []
+    assert report.findings[0].missing == "industry average budget"

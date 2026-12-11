@@ -10,9 +10,15 @@ On a provider with a small rate limit (for example 8,000 tokens per minute), run
 at a time and a few questions first:
     uv run python evals/run_evals.py --limit 5 --depth quick --llm-concurrency 1
 
+Your-files questions (a made-up company in evals/folder, plus questions that also need the web):
+    uv run python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder
+
 Metrics per question:
 * verified_ratio : verified claims / claims the model extracted (how often quotes hold up)
 * correct        : the answer's direct reply (tldr + first block) contains an expected value
+                   (`expected_any`), or the visible answer contains all of `expected_all`
+* sources_ok     : with --folder, the facts came from where `expect_sources` says: "local"
+                   (your files), "web", or "both"
 * understood     : a reader model, given ONLY the rendered answer, can state the expected value
                    (tests whether the answer communicates, not just contains, the fact)
 * words          : length of the visible answer (evidence and collapsed sections excluded)
@@ -70,9 +76,10 @@ def contains_any(text: str, expected: list[str]) -> bool:
 def reading_ease(text: str) -> float | None:
     try:
         import textstat
-    except ImportError:
+
+        return round(textstat.flesch_reading_ease(text), 1)
+    except Exception:  # not installed, or its word list could not be downloaded
         return None
-    return round(textstat.flesch_reading_ease(text), 1)
 
 
 async def reader_check(settings, question: str, visible: str) -> tuple[str, int]:
@@ -115,10 +122,20 @@ async def evaluate(item: dict, settings) -> dict:
         "seconds": round(time.monotonic() - started, 1),
         "answered": report.draft is not None,
     }
+    used_local = any(c.url.startswith("file:") for c in report.claims)
+    used_web = any(c.url.startswith("http") for c in report.claims)
+    if item.get("expect_sources"):
+        row.update(used_local=used_local, used_web=used_web,
+                   sources_ok=sources_ok(item["expect_sources"], used_local, used_web))
     expected = item.get("expected_any") or []
-    if expected:
+    expected_all = item.get("expected_all") or []
+    if expected_all:
+        row["correct"] = all(contains_any(visible, [e]) for e in expected_all)
+        expected = expected_all[-1:]  # the reader check asks for the last value (the web part in the folder set)
+    elif expected:
         direct = report.draft.tldr.text if report.draft else ""
         row["correct"] = contains_any(direct, expected) or contains_any(visible[:600], expected)
+    if expected:
         try:
             reader, row["reader_tokens"] = await reader_check(settings, item["question"], visible)
             row["reader_answer"] = reader
@@ -133,6 +150,15 @@ async def evaluate(item: dict, settings) -> dict:
     if failed or row.get("reader_error"):
         row["error"] = "; ".join(failed) or f"reader check: {row['reader_error']}"
     return row
+
+
+def sources_ok(expected: str, used_local: bool, used_web: bool) -> bool:
+    """Whether the facts came from where the question needs: your files, the web, or both."""
+    if expected == "local":
+        return used_local
+    if expected == "web":
+        return used_web
+    return used_local and used_web
 
 
 def mean(values: list) -> float | None:
@@ -156,6 +182,7 @@ def summarize(rows: list[dict], settings) -> dict:
         "statements_removed": f"{sum(r.get('statements_removed') or 0 for r in rows)}"
         f"/{sum(r.get('statements_checked') or 0 for r in rows)}",
         "correct": rate([r.get("correct") for r in rows]),
+        "sources_ok": rate([r.get("sources_ok") for r in rows]),
         "understood": rate([r.get("understood") for r in rows]),
         "avg_words": mean([r.get("words") for r in rows]),
         "avg_reading_ease": mean([r.get("reading_ease") for r in rows]),
@@ -183,6 +210,7 @@ async def main() -> None:
     parser.add_argument("--depth", choices=["quick", "standard", "thorough"])
     parser.add_argument("--llm-concurrency", type=int, help="Model calls in flight at once (1 for small rate limits)")
     parser.add_argument("--resume", help="Continue an earlier results file")
+    parser.add_argument("--folder", help="Search this folder before the web (for evals/folder_questions.jsonl)")
     args = parser.parse_args()
 
     items = [json.loads(line) for line in Path(args.questions).read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -192,6 +220,11 @@ async def main() -> None:
         items = items[: args.limit]
 
     settings = load_settings(depth=args.depth, llm_concurrency=args.llm_concurrency)
+    if args.folder:
+        # A separate index, so the evals never touch the user's own.
+        (HERE / "results").mkdir(exist_ok=True)
+        settings.folders = [str(Path(args.folder).resolve())]
+        settings.index_file = str(HERE / "results" / "folder-index.sqlite3")
     # Pin the model once so every question (and the reader check) uses the same one.
     endpoint = await resolve_endpoint(settings)
     settings.llm_base_url, settings.llm_model, settings.llm_api_key = endpoint.base_url, endpoint.model, endpoint.api_key
@@ -220,9 +253,10 @@ async def main() -> None:
 
     summary = save(out_file, rows, settings)
     table = Table(title=f"retriever evals ({settings.llm_model})")
-    for key in summary:
-        table.add_column(key)
-    table.add_row(*(str(v) for v in summary.values()))
+    table.add_column("measure")
+    table.add_column("value")
+    for key, value in summary.items():
+        table.add_row(key, str(value))
     console.print(table)
     console.print(f"Saved {out_file}")
 

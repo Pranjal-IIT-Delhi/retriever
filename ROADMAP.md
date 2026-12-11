@@ -247,6 +247,26 @@ What 2a does (`retriever/local.py`):
   file excerpts. In `auto` mode the model writes web queries after seeing file snippets; this is
   documented in the README.
 
+Added the same day, to send only the missing part of a sub-question to the web (no extra call):
+
+- The extraction reply has a `missing` field: what the passages do not answer, as a short
+  search query in the sub-question's words. If the files gave facts and `missing` is empty,
+  the web is not used; if it is filled, the web is searched for that part only.
+- Privacy: the `missing` query keeps only words from the sub-question or words the files do
+  not contain, so names, numbers and details from the files never reach a search engine. If too
+  little is left, the sub-question's planned queries are used instead. With `sources=local`
+  the gap is only recorded (the reviewer sees it).
+- A free name check backs it up: if a name in the sub-question (a capitalised word or an
+  acronym, such as "Acme" or "Q3") appears in no fact found in the files, the web is searched.
+- The planner sees which scout results are the user's files (`[your file]`) and is asked to
+  split questions that mix file content with web knowledge.
+- The test folder: `evals/folder` (a made-up company, so its facts exist nowhere else) and
+  `evals/folder_questions.jsonl`: 4 questions for the files, 2 for the web only, 4 needing
+  both. The evals report `sources_ok` (the facts came from where the question needs). A test
+  checks, without a model, that file search finds files for the file questions and nothing for
+  the web-only ones. Still missing from the test folder: planted contradictions (2c) and
+  unanswerable questions.
+
 Still open in 2a: tried only on a fake model and small test folders; nothing measured on a
 real folder yet. The web page links to files with `file:` URLs, which browsers block from a
 `http://localhost` page; the viewer in 2b replaces them.

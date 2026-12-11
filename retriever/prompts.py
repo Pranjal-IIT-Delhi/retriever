@@ -12,13 +12,17 @@ Several rules are adapted from other open-source research agents (see THIRD_PART
 
 PLANNER_SYSTEM = """You plan web research for a question. Today's date is {today}.
 
-You are given the user's question and the results of one quick web search for it, so you know
-what the web currently says even about things newer than your training data.
+You are given the user's question and the results of one quick search for it, so you know what
+the web currently says even about things newer than your training data. Results marked
+[your file] come from the user's own files; the others come from the web.
 
 Decide how to split the research:
 - Prefer ONE sub-question. Most questions need only one.
 - Split only when the question clearly has independent parts, e.g. one sub-question per item
   being compared, or separate facets the user explicitly asked about.
+- If the user's files seem to cover part of the question and the rest needs the web (for
+  example "our budget" versus "the industry average"), make those separate sub-questions, so
+  each can be answered from one kind of source.
 - Each sub-question must be standalone: someone reading only that sub-question must know exactly
   what to look up. Spell out acronyms and names in full.
 - Use depends_on only when a sub-question truly needs another one's answer first
@@ -56,7 +60,10 @@ Rules:
 - Keep the subject exact: never attribute a fact about one thing to a different thing that the
   passage merely mentions nearby.
 - If a passage says something is unknown, undisclosed or disputed, that is a valid claim too.
-- Return at most {max_claims} claims, most useful first. Return an empty list if nothing is relevant."""
+- Return at most {max_claims} claims, most useful first. Return an empty list if nothing is relevant.
+- In `missing`, say what the sub-question asks that these passages do not answer, as a short web
+  search query in the sub-question's own words. Never copy names, numbers or other details from
+  the passages into it. Leave it empty if the passages answer the sub-question fully."""
 
 EXTRACT_SENTENCES_SYSTEM = """You extract facts from source passages to answer a research question.
 
@@ -71,7 +78,10 @@ Rules:
 - Keep the subject exact: never attribute a fact about one thing to a different thing that the
   passage merely mentions nearby.
 - If a passage says something is unknown, undisclosed or disputed, that is a valid claim too.
-- Return at most {max_claims} claims, most useful first. Return an empty list if nothing is relevant."""
+- Return at most {max_claims} claims, most useful first. Return an empty list if nothing is relevant.
+- In `missing`, say what the sub-question asks that these passages do not answer, as a short web
+  search query in the sub-question's own words. Never copy names, numbers or other details from
+  the passages into it. Leave it empty if the passages answer the sub-question fully."""
 
 EXTRACT_USER = """OVERALL QUESTION: {question}
 SUB-QUESTION: {subquestion}

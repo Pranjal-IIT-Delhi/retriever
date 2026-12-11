@@ -76,6 +76,11 @@ class SentenceClaim(ModelReply):
 
 class SentenceExtraction(ModelReply):
     claims: list[SentenceClaim] = Field(default_factory=list)
+    missing: str = Field(
+        default="",
+        description="If the passages do not fully answer the sub-question: a short web search query for the "
+        "missing part, in the sub-question's own words; empty if nothing is missing",
+    )
 
 
 class ExtractedClaim(ModelReply):
@@ -86,6 +91,11 @@ class ExtractedClaim(ModelReply):
 
 class ClaimExtraction(ModelReply):
     claims: list[ExtractedClaim] = Field(default_factory=list)
+    missing: str = Field(
+        default="",
+        description="If the passages do not fully answer the sub-question: a short web search query for the "
+        "missing part, in the sub-question's own words; empty if nothing is missing",
+    )
 
 
 class SupportItem(ModelReply):
@@ -246,6 +256,7 @@ class Finding(BaseModel):
     claim_ids: list[str] = Field(default_factory=list)
     status: Literal["answered", "no_pages", "no_evidence", "no_verified_claims", "error"] = "answered"
     note: str = ""
+    missing: str = Field(default="", description="What the sources read did not answer, as the model judged it")
 
 
 class RunStats(BaseModel):
