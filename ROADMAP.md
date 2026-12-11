@@ -57,7 +57,27 @@ Each phase ends with a check that must pass before moving on.
 Done when: a baseline report exists for correctness, citation precision and recall, tokens per
 question and time per question.
 
-### Phase 1: Stop wasting tokens
+### Phase 1: Stop wasting tokens (implemented; savings not yet measured)
+
+What was done:
+
+- Invalid JSON is repaired with a small call holding only the broken reply and the error.
+  Replies with no JSON, or cut off by the token limit, are asked again with the full prompt.
+- Mechanical calls (extraction, query rewriting, LLM support check, repair) ask the server to
+  skip hidden reasoning (`reasoning_effort: "none"` for Ollama, `chat_template_kwargs` for vLLM
+  and llama.cpp). Servers that reject this are detected and not asked again
+  (`RETRIEVER_LLM_REASONING`).
+- Follow-ups skip passages already read **for a similar question** only. Skipping every passage
+  already read lost answers: a passage read for "when was it released" can hold the answer to
+  "what language is it written in", which the first extraction was not asked for.
+- Search results are cached by a normalised query (case, spacing, end punctuation), and the
+  reviewer sees the queries already tried, so it proposes new angles.
+- Repeated facts are merged into one fact with several sources (`also`). Merging is
+  conservative: claims with different numbers, or where only one is negated, are never merged.
+- Sentence-id citations are available (`RETRIEVER_EXTRACTION_CITATIONS=sentence`), but the
+  default stays `quote` until the evals compare the two.
+
+Still to do: measure the savings once Phase 0 exists, then decide the default citation mode.
 
 Found by reading the code (estimate today: about 10 calls and 20-30k tokens for a standard
 question; Phase 0 replaces this with measured numbers):
@@ -73,6 +93,14 @@ question; Phase 0 replaces this with measured numbers):
 
 Done when: at least 30% fewer tokens per question, with correctness and citation precision no
 worse than the baseline.
+
+### Phase 1b: Close the remaining ways the model can answer from memory
+
+- The writer's sentences are not yet checked against the facts they cite: a sentence can cite a
+  real fact while adding words the fact does not support. Check each answer item against its
+  cited claims (MiniCheck, or one batched light model call), and drop or flag what fails.
+- The claim-versus-quote support check is off unless MiniCheck is installed. Decide whether the
+  batched `llm` check should be the default, once Phase 0 shows its token cost.
 
 ### Phase 2: Local folders (main feature)
 
@@ -125,6 +153,16 @@ the teaching mode.
 A course folder as the source; explanations at a chosen level; quizzes whose answers each link
 to their source sentence.
 
+## Ideas for later
+
+- **A small model trained for this pipeline.** Fine-tune a small open model (about 1-4B
+  parameters) on the pipeline's own steps (extract with exact quotes or sentence ids, say "not
+  in the passages" when it is not, fill the JSON schemas), using outputs that passed
+  verification from a larger model as training data. Expected gains: faster and cheaper local
+  runs and fewer invented details. It cannot remove the model's general knowledge (reading text
+  needs it), and the guarantees still come from the checks in code, not from the model. Needs
+  Phase 0 evals first, to show it beats an untrained model of the same size.
+
 ## How we test
 
 **Useful and correct**
@@ -173,7 +211,8 @@ to their source sentence.
 - [x] v2: verified-quote pipeline, model-made plans, structured answers
 - [x] Zero-config install, depth presets, `web`, `setup`, `doctor`, CI
 - [ ] Phase 0: measure
-- [ ] Phase 1: stop wasting tokens
+- [x] Phase 1: stop wasting tokens (measurement waits for Phase 0)
+- [ ] Phase 1b: close the remaining ways to answer from memory
 - [ ] Phase 2: local folders
 - [ ] Phase 3: fallback model
 - [ ] Phase 4: proof against Google
