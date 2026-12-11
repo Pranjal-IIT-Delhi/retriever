@@ -204,6 +204,8 @@ class LocalIndex:
             CREATE VIRTUAL TABLE IF NOT EXISTS docs USING fts5(
                 title, text, tokenize = 'unicode61 remove_diacritics 2'
             );
+            -- without it, a search compares every match with every file (minutes for big folders)
+            CREATE INDEX IF NOT EXISTS files_doc_id ON files(doc_id);
             """
         )
 
@@ -418,12 +420,14 @@ class LocalTools:
             self.index.search, query, self.folders, limit or self.settings.search_results_per_query
         )
         ctx.stats.searches += 1
+        ctx.saw_file_text(*(f"{h.title} {h.snippet}" for h in hits))  # the planner sees these
         return hits
 
     async def fetch(self, ctx: RunContext, url: str, title_hint: str = "") -> Document | None:
         doc = await asyncio.to_thread(self.index.load, url)
         if doc:
             ctx.stats.pages_fetched += 1
+            ctx.saw_file_text(doc.title, doc.text)
         return doc
 
 

@@ -100,10 +100,10 @@ retriever --sources local "What did we decide about the budget?"   # never searc
 ```
 
 - **Formats:** PDF, Word (.docx), Markdown, text and HTML. Hidden folders and build folders (such as `node_modules`) are skipped.
-- **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer. If the files answer only part of it, the web search covers just the missing part, and is written without names, numbers or other details from your files.
+- **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer. If the files answer only part of it, the web search covers just the missing part.
 - **Same checks:** quotes from files are checked against the file, and citations name the file and its page (PDF) or line (text and Markdown).
 - **Kept up to date:** the index (one SQLite file next to the config file) re-reads only files that changed.
-- **Privacy:** with a model on your computer and `--sources local`, nothing leaves your machine. With a hosted model, excerpts of your files are sent to it, and retriever says so. In the default mode, web search queries are written by the model after it has seen your files' titles and snippets, so they can contain words from them.
+- **Privacy:** with a model on your computer and `--sources local`, nothing leaves your machine. With a hosted model, excerpts of your files are sent to it, and retriever says so. In the default mode, every web search is stripped of words the model saw in your files (unless you typed them yourself), so names, numbers and details from your files never reach a search engine. A search with too little left is not made. The cost: a question that needs a fact from your files looked up on the web ("which country is the city we were founded in?", where only your files name the city) gets no web answer for that part; `RETRIEVER_FILE_PRIVACY=off` allows it.
 
 ## Settings
 
@@ -179,6 +179,7 @@ retriever/
   evidence.py   passage splitting, BM25, optional reranking, diversity
   verify.py     quote matching and optional support checking
   local.py      your folders: file reading, the SQLite index, local search
+  privacy.py    keeps words seen in your files out of web searches
   planner.py    scout search + model-made research plan
   executor.py   runs sub-questions in parallel; extract → verify
   reviewer.py   decides whether to stop or research follow-ups

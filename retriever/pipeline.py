@@ -26,6 +26,7 @@ from .llm import OpenAICompatibleLLM
 from .local import LocalTools, is_local_server
 from .models import Plan, Report
 from .planner import make_plan
+from .privacy import words_of
 from .render import render_markdown
 from .reviewer import review
 from .writer import write_answer
@@ -137,6 +138,7 @@ class ResearchPipeline:
         plan = await make_plan(ctx, self.llm, scout)
         if plan.clarification_question.strip() and self.ask_user:
             answer = (await self.ask_user(plan.clarification_question.strip())).strip()
+            ctx.user_words |= words_of(answer)  # the user's own words may go to the web
             if answer:
                 plan = await make_plan(ctx, self.llm, scout, clarification=answer)
         plan.clarification_question = ""

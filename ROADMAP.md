@@ -244,20 +244,18 @@ What 2a does (`retriever/local.py`):
   and the line for text and Markdown (their text is stored unchanged so lines match). The
   terminal shows file citations without links, since its Markdown viewer refuses `file:` links.
 - A warning names the host when a model that is not on this computer or network will receive
-  file excerpts. In `auto` mode the model writes web queries after seeing file snippets; this is
-  documented in the README.
+  file excerpts.
 
 Added the same day, to send only the missing part of a sub-question to the web (no extra call):
 
 - The extraction reply has a `missing` field: what the passages do not answer, as a short
   search query in the sub-question's words. If the files gave facts and `missing` is empty,
   the web is not used; if it is filled, the web is searched for that part only.
-- Privacy: the `missing` query keeps only words from the sub-question or words the files do
-  not contain, so names, numbers and details from the files never reach a search engine. If too
-  little is left, the sub-question's planned queries are used instead. With `sources=local`
-  the gap is only recorded (the reviewer sees it).
+- With `sources=local` the gap is only recorded (the reviewer sees it).
 - A free name check backs it up: if a name in the sub-question (a capitalised word or an
-  acronym, such as "Acme" or "Q3") appears in no fact found in the files, the web is searched.
+  acronym, such as "Acme" or "EU") appears in no fact found in the files, the web is searched.
+  Command words ("Summarize"), months, days and period labels (Q3, H1, FY2026) are not names;
+  an acronym must appear as a whole word ("EU" is not found in "euros").
 - The planner sees which scout results are the user's files (`[your file]`) and is asked to
   split questions that mix file content with web knowledge.
 - The test folder: `evals/folder` (a made-up company, so its facts exist nowhere else) and
@@ -266,6 +264,28 @@ Added the same day, to send only the missing part of a sub-question to the web (
   checks, without a model, that file search finds files for the file questions and nothing for
   the web-only ones. Still missing from the test folder: planted contradictions (2c) and
   unanswerable questions.
+
+Fixed after a review the same day (privacy.py):
+
+- **Planner leak closed.** The planner sees file snippets and writes the sub-questions and their
+  searches, so those could carry file details. Now every web search made while folders are in
+  use (planned, rewritten, follow-up or `missing`) keeps only the user's own words (question and
+  clarification answer), words not seen in the files during the run, and common words. Words
+  "seen" are those of every file search result and file read in the run. A search with fewer
+  than two useful words left is not made. Numbers are caught in other spellings
+  ("184,000" also blocks "184000"). The earlier gap filter allowed the sub-question's words,
+  which the planner wrote after seeing the files; that hole is closed too.
+- The cost: questions that bridge a file fact to the web ("the country of the city the company
+  was founded in", where only the files name the city) get no web answer for that part under
+  the default `file_privacy=strict`; `off` allows it. In the folder evals, `both-country` and
+  `both-trip-country` are such questions.
+- A test runs all 10 folder questions with a model that copies everything it saw in the files
+  into its searches and fails if any word from `evals/folder` (other than the user's own and
+  common words) reaches a web search. With `file_privacy=off` it fails on 8 of 10, as it should.
+- **Search speed.** The index had no index on `files.doc_id`, so each search compared every
+  match with every file: 73 s on 20,000 files. With it: 0.05 s. Indexing 20,000 small files
+  takes ~20 s the first time, and ~0.4 s to check for changes later. Existing index files get
+  the new index when opened.
 
 Still open in 2a: tried only on a fake model and small test folders; nothing measured on a
 real folder yet. The web page links to files with `file:` URLs, which browsers block from a

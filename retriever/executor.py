@@ -21,6 +21,7 @@ from rapidfuzz import fuzz
 
 from .context import BudgetExceeded, RunContext
 from .evidence import numbered_sentences, passage_key, select_passages
+from .grounding import _STOPWORDS, _wordset
 from .models import (
     ClaimExtraction,
     Document,
@@ -144,15 +145,22 @@ async def research_subquestion(
     if claims and not finding.missing and not names:
         return finding, claims
 
-    # Go to the web: for the whole sub-question if the files gave nothing, otherwise only for
-    # the part they did not answer (the model's `missing`, already stripped of file details).
+    # Go to the web: for the whole sub-question if the files gave nothing, otherwise only for the
+    # part they did not answer (the model's `missing`). Every search is first stripped of words
+    # seen in the files (privacy.py); one with too little left is not made.
     if not claims:
-        web_queries, why = queries, "not answered by your files"
+        web_queries, why = ctx.web_queries(queries), "not answered by your files"
     elif finding.missing:
-        web_queries, why = [finding.missing], f"your files do not say: {finding.missing}"
+        web_queries = ctx.web_queries([finding.missing]) or ctx.web_queries(queries)
+        why = f"your files do not say: {finding.missing}"
     else:
-        web_queries, why = queries, f"your files do not mention {', '.join(names)}"
-    ctx.emit("read", f"{sq.id}: {why}; searching the web")
+        web_queries, why = ctx.web_queries(queries), f"your files do not mention {', '.join(names)}"
+    if not web_queries:
+        ctx.emit("read", f"{sq.id}: {why}; no web search, as each one would carry words from your files")
+        if not claims:
+            finding.note = "not in your files; a web search would have carried words from them"
+        return finding, claims
+    ctx.emit("read", f"{sq.id}: {why}; searching the web for: {'; '.join(web_queries)}")
     web = Finding(subquestion_id=sq.id, question=sq.question)
     web_claims = await _read_and_extract(ctx, llm, tools, sq, web_queries, web, follow_up, "pages")
     finding.queries += [q for q in web_queries if q not in finding.queries]
@@ -164,14 +172,21 @@ async def research_subquestion(
 
 
 _NAME_RE = re.compile(r"\b(?:[A-Z][\w'’-]*[A-Za-z0-9]|[A-Z]{2,}\d*|[A-Z]\d+)")
-_NOT_NAMES = frozenset(
-    {
-        "what", "when", "where", "which", "who", "whom", "whose", "why", "how", "is", "are", "was", "were", "do",
-        "does", "did", "can", "could", "should", "would", "will", "the", "a", "an", "in", "on", "for", "of", "and",
-        "or", "compare", "list", "explain", "describe", "give", "find", "our", "my", "your", "their", "its", "it",
-        "this", "that", "these", "those", "i", "we", "if", "between", "versus", "vs",
-    }
+# Capitalised words that are not names: question and command words (a sentence's first word is
+# capitalised), months and days, and period labels (Q3, H1, FY2026) that files rarely spell out.
+_NOT_NAMES = _STOPWORDS | _wordset(
+    """
+    what when where which who whom whose why how is are was were do does did can could should would
+    will the a an in on for of and or compare list explain describe give find our my your their its it
+    this that these those i we if between versus vs please summarize summarise summary show tell name
+    state identify outline calculate estimate check define note see look show also then first last
+    next previous current latest total average all both each new old other
+    january february march april may june july august september october november december
+    jan feb mar apr jun jul aug sep sept oct nov dec
+    monday tuesday wednesday thursday friday saturday sunday today yesterday tomorrow
+    """
 )
+_PERIOD_RE = re.compile(r"(?:Q[1-4]|H[12]|FY\d{0,4})", re.IGNORECASE)
 
 
 def uncovered_names(question: str, claims: list[VerifiedClaim]) -> list[str]:
@@ -184,25 +199,16 @@ def uncovered_names(question: str, claims: list[VerifiedClaim]) -> list[str]:
     out = []
     for raw in _NAME_RE.findall(question):
         name = re.sub(r"['’]s$", "", raw)
-        if name.lower() in _NOT_NAMES or name in out:
+        if name.lower() in _NOT_NAMES or _PERIOD_RE.fullmatch(name) or name in out:
             continue
-        if not re.search(rf"\b{re.escape(name.lower())}", found):
+        # an acronym must appear as a word ("EU" is not in "euros"); a name may have an ending
+        pattern = rf"\b{re.escape(name.lower())}" + (r"\b" if name.isupper() else "")
+        if not re.search(pattern, found):
             out.append(name)
     return out
 
 
-_GAP_WORD_RE = re.compile(r"[^\W_]+(?:[.,'’-][^\W_]+)*")
 MAX_GAP_WORDS = 12
-
-
-def safe_gap(question: str, missing: str, private_texts: list[str]) -> str:
-    """The model's `missing` query, keeping only words from the sub-question or words the user's
-    files do not contain, so names, numbers and details from private files never reach a web
-    search engine. Empty when too little is left to search for."""
-    question_words = {w.lower() for w in _GAP_WORD_RE.findall(question)}
-    private = {w.lower() for t in private_texts for w in _GAP_WORD_RE.findall(t)}
-    kept = [w for w in _GAP_WORD_RE.findall(missing) if w.lower() in question_words or w.lower() not in private]
-    return " ".join(kept[:MAX_GAP_WORDS]) if len(kept) >= 2 else ""
 
 
 async def _read_and_extract(
@@ -243,10 +249,7 @@ async def _read_and_extract(
         seen.setdefault(passage_key(p), []).append(sq.question)
 
     quoted, extracted, missing = await _extract(ctx, llm, sq, passages, docs)
-    if what == "files":
-        finding.missing = safe_gap(sq.question, missing, [p.text for p in passages] + [d.title for d in docs.values()])
-    else:
-        finding.missing = " ".join(missing.split()[:MAX_GAP_WORDS])
+    finding.missing = " ".join(missing.split()[:MAX_GAP_WORDS])
     supported = await check_support(ctx, llm, quoted)
     ctx.emit("verified", f"{sq.id}: {len(supported)} of {extracted} claims verified")
     if not supported:

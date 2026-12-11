@@ -127,6 +127,11 @@ class Settings(BaseSettings):
         default="auto",
         description="auto: your folders first, the web for what they do not answer; local: folders only; web: web only",
     )
+    file_privacy: Literal["strict", "off"] = Field(
+        default="strict",
+        description="strict: web searches never carry words seen in your files unless you typed them; "
+        "off: searches go as the model wrote them (needed when a fact from your files must be looked up on the web)",
+    )
     index_file: str = Field(default="", description="Empty: index.sqlite3 next to the config file")
     max_file_mb: float = Field(default=50.0, gt=0, description="Larger files are not indexed")
     local_max_pdf_pages: int = Field(default=2000, ge=1)
