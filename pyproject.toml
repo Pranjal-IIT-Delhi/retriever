@@ -32,6 +32,8 @@ dependencies = [
 rerank = ["sentence-transformers>=6.3.0"]
 # MiniCheck: checks that each quote actually supports its claim (downloads a model on first use).
 verify = ["minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"]
+# Headless Chromium for pages that need JavaScript (then run: playwright install chromium).
+browser = ["playwright>=1.66.0"]
 # Readability scores in the evaluation script.
 evals = ["textstat>=0.7.13"]
 

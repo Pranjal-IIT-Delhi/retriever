@@ -4,8 +4,9 @@
 * PDFs are extracted page by page with pypdfium2, so quotes can link to `#page=N`.
 * Plain text is used as is.
 
-If a page cannot be fetched or extracted locally (blocked, script-rendered, ...) and
-`READER_FALLBACK=jina`, the Jina Reader service is tried once.
+If a page yields too little text (script-rendered sites, cookie walls), it is retried:
+1. in a headless browser, if the optional `browser` extra (Playwright) is installed;
+2. through the Jina Reader service, unless `RETRIEVER_READER_FALLBACK=none`.
 """
 
 from __future__ import annotations
@@ -123,6 +124,63 @@ async def _reader_fetch(ctx: RunContext, url: str, title_hint: str) -> Document 
     return Document(url=url, title=title_hint, text=_clean(resp.text), kind="html")
 
 
+def browser_available() -> bool:
+    try:
+        import playwright.async_api  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+async def _browser(ctx: RunContext):
+    """One headless Chromium per run, started on first use."""
+    lock = ctx.extras.setdefault("browser_lock", asyncio.Lock())
+    async with lock:
+        if "browser" not in ctx.extras:
+            from playwright.async_api import async_playwright
+
+            playwright = await async_playwright().start()
+            try:
+                browser = await playwright.chromium.launch(headless=True)
+            except Exception:
+                await playwright.stop()
+                ctx.extras["browser"] = None  # Chromium not installed: do not try again this run
+                raise
+            ctx.extras["playwright"] = playwright
+            ctx.extras["browser"] = browser
+    return ctx.extras["browser"]
+
+
+async def close_browser(ctx: RunContext) -> None:
+    browser = ctx.extras.pop("browser", None)
+    playwright = ctx.extras.pop("playwright", None)
+    if browser is not None:
+        await browser.close()
+    if playwright is not None:
+        await playwright.stop()
+
+
+async def _browser_fetch(ctx: RunContext, url: str, title_hint: str) -> Document | None:
+    s = ctx.settings
+    if s.browser_fallback == "off" or not browser_available() or ctx.extras.get("browser", False) is None:
+        return None
+    browser = await _browser(ctx)
+    if browser is None:
+        return None
+    page = await browser.new_page(user_agent=s.user_agent)
+    try:
+        await page.goto(url, wait_until="domcontentloaded", timeout=s.fetch_timeout * 1000)
+        try:
+            await page.wait_for_load_state("networkidle", timeout=4000)
+        except Exception as exc:  # busy pages never go idle; use what has rendered
+            logger.debug("no network idle for %s: %s", url, exc)
+        html = await page.content()
+    finally:
+        await page.close()
+    text, title = await asyncio.to_thread(html_to_text, html, url)
+    return Document(url=url, title=title or title_hint, text=text, kind="html")
+
+
 async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Document | None:
     s = ctx.settings
     if is_skipped(url, s):
@@ -138,6 +196,12 @@ async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Doc
             logger.info("local fetch failed for %s: %s", url, exc)
         except Exception as exc:  # parser crashes on hostile pages must not end the run
             logger.warning("extraction failed for %s: %s", url, exc)
+
+        if doc is None or len(doc.text) < s.min_document_chars:
+            try:
+                doc = await _browser_fetch(ctx, url, title_hint) or doc
+            except Exception as exc:  # a browser failure must not end the run
+                logger.info("browser fallback failed for %s: %s", url, exc)
 
         if (doc is None or len(doc.text) < s.min_document_chars) and s.reader_fallback == "jina":
             try:
