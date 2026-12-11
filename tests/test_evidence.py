@@ -1,0 +1,54 @@
+import pytest
+
+from retriever.evidence import bm25_rank, diversify, select_passages, split_passages
+from retriever.models import Document, Passage
+
+PARAS = [
+    "Cats are small carnivorous mammals that people keep as pets in many homes around the world today.",
+    "The stock market fell sharply on Tuesday after a weak report on manufacturing output in several regions.",
+    "Domestic cats sleep for twelve to sixteen hours a day and are most active at dawn and dusk hours.",
+    "Rainfall in the region was below average for the third consecutive year, worrying local farmers greatly.",
+]
+
+
+def test_passages_point_back_into_the_document():
+    doc = Document(url="https://a.org", title="A", text="\n".join(PARAS * 3))
+    passages = split_passages(doc, target_words=30)
+    assert len(passages) > 3
+    for p in passages:
+        assert doc.text[p.start : p.start + len(p.text)] == p.text
+
+
+def test_very_long_line_is_split_into_sentences():
+    long_line = " ".join(f"Sentence number {i} talks about something rather specific." for i in range(60))
+    doc = Document(url="https://b.org", text=long_line)
+    passages = split_passages(doc, target_words=40)
+    assert len(passages) >= 5
+    assert all(len(p.text.split()) <= 90 for p in passages)
+
+
+def test_bm25_ranks_relevant_passages_first_with_stemming():
+    passages = [Passage(url="u", text=t, start=0) for t in PARAS]
+    ranked = bm25_rank("how long does a cat sleep", passages, k=4)
+    assert "sleep" in ranked[0].text
+
+
+def test_diversify_limits_per_source_and_drops_near_duplicates():
+    topics = ["apples ripen in autumn orchards", "bees pollinate spring blossoms", "frost damages young buds",
+              "pruning happens during winter dormancy", "cider presses run in October"]
+    a = [Passage(url="https://a.org", text=f"Growers note that {t}.", start=i) for i, t in enumerate(topics)]
+    dup = Passage(url="https://b.org", text=a[0].text, start=0)
+    other = Passage(url="https://c.org", text="A completely different statement about rivers and boats.", start=0)
+    chosen = diversify(a + [dup, other], limit=10, per_source=2)
+    urls = [p.url for p in chosen]
+    assert urls.count("https://a.org") == 2
+    assert "https://b.org" not in urls
+    assert "https://c.org" in urls
+
+
+@pytest.mark.asyncio
+async def test_select_passages_assigns_ids(settings):
+    docs = [Document(url=f"https://{i}.org", title=str(i), text="\n".join(PARAS)) for i in range(3)]
+    selected = await select_passages("cat sleep hours", docs, settings)
+    assert [p.id for p in selected] == [f"P{i}" for i in range(1, len(selected) + 1)]
+    assert len(selected) <= settings.passages_per_subquestion
