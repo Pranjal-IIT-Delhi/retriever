@@ -213,3 +213,38 @@ async def test_rate_limit_pause_is_shared_by_parallel_calls(ctx, no_real_waiting
     llm_module._RESUME_AT[llm.server] = llm_module.time.monotonic() + 30
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
     assert len(no_real_waiting) == 1 and 29 < no_real_waiting[0] <= 30
+
+
+def generation_rejected(failed: str):
+    request = httpx.Request("POST", "http://localhost/v1/chat/completions")
+    body = {"message": "Failed to validate JSON. Please adjust your prompt.", "code": "json_validate_failed",
+            "failed_generation": failed}
+    return openai.BadRequestError(
+        "Error code: 400 - Failed to validate JSON", response=httpx.Response(400, request=request), body=body
+    )
+
+
+@pytest.mark.asyncio
+async def test_rejected_generation_retries_with_more_tokens_and_keeps_settings(ctx):
+    llm, completions = make_llm(ctx.settings, [generation_rejected('{"search_q'), '{"search_queries": ["a"]}'])
+    hints = llm.reasoning_hints
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, max_tokens=200, light=True)
+    assert out.search_queries == ["a"]
+    assert [r["max_tokens"] for r in completions.requests] == [200, 400]
+    assert llm.mode == "json_schema" and llm.reasoning_hints == hints
+    assert completions.requests[1]["response_format"]["type"] == "json_schema"
+
+
+@pytest.mark.asyncio
+async def test_rejected_generation_that_we_accept_needs_no_second_call(ctx):
+    llm, completions = make_llm(ctx.settings, [generation_rejected('{"search_queries": null}')])
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert out.search_queries == []
+    assert len(completions.requests) == 1
+
+
+@pytest.mark.asyncio
+async def test_rejected_generation_twice_gives_up(ctx):
+    llm, _ = make_llm(ctx.settings, [generation_rejected(""), generation_rejected("")])
+    with pytest.raises(RuntimeError, match="valid QueryRewrite"):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)

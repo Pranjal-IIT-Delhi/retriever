@@ -84,7 +84,7 @@ async def reader_check(settings, question: str, visible: str) -> tuple[str, int]
         system="Answer the question in at most 20 words using ONLY the text provided. If the text does not say, answer 'unknown'.",
         user=f"TEXT:\n{visible}\n\nQUESTION: {question}",
         schema=ReaderAnswer,
-        max_tokens=200,
+        max_tokens=600,  # reasoning models spend part of this before the JSON starts
         light=True,
     )
     return reply.answer, ctx.stats.prompt_tokens + ctx.stats.completion_tokens

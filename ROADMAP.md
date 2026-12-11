@@ -96,6 +96,14 @@ correct, 0.8-1.0 of extracted claims verified. Next saving to try: let the plan 
 passages on simple facts, and log the prompt/reasoning/answer split per call to see where the
 rest goes.
 
+Full quick-depth run (Groq, gpt-oss-120b, 30 questions, 2026-12-11): 28/28 correct (2 open
+questions have no fixed answer), 0.903 of extracted claims verified, 3.0 calls and about 6,200
+tokens per question (facts about 5,400, comparisons and explanations about 7,100), about 40 s.
+About 2,000 tokens per question are fixed prompt and schema text; not worth cutting yet.
+Weakest verified ratios are comparisons (cmp-sqlite-pg and cmp-python-go at 0.625): look there first
+in Phase 1b. One eval-only failure: the reader check's 200-token cap was used up by gpt-oss
+reasoning, and Groq rejected the cut-off JSON; fixed (see llm.py, rejected generations).
+
 Still to do: measure the savings once Phase 0 exists, then decide the default citation mode.
 
 Found by reading the code (estimate today: about 10 calls and 20-30k tokens for a standard

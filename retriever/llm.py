@@ -192,6 +192,20 @@ class OpenAICompatibleLLM:
                     light = True
             except openai.BadRequestError as exc:
                 last_error = exc
+                if _generation_rejected(exc):
+                    # The server checked the model's reply and refused it (Groq: json_validate_failed),
+                    # usually because hidden reasoning used up max_tokens. This is a bad reply, not an
+                    # unsupported setting: keep the mode and reasoning settings.
+                    failed = _failed_generation(exc)
+                    try:
+                        return schema.model_validate_json(extract_json(failed))  # our check may accept it
+                    except (ValidationError, ValueError):
+                        pass
+                    invalid_replies += 1
+                    logger.warning("server rejected the %s reply (%s); retrying with more tokens", schema.__name__, exc)
+                    prompt = (system, user + _retry_note(schema, exc, truncated=True))
+                    max_tokens *= 2
+                    continue
                 message = str(exc).lower()
                 if light and self.reasoning_hints and (any(w in message for w in _REASONING_WORDS) or self.mode != "json_schema"):
                     self._drop_reasoning_hint()
@@ -276,6 +290,18 @@ class OpenAICompatibleLLM:
                 fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
         except OSError as exc:
             logger.warning("could not write model log: %s", exc)
+
+
+def _generation_rejected(exc: openai.BadRequestError) -> bool:
+    """The server refused the model's own reply (as opposed to a request setting)."""
+    text = str(exc).lower()
+    return exc.code == "json_validate_failed" or "failed to validate json" in text or "failed_generation" in text
+
+
+def _failed_generation(exc: openai.BadRequestError) -> str:
+    body = exc.body if isinstance(exc.body, dict) else {}
+    value = body.get("failed_generation")
+    return value if isinstance(value, str) else ""
 
 
 def _retry_note(schema: type[BaseModel], error: Exception, truncated: bool) -> str:
