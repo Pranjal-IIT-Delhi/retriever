@@ -2,14 +2,31 @@
 
 Structured calls ask the server for JSON matching a Pydantic schema. Servers that do not
 support `json_schema` response formats are detected on the first failure and switched to
-plain JSON mode with the schema in the prompt. Output that fails validation is retried once,
-with the validation error shown to the model so it can repair its answer.
+plain JSON mode with the schema in the prompt.
+
+Token savings:
+* Output that fails validation is repaired with a small call that carries only the broken
+  JSON and the error, not the original prompt (which can hold thousands of tokens of
+  passages). Only a reply with no JSON at all, or one cut off by the token limit, is retried
+  with the full prompt.
+* "Light" calls (extraction, query rewriting, support checks) ask the server to skip hidden
+  reasoning, which thinking models otherwise spend on simple, mechanical steps. First
+  `reasoning_effort: "none"` (Ollama) with `chat_template_kwargs` (vLLM, llama.cpp); if the
+  server rejects that, `reasoning_effort: "low"` (gpt-oss and other models that only accept
+  low / medium / high); if that is rejected too, nothing. Each rejection happens once.
+
+Rate limits: when the provider answers 429, every call to that server waits the time the
+provider asks for (`retry-after`, or the token-limit reset time), so parallel calls do not
+keep hitting the limit. A wait longer than `RETRIEVER_LLM_RATE_LIMIT_WAIT` gives up with a
+clear message (for example when a daily quota is used up).
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
+import random
 import re
 import time
 from typing import Protocol, TypeVar
@@ -25,6 +42,61 @@ logger = logging.getLogger("retriever.llm")
 T = TypeVar("T", bound=BaseModel)
 
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+_REASONING_WORDS = ("reasoning", "chat_template", "enable_thinking", "think")
+MAX_REPAIR_CHARS = 12_000
+
+# Settings tried in order on light calls; a server that rejects one gets the next.
+REASONING_HINTS: list[dict] = [
+    {"reasoning_effort": "none", "extra_body": {"chat_template_kwargs": {"enable_thinking": False}}},
+    {"reasoning_effort": "low"},
+]
+
+# When each model server may be called again after a rate limit (monotonic clock), shared by
+# every client in this process so parallel calls and later runs all respect it.
+_RESUME_AT: dict[str, float] = {}
+_DURATION_RE = re.compile(r"(\d+(?:\.\d+)?)(ms|h|m|s)")
+
+
+class RateLimited(RuntimeError):
+    """The model provider's rate limit needs a longer wait than allowed."""
+
+
+def parse_duration(text: str) -> float | None:
+    """Seconds in "7.66s", "2m59.5s", "1h2m", "250ms" or a plain number of seconds."""
+    text = text.strip().lower()
+    if not text:
+        return None
+    try:
+        return float(text)
+    except ValueError:
+        pass
+    parts = _DURATION_RE.findall(text)
+    if not parts:
+        return None
+    scale = {"ms": 0.001, "s": 1, "m": 60, "h": 3600}
+    return sum(float(n) * scale[unit] for n, unit in parts)
+
+
+def retry_after(exc: openai.RateLimitError) -> float | None:
+    headers = getattr(getattr(exc, "response", None), "headers", None) or {}
+    if (ms := headers.get("retry-after-ms")) and (value := parse_duration(ms)) is not None:
+        return value / 1000
+    for name in ("retry-after", "x-ratelimit-reset-tokens"):
+        if (raw := headers.get(name)) and (value := parse_duration(raw)) is not None:
+            return value
+    return None
+
+REPAIR_SYSTEM = """You fix JSON so that it is valid for a schema.
+Keep the content. Change only what the error requires. Reply with one JSON object only."""
+
+REPAIR_USER = """This JSON is not valid for the {schema} schema.
+
+ERROR:
+{error}
+
+JSON:
+{raw}
+"""
 
 
 class LanguageModel(Protocol):
@@ -37,6 +109,7 @@ class LanguageModel(Protocol):
         schema: type[T],
         max_tokens: int = 1500,
         reserved: bool = False,
+        light: bool = False,
     ) -> T: ...
 
 
@@ -65,9 +138,20 @@ class OpenAICompatibleLLM:
             base_url=base_url or settings.llm_base_url,
             api_key=api_key or settings.llm_api_key or "not-needed",
             timeout=settings.llm_timeout,
-            max_retries=3,  # the SDK backs off on 429 / 5xx by itself
+            max_retries=2,  # the SDK retries 5xx and short 429s; longer rate limits are handled below
         )
         self.mode = "json_schema" if settings.structured_output in ("auto", "json_schema") else "json_object"
+        self.hint_level = 0 if settings.llm_reasoning == "auto" else len(REASONING_HINTS)
+        self.server = str(getattr(self.client, "base_url", "") or base_url or settings.llm_base_url)
+
+    @property
+    def reasoning_hints(self) -> dict | None:
+        """The reasoning settings sent on light calls now, or None."""
+        return REASONING_HINTS[self.hint_level] if self.hint_level < len(REASONING_HINTS) else None
+
+    def _drop_reasoning_hint(self) -> None:
+        logger.info("server rejected reasoning settings %s; trying the next option", self.reasoning_hints)
+        self.hint_level += 1
 
     async def structured(
         self,
@@ -78,33 +162,67 @@ class OpenAICompatibleLLM:
         schema: type[T],
         max_tokens: int = 1500,
         reserved: bool = False,
+        light: bool = False,
     ) -> T:
+        """One validated structured reply. `light` marks mechanical steps that need no reasoning."""
         last_error: Exception | None = None
-        repair_note = ""
+        prompt = (system, user)
         invalid_replies = 0
         while invalid_replies < 2:
             ctx.budget.charge(reserved=reserved)
+            raw, finish = "", None
             try:
-                raw = await self._complete(ctx, system, user + repair_note, schema, max_tokens)
+                raw, finish = await self._complete(ctx, prompt[0], prompt[1], schema, max_tokens, light)
                 return schema.model_validate_json(extract_json(raw))
             except (ValidationError, ValueError) as exc:
                 invalid_replies += 1
                 last_error = exc
-                repair_note = (
-                    f"\n\nYour previous reply was not valid for the {schema.__name__} schema:\n"
-                    f"{str(exc)[:600]}\nReply again with one corrected JSON object only."
-                )
-                logger.warning("invalid %s output, retrying: %s", schema.__name__, exc)
+                logger.warning("invalid %s output (%s), retrying: %s", schema.__name__, finish, exc)
+                if finish == "length" or "{" not in raw:
+                    # Nothing usable to repair: ask again with the full prompt.
+                    prompt = (system, user + _retry_note(schema, exc, truncated=finish == "length"))
+                    if finish == "length":
+                        max_tokens = int(max_tokens * 1.5)
+                else:
+                    # Repair only the reply; the original prompt is not needed for that.
+                    prompt = (
+                        REPAIR_SYSTEM,
+                        REPAIR_USER.format(schema=schema.__name__, error=str(exc)[:600], raw=raw[:MAX_REPAIR_CHARS]),
+                    )
+                    light = True
             except openai.BadRequestError as exc:
                 last_error = exc
+                if _generation_rejected(exc):
+                    # The server checked the model's reply and refused it (Groq: json_validate_failed),
+                    # usually because hidden reasoning used up max_tokens. This is a bad reply, not an
+                    # unsupported setting: keep the mode and reasoning settings.
+                    failed = _failed_generation(exc)
+                    try:
+                        return schema.model_validate_json(extract_json(failed))  # our check may accept it
+                    except (ValidationError, ValueError):
+                        pass
+                    invalid_replies += 1
+                    logger.warning("server rejected the %s reply (%s); retrying with more tokens", schema.__name__, exc)
+                    prompt = (system, user + _retry_note(schema, exc, truncated=True))
+                    max_tokens *= 2
+                    continue
+                message = str(exc).lower()
+                if light and self.reasoning_hints and (any(w in message for w in _REASONING_WORDS) or self.mode != "json_schema"):
+                    self._drop_reasoning_hint()
+                    continue
                 if self.mode == "json_schema" and self.settings.structured_output == "auto":
                     logger.info("server rejected json_schema output; switching to json_object mode")
                     self.mode = "json_object"
                     continue
+                if light and self.reasoning_hints:
+                    self._drop_reasoning_hint()
+                    continue
                 raise
         raise RuntimeError(f"model did not return a valid {schema.__name__}: {last_error}")
 
-    async def _complete(self, ctx: RunContext, system: str, user: str, schema: type[BaseModel], max_tokens: int) -> str:
+    async def _complete(
+        self, ctx: RunContext, system: str, user: str, schema: type[BaseModel], max_tokens: int, light: bool = False
+    ) -> tuple[str, str | None]:
         schema_json = schema.model_json_schema()
         if self.mode == "json_schema":
             response_format = {
@@ -117,27 +235,51 @@ class OpenAICompatibleLLM:
             system_prompt = (
                 f"{system}\n\nReply with one JSON object that matches this JSON Schema:\n{json.dumps(schema_json)}"
             )
+        extra: dict = dict(self.reasoning_hints or {}) if light else {}
 
         started = time.monotonic()
-        async with ctx.llm_slots:
-            response = await self.client.chat.completions.create(
-                model=self.model,
-                temperature=0,
-                max_tokens=max_tokens,
-                response_format=response_format,
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user},
-                ],
-            )
-        content = response.choices[0].message.content or ""
+        waited = 0.0
+        attempt = 0
+        while True:
+            pause = _RESUME_AT.get(self.server, 0.0) - time.monotonic()
+            if pause > 0:
+                await asyncio.sleep(pause)
+            try:
+                async with ctx.llm_slots:
+                    response = await self.client.chat.completions.create(
+                        model=self.model,
+                        temperature=0,
+                        max_tokens=max_tokens,
+                        response_format=response_format,
+                        messages=[
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": user},
+                        ],
+                        **extra,
+                    )
+                break
+            except openai.RateLimitError as exc:
+                wait = retry_after(exc)
+                wait = min(60.0, 5.0 * 2**attempt) if wait is None else wait + random.uniform(0.2, 1.5)
+                limit = self.settings.llm_rate_limit_wait
+                if waited + wait > limit:
+                    raise RateLimited(
+                        f"The model provider is rate-limiting and asks for a {wait:.0f}s wait, beyond the "
+                        f"{limit:.0f}s allowed (RETRIEVER_LLM_RATE_LIMIT_WAIT). A daily quota may be used up."
+                    ) from exc
+                _RESUME_AT[self.server] = max(_RESUME_AT.get(self.server, 0.0), time.monotonic() + wait)
+                ctx.emit("warning", f"The model provider is rate-limiting; waiting {wait:.0f}s")
+                waited += wait
+                attempt += 1
+        choice = response.choices[0]
+        content = choice.message.content or ""
         usage = response.usage
         ctx.stats.llm_calls += 1
         if usage:
             ctx.stats.prompt_tokens += usage.prompt_tokens or 0
             ctx.stats.completion_tokens += usage.completion_tokens or 0
         self._log(schema.__name__, system_prompt, user, content, time.monotonic() - started)
-        return content
+        return content, getattr(choice, "finish_reason", None)
 
     def _log(self, name: str, system: str, user: str, output: str, seconds: float) -> None:
         if not self.settings.llm_log_file:
@@ -148,3 +290,24 @@ class OpenAICompatibleLLM:
                 fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
         except OSError as exc:
             logger.warning("could not write model log: %s", exc)
+
+
+def _generation_rejected(exc: openai.BadRequestError) -> bool:
+    """The server refused the model's own reply (as opposed to a request setting)."""
+    text = str(exc).lower()
+    return exc.code == "json_validate_failed" or "failed to validate json" in text or "failed_generation" in text
+
+
+def _failed_generation(exc: openai.BadRequestError) -> str:
+    body = exc.body if isinstance(exc.body, dict) else {}
+    value = body.get("failed_generation")
+    return value if isinstance(value, str) else ""
+
+
+def _retry_note(schema: type[BaseModel], error: Exception, truncated: bool) -> str:
+    if truncated:
+        return f"\n\nYour previous reply was cut off. Reply again with a shorter {schema.__name__} JSON object."
+    return (
+        f"\n\nYour previous reply was not valid for the {schema.__name__} schema:\n"
+        f"{str(error)[:600]}\nReply again with one corrected JSON object only."
+    )

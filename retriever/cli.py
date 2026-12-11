@@ -2,6 +2,9 @@
 
     retriever "your question"          research and print the answer
     retriever                          interactive mode
+    retriever add <folder>...          search these folders before the web
+    retriever remove <folder>...       stop searching these folders
+    retriever folders                  list the folders and how many files each holds
     retriever web                      open the local web interface
     retriever setup                    choose a model and search options
     retriever doctor                   check that everything works
@@ -11,19 +14,23 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import logging
 import sys
+from pathlib import Path
 
 from rich.console import Console
 from rich.markdown import Markdown
 
-from .config import load_settings
+from .config import config_file, load_settings
 from .endpoint import NoModelServer
-from .pipeline import ResearchPipeline
+from .local import LocalIndex, index_path, normalize_folder
+from .pipeline import NoFolders, ResearchPipeline
 from .render import render_markdown
 
 console = Console()
-COMMANDS = ("web", "setup", "doctor")
+COMMANDS = ("web", "setup", "doctor", "folders")
+FOLDER_COMMANDS = ("add", "remove")
 
 
 def _on_event(kind: str, message: str) -> None:
@@ -42,7 +49,9 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
         print(report.model_dump_json(indent=2))
     else:
         claims = {c.id: c for c in report.claims}
-        terminal_md = render_markdown(report.question, report.draft, claims, report.findings, report.stats, collapsible=False)
+        terminal_md = render_markdown(
+            report.question, report.draft, claims, report.findings, report.stats, collapsible=False, link_files=False
+        )
         console.print()
         console.print(Markdown(terminal_md, hyperlinks=True))
     if args.output:
@@ -59,20 +68,35 @@ def _ask(argv: list[str]) -> None:
     parser = argparse.ArgumentParser(
         prog="retriever",
         description="Answers where every sentence links to a verified, highlighted quote.",
-        epilog="Other commands: `retriever web`, `retriever setup`, `retriever doctor`.",
+        epilog="Other commands: `retriever add <folder>`, `retriever folders`, `retriever web`, "
+        "`retriever setup`, `retriever doctor`.",
     )
     parser.add_argument("question", nargs="*", help="Question to research (omit for interactive mode)")
     parser.add_argument("-d", "--depth", choices=["quick", "standard", "thorough"], help="How much research to do")
     parser.add_argument("-o", "--output", help="Also save the Markdown answer to this file")
     parser.add_argument("--json", action="store_true", help="Print the full report as JSON")
+    parser.add_argument(
+        "-f", "--folder", action="append", default=[], metavar="PATH", help="Also search this folder (repeatable)"
+    )
+    parser.add_argument(
+        "--sources",
+        choices=["auto", "local", "web"],
+        help="auto: your folders first, then the web; local: folders only; web: web only",
+    )
     parser.add_argument("--no-clarify", action="store_true", help="Never stop to ask a clarifying question")
     parser.add_argument("-q", "--quiet", action="store_true", help="Hide progress messages")
     parser.add_argument("-v", "--verbose", action="store_true", help="Show debug logs")
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.ERROR, format="%(levelname)s %(name)s: %(message)s")
+    settings = load_settings(depth=args.depth, sources=args.sources)
+    for folder in args.folder:
+        if not Path(folder).expanduser().is_dir():
+            console.print(f"[red]Not a folder: {folder}[/red]")
+            sys.exit(2)
+        settings.folders = [*settings.folders, normalize_folder(folder)]
     pipeline = ResearchPipeline(
-        load_settings(depth=args.depth),
+        settings,
         on_event=None if (args.quiet or args.json) else _on_event,
         ask_user=None if (args.no_clarify or args.json) else _ask_user,
     )
@@ -88,15 +112,89 @@ def _ask(argv: list[str]) -> None:
                 break
             if question:
                 asyncio.run(_run_once(pipeline, question, args))
-    except NoModelServer as exc:
+    except (NoModelServer, NoFolders) as exc:
         console.print(f"[red]{exc}[/red]", highlight=False)
         sys.exit(2)
     except KeyboardInterrupt:
         sys.exit(130)
 
 
+def _configured_folders() -> list[str]:
+    from .wizard import read_config
+
+    raw = read_config(config_file()).get("RETRIEVER_FOLDERS") or "[]"
+    try:
+        folders = json.loads(raw)
+    except json.JSONDecodeError:
+        return []
+    return [str(f) for f in folders] if isinstance(folders, list) else []
+
+
+def _save_folders(folders: list[str]) -> None:
+    from .wizard import write_config
+
+    write_config(config_file(), {"RETRIEVER_FOLDERS": json.dumps(folders) if folders else None})
+
+
+def _folders_command(name: str, argv: list[str]) -> None:
+    settings = load_settings()
+    if name == "folders":
+        argparse.ArgumentParser(prog="retriever folders", description="List the folders searched before the web.").parse_args(argv)
+        folders = settings.folders
+        if not folders:
+            console.print("No folders yet. Add one with [bold]retriever add <folder>[/bold].")
+            return
+        counts = LocalIndex(index_path(settings), settings).stats()
+        for folder in folders:
+            folder = normalize_folder(folder)
+            missing = "" if Path(folder).is_dir() else "  [red](not found)[/red]"
+            console.print(f"{folder}  [dim]{counts.get(folder, 0)} files indexed[/dim]{missing}", highlight=False)
+        console.print(f"[dim]Index: {index_path(settings)}[/dim]", highlight=False)
+        return
+
+    parser = argparse.ArgumentParser(prog=f"retriever {name}")
+    parser.add_argument("folder", nargs="+")
+    targets = [normalize_folder(f) for f in parser.parse_args(argv).folder]
+    current = [normalize_folder(f) for f in _configured_folders()]
+    index = LocalIndex(index_path(settings), settings)
+    if name == "add":
+        missing = [t for t in targets if not Path(t).is_dir()]
+        if missing:
+            console.print(f"[red]Not a folder: {', '.join(missing)}[/red]", highlight=False)
+            sys.exit(2)
+        _save_folders(current + [t for t in targets if t not in current])
+        with console.status("Indexing..."):
+            report = index.update(targets)
+        console.print(f"[green]Added[/green] {', '.join(targets)}: {report.summary()}", highlight=False)
+        for failure in report.failed[:10]:
+            console.print(f"[yellow]  could not read {failure}[/yellow]", highlight=False)
+    else:
+        _save_folders([f for f in current if f not in targets])
+        for target in targets:
+            removed = index.forget_folder(target)
+            console.print(f"Removed {target} ({removed} files dropped from the index)", highlight=False)
+
+
+def is_command(argv: list[str]) -> bool:
+    """`retriever setup` is a command; `retriever setup a vpn on linux?` is a question. Likewise
+    `retriever add ~/notes` is a command only when every argument is a folder."""
+    if not argv:
+        return False
+    if argv[0] in COMMANDS:
+        return len(argv) == 1 or argv[1].startswith("-")
+    if argv[0] in FOLDER_COMMANDS and len(argv) > 1:
+        targets = argv[1:]
+        if argv[0] == "remove":
+            known = {normalize_folder(f) for f in _configured_folders()}
+            return all(Path(t).expanduser().is_dir() or normalize_folder(t) in known for t in targets)
+        return all(Path(t).expanduser().is_dir() for t in targets)
+    return False
+
+
 def _command(name: str, argv: list[str]) -> None:
-    if name == "web":
+    if name in ("add", "remove", "folders"):
+        _folders_command(name, argv)
+    elif name == "web":
         parser = argparse.ArgumentParser(prog="retriever web", description="Open the local web interface.")
         parser.add_argument("--port", type=int, default=8765)
         parser.add_argument("--no-open", action="store_true", help="Do not open a browser tab")
@@ -121,8 +219,7 @@ def main(argv: list[str] | None = None) -> None:
     if sys.platform == "win32":
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     argv = list(sys.argv[1:] if argv is None else argv)
-    # `retriever setup` is a command; `retriever setup a vpn on linux?` is a question.
-    if argv and argv[0] in COMMANDS and (len(argv) == 1 or argv[1].startswith("-")):
+    if is_command(argv):
         _command(argv[0], argv[1:])
     else:
         _ask(argv)

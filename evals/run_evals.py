@@ -3,18 +3,32 @@
 Usage:
     uv run python evals/run_evals.py                      # all questions
     uv run python evals/run_evals.py --only fact-eiffel   # one question
-    uv run python evals/run_evals.py --limit 5
+    uv run python evals/run_evals.py --limit 5 --depth quick
+    uv run python evals/run_evals.py --resume evals/results/20261211-101500.json
+
+On a provider with a small rate limit (for example 8,000 tokens per minute), run one model call
+at a time and a few questions first:
+    uv run python evals/run_evals.py --limit 5 --depth quick --llm-concurrency 1
+
+Your-files questions (a made-up company in evals/folder, plus questions that also need the web):
+    uv run python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder
 
 Metrics per question:
 * verified_ratio : verified claims / claims the model extracted (how often quotes hold up)
 * correct        : the answer's direct reply (tldr + first block) contains an expected value
+                   (`expected_any`), or the visible answer contains all of `expected_all`
+* sources_ok     : with --folder, the facts came from where `expect_sources` says: "local"
+                   (your files), "web", or "both"
 * understood     : a reader model, given ONLY the rendered answer, can state the expected value
                    (tests whether the answer communicates, not just contains, the fact)
 * words          : length of the visible answer (evidence and collapsed sections excluded)
 * reading_ease   : Flesch reading ease of the visible answer (needs the `evals` extra)
-* tokens, llm_calls, seconds
+* tokens, llm_calls, seconds : what retriever itself used to answer
+* reader_tokens  : what the "understood" check used (evaluation cost, not part of an answer)
 
-Results are written to evals/results/<timestamp>.json and summarised in a table.
+Results are written to evals/results/<timestamp>.json after every question, so an interrupted
+run keeps what it finished. `--resume <file>` continues that file: questions already answered
+are skipped, and questions that ended in an error are run again.
 """
 
 from __future__ import annotations
@@ -62,12 +76,14 @@ def contains_any(text: str, expected: list[str]) -> bool:
 def reading_ease(text: str) -> float | None:
     try:
         import textstat
-    except ImportError:
+
+        return round(textstat.flesch_reading_ease(text), 1)
+    except Exception:  # not installed, or its word list could not be downloaded
         return None
-    return round(textstat.flesch_reading_ease(text), 1)
 
 
-async def reader_check(settings, question: str, visible: str) -> str:
+async def reader_check(settings, question: str, visible: str) -> tuple[str, int]:
+    """(the reader's answer, tokens the check used)."""
     llm = OpenAICompatibleLLM(settings)
     ctx = RunContext(settings=settings, question=question)
     reply = await llm.structured(
@@ -75,9 +91,10 @@ async def reader_check(settings, question: str, visible: str) -> str:
         system="Answer the question in at most 20 words using ONLY the text provided. If the text does not say, answer 'unknown'.",
         user=f"TEXT:\n{visible}\n\nQUESTION: {question}",
         schema=ReaderAnswer,
-        max_tokens=200,
+        max_tokens=600,  # reasoning models spend part of this before the JSON starts
+        light=True,
     )
-    return reply.answer
+    return reply.answer, ctx.stats.prompt_tokens + ctx.stats.completion_tokens
 
 
 async def evaluate(item: dict, settings) -> dict:
@@ -95,6 +112,9 @@ async def evaluate(item: dict, settings) -> dict:
         "verified_ratio": round(s.claims_verified / s.claims_extracted, 3) if s.claims_extracted else None,
         "claims_verified": s.claims_verified,
         "claims_extracted": s.claims_extracted,
+        "statements_checked": s.statements_checked,
+        "statements_removed": s.statements_removed,
+        "answer_check": s.answer_check,
         "words": len(visible.split()),
         "reading_ease": reading_ease(visible),
         "tokens": s.prompt_tokens + s.completion_tokens,
@@ -102,19 +122,43 @@ async def evaluate(item: dict, settings) -> dict:
         "seconds": round(time.monotonic() - started, 1),
         "answered": report.draft is not None,
     }
+    used_local = any(c.url.startswith("file:") for c in report.claims)
+    used_web = any(c.url.startswith("http") for c in report.claims)
+    if item.get("expect_sources"):
+        row.update(used_local=used_local, used_web=used_web,
+                   sources_ok=sources_ok(item["expect_sources"], used_local, used_web))
     expected = item.get("expected_any") or []
-    if expected:
+    expected_all = item.get("expected_all") or []
+    if expected_all:
+        row["correct"] = all(contains_any(visible, [e]) for e in expected_all)
+        expected = expected_all[-1:]  # the reader check asks for the last value (the web part in the folder set)
+    elif expected:
         direct = report.draft.tldr.text if report.draft else ""
         row["correct"] = contains_any(direct, expected) or contains_any(visible[:600], expected)
+    if expected:
         try:
-            reader = await reader_check(settings, item["question"], visible)
+            reader, row["reader_tokens"] = await reader_check(settings, item["question"], visible)
             row["reader_answer"] = reader
             row["understood"] = contains_any(reader, expected)
         except Exception as exc:
             row["understood"] = None
             row["reader_error"] = str(exc)
     row["markdown"] = report.markdown
+    # retriever degrades gracefully when the model or the web fails (it says "no verified answer"),
+    # but for an evaluation that is a failed run, not a result: mark it so --resume runs it again.
+    failed = [f"{f.subquestion_id}: {f.note}" for f in report.findings if f.status == "error"]
+    if failed or row.get("reader_error"):
+        row["error"] = "; ".join(failed) or f"reader check: {row['reader_error']}"
     return row
+
+
+def sources_ok(expected: str, used_local: bool, used_web: bool) -> bool:
+    """Whether the facts came from where the question needs: your files, the web, or both."""
+    if expected == "local":
+        return used_local
+    if expected == "web":
+        return used_web
+    return used_local and used_web
 
 
 def mean(values: list) -> float | None:
@@ -127,54 +171,92 @@ def rate(values: list) -> str:
     return f"{sum(values)}/{len(values)}" if values else "-"
 
 
+def summarize(rows: list[dict], settings) -> dict:
+    return {
+        "model": settings.llm_model,
+        "depth": settings.depth,
+        "questions": len(rows),
+        "errors": sum(1 for r in rows if "error" in r),
+        "verified_ratio": mean([r.get("verified_ratio") for r in rows]),
+        "answer_check": settings.answer_check,
+        "statements_removed": f"{sum(r.get('statements_removed') or 0 for r in rows)}"
+        f"/{sum(r.get('statements_checked') or 0 for r in rows)}",
+        "correct": rate([r.get("correct") for r in rows]),
+        "sources_ok": rate([r.get("sources_ok") for r in rows]),
+        "understood": rate([r.get("understood") for r in rows]),
+        "avg_words": mean([r.get("words") for r in rows]),
+        "avg_reading_ease": mean([r.get("reading_ease") for r in rows]),
+        "avg_tokens": mean([r.get("tokens") for r in rows]),
+        "avg_llm_calls": mean([r.get("llm_calls") for r in rows]),
+        "avg_seconds": mean([r.get("seconds") for r in rows]),
+        "eval_reader_tokens": sum(r.get("reader_tokens") or 0 for r in rows),
+    }
+
+
+def save(path: Path, rows: list[dict], settings) -> dict:
+    """Write results atomically, so a crash never leaves a half-written file."""
+    summary = summarize(rows, settings)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)
+    return summary
+
+
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", nargs="*", help="Question ids to run")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--questions", default=str(HERE / "questions.jsonl"))
     parser.add_argument("--depth", choices=["quick", "standard", "thorough"])
+    parser.add_argument("--llm-concurrency", type=int, help="Model calls in flight at once (1 for small rate limits)")
+    parser.add_argument("--resume", help="Continue an earlier results file")
+    parser.add_argument("--folder", help="Search this folder before the web (for evals/folder_questions.jsonl)")
     args = parser.parse_args()
 
-    items = [json.loads(line) for line in Path(args.questions).read_text().splitlines() if line.strip()]
+    items = [json.loads(line) for line in Path(args.questions).read_text(encoding="utf-8").splitlines() if line.strip()]
     if args.only:
         items = [i for i in items if i["id"] in set(args.only)]
     if args.limit:
         items = items[: args.limit]
 
-    settings = load_settings(depth=args.depth)
+    settings = load_settings(depth=args.depth, llm_concurrency=args.llm_concurrency)
+    if args.folder:
+        # A separate index, so the evals never touch the user's own.
+        (HERE / "results").mkdir(exist_ok=True)
+        settings.folders = [str(Path(args.folder).resolve())]
+        settings.index_file = str(HERE / "results" / "folder-index.sqlite3")
     # Pin the model once so every question (and the reader check) uses the same one.
     endpoint = await resolve_endpoint(settings)
     settings.llm_base_url, settings.llm_model, settings.llm_api_key = endpoint.base_url, endpoint.model, endpoint.api_key
-    console.print(f"Model: {endpoint.model} ({endpoint.source}), depth: {settings.depth}")
-    rows = []
-    for item in items:
+
+    rows: list[dict] = []
+    if args.resume:
+        out_file = Path(args.resume)
+        rows = [r for r in json.loads(out_file.read_text(encoding="utf-8")).get("rows", []) if "error" not in r]
+    else:
+        out_dir = HERE / "results"
+        out_dir.mkdir(exist_ok=True)
+        out_file = out_dir / f"{time.strftime('%Y%m%d-%H%M%S')}.json"
+    done = {r["id"] for r in rows}
+    todo = [i for i in items if i["id"] not in done]
+    console.print(
+        f"Model: {endpoint.model} ({endpoint.source}), depth: {settings.depth}, "
+        f"{len(todo)} to run, {len(done)} already done. Saving to {out_file}"
+    )
+
+    for item in todo:
         console.print(f"[cyan]{item['id']}[/cyan] {item['question']}")
         row = await evaluate(item, settings)
         rows.append(row)
+        save(out_file, rows, settings)
         console.print(f"  -> {({k: v for k, v in row.items() if k != 'markdown'})}", highlight=False)
 
-    out_dir = HERE / "results"
-    out_dir.mkdir(exist_ok=True)
-    out_file = out_dir / f"{time.strftime('%Y%m%d-%H%M%S')}.json"
-    summary = {
-        "model": settings.llm_model,
-        "depth": settings.depth,
-        "questions": len(rows),
-        "errors": sum(1 for r in rows if "error" in r),
-        "verified_ratio": mean([r.get("verified_ratio") for r in rows]),
-        "correct": rate([r.get("correct") for r in rows]),
-        "understood": rate([r.get("understood") for r in rows]),
-        "avg_words": mean([r.get("words") for r in rows]),
-        "avg_reading_ease": mean([r.get("reading_ease") for r in rows]),
-        "avg_tokens": mean([r.get("tokens") for r in rows]),
-        "avg_seconds": mean([r.get("seconds") for r in rows]),
-    }
-    out_file.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2, ensure_ascii=False))
-
+    summary = save(out_file, rows, settings)
     table = Table(title=f"retriever evals ({settings.llm_model})")
-    for key in summary:
-        table.add_column(key)
-    table.add_row(*(str(v) for v in summary.values()))
+    table.add_column("measure")
+    table.add_column("value")
+    for key, value in summary.items():
+        table.add_row(key, str(value))
     console.print(table)
     console.print(f"Saved {out_file}")
 

@@ -4,9 +4,25 @@ import httpx
 import openai
 import pytest
 
+from retriever import llm as llm_module
 from retriever.context import BudgetExceeded
-from retriever.llm import OpenAICompatibleLLM, extract_json
+from retriever.llm import OpenAICompatibleLLM, RateLimited, extract_json, parse_duration
 from retriever.models import QueryRewrite
+
+
+@pytest.fixture(autouse=True)
+def no_real_waiting(monkeypatch):
+    """Record rate-limit sleeps instead of sleeping, and start every test with no pause pending."""
+    slept = []
+
+    async def fake_sleep(seconds):
+        slept.append(seconds)
+        llm_module._RESUME_AT.clear()
+
+    monkeypatch.setattr(llm_module.asyncio, "sleep", fake_sleep)
+    llm_module._RESUME_AT.clear()
+    yield slept
+    llm_module._RESUME_AT.clear()
 
 
 class FakeCompletions:
@@ -19,8 +35,9 @@ class FakeCompletions:
         reply = self.replies.pop(0)
         if isinstance(reply, Exception):
             raise reply
+        reply, finish = reply if isinstance(reply, tuple) else (reply, "stop")
         return SimpleNamespace(
-            choices=[SimpleNamespace(message=SimpleNamespace(content=reply))],
+            choices=[SimpleNamespace(message=SimpleNamespace(content=reply), finish_reason=finish)],
             usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5),
         )
 
@@ -31,9 +48,9 @@ def make_llm(settings, replies):
     return OpenAICompatibleLLM(settings, client=client), completions
 
 
-def bad_request():
+def bad_request(message="response_format not supported"):
     request = httpx.Request("POST", "http://localhost/v1/chat/completions")
-    return openai.BadRequestError("response_format not supported", response=httpx.Response(400, request=request), body=None)
+    return openai.BadRequestError(message, response=httpx.Response(400, request=request), body=None)
 
 
 def test_extract_json_strips_reasoning_and_fences():
@@ -71,9 +88,163 @@ async def test_server_without_json_schema_switches_to_json_object(ctx):
 
 @pytest.mark.asyncio
 async def test_budget_is_enforced_and_reserve_kept_for_the_answer(ctx):
-    ctx.budget.max_llm_calls = 3  # 2 are reserved for writing the answer
+    ctx.budget.max_llm_calls = 4  # 3 are reserved for writing and checking the answer
     llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'] * 3)
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
     with pytest.raises(BudgetExceeded):
         await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, reserved=True)
+
+
+PASSAGES = "PASSAGES: " + "long source text " * 200
+
+
+@pytest.mark.asyncio
+async def test_repair_sends_only_the_broken_reply_not_the_original_prompt(ctx):
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": "oops"}', '{"search_queries": ["fixed"]}'])
+    out = await llm.structured(ctx, system="s", user=PASSAGES, schema=QueryRewrite)
+    assert out.search_queries == ["fixed"]
+    repair = completions.requests[1]["messages"][1]["content"]
+    assert '"oops"' in repair and "long source text" not in repair
+    assert len(repair) < len(PASSAGES) / 5
+
+
+@pytest.mark.asyncio
+async def test_reply_without_json_is_asked_again_with_the_full_prompt(ctx):
+    llm, completions = make_llm(ctx.settings, ["Sorry, here is my answer in prose.", '{"search_queries": ["x"]}'])
+    await llm.structured(ctx, system="s", user=PASSAGES, schema=QueryRewrite)
+    assert completions.requests[1]["messages"][1]["content"].startswith(PASSAGES)
+
+
+@pytest.mark.asyncio
+async def test_truncated_reply_is_asked_again_with_more_room(ctx):
+    llm, completions = make_llm(ctx.settings, [('{"search_queries": ["a", "b', "length"), '{"search_queries": ["a"]}'])
+    await llm.structured(ctx, system="s", user=PASSAGES, schema=QueryRewrite, max_tokens=200)
+    assert completions.requests[1]["max_tokens"] == 300
+    assert "cut off" in completions.requests[1]["messages"][1]["content"]
+
+
+@pytest.mark.asyncio
+async def test_light_calls_ask_the_server_to_skip_reasoning(ctx):
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'] * 2)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    light, normal = completions.requests
+    assert light["reasoning_effort"] == "none"
+    assert light["extra_body"] == {"chat_template_kwargs": {"enable_thinking": False}}
+    assert "reasoning_effort" not in normal and "extra_body" not in normal
+
+
+@pytest.mark.asyncio
+async def test_server_that_rejects_none_gets_low_reasoning(ctx):
+    # gpt-oss accepts only low / medium / high.
+    llm, completions = make_llm(
+        ctx.settings,
+        [bad_request("reasoning_effort must be one of low, medium, high"), '{"search_queries": []}', '{"search_queries": []}'],
+    )
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    for request in completions.requests[1:]:
+        assert request["reasoning_effort"] == "low" and "extra_body" not in request
+    assert llm.mode == "json_schema"  # the json_schema mode was not blamed
+
+
+@pytest.mark.asyncio
+async def test_server_that_rejects_all_reasoning_settings_is_sent_none(ctx):
+    llm, completions = make_llm(
+        ctx.settings,
+        [
+            bad_request("Unrecognized request argument supplied: chat_template_kwargs"),
+            bad_request("Unsupported parameter: reasoning_effort"),
+            '{"search_queries": []}',
+            '{"search_queries": []}',
+        ],
+    )
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    assert "reasoning_effort" not in completions.requests[2] and "reasoning_effort" not in completions.requests[3]
+
+
+@pytest.mark.asyncio
+async def test_reasoning_settings_can_be_turned_off(ctx):
+    ctx.settings.llm_reasoning = "default"
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'])
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    assert "reasoning_effort" not in completions.requests[0]
+
+
+def rate_limited(headers):
+    request = httpx.Request("POST", "http://localhost/v1/chat/completions")
+    response = httpx.Response(429, headers=headers, request=request)
+    return openai.RateLimitError("Rate limit reached: tokens per minute", response=response, body=None)
+
+
+def test_parse_duration():
+    assert parse_duration("7.66s") == 7.66
+    assert parse_duration("2m59.5s") == 179.5
+    assert parse_duration("250ms") == 0.25
+    assert parse_duration("12") == 12.0
+    assert parse_duration("soon") is None
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_waits_as_long_as_the_provider_asks(ctx, no_real_waiting):
+    events = []
+    ctx.on_event = lambda kind, message: events.append(kind)
+    llm, _ = make_llm(ctx.settings, [rate_limited({"x-ratelimit-reset-tokens": "20s"}), '{"search_queries": ["ok"]}'])
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert out.search_queries == ["ok"]
+    assert len(no_real_waiting) == 1 and 20 < no_real_waiting[0] < 22
+    assert "warning" in events
+    assert ctx.stats.llm_calls == 1  # the refused request is not counted as a model call
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_longer_than_allowed_gives_up_clearly(ctx):
+    ctx.settings.llm_rate_limit_wait = 60
+    llm, _ = make_llm(ctx.settings, [rate_limited({"retry-after": "3600"})])
+    with pytest.raises(RateLimited, match="daily quota"):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_pause_is_shared_by_parallel_calls(ctx, no_real_waiting):
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'])
+    llm_module._RESUME_AT[llm.server] = llm_module.time.monotonic() + 30
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert len(no_real_waiting) == 1 and 29 < no_real_waiting[0] <= 30
+
+
+def generation_rejected(failed: str):
+    request = httpx.Request("POST", "http://localhost/v1/chat/completions")
+    body = {"message": "Failed to validate JSON. Please adjust your prompt.", "code": "json_validate_failed",
+            "failed_generation": failed}
+    return openai.BadRequestError(
+        "Error code: 400 - Failed to validate JSON", response=httpx.Response(400, request=request), body=body
+    )
+
+
+@pytest.mark.asyncio
+async def test_rejected_generation_retries_with_more_tokens_and_keeps_settings(ctx):
+    llm, completions = make_llm(ctx.settings, [generation_rejected('{"search_q'), '{"search_queries": ["a"]}'])
+    hints = llm.reasoning_hints
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, max_tokens=200, light=True)
+    assert out.search_queries == ["a"]
+    assert [r["max_tokens"] for r in completions.requests] == [200, 400]
+    assert llm.mode == "json_schema" and llm.reasoning_hints == hints
+    assert completions.requests[1]["response_format"]["type"] == "json_schema"
+
+
+@pytest.mark.asyncio
+async def test_rejected_generation_that_we_accept_needs_no_second_call(ctx):
+    llm, completions = make_llm(ctx.settings, [generation_rejected('{"search_queries": null}')])
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert out.search_queries == []
+    assert len(completions.requests) == 1
+
+
+@pytest.mark.asyncio
+async def test_rejected_generation_twice_gives_up(ctx):
+    llm, _ = make_llm(ctx.settings, [generation_rejected(""), generation_rejected("")])
+    with pytest.raises(RuntimeError, match="valid QueryRewrite"):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)

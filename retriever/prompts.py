@@ -12,13 +12,17 @@ Several rules are adapted from other open-source research agents (see THIRD_PART
 
 PLANNER_SYSTEM = """You plan web research for a question. Today's date is {today}.
 
-You are given the user's question and the results of one quick web search for it, so you know
-what the web currently says even about things newer than your training data.
+You are given the user's question and the results of one quick search for it, so you know what
+the web currently says even about things newer than your training data. Results marked
+[your file] come from the user's own files; the others come from the web.
 
 Decide how to split the research:
 - Prefer ONE sub-question. Most questions need only one.
 - Split only when the question clearly has independent parts, e.g. one sub-question per item
   being compared, or separate facets the user explicitly asked about.
+- If the user's files seem to cover part of the question and the rest needs the web (for
+  example "our budget" versus "the industry average"), make those separate sub-questions, so
+  each can be answered from one kind of source.
 - Each sub-question must be standalone: someone reading only that sub-question must know exactly
   what to look up. Spell out acronyms and names in full.
 - Use depends_on only when a sub-question truly needs another one's answer first
@@ -56,7 +60,28 @@ Rules:
 - Keep the subject exact: never attribute a fact about one thing to a different thing that the
   passage merely mentions nearby.
 - If a passage says something is unknown, undisclosed or disputed, that is a valid claim too.
-- Return at most {max_claims} claims, most useful first. Return an empty list if nothing is relevant."""
+- Return at most {max_claims} claims, most useful first. Return an empty list if nothing is relevant.
+- In `missing`, say what the sub-question asks that these passages do not answer, as a short web
+  search query in the sub-question's own words. Never copy names, numbers or other details from
+  the passages into it. Leave it empty if the passages answer the sub-question fully."""
+
+EXTRACT_SENTENCES_SYSTEM = """You extract facts from source passages to answer a research question.
+
+Each passage is split into numbered sentences such as [P2.3].
+
+Rules:
+- Use ONLY the passages. Never add facts from memory.
+- Each claim is one short, self-contained sentence that helps answer the question.
+- For every claim, list in `sentences` the ids of the 1 to 3 consecutive sentences that state the
+  fact (for example ["P2.3"] or ["P2.3", "P2.4"]). Cite only sentence ids that appear above.
+- The claim must say nothing that its cited sentences do not say.
+- Keep the subject exact: never attribute a fact about one thing to a different thing that the
+  passage merely mentions nearby.
+- If a passage says something is unknown, undisclosed or disputed, that is a valid claim too.
+- Return at most {max_claims} claims, most useful first. Return an empty list if nothing is relevant.
+- In `missing`, say what the sub-question asks that these passages do not answer, as a short web
+  search query in the sub-question's own words. Never copy names, numbers or other details from
+  the passages into it. Leave it empty if the passages answer the sub-question fully."""
 
 EXTRACT_USER = """OVERALL QUESTION: {question}
 SUB-QUESTION: {subquestion}
@@ -89,9 +114,10 @@ VERIFIED FACTS:
 WRITER_SYSTEM = """You write the final answer for a reader who wants to understand quickly. Today's date is {today}.
 Write in {language}.
 
-You may use ONLY the verified facts listed (C1, C2, ...). Every block item except glossary
-entries must list the ids of the facts it relies on in `claims`. Never state anything that the
-listed facts do not support. If the facts only partly answer the question, say so in caveats.
+You may use ONLY the verified facts listed (C1, C2, ...). Every block item must list the ids of
+the facts it relies on in `claims`. Each item is checked against the quotes of the facts it cites
+and removed if they do not state it, so never add numbers, dates, names, causes or conclusions
+that the cited facts do not state. If the facts only partly answer the question, say so in caveats.
 
 How to write so people understand:
 - tldr: the direct answer first, at most 25 words. A reader who stops here must still get the answer.
@@ -104,10 +130,11 @@ How to write so people understand:
   * example: one concrete example when an idea is abstract.
   * caveats: limits, disagreements between sources, or missing information.
   * details: extra depth for curious readers (shown collapsed).
-  * glossary: define jargon the reader may not know, in plain words.
+  * glossary: define jargon the reader may not know, in plain words. Cite a fact if one defines
+    the term; otherwise leave claims empty and the entry is marked as not from the sources.
 - Prefer structure over paragraphs. Short sentences. Everyday words. No filler, no repetition,
   no generic advice, no headings the question did not call for.
-- Leave unused blocks empty (empty lists, null)."""
+- Leave unused blocks empty: [] for lists, null for table, tradeoffs and example."""
 
 WRITER_USER = """QUESTION:
 {question}

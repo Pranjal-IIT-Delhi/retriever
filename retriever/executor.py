@@ -3,21 +3,39 @@
 Sub-questions whose dependencies are finished run concurrently. Inside one sub-question,
 all searches run concurrently and all pages are fetched concurrently (bounded by the
 fetch and per-host limits in the settings).
+
+Follow-up questions from the reviewer skip passages the model has already read *for a similar
+question* in this run. A rephrased follow-up then reads only new text instead of paying again
+for passages that already failed to answer it. A passage read for a different question is still
+shown, because it may hold the answer that the earlier question did not ask for.
 """
 
 from __future__ import annotations
 
 import asyncio
 import logging
+import re
 from typing import Protocol
 
+from rapidfuzz import fuzz
+
 from .context import BudgetExceeded, RunContext
-from .evidence import select_passages
-from .models import ClaimExtraction, Document, Finding, PlannedQuestion, QueryRewrite, SearchHit, VerifiedClaim
+from .evidence import numbered_sentences, passage_key, select_passages
+from .models import (
+    ClaimExtraction,
+    Document,
+    Finding,
+    Passage,
+    PlannedQuestion,
+    QueryRewrite,
+    SearchHit,
+    SentenceExtraction,
+    VerifiedClaim,
+)
 from .planner import dependency_levels
-from .prompts import EXTRACT_SYSTEM, EXTRACT_USER, QUERY_REWRITE_SYSTEM
+from .prompts import EXTRACT_SENTENCES_SYSTEM, EXTRACT_SYSTEM, EXTRACT_USER, QUERY_REWRITE_SYSTEM
 from .search import merge_results
-from .verify import check_quotes, check_support
+from .verify import check_quotes, check_support, claims_from_sentences
 
 logger = logging.getLogger("retriever.executor")
 
@@ -58,10 +76,12 @@ def facts_for(ctx: RunContext, subquestion_ids: list[str]) -> str:
 
 
 def ledger_line(finding: Finding, ctx: RunContext) -> str:
-    domains = {ctx.claims[c].domain for c in finding.claim_ids}
-    head = f"[{finding.subquestion_id}] {finding.question}"
+    domains = {d for c in finding.claim_ids for d in ctx.claims[c].domains}
+    searched = f" (searched: {'; '.join(finding.queries)})" if finding.queries else ""
+    head = f"[{finding.subquestion_id}] {finding.question}{searched}"
     if finding.status == "answered":
-        return f"{head} -> {len(finding.claim_ids)} verified fact(s) from {len(domains)} site(s)"
+        gap = f"; not found: {finding.missing}" if finding.missing else ""
+        return f"{head} -> {len(finding.claim_ids)} verified fact(s) from {len(domains)} source(s){gap}"
     return f"{head} -> {finding.status.replace('_', ' ')}{': ' + finding.note if finding.note else ''}"
 
 
@@ -76,6 +96,7 @@ async def _queries_for(ctx: RunContext, llm, sq: PlannedQuestion) -> list[str]:
             user=f"SUB-QUESTION: {sq.question}\n\nFACTS ALREADY FOUND:\n{known}\n\nCURRENT QUERIES: {sq.search_queries}",
             schema=QueryRewrite,
             max_tokens=300,
+            light=True,
         )
         queries = [q.strip() for q in rewrite.search_queries if q.strip()][:3]
         return queries or sq.search_queries
@@ -86,53 +107,180 @@ async def _queries_for(ctx: RunContext, llm, sq: PlannedQuestion) -> list[str]:
         return sq.search_queries
 
 
+SIMILAR_QUESTION = 85  # rapidfuzz token_set_ratio
+
+
+def seen_passages(ctx: RunContext) -> dict[tuple[str, int], list[str]]:
+    """Passages already shown to the model in this run, with the questions they were read for."""
+    return ctx.extras.setdefault("seen_passages", {})
+
+
+def read_for_similar_question(ctx: RunContext, question: str) -> set[tuple[str, int]]:
+    q = question.lower()
+    return {
+        key
+        for key, questions in seen_passages(ctx).items()
+        if any(fuzz.token_set_ratio(q, earlier.lower()) >= SIMILAR_QUESTION for earlier in questions)
+    }
+
+
 async def research_subquestion(
-    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion
+    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False, local: Tools | None = None
 ) -> tuple[Finding, list[VerifiedClaim]]:
-    s = ctx.settings
+    """Research one sub-question. With `local` (the user's folders), those are read first and
+    the web only for what they do not answer (unless the sources are set to local only)."""
     finding = Finding(subquestion_id=sq.id, question=sq.question)
     ctx.emit("subquestion", f"{sq.id}: {sq.question}")
 
     queries = await _queries_for(ctx, llm, sq)
     finding.queries = queries
+    if local is None:
+        return finding, await _read_and_extract(ctx, llm, tools, sq, queries, finding, follow_up, "pages")
+
+    claims = await _read_and_extract(ctx, llm, local, sq, queries, finding, follow_up, "files")
+    if ctx.settings.sources == "local":
+        return finding, claims
+    names = uncovered_names(sq.question, claims) if claims else []
+    if claims and not finding.missing and not names:
+        return finding, claims
+
+    # Go to the web: for the whole sub-question if the files gave nothing, otherwise only for
+    # the part they did not answer (the model's `missing`, already stripped of file details).
+    if not claims:
+        web_queries, why = queries, "not answered by your files"
+    elif finding.missing:
+        web_queries, why = [finding.missing], f"your files do not say: {finding.missing}"
+    else:
+        web_queries, why = queries, f"your files do not mention {', '.join(names)}"
+    ctx.emit("read", f"{sq.id}: {why}; searching the web")
+    web = Finding(subquestion_id=sq.id, question=sq.question)
+    web_claims = await _read_and_extract(ctx, llm, tools, sq, web_queries, web, follow_up, "pages")
+    finding.queries += [q for q in web_queries if q not in finding.queries]
+    finding.pages_read += web.pages_read
+    finding.missing = web.missing
+    if not claims:
+        finding.status, finding.note = web.status, web.note
+    return finding, claims + web_claims
+
+
+_NAME_RE = re.compile(r"\b(?:[A-Z][\w'’-]*[A-Za-z0-9]|[A-Z]{2,}\d*|[A-Z]\d+)")
+_NOT_NAMES = frozenset(
+    {
+        "what", "when", "where", "which", "who", "whom", "whose", "why", "how", "is", "are", "was", "were", "do",
+        "does", "did", "can", "could", "should", "would", "will", "the", "a", "an", "in", "on", "for", "of", "and",
+        "or", "compare", "list", "explain", "describe", "give", "find", "our", "my", "your", "their", "its", "it",
+        "this", "that", "these", "those", "i", "we", "if", "between", "versus", "vs",
+    }
+)
+
+
+def uncovered_names(question: str, claims: list[VerifiedClaim]) -> list[str]:
+    """Names in the question (capitalised words, acronyms) that no fact found mentions.
+
+    A free check: if the sub-question names something ("our budget versus Acme's") and none of
+    the facts from the files mention it, the files did not answer that part.
+    """
+    found = " ".join(f"{c.claim} {c.quote} {c.title}" for c in claims).lower()
+    out = []
+    for raw in _NAME_RE.findall(question):
+        name = re.sub(r"['’]s$", "", raw)
+        if name.lower() in _NOT_NAMES or name in out:
+            continue
+        if not re.search(rf"\b{re.escape(name.lower())}", found):
+            out.append(name)
+    return out
+
+
+_GAP_WORD_RE = re.compile(r"[^\W_]+(?:[.,'’-][^\W_]+)*")
+MAX_GAP_WORDS = 12
+
+
+def safe_gap(question: str, missing: str, private_texts: list[str]) -> str:
+    """The model's `missing` query, keeping only words from the sub-question or words the user's
+    files do not contain, so names, numbers and details from private files never reach a web
+    search engine. Empty when too little is left to search for."""
+    question_words = {w.lower() for w in _GAP_WORD_RE.findall(question)}
+    private = {w.lower() for t in private_texts for w in _GAP_WORD_RE.findall(t)}
+    kept = [w for w in _GAP_WORD_RE.findall(missing) if w.lower() in question_words or w.lower() not in private]
+    return " ".join(kept[:MAX_GAP_WORDS]) if len(kept) >= 2 else ""
+
+
+async def _read_and_extract(
+    ctx: RunContext,
+    llm,
+    tools: Tools,
+    sq: PlannedQuestion,
+    queries: list[str],
+    finding: Finding,
+    follow_up: bool,
+    what: str,
+) -> list[VerifiedClaim]:
+    """Search, read, select passages, extract and verify claims; records the outcome in `finding`."""
+    s = ctx.settings
     hit_lists = await asyncio.gather(*(tools.search(ctx, q) for q in queries))
     hits = merge_results(list(hit_lists), s, limit=s.pages_per_subquestion)
     if not hits:
-        finding.status, finding.note = "no_pages", "search returned nothing"
-        return finding, []
+        finding.status, finding.note = "no_pages", f"no matching {what}" if what == "files" else "search returned nothing"
+        return []
 
     docs_list = await asyncio.gather(*(tools.fetch(ctx, h.url, h.title) for h in hits))
     docs = {d.url: d for d in docs_list if d is not None}
     finding.pages_read = list(docs)
-    ctx.emit("read", f"{sq.id}: read {len(docs)} of {len(hits)} pages")
+    ctx.emit("read", f"{sq.id}: read {len(docs)} of {len(hits)} {what}")
     if not docs:
-        finding.status, finding.note = "no_pages", "no page could be read"
-        return finding, []
+        finding.status, finding.note = "no_pages", f"no {what[:-1]} could be read"
+        return []
 
     focus = " ".join([sq.question, *queries])
-    passages = await select_passages(focus, list(docs.values()), s)
+    exclude = read_for_similar_question(ctx, sq.question) if follow_up else None
+    passages = await select_passages(focus, list(docs.values()), s, exclude=exclude)
     if not passages:
-        finding.status, finding.note = "no_evidence", "pages had no relevant passages"
-        return finding, []
+        finding.status = "no_evidence"
+        finding.note = "only passages already read for a similar question" if exclude else f"{what} had no relevant passages"
+        return []
+    seen = seen_passages(ctx)
+    for p in passages:
+        seen.setdefault(passage_key(p), []).append(sq.question)
 
-    passages_text = "\n\n".join(f"[{p.id}] (from {p.title or p.url})\n{p.text}" for p in passages)
+    quoted, extracted, missing = await _extract(ctx, llm, sq, passages, docs)
+    if what == "files":
+        finding.missing = safe_gap(sq.question, missing, [p.text for p in passages] + [d.title for d in docs.values()])
+    else:
+        finding.missing = " ".join(missing.split()[:MAX_GAP_WORDS])
+    supported = await check_support(ctx, llm, quoted)
+    ctx.emit("verified", f"{sq.id}: {len(supported)} of {extracted} claims verified")
+    if not supported:
+        finding.status = "no_verified_claims"
+        finding.note = "no extracted claim matched its source" if extracted else f"{what} did not answer it"
+    return supported
+
+
+async def _extract(
+    ctx: RunContext, llm, sq: PlannedQuestion, passages: list[Passage], docs: dict[str, Document]
+) -> tuple[list[tuple[VerifiedClaim, str]], int, str]:
+    """Ask the model for claims; keep those whose quotes are found.
+
+    Returns (kept, number extracted, what the passages did not answer)."""
+    by_sentence = ctx.settings.extraction_citations == "sentence"
+    if by_sentence:
+        passages_text = "\n\n".join(f"[{p.id}] (from {p.title or p.url})\n{numbered_sentences(p)}" for p in passages)
+    else:
+        passages_text = "\n\n".join(f"[{p.id}] (from {p.title or p.url})\n{p.text}" for p in passages)
     extraction = await llm.structured(
         ctx,
-        system=EXTRACT_SYSTEM.format(max_claims=MAX_CLAIMS_PER_SUBQUESTION),
+        system=(EXTRACT_SENTENCES_SYSTEM if by_sentence else EXTRACT_SYSTEM).format(max_claims=MAX_CLAIMS_PER_SUBQUESTION),
         user=EXTRACT_USER.format(question=ctx.question, subquestion=sq.question, passages=passages_text),
-        schema=ClaimExtraction,
-        max_tokens=2000,
+        schema=SentenceExtraction if by_sentence else ClaimExtraction,
+        max_tokens=1200 if by_sentence else 2000,
+        light=True,
     )
     extracted = extraction.claims[:MAX_CLAIMS_PER_SUBQUESTION]
     ctx.stats.claims_extracted += len(extracted)
-
-    quoted = check_quotes(ctx, extracted, passages, docs, sq.id)
-    supported = await check_support(ctx, llm, quoted)
-    ctx.emit("verified", f"{sq.id}: {len(supported)} of {len(extracted)} claims verified")
-    if not supported:
-        finding.status = "no_verified_claims"
-        finding.note = "no extracted claim matched its source" if extracted else "pages did not answer it"
-    return finding, supported
+    if by_sentence:
+        quoted = claims_from_sentences(ctx, extracted, passages, docs, sq.id)
+    else:
+        quoted = check_quotes(ctx, extracted, passages, docs, sq.id)
+    return quoted, len(extracted), extraction.missing.strip()
 
 
 def _register(ctx: RunContext, finding: Finding, claims: list[VerifiedClaim]) -> None:
@@ -144,10 +292,10 @@ def _register(ctx: RunContext, finding: Finding, claims: list[VerifiedClaim]) ->
 
 
 async def _safe_research(
-    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion
+    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False, local: Tools | None = None
 ) -> tuple[Finding, list[VerifiedClaim]]:
     try:
-        return await research_subquestion(ctx, llm, tools, sq)
+        return await research_subquestion(ctx, llm, tools, sq, follow_up, local)
     except BudgetExceeded as exc:
         return Finding(subquestion_id=sq.id, question=sq.question, status="error", note=str(exc)), []
     except Exception as exc:  # one failing sub-question must not sink the run
@@ -156,15 +304,25 @@ async def _safe_research(
         return Finding(subquestion_id=sq.id, question=sq.question, status="error", note=note), []
 
 
-async def run_questions(ctx: RunContext, llm, tools: Tools, questions: list[PlannedQuestion]) -> list[Finding]:
+async def run_questions(
+    ctx: RunContext,
+    llm,
+    tools: Tools,
+    questions: list[PlannedQuestion],
+    follow_up: bool = False,
+    local: Tools | None = None,
+) -> list[Finding]:
     """Run sub-questions level by level; each level runs in parallel.
+
+    `follow_up` marks the reviewer's follow-up questions: they skip passages already read for a
+    similar question.
 
     Claims are registered after each level, in plan order, so claim ids (and therefore
     citation numbers) do not depend on which request happened to finish first.
     """
     results: list[Finding] = []
     for level in dependency_levels(questions, already_done=set(ctx.findings)):
-        outcomes = await asyncio.gather(*(_safe_research(ctx, llm, tools, sq) for sq in level))
+        outcomes = await asyncio.gather(*(_safe_research(ctx, llm, tools, sq, follow_up, local) for sq in level))
         for finding, claims in outcomes:
             _register(ctx, finding, claims)
             ctx.findings[finding.subquestion_id] = finding

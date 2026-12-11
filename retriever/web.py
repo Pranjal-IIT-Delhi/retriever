@@ -39,6 +39,7 @@ button{background:var(--accent);border-color:var(--accent);color:#fff;cursor:poi
 ul,ol{padding-left:22px}li{margin:6px 0}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 .cites{white-space:nowrap}.cite{display:inline-block;min-width:20px;margin-left:3px;padding:0 5px;font-size:12px;line-height:18px;text-align:center;border-radius:9px;background:var(--tag);color:var(--accent);text-decoration:none;vertical-align:1px}
 .cite:hover{background:var(--accent);color:#fff}.single{margin-left:6px;font-size:12px;color:var(--muted)}
+.unchecked{margin-left:6px;font-size:12px;font-style:italic;color:#b45309}
 .tradeoffs{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:600px){.tradeoffs{grid-template-columns:1fr}}
 details{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card)}summary{cursor:pointer;font-weight:600}
 .evidence q{font-style:italic}.muted,.stats{color:var(--muted)}.stats{font-size:13px;margin-top:24px}

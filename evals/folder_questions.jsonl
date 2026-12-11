@@ -1,0 +1,10 @@
+{"id": "local-founded", "kind": "local", "question": "When was Halvorsen Kite Works founded?", "expected_any": ["2011"], "expect_sources": "local"}
+{"id": "local-budget", "kind": "local", "question": "What was the approved Q3 2026 budget for Halvorsen Kite Works?", "expected_any": ["184,000", "184000", "184 000"], "expect_sources": "local"}
+{"id": "local-wingspan", "kind": "local", "question": "What is the wingspan of the Falcon kite made by Halvorsen Kite Works?", "expected_any": ["3.2"], "expect_sources": "local"}
+{"id": "local-trip", "kind": "local", "question": "When will the Halvorsen sales team visit Lisbon?", "expected_any": ["November"], "expect_sources": "local"}
+{"id": "web-capital", "kind": "web", "question": "What is the capital of Portugal?", "expected_any": ["Lisbon"], "expect_sources": "web"}
+{"id": "web-moon", "kind": "web", "question": "In which year did humans first land on the Moon?", "expected_any": ["1969"], "expect_sources": "web"}
+{"id": "both-country", "kind": "both", "question": "In which country is the city where Halvorsen Kite Works was founded?", "expected_all": ["Bergen", "Norway"], "expect_sources": "both"}
+{"id": "both-trip-country", "kind": "both", "question": "The Halvorsen sales team is travelling to a city in November 2026. Which country is that city the capital of?", "expected_all": ["Lisbon", "Portugal"], "expect_sources": "both"}
+{"id": "both-nylon", "kind": "both", "question": "What material is the Halvorsen Falcon kite made from, and who invented nylon?", "expected_all": ["ripstop", "Carothers"], "expect_sources": "both"}
+{"id": "both-moon-years", "kind": "both", "question": "How many years after the first Moon landing was Halvorsen Kite Works founded?", "expected_all": ["2011", "1969"], "expect_sources": "both"}

@@ -6,9 +6,14 @@ Two checks:
    (fuzzy match, default >= 90/100 after normalising case, whitespace, quotes and dashes).
    The exact matching span of the *source* is kept, not the model's copy, so the
    highlight link points at real page text.
-2. **The quote supports the claim** (optional). With `RETRIEVER_SUPPORT_CHECK=minicheck` the
+2. **The quote supports the claim.** Every number in the claim must appear in the quote (free,
+   always on). Optionally, with `RETRIEVER_SUPPORT_CHECK=minicheck` the
    MiniCheck fact-checking model scores whether the passage entails the claim; with
    `RETRIEVER_SUPPORT_CHECK=llm` the language model judges it in one batched call.
+
+With `RETRIEVER_EXTRACTION_CITATIONS=sentence` the model cites numbered sentences instead of
+copying quotes, and code builds each quote from the cited sentences, so check 1 holds by
+construction and fewer output tokens are spent. Check 2 then matters more.
 
 Claims failing either check are dropped and counted in the run statistics.
 """
@@ -24,7 +29,8 @@ from functools import lru_cache
 from rapidfuzz import fuzz
 
 from .context import RunContext, domain_of
-from .models import Document, ExtractedClaim, Passage, SupportJudgement, VerifiedClaim
+from .evidence import sentence_spans
+from .models import Document, ExtractedClaim, Passage, SentenceClaim, SupportJudgement, VerifiedClaim
 
 logger = logging.getLogger("retriever.verify")
 
@@ -89,6 +95,13 @@ def locate_quote(quote: str, text: str, threshold: float) -> tuple[int, int, flo
     return original_start, original_end, score
 
 
+def line_for_offset(doc: Document, offset: int) -> int | None:
+    """Line number of a quote in a local text or Markdown file (its text is the file, unchanged)."""
+    if doc.kind != "text" or not doc.url.startswith("file:"):
+        return None
+    return doc.text.count("\n", 0, offset) + 1
+
+
 def page_for_offset(doc: Document, offset: int) -> int | None:
     if doc.kind != "pdf" or not doc.page_offsets:
         return None
@@ -129,20 +142,69 @@ def check_quotes(
             ctx.stats.claims_quote_not_found += 1
             continue
         passage, start, end, score = found
+        results.append(_verified(item.claim, passage, docs[passage.url], start, end, score, subquestion_id))
+    return results
+
+
+def _verified(
+    claim_text: str, passage: Passage, doc: Document, start: int, end: int, score: float, subquestion_id: str
+) -> tuple[VerifiedClaim, str]:
+    claim = VerifiedClaim(
+        claim=claim_text.strip(),
+        quote=" ".join(doc.text[start:end].split()),
+        url=passage.url,
+        title=passage.title or doc.title,
+        domain=domain_of(passage.url),
+        page=page_for_offset(doc, start),
+        line=line_for_offset(doc, start),
+        start=start,
+        subquestion_id=subquestion_id,
+        quote_score=round(score, 1),
+    )
+    return claim, doc.text[max(0, start - 600) : end + 600]
+
+
+def _sentence_refs(ids: list[str]) -> list[tuple[str, int]]:
+    refs = []
+    for raw in ids:
+        cleaned = raw.strip().strip("[]").upper().replace("-", ".").replace(":", ".").replace("_", ".")
+        pid, _, num = cleaned.partition(".")
+        if pid and num.isdigit():
+            refs.append((pid, int(num)))
+    return refs
+
+
+def claims_from_sentences(
+    ctx: RunContext,
+    extracted: list[SentenceClaim],
+    passages: list[Passage],
+    docs: dict[str, Document],
+    subquestion_id: str,
+) -> list[tuple[VerifiedClaim, str]]:
+    """Build quotes from cited sentence ids. Up to 3 consecutive sentences of one passage form a quote."""
+    by_id = {p.id: p for p in passages}
+    results: list[tuple[VerifiedClaim, str]] = []
+    for item in extracted:
+        refs = _sentence_refs(item.sentences)
+        passage = by_id.get(refs[0][0]) if refs else None
+        if passage is None or not item.claim.strip():
+            ctx.stats.claims_quote_not_found += 1
+            continue
+        spans = sentence_spans(passage.text)
+        numbers = sorted({n for pid, n in refs if pid == passage.id and 1 <= n <= len(spans)})
+        if not numbers:
+            ctx.stats.claims_quote_not_found += 1
+            continue
+        first, last = numbers[0], numbers[-1]
+        if last - first > 2:  # not one short run of sentences: keep the first one only
+            last = first
+        start = passage.start + spans[first - 1][0]
+        end = passage.start + spans[last - 1][1]
         doc = docs[passage.url]
-        span = " ".join(doc.text[start:end].split())
-        claim = VerifiedClaim(
-            claim=item.claim.strip(),
-            quote=span,
-            url=passage.url,
-            title=passage.title or doc.title,
-            domain=domain_of(passage.url),
-            page=page_for_offset(doc, start),
-            subquestion_id=subquestion_id,
-            quote_score=round(score, 1),
-        )
-        context = doc.text[max(0, start - 600) : end + 600]
-        results.append((claim, context))
+        if len(doc.text[start:end].split()) < ctx.settings.min_quote_words:
+            ctx.stats.claims_quote_not_found += 1
+            continue
+        results.append(_verified(item.claim, passage, doc, start, end, 100.0, subquestion_id))
     return results
 
 
@@ -172,8 +234,24 @@ For each item, answer supported=true only if the excerpt itself states the claim
 A claim that adds numbers, dates, names or conclusions not present in the excerpt is NOT supported."""
 
 
+def _numbers_in_quote(ctx: RunContext, pairs: list[tuple[VerifiedClaim, str]]) -> list[tuple[VerifiedClaim, str]]:
+    """Free check, always on: every number in a claim must be in its quote (or the page title)."""
+    from .grounding import unsupported_numbers
+
+    kept = []
+    for claim, context in pairs:
+        extra = unsupported_numbers(claim.claim, [claim.quote, claim.title])
+        if extra:
+            logger.info("dropping claim %r: numbers %s are not in its quote", claim.claim, extra)
+            ctx.stats.claims_unsupported += 1
+        else:
+            kept.append((claim, context))
+    return kept
+
+
 async def check_support(ctx: RunContext, llm, pairs: list[tuple[VerifiedClaim, str]]) -> list[VerifiedClaim]:
     """Drop claims whose source does not support them. Returns the surviving claims."""
+    pairs = _numbers_in_quote(ctx, pairs)
     mode = ctx.settings.support_check
     if mode == "auto":
         mode = "minicheck" if minicheck_installed() else "off"
@@ -198,6 +276,7 @@ async def check_support(ctx: RunContext, llm, pairs: list[tuple[VerifiedClaim, s
             user=f"{lines}\n\nReturn one item per claim, using the number in brackets as claim_id.",
             schema=SupportJudgement,
             max_tokens=60 + 25 * len(pairs),
+            light=True,
         )
         verdicts = {item.claim_id.strip("[] "): item.supported for item in judgement.items}
         scores = [1.0 if verdicts.get(str(i), False) else 0.0 for i in range(len(pairs))]

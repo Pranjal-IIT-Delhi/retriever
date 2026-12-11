@@ -1,7 +1,8 @@
 """Scout and plan.
 
-The scout is one web search on the raw question (no model call). Its titles and snippets
-let the planner see current information before deciding how to split the research.
+The scout is one search on the raw question (no model call): the web, and the user's folders
+when added, with file results marked as such. Its titles and snippets let the planner see current
+information, and what the files cover, before deciding how to split the research.
 The planner (one model call) decides everything else: how many sub-questions, whether
 they depend on each other, which queries to run, and whether to ask the user first.
 A one-item plan is the "fast path"; there is no separate mode.
@@ -21,7 +22,10 @@ logger = logging.getLogger("retriever.planner")
 def format_scout(hits: list[SearchHit], max_chars: int = 240) -> str:
     if not hits:
         return "(no results)"
-    return "\n".join(f"- {h.title.strip()}: {' '.join(h.snippet.split())[:max_chars]}" for h in hits)
+    return "\n".join(
+        f"- {'[your file] ' if h.provider == 'local' else ''}{h.title.strip()}: {' '.join(h.snippet.split())[:max_chars]}"
+        for h in hits
+    )
 
 
 async def make_plan(ctx: RunContext, llm, scout_hits: list[SearchHit], clarification: str = "") -> Plan:

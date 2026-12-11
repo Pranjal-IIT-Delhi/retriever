@@ -1,0 +1,414 @@
+# Roadmap
+
+This file keeps the plan and the decisions behind it, so they survive between work sessions.
+Update it when a phase finishes or a decision changes.
+
+## Goal
+
+An answer engine that beats AI search answers (such as Google's AI Overviews) on what can be measured:
+
+- every statement traceable to the exact sentence that supports it, checked in code;
+- answers structured for understanding (short answer first, tables, steps, trade-offs);
+- your own files as the primary source, the web as a fallback and a cross-check, and any
+  disagreement between them reported.
+
+We will not beat Google on speed, index size or freshness, and we should not claim to.
+
+## Decisions (keep these unless deliberately changed)
+
+1. **No hard-coded routing.** The model decides how to split and how deep to research. Code
+   only enforces budgets, and acts on *results* (for example "no verified fact was found"),
+   never on guesses about the kind of question.
+2. **Only checked quotes are citations.** A citation means code found the quote in the source.
+   Nothing else may look like a citation.
+3. **Local files first.** When folders are added, they are searched first. The web fills gaps
+   and cross-checks key claims (short answer, numbers, dates).
+4. **Contradictions are reported, collapsed by default.** One summary line (for example
+   "2 disagreements between your files and the web"); opening it shows both quotes side by side,
+   labelled *conflict*, *outdated* or *different scope*.
+5. **Fallback model: the user's choice, one cheap call, clearly labelled.**
+   - The user picks any provider and model and supplies the key (OpenAI-compatible settings,
+     like the main model). We do not require or favour any provider.
+   - It runs only for sub-questions that ended with no verified fact, as one plain call with no
+     tools and no web search (tools would multiply its token use). Its prompt carries a short
+     summary of what was already tried and found, so it does not repeat work.
+   - Its text is shown in a different colour with a label such as "From an external model
+     (name). Not checked against a source." It is never shown as a citation, never counted as
+     verified, and never merged into verified points.
+   - If its text contradicts a verified fact, the verified fact wins and the disagreement is
+     listed with the other contradictions.
+6. **Light install.** The base install stays near 150 MB. Anything heavy (browser, reranker,
+   MiniCheck, OCR, embeddings) is an optional extra.
+7. **Prove before claiming.** No README claim (for example "beats Google") without the eval
+   numbers behind it.
+8. **Show the plan while it runs.** Every interface (web, CLI, any future app) shows the
+   model's plan as a checklist before research starts, and ticks items off live. People trust
+   what they can watch: they see what will be looked up, what is being done now, and what
+   finished or failed, instead of a spinner.
+
+## Phases
+
+Each phase ends with a check that must pass before moving on.
+
+### Phase 0: Measure
+
+- Token use per stage (plan, extract, review, write, support check) in `RunStats` and `--json`.
+- A token budget next to the call budget.
+- A script that summarises the model-call log (`RETRIEVER_LLM_LOG_FILE`).
+- Evals v2 (see "How we test" below): test folder, public question samples, unanswerable
+  questions. Record the baseline.
+
+Done when: a baseline report exists for correctness, citation precision and recall, tokens per
+question and time per question.
+
+Status (2026-12-11): partly done. The 30-question Groq run (results under "Phase 1") is a first
+baseline for correctness (28/28), tokens (about 6,200), model calls (3.0) and time (about 40 s)
+per question. Still missing: tokens per stage, the token budget, the log summary script, the
+larger question set (SimpleQA and FRAMES samples, unanswerable questions, the test folder) and
+citation precision and recall, which need a judge model and about 100 human-labelled pairs.
+
+### Phase 1: Stop wasting tokens (implemented; savings not yet measured)
+
+What was done:
+
+- Invalid JSON is repaired with a small call holding only the broken reply and the error.
+  Replies with no JSON, or cut off by the token limit, are asked again with the full prompt.
+- Mechanical calls (extraction, query rewriting, LLM support check, repair) ask the server to
+  skip hidden reasoning (`reasoning_effort: "none"` for Ollama, `chat_template_kwargs` for vLLM
+  and llama.cpp). Servers that reject this are detected and not asked again
+  (`RETRIEVER_LLM_REASONING`).
+- Follow-ups skip passages already read **for a similar question** only. Skipping every passage
+  already read lost answers: a passage read for "when was it released" can hold the answer to
+  "what language is it written in", which the first extraction was not asked for.
+- Search results are cached by a normalised query (case, spacing, end punctuation), and the
+  reviewer sees the queries already tried, so it proposes new angles.
+- Repeated facts are merged into one fact with several sources (`also`). Merging is
+  conservative: claims with different numbers, or where only one is negated, are never merged.
+- Sentence-id citations are available (`RETRIEVER_EXTRACTION_CITATIONS=sentence`), but the
+  default stays `quote` until the evals compare the two.
+
+- Reasoning settings fall back to `reasoning_effort: "low"` for models that reject `"none"`
+  (gpt-oss on Groq did, and then reasoned at its default medium level on every call).
+- Rate limits: all calls to a provider wait as long as it asks after a 429, instead of failing
+  after a few quick retries. The eval script saves after every question and can `--resume`.
+
+First real measurement (Groq, gpt-oss, `fact-eiffel`, quick depth, before these fixes): 8,012
+tokens over 4 calls, of which the eval's reader check is about 1,000. Most of the rest is the
+source text the model must read (about 6 passages) and hidden reasoning.
+
+After these fixes (same setup, 4 fact questions, 2026-12-11): 5,200-6,400 tokens and 3 calls per
+question (the reader check, about 250-300 tokens, is counted separately), 26-38 s, all 4
+correct, 0.8-1.0 of extracted claims verified. Next saving to try: let the plan ask for fewer
+passages on simple facts, and log the prompt/reasoning/answer split per call to see where the
+rest goes.
+
+Full quick-depth run (Groq, gpt-oss-120b, 30 questions, 2026-12-11): 28/28 correct (2 open
+questions have no fixed answer), 0.903 of extracted claims verified, 3.0 calls and about 6,200
+tokens per question (facts about 5,400, comparisons and explanations about 7,100), about 40 s.
+About 2,000 tokens per question are fixed prompt and schema text; not worth cutting yet.
+Weakest verified ratios are comparisons (cmp-sqlite-pg and cmp-python-go at 0.625): look there first
+in Phase 1b. One eval-only failure: the reader check's 200-token cap was used up by gpt-oss
+reasoning, and Groq rejected the cut-off JSON; fixed (see llm.py, rejected generations).
+
+Still to do: measure the savings once Phase 0 exists, then decide the default citation mode.
+
+Found by reading the code (estimate today: about 10 calls and 20-30k tokens for a standard
+question; Phase 0 replaces this with measured numbers):
+
+| Waste | Where | Fix |
+|---|---|---|
+| Repair retry resends the whole prompt, passages included | `llm.py` `structured()` | Repair with only the broken JSON, the error and the schema |
+| The same passages are sent again for overlapping sub-questions and follow-ups | `executor.py` `research_subquestion()` | Remember which passages the model has seen; send only new ones |
+| Follow-up queries are not checked against queries already run | `reviewer.py`, `executor.py` | Skip repeated queries |
+| "Thinking" models spend hidden reasoning tokens on simple extraction | `llm.py` `_complete()` | Turn reasoning off or low where the server supports it |
+| Claims whose quotes fail the check are wasted output | `prompts.py` `EXTRACT_*`, `verify.py` | Try citing numbered sentence ids instead of copying quotes; keep whichever the evals prefer |
+| Near-duplicate facts from several sites lengthen the review and writer prompts | `context.py` `add_claim()`, `reviewer.py` | Merge into one fact with several sources (also makes "1 source" accurate) |
+
+Done when: at least 30% fewer tokens per question, with correctness and citation precision no
+worse than the baseline.
+
+### Phase 1b: Close the remaining ways the model can answer from memory (implemented; real-model run pending)
+
+Before this, code checked that each answer item cited a verified fact, but not that the item
+said only what the fact says. The writer could cite a real quote and add a date, a figure or a
+cause from memory, and the citation number made it look checked.
+
+What was done (`retriever/grounding.py`):
+
+- Every answer statement (direct answer, key points, numbers, table rows, steps, trade-offs,
+  example, caveats, details, cited glossary entries) is checked against the **quotes** of the
+  facts it cites, the same text the reader sees in the evidence list.
+- Numbers check, free and always on: every number must appear in the cited quotes or the
+  question. Rounded forms count (8,849 for 8,848.86), years must match exactly, fractions are
+  read ("23 1/2"), counts up to 10 are left to the model check.
+- Words check, free: a statement whose meaningful words all appear in its cited quotes (word
+  forms compared loosely, the question's names allowed) passes without a model. A synonym, a new
+  name, or a negation or comparison the quotes lack sends it on; so does a negation in the
+  quotes that the statement dropped. Echoing other question words is never a free pass.
+- Meaning check (`RETRIEVER_ANSWER_CHECK`), only for statements the words check could not
+  settle: one small light model call that returns only the failing ids (`llm`), or MiniCheck.
+  Default `auto`: MiniCheck if installed, else `llm`, at every depth.
+- What fails is removed; the stats line says how many statements were checked and removed. If
+  the direct answer fails, the first statement that passed replaces it; if none passed, a fixed
+  sentence says the facts give no direct answer (the model's uncited text is never shown).
+- The same free numbers check runs on extracted claims (a number in a claim must be in its
+  quote), whatever `RETRIEVER_SUPPORT_CHECK` says.
+- Glossary entries may cite facts; uncited ones are kept but marked "general definition, not
+  from the sources".
+- One model call more is reserved for the end of the run (3 instead of 2).
+
+Tried on the 30 saved answers from the 2026-12-11 Groq run: the numbers check flags 6 of 198
+statements. 5 are real additions from memory (wavelengths of blue and red light, 3,000-5,000
+battery cycles "not specified in the sources", a survey year, a computed range); 1 is a
+worked example ("6% -> 0.06"). Worked examples with numbers the sources do not give will be
+removed: strict on purpose, since their arithmetic is the model's own and unchecked.
+
+First real measurement (Groq gpt-oss-120b, 2 fact questions, before the words check): the
+model check sent every statement and cost about 826 tokens and one call per question, and
+removed nothing. Target set by the user: validation under 200-400 tokens.
+
+On the 30 saved answers, the words check settles 47 of 198 statements (24%) and 6 of 30
+questions need no model call. Rewording is common, so most statements still go to the model,
+but in a much shorter call. Allowing one reworded word per long statement would settle only 4
+more and could let a key word ("illegal") through, so it was not done.
+
+Still to do:
+- Measure the new call on Groq (tokens per question with `RETRIEVER_ANSWER_CHECK=llm`).
+- A local checker is deferred (see "Ideas for later").
+- Comparisons have the lowest verified ratios (0.625 for cmp-sqlite-pg and cmp-python-go):
+  read their call logs to see why quotes are not found.
+
+### Phase 1c: Live plan checklist
+
+Decision 8 in practice. The plan already exists as data (sub-questions with dependencies); today
+the web page shows only one progress line that keeps being replaced.
+
+- Pipeline events carry structure, not just text: the plan (id and text per sub-question), then
+  status changes per item (waiting, searching, reading, done with N verified facts, nothing
+  found), plus review follow-ups added as new items and the writing step.
+- Web: a checklist above the answer; the current item highlighted, finished ones ticked, items
+  with nothing found marked as such (and later, Phase 3, marked "sent to external model").
+  Collapsed to one summary line once the answer is shown, expandable.
+- CLI: the same checklist redrawn in place on a terminal, plain lines when output is piped.
+- Optional detail per item: the searches made and the pages read.
+
+Done when: a run on the web page and in the CLI shows every planned item and its final state,
+and the checklist matches the run's saved stats.
+
+### Phase 2: Local folders (main feature)
+
+- `retriever add <folder>`, `retriever remove <folder>`, `retriever folders`.
+- Index on disk, updated when files change (by modification time and hash). Formats: PDF,
+  DOCX, Markdown, text, HTML. OCR for scanned PDFs only as an extra.
+- Keyword search (BM25) by default; semantic search as an optional extra.
+- Each sub-question searches local files first; the web fills gaps and cross-checks key claims.
+- Citations to files: file, page and line, with a viewer in `retriever web` that highlights the
+  quote (browsers cannot highlight text in local files).
+- Contradiction detection between local and web facts, rendered as in decision 4.
+- A warning when a hosted model would receive excerpts from local files.
+
+Done when, on the test folder: facts present locally are cited from local files; at least 80%
+of planted contradictions are found with at most 10% false alarms (targets can be tuned).
+
+**Approach (decided 2026-12-11): use open-source parts, not a whole pipeline.** Complete RAG
+systems exist (LlamaIndex, Haystack, RAGFlow, kotaemon, PrivateGPT, AnythingLLM, Khoj), but they
+split and often rewrite text into chunks, which breaks the check that a quote is really in the
+file at a given page and position, and they are heavy installs. Parts are plugged in where web
+pages already become plain text with offsets (`Document`), so passage selection, extraction,
+quote checks and answer checks stay the same:
+
+| Job | Part | How it fits |
+|---|---|---|
+| Read files | Built in: text, Markdown, HTML (trafilatura), PDF (pypdfium2), DOCX (standard library). Later, optional: Docling (IBM, MIT) or MarkItDown (Microsoft, MIT) for more formats | Output is a normal `Document` with page offsets |
+| Keyword search | SQLite FTS5 (in Python's standard library) for files, then the existing BM25 for passages | No new dependency; only changed files are read again |
+| Meaning search (optional extra) | sqlite-vec or LanceDB with a small embedding model such as model2vec | Keeps the base install light (decision 6) |
+| Scanned pages (optional extra) | OCR | Later |
+
+Check each part's current version, licence and install size before adding it.
+
+What 2a does (`retriever/local.py`):
+
+- `retriever add <folder>...`, `retriever remove <folder>...`, `retriever folders`; the list is
+  kept in the config file (`RETRIEVER_FOLDERS`). `--folder PATH` adds one for a single question;
+  `--sources auto|local|web` chooses where to look. `retriever doctor` lists the folders.
+- Index: one SQLite file with an FTS5 table. A file is read again only when its size or
+  modification time changed, and re-indexed only when its hash changed. Files are text,
+  Markdown, HTML, PDF and DOCX (DOCX read with the standard library). Hidden and build folders
+  are skipped.
+- Search: the query's words as prefixes ("released" finds "release"), ranked by BM25; a file must
+  contain at least half of them (`RETRIEVER_LOCAL_MIN_MATCH`), so a folder that is off-topic
+  costs no extraction call.
+- Each sub-question reads files first; only if they give no verified fact is the web searched
+  (`sources=auto`). With `sources=local` the web is never used, not even to scout.
+- Citations: the file name is the source (so "1 source" counts files), with the page for PDFs
+  and the line for text and Markdown (their text is stored unchanged so lines match). The
+  terminal shows file citations without links, since its Markdown viewer refuses `file:` links.
+- A warning names the host when a model that is not on this computer or network will receive
+  file excerpts. In `auto` mode the model writes web queries after seeing file snippets; this is
+  documented in the README.
+
+Added the same day, to send only the missing part of a sub-question to the web (no extra call):
+
+- The extraction reply has a `missing` field: what the passages do not answer, as a short
+  search query in the sub-question's words. If the files gave facts and `missing` is empty,
+  the web is not used; if it is filled, the web is searched for that part only.
+- Privacy: the `missing` query keeps only words from the sub-question or words the files do
+  not contain, so names, numbers and details from the files never reach a search engine. If too
+  little is left, the sub-question's planned queries are used instead. With `sources=local`
+  the gap is only recorded (the reviewer sees it).
+- A free name check backs it up: if a name in the sub-question (a capitalised word or an
+  acronym, such as "Acme" or "Q3") appears in no fact found in the files, the web is searched.
+- The planner sees which scout results are the user's files (`[your file]`) and is asked to
+  split questions that mix file content with web knowledge.
+- The test folder: `evals/folder` (a made-up company, so its facts exist nowhere else) and
+  `evals/folder_questions.jsonl`: 4 questions for the files, 2 for the web only, 4 needing
+  both. The evals report `sources_ok` (the facts came from where the question needs). A test
+  checks, without a model, that file search finds files for the file questions and nothing for
+  the web-only ones. Still missing from the test folder: planted contradictions (2c) and
+  unanswerable questions.
+
+Still open in 2a: tried only on a fake model and small test folders; nothing measured on a
+real folder yet. The web page links to files with `file:` URLs, which browsers block from a
+`http://localhost` page; the viewer in 2b replaces them.
+
+Slices:
+- **2a (done 2026-12-11):** folder list and commands, the index, local-first research,
+  citations to file, page and line, a warning when a hosted model receives file excerpts.
+- **2b:** a viewer in `retriever web` that opens a local file at the quote and highlights it;
+  web cross-checks of key local claims (short answer, numbers, dates).
+- **2c:** contradictions between local and web facts (decision 4).
+- **2d (optional extras):** more formats, meaning search, OCR.
+
+### Phase 3: Fallback model
+
+- Settings: `RETRIEVER_FALLBACK_BASE_URL`, `RETRIEVER_FALLBACK_MODEL`,
+  `RETRIEVER_FALLBACK_API_KEY` (off when empty). `retriever setup` offers it.
+- Behaviour exactly as in decision 5.
+- Renderers (Markdown, terminal, web) show its text in a separate, labelled style.
+
+Done when: an automatic test proves fallback text never appears as a citation or in the
+verified count; the "no answer" rate drops; its token use shows in the stats.
+
+### Phase 4: Proof against Google
+
+- Blind side-by-side on 100 questions against saved Google AI Overviews, judged by people and
+  by a judge model from a different model family; answers shuffled and unbranded.
+- The same citation-support check on both systems.
+- Layout tests, screenshots (light, dark, phone width) and an accessibility check (axe).
+- A small reading test: 5-10 people read an answer for 60 seconds, then answer questions.
+
+Done when: the numbers are good enough to publish in the README.
+
+### Phase 5: Follow-up questions
+
+Conversations that reuse facts already verified (better answers, fewer tokens). Needed before
+the teaching mode.
+
+**Approach (decided 2026-12-11).** Chat apps with large models keep the whole conversation in
+the context window and summarise old parts; a local 7-14B model cannot afford that. Instead, the
+memory of a conversation is its **verified facts** (each with its checked quote and the date it
+was found) plus a short summary of the dialogue. Each follow-up:
+
+1. **Condense:** rewrite the follow-up into a standalone question ("and how tall is it?" ->
+   "How tall is the Eiffel Tower?"), folded into the planning call with the last question and a
+   one-line summary of the last answer ("condensed-query RAG").
+2. **Check what is known:** keyword search over the conversation's verified facts; the reviewer
+   decides whether they already answer it.
+3. **Research only the gap:** new searches only for what is missing (close to "corrective" or
+   "adaptive" retrieval).
+4. **Write** from old and new facts together; every statement is still checked against quotes.
+
+Tokens per turn stay bounded (question, short summary, relevant facts: about 1-3k), and follow-ups
+answered by known facts need no search. Old facts can be refreshed by date; a new fact that
+contradicts an old one is shown, not hidden.
+
+Not chosen: embedding the raw chat history and retrieving past turns ("vector-cached rolling
+history"), since verified facts are smaller and already checked; Self-RAG, which needs a model
+trained to emit its special reflection tokens and so does not work with the user's own model.
+Phase 2 comes first: the fact store and its search are shared.
+
+### Phase 6: Reach
+
+- `retriever check`: verify text someone else wrote (an AI answer, an article, a draft) against
+  its cited sources; each claim marked supported, not found on the cited page, or contradicted.
+- An MCP server exposing `research` and `verify_claims` to other AI tools.
+
+### Phase 7: Teaching mode
+
+A course folder as the source; explanations at a chosen level; quizzes whose answers each link
+to their source sentence.
+
+## Ideas for later
+
+- **A local answer checker (deferred 2026-12-11, may be needed later).** An optional extra that
+  sits between the free words check and the model call, so most questions spend 0 tokens on
+  checking: HHEM-2.1-Open (Vectara, about 110M parameters, Apache-2.0, under 1.5 s on a desktop
+  CPU), LettuceDetect (MIT, 149M or 395M; also marks which words are unsupported, which would
+  allow highlighting instead of removing), or MiniCheck (already wired; 0.4B RoBERTa/DeBERTa,
+  or 770M Flan-T5). All need PyTorch, so it must stay an optional extra. Compare them on the
+  saved answers first. Revisit if the model call's token cost is too high in practice.
+- **A small model trained for this pipeline.** Fine-tune a small open model (about 1-4B
+  parameters) on the pipeline's own steps (extract with exact quotes or sentence ids, say "not
+  in the passages" when it is not, fill the JSON schemas), using outputs that passed
+  verification from a larger model as training data. Expected gains: faster and cheaper local
+  runs and fewer invented details. It cannot remove the model's general knowledge (reading text
+  needs it), and the guarantees still come from the checks in code, not from the model. Needs
+  Phase 0 evals first, to show it beats an untrained model of the same size.
+
+## How we test
+
+**Useful and correct**
+- Questions with known answers (expanded `evals/`, samples of SimpleQA for facts and FRAMES for
+  multi-step questions) and questions with no answer, which must not be guessed.
+- A test folder we write ourselves, with facts only in the folder, planted contradictions with
+  the web, and outdated facts. Measures: correct answer, local sources used when they had the
+  answer, contradictions found and false alarms.
+
+**Citations correct**
+- Quote exists: enforced in code.
+- Quote supports the sentence: MiniCheck plus a judge model from another family, checked against
+  about 100 human-labelled pairs. Report citation precision (citations that support their
+  sentence) and recall (sentences with a supporting citation), as in the ALCE benchmark.
+- Links land: a browser test opens each highlight link and checks the quote is visible. For
+  local files, check that file, page and position point at the exact text.
+
+**Easy to understand**
+- Layout rules tested on every change: short answer first and at most 25 words; comparisons
+  give a table; how-to questions give steps; no uncited sentence; the contradictions section
+  collapsed; fallback text in its own labelled style.
+- The existing "understood" check: a reader model given only the rendered answer must state the
+  expected fact.
+- The reading test from Phase 4.
+
+## Evidence behind the direction (checked December 2026)
+
+- AI search cites badly: Columbia's Tow Center found eight AI search tools wrong on over 60% of
+  queries ([CJR](https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php)).
+- Google AI Overviews: about 91% correct, but 56% of correct answers were not backed by their
+  sources ([Search Engine Land](https://searchengineland.com/google-ai-overviews-accuracy-2026));
+  about 11% of checkable claims unsupported or contradicted
+  ([WashU](https://source.washu.edu/2026/09/washu-research-finds-gaps-in-google-ai-overview-citations-claims/)).
+- Courts: over 2,000 logged cases with AI-fabricated material
+  ([Thomson Reuters](https://www.thomsonreuters.com/en/institute/articles/genai-hallucinations)).
+- Research papers: fabricated citations in accepted NeurIPS papers
+  ([Fortune](https://fortune.com/2026/01/21/neurips-ai-conferences-research-papers-hallucinations/),
+  [arXiv 2607.00738](https://arxiv.org/abs/2607.00738)).
+- Similar tools are closed or research demos: browser extensions such as AI Fact Checker and
+  Verity; open projects such as [Loki](https://www.github.com/Libr-AI/OpenFactVerification).
+  "Chat with your documents" tools (NotebookLM, AnythingLLM, Khoj, Open WebUI) do not check
+  quotes or report local-versus-web contradictions.
+
+## Status
+
+- [x] v2: verified-quote pipeline, model-made plans, structured answers
+- [x] Zero-config install, depth presets, `web`, `setup`, `doctor`, CI
+- [ ] Phase 0: measure (partial: 30-question baseline; per-stage tokens and citation precision missing)
+- [x] Phase 1: stop wasting tokens (measurement waits for Phase 0)
+- [x] Phase 1b: close the remaining ways to answer from memory (real-model run pending)
+- [ ] Phase 1c: live plan checklist (web and CLI)
+- [ ] Phase 2: local folders (2a done; 2b-2d to do)
+- [ ] Phase 3: fallback model
+- [ ] Phase 4: proof against Google
+- [ ] Phase 5: follow-up questions
+- [ ] Phase 6: `retriever check`, MCP server
+- [ ] Phase 7: teaching mode

@@ -14,6 +14,7 @@ def settings() -> Settings:
     return Settings(
         _env_file=None,
         support_check="off",
+        answer_check="numbers",
         rerank="off",
         reader_fallback="none",
         search_providers=["ddgs"],
@@ -33,11 +34,14 @@ class FakeLLM:
     def __init__(self, handlers: dict[str, Callable]):
         self.handlers = handlers
         self.calls: list[tuple[str, str]] = []
+        self.light: list[str] = []
 
-    async def structured(self, ctx, *, system, user, schema, max_tokens=1500, reserved=False):
+    async def structured(self, ctx, *, system, user, schema, max_tokens=1500, reserved=False, light=False):
         ctx.budget.charge(reserved=reserved)
         ctx.stats.llm_calls += 1
         self.calls.append((schema.__name__, user))
+        if light:
+            self.light.append(schema.__name__)
         handler = self.handlers.get(schema.__name__)
         if handler is None:
             raise RuntimeError(f"no fake handler for {schema.__name__}")

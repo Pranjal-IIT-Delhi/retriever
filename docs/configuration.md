@@ -42,7 +42,9 @@ Budgets are limits, not decisions: the model still decides how many sub-question
 | `llm_api_key` | `not-needed` | Key for hosted providers |
 | `llm_concurrency` | 4 | Model calls in flight at once (raise it for vLLM; Ollama serves `OLLAMA_NUM_PARALLEL` at a time) |
 | `llm_timeout` | 180 | Seconds per model call |
+| `llm_rate_limit_wait` | 300 | When the provider rate-limits (HTTP 429), all calls to it wait as long as it asks; this is the most one call will wait in total before giving up (for example when a daily quota is used up) |
 | `structured_output` | `auto` | `json_schema`, `json_object`, or `auto` (try the schema, fall back if the server refuses it) |
+| `llm_reasoning` | `auto` | `auto`: ask the server to skip hidden reasoning on mechanical steps (extraction, query rewriting, checks), which saves many tokens with "thinking" models. It tries `reasoning_effort: "none"` first, then `"low"` (gpt-oss accepts only low, medium or high), then nothing; each rejection happens once. `default`: never send reasoning settings |
 | `llm_log_file` | empty | Write every model call (prompt and reply) to this JSONL file |
 | `max_followups_per_round` | 3 | Follow-up questions the reviewer may add per round |
 
@@ -61,6 +63,17 @@ Budgets are limits, not decisions: the model still decides how many sub-question
 | `skip_domains` | video and social sites, grokipedia.com | Never read these sites |
 
 Free search (`ddgs`) needs no key and is always available as the last provider.
+
+## Your folders
+
+| Setting | Default | What it does |
+|---|---|---|
+| `folders` | `[]` | Folders searched before the web, as a JSON list; managed by `retriever add` and `retriever remove` |
+| `sources` | `auto` | `auto`: your folders first, the web for what they do not answer; `local`: folders only; `web`: web only |
+| `index_file` | next to the config file | Where the folder index (SQLite) is kept |
+| `max_file_mb` | 50 | Larger files are not indexed |
+| `local_max_pdf_pages` | 2000 | Pages read from each local PDF |
+| `local_min_match` | 0.5 | Share of a search's words a file must contain to be read, so a file matching one common word costs no model call |
 
 ## Reading pages
 
@@ -85,8 +98,10 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | `max_passages_per_source` | 3 | So one site cannot fill the evidence |
 | `rerank` | `auto` | Use the cross-encoder if the `rerank` extra is installed; `off` to disable |
 | `rerank_model` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | |
+| `extraction_citations` | `quote` | `quote`: the model copies the exact words, and code finds them on the page. `sentence`: the model cites numbered sentences and code builds the quote, which spends fewer output tokens; pair it with a support check, since the copying step no longer forces the model to read closely |
 | `quote_match_threshold` | 90 | How closely a quote must match the page (50-100) |
 | `min_quote_words` | 4 | Shorter quotes are rejected |
-| `support_check` | `auto` | `minicheck`, `llm`, `off`, or `auto` (MiniCheck if the `verify` extra is installed, else off) |
+| `support_check` | `auto` | Checks each extracted claim against its quote: `minicheck`, `llm`, `off`, or `auto` (MiniCheck if the `verify` extra is installed, else off). Whatever the setting, a claim with a number that is not in its quote is dropped |
+| `answer_check` | `auto` | Checks each statement of the written answer against the quotes it cites, and removes what they do not state. `numbers`: only the free check that every number is in the quotes. `llm` / `minicheck`: also a free word check; statements that add words their quotes lack (a synonym, a name, a negation or comparison) then go to one small model call that returns only the failing ids, or to MiniCheck. `off`. `auto`: MiniCheck if installed, else `llm` |
 | `minicheck_model` | `flan-t5-large` | |
 | `support_threshold` | 0.5 | Minimum support score |

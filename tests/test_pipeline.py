@@ -161,7 +161,7 @@ async def test_no_verified_claims_gives_honest_empty_answer(settings):
 
 @pytest.mark.asyncio
 async def test_budget_runs_out_but_answer_is_still_written(settings):
-    settings.max_llm_calls = 5  # 3 for research (plan + 2 extractions), 2 reserved for the answer
+    settings.max_llm_calls = 6  # 3 for research (plan + 2 extractions), 3 reserved for the answer
     llm = FakeLLM(handlers())
     report = await ResearchPipeline(settings, llm=llm, tools=FakeTools(RESULTS, PAGES)).run("Alpha vs Beta?")
     statuses = {f.subquestion_id: f.status for f in report.findings}

@@ -92,7 +92,15 @@ class Settings(BaseSettings):
     llm_model: str = Field(default="", description="Empty: use the first chat model the server offers")
     llm_concurrency: int = Field(default=4, ge=1, le=64, description="Model calls allowed in flight at once")
     llm_timeout: float = Field(default=180.0, ge=5)
+    llm_rate_limit_wait: float = Field(
+        default=300.0, ge=0, description="Longest total wait (seconds) on the provider's rate limits for one call"
+    )
     structured_output: Literal["auto", "json_schema", "json_object"] = "auto"
+    llm_reasoning: Literal["auto", "default"] = Field(
+        default="auto",
+        description="auto: ask the server to skip hidden reasoning on mechanical steps (extraction, checks); "
+        "default: never send reasoning settings",
+    )
     llm_log_file: str = Field(default="", description="Optional JSONL file recording every model call")
 
     # --- Budgets (safety limits, not decisions); defaults are the "standard" depth ---
@@ -112,6 +120,19 @@ class Settings(BaseSettings):
     tavily_api_key: str = ""
     jina_api_key: str = ""
     searxng_url: str = Field(default="", description="Base URL of a self-hosted SearXNG instance")
+
+    # --- Your folders (searched before the web) ---
+    folders: list[str] = Field(default_factory=list, description="Folders to search; managed by `retriever add`")
+    sources: Literal["auto", "local", "web"] = Field(
+        default="auto",
+        description="auto: your folders first, the web for what they do not answer; local: folders only; web: web only",
+    )
+    index_file: str = Field(default="", description="Empty: index.sqlite3 next to the config file")
+    max_file_mb: float = Field(default=50.0, gt=0, description="Larger files are not indexed")
+    local_max_pdf_pages: int = Field(default=2000, ge=1)
+    local_min_match: float = Field(
+        default=0.5, ge=0, le=1, description="Share of a query's words a file must contain to be read"
+    )
 
     # --- Fetching pages ---
     pages_per_subquestion: int = Field(default=5, ge=1, le=20)
@@ -142,11 +163,22 @@ class Settings(BaseSettings):
     rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
     # --- Claim verification ---
+    extraction_citations: Literal["quote", "sentence"] = Field(
+        default="quote",
+        description="quote: the model copies the exact words; sentence: the model cites numbered sentences "
+        "and code builds the quote (fewer output tokens)",
+    )
     quote_match_threshold: float = Field(default=90.0, ge=50, le=100)
     min_quote_words: int = Field(default=4, ge=1)
     support_check: Literal["auto", "minicheck", "llm", "off"] = "auto"
     minicheck_model: str = "flan-t5-large"
     support_threshold: float = Field(default=0.5, ge=0, le=1)
+    answer_check: Literal["auto", "llm", "minicheck", "numbers", "off"] = Field(
+        default="auto",
+        description="Check each answer statement against its cited quotes. numbers: free check that every "
+        "number is in the quotes; llm / minicheck: also a free word check, then a model call or MiniCheck only "
+        "for statements that add words their quotes lack; auto: minicheck if installed, else llm",
+    )
 
     @model_validator(mode="after")
     def _apply_depth(self) -> Settings:
