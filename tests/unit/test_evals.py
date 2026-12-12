@@ -57,3 +57,13 @@ def test_searches_listed_under_what_was_tried_do_not_count_as_an_answer():
                 "<sub>0 facts verified</sub>\n")
     visible = load_run_evals().visible_text(markdown)
     assert "Norway" not in visible and "No verified answer" in visible
+
+
+def test_reader_benchmark_scores_like_the_official_squad_script():
+    from evals.reader_squad import score
+
+    assert score("the 3.2 metres", ["3.2 metres"]) == (1.0, 1.0)  # articles and case do not count
+    assert score("", []) == (1.0, 1.0)  # no answer, and there is none: right
+    assert score("Bergen", []) == (0.0, 0.0)  # an answer where there is none: wrong
+    em, f1 = score("in Bergen, Norway", ["Bergen"])
+    assert em == 0.0 and f1 == 0.5  # 1 of 3 words right, the only gold word found
