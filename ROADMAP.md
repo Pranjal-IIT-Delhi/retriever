@@ -503,7 +503,8 @@ ONNX fp16 (220 MB) through onnxruntime and the `tokenizers` library, with no PyT
 the statement before it. Copies of a quote still skip the check; a calculated number is checked
 by code, and the result and its "(calculated: ...)" note are taken out before HHEM sees the
 statement; a sentence whose main clause is the calculation ("The wingspan is 10.5 feet") is
-checked by code alone. If the model or onnxruntime is missing, the answer is shown as not checked. There is
+checked by code alone. A writer who typed the number instead of `{result}` is treated the same
+when the number is exactly the one code computed; a different number is left for HHEM. If the model or onnxruntime is missing, the answer is shown as not checked. There is
 no fallback to the language model.
 
 Measured on RAGTruth (wandb/RAGTruth-processed, MIT), question-answering part. A sentence is
@@ -542,7 +543,35 @@ Qwen3-4B Q4 on CPU with its prompt, one call per answer. The bar was written dow
 - Size: the model is 220 MB on top of onnxruntime (74 MB), now a core dependency. With the base
   install (202 MB), the search model (30 MB) and the int8 reader (125 MB) the app is about 650 MB.
 - Not yet done: hosting the ONNX file (`RETRIEVER_HHEM_MODEL` is empty by default, so answers show
-  "not checked" until it is set), and the 5 file questions with the new check (below, when run).
+  "not checked" until it is set).
+
+The 5 file questions (`--only local-founded local-budget local-wingspan local-trip
+local-wingspan-feet`, depth quick, Qwen3-4B Q4 on 4 CPU cores), before (the LLM check, this
+morning's runs 20261212-101928 and -103244) and after (HHEM, runs 20261212-192808 and -194136):
+
+| | Plan, LLM check | Plan, HHEM | Framework, LLM check | Framework, HHEM |
+|---|---|---|---|---|
+| Correct | 5/5 | 5/5 | 4/5 | 5/5 |
+| Statements removed | 0/13 | 1/13 | 1/5 | 0/5 |
+| Tokens per question | 4,314 | 4,029 | 1,728 | 1,485 |
+| LLM calls per question | 3.8 | 3.0 | 2.8 | 2.0 |
+| Answer-check tokens | 285 | 0 | 243 | 0 |
+| Answer-check seconds | (one LLM call) | 0.59 | (one LLM call) | 0.48 |
+| Seconds per question | 151.7 | 154.5 | 53.5 | 45.8 |
+
+- Worse: plan mode now removes one statement the LLM check kept, the local-wingspan-feet caveat
+  "The original fact provides wingspan in metres, not feet; conversion is required and assumed
+  accurate." (HHEM 0.20). It is a remark about the answer, not something the quote says, so
+  removing it is defensible, but it is a change from 0 removed.
+- Better: framework mode's local-wingspan-feet answer is now correct. The LLM check had removed
+  the correct 10.5 ft direct answer.
+- Two bugs found by these runs and fixed, with tests: taking out only the value left "The wingspan
+  is feet.", which HHEM rejected; and a writer who typed "10.5 feet" instead of `{result}` had the
+  number judged by HHEM, which no quote states (0.116), so the correct direct answer was removed.
+- Seconds per question are within CPU noise: the same plan run took 185 s and 150 s on two
+  earlier tries. The first check in a process also loads the model (about 2.5–3.3 s).
+- `evals/answer_check_ragtruth.py`, which uses the product's sentence splitter and HHEM loader,
+  reproduces the RAGTruth numbers above exactly.
 
 ## Ideas for later
 
