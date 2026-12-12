@@ -86,6 +86,35 @@ async def test_server_without_json_schema_switches_to_json_object(ctx):
     assert llm.mode == "json_object"
 
 
+def server_error(status: int, message: str):
+    request = httpx.Request("POST", "http://localhost/v1/chat/completions")
+    error = openai.InternalServerError if status >= 500 else openai.UnprocessableEntityError
+    return error(message, response=httpx.Response(status, request=request), body=None)
+
+
+LLAMA_CPP_PYTHON_REPLY = (
+    "Error code: 500 - 1 validation error: {'type': 'literal_error', 'loc': ('body', 'response_format', 'type'), "
+    "'msg': \"Input should be 'text' or 'json_object'\", 'input': 'json_schema'}"
+)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("status", [500, 422])
+async def test_a_server_refusing_json_schema_with_another_status_also_switches(ctx, status):
+    llm, completions = make_llm(ctx.settings, [server_error(status, LLAMA_CPP_PYTHON_REPLY), '{"search_queries": ["x"]}'])
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert out.search_queries == ["x"]
+    assert completions.requests[1]["response_format"] == {"type": "json_object"}
+
+
+@pytest.mark.asyncio
+async def test_other_server_errors_are_not_mistaken_for_it(ctx):
+    llm, _ = make_llm(ctx.settings, [server_error(500, "CUDA out of memory")])
+    with pytest.raises(openai.InternalServerError):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert llm.mode == "json_schema"
+
+
 @pytest.mark.asyncio
 async def test_budget_is_enforced_and_reserve_kept_for_the_answer(ctx):
     ctx.budget.max_llm_calls = 4  # 3 are reserved for writing and checking the answer

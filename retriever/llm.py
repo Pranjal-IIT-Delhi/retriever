@@ -218,6 +218,19 @@ class OpenAICompatibleLLM:
                     self._drop_reasoning_hint()
                     continue
                 raise
+            except (openai.UnprocessableEntityError, openai.InternalServerError) as exc:
+                # Not every server says 400 for an output format it does not know: llama-cpp-python's
+                # answers 500 ("Input should be 'text' or 'json_object'"), others 422.
+                last_error = exc
+                if (
+                    self.mode == "json_schema"
+                    and self.settings.structured_output == "auto"
+                    and ("response_format" in str(exc) or "json_schema" in str(exc))
+                ):
+                    logger.info("server rejected json_schema output (%s); switching to json_object mode", exc.status_code)
+                    self.mode = "json_object"
+                    continue
+                raise
         raise RuntimeError(f"model did not return a valid {schema.__name__}: {last_error}")
 
     async def _complete(
