@@ -29,7 +29,9 @@ logger = logging.getLogger("retriever.evidence")
 
 _LINE_RE = re.compile(r"[^\n]+")
 _SENTENCE_RE = re.compile(r"[^.!?\n]+(?:[.!?]+|$)")
-_SENTENCE_SPLIT_RE = re.compile(r"[^.!?\n]+(?:[.!?]+[\"'”’)\]]*|$)")
+# A sentence ends at . ! or ? followed by a space or the end (so "3.2" and "U.S" stay whole), or at
+# the end of a line (so headings, list items and table rows without a full stop are sentences too).
+_SENTENCE_SPLIT_RE = re.compile(r"(?:[^.!?\n]|[.!?]+(?=[^\s.!?\"'”’)\]]))+(?:[.!?]+[\"'”’)\]]*|(?=\n)|\Z)")
 
 
 def passage_key(p: Passage) -> tuple[str, int]:

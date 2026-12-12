@@ -30,6 +30,20 @@ def test_no_text_is_dropped_a_short_line_joins_a_passage():
     assert [p.text for p in tiny] == ["Wifi password: kite2011"]
 
 
+def test_sentences_keep_decimals_and_lines_without_a_full_stop():
+    from retriever.evidence import sentence_spans
+
+    text = "Falcon kite\n| Q3 budget | 184,000 |\nIt has a wingspan of 3.2 metres. It weighs 640 grams.\nHe said \"stop.\" Then left."
+    assert [text[a:b] for a, b in sentence_spans(text)] == [
+        "Falcon kite",  # a heading, and below a table row: once dropped, so they could not be cited
+        "| Q3 budget | 184,000 |",
+        "It has a wingspan of 3.2 metres.",  # once cut into "...of 3." and "2 metres."
+        "It weighs 640 grams.",
+        'He said "stop."',
+        "Then left.",
+    ]
+
+
 def test_very_long_line_is_split_into_sentences():
     long_line = " ".join(f"Sentence number {i} talks about something rather specific." for i in range(60))
     doc = Document(url="https://b.org", text=long_line)
