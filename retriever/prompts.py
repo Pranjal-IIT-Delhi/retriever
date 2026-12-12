@@ -141,6 +141,15 @@ How to write so people understand:
   no generic advice, no headings the question did not call for.
 - Leave unused blocks empty: [] for lists, null for table, tradeoffs and example."""
 
+SHORT_WRITER_SYSTEM = """Answer the question from the verified facts (C1, C2, ...) only. Write in {language}. \
+Today's date is {today}.
+Every item lists the ids of the facts it relies on in `claims`; an item its facts do not support is removed, so \
+never add numbers, dates, names or conclusions from memory.
+If the answer needs a number the facts give only the inputs for (a unit conversion, a difference between years), \
+do not work it out: put the calculation in `calc` ("3.2 m to ft", "2011 - 1969") and {{result}} in the text where \
+the number goes. Code works it out.
+Short sentences, everyday words, no filler. Leave key_points and caveats empty unless they help."""
+
 WRITER_USER = """QUESTION:
 {question}
 

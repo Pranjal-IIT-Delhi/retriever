@@ -11,8 +11,8 @@ from __future__ import annotations
 import logging
 
 from .context import RunContext
-from .models import AnswerDraft, Cited, Plan, Tradeoffs
-from .prompts import WRITER_SYSTEM, WRITER_USER
+from .models import AnswerDraft, Cited, Plan, ShortAnswer, Tradeoffs
+from .prompts import SHORT_WRITER_SYSTEM, WRITER_SYSTEM, WRITER_USER
 from .reviewer import facts_listing
 
 logger = logging.getLogger("retriever.writer")
@@ -22,10 +22,26 @@ DEFAULT_ORDER = ["key_points", "numbers", "table", "steps", "tradeoffs", "exampl
 LIMITS = {"key_points": 5, "numbers": 6, "steps": 8, "caveats": 4, "details": 6, "glossary": 6, "pros": 5, "cons": 5, "rows": 12}
 
 
-async def write_answer(ctx: RunContext, llm, plan: Plan | None) -> AnswerDraft | None:
+async def write_answer(ctx: RunContext, llm, plan: Plan | None, short: bool = False) -> AnswerDraft | None:
+    """The answer blocks. `short` (framework mode, fact questions): a small schema with the direct answer,
+    a few points and caveats, turned into the same AnswerDraft, so checks and rendering are unchanged."""
     if not ctx.claims:
         return None
     language = (plan.language if plan and plan.language else "the same language as the question")
+    if short:
+        reply = await llm.structured(
+            ctx,
+            system=SHORT_WRITER_SYSTEM.format(today=ctx.today, language=language),
+            user=WRITER_USER.format(question=ctx.question, facts=facts_listing(ctx, with_sources=True)),
+            schema=ShortAnswer,
+            max_tokens=800,
+            reserved=True,
+        )
+        sections = [name for name in ("key_points", "caveats") if getattr(reply, name)]
+        draft = AnswerDraft(
+            title=reply.title, tldr=reply.tldr, sections=sections, key_points=reply.key_points[:3], caveats=reply.caveats
+        )
+        return sanitize(draft, set(ctx.claims))
     draft = await llm.structured(
         ctx,
         system=WRITER_SYSTEM.format(today=ctx.today, language=language),

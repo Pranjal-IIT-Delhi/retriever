@@ -103,10 +103,13 @@ class Settings(BaseSettings):
         "reader fills, with the model only classifying and writing",
     )
     reader_model: str = Field(
-        default="onnx-community/tinyroberta-squad2-ONNX",
+        default="onnx-community/roberta-base-squad2-ONNX",
         description="Framework mode: the extractive reader (SQuAD 2.0, ONNX) on Hugging Face. Empty: no reader",
     )
-    reader_file: str = Field(default="onnx/model.onnx", description="The ONNX file in that repository")
+    reader_file: str = Field(
+        default="onnx/model_fp16.onnx",
+        description="The ONNX file in that repository (fp16: half the download, the same answers as fp32 on SQuAD 2.0)",
+    )
     reader_min_score: float = Field(
         default=0.0, description="Framework mode: how far a span must score above the reader's 'no answer' to count"
     )

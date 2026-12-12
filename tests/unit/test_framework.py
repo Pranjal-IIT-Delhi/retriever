@@ -97,10 +97,10 @@ def test_the_quote_is_the_sentence_around_the_span():
 async def test_a_quantity_is_filled_by_the_reader_with_two_model_calls(framework_settings, monkeypatch):
     reader = FakeReader(["3.2 metres"])
     monkeypatch.setattr(framework, "load_reader", lambda *a: reader)
-    llm = FakeLLM({"QuestionFrame": frame(entity="the Falcon kite", attribute="wingspan"), "AnswerDraft": writer})
+    llm = FakeLLM({"QuestionFrame": frame(entity="the Falcon kite", attribute="wingspan"), "ShortAnswer": writer})
     tools = FakeTools({"the Falcon kite wingspan": hits("https://kites.example/falcon")}, PAGES)
     report = await ResearchPipeline(framework_settings, llm=llm, tools=tools).run("How wide is the Falcon kite?")
-    assert [name for name, _ in llm.calls] == ["QuestionFrame", "AnswerDraft"]  # no plan, extract or review call
+    assert [name for name, _ in llm.calls] == ["QuestionFrame", "ShortAnswer"]  # no plan, extract or review call
     claim = report.claims[0]
     assert claim.quote == "The Falcon kite has a wingspan of 3.2 metres and weighs 640 grams."
     assert claim.claim.endswith("3.2 metres") and claim.url == "https://kites.example/falcon"
@@ -115,11 +115,11 @@ async def test_what_the_reader_cannot_fill_goes_to_one_extraction_call(framework
     llm = FakeLLM({
         "QuestionFrame": frame(entity="the Falcon kite", attribute="weight"),
         "ClaimExtraction": lambda user: extract,
-        "AnswerDraft": writer,
+        "ShortAnswer": writer,
     })
     tools = FakeTools({"the Falcon kite weight": hits("https://kites.example/falcon")}, PAGES)
     report = await ResearchPipeline(framework_settings, llm=llm, tools=tools).run("How heavy is the Falcon kite?")
-    assert [name for name, _ in llm.calls] == ["QuestionFrame", "ClaimExtraction", "AnswerDraft"]
+    assert [name for name, _ in llm.calls] == ["QuestionFrame", "ClaimExtraction", "ShortAnswer"]
     assert [c.claim for c in report.claims] == ["The Falcon weighs 640 grams."]
 
 
@@ -131,7 +131,7 @@ async def test_a_bridge_question_asks_about_the_middle_fact_the_reader_found(fra
         "QuestionFrame": lambda user: {
             "type": "bridge", "first": "Where was Halvorsen Kite Works founded?", "then": "Which country is {X} in?",
         },
-        "AnswerDraft": writer,
+        "ShortAnswer": writer,
     })
     tools = FakeTools({
         "Where was Halvorsen Kite Works founded?": hits("https://kites.example/history"),
@@ -142,6 +142,36 @@ async def test_a_bridge_question_asks_about_the_middle_fact_the_reader_found(fra
     )
     assert reader.questions == ["Where was Halvorsen Kite Works founded?", "Which country is Bergen in?"]
     assert [c.url for c in report.claims] == ["https://kites.example/history", "https://city.example/bergen"]
+    assert [name for name, _ in llm.calls] == ["QuestionFrame", "ShortAnswer"]
+
+
+@pytest.mark.asyncio
+async def test_a_fact_answer_uses_the_short_writer_and_keeps_calculations_and_checks(framework_settings, monkeypatch):
+    monkeypatch.setattr(framework, "load_reader", lambda *a: FakeReader(["3.2 metres"]))
+    short = {
+        "title": "Falcon wingspan",
+        "tldr": {"text": "The Falcon's wingspan is {result} feet.", "claims": ["C1"], "calc": "3.2 m to ft"},
+        "key_points": [{"term": "Invented", "text": "It won a prize.", "claims": ["C9"]}],  # cites no real fact
+    }
+    llm = FakeLLM({"QuestionFrame": frame(entity="the Falcon kite", attribute="wingspan", unit="feet"),
+                   "ShortAnswer": lambda user: short})
+    tools = FakeTools({"the Falcon kite wingspan": hits("https://kites.example/falcon")}, PAGES)
+    report = await ResearchPipeline(framework_settings, llm=llm, tools=tools).run("Falcon kite wingspan in feet?")
+    assert "10.5 feet" in report.draft.tldr.text and "calculated: 3.2 m = 10.5 ft" in report.draft.tldr.text
+    assert report.draft.key_points == []  # code still drops what cites no verified fact
+    assert report.stats.calculations == 1
+
+
+@pytest.mark.asyncio
+async def test_a_comparison_keeps_the_full_writer(framework_settings, monkeypatch):
+    monkeypatch.setattr(framework, "load_reader", lambda *a: FakeReader(["3.2 metres", "2011"]))
+    llm = FakeLLM({
+        "QuestionFrame": lambda user: {"type": "comparison", "items": ["Falcon kite", "Halvorsen Kite Works"],
+                                       "attributes": ["wingspan"]},
+        "AnswerDraft": writer,
+    })
+    tools = FakeTools({}, PAGES, default=hits("https://kites.example/falcon"))
+    await ResearchPipeline(framework_settings, llm=llm, tools=tools).run("Compare them")
     assert [name for name, _ in llm.calls] == ["QuestionFrame", "AnswerDraft"]
 
 

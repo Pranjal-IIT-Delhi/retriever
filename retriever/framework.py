@@ -83,6 +83,7 @@ first (the question that finds the middle thing), then (the question about it, w
 Leave unused slots empty. language: the language of the question."""
 
 READER_TYPES = {"quantity", "date", "attribute", "comparison", "bridge"}
+SHORT_ANSWER_TYPES = {"quantity", "date", "attribute", "bridge"}  # one fact (or two, for a bridge): a short answer
 MAX_ITEMS = 4  # comparison: items x attributes reader questions, at most 16
 
 

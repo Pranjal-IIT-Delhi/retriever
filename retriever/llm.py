@@ -56,6 +56,7 @@ STAGES = {
     "Review": "review",
     "QuestionFrame": "classify",
     "AnswerDraft": "write",
+    "ShortAnswer": "write",
     "UnsupportedStatements": "answer_check",
 }
 

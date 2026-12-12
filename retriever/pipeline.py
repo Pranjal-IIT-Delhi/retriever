@@ -21,7 +21,7 @@ from .context import BudgetExceeded, EventHandler, RunContext
 from .endpoint import Endpoint, resolve_endpoint
 from .executor import Tools, WebTools, run_questions
 from .fetch import close_browser
-from .framework import classify, run_framework, slots_for
+from .framework import SHORT_ANSWER_TYPES, classify, run_framework, slots_for
 from .grounding import check_answer
 from .llm import OpenAICompatibleLLM
 from .local import LocalTools, is_local_server
@@ -83,7 +83,7 @@ class ResearchPipeline:
                     plan = await self._plan(ctx, local)
                     await self._research(ctx, plan, local)
                 try:
-                    draft = await write_answer(ctx, self.llm, plan)
+                    draft = await write_answer(ctx, self.llm, plan, short=ctx.stats.frame in SHORT_ANSWER_TYPES)
                 except Exception as exc:  # still render what was verified
                     logger.warning("writing failed: %s", exc)
                     ctx.emit("error", f"could not write the answer: {exc}")

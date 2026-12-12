@@ -176,6 +176,15 @@ class Term(ModelReply):
     )
 
 
+class ShortAnswer(ModelReply):
+    """The answer to a fact question (framework mode): the shape is known, so the schema is small."""
+
+    title: str = Field(description="Short title")
+    tldr: Cited = Field(description="The direct answer in at most 25 words")
+    key_points: list[KeyPoint] = Field(default_factory=list, description="Up to 3 other facts that help")
+    caveats: list[Cited] = Field(default_factory=list, description="Only if sources disagree or the answer is partial")
+
+
 class AnswerDraft(ModelReply):
     title: str = Field(description="Short title for the answer")
     tldr: Cited = Field(description="The direct answer in at most 25 words")
