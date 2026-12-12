@@ -14,7 +14,7 @@ Your-files questions (a made-up company in evals/folder, plus questions that als
     uv run python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder
 
 Metrics per question:
-* verified_ratio : verified claims / claims the model extracted (how often quotes hold up)
+* verified_ratio : verified claims (merged repeats included) / claims the model extracted
 * correct        : the answer's direct reply (tldr + first block) contains an expected value
                    (`expected_any`), or the visible answer contains all of `expected_all`
 * sources_ok     : with --folder, the facts came from where `expect_sources` says: "local"
@@ -62,7 +62,10 @@ class ReaderAnswer(BaseModel):
 
 
 def visible_text(markdown: str) -> str:
-    text = re.sub(r"<details>.*?</details>", "", markdown, flags=re.DOTALL)
+    """The answer as a reader sees it: no collapsed sections, footer or links, and no "What was
+    tried" list (its search queries would otherwise count as an answer)."""
+    text = re.sub(r"^## What was tried\n.*?(?=^## |^<sub>|\Z)", "", markdown, flags=re.DOTALL | re.MULTILINE)
+    text = re.sub(r"<details>.*?</details>", "", text, flags=re.DOTALL)
     text = re.sub(r"<sub>.*?</sub>", "", text, flags=re.DOTALL)
     text = re.sub(r"\[\[\d+\]\]\([^)]*\)", "", text)  # citation links
     text = re.sub(r"[#>*_|`-]", " ", text)
@@ -110,8 +113,11 @@ async def evaluate(item: dict, settings) -> dict:
     row = {
         "id": item["id"],
         "kind": item["kind"],
-        "verified_ratio": round(s.claims_verified / s.claims_extracted, 3) if s.claims_extracted else None,
+        # a repeat merged into an earlier fact as an extra source is verified too
+        "verified_ratio": round((s.claims_verified + s.claims_merged) / s.claims_extracted, 3)
+        if s.claims_extracted else None,
         "claims_verified": s.claims_verified,
+        "claims_merged": s.claims_merged,
         "claims_extracted": s.claims_extracted,
         "statements_checked": s.statements_checked,
         "statements_removed": s.statements_removed,

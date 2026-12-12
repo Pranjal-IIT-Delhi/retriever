@@ -13,6 +13,14 @@ from tests.assumptions.conftest import FOLDER_QUESTIONS
 pytestmark = pytest.mark.assumption
 
 
+def test_no_folder_answer_is_emptied_by_the_answer_check(folder):
+    """both-moon-years (2026-12-12): both years verified, every statement removed because it held
+    the computed difference. Calculations now go through code, so this must not happen."""
+    emptied = [r["id"] for r in folder.ok
+               if r.get("statements_checked") and r.get("statements_removed") == r["statements_checked"]]
+    assert not emptied, f"{folder}: every statement removed in {emptied}"
+
+
 def test_no_folder_question_ends_in_an_error(folder):
     failed = {r["id"]: r["error"][:120] for r in folder.rows if "error" in r}
     assert not failed, f"{folder}: {failed}"

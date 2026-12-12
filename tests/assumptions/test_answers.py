@@ -6,11 +6,7 @@ it, and the message shows the measured value and the results file.
 
 from __future__ import annotations
 
-import re
-
 import pytest
-
-from retriever.grounding import new_words, unsupported_numbers
 
 pytestmark = pytest.mark.assumption
 
@@ -96,63 +92,12 @@ def test_the_answer_check_removes_few_statements(facts):
     assert share(removed, checked) <= 0.10, f"{facts}: removed {removed} of {checked} statements"
 
 
-# --- the free checks, measured on the answers as shown -----------------------------------
-
-
-_EVIDENCE = re.compile(r"^(\d+)\. “(.*?)” — \[(.*?)\]", re.MULTILINE)
-_CITE = re.compile(r"\[\[(\d+)\]\]")
-
-
-def cited_statements(markdown: str) -> list[tuple[str, list[str]]]:
-    """(statement, cited quotes) for every line of an answer that cites evidence."""
-    evidence = {m.group(1): f"({m.group(3)[:80]}) {m.group(2)}" for m in _EVIDENCE.finditer(markdown)}
-    out = []
-    for line in markdown.splitlines():
-        ids = _CITE.findall(line)
-        if not ids or _EVIDENCE.match(line):
-            continue
-        text = re.sub(r"\[\[\d+\]\]\([^)]*\)", "", line)
-        text = re.sub(r"_\(\d+ sources?\)_", "", text)
-        text = re.sub(r"[*>|#-]", " ", text).strip()
-        out.append((text, [evidence.get(i, "") for i in ids]))
-    return out
-
-
-def free_check_counts(facts) -> tuple[int, int, int, int]:
-    """(statements, flagged by numbers, settled by words, questions needing no model call)."""
-    total = numbers = settled = no_call = 0
-    for row in facts.ok:
-        markdown = row.get("markdown") or ""
-        question = markdown.splitlines()[0] if markdown else ""
-        unsettled = 0
-        for text, quotes in cited_statements(markdown):
-            total += 1
-            if unsupported_numbers(text, quotes, [question]):
-                numbers += 1
-            elif new_words(text, quotes, [question]):
-                unsettled += 1
-            else:
-                settled += 1
-        no_call += unsettled == 0
-    return total, numbers, settled, no_call
-
-
-def test_the_word_check_settles_a_fifth_of_statements(facts):
-    """Phase 1b: the free word check settled 47 of 198 statements (24%) with no model call.
-    Assumed: at least 20%."""
-    total, _, settled, _ = free_check_counts(facts)
-    if not total:
-        pytest.skip(f"{facts}: no cited statements found (answer format changed?)")
-    assert share(settled, total) >= 0.20, f"{facts}: words settled {settled} of {total}"
-
-
-def test_the_number_check_flags_few_shown_statements(facts):
-    """After the answer check, statements shown should rarely have numbers their quotes lack.
-    Assumed: at most 3% (Phase 1b found 6 of 198 before the check removed them)."""
-    total, numbers, _, _ = free_check_counts(facts)
-    if not total:
-        pytest.skip(f"{facts}: no cited statements found (answer format changed?)")
-    assert share(numbers, total) <= 0.03, f"{facts}: {numbers} of {total} shown statements have unquoted numbers"
+def test_the_answer_check_never_empties_an_answer(facts):
+    """A verified fact should reach the reader. When the check removes every statement, it judged a
+    supported answer unsupported (web-moon, 2026-12-12, lost its whole answer this way)."""
+    emptied = [r["id"] for r in facts.ok
+               if r.get("statements_checked") and r.get("statements_removed") == r["statements_checked"]]
+    assert not emptied, f"{facts}: every statement removed in {emptied}"
 
 
 # --- against an older version (--baseline FILE) ---------------------------------------

@@ -48,3 +48,12 @@ def test_questions_find_files_only_when_the_files_can_help(folder_index, item):
     else:
         assert hits, item["id"]
         assert all("bread" not in h.url for h in hits)
+
+
+def test_searches_listed_under_what_was_tried_do_not_count_as_an_answer():
+    """both-country (2026-12-12) was scored correct because "Bergen Norway" was a search query."""
+    markdown = ("# In which country is the city?\n\n> **No verified answer.** None of the pages read contained a quote.\n\n"
+                "## What was tried\n\n- In which country is Bergen? — no verified claims (searched: Bergen Norway)\n\n"
+                "<sub>0 facts verified</sub>\n")
+    visible = load_run_evals().visible_text(markdown)
+    assert "Norway" not in visible and "No verified answer" in visible
