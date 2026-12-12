@@ -103,7 +103,7 @@ retriever --sources local "What did we decide about the budget?"   # never searc
 - **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer. If the files answer only part of it, the web search covers just the missing part.
 - **Same checks:** quotes from files are checked against the file, and citations name the file and its page (PDF) or line (text and Markdown).
 - **Kept up to date:** the index (one SQLite file next to the config file) re-reads only files that changed.
-- **Privacy:** with a model on your computer and `--sources local`, nothing leaves your machine. With a hosted model, excerpts of your files are sent to it, and retriever says so. In the default mode, every web search is stripped of words the model saw in your files (unless you typed them yourself), so names, numbers and details from your files never reach a search engine. A search with too little left is not made. The cost: a question that needs a fact from your files looked up on the web ("which country is the city we were founded in?", where only your files name the city) gets no web answer for that part; `RETRIEVER_FILE_PRIVACY=off` allows it.
+- **Privacy:** with a model on your computer and `--sources local`, nothing leaves your machine. With a hosted model, excerpts of your files are sent to it, and retriever says so. In the default mode, web searches are written by the model after it has read parts of your files, so they can contain names or numbers from them; that is what lets a fact from your files be looked up on the web ("which country is the city we were founded in?", where only your files name the city). With `RETRIEVER_FILE_PRIVACY=strict`, every web search is stripped of words the model saw in your files (unless you typed them yourself), so file details never reach a search engine; a search with too little left is not made, and such questions get no web answer for that part.
 
 ## Settings
 
@@ -201,10 +201,12 @@ tests/          offline tests (no network, no model needed)
 git clone https://github.com/Pranjal-IIT-Delhi/retriever
 cd retriever
 uv sync
-uv run pytest
+uv run pytest          # offline: fake model, search and web; about 15 seconds
+uv run pytest --all    # also a 20,000-file folder and the evals with your real model
 ```
 
-The tests use a fake model and fake web, so they run offline in a few seconds.
+[tests/README.md](tests/README.md) explains the levels and how the measured claims in
+[ROADMAP.md](ROADMAP.md) are checked as tests against eval results.
 
 ## Credits
 

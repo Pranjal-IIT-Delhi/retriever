@@ -3,7 +3,7 @@ import json
 import pytest
 
 from retriever.models import AnswerDraft, ClaimExtraction, Plan, Review
-from tests.test_llm import make_llm
+from tests.unit.test_llm import make_llm
 
 
 def test_null_for_unused_answer_blocks_is_read_as_empty():

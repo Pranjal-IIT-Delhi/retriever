@@ -24,6 +24,7 @@ Metrics per question:
 * words          : length of the visible answer (evidence and collapsed sections excluded)
 * reading_ease   : Flesch reading ease of the visible answer (needs the `evals` extra)
 * tokens, llm_calls, seconds : what retriever itself used to answer
+* answer_check_tokens : the part of `tokens` the answer check used
 * reader_tokens  : what the "understood" check used (evaluation cost, not part of an answer)
 
 Results are written to evals/results/<timestamp>.json after every question, so an interrupted
@@ -115,6 +116,7 @@ async def evaluate(item: dict, settings) -> dict:
         "statements_checked": s.statements_checked,
         "statements_removed": s.statements_removed,
         "answer_check": s.answer_check,
+        "answer_check_tokens": s.answer_check_tokens,
         "words": len(visible.split()),
         "reading_ease": reading_ease(visible),
         "tokens": s.prompt_tokens + s.completion_tokens,
@@ -187,6 +189,7 @@ def summarize(rows: list[dict], settings) -> dict:
         "avg_words": mean([r.get("words") for r in rows]),
         "avg_reading_ease": mean([r.get("reading_ease") for r in rows]),
         "avg_tokens": mean([r.get("tokens") for r in rows]),
+        "avg_answer_check_tokens": mean([r.get("answer_check_tokens") for r in rows]),
         "avg_llm_calls": mean([r.get("llm_calls") for r in rows]),
         "avg_seconds": mean([r.get("seconds") for r in rows]),
         "eval_reader_tokens": sum(r.get("reader_tokens") or 0 for r in rows),

@@ -1,0 +1,87 @@
+"""The real `retriever` command, run as a user would, against fake model, search and web servers.
+
+These catch what unit tests with fakes inside the process cannot: settings read from the
+environment, the endpoint check, retries on real HTTP errors, page download and parsing, the
+answer check over HTTP, the folder commands and the JSON output.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+
+import pytest
+
+from tests.e2e.fake_services import FILE_TEXT, FakeServices
+
+
+@pytest.fixture
+def fake():
+    with FakeServices() as services:
+        yield services
+
+
+def run(fake: FakeServices, home, *args: str) -> subprocess.CompletedProcess:
+    env = {k: v for k, v in os.environ.items() if not k.startswith("RETRIEVER_")}
+    env.update({
+        "RETRIEVER_CONFIG_DIR": str(home / "config"),
+        "RETRIEVER_LLM_BASE_URL": f"{fake.base}/v1",
+        "RETRIEVER_LLM_MODEL": "fake-model",
+        "RETRIEVER_LLM_API_KEY": "not-needed",
+        "RETRIEVER_SEARCH_PROVIDERS": '["searxng"]',
+        "RETRIEVER_SEARXNG_URL": fake.base,
+        "RETRIEVER_ANSWER_CHECK": "llm",
+        "NO_PROXY": "127.0.0.1,localhost",
+        "no_proxy": "127.0.0.1,localhost",
+        "PYTHONIOENCODING": "utf-8",
+    })
+    return subprocess.run([sys.executable, "-m", "retriever", *args], cwd=home, env=env, capture_output=True, check=False,
+                          text=True, encoding="utf-8", timeout=120)
+
+
+def ask(fake, home, question: str, *flags: str) -> dict:
+    done = run(fake, home, "-d", "quick", "--no-clarify", "-q", "--json", *flags, question)
+    assert done.returncode == 0, done.stderr
+    return json.loads(done.stdout)
+
+
+def test_a_web_question_is_answered_with_a_checked_citation(fake, tmp_path):
+    report = ask(fake, tmp_path, "How tall is the Eiffel Tower?")
+    assert [c["url"] for c in report["claims"]] == [f"{fake.base}/eiffel"]
+    assert "330 metres tall" in report["markdown"]
+    # the two statements the quote does not support were removed by the answer check
+    assert "Lyon" not in report["markdown"] and "1889" not in report["markdown"]
+    assert report["stats"]["statements_removed"] == 2
+    # the 429 was retried and the refused reasoning setting was replaced, without failing the run
+    assert fake.refused[:2] == ["429", "reasoning_effort none"]
+    assert fake.calls[:2] == ["Plan", "ClaimExtraction"] and "UnsupportedStatements" in fake.calls
+
+
+def test_folders_are_added_searched_without_the_web_and_removed(fake, tmp_path):
+    notes = tmp_path / "notes"
+    notes.mkdir()
+    (notes / "trip.md").write_text(FILE_TEXT, encoding="utf-8")
+
+    added = run(fake, tmp_path, "add", str(notes))
+    assert added.returncode == 0, added.stderr
+    assert "notes" in run(fake, tmp_path, "folders").stdout
+
+    report = ask(fake, tmp_path, "When is our visit to the Eiffel Tower booked?", "--sources", "local")
+    claim = report["claims"][0]
+    assert claim["url"].startswith("file:") and claim["url"].endswith("trip.md") and claim["line"] == 5
+    assert "14 March 2027" in report["markdown"]
+    assert fake.web == []  # nothing was searched or fetched on the web
+
+    assert run(fake, tmp_path, "remove", str(notes)).returncode == 0
+    assert "notes" not in run(fake, tmp_path, "folders").stdout
+
+
+def test_in_auto_mode_a_question_the_files_answer_does_not_read_web_pages(fake, tmp_path):
+    notes = tmp_path / "notes"
+    notes.mkdir()
+    (notes / "trip.md").write_text(FILE_TEXT, encoding="utf-8")
+    report = ask(fake, tmp_path, "When is our visit to the Eiffel Tower booked?", "--folder", str(notes))
+    assert [c["url"].split(":")[0] for c in report["claims"]] == ["file"]
+    assert not any(path.startswith("/eiffel") for path in fake.web)  # the scout may search; no page is read

@@ -87,7 +87,9 @@ class ResearchPipeline:
                     draft = None
                 if draft is not None:
                     ctx.emit("stage", "Checking the answer against its sources")
+                    before = ctx.stats.prompt_tokens + ctx.stats.completion_tokens
                     draft = await check_answer(ctx, self.llm, draft)
+                    ctx.stats.answer_check_tokens = ctx.stats.prompt_tokens + ctx.stats.completion_tokens - before
             finally:
                 await close_browser(ctx)
 

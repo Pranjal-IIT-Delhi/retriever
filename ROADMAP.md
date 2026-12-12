@@ -45,6 +45,11 @@ We will not beat Google on speed, index size or freshness, and we should not cla
    model's plan as a checklist before research starts, and ticks items off live. People trust
    what they can watch: they see what will be looked up, what is being done now, and what
    finished or failed, instead of a spinner.
+9. **Every check lives in `tests/`.** Each fix, feature and measured claim adds its test in the
+   same change (`tests/README.md`): unit tests, end-to-end runs of the real command against fake
+   servers, performance checks, and the claims in this file as assumption tests run against
+   eval results. `uv run pytest --all` shows which assumptions hold and flags the rest. No
+   check stays a one-off script.
 
 ## Phases
 
@@ -267,7 +272,7 @@ Added the same day, to send only the missing part of a sub-question to the web (
 
 Fixed after a review the same day (privacy.py):
 
-- **Planner leak closed.** The planner sees file snippets and writes the sub-questions and their
+- **Planner leak: closed on request (`file_privacy=strict`).** The planner sees file snippets and writes the sub-questions and their
   searches, so those could carry file details. Now every web search made while folders are in
   use (planned, rewritten, follow-up or `missing`) keeps only the user's own words (question and
   clarification answer), words not seen in the files during the run, and common words. Words
@@ -275,10 +280,11 @@ Fixed after a review the same day (privacy.py):
   than two useful words left is not made. Numbers are caught in other spellings
   ("184,000" also blocks "184000"). The earlier gap filter allowed the sub-question's words,
   which the planner wrote after seeing the files; that hole is closed too.
-- The cost: questions that bridge a file fact to the web ("the country of the city the company
-  was founded in", where only the files name the city) get no web answer for that part under
-  the default `file_privacy=strict`; `off` allows it. In the folder evals, `both-country` and
-  `both-trip-country` are such questions.
+- The cost: under `strict`, questions that bridge a file fact to the web ("the country of the
+  city the company was founded in", where only the files name the city) get no web answer for
+  that part. Decision (2026-12-12): the default is `off`, so those questions work; users who
+  need file details kept from search engines set `RETRIEVER_FILE_PRIVACY=strict`. In the folder
+  evals, `both-country` and `both-trip-country` are such questions.
 - A test runs all 10 folder questions with a model that copies everything it saw in the files
   into its searches and fails if any word from `evals/folder` (other than the user's own and
   common words) reaches a web search. With `file_privacy=off` it fails on 8 of 10, as it should.
@@ -376,6 +382,13 @@ to their source sentence.
   Phase 0 evals first, to show it beats an untrained model of the same size.
 
 ## How we test
+
+All of this runs from `tests/` (decision 9). Levels: `unit/`, `e2e/` (the real command against
+fake servers), `perf/` (`--slow`), `assumptions/` (measured claims against eval results:
+`--live` runs the evals first, `--results FILE` checks saved ones, `--baseline FILE` compares
+with an older version). Checked on the 2026-12-11 results, the assumption tests flagged the
+reader-check crash on `cmp-http3` (fixed since) and 6 of 198 statements with unquoted numbers
+(that run predates the answer check).
 
 **Useful and correct**
 - Questions with known answers (expanded `evals/`, samples of SimpleQA for facts and FRAMES for

@@ -8,8 +8,7 @@ from retriever.models import AnswerDraft, RunStats, VerifiedClaim
 from retriever.render import render_html, render_markdown
 from retriever.verify import check_support
 from retriever.writer import NO_DIRECT_ANSWER, sanitize
-
-from .conftest import FakeLLM
+from tests.conftest import FakeLLM
 
 
 def test_numbers_are_read_with_separators_and_not_from_words():

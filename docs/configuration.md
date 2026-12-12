@@ -73,7 +73,7 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | `index_file` | next to the config file | Where the folder index (SQLite) is kept |
 | `max_file_mb` | 50 | Larger files are not indexed |
 | `local_max_pdf_pages` | 2000 | Pages read from each local PDF |
-| `file_privacy` | `strict` | `strict`: web searches never carry words the model saw in your files, unless you typed them (a search with too little left is not made); `off`: searches go as the model wrote them, which questions that look up a fact from your files on the web need |
+| `file_privacy` | `off` | `off`: web searches go as the model wrote them, so a fact from your files can be looked up on the web (they may contain names or numbers from your files); `strict`: web searches never carry words the model saw in your files, unless you typed them (a search with too little left is not made) |
 | `local_min_match` | 0.5 | Share of a search's words a file must contain to be read, so a file matching one common word costs no model call |
 
 ## Reading pages

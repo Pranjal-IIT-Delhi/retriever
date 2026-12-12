@@ -1,16 +1,16 @@
 """Keeping details from the user's files out of web searches.
 
 The planner and the extraction step read passages from the user's files, so a web search they
-write can carry a name, number or detail from those files ("Halvorsen budget 184,000"). While the
-user's folders are in use, every web search keeps only:
+write can carry a name, number or detail from those files ("Halvorsen budget 184,000"). That is
+allowed by default (`file_privacy=off`), since questions that bridge a file to the web need it
+("the country of the city our company was founded in": only the files name the city). With
+`RETRIEVER_FILE_PRIVACY=strict`, while the user's folders are in use, every web search keeps only:
 
 - words the user typed (the question, and the answer to a clarifying question);
 - words not seen in their files during this run;
 - common words that reveal nothing ("the", "how", "which").
 
-A search with too little left is not made. `RETRIEVER_FILE_PRIVACY=off` sends searches as
-written, which questions that bridge a file to the web need ("the country of the city our company
-was founded in": the city's name is only in the files).
+A search with too little left is not made.
 """
 
 from __future__ import annotations

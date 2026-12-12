@@ -275,6 +275,7 @@ class RunStats(BaseModel):
     statements_checked: int = Field(default=0, description="Answer statements checked against their cited quotes")
     statements_removed: int = Field(default=0, description="Answer statements removed: not supported by their quotes")
     answer_check: str = Field(default="", description="Which answer checks ran, e.g. 'numbers and llm'")
+    answer_check_tokens: int = Field(default=0, description="Tokens the answer check used (0 when no model was asked)")
     seconds: float = 0.0
 
 

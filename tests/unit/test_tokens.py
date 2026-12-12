@@ -12,7 +12,7 @@ from retriever.render import render_html, render_markdown
 from retriever.search import web_search
 from retriever.verify import claims_from_sentences
 from tests.conftest import FakeLLM, FakeTools
-from tests.test_pipeline import PAGES, RESULTS, handlers, plan_handler
+from tests.unit.test_pipeline import PAGES, RESULTS, handlers, plan_handler
 
 
 def vc(claim, url, quote="some quote words here"):
