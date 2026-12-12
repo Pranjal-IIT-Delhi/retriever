@@ -3,7 +3,7 @@ from pydantic import ValidationError
 
 from retriever import grounding
 from retriever.config import Settings
-from retriever.grounding import check_answer, copied, premise, without_calculation
+from retriever.grounding import _mark_result, check_answer, copied, premise, without_calculation
 from retriever.llm import STAGES
 from retriever.models import AnswerDraft, RunStats, VerifiedClaim
 from retriever.render import render_html, render_markdown
@@ -239,6 +239,58 @@ async def test_the_wingspan_conversion_is_judged_without_the_converted_value(ctx
                         "(Falcon kite) The Falcon kite has a wingspan of 3.2 metres and weighs 640 grams.")
     assert model.pairs == [(expected_premise, "The Halvorsen Falcon kite has a wingspan of 3.2 metres.")]
     assert "10.5 feet" in draft.tldr.text and ctx.stats.statements_removed == 0
+
+
+@pytest.mark.asyncio
+async def test_a_written_out_result_that_code_confirms_is_kept_out_of_the_model(ctx, hhem):
+    """local-wingspan-feet, plan mode (2026-12-12): the writer gave calc "3.2 m to ft" but wrote
+    "is 10.5 feet" instead of {result}. HHEM saw "10.5 feet", which no quote states, and removed
+    the correct direct answer (score 0.116). The number is what code computed, so code checks it."""
+    ctx.question = "What is the wingspan of the Halvorsen Falcon kite in feet?"
+    ctx.settings.answer_check, ctx.settings.hhem_model = "hhem", "fake"
+    ctx.add_claim(VerifiedClaim(claim="Wingspan 3.2 m.", quote="The Falcon kite has a wingspan of 3.2 metres and weighs 640 grams.",
+                                url="file:///kites/falcon-kite.md", title="Falcon kite"))
+    model = hhem(FakeHHEM("10.5"))
+    draft = sanitize(AnswerDraft.model_validate({
+        "title": "Wingspan",
+        "tldr": {"text": "The wingspan of the Halvorsen Falcon kite is 10.5 feet.", "claims": ["C1"], "calc": "3.2 m to ft"},
+        "key_points": [{"term": "Wingspan", "text": "The kite has a wingspan of 3.2 metres, which converts to approximately 10.5 feet.",
+                        "claims": ["C1"], "calc": "3.2 m to ft"}],
+    }), {"C1"})
+    draft = await check_answer(ctx, draft)
+    assert [hypothesis for _, hypothesis in model.pairs] == ["Wingspan: The kite has a wingspan of 3.2 metres."]
+    assert draft.tldr.text == "The wingspan of the Halvorsen Falcon kite is 10.5 feet. (calculated: 3.2 m = 10.5 ft)"
+    assert ctx.stats.statements_removed == 0
+    assert ctx.stats.answer_check == "hhem on 1, 1 calculations checked by code"
+
+
+@pytest.mark.asyncio
+async def test_a_written_out_number_that_differs_from_the_calculation_is_still_judged(ctx, hhem):
+    ctx.settings.answer_check, ctx.settings.hhem_model = "hhem", "fake"
+    ctx.add_claim(VerifiedClaim(claim="Wingspan 3.2 m.", quote="The Falcon kite has a wingspan of 3.2 metres.",
+                                url="file:///kites/falcon-kite.md", title="Falcon kite"))
+    model = hhem(FakeHHEM("11"))
+    draft = sanitize(AnswerDraft.model_validate({
+        "title": "Wingspan",
+        "tldr": {"text": "The wingspan of the Falcon kite is 11 feet.", "claims": ["C1"], "calc": "3.2 m to ft"},
+    }), {"C1"})
+    draft = await check_answer(ctx, draft)
+    assert [hypothesis for _, hypothesis in model.pairs] == ["The wingspan of the Falcon kite is 11 feet."]
+    assert ctx.stats.statements_removed == 1
+
+
+@pytest.mark.parametrize(
+    ("text", "result", "marked"),
+    [
+        ("The wingspan is 10.5 feet.", "10.5", "The wingspan is {result} feet."),
+        ("It was 110.5 feet, or 10.5 m.", "10.5", "It was 110.5 feet, or {result} m."),  # not inside another number
+        ("It is 10.55 feet.", "10.5", "It is 10.55 feet."),
+        ("It is 1,042 feet.", "42", "It is 1,042 feet."),
+        ("Founded 42 years later.", "42", "Founded {result} years later."),
+    ],
+)
+def test_only_the_exact_number_code_computed_is_marked_as_the_result(text, result, marked):
+    assert _mark_result(text, result) == marked
 
 
 @pytest.mark.parametrize(

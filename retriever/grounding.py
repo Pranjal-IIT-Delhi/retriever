@@ -159,6 +159,15 @@ def without_calculation(text: str) -> str:
     return text if len(re.findall(r"[^\W_]+", text)) >= 3 else ""
 
 
+def _mark_result(text: str, result: str) -> str:
+    """A writer who gave a calculation but wrote the number itself ("is 10.5 feet" with calc
+    "3.2 m to ft") instead of {result}: where that exact number is the one code computed, it is
+    the result and is marked as such, so the meaning check does not judge a number no quote states
+    (local-wingspan-feet, 2026-12-12). A different number is left for the meaning check."""
+    found = re.search(rf"(?<![\d.,]){re.escape(result)}(?![\d]|[.,]\d)", text)
+    return text[: found.start()] + PLACEHOLDER + text[found.end() :] if found else text
+
+
 def calculate(ctx: RunContext, draft: AnswerDraft) -> tuple[set[str], dict[str, str]]:
     """Work out the writer's calculations in place. Returns the keys of statements to remove
     (a {result} with no valid calculation behind it) and, for each statement with a calculation,
@@ -186,6 +195,8 @@ def calculate(ctx: RunContext, draft: AnswerDraft) -> tuple[set[str], dict[str, 
             item.label = f"{item.label} (calculated: {calc.shown})"
             judged[key] = ""  # the whole row is the calculation
         else:
+            if PLACEHOLDER not in text:
+                text = _mark_result(text, calc.result)
             judged[key] = without_calculation(text)
             item.text = f"{text.replace(PLACEHOLDER, calc.result).rstrip()} (calculated: {calc.shown})"
         item.calc = calc.shown
