@@ -187,6 +187,18 @@ Still to do:
 - Comparisons have the lowest verified ratios (0.625 for cmp-sqlite-pg and cmp-python-go):
   read their call logs to see why quotes are not found.
 
+### Phase 1d: Calculations done by code (implemented 2026-12-12; real-model run pending)
+
+The model decides *what* to calculate; code does the arithmetic (PAL / Program of Thoughts).
+An answer item may carry `calc`: an expression over numbers from its cited facts
+(`2011 - 1969`, `3.2 m to ft`), with `{result}` in its text. `retriever/calc.py` evaluates it
+with simpleeval (safe expressions: + - * / ( ) round abs min max) and Pint (unit conversion,
+so conversion factors come from code, not memory). Code checks only that every number used is
+in the cited quotes (plus 0-10, 100 and 1000 for halves and percentages) and computes the
+result. The answer shows "(calculated: 2011 − 1969 = 42)", and the meaning check judges
+whether that calculation is the right one. A `{result}` with no valid calculation removes its
+statement. Eval questions: `local-wingspan-feet` (10.5) and `both-moon-years` (42).
+
 ### Phase 1c: Live plan checklist
 
 Decision 8 in practice. The plan already exists as data (sub-questions with dependencies); today

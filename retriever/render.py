@@ -223,6 +223,8 @@ def _stats_text(stats: RunStats) -> str:
             f" \u00b7 {stats.statements_checked} answer statements checked ({stats.answer_check}),"
             f" {stats.statements_removed} removed"
         )
+    if stats.calculations:
+        checked += f" \u00b7 {_plural(stats.calculations, 'number')} calculated by code"
     return (
         f"{stats.claims_verified} facts verified against their sources"
         f" ({dropped} of {extracted} extracted claims dropped{merged}){checked} \u00b7 {stats.searches} searches"

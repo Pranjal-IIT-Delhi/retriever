@@ -123,6 +123,7 @@ async def evaluate(item: dict, settings) -> dict:
         "statements_removed": s.statements_removed,
         "answer_check": s.answer_check,
         "answer_check_tokens": s.answer_check_tokens,
+        "calculations": s.calculations,
         "words": len(visible.split()),
         "reading_ease": reading_ease(visible),
         "tokens": s.prompt_tokens + s.completion_tokens,

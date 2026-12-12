@@ -41,7 +41,10 @@ question
   │               → split into passages → BM25 → optional reranker → top 8 passages
   │               → the model extracts claims + exact quotes → code verifies the quotes
   ├─ Review     the model reads the verified facts and decides: done, or which follow-ups to run
-  ├─ Write      the model arranges verified facts into answer blocks (citing fact ids)
+  ├─ Write      the model arranges verified facts into answer blocks (citing fact ids);
+  │             a number it must derive (a year gap, a unit conversion) it writes as a
+  │             calculation, which code works out and shows ("calculated: 2011 − 1969 = 42")
+  ├─ Check      the model judges whether each statement follows from the quotes it cites
   └─ Render     code drops anything uncited and renders Markdown with highlight links
 ```
 

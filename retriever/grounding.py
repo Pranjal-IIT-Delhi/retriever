@@ -9,6 +9,9 @@ Code checks only what code can check exactly; meaning is judged by a model:
 
 - **Copied (free).** A statement that is a word-for-word copy of one of its quotes needs no
   check. This only skips a check; it never removes anything.
+- **Calculations (code).** A number the writer asked code to work out (`calc`, see calc.py) is
+  computed from the cited numbers and shown with how it was reached. A calculation that uses
+  a number no cited quote gives, or that cannot be worked out, removes its statement.
 - **Meaning (`RETRIEVER_ANSWER_CHECK`).** Every other statement goes to one small model call
   (`llm`, returns only the ids that fail) or MiniCheck (`minicheck`). Rewording, combining
   quotes and correct inference (including arithmetic and unit conversion) count as supported.
@@ -25,6 +28,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
+from .calc import CalcError, evaluate
 from .context import BudgetExceeded, RunContext
 from .models import AnswerDraft, Cited, UnsupportedStatements, VerifiedClaim
 from .writer import NO_DIRECT_ANSWER, sanitize
@@ -97,12 +101,64 @@ def remove(draft: AnswerDraft, keys: set[str], valid: set[str]) -> AnswerDraft:
 
 
 # ---------------------------------------------------------------------------
+# Calculations
+# ---------------------------------------------------------------------------
+
+PLACEHOLDER = "{result}"
+
+
+def _calc_items(draft: AnswerDraft):
+    """(statement key, item) for every item that can hold a calculation."""
+    yield "tldr", draft.tldr
+    yield from ((f"key_points.{i}", kp) for i, kp in enumerate(draft.key_points))
+    yield from ((f"numbers.{i}", n) for i, n in enumerate(draft.numbers))
+    for block in ("steps", "caveats", "details"):
+        yield from ((f"{block}.{i}", item) for i, item in enumerate(getattr(draft, block)))
+    if draft.tradeoffs:
+        for side in ("pros", "cons"):
+            yield from ((f"{side}.{i}", item) for i, item in enumerate(getattr(draft.tradeoffs, side)))
+    if draft.example:
+        yield "example", draft.example
+
+
+def calculate(ctx: RunContext, draft: AnswerDraft) -> set[str]:
+    """Work out the writer's calculations in place; return the keys of statements to remove
+    (a {result} with no valid calculation behind it)."""
+    failed = set()
+    for key, item in _calc_items(draft):
+        field = "value" if hasattr(item, "value") else "text"
+        text = getattr(item, field)
+        if not item.calc.strip():
+            if PLACEHOLDER in text:
+                failed.add(key)
+            continue
+        quotes = [ctx.claims[c].quote for c in item.claims if c in ctx.claims]
+        try:
+            calc = evaluate(item.calc, quotes)
+        except CalcError as exc:
+            logger.info("calculation %r for %s failed: %s", item.calc, key, exc)
+            item.calc = ""
+            if PLACEHOLDER in text or field == "value":
+                failed.add(key)
+            continue
+        if field == "value":  # a row of the numbers table: the value is the result
+            item.value = calc.result
+            item.label = f"{item.label} (calculated: {calc.shown})"
+        else:
+            item.text = f"{text.replace(PLACEHOLDER, calc.result).rstrip()} (calculated: {calc.shown})"
+        item.calc = calc.shown
+        ctx.stats.calculations += 1
+    return failed
+
+
+# ---------------------------------------------------------------------------
 # The check
 # ---------------------------------------------------------------------------
 
 ANSWER_CHECK_SYSTEM = """Check statements against the excerpts they cite. Judge meaning, not wording.
 Supported: the excerpts state it, or it follows from them: rewording, combining excerpts, and
-correct arithmetic or unit conversion on numbers they give.
+correct arithmetic or unit conversion on numbers they give. "(calculated: ...)" marks arithmetic
+code did on the excerpts' numbers: judge only whether that calculation is the right one to use.
 Unsupported: it adds a fact the excerpts do not give (a number, date, name, cause, comparison or
 conclusion), or it gets one wrong.
 Return the numbers of the unsupported statements only; an empty list if all are supported."""
@@ -138,12 +194,14 @@ def resolve_mode(ctx: RunContext) -> str:
 
 async def check_answer(ctx: RunContext, llm, draft: AnswerDraft) -> AnswerDraft:
     """Remove answer statements that their cited quotes do not support."""
+    claims = ctx.claims
+    bad_calcs = calculate(ctx, draft)
     mode = resolve_mode(ctx)
     if mode == "off":
-        return draft
-    claims = ctx.claims
+        return remove(draft, bad_calcs, set(claims)) if bad_calcs else draft
     items = statements(draft)
-    to_check = [st for st in items if not copied(st.body, [claims[c].quote for c in st.claims if c in claims])]
+    to_check = [st for st in items if st.key not in bad_calcs
+                and not copied(st.body, [claims[c].quote for c in st.claims if c in claims])]
     skipped = len(items) - len(to_check)
     checked_by = f"{skipped} copied from quotes" if skipped else ""
     failed: set[str] = set()
@@ -163,6 +221,7 @@ async def check_answer(ctx: RunContext, llm, draft: AnswerDraft) -> AnswerDraft:
         else:
             checked_by = ", ".join(x for x in ("not checked", checked_by) if x)
 
+    failed |= bad_calcs
     ctx.stats.statements_checked = len(items)
     ctx.stats.statements_removed = len(failed)
     ctx.stats.answer_check = checked_by

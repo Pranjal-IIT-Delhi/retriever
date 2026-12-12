@@ -114,6 +114,59 @@ async def test_claims_are_not_dropped_for_numbers_their_quote_states_another_way
     assert ctx.stats.claims_unsupported == 0
 
 
+def years_ctx(ctx):
+    ctx.question = "How many years after the first Moon landing was the company founded?"
+    ctx.settings.answer_check = "llm"
+    ctx.add_claim(VerifiedClaim(claim="Founded in 2011.", quote="The company was founded in Bergen in 2011", url="file:///h"))
+    ctx.add_claim(VerifiedClaim(claim="Landed in 1969.", quote="Apollo 11 landed on the moon in 1969.", url="https://n"))
+    return ctx
+
+
+@pytest.mark.asyncio
+async def test_a_calculation_is_worked_out_by_code_shown_and_judged(ctx):
+    """both-moon-years (2026-12-12): every statement held "42" and was removed, emptying the answer."""
+    years_ctx(ctx)
+    seen = []
+    draft = sanitize(AnswerDraft.model_validate({
+        "title": "Gap",
+        "tldr": {"text": "It was founded {result} years after the first Moon landing.", "claims": ["C1", "C2"],
+                 "calc": "2011 - 1969"},
+        "numbers": [{"label": "Years between", "value": "{result}", "unit": "years", "claims": ["C1", "C2"],
+                     "calc": "2011 - 1969"}],
+    }), {"C1", "C2"})
+    draft = await check_answer(ctx, judge(seen=seen), draft)
+    assert draft.tldr.text == "It was founded 42 years after the first Moon landing. (calculated: 2011 − 1969 = 42)"
+    assert draft.numbers[0].value == "42" and "(calculated: 2011 − 1969 = 42)" in draft.numbers[0].label
+    assert "(calculated: 2011 − 1969 = 42)" in seen[0]  # the judge sees how the number was reached
+    assert ctx.stats.calculations == 2 and ctx.stats.statements_removed == 0
+
+
+@pytest.mark.asyncio
+async def test_a_calculation_on_a_number_no_quote_gives_removes_its_statement(ctx):
+    years_ctx(ctx)
+    draft = sanitize(AnswerDraft.model_validate({
+        "title": "Gap",
+        "tldr": {"text": "Founded in 2011.", "claims": ["C1"]},
+        "key_points": [
+            {"term": "Gap", "text": "{result} years later.", "claims": ["C1", "C2"], "calc": "2011 - 1968"},
+            {"term": "No calc", "text": "{result} years.", "claims": ["C1"]},
+        ],
+    }), {"C1", "C2"})
+    draft = await check_answer(ctx, judge(), draft)
+    assert draft.key_points == [] and ctx.stats.statements_removed == 2 and ctx.stats.calculations == 0
+
+
+@pytest.mark.asyncio
+async def test_calculations_are_worked_out_even_with_the_answer_check_off(ctx):
+    years_ctx(ctx)
+    ctx.settings.answer_check = "off"
+    draft = sanitize(AnswerDraft.model_validate({
+        "title": "Gap", "tldr": {"text": "{result} years.", "claims": ["C1", "C2"], "calc": "2011 - 1969"},
+    }), {"C1", "C2"})
+    draft = await check_answer(ctx, None, draft)
+    assert draft.tldr.text.startswith("42 years.")
+
+
 def test_uncited_glossary_entries_are_marked_as_not_from_the_sources(ctx):
     claims_ctx(ctx)
     draft = answer(

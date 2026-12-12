@@ -18,12 +18,14 @@ dependencies = [
     "ddgs>=9.16.1",
     "httpx>=0.28.1",
     "openai>=3.48.0",
+    "pint>=0.26.2",
     "pydantic>=2.14.3",
     "pydantic-settings>=2.16.2",
     "pypdfium2>=5.15.2",
     "pystemmer>=3.2.1",
     "rapidfuzz>=3.14.7",
     "rich>=15.0.0",
+    "simpleeval>=1.0.8",
     "trafilatura>=2.3.1",
 ]
 

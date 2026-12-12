@@ -54,6 +54,9 @@ def test_a_web_question_is_answered_with_a_checked_citation(fake, tmp_path):
     # the two statements the quote does not support were removed by the answer check
     assert "Lyon" not in report["markdown"] and "1889" not in report["markdown"]
     assert report["stats"]["statements_removed"] == 2
+    # the conversion was worked out by code, shown with how, and kept
+    assert "About 1,083 feet. (calculated: 330 m = 1,083 ft)" in report["markdown"]
+    assert report["stats"]["calculations"] == 1
     # the 429 was retried and the refused reasoning setting was replaced, without failing the run
     assert fake.refused[:2] == ["429", "reasoning_effort none"]
     assert fake.calls[:2] == ["Plan", "ClaimExtraction"] and "UnsupportedStatements" in fake.calls

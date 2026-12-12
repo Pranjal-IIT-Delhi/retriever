@@ -116,8 +116,13 @@ Write in {language}.
 
 You may use ONLY the verified facts listed (C1, C2, ...). Every block item must list the ids of
 the facts it relies on in `claims`. Each item is checked against the quotes of the facts it cites
-and removed if they do not state it, so never add numbers, dates, names, causes or conclusions
-that the cited facts do not state. If the facts only partly answer the question, say so in caveats.
+and removed if they do not support it, so never add numbers, dates, names, causes or conclusions
+from memory. If the facts only partly answer the question, say so in caveats.
+
+When the answer needs a number the facts do not state but give the inputs for (a difference
+between two years, a total, a percentage, a unit conversion), do not work it out yourself: put
+the calculation in `calc` using the facts' numbers ("2011 - 1969", "3.2 m to ft") and write
+{{result}} in the text where the number goes. Code works it out and shows how.
 
 How to write so people understand:
 - tldr: the direct answer first, at most 25 words. A reader who stops here must still get the answer.

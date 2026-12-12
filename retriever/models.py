@@ -124,15 +124,23 @@ SectionName = Literal[
 ]
 
 
+CALC_HELP = (
+    "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the "
+    "cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes"
+)
+
+
 class Cited(ModelReply):
     text: str
     claims: list[str] = Field(default_factory=list, description="Ids of the verified facts used, e.g. C1")
+    calc: str = Field(default="", description=CALC_HELP)
 
 
 class KeyPoint(ModelReply):
     term: str = Field(description="The 1-4 word idea this point is about (shown in bold)")
     text: str
     claims: list[str] = Field(default_factory=list)
+    calc: str = Field(default="", description=CALC_HELP)
 
 
 class NumberFact(ModelReply):
@@ -141,6 +149,7 @@ class NumberFact(ModelReply):
     unit: str = ""
     as_of: str = Field(default="", description="Date or period the figure applies to, if stated")
     claims: list[str] = Field(default_factory=list)
+    calc: str = Field(default="", description=CALC_HELP)
 
 
 class TableRow(ModelReply):
@@ -276,6 +285,7 @@ class RunStats(BaseModel):
     statements_removed: int = Field(default=0, description="Answer statements removed: not supported by their quotes")
     answer_check: str = Field(default="", description="Which answer checks ran, e.g. 'numbers and llm'")
     answer_check_tokens: int = Field(default=0, description="Tokens the answer check used (0 when no model was asked)")
+    calculations: int = Field(default=0, description="Numbers in the answer worked out by code from cited numbers")
     seconds: float = 0.0
 
 

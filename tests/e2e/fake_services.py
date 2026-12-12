@@ -49,6 +49,7 @@ def model_reply(schema: str, user: str) -> dict:
         return {"title": "Eiffel Tower height", "tldr": {"text": "The Eiffel Tower is 330 metres tall.", "claims": ["C1"]},
                 "sections": ["key_points"], "key_points": [
                     {"term": "Height", "text": "330 metres, like an 81-storey building.", "claims": ["C1"]},
+                    {"term": "In feet", "text": "About {result} feet.", "claims": ["C1"], "calc": "330 m to ft"},
                     {"term": "Opening", "text": "It opened in 1889 for the World's Fair.", "claims": ["C1"]},
                     {"term": "Builder", "text": "Gustave Eiffel designed it alone in Lyon.", "claims": ["C1"]}]}
     if schema == "UnsupportedStatements":
