@@ -205,11 +205,24 @@ class Settings(BaseSettings):
     support_check: Literal["auto", "minicheck", "llm", "off"] = "auto"
     minicheck_model: str = "flan-t5-large"
     support_threshold: float = Field(default=0.5, ge=0, le=1)
-    answer_check: Literal["auto", "llm", "minicheck", "off"] = Field(
-        default="auto",
-        description="Check each answer statement against its cited quotes: llm (one small model call) or "
-        "minicheck judges meaning; a word-for-word copy of a quote is not sent; auto: minicheck if installed, "
-        "else llm",
+    answer_check: Literal["hhem", "minicheck", "off"] = Field(
+        default="hhem",
+        description="Check each answer statement against its cited quotes without a model call: hhem (a small "
+        "local model, HHEM-2.1-Open) or minicheck judges meaning; copies of a quote skip it and code checks "
+        "calculated numbers. If the checker cannot run, the answer is shown as not checked",
+    )
+    hhem_model: str = Field(
+        default="",
+        description="Where HHEM-2.1-Open (ONNX) comes from: a Hugging Face repository, a local folder or a local "
+        ".onnx file. Empty: the answer check cannot run and answers are shown as not checked",
+    )
+    hhem_file: str = Field(default="hhem-2.1-open-fp16.onnx", description="The ONNX file in that repository or folder")
+    hhem_tokenizer: str = Field(
+        default="google/flan-t5-base",
+        description="The FLAN-T5-base tokenizer HHEM uses: a Hugging Face repository, a folder or a tokenizer.json",
+    )
+    hhem_threshold: float = Field(
+        default=0.5, ge=0, le=1, description="A statement HHEM scores below this is removed (0.5: HHEM's own default)"
     )
 
     @model_validator(mode="after")

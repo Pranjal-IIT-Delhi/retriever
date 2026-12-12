@@ -67,3 +67,25 @@ def test_reader_benchmark_scores_like_the_official_squad_script():
     assert score("Bergen", []) == (0.0, 0.0)  # an answer where there is none: wrong
     em, f1 = score("in Bergen, Norway", ["Bergen"])
     assert em == 0.0 and f1 == 0.5  # 1 of 3 words right, the only gold word found
+
+
+def test_the_summary_reports_the_answer_check_time(settings):
+    summarize = load_run_evals().summarize
+    rows = [{"answer_check_seconds": 0.2, "statements_checked": 2, "statements_removed": 0},
+            {"answer_check_seconds": 0.4, "statements_checked": 1, "statements_removed": 1}]
+    summary = summarize(rows, settings)
+    assert summary["avg_answer_check_seconds"] == 0.3 and summary["statements_removed"] == "1/3"
+
+
+def test_ragtruth_sentences_are_unsupported_when_they_overlap_a_marked_span():
+    spec = importlib.util.spec_from_file_location("ragtruth", ROOT / "evals" / "answer_check_ragtruth.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    output = "The kite is 3.2 m wide. It weighs 2 kg. Ok."
+    marked = [{"start": output.index("2 kg"), "end": output.index("2 kg") + 4}]
+    assert module.labelled_sentences(output, marked) == [("The kite is 3.2 m wide.", False), ("It weighs 2 kg.", True)]
+    assert module.context_premise("Q?", "P", "") == "Question: Q?\n\nP"
+    assert module.context_premise("Q?", "P", "Before.") == "Question: Q?\n\nP\n\nEarlier in the answer: Before."
+    m = module.metrics([True, True, False, False], [True, False, True, False])
+    assert (m["balanced_accuracy"], m["unsupported_caught"], m["supported_wrongly_removed"]) == (50.0, 50.0, 50.0)
+    assert len(module.IDS.read_text().split()) == 100

@@ -11,10 +11,15 @@ Code checks only what code can check exactly; meaning is judged by a model:
   check. This only skips a check; it never removes anything.
 - **Calculations (code).** A number the writer asked code to work out (`calc`, see calc.py) is
   computed from the cited numbers and shown with how it was reached. A calculation that uses
-  a number no cited quote gives, or that cannot be worked out, removes its statement.
-- **Meaning (`RETRIEVER_ANSWER_CHECK`).** Every other statement goes to one small model call
-  (`llm`, returns only the ids that fail) or MiniCheck (`minicheck`). Rewording, combining
-  quotes and correct inference (including arithmetic and unit conversion) count as supported.
+  a number no cited quote gives, or that cannot be worked out, removes its statement. No model
+  judges a calculated number: the result and its "(calculated: ...)" note are taken out of the
+  statement before the meaning check sees it.
+- **Meaning (`RETRIEVER_ANSWER_CHECK`).** Every other statement is scored by HHEM-2.1-Open
+  (`hhem`, see hhem.py), a small local model, or MiniCheck (`minicheck`). The premise is the
+  user's question, the statement's cited quotes and the statement before it; without the
+  question and the previous statement, sentences like "It is 330 m tall" cannot be judged
+  (RAGTruth, 2026-12-12: HHEM then removed 14% of supported sentences instead of 10%).
+  No model call is made, and if the checker cannot run the answer is shown as not checked.
 
 Statements that fail are removed, and the count is shown with the answer. If the direct answer
 fails, the first statement that passed takes its place.
@@ -25,12 +30,13 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
+import time
 import unicodedata
 from dataclasses import dataclass
 
 from .calc import CalcError, evaluate
-from .context import BudgetExceeded, RunContext
-from .models import AnswerDraft, Cited, UnsupportedStatements, VerifiedClaim
+from .context import RunContext
+from .models import AnswerDraft, Cited, VerifiedClaim
 from .writer import NO_DIRECT_ANSWER, sanitize
 
 logger = logging.getLogger("retriever.grounding")
@@ -47,6 +53,7 @@ class Statement:
     text: str  # as the checker sees it ("Height: It is 330 metres tall.")
     claims: list[str]
     body: str = ""  # the item's own sentence, without a label ("It is 330 metres tall.")
+    hypothesis: str = ""  # what the meaning check judges: `text` without code-checked calculations
 
 
 def statements(draft: AnswerDraft) -> list[Statement]:
@@ -121,10 +128,42 @@ def _calc_items(draft: AnswerDraft):
         yield "example", draft.example
 
 
-def calculate(ctx: RunContext, draft: AnswerDraft) -> set[str]:
-    """Work out the writer's calculations in place; return the keys of statements to remove
-    (a {result} with no valid calculation behind it)."""
+_OPENERS = (",", ";", "(", "\u2014", "\u2013", " - ")  # marks that start a clause
+_CLOSERS = (",", ";", ")", ".", "\u2014", "\u2013", " - ")  # marks that end one
+
+
+def without_calculation(text: str) -> str:
+    """The writer's sentence with each {result} taken out, for the meaning check: the number is
+    checked by code. A result in a clause of its own (", which is {result} feet") goes with that
+    clause; otherwise only the result goes ("founded {result} years after" -> "founded years after").
+    Returns "" when fewer than three words are left: the statement is the calculation. Cuts on
+    punctuation only; nothing here judges meaning."""
+    while PLACEHOLDER in text:
+        at = text.index(PLACEHOLDER)
+        before, after = text[:at], text[at + len(PLACEHOLDER) :]
+        start = max(before.rfind(mark) for mark in _OPENERS)
+        if start > 0 and before[:start].strip():  # the result sits in a clause after the main one
+            ends = [i for i in (after.find(mark) for mark in _CLOSERS) if i >= 0]
+            rest = after[min(ends) :] if ends else ""
+            if before[start] == "(" and rest.startswith(")"):
+                rest = rest[1:]
+            for dash in ("—", "–", " - "):  # "330 m - about {result} ft - and" keeps the "and"
+                if rest.startswith(dash):
+                    rest = "," + rest[len(dash) :]
+            text = before[:start].rstrip() + rest
+        else:
+            text = before.rstrip() + " " + after.lstrip()
+    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+([.,;])", r"\1", text)
+    return text if len(re.findall(r"[^\W_]+", text)) >= 3 else ""
+
+
+def calculate(ctx: RunContext, draft: AnswerDraft) -> tuple[set[str], dict[str, str]]:
+    """Work out the writer's calculations in place. Returns the keys of statements to remove
+    (a {result} with no valid calculation behind it) and, for each statement with a calculation,
+    the text the meaning check judges instead (empty: nothing left for a model to judge)."""
     failed = set()
+    judged: dict[str, str] = {}
     for key, item in _calc_items(draft):
         field = "value" if hasattr(item, "value") else "text"
         text = getattr(item, field)
@@ -144,28 +183,22 @@ def calculate(ctx: RunContext, draft: AnswerDraft) -> set[str]:
         if field == "value":  # a row of the numbers table: the value is the result
             item.value = calc.result
             item.label = f"{item.label} (calculated: {calc.shown})"
+            judged[key] = ""  # the whole row is the calculation
         else:
+            judged[key] = without_calculation(text)
             item.text = f"{text.replace(PLACEHOLDER, calc.result).rstrip()} (calculated: {calc.shown})"
         item.calc = calc.shown
         ctx.stats.calculations += 1
-    return failed
+    return failed, judged
 
 
 # ---------------------------------------------------------------------------
 # The check
 # ---------------------------------------------------------------------------
 
-ANSWER_CHECK_SYSTEM = """Check statements against the excerpts they cite. Judge meaning, not wording.
-Supported: the excerpts state it, or it follows from them: rewording, combining excerpts, and
-correct arithmetic or unit conversion on numbers they give. "(calculated: ...)" marks arithmetic
-code did on the excerpts' numbers: judge only whether that calculation is the right one to use.
-Unsupported: it adds a fact the excerpts do not give (a number, date, name, cause, comparison or
-conclusion), or it gets one wrong.
-Return the numbers of the unsupported statements only; an empty list if all are supported."""
-
-
 def _source_text(claim: VerifiedClaim) -> str:
-    return f"({(claim.title or claim.domain)[:80]}) {claim.quote}"
+    label = (claim.title or claim.domain)[:80]
+    return f"({label}) {claim.quote}" if label else claim.quote
 
 
 _PUNCT = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-"})
@@ -183,69 +216,85 @@ def copied(sentence: str, quotes: list[str]) -> bool:
     return len(words.split()) >= 3 and any(f" {words} " in f" {_normal(q)} " for q in quotes)
 
 
-def resolve_mode(ctx: RunContext) -> str:
-    from .verify import minicheck_installed
+def premise(ctx: RunContext, statement: Statement, previous: str) -> str:
+    """What the meaning check judges a statement against: the user's question, the statement's
+    cited quotes and the statement before it (so "It is 330 m tall" has its subject)."""
+    quotes = "\n".join(_source_text(ctx.claims[c]) for c in statement.claims if c in ctx.claims)
+    text = f"Question: {ctx.question}\n\n{quotes}" if ctx.question.strip() else quotes
+    return f"{text}\n\nEarlier in the answer: {previous}" if previous else text
 
-    mode = ctx.settings.answer_check
-    if mode == "auto":
-        return "minicheck" if minicheck_installed() else "llm"
-    return mode
+
+def _hypothesis(statement: Statement, judged: dict[str, str]) -> str:
+    """The statement as the meaning check sees it: with a calculation, the writer's sentence minus
+    the code-checked result (keeping a "Term: " label), or "" when only the calculation is left."""
+    if statement.key not in judged:
+        return statement.text
+    sentence = judged[statement.key]
+    label = statement.text[: -len(statement.body)] if statement.body and statement.text.endswith(statement.body) else ""
+    return f"{label}{sentence}" if sentence else ""
 
 
-async def check_answer(ctx: RunContext, llm, draft: AnswerDraft) -> AnswerDraft:
-    """Remove answer statements that their cited quotes do not support."""
+async def check_answer(ctx: RunContext, draft: AnswerDraft) -> AnswerDraft:
+    """Remove answer statements that their cited quotes do not support. No model call is made."""
+    started = time.monotonic()
     claims = ctx.claims
-    bad_calcs = calculate(ctx, draft)
-    mode = resolve_mode(ctx)
+    bad_calcs, judged = calculate(ctx, draft)
+    mode = ctx.settings.answer_check
     if mode == "off":
         return remove(draft, bad_calcs, set(claims)) if bad_calcs else draft
     items = statements(draft)
-    to_check = [st for st in items if st.key not in bad_calcs
-                and not copied(st.body, [claims[c].quote for c in st.claims if c in claims])]
-    skipped = len(items) - len(to_check)
-    checked_by = f"{skipped} copied from quotes" if skipped else ""
+    previous = {}
+    for i, st in enumerate(items):
+        st.hypothesis = _hypothesis(st, judged)
+        previous[st.key] = (items[i - 1].hypothesis or items[i - 1].text) if i else ""
+    copies = {st.key for st in items if copied(st.body, [claims[c].quote for c in st.claims if c in claims])}
+    by_code = {st.key for st in items if not st.hypothesis}  # only a calculation: code has checked it
+    to_check = [st for st in items if st.key not in bad_calcs | copies | by_code]
+    notes = [f"{len(copies - bad_calcs)} copied from quotes"] if copies - bad_calcs else []
+    if by_code - bad_calcs:
+        notes.append(f"{len(by_code - bad_calcs)} calculations checked by code")
     failed: set[str] = set()
+    checked_by = ", ".join(notes)
     if to_check:
         try:
-            verdicts = await (_by_model(ctx, llm, to_check) if mode == "llm" else _by_minicheck(ctx, to_check))
-        except BudgetExceeded:
-            verdicts = None
-            ctx.emit("warning", "No model calls left to check the answer against its sources; it is shown unchecked")
+            if mode == "hhem":
+                verdicts = await _by_hhem(ctx, to_check, [previous[st.key] for st in to_check])
+            else:
+                verdicts = await _by_minicheck(ctx, to_check)
         except Exception as exc:
-            verdicts = None
             logger.warning("answer check failed: %s", exc)
-            ctx.emit("warning", f"Could not check the answer against its sources ({exc}); it is shown unchecked")
-        if verdicts is not None:
-            checked_by = ", ".join(x for x in (f"{mode} on {len(to_check)}", checked_by) if x)
-            failed = {st.key for st, ok in zip(to_check, verdicts) if not ok}
+            verdicts = None
+        if verdicts is None:
+            ctx.emit("warning", f"The answer could not be checked against its sources ({mode} is not available); "
+                     "it is shown unchecked")
+            checked_by = ", ".join(["not checked", *notes])
         else:
-            checked_by = ", ".join(x for x in ("not checked", checked_by) if x)
+            checked_by = ", ".join([f"{mode} on {len(to_check)}", *notes])
+            failed = {st.key for st, ok in zip(to_check, verdicts, strict=True) if not ok}
 
     failed |= bad_calcs
     ctx.stats.statements_checked = len(items)
     ctx.stats.statements_removed = len(failed)
     ctx.stats.answer_check = checked_by
+    ctx.stats.answer_check_seconds = round(time.monotonic() - started, 2)
     if failed:
         ctx.emit("checked", f"Removed {len(failed)} of {len(items)} answer statements not supported by their sources")
         draft = remove(draft, failed, set(claims))
     return draft
 
 
-async def _by_model(ctx: RunContext, llm, items: list[Statement]) -> list[bool]:
-    used = list(dict.fromkeys(c for st in items for c in st.claims if c in ctx.claims))
-    sources = "\n".join(f"{c}: {_source_text(ctx.claims[c])}" for c in used)
-    listing = "\n".join(f"{i}. {st.text} [{', '.join(st.claims)}]" for i, st in enumerate(items, 1))
-    reply = await llm.structured(
-        ctx,
-        system=ANSWER_CHECK_SYSTEM,
-        user=f"EXCERPTS:\n{sources}\n\nSTATEMENTS:\n{listing}",
-        schema=UnsupportedStatements,
-        max_tokens=400,  # reasoning models spend part of this before the short reply
-        reserved=True,
-        light=True,
-    )
-    failing = {re.sub(r"\D", "", str(i)) for i in reply.unsupported}
-    return [str(i) not in failing for i in range(1, len(items) + 1)]
+async def _by_hhem(ctx: RunContext, items: list[Statement], previous: list[str]) -> list[bool] | None:
+    from .hhem import load_hhem
+
+    s = ctx.settings
+    model = await asyncio.to_thread(load_hhem, s.hhem_model, s.hhem_file, s.hhem_tokenizer)
+    if model is None:
+        return None
+    pairs = [(premise(ctx, st, prev), st.hypothesis) for st, prev in zip(items, previous, strict=True)]
+    scores = await asyncio.to_thread(model.score, pairs)
+    for st, score in zip(items, scores, strict=True):
+        logger.debug("hhem %.3f %s", score, st.hypothesis)
+    return [score >= s.hhem_threshold for score in scores]
 
 
 async def _by_minicheck(ctx: RunContext, items: list[Statement]) -> list[bool] | None:
@@ -255,7 +304,7 @@ async def _by_minicheck(ctx: RunContext, items: list[Statement]) -> list[bool] |
     if scorer is None:
         return None
     docs = ["\n".join(_source_text(ctx.claims[c]) for c in st.claims if c in ctx.claims) for st in items]
-    _, probs, _, _ = await asyncio.to_thread(scorer.score, docs=docs, claims=[st.text for st in items])
+    _, probs, _, _ = await asyncio.to_thread(scorer.score, docs=docs, claims=[st.hypothesis for st in items])
     return [float(p) >= ctx.settings.support_threshold for p in probs]
 
 

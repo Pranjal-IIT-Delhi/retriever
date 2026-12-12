@@ -86,11 +86,17 @@ licence at http://www.apache.org/licenses/LICENSE-2.0. The project ships no NOTI
 |---|---|---|
 | [MiniCheck](https://github.com/Liyan06/MiniCheck) | Apache-2.0 | `pip install "retriever[verify]"`: checks that a quote supports its claim |
 | [sentence-transformers](https://github.com/UKPLab/sentence-transformers) | Apache-2.0 | `pip install "retriever[rerank]"`: cross-encoder passage reranking |
-| [onnxruntime](https://github.com/microsoft/onnxruntime) | MIT | `pip install "retriever[framework]"`: runs the extractive reader |
 | [textstat](https://github.com/textstat/textstat) | MIT | `pip install "retriever[evals]"`: readability scores in evals |
 
 Core dependencies (trafilatura, pypdfium2, bm25s, PyStemmer, rapidfuzz, ddgs, httpx,
-openai, pydantic, rich, simpleeval, pint, model2vec, numpy) are installed from PyPI under their own permissive licences.
+openai, pydantic, rich, simpleeval, pint, model2vec, numpy, onnxruntime (MIT), tokenizers,
+huggingface-hub) are installed from PyPI under their own permissive licences.
+
+The answer check's model is [HHEM-2.1-Open](https://huggingface.co/vectara/hallucination_evaluation_model)
+by Vectara (Apache-2.0), exported to ONNX (fp16) from upstream revision `de9a5e6b`. It is not shipped
+with the package. Its tokenizer is the [FLAN-T5-base](https://huggingface.co/google/flan-t5-base)
+tokenizer by Google (Apache-2.0), downloaded from Hugging Face on first use. The answer-check
+measurement uses the RAGTruth test set ([wandb/RAGTruth-processed](https://huggingface.co/datasets/wandb/RAGTruth-processed), MIT).
 The framework mode's reader, [deepset/roberta-base-squad2](https://huggingface.co/deepset/roberta-base-squad2)
 (CC-BY-4.0, by deepset), is downloaded on first use in the ONNX conversion
 [onnx-community/roberta-base-squad2-ONNX](https://huggingface.co/onnx-community/roberta-base-squad2-ONNX),

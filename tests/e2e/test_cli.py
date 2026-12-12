@@ -32,7 +32,8 @@ def run(fake: FakeServices, home, *args: str) -> subprocess.CompletedProcess:
         "RETRIEVER_LLM_API_KEY": "not-needed",
         "RETRIEVER_SEARCH_PROVIDERS": '["searxng"]',
         "RETRIEVER_SEARXNG_URL": fake.base,
-        "RETRIEVER_ANSWER_CHECK": "llm",
+        "RETRIEVER_ANSWER_CHECK": "hhem",
+        "RETRIEVER_HHEM_MODEL": "",  # no model offline: the answer must say it was not checked
         "NO_PROXY": "127.0.0.1,localhost",
         "no_proxy": "127.0.0.1,localhost",
         "PYTHONIOENCODING": "utf-8",
@@ -51,21 +52,22 @@ def test_a_web_question_is_answered_with_a_checked_citation(fake, tmp_path):
     report = ask(fake, tmp_path, "How tall is the Eiffel Tower?")
     assert [c["url"] for c in report["claims"]] == [f"{fake.base}/eiffel"]
     assert "330 metres tall" in report["markdown"]
-    # the two statements the quote does not support were removed by the answer check
-    assert "Lyon" not in report["markdown"] and "1889" not in report["markdown"]
-    assert report["stats"]["statements_removed"] == 2
+    # without the HHEM model the answer is shown, marked as not checked; no model call stands in
+    assert "answer not checked against its sources" in report["markdown"]
+    assert report["stats"]["answer_check"].startswith("not checked")
+    assert report["stats"]["statements_removed"] == 0 and "Lyon" in report["markdown"]
     # the conversion was worked out by code, shown with how, and kept
     assert "About 1,083 feet. (calculated: 330 m = 1,083 ft)" in report["markdown"]
     assert report["stats"]["calculations"] == 1
     # tokens are recorded per stage, and the stages add up to the run's totals
     stages = report["stats"]["stages"]
-    assert {"plan", "extract", "write", "answer_check"} <= set(stages)
+    assert {"plan", "extract", "write"} <= set(stages) and "answer_check" not in stages
     assert sum(st["calls"] for st in stages.values()) == report["stats"]["llm_calls"]
     assert sum(st["prompt_tokens"] for st in stages.values()) == report["stats"]["prompt_tokens"]
     assert all(0 < st["instruction_tokens"] <= st["prompt_tokens"] for st in stages.values())
     # the 429 was retried and the refused reasoning setting was replaced, without failing the run
     assert fake.refused[:2] == ["429", "reasoning_effort none"]
-    assert fake.calls[:2] == ["Plan", "ClaimExtraction"] and "UnsupportedStatements" in fake.calls
+    assert fake.calls[:2] == ["Plan", "ClaimExtraction"] and fake.calls[-1] == "AnswerDraft"  # nothing after writing
 
 
 def test_folders_are_added_searched_without_the_web_and_removed(fake, tmp_path):

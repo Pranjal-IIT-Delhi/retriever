@@ -494,6 +494,55 @@ framework mode was one answer worse. Not tuned to the eval set. Open next steps,
 3. The answer check on reader-filled facts: decide whether a statement that restates a span
    with a code calculation should still go to the model judge.
 
+### Answer check: HHEM instead of a model call (2026-12-12, default)
+
+The answer check no longer calls the language model. HHEM-2.1-Open (Vectara, Apache-2.0), a
+FLAN-T5-base encoder trained to score whether a premise supports a hypothesis, runs locally as
+ONNX fp16 (220 MB) through onnxruntime and the `tokenizers` library, with no PyTorch
+(retriever/hhem.py). Each statement is judged against the user's question, its cited quotes and
+the statement before it. Copies of a quote still skip the check; a calculated number is checked
+by code, and the result and its "(calculated: ...)" note are taken out before HHEM sees the
+statement. If the model or onnxruntime is missing, the answer is shown as not checked. There is
+no fallback to the language model.
+
+Measured on RAGTruth (wandb/RAGTruth-processed, MIT), question-answering part. A sentence is
+unsupported when it overlaps a span the annotators marked. The head-to-head set is 100 answers,
+50 with a marked span and 50 without (`evals/ragtruth_answer_ids.txt`): 715 sentences, 119 of them
+unsupported. HHEM uses its own threshold of 0.5. The baseline is the LLM check this replaces:
+Qwen3-4B Q4 on CPU with its prompt, one call per answer. The bar was written down before the runs.
+
+| Checker, same 715 sentences | Balanced accuracy | Unsupported caught | Supported wrongly removed | LLM tokens per answer |
+|---|---|---|---|---|
+| Qwen3-4B, the old prompt | 77.91% | 65.55% | 9.73% | 655 |
+| HHEM, sentence alone | 77.24% | 68.91% | 14.43% | 0 |
+| HHEM, with question and previous sentence (shipped) | 78.08% | 66.39% | 10.23% | 0 |
+| HHEM alone, then with context on what failed | 76.98% | 63.87% | 9.90% | 0 |
+
+- HHEM judged alone failed the bar: it removed 14.4% of supported sentences. Most of those were
+  sentences that cannot be judged without the one before ("This will...", "Both countries...").
+  Making a sentence self-contained is the published fix (Enoki, arXiv 2609.00581: about +3 F1 on
+  RAGTruth). With the question and the previous sentence, HHEM ties the LLM: balanced accuracy at
+  least the LLM's, and supported sentences wrongly removed within 2 points (0.5 above). Both gaps
+  are within noise for 119 unsupported sentences.
+- Setup check: on whole answers HHEM scored 75.08% (model card: 74.28%) on question answering and
+  63.59% (64.42%) on summaries.
+- A threshold fitted on 1,729 training sentences (0.65) removed 13.9% of supported sentences, so
+  0.5 stays. A second HHEM pass on the same input gives the same score; a second pass with more
+  context caught fewer errors than one pass with context.
+- The fp16 export agrees with the PyTorch model on 99.7% of verdicts (300 pairs) and takes 216 ms
+  per statement (377 ms at the 95th percentile) on 4 CPU cores. The int8 copy (110 MB) disagreed on
+  14.3%, so it is not used; fp32 is 439 MB. The `tokenizers` library gives the same token ids as
+  transformers on 501 of 501 inputs.
+- Unit conversions defeat both models, which is why code checks them. "3.2 metres, about 10.5 feet"
+  was rejected by both, and HHEM also rejected "0.64 kilograms". With the question in the premise
+  and the conversion taken out, the Falcon kite statement scores 0.955 (it scored 0.072 without the
+  question, because the quote never names Halvorsen).
+- Reproduce: `uv run --with pyarrow python evals/answer_check_ragtruth.py --model <hhem .onnx>`.
+- Size: the model is 220 MB on top of onnxruntime (74 MB), now a core dependency. With the base
+  install (202 MB), the search model (30 MB) and the int8 reader (125 MB) the app is about 650 MB.
+- Not yet done: hosting the ONNX file (`RETRIEVER_HHEM_MODEL` is empty by default, so answers show
+  "not checked" until it is set), and the 5 file questions with the new check (below, when run).
+
 ## Ideas for later
 
 - **A local answer checker (deferred 2026-12-11, may be needed later).** An optional extra that

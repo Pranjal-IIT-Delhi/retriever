@@ -218,7 +218,10 @@ def _stats_text(stats: RunStats) -> str:
     dropped = stats.claims_quote_not_found + stats.claims_unsupported
     merged = f", {stats.claims_merged} repeats merged" if stats.claims_merged else ""
     checked = ""
-    if stats.statements_checked:
+    if stats.statements_checked and stats.answer_check.startswith("not checked"):
+        notes = stats.answer_check.removeprefix("not checked").lstrip(", ")
+        checked = " \u00b7 answer not checked against its sources" + (f" ({notes})" if notes else "")
+    elif stats.statements_checked:
         checked = (
             f" \u00b7 {stats.statements_checked} answer statements checked ({stats.answer_check}),"
             f" {stats.statements_removed} removed"

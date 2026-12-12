@@ -2456,8 +2456,10 @@ dependencies = [
     { name = "bm25s" },
     { name = "ddgs" },
     { name = "httpx" },
+    { name = "huggingface-hub" },
     { name = "model2vec" },
     { name = "numpy" },
+    { name = "onnxruntime" },
     { name = "openai" },
     { name = "pint" },
     { name = "pydantic" },
@@ -2467,6 +2469,7 @@ dependencies = [
     { name = "rapidfuzz" },
     { name = "rich" },
     { name = "simpleeval" },
+    { name = "tokenizers" },
     { name = "trafilatura" },
 ]
 
@@ -2476,9 +2479,6 @@ browser = [
 ]
 evals = [
     { name = "textstat" },
-]
-framework = [
-    { name = "onnxruntime" },
 ]
 rerank = [
     { name = "sentence-transformers" },
@@ -2500,10 +2500,11 @@ requires-dist = [
     { name = "bm25s", specifier = ">=0.3.17" },
     { name = "ddgs", specifier = ">=9.16.1" },
     { name = "httpx", specifier = ">=0.28.1" },
+    { name = "huggingface-hub", specifier = ">=2.7.0" },
     { name = "minicheck", marker = "extra == 'verify'", git = "https://github.com/Liyan06/MiniCheck.git?rev=main" },
     { name = "model2vec", specifier = ">=0.12.1" },
     { name = "numpy", specifier = ">=2" },
-    { name = "onnxruntime", marker = "extra == 'framework'", specifier = ">=1.32.0" },
+    { name = "onnxruntime", specifier = ">=1.32.0" },
     { name = "openai", specifier = ">=3.48.0" },
     { name = "pint", specifier = ">=0.26.2" },
     { name = "playwright", marker = "extra == 'browser'", specifier = ">=1.66.0" },
@@ -2516,6 +2517,7 @@ requires-dist = [
     { name = "sentence-transformers", marker = "extra == 'rerank'", specifier = ">=6.3.0" },
     { name = "simpleeval", specifier = ">=1.0.8" },
     { name = "textstat", marker = "extra == 'evals'", specifier = ">=0.7.13" },
+    { name = "tokenizers", specifier = ">=0.23.3" },
     { name = "trafilatura", specifier = ">=2.3.1" },
 ]
 provides-extras = ["rerank", "verify", "browser", "framework", "evals"]

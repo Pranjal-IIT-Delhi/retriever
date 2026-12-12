@@ -9,7 +9,6 @@ draft carries two statements the quotes do not support, which the answer check m
 from __future__ import annotations
 
 import json
-import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Self
@@ -52,9 +51,6 @@ def model_reply(schema: str, user: str) -> dict:
                     {"term": "In feet", "text": "About {result} feet.", "claims": ["C1"], "calc": "330 m to ft"},
                     {"term": "Opening", "text": "It opened in 1889 for the World's Fair.", "claims": ["C1"]},
                     {"term": "Builder", "text": "Gustave Eiffel designed it alone in Lyon.", "claims": ["C1"]}]}
-    if schema == "UnsupportedStatements":
-        items = re.findall(r"^(\d+)\. (.*)$", user.split("STATEMENTS:")[-1], re.MULTILINE)
-        return {"unsupported": [int(i) for i, text in items if "Lyon" in text or "1889" in text]}
     if schema == "ReaderAnswer":
         return {"answer": "330 metres"}
     return {}

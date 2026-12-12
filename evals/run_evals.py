@@ -24,7 +24,8 @@ Metrics per question:
 * words          : length of the visible answer (evidence and collapsed sections excluded)
 * reading_ease   : Flesch reading ease of the visible answer (needs the `evals` extra)
 * tokens, llm_calls, seconds : what retriever itself used to answer
-* answer_check_tokens : the part of `tokens` the answer check used
+* answer_check_tokens : the part of `tokens` the answer check used (0 since it runs HHEM, not a model call)
+* answer_check_seconds : the time the answer check took
 * reader_tokens  : what the "understood" check used (evaluation cost, not part of an answer)
 
 Results are written to evals/results/<timestamp>.json after every question, so an interrupted
@@ -123,6 +124,7 @@ async def evaluate(item: dict, settings) -> dict:
         "statements_removed": s.statements_removed,
         "answer_check": s.answer_check,
         "answer_check_tokens": s.answer_check_tokens,
+        "answer_check_seconds": s.answer_check_seconds,
         "calculations": s.calculations,
         "words": len(visible.split()),
         "reading_ease": reading_ease(visible),
@@ -212,6 +214,7 @@ def summarize(rows: list[dict], settings) -> dict:
         "avg_reading_ease": mean([r.get("reading_ease") for r in rows]),
         "avg_tokens": mean([r.get("tokens") for r in rows]),
         "avg_answer_check_tokens": mean([r.get("answer_check_tokens") for r in rows]),
+        "avg_answer_check_seconds": mean([r.get("answer_check_seconds") for r in rows]),
         "avg_llm_calls": mean([r.get("llm_calls") for r in rows]),
         "avg_stage_tokens": stage_means(rows),
         "avg_stage_instruction_tokens": stage_means(rows, "stage_instruction_tokens"),

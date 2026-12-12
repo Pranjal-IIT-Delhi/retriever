@@ -107,10 +107,6 @@ class SupportJudgement(ModelReply):
     items: list[SupportItem] = Field(default_factory=list)
 
 
-class UnsupportedStatements(ModelReply):
-    unsupported: list[int | str] = Field(default_factory=list, description="Numbers of the unsupported statements")
-
-
 class Review(ModelReply):
     done: bool = Field(description="True if the verified facts already answer the question well")
     missing: str = Field(description="What is still unknown, or empty if done")
@@ -312,7 +308,8 @@ class RunStats(BaseModel):
     review_rounds: int = 0
     statements_checked: int = Field(default=0, description="Answer statements checked against their cited quotes")
     statements_removed: int = Field(default=0, description="Answer statements removed: not supported by their quotes")
-    answer_check: str = Field(default="", description="Which answer checks ran, e.g. 'numbers and llm'")
+    answer_check: str = Field(default="", description="Which answer checks ran, e.g. 'hhem on 3, 1 copied from quotes'")
+    answer_check_seconds: float = Field(default=0.0, description="Time the answer check took")
     answer_check_tokens: int = Field(default=0, description="Tokens the answer check used (0 when no model was asked)")
     calculations: int = Field(default=0, description="Numbers in the answer worked out by code from cited numbers")
     frame: str = Field(default="", description="Framework mode: the question's template type, or 'other' (planner)")

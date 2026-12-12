@@ -17,7 +17,7 @@ Most research agents cite a page and hope the page says what the model wrote. re
 1. **The model must quote.** For every fact it extracts, the model copies the exact words from the source.
 2. **The quote is checked.** Code finds that quote in the downloaded page (fuzzy match ≥ 90/100). No match, no claim.
 3. **Optionally, support is checked.** With the `verify` extra, [MiniCheck](https://github.com/Liyan06/MiniCheck) checks that the quote actually *supports* the claim, not just that it exists.
-4. **The answer is checked against its quotes.** Each sentence of the written answer is compared with the quotes it cites; one that adds a number, date or conclusion the quotes do not state is removed, and the answer says how many were removed.
+4. **The answer is checked against its quotes, without a model call.** A small local model, [HHEM-2.1-Open](https://huggingface.co/vectara/hallucination_evaluation_model), judges each sentence of the written answer against the question and the quotes it cites; one that adds a number, date or conclusion the quotes do not state is removed, and the answer says how many were removed. Sentences copied from a quote skip the check, and calculated numbers are checked by code. On RAGTruth it matched the language-model check it replaced (see ROADMAP). If it cannot run, the answer says "not checked".
 5. **Citations point at the quote.** Links use [text fragments](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments) (`#:~:text=`) so the browser highlights the sentence. PDF citations open the right page.
 
 It also answers in a format built for understanding:
@@ -130,9 +130,9 @@ Most people need none. The three that matter, as environment variables or via `r
 | `verify` extra | MiniCheck checks that each quote *supports* its claim, not just that it exists | `uv tool install "retriever[verify] @ git+https://github.com/Pranjal-IIT-Delhi/retriever"` |
 | `rerank` extra | A cross-encoder picks better passages | same, with `[rerank]` |
 | `browser` extra | Reads pages that only show text after running JavaScript | same, with `[browser]`, then `retriever setup` to fetch the headless browser |
-| `framework` extra (experimental) | `RETRIEVER_MODE=framework`: the model only classifies the question and writes; a small local reader (248 MB) fills the facts. Used 60% fewer tokens on the test folder's file questions but answered one of five worse; see ROADMAP | same, with `[framework]` |
+| Framework mode (experimental) | `RETRIEVER_MODE=framework`: the model only classifies the question and writes; a small local reader (248 MB, downloaded on first use) fills the facts. Used 60% fewer tokens on the test folder's file questions but answered one of five worse; see ROADMAP | set `RETRIEVER_MODE=framework` |
 
-The `framework` extra adds onnxruntime (about 74 MB, no PyTorch). The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB. The base install stays small without them.
+The base install includes onnxruntime (about 74 MB, no PyTorch) for the answer check. Its model, HHEM-2.1-Open (220 MB), is not downloaded automatically yet: set `RETRIEVER_HHEM_MODEL` to the exported file until a hosted copy is published; without it, answers are shown as not checked. The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB.
 
 ### From Python
 
