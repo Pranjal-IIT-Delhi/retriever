@@ -78,11 +78,13 @@ async def test_invalid_reply_is_repaired_with_error_feedback(ctx):
 
 @pytest.mark.asyncio
 async def test_server_without_json_schema_switches_to_json_object(ctx):
-    llm, completions = make_llm(ctx.settings, [bad_request(), '{"search_queries": ["x"]}'])
+    llm, completions = make_llm(ctx.settings, [bad_request(), bad_request("unknown field: schema"), '{"search_queries": ["x"]}'])
     out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
     assert out.search_queries == ["x"]
-    assert completions.requests[1]["response_format"] == {"type": "json_object"}
-    assert "JSON Schema" in completions.requests[1]["messages"][0]["content"]
+    # first JSON mode with the schema attached (a grammar on llama-cpp-python), then plain JSON mode
+    assert completions.requests[1]["response_format"] == {"type": "json_object", "schema": QueryRewrite.model_json_schema()}
+    assert completions.requests[2]["response_format"] == {"type": "json_object"}
+    assert "JSON Schema" in completions.requests[2]["messages"][0]["content"]
     assert llm.mode == "json_object"
 
 
@@ -104,7 +106,9 @@ async def test_a_server_refusing_json_schema_with_another_status_also_switches(c
     llm, completions = make_llm(ctx.settings, [server_error(status, LLAMA_CPP_PYTHON_REPLY), '{"search_queries": ["x"]}'])
     out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
     assert out.search_queries == ["x"]
-    assert completions.requests[1]["response_format"] == {"type": "json_object"}
+    assert completions.requests[1]["response_format"]["type"] == "json_object"
+    assert "schema" in completions.requests[1]["response_format"]  # llama-cpp-python enforces it
+    assert llm.mode == "json_object_schema"
 
 
 @pytest.mark.asyncio

@@ -1,8 +1,10 @@
 """Async client for any OpenAI-compatible chat endpoint, with validated structured output.
 
 Structured calls ask the server for JSON matching a Pydantic schema. Servers that do not
-support `json_schema` response formats are detected on the first failure and switched to
-plain JSON mode with the schema in the prompt.
+support `json_schema` response formats are detected on the first failure and step down:
+first to JSON mode with the schema attached (llama-cpp-python's server then enforces it with a
+grammar, so even a small model returns the right shape), then to plain JSON mode. Either way
+the schema is also in the prompt.
 
 Token savings:
 * Output that fails validation is repaired with a small call that carries only the broken
@@ -210,9 +212,7 @@ class OpenAICompatibleLLM:
                 if light and self.reasoning_hints and (any(w in message for w in _REASONING_WORDS) or self.mode != "json_schema"):
                     self._drop_reasoning_hint()
                     continue
-                if self.mode == "json_schema" and self.settings.structured_output == "auto":
-                    logger.info("server rejected json_schema output; switching to json_object mode")
-                    self.mode = "json_object"
+                if self._step_down(exc):
                     continue
                 if light and self.reasoning_hints:
                     self._drop_reasoning_hint()
@@ -222,16 +222,19 @@ class OpenAICompatibleLLM:
                 # Not every server says 400 for an output format it does not know: llama-cpp-python's
                 # answers 500 ("Input should be 'text' or 'json_object'"), others 422.
                 last_error = exc
-                if (
-                    self.mode == "json_schema"
-                    and self.settings.structured_output == "auto"
-                    and ("response_format" in str(exc) or "json_schema" in str(exc))
-                ):
-                    logger.info("server rejected json_schema output (%s); switching to json_object mode", exc.status_code)
-                    self.mode = "json_object"
+                if ("response_format" in str(exc) or "schema" in str(exc)) and self._step_down(exc):
                     continue
                 raise
         raise RuntimeError(f"model did not return a valid {schema.__name__}: {last_error}")
+
+    def _step_down(self, exc: Exception) -> bool:
+        """Use the next simpler output format after the server refused this one (auto only)."""
+        modes = ["json_schema", "json_object_schema", "json_object"]
+        if self.settings.structured_output != "auto" or self.mode == modes[-1]:
+            return False
+        self.mode = modes[modes.index(self.mode) + 1]
+        logger.info("server refused the output format (%s); switching to %s", exc, self.mode)
+        return True
 
     async def _complete(
         self, ctx: RunContext, system: str, user: str, schema: type[BaseModel], max_tokens: int, light: bool = False
@@ -245,6 +248,8 @@ class OpenAICompatibleLLM:
             system_prompt = system
         else:
             response_format = {"type": "json_object"}
+            if self.mode == "json_object_schema":
+                response_format["schema"] = schema_json  # llama-cpp-python turns this into a grammar
             system_prompt = (
                 f"{system}\n\nReply with one JSON object that matches this JSON Schema:\n{json.dumps(schema_json)}"
             )
