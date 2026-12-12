@@ -279,7 +279,9 @@ class RunStats(BaseModel):
     claims_verified: int = 0
     claims_quote_not_found: int = 0
     claims_unsupported: int = 0
-    claims_merged: int = Field(default=0, description="Repeated facts merged into an earlier one as extra sources")
+    claims_merged: int = Field(
+        default=0, description="Verified claims that repeat a registered fact (same quote, or same fact) and were merged into it"
+    )
     review_rounds: int = 0
     statements_checked: int = Field(default=0, description="Answer statements checked against their cited quotes")
     statements_removed: int = Field(default=0, description="Answer statements removed: not supported by their quotes")

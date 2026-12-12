@@ -132,8 +132,11 @@ class RunContext:
         attached to the existing claim instead. One fact with several sources keeps the
         prompts for the reviewer and the writer short, and shows the reader how many sites agree.
         """
+        # Every repeat is counted as merged: it was verified, so the eval's verified ratio must
+        # not read it as lost (two claims from one quote once showed as 1 of 2 verified).
         for existing in self.claims.values():
             if existing.url == claim.url and existing.quote == claim.quote:
+                self.stats.claims_merged += 1
                 return existing
         for existing in self.claims.values():
             if same_fact(existing.claim, claim.claim):
@@ -144,7 +147,7 @@ class RunContext:
                             page=claim.page, line=claim.line,
                         )
                     )
-                    self.stats.claims_merged += 1
+                self.stats.claims_merged += 1
                 return existing
         claim.id = f"C{len(self.claims) + 1}"
         self.claims[claim.id] = claim
