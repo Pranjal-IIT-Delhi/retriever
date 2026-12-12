@@ -138,6 +138,16 @@ class Settings(BaseSettings):
     local_min_match: float = Field(
         default=0.5, ge=0, le=1, description="Share of a query's words a file must contain to be read"
     )
+    embedding_model: str = Field(
+        default="minishlab/potion-base-8M",
+        description="Model2Vec model for finding files and passages by meaning (synonyms, rewording); "
+        "downloads once, about 30 MB. Empty: keywords only",
+    )
+    local_min_similarity: float = Field(
+        default=0.35, ge=0, le=1,
+        description="How close in meaning (cosine, 0-1) a passage must be to the query for its file to be read "
+        "when it does not contain enough of the query's words",
+    )
 
     # --- Fetching pages ---
     pages_per_subquestion: int = Field(default=5, ge=1, le=20)

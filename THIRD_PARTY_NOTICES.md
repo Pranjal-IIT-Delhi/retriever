@@ -89,5 +89,8 @@ licence at http://www.apache.org/licenses/LICENSE-2.0. The project ships no NOTI
 | [textstat](https://github.com/textstat/textstat) | MIT | `pip install "retriever[evals]"`: readability scores in evals |
 
 Core dependencies (trafilatura, pypdfium2, bm25s, PyStemmer, rapidfuzz, ddgs, httpx,
-openai, pydantic, rich) are installed from PyPI under their own permissive licences.
+openai, pydantic, rich, simpleeval, pint, model2vec, numpy) are installed from PyPI under their own permissive licences.
+The search model [minishlab/potion-base-8M](https://huggingface.co/minishlab/potion-base-8M)
+(MIT) is downloaded from Hugging Face on first use, not shipped.
+
 PyMuPDF / pymupdf4llm are deliberately not used because they are AGPL-licensed.

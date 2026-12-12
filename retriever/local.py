@@ -8,6 +8,11 @@ from a file is checked against that file's text, and its citation names the file
 The index is one SQLite file with a full-text (FTS5) table, both in Python's standard library.
 Only files whose size or modification time changed are read again; unchanged content (same
 hash) is not re-indexed.
+
+Search is hybrid: keywords (FTS5, BM25) find exact names and codes, and passage vectors from a
+small static model (retriever/semantic.py) find files that say the same thing in other words.
+The two rankings are fused with reciprocal rank fusion. Without the model, search uses keywords
+only.
 """
 
 from __future__ import annotations
@@ -27,13 +32,17 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import url2pathname
 
+import numpy as np
+
 from .config import Settings, config_dir
 from .context import RunContext
 from .models import Document, SearchHit
+from .semantic import RRF_K, Embedder, chunks, load_embedder
 
 logger = logging.getLogger("retriever.local")
 
@@ -206,8 +215,43 @@ class LocalIndex:
             );
             -- without it, a search compares every match with every file (minutes for big folders)
             CREATE INDEX IF NOT EXISTS files_doc_id ON files(doc_id);
+            -- passage vectors for search by meaning (float32, unit length)
+            CREATE TABLE IF NOT EXISTS chunks (doc_id INTEGER, start INTEGER, vec BLOB);
+            CREATE INDEX IF NOT EXISTS chunks_doc ON chunks(doc_id);
+            CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
             """
         )
+        self._vectors: tuple | None = None  # (doc_ids, starts, matrix), loaded on the first search
+
+    @cached_property
+    def embedder(self) -> Embedder | None:
+        """The model, loaded on first use (never while holding the lock)."""
+        embedder = load_embedder(self.settings.embedding_model)
+        if embedder:
+            self._use_model(embedder.name)
+        return embedder
+
+    def _use_model(self, name: str) -> None:
+        """Vectors from another model cannot be compared: drop them (update() makes new ones)."""
+        with self._lock, self.db:
+            row = self.db.execute("SELECT value FROM meta WHERE key = 'embedding_model'").fetchone()
+            if row and row[0] == name:
+                return
+            self.db.execute("DELETE FROM chunks")
+            self.db.execute("INSERT OR REPLACE INTO meta VALUES ('embedding_model', ?)", (name,))
+            self._vectors = None
+
+    def _embed(self, title: str, text: str) -> list[tuple[int, bytes]]:
+        """(start, vector) for each passage; a file with no text gets one vector for its title."""
+        if not self.embedder:
+            return []
+        parts = chunks(text) or [(0, "")]
+        vectors = self.embedder.encode([f"{title}\n{part}" for _, part in parts])
+        return [(start, vec.tobytes()) for (start, _), vec in zip(parts, vectors, strict=True)]
+
+    def _store_vectors(self, doc_id: int, vectors: list[tuple[int, bytes]]) -> None:
+        self.db.executemany("INSERT INTO chunks VALUES (?, ?, ?)", [(doc_id, start, vec) for start, vec in vectors])
+        self._vectors = None
 
     def close(self) -> None:
         self.db.close()
@@ -244,7 +288,25 @@ class LocalIndex:
                 if key not in seen:
                     self._delete(key)
                     report.removed += 1
+        self._embed_missing()
         return report
+
+    def _embed_missing(self) -> None:
+        """Vectors for files indexed before search by meaning existed, or under another model."""
+        if not self.embedder:
+            return
+        with self._lock:
+            missing = self.db.execute(
+                "SELECT doc_id FROM files WHERE doc_id NOT IN (SELECT DISTINCT doc_id FROM chunks)"
+            ).fetchall()
+        for (doc_id,) in missing:
+            with self._lock:
+                row = self.db.execute("SELECT title, text FROM docs WHERE rowid = ?", (doc_id,)).fetchone()
+            if not row:
+                continue
+            vectors = self._embed(*row)
+            with self._lock, self.db:
+                self._store_vectors(doc_id, vectors)
 
     def _update_file(self, path: Path, folder: str) -> str | None:
         stat = path.stat()
@@ -260,10 +322,12 @@ class LocalIndex:
                 self.db.execute("UPDATE files SET mtime = ?, size = ? WHERE path = ?", (stat.st_mtime, stat.st_size, key))
             return None
         content = read_file(path, data, self.settings.local_max_pdf_pages)
+        vectors = self._embed(content.title, content.text)  # outside the lock: searches go on meanwhile
         with self._lock, self.db:
             if row:
                 self._delete_locked(key)
             cursor = self.db.execute("INSERT INTO docs (title, text) VALUES (?, ?)", (content.title, content.text))
+            self._store_vectors(cursor.lastrowid, vectors)
             self.db.execute(
                 "INSERT INTO files VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (key, folder, stat.st_mtime, stat.st_size, digest, content.kind, json.dumps(content.page_offsets),
@@ -279,7 +343,9 @@ class LocalIndex:
         row = self.db.execute("SELECT doc_id FROM files WHERE path = ?", (key,)).fetchone()
         if row:
             self.db.execute("DELETE FROM docs WHERE rowid = ?", (row[0],))
+            self.db.execute("DELETE FROM chunks WHERE doc_id = ?", (row[0],))
             self.db.execute("DELETE FROM files WHERE path = ?", (key,))
+            self._vectors = None
 
     def forget_folder(self, folder: str) -> int:
         folder = normalize_folder(folder)
@@ -296,34 +362,95 @@ class LocalIndex:
     # --- reading ------------------------------------------------------------
 
     def search(self, query: str, folders: list[str], limit: int) -> list[SearchHit]:
-        """Files matching the query, best first. A file must contain at least half of the query's
-        words (`local_min_match`): matching one common word is not a reason to read it."""
+        """Files for the query, best first.
+
+        A file qualifies when it contains at least half of the query's words (`local_min_match`)
+        or, with the model, when one of its passages is close in meaning to the query
+        (`local_min_similarity`): matching one common word is not a reason to read it. Qualifying
+        files are ranked by reciprocal rank fusion of the keyword and meaning rankings.
+        """
         terms = query_terms(query)
-        if not terms or not folders:
+        if not folders or not (terms or self.embedder):
             return []
         folders = [normalize_folder(f) for f in folders]
-        inside = " OR ".join(["f.path LIKE ? ESCAPE '\\'"] * len(folders))
+        inside = " OR ".join(["path LIKE ? ESCAPE '\\'"] * len(folders))
         patterns = [_like_prefix(f.rstrip(os.sep) + os.sep) for f in folders]
-        sql = (
-            "SELECT f.path, d.title, d.text, snippet(docs, 1, '', '', ' ... ', 20) FROM docs d "
-            f"JOIN files f ON f.doc_id = d.rowid WHERE docs MATCH ? AND ({inside}) "
-            "ORDER BY bm25(docs, 2.0, 1.0) LIMIT ?"
-        )
-        with self._lock:
-            try:
-                rows = self.db.execute(sql, (fts_query(terms), *patterns, limit * 4)).fetchall()
-            except sqlite3.OperationalError as exc:
-                logger.info("local search failed for %r: %s", query, exc)
-                return []
+
+        keyword_rank: dict[int, int] = {}
+        snippets: dict[int, str] = {}
+        coverages: dict[int, float] = {}
+        qualifies: set[int] = set()
+        if terms:
+            sql = (
+                "SELECT f.doc_id, d.title, d.text, snippet(docs, 1, '', '', ' ... ', 20) FROM docs d "
+                f"JOIN files f ON f.doc_id = d.rowid WHERE docs MATCH ? AND ({inside.replace('path', 'f.path')}) "
+                "ORDER BY bm25(docs, 2.0, 1.0) LIMIT ?"
+            )
+            with self._lock:
+                try:
+                    rows = self.db.execute(sql, (fts_query(terms), *patterns, limit * 10)).fetchall()
+                except sqlite3.OperationalError as exc:
+                    logger.info("local search failed for %r: %s", query, exc)
+                    rows = []
+            for rank, (doc_id, title, text, snippet) in enumerate(rows):
+                keyword_rank[doc_id] = rank
+                snippets[doc_id] = " ".join(snippet.split())
+                coverages[doc_id] = coverage(terms, f"{title} {text}")
+                if coverages[doc_id] >= self.settings.local_min_match:
+                    qualifies.add(doc_id)
+
+        meaning_rank: dict[int, int] = {}
+        passages: dict[int, int] = {}  # doc_id -> start of its closest passage
+        if self.embedder:
+            with self._lock:
+                allowed = [d for (d,) in self.db.execute(f"SELECT doc_id FROM files WHERE {inside}", patterns)]
+            for rank, (doc_id, start, similarity) in enumerate(self._closest(query, allowed, limit * 10)):
+                meaning_rank[doc_id] = rank
+                passages[doc_id] = start
+                if similarity >= self.settings.local_min_similarity:
+                    qualifies.add(doc_id)
+
+        def fused(doc_id: int) -> tuple[float, float]:
+            score = sum(1 / (RRF_K + ranks[doc_id]) for ranks in (keyword_rank, meaning_rank) if doc_id in ranks)
+            return score, coverages.get(doc_id, 0.0)  # a tie goes to the file with more of the query's words
+
+        best = sorted(qualifies, key=fused, reverse=True)[:limit]
         hits = []
-        for path, title, text, snippet in rows:
-            if coverage(terms, f"{title} {text}") < self.settings.local_min_match:
-                continue
+        for doc_id in best:
+            with self._lock:
+                path, title, text = self.db.execute(
+                    "SELECT f.path, d.title, d.text FROM files f JOIN docs d ON d.rowid = f.doc_id WHERE f.doc_id = ?",
+                    (doc_id,),
+                ).fetchone()
+            snippet = snippets.get(doc_id) or _excerpt(text, passages.get(doc_id, 0))
             label = self._label(path, folders, title)
-            hits.append(SearchHit(url=file_url(path), title=label, snippet=" ".join(snippet.split()), provider="local"))
-            if len(hits) >= limit:
-                break
+            hits.append(SearchHit(url=file_url(path), title=label, snippet=snippet, provider="local"))
         return hits
+
+    def _closest(self, query: str, allowed: list[int], n: int) -> list[tuple[int, int, float]]:
+        """(doc_id, passage start, cosine similarity) of the files with the passages closest to the query."""
+        with self._lock:
+            if self._vectors is None:
+                rows = self.db.execute("SELECT doc_id, start, vec FROM chunks").fetchall()
+                dim = len(rows[0][2]) // 4 if rows else 0
+                self._vectors = (
+                    np.array([r[0] for r in rows], dtype=np.int64),
+                    np.array([r[1] for r in rows], dtype=np.int64),
+                    np.frombuffer(b"".join(r[2] for r in rows), dtype=np.float32).reshape(len(rows), dim),
+                )
+            doc_ids, starts, matrix = self._vectors
+        if not len(doc_ids):
+            return []
+        similarities = matrix @ self.embedder.encode([query])[0]
+        similarities[~np.isin(doc_ids, allowed)] = -1
+        out, seen = [], set()
+        for i in np.argsort(-similarities):
+            if similarities[i] < 0 or len(out) >= n:
+                break
+            if doc_ids[i] not in seen:
+                seen.add(doc_ids[i])
+                out.append((int(doc_ids[i]), int(starts[i]), float(similarities[i])))
+        return out
 
     @staticmethod
     def _label(path: str, folders: list[str], title: str) -> str:
@@ -361,6 +488,10 @@ _QUERY_STOPWORDS = frozenset(
         "did", "i", "my", "me", "we", "our", "you", "your",
     }
 )
+
+
+def _excerpt(text: str, start: int, chars: int = 300) -> str:
+    return " ".join(text[start : start + chars].split())
 
 
 def _like_prefix(text: str) -> str:

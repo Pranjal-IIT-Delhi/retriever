@@ -38,7 +38,11 @@ We will not beat Google on speed, index size or freshness, and we should not cla
    - If its text contradicts a verified fact, the verified fact wins and the disagreement is
      listed with the other contradictions.
 6. **Light install.** The base install stays near 150 MB. Anything heavy (browser, reranker,
-   MiniCheck, OCR, embeddings) is an optional extra.
+   MiniCheck, OCR, large embedding models) is an optional extra. Exception (2026-12-12): the
+   static embedding model for search by meaning (Model2Vec) is in the base install, because
+   keyword search missing synonyms gave wrong "not in your files" answers. Measured: 163 MB
+   before, 202 MB with it, plus a 30 MB model downloaded on first use. Without it, search
+   falls back to keywords; moving it to an extra is a one-line change.
 7. **Prove before claiming.** No README claim (for example "beats Google") without the eval
    numbers behind it.
 8. **Show the plan while it runs.** Every interface (web, CLI, any future app) shows the
@@ -221,7 +225,7 @@ and the checklist matches the run's saved stats.
 - `retriever add <folder>`, `retriever remove <folder>`, `retriever folders`.
 - Index on disk, updated when files change (by modification time and hash). Formats: PDF,
   DOCX, Markdown, text, HTML. OCR for scanned PDFs only as an extra.
-- Keyword search (BM25) by default; semantic search as an optional extra.
+- Hybrid search: keywords (BM25) and meaning (Model2Vec vectors), fused (done 2026-12-12).
 - Each sub-question searches local files first; the web fills gaps and cross-checks key claims.
 - Citations to files: file, page and line, with a viewer in `retriever web` that highlights the
   quote (browsers cannot highlight text in local files).
@@ -242,7 +246,7 @@ quote checks and answer checks stay the same:
 |---|---|---|
 | Read files | Built in: text, Markdown, HTML (trafilatura), PDF (pypdfium2), DOCX (standard library). Later, optional: Docling (IBM, MIT) or MarkItDown (Microsoft, MIT) for more formats | Output is a normal `Document` with page offsets |
 | Keyword search | SQLite FTS5 (in Python's standard library) for files, then the existing BM25 for passages | No new dependency; only changed files are read again |
-| Meaning search (optional extra) | sqlite-vec or LanceDB with a small embedding model such as model2vec | Keeps the base install light (decision 6) |
+| Meaning search | Model2Vec (`potion-base-8M`, 30 MB, no PyTorch) vectors stored in the same SQLite file, compared with numpy; fused with keywords by reciprocal rank fusion | sqlite-vec not needed yet: 20,000 files search in 0.08 s with numpy |
 | Scanned pages (optional extra) | OCR | Later |
 
 Check each part's current version, licence and install size before adding it.
@@ -309,6 +313,32 @@ Fixed after a review the same day (privacy.py):
   takes ~20 s the first time, and ~0.4 s to check for changes later. Existing index files get
   the new index when opened.
 
+Search by meaning (2026-12-12, `retriever/semantic.py`):
+
+- Why: keyword search needed half of a search's words in a file. A file that says "span" or
+  "Q3" for a question about "wingspan" or "the third quarter" was not read, and the answer
+  said "not in your files". Synonyms cannot be fixed with word lists; a model is needed.
+- How: each file is split into passages of about 600 characters (paragraphs merged), each
+  passage prefixed with the file's title gets a vector from Model2Vec `potion-base-8M` (a
+  static model: 30 MB, no PyTorch, thousands of passages a second on a CPU). Vectors live in
+  the index (`chunks` table) and are made again when a file changes or the model changes. A
+  search ranks files by keywords (FTS5, BM25) and by their closest passage (cosine), and fuses
+  the two rankings by reciprocal rank fusion (k = 60). A file is read when it has half of the
+  search's words (`local_min_match`) **or** a passage close in meaning
+  (`local_min_similarity`, 0.35). Exact codes ("ERR-4521") still match by keyword.
+- The same vectors rank passages inside pages and files, next to BM25, so a page found by
+  meaning does not lose its answering passage to keyword ranking.
+- Measured on the test folder: the right file is first for all 9 file and mixed questions
+  (closest passage 0.51-0.82); the 2 web-only questions get no file (0.18 and below). Measured
+  synonyms: "car cost" / "automobile was purchased" 0.53, "illness" / "influenza" 0.55,
+  unrelated text about 0. Not caught: "third quarter" for "Q3" (0.16), since a static model
+  knows words, not abbreviations. The floor of 0.35 comes from 5 files; on a real folder it
+  needs checking (a question naming the company scores 0.4-0.5 against every file about it).
+- Speed on 20,000 notes: first index 39 s (25 s keywords only), checking for changes 0.44 s,
+  first search 0.22 s (loads the vectors), then 0.08 s.
+- Found while testing: passage splitting dropped any piece under 8 words, including a file's
+  last line ("Total: 184,000 euros."). Short pieces now join a neighbouring passage.
+
 Still open in 2a: tried only on a fake model and small test folders; nothing measured on a
 real folder yet. The web page links to files with `file:` URLs, which browsers block from a
 `http://localhost` page; the viewer in 2b replaces them.
@@ -319,7 +349,7 @@ Slices:
 - **2b:** a viewer in `retriever web` that opens a local file at the quote and highlights it;
   web cross-checks of key local claims (short answer, numbers, dates).
 - **2c:** contradictions between local and web facts (decision 4).
-- **2d (optional extras):** more formats, meaning search, OCR.
+- **2d (optional extras):** more formats, OCR. (Meaning search moved into 2a, 2026-12-12.)
 
 ### Phase 3: Fallback model
 

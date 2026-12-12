@@ -23,6 +23,7 @@ from rapidfuzz import fuzz
 
 from .config import Settings
 from .models import Document, Passage
+from .semantic import fuse, load_embedder
 
 logger = logging.getLogger("retriever.evidence")
 
@@ -68,28 +69,37 @@ def _segments(text: str, max_words: int) -> list[tuple[int, int]]:
     return spans
 
 
+MIN_PASSAGE_WORDS = 8
+
+
 def split_passages(doc: Document, target_words: int) -> list[Passage]:
+    """Passages of about `target_words`. No text is dropped: a short piece (a heading, a one-line
+    fact such as "Total: 184,000 euros.") joins the next passage, or the previous one at the end."""
     passages: list[Passage] = []
     group: list[tuple[int, int]] = []
     words = 0
 
+    def passage(start: int, end: int) -> Passage:
+        raw = doc.text[start:end]
+        return Passage(url=doc.url, title=doc.title, text=raw.strip(), start=start + _lstrip_len(raw))
+
     def flush() -> None:
         nonlocal group, words
         if group:
-            start, end = group[0][0], group[-1][1]
-            body = doc.text[start:end].strip()
-            if len(body.split()) >= 8:
-                passages.append(Passage(url=doc.url, title=doc.title, text=body, start=start + _lstrip_len(doc.text[start:end])))
+            passages.append(passage(group[0][0], group[-1][1]))
         group, words = [], 0
 
     for span in _segments(doc.text, max_words=target_words * 2):
         n = len(doc.text[span[0] : span[1]].split())
-        if group and words + n > target_words * 1.5:
+        if group and words >= MIN_PASSAGE_WORDS and words + n > target_words * 1.5:
             flush()
         group.append(span)
         words += n
         if words >= target_words:
             flush()
+    if group and words < MIN_PASSAGE_WORDS and passages:  # a short end joins the passage before it
+        passages[-1] = passage(passages[-1].start, group[-1][1])
+        group = []
     flush()
     return passages
 
@@ -120,6 +130,31 @@ def bm25_rank(query: str, passages: list[Passage], k: int) -> list[Passage]:
         passage.score = float(score)
         ranked.append(passage)
     return ranked
+
+
+def meaning_rank(query: str, passages: list[Passage], k: int, embedder) -> list[Passage]:
+    """Passages closest in meaning to the query (cosine of static embeddings), best first."""
+    if not passages:
+        return []
+    vectors = embedder.encode([p.text for p in passages])
+    similarities = vectors @ embedder.encode([query])[0]
+    return [passages[int(i)] for i in similarities.argsort()[::-1][:k]]
+
+
+def hybrid_rank(query: str, passages: list[Passage], settings: Settings) -> list[Passage]:
+    """BM25 candidates, fused with candidates by meaning when the embedding model is available.
+
+    BM25 alone misses a passage that answers in other words ("span" for "wingspan")."""
+    k = settings.bm25_candidates
+    by_words = bm25_rank(query, passages, k)
+    embedder = load_embedder(settings.embedding_model)
+    if embedder is None or len(passages) <= 1:
+        return by_words
+    by_meaning = meaning_rank(query, passages, k, embedder)
+    copies = {passage_key(p): p for p in by_words}  # carry the BM25 score where there is one
+    keys = fuse([passage_key(p) for p in by_words], [passage_key(p) for p in by_meaning])  # up to 2k
+    originals = {passage_key(p): p for p in passages}
+    return [copies.get(key) or originals[key] for key in keys]
 
 
 @lru_cache(maxsize=1)
@@ -182,7 +217,7 @@ async def select_passages(
     passages = [p for doc in docs for p in split_passages(doc, settings.passage_words)]
     if exclude:
         passages = [p for p in passages if passage_key(p) not in exclude]
-    candidates = await asyncio.to_thread(bm25_rank, query, passages, settings.bm25_candidates)
+    candidates = await asyncio.to_thread(hybrid_rank, query, passages, settings)
     ranked = await rerank(query, candidates, settings)
     selected = diversify(ranked, settings.passages_per_subquestion, settings.max_passages_per_source)
     for i, p in enumerate(selected, 1):

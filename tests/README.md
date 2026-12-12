@@ -15,9 +15,9 @@ are listed at the end of every run.
 
 | Folder | What it checks | Needs |
 |---|---|---|
-| `unit/` | each module with fake models, search and pages, in one process | nothing (seconds) |
+| `unit/` | each module with fake models, search and pages, in one process; search by meaning with a fake model, plus the real one on the eval folder under `--slow` | nothing (seconds) |
 | `e2e/` | the real `retriever` command against fake model, search and web servers (`e2e/fake_services.py`): settings, retries, page reading, the answer check, folder commands, JSON output | nothing (~10 s) |
-| `perf/` | a big folder is indexed, refreshed and searched in time | `--slow` |
+| `perf/` | a big folder is indexed, refreshed and searched in time, with keywords only and with search by meaning | `--slow` (downloads the 30 MB search model once) |
 | `assumptions/` | the measured claims in ROADMAP.md (accuracy, tokens, calls, time, answer check cost, files-first routing), each its own test | eval results: `--live`, `--results FILE`, or the newest in `evals/results/` |
 
 ## Assumption checks

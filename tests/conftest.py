@@ -47,6 +47,7 @@ def settings() -> Settings:
         _env_file=None,
         support_check="off",
         answer_check="off",
+        embedding_model="",  # unit tests stay offline; tests/unit/test_semantic.py covers it
         rerank="off",
         reader_fallback="none",
         search_providers=["ddgs"],

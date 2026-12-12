@@ -75,6 +75,8 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | `local_max_pdf_pages` | 2000 | Pages read from each local PDF |
 | `file_privacy` | `off` | `off`: web searches go as the model wrote them, so a fact from your files can be looked up on the web (they may contain names or numbers from your files); `strict`: web searches never carry words the model saw in your files, unless you typed them (a search with too little left is not made) |
 | `local_min_match` | 0.5 | Share of a search's words a file must contain to be read, so a file matching one common word costs no model call |
+| `local_min_similarity` | 0.35 | Or: how close in meaning (cosine) one of its passages must be to the search. Tuned on the small test folder (right files 0.51 and up, web-only questions 0.18 and below); check it on your own folders |
+| `embedding_model` | `minishlab/potion-base-8M` | Model2Vec model used to find files and passages by meaning ("span" for "wingspan", "automobile" for "car"); downloads once (about 30 MB). Empty: keywords only, which is also what happens when it cannot be downloaded |
 
 ## Reading pages
 
@@ -95,7 +97,7 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | Setting | Default | What it does |
 |---|---|---|
 | `passage_words` | 120 | Words per passage |
-| `bm25_candidates` | 30 | Passages kept by keyword ranking before reranking |
+| `bm25_candidates` | 30 | Passages kept by keyword ranking, and as many by meaning, fused before reranking |
 | `max_passages_per_source` | 3 | So one site cannot fill the evidence |
 | `rerank` | `auto` | Use the cross-encoder if the `rerank` extra is installed; `off` to disable |
 | `rerank_model` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | |

@@ -38,7 +38,7 @@ question
   │             It asks you a clarifying question only if the request is ambiguous.
   ├─ Research   independent sub-questions run in parallel:
   │               search (all providers at once) → fetch pages (parallel)
-  │               → split into passages → BM25 → optional reranker → top 8 passages
+  │               → split into passages → BM25 + meaning (fused) → optional reranker → top 8
   │               → the model extracts claims + exact quotes → code verifies the quotes
   ├─ Review     the model reads the verified facts and decides: done, or which follow-ups to run
   ├─ Write      the model arranges verified facts into answer blocks (citing fact ids);
@@ -104,6 +104,7 @@ retriever --sources local "What did we decide about the budget?"   # never searc
 
 - **Formats:** PDF, Word (.docx), Markdown, text and HTML. Hidden folders and build folders (such as `node_modules`) are skipped.
 - **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer. If the files answer only part of it, the web search covers just the missing part.
+- **Found by meaning, not only by words:** a file that says "span" is found for a question about "wingspan". Search combines keywords (for exact names and codes) with a small local model (Model2Vec, about 30 MB, downloaded once from Hugging Face; it runs on your computer). Offline, or with `RETRIEVER_EMBEDDING_MODEL=""`, search uses keywords only.
 - **Same checks:** quotes from files are checked against the file, and citations name the file and its page (PDF) or line (text and Markdown).
 - **Kept up to date:** the index (one SQLite file next to the config file) re-reads only files that changed.
 - **Privacy:** with a model on your computer and `--sources local`, nothing leaves your machine. With a hosted model, excerpts of your files are sent to it, and retriever says so. In the default mode, web searches are written by the model after it has read parts of your files, so they can contain names or numbers from them; that is what lets a fact from your files be looked up on the web ("which country is the city we were founded in?", where only your files name the city). With `RETRIEVER_FILE_PRIVACY=strict`, every web search is stripped of words the model saw in your files (unless you typed them yourself), so file details never reach a search engine; a search with too little left is not made, and such questions get no web answer for that part.
@@ -179,9 +180,10 @@ retriever/
   llm.py        async OpenAI-compatible client with validated JSON output and repair
   search.py     parallel multi-provider search (free search with backoff, Brave, SearXNG, ...)
   fetch.py      page download; HTML via trafilatura, PDF via pypdfium2, optional headless browser
-  evidence.py   passage splitting, BM25, optional reranking, diversity
+  evidence.py   passage splitting, BM25 + meaning ranking, optional reranking, diversity
   verify.py     quote matching and optional support checking
-  local.py      your folders: file reading, the SQLite index, local search
+  local.py      your folders: file reading, the SQLite index, hybrid search
+  semantic.py   search by meaning: passage vectors from a small static model (Model2Vec)
   privacy.py    keeps words seen in your files out of web searches
   planner.py    scout search + model-made research plan
   executor.py   runs sub-questions in parallel; extract → verify
@@ -213,7 +215,7 @@ uv run pytest --all    # also a 20,000-file folder and the evals with your real 
 
 ## Credits
 
-retriever adapts ideas from [open_deep_research](https://github.com/langchain-ai/open_deep_research) (MIT), [GPT Researcher](https://github.com/assafelovic/gpt-researcher) (Apache-2.0) and [STORM](https://github.com/stanford-oval/storm) (MIT); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). It builds on [trafilatura](https://github.com/adbar/trafilatura), [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), [bm25s](https://github.com/xhluca/bm25s), [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) and [ddgs](https://github.com/deedy5/ddgs).
+retriever adapts ideas from [open_deep_research](https://github.com/langchain-ai/open_deep_research) (MIT), [GPT Researcher](https://github.com/assafelovic/gpt-researcher) (Apache-2.0) and [STORM](https://github.com/stanford-oval/storm) (MIT); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). It builds on [trafilatura](https://github.com/adbar/trafilatura), [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), [bm25s](https://github.com/xhluca/bm25s), [Model2Vec](https://github.com/MinishLab/model2vec), [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) and [ddgs](https://github.com/deedy5/ddgs).
 
 ## License
 
