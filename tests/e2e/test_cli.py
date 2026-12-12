@@ -57,6 +57,12 @@ def test_a_web_question_is_answered_with_a_checked_citation(fake, tmp_path):
     # the conversion was worked out by code, shown with how, and kept
     assert "About 1,083 feet. (calculated: 330 m = 1,083 ft)" in report["markdown"]
     assert report["stats"]["calculations"] == 1
+    # tokens are recorded per stage, and the stages add up to the run's totals
+    stages = report["stats"]["stages"]
+    assert {"plan", "extract", "write", "answer_check"} <= set(stages)
+    assert sum(st["calls"] for st in stages.values()) == report["stats"]["llm_calls"]
+    assert sum(st["prompt_tokens"] for st in stages.values()) == report["stats"]["prompt_tokens"]
+    assert all(0 < st["instruction_tokens"] <= st["prompt_tokens"] for st in stages.values())
     # the 429 was retried and the refused reasoning setting was replaced, without failing the run
     assert fake.refused[:2] == ["429", "reasoning_effort none"]
     assert fake.calls[:2] == ["Plan", "ClaimExtraction"] and "UnsupportedStatements" in fake.calls

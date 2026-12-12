@@ -39,11 +39,26 @@ from pydantic import BaseModel, ValidationError
 
 from .config import Settings
 from .context import RunContext
+from .models import StageTokens
 
 logger = logging.getLogger("retriever.llm")
 T = TypeVar("T", bound=BaseModel)
 
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+# The stage each structured reply belongs to, for the per-stage token counts (repairs included).
+STAGES = {
+    "Plan": "plan",
+    "QueryRewrite": "rewrite",
+    "ClaimExtraction": "extract",
+    "SentenceExtraction": "extract",
+    "SlotExtraction": "extract",
+    "SupportJudgement": "support_check",
+    "Review": "review",
+    "QuestionFrame": "classify",
+    "AnswerDraft": "write",
+    "UnsupportedStatements": "answer_check",
+}
+
 _REASONING_WORDS = ("reasoning", "chat_template", "enable_thinking", "think")
 MAX_REPAIR_CHARS = 12_000
 
@@ -293,9 +308,15 @@ class OpenAICompatibleLLM:
         content = choice.message.content or ""
         usage = response.usage
         ctx.stats.llm_calls += 1
+        stage = ctx.stats.stages.setdefault(STAGES.get(schema.__name__, schema.__name__), StageTokens())
+        stage.calls += 1
         if usage:
             ctx.stats.prompt_tokens += usage.prompt_tokens or 0
             ctx.stats.completion_tokens += usage.completion_tokens or 0
+            stage.prompt_tokens += usage.prompt_tokens or 0
+            stage.completion_tokens += usage.completion_tokens or 0
+            share = len(system_prompt) / max(1, len(system_prompt) + len(user))
+            stage.instruction_tokens += round((usage.prompt_tokens or 0) * share)
         self._log(schema.__name__, system_prompt, user, content, time.monotonic() - started)
         return content, getattr(choice, "finish_reason", None)
 

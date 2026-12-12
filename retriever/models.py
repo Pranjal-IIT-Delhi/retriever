@@ -268,7 +268,25 @@ class Finding(BaseModel):
     missing: str = Field(default="", description="What the sources read did not answer, as the model judged it")
 
 
+class StageTokens(BaseModel):
+    """Model use of one stage of a run (plan, extract, write, ...)."""
+
+    calls: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    instruction_tokens: int = Field(
+        default=0,
+        description="Estimated share of prompt_tokens that is the fixed system prompt (and the schema when it is "
+        "in the prompt), by character count: servers report only totals",
+    )
+
+    @property
+    def total(self) -> int:
+        return self.prompt_tokens + self.completion_tokens
+
+
 class RunStats(BaseModel):
+    stages: dict[str, StageTokens] = Field(default_factory=dict, description="Model use per stage")
     llm_calls: int = 0
     prompt_tokens: int = 0
     completion_tokens: int = 0
@@ -288,6 +306,8 @@ class RunStats(BaseModel):
     answer_check: str = Field(default="", description="Which answer checks ran, e.g. 'numbers and llm'")
     answer_check_tokens: int = Field(default=0, description="Tokens the answer check used (0 when no model was asked)")
     calculations: int = Field(default=0, description="Numbers in the answer worked out by code from cited numbers")
+    frame: str = Field(default="", description="Framework mode: the question's template type, or 'other' (planner)")
+    reader_calls: int = Field(default=0, description="Framework mode: passages sets read by the extractive reader")
     seconds: float = 0.0
 
 

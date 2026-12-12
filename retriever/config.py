@@ -96,6 +96,20 @@ class Settings(BaseSettings):
         default=300.0, ge=0, description="Longest total wait (seconds) on the provider's rate limits for one call"
     )
     structured_output: Literal["auto", "json_schema", "json_object"] = "auto"
+    mode: Literal["plan", "framework"] = Field(
+        default="plan",
+        description="plan: the model plans the research and extracts facts (the default); framework "
+        "(experimental): the question is matched to a fixed template whose slots code searches for and a small "
+        "reader fills, with the model only classifying and writing",
+    )
+    reader_model: str = Field(
+        default="onnx-community/tinyroberta-squad2-ONNX",
+        description="Framework mode: the extractive reader (SQuAD 2.0, ONNX) on Hugging Face. Empty: no reader",
+    )
+    reader_file: str = Field(default="onnx/model.onnx", description="The ONNX file in that repository")
+    reader_min_score: float = Field(
+        default=0.0, description="Framework mode: how far a span must score above the reader's 'no answer' to count"
+    )
     llm_reasoning: Literal["auto", "default"] = Field(
         default="auto",
         description="auto: ask the server to skip hidden reasoning on mechanical steps (extraction, checks); "

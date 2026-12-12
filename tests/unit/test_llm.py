@@ -7,7 +7,7 @@ import pytest
 from retriever import llm as llm_module
 from retriever.context import BudgetExceeded
 from retriever.llm import OpenAICompatibleLLM, RateLimited, extract_json, parse_duration
-from retriever.models import QueryRewrite
+from retriever.models import QueryRewrite, Review
 
 
 @pytest.fixture(autouse=True)
@@ -66,6 +66,18 @@ async def test_valid_reply_is_parsed_and_counted(ctx):
     assert out.search_queries == ["a", "b"]
     assert completions.requests[0]["response_format"]["type"] == "json_schema"
     assert ctx.stats.llm_calls == 1 and ctx.stats.prompt_tokens == 10
+
+
+@pytest.mark.asyncio
+async def test_tokens_are_recorded_per_stage_with_the_instruction_share(ctx):
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": "oops"}', '{"search_queries": ["fixed"]}', '{"done": true, "missing": ""}'])
+    await llm.structured(ctx, system="s" * 300, user="u" * 100, schema=QueryRewrite)  # a repair is the same stage
+    await llm.structured(ctx, system="s" * 100, user="u" * 300, schema=Review)
+    rewrite, review = ctx.stats.stages["rewrite"], ctx.stats.stages["review"]
+    assert (rewrite.calls, rewrite.prompt_tokens, rewrite.completion_tokens) == (2, 20, 10)
+    assert (review.calls, review.prompt_tokens, review.total) == (1, 10, 15)
+    assert review.instruction_tokens == round(10 * 100 / 400)  # the system prompt's share of the prompt
+    assert sum(st.calls for st in ctx.stats.stages.values()) == ctx.stats.llm_calls == 3
 
 
 @pytest.mark.asyncio

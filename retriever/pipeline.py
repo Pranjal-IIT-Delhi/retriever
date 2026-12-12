@@ -21,6 +21,7 @@ from .context import BudgetExceeded, EventHandler, RunContext
 from .endpoint import Endpoint, resolve_endpoint
 from .executor import Tools, WebTools, run_questions
 from .fetch import close_browser
+from .framework import classify, run_framework, slots_for
 from .grounding import check_answer
 from .llm import OpenAICompatibleLLM
 from .local import LocalTools, is_local_server
@@ -77,8 +78,10 @@ class ResearchPipeline:
                 ctx.emit("stage", f"Model: {self.endpoint.model} ({self.endpoint.source})")
             local = await self._prepare_local(ctx)
             try:
-                plan = await self._plan(ctx, local)
-                await self._research(ctx, plan, local)
+                plan = await self._framework(ctx, local) if self.settings.mode == "framework" else None
+                if plan is None:
+                    plan = await self._plan(ctx, local)
+                    await self._research(ctx, plan, local)
                 try:
                     draft = await write_answer(ctx, self.llm, plan)
                 except Exception as exc:  # still render what was verified
@@ -127,6 +130,25 @@ class ResearchPipeline:
                 "Use a model on this computer to keep them private.",
             )
         return self.local
+
+    async def _framework(self, ctx: RunContext, local: Tools | None) -> Plan | None:
+        """Framework mode: a template and slots instead of a plan; None sends the question to the planner."""
+        ctx.emit("stage", "Classifying the question")
+        try:
+            frame = await classify(ctx, self.llm)
+        except Exception as exc:
+            logger.warning("classifying failed (%s); planning instead", exc)
+            return None
+        slots = slots_for(frame)
+        ctx.stats.frame = frame.type if slots else "other"
+        if not slots:
+            ctx.emit("stage", "No template fits; planning instead")
+            return None
+        plan = await run_framework(ctx, self.llm, frame, slots, self.tools, local)
+        if plan is None:
+            ctx.stats.frame = f"{frame.type} (planner)"
+            ctx.emit("stage", "The template could not be filled; planning instead")
+        return plan
 
     async def _plan(self, ctx: RunContext, local: Tools | None = None) -> Plan:
         scout = []

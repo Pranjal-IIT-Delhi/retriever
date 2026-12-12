@@ -128,6 +128,13 @@ async def evaluate(item: dict, settings) -> dict:
         "reading_ease": reading_ease(visible),
         "tokens": s.prompt_tokens + s.completion_tokens,
         "llm_calls": s.llm_calls,
+        # per stage: tokens (prompt + completion), calls, and the estimated fixed instructions in the prompt
+        "stage_tokens": {name: st.total for name, st in s.stages.items()},
+        "stage_calls": {name: st.calls for name, st in s.stages.items()},
+        "stage_instruction_tokens": {name: st.instruction_tokens for name, st in s.stages.items()},
+        "mode": settings.mode,
+        "frame": s.frame,
+        "reader_calls": s.reader_calls,
         "seconds": round(time.monotonic() - started, 1),
         "answered": report.draft is not None,
     }
@@ -180,9 +187,17 @@ def rate(values: list) -> str:
     return f"{sum(values)}/{len(values)}" if values else "-"
 
 
+def stage_means(rows: list[dict], key: str = "stage_tokens") -> dict[str, float]:
+    """Average per stage over the questions (a stage a question did not use counts as 0)."""
+    with_stages = [r for r in rows if key in r]
+    names = sorted({name for r in with_stages for name in r[key]})
+    return {name: round(sum(r[key].get(name, 0) for r in with_stages) / len(with_stages)) for name in names}
+
+
 def summarize(rows: list[dict], settings) -> dict:
     return {
         "model": settings.llm_model,
+        "mode": settings.mode,
         "depth": settings.depth,
         "questions": len(rows),
         "errors": sum(1 for r in rows if "error" in r),
@@ -198,6 +213,8 @@ def summarize(rows: list[dict], settings) -> dict:
         "avg_tokens": mean([r.get("tokens") for r in rows]),
         "avg_answer_check_tokens": mean([r.get("answer_check_tokens") for r in rows]),
         "avg_llm_calls": mean([r.get("llm_calls") for r in rows]),
+        "avg_stage_tokens": stage_means(rows),
+        "avg_stage_instruction_tokens": stage_means(rows, "stage_instruction_tokens"),
         "avg_seconds": mean([r.get("seconds") for r in rows]),
         "eval_reader_tokens": sum(r.get("reader_tokens") or 0 for r in rows),
     }
@@ -221,6 +238,7 @@ async def main() -> None:
     parser.add_argument("--llm-concurrency", type=int, help="Model calls in flight at once (1 for small rate limits)")
     parser.add_argument("--resume", help="Continue an earlier results file")
     parser.add_argument("--folder", help="Search this folder before the web (for evals/folder_questions.jsonl)")
+    parser.add_argument("--mode", choices=["plan", "framework"], help="plan (default) or framework (experimental)")
     args = parser.parse_args()
 
     items = [json.loads(line) for line in Path(args.questions).read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -230,6 +248,8 @@ async def main() -> None:
         items = items[: args.limit]
 
     settings = load_settings(depth=args.depth, llm_concurrency=args.llm_concurrency)
+    if args.mode:
+        settings.mode = args.mode
     if args.folder:
         # A separate index, so the evals never touch the user's own.
         (HERE / "results").mkdir(exist_ok=True)
