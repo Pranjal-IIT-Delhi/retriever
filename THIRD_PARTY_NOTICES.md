@@ -86,10 +86,16 @@ licence at http://www.apache.org/licenses/LICENSE-2.0. The project ships no NOTI
 |---|---|---|
 | [MiniCheck](https://github.com/Liyan06/MiniCheck) | Apache-2.0 | `pip install "retriever[verify]"`: checks that a quote supports its claim |
 | [sentence-transformers](https://github.com/UKPLab/sentence-transformers) | Apache-2.0 | `pip install "retriever[rerank]"`: cross-encoder passage reranking |
+| [onnxruntime](https://github.com/microsoft/onnxruntime) | MIT | `pip install "retriever[framework]"`: runs the extractive reader |
 | [textstat](https://github.com/textstat/textstat) | MIT | `pip install "retriever[evals]"`: readability scores in evals |
 
 Core dependencies (trafilatura, pypdfium2, bm25s, PyStemmer, rapidfuzz, ddgs, httpx,
 openai, pydantic, rich, simpleeval, pint, model2vec, numpy) are installed from PyPI under their own permissive licences.
+The framework mode's reader, [deepset/roberta-base-squad2](https://huggingface.co/deepset/roberta-base-squad2)
+(CC-BY-4.0, by deepset), is downloaded on first use in the ONNX conversion
+[onnx-community/roberta-base-squad2-ONNX](https://huggingface.co/onnx-community/roberta-base-squad2-ONNX),
+not shipped. `evals/reader_squad.py` downloads the SQuAD 2.0 dev set (CC-BY-SA-4.0) to score readers.
+
 The search model [minishlab/potion-base-8M](https://huggingface.co/minishlab/potion-base-8M)
 (MIT) is downloaded from Hugging Face on first use, not shipped.
 

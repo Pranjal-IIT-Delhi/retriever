@@ -410,6 +410,90 @@ Phase 2 comes first: the fact store and its search are shared.
 A course folder as the source; explanations at a chosen level; quizzes whose answers each link
 to their source sentence.
 
+### Experiment: framework mode (2026-12-12, `RETRIEVER_MODE=framework`, default unchanged)
+
+Goal: the model only classifies and writes; code and small local models do the rest, so a
+simple question costs about 1.5-2.5k tokens with no loss in correctness.
+
+**Step 0, where the tokens go** (tokens per stage are now in RunStats and the eval results;
+"instructions" is the fixed system prompt and schema, estimated by character share). Plan mode,
+Qwen3-4B on CPU, the 5 file questions, average per question:
+
+| Stage | Tokens | Of which instructions |
+|---|---|---|
+| plan | 1,039 | 741 |
+| extract | 902 | 528 |
+| write | 2,088 | 1,905 |
+| answer check (4 of 5 questions) | 285 | 194 |
+| **total** | **4,314** | **about 3,370 (78%)** |
+
+Three quarters of a run is the same instructions and schemas sent again; the writer alone is
+half, because its prompt and the full answer schema (4,400 characters) describe every block
+(tables, steps, trade-offs, glossary) even for a one-number answer. With servers that fall back
+to JSON mode, the schema is also repeated in the prompt. A web question could not be measured
+(the web is blocked in the test environment).
+
+**Templates** (retriever/framework.py), from existing frameworks: Li and Roth's answer types
+(number, date, entity, description), Wikidata's item-property-value model with time and place
+qualifiers, 5W1H (when, why, how), HotpotQA's comparison and bridge questions, MECE for
+comparisons. Types: quantity, date, attribute, definition, comparison, cause, how-to, bridge,
+other. PICO was folded into comparison and cause (fewer types classify better).
+
+**Pipeline:** one classify call (small schema) → code builds slot questions and searches →
+files first, then the web → passages (BM25 + meaning) → an extractive reader fills slots with
+spans, quoted in their sentence → one extraction call for what it could not fill (and for
+definition, cause and how-to, which need sentences, not spans) → write → the same calculations
+and answer check. Fact templates (quantity, date, attribute, bridge) use a short answer schema.
+"Other", or a template missing its slots, goes to the planner.
+
+**Reader** (`evals/reader_squad.py`, 600 SQuAD 2.0 dev questions, about half unanswerable,
+4-core CPU): deberta-v3-base 86.8 F1 (736 MB, only a third-party export without a stated
+licence), roberta-base 84.0 (fp32 497 MB; fp16 248 MB gives the same answers), roberta-base
+int8 83.5 (125 MB), tinyroberta 82.2 (326 MB) / int8 82.7 (82 MB). Chosen: roberta-base fp16,
+the best under 400 MB without loss, run with onnxruntime (74 MB, no PyTorch), as the
+`framework` extra.
+
+**Comparison, same model (Qwen3-4B on CPU), same code, the 5 file questions** (the web is
+blocked here, so the 6 mixed and web folder questions and all 30 fact questions could not run;
+these numbers compare the two modes with each other only, not with gpt-oss-120b runs):
+
+| | plan | framework |
+|---|---|---|
+| correct | 5/5 | 4/5 |
+| sources ok | 5/5 | 5/5 |
+| verified ratio | 1.0 | 1.0 |
+| tokens per question | 4,314 | 1,728 (-60%) |
+| per stage | plan 1,039, extract 902, write 2,088, check 285 | classify 626, write 859, check 243 |
+| model calls | 3.8 | 2.8 |
+| seconds (CPU) | 152 | 54 |
+| statements removed by the check | 0 of 13 | 1 of 5 |
+
+The reader filled all 5 slots (no extraction call was needed). The miss: for "wingspan in
+feet", the writer and the calculation were right ("3.2 metres, which is 10.5 feet, calculated:
+3.2 m = 10.5 ft"), but the answer check (the same 4B model) judged the one statement unsupported
+and removed it, leaving no answer. Plan mode's answer survived the same check.
+
+**Classify alone on all 41 eval questions** (`evals/classify_questions.py`, no web needed):
+617 tokens per call, about 580 of them instructions. 40 got a template, 1 went to "other"
+(correctly: two questions in one). But the 4B model's slots were often lossy or wrong:
+qualifiers dropped ("bones in the adult human body" became "the number of bones"; "Lisbon",
+"at sea level, in Fahrenheit" lost), 6 superlative or attribute questions ("capital of
+Australia") classified as definitions, comparison attributes such as "why" or "main
+differences" that a span reader cannot answer, and all 3 bridge questions with a `first` slot
+that was not a question; "years between two dates" is not a bridge at all. The date template
+also builds broken questions from verb phrases ("When was the landed on the Moon of Apollo 11?").
+
+Conclusion so far: the token target is reachable (1.5-1.8k on file questions), but slot filling
+by a 4B model loses information that the free-form planner keeps, and on these 5 questions
+framework mode was one answer worse. Not tuned to the eval set. Open next steps, in order:
+1. Single-fact templates: give the reader the user's own question (it is a question-answering
+   model), and use slots only to build searches and choose the answer shape; this removes the
+   lossy rebuilding of questions.
+2. Run both modes on the web and mixed questions (needs a network that allows search and pages)
+   and with a stronger model; the classify step is the one most sensitive to model size.
+3. The answer check on reader-filled facts: decide whether a statement that restates a span
+   with a code calculation should still go to the model judge.
+
 ## Ideas for later
 
 - **A local answer checker (deferred 2026-12-11, may be needed later).** An optional extra that

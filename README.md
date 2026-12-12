@@ -130,8 +130,9 @@ Most people need none. The three that matter, as environment variables or via `r
 | `verify` extra | MiniCheck checks that each quote *supports* its claim, not just that it exists | `uv tool install "retriever[verify] @ git+https://github.com/Pranjal-IIT-Delhi/retriever"` |
 | `rerank` extra | A cross-encoder picks better passages | same, with `[rerank]` |
 | `browser` extra | Reads pages that only show text after running JavaScript | same, with `[browser]`, then `retriever setup` to fetch the headless browser |
+| `framework` extra (experimental) | `RETRIEVER_MODE=framework`: the model only classifies the question and writes; a small local reader (248 MB) fills the facts. Used 60% fewer tokens on the test folder's file questions but answered one of five worse; see ROADMAP | same, with `[framework]` |
 
-The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB. The base install stays small without them.
+The `framework` extra adds onnxruntime (about 74 MB, no PyTorch). The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB. The base install stays small without them.
 
 ### From Python
 

@@ -43,7 +43,11 @@ Budgets are limits, not decisions: the model still decides how many sub-question
 | `llm_concurrency` | 4 | Model calls in flight at once (raise it for vLLM; Ollama serves `OLLAMA_NUM_PARALLEL` at a time) |
 | `llm_timeout` | 180 | Seconds per model call |
 | `llm_rate_limit_wait` | 300 | When the provider rate-limits (HTTP 429), all calls to it wait as long as it asks; this is the most one call will wait in total before giving up (for example when a daily quota is used up) |
-| `structured_output` | `auto` | `json_schema`, `json_object`, or `auto` (try the schema, fall back if the server refuses it) |
+| `structured_output` | `auto` | `json_schema`, `json_object`, or `auto` (try the schema; if the server refuses it, JSON mode with the schema attached, which llama-cpp-python enforces with a grammar; then plain JSON mode) |
+| `mode` | `plan` | `plan`: the model plans, extracts and reviews. `framework` (experimental): one call classifies the question into a template (quantity, date, attribute, definition, comparison, cause, how-to, bridge), code searches for its slots, a small reader fills them, and one call writes; questions that fit no template are planned. See ROADMAP, "Experiment: framework mode" |
+| `reader_model` | `onnx-community/roberta-base-squad2-ONNX` | Framework mode: the extractive reader (SQuAD 2.0, ONNX); needs the `framework` extra; downloads once. Empty: the model extracts instead |
+| `reader_file` | `onnx/model_fp16.onnx` | The file in that repository (248 MB) |
+| `reader_min_score` | 0 | How far a span must score above the reader's "no answer" to fill a slot |
 | `llm_reasoning` | `auto` | `auto`: ask the server to skip hidden reasoning on mechanical steps (extraction, query rewriting, checks), which saves many tokens with "thinking" models. It tries `reasoning_effort: "none"` first, then `"low"` (gpt-oss accepts only low, medium or high), then nothing; each rejection happens once. `default`: never send reasoning settings |
 | `llm_log_file` | empty | Write every model call (prompt and reply) to this JSONL file |
 | `max_followups_per_round` | 3 | Follow-up questions the reviewer may add per round |
