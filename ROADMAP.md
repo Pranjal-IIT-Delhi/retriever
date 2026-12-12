@@ -502,7 +502,8 @@ ONNX fp16 (220 MB) through onnxruntime and the `tokenizers` library, with no PyT
 (retriever/hhem.py). Each statement is judged against the user's question, its cited quotes and
 the statement before it. Copies of a quote still skip the check; a calculated number is checked
 by code, and the result and its "(calculated: ...)" note are taken out before HHEM sees the
-statement. If the model or onnxruntime is missing, the answer is shown as not checked. There is
+statement; a sentence whose main clause is the calculation ("The wingspan is 10.5 feet") is
+checked by code alone. If the model or onnxruntime is missing, the answer is shown as not checked. There is
 no fallback to the language model.
 
 Measured on RAGTruth (wandb/RAGTruth-processed, MIT), question-answering part. A sentence is

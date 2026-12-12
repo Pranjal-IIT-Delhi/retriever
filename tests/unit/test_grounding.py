@@ -216,9 +216,9 @@ async def test_a_calculation_is_worked_out_by_code_and_kept_out_of_the_model(ctx
     draft = await check_answer(ctx, draft)
     assert draft.tldr.text == "It was founded 42 years after the first Moon landing. (calculated: 2011 − 1969 = 42)"
     assert draft.numbers[0].value == "42" and "(calculated: 2011 − 1969 = 42)" in draft.numbers[0].label
-    assert [hyp for _, hyp in model.pairs] == ["It was founded years after the first Moon landing."]
+    assert model.pairs == []  # both statements are the calculation itself: code checked them
     assert ctx.stats.calculations == 2 and ctx.stats.statements_removed == 0
-    assert ctx.stats.answer_check == "hhem on 1, 1 calculations checked by code"  # the numbers row is all calculation
+    assert ctx.stats.answer_check == "2 calculations checked by code"
 
 
 @pytest.mark.asyncio
@@ -248,8 +248,11 @@ async def test_the_wingspan_conversion_is_judged_without_the_converted_value(ctx
         ("It is 330 m tall, about {result} feet, and opened in 1889.", "It is 330 m tall, and opened in 1889."),
         ("The wingspan is 3.2 metres ({result} feet).", "The wingspan is 3.2 metres."),
         ("Its height is 330 m \u2014 roughly {result} ft \u2014 and it opened in 1889.", "Its height is 330 m, and it opened in 1889."),
-        ("It was founded {result} years after the first Moon landing.", "It was founded years after the first Moon landing."),
-        ("About {result} feet.", ""),  # nothing left but the calculation: code alone checks it
+        ("Founded in Bergen in 2011, {result} years after the Moon landing.", "Founded in Bergen in 2011."),
+        # the result is in the main clause: the sentence is the calculation, and code alone checks it
+        ("The wingspan of the Halvorsen Falcon kite is {result} feet.", ""),  # was judged as "... is feet."
+        ("It was founded {result} years after the first Moon landing.", ""),
+        ("About {result} feet.", ""),
         ("{result} years later.", ""),
     ],
 )

@@ -135,9 +135,10 @@ _CLOSERS = (",", ";", ")", ".", "\u2014", "\u2013", " - ")  # marks that end one
 def without_calculation(text: str) -> str:
     """The writer's sentence with each {result} taken out, for the meaning check: the number is
     checked by code. A result in a clause of its own (", which is {result} feet") goes with that
-    clause; otherwise only the result goes ("founded {result} years after" -> "founded years after").
-    Returns "" when fewer than three words are left: the statement is the calculation. Cuts on
-    punctuation only; nothing here judges meaning."""
+    clause and the rest is judged. A result in the main clause ("The wingspan is {result} feet.")
+    means the sentence is the calculation: "" is returned and code alone checks it. Taking out only
+    the value left "The wingspan is feet.", which HHEM rejected (local-wingspan-feet, 2026-12-12).
+    Cuts on punctuation only; nothing here judges meaning."""
     while PLACEHOLDER in text:
         at = text.index(PLACEHOLDER)
         before, after = text[:at], text[at + len(PLACEHOLDER) :]
@@ -152,7 +153,7 @@ def without_calculation(text: str) -> str:
                     rest = "," + rest[len(dash) :]
             text = before[:start].rstrip() + rest
         else:
-            text = before.rstrip() + " " + after.lstrip()
+            return ""
     text = re.sub(r"\s+", " ", text).strip()
     text = re.sub(r"\s+([.,;])", r"\1", text)
     return text if len(re.findall(r"[^\W_]+", text)) >= 3 else ""
