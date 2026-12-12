@@ -46,7 +46,7 @@ def settings() -> Settings:
     return Settings(
         _env_file=None,
         support_check="off",
-        answer_check="numbers",
+        answer_check="off",
         rerank="off",
         reader_fallback="none",
         search_providers=["ddgs"],

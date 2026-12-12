@@ -234,24 +234,8 @@ For each item, answer supported=true only if the excerpt itself states the claim
 A claim that adds numbers, dates, names or conclusions not present in the excerpt is NOT supported."""
 
 
-def _numbers_in_quote(ctx: RunContext, pairs: list[tuple[VerifiedClaim, str]]) -> list[tuple[VerifiedClaim, str]]:
-    """Free check, always on: every number in a claim must be in its quote (or the page title)."""
-    from .grounding import unsupported_numbers
-
-    kept = []
-    for claim, context in pairs:
-        extra = unsupported_numbers(claim.claim, [claim.quote, claim.title])
-        if extra:
-            logger.info("dropping claim %r: numbers %s are not in its quote", claim.claim, extra)
-            ctx.stats.claims_unsupported += 1
-        else:
-            kept.append((claim, context))
-    return kept
-
-
 async def check_support(ctx: RunContext, llm, pairs: list[tuple[VerifiedClaim, str]]) -> list[VerifiedClaim]:
     """Drop claims whose source does not support them. Returns the surviving claims."""
-    pairs = _numbers_in_quote(ctx, pairs)
     mode = ctx.settings.support_check
     if mode == "auto":
         mode = "minicheck" if minicheck_installed() else "off"

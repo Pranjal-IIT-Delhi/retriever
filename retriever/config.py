@@ -178,11 +178,11 @@ class Settings(BaseSettings):
     support_check: Literal["auto", "minicheck", "llm", "off"] = "auto"
     minicheck_model: str = "flan-t5-large"
     support_threshold: float = Field(default=0.5, ge=0, le=1)
-    answer_check: Literal["auto", "llm", "minicheck", "numbers", "off"] = Field(
+    answer_check: Literal["auto", "llm", "minicheck", "off"] = Field(
         default="auto",
-        description="Check each answer statement against its cited quotes. numbers: free check that every "
-        "number is in the quotes; llm / minicheck: also a free word check, then a model call or MiniCheck only "
-        "for statements that add words their quotes lack; auto: minicheck if installed, else llm",
+        description="Check each answer statement against its cited quotes: llm (one small model call) or "
+        "minicheck judges meaning; a word-for-word copy of a quote is not sent; auto: minicheck if installed, "
+        "else llm",
     )
 
     @model_validator(mode="after")

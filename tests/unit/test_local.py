@@ -8,9 +8,8 @@ import pytest
 
 from retriever import cli
 from retriever.config import load_settings
-from retriever.executor import uncovered_names
 from retriever.local import LocalIndex, LocalTools, coverage, docx_to_text, file_url, is_local_server, query_terms
-from retriever.models import SearchHit, VerifiedClaim
+from retriever.models import SearchHit
 from retriever.pipeline import NoFolders, ResearchPipeline
 from retriever.planner import format_scout
 from retriever.privacy import _COMMON, web_safe, words_of
@@ -306,15 +305,6 @@ def test_web_searches_keep_only_the_users_words_and_words_not_seen_in_files():
     assert web_safe("Halvorsen team", user, set()) == "Halvorsen team"  # nothing seen in files: unchanged
 
 
-def test_names_no_fact_mentions_are_found():
-    claim = VerifiedClaim(claim="The Zephyr budget is 42,000 euros.", quote="Zephyr budget was approved", url="file:///x")
-    assert uncovered_names("How does Zephyr's budget compare with Acme's in Q3?", [claim]) == ["Acme"]
-    assert uncovered_names("What is the Zephyr budget?", [claim]) == []
-    # command words, months, days and period labels are not names
-    assert uncovered_names("Summarize the Zephyr budget for August, H1 and FY2026 by Monday.", [claim]) == []
-    assert uncovered_names("Show the EU share of the Zephyr budget.", [claim]) == ["EU"]
-
-
 def test_the_planner_sees_which_results_are_files():
     text = format_scout([SearchHit(url="file:///a", title="plan.md", snippet="budget", provider="local"),
                          SearchHit(url="https://w", title="Web", snippet="average")])
@@ -369,16 +359,18 @@ async def test_files_that_answer_fully_keep_the_web_out(settings, index, folder)
 
 
 @pytest.mark.asyncio
-async def test_a_name_the_files_never_mention_sends_the_question_to_the_web(settings, index, folder):
-    def acme_plan(user):
+async def test_the_model_reading_the_files_decides_they_are_enough_not_a_name_rule(settings, index, folder):
+    """A file need not repeat every name in the question (local-wingspan, 2026-12-12: the Falcon
+    file never names the company, a name rule sent it to the web, which found another Falcon)."""
+    def company_plan(user):
         return {"understanding": "x", "language": "English", "clarification_question": "", "sub_questions": [
-            {"id": "S1", "question": "How does the Zephyr budget compare with Acme's budget?",
-             "search_queries": ["Zephyr budget Acme budget"]}]}
+            {"id": "S1", "question": "What budget did Halvorsen Kite Works approve for Zephyr?",
+             "search_queries": ["Zephyr budget approved"]}]}
 
-    web, pipeline = run_with(settings, index, folder, partial_extract(""), plan=acme_plan)
-    report = await pipeline.run("How does the Zephyr budget compare with Acme's?")
-    assert web.fetched == ["https://web.example/zephyr"]
-    assert len(report.claims) == 2
+    web, pipeline = run_with(settings, index, folder, partial_extract(""), plan=company_plan)
+    report = await pipeline.run("What budget did Halvorsen Kite Works approve for Zephyr?")
+    assert web.fetched == []
+    assert [c.url.split(":")[0] for c in report.claims] == ["file"]
 
 
 @pytest.mark.asyncio

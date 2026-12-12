@@ -143,26 +143,30 @@ What was done (`retriever/grounding.py`):
 - Every answer statement (direct answer, key points, numbers, table rows, steps, trade-offs,
   example, caveats, details, cited glossary entries) is checked against the **quotes** of the
   facts it cites, the same text the reader sees in the evidence list.
-- Numbers check, free and always on: every number must appear in the cited quotes or the
-  question. Rounded forms count (8,849 for 8,848.86), years must match exactly, fractions are
-  read ("23 1/2"), counts up to 10 are left to the model check.
-- Words check, free: a statement whose meaningful words all appear in its cited quotes (word
-  forms compared loosely, the question's names allowed) passes without a model. A synonym, a new
-  name, or a negation or comparison the quotes lack sends it on; so does a negation in the
-  quotes that the statement dropped. Echoing other question words is never a free pass.
-- Meaning check (`RETRIEVER_ANSWER_CHECK`), only for statements the words check could not
-  settle: one small light model call that returns only the failing ids (`llm`), or MiniCheck.
-  Default `auto`: MiniCheck if installed, else `llm`, at every depth.
+- **Revised 2026-12-12: code checks only what code can check exactly; a model judges meaning.**
+  The first version used free regex rules as judges (every number must appear in the quotes;
+  a statement whose words all appear in its quotes passes; a name missing from the facts sends
+  a question to the web). Real runs showed they made the agent a copy machine: a height in
+  metres whose quote gave feet was dropped, "42 years" (2011 - 1969) emptied a whole answer,
+  and the quote ratio fell from 0.951 to 0.831 on the same questions. Research agrees: support
+  is an entailment judgment (ALCE, MiniCheck), and derived numbers come from a calculation code
+  runs (PAL, Program of Thoughts). Now:
+  - a statement that copies one of its quotes word for word is not sent (it only skips a
+    check, never removes anything);
+  - every other statement goes to the meaning check (`RETRIEVER_ANSWER_CHECK`): one small light
+    model call that returns only the failing ids (`llm`), or MiniCheck. Rewording, combining
+    quotes and correct arithmetic or unit conversion count as supported. Default `auto`:
+    MiniCheck if installed, else `llm`;
+  - calculations: see Phase 1d.
 - What fails is removed; the stats line says how many statements were checked and removed. If
   the direct answer fails, the first statement that passed replaces it; if none passed, a fixed
   sentence says the facts give no direct answer (the model's uncited text is never shown).
-- The same free numbers check runs on extracted claims (a number in a claim must be in its
-  quote), whatever `RETRIEVER_SUPPORT_CHECK` says.
 - Glossary entries may cite facts; uncited ones are kept but marked "general definition, not
   from the sources".
 - One model call more is reserved for the end of the run (3 instead of 2).
 
-Tried on the 30 saved answers from the 2026-12-11 Groq run: the numbers check flags 6 of 198
+History of the removed rules, kept for the record. Tried on the 30 saved answers from the
+2026-12-11 Groq run: the numbers check flags 6 of 198
 statements. 5 are real additions from memory (wavelengths of blue and red light, 3,000-5,000
 battery cycles "not specified in the sources", a survey year, a computed range); 1 is a
 worked example ("6% -> 0.06"). Worked examples with numbers the sources do not give will be
@@ -257,10 +261,10 @@ Added the same day, to send only the missing part of a sub-question to the web (
   search query in the sub-question's words. If the files gave facts and `missing` is empty,
   the web is not used; if it is filled, the web is searched for that part only.
 - With `sources=local` the gap is only recorded (the reviewer sees it).
-- A free name check backs it up: if a name in the sub-question (a capitalised word or an
-  acronym, such as "Acme" or "EU") appears in no fact found in the files, the web is searched.
-  Command words ("Summarize"), months, days and period labels (Q3, H1, FY2026) are not names;
-  an acronym must appear as a whole word ("EU" is not found in "euros").
+- A free name check backed it up (a capitalised name in no fact found sent the question to the
+  web). **Removed 2026-12-12:** a file need not repeat every name in the question; it sent the
+  Falcon wingspan question to the web, which found a different Falcon kite. The model reading
+  the files decides (`missing`), as CRAG's evaluator does.
 - The planner sees which scout results are the user's files (`[your file]`) and is asked to
   split questions that mix file content with web knowledge.
 - The test folder: `evals/folder` (a made-up company, so its facts exist nowhere else) and
@@ -367,8 +371,7 @@ to their source sentence.
 ## Ideas for later
 
 - **A local answer checker (deferred 2026-12-11, may be needed later).** An optional extra that
-  sits between the free words check and the model call, so most questions spend 0 tokens on
-  checking: HHEM-2.1-Open (Vectara, about 110M parameters, Apache-2.0, under 1.5 s on a desktop
+  replaces the model call, so most questions spend 0 tokens on checking: HHEM-2.1-Open (Vectara, about 110M parameters, Apache-2.0, under 1.5 s on a desktop
   CPU), LettuceDetect (MIT, 149M or 395M; also marks which words are unsupported, which would
   allow highlighting instead of removing), or MiniCheck (already wired; 0.4B RoBERTa/DeBERTa,
   or 770M Flan-T5). All need PyTorch, so it must stay an optional extra. Compare them on the

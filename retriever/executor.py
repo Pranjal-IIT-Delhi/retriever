@@ -14,14 +14,12 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import re
 from typing import Protocol
 
 from rapidfuzz import fuzz
 
 from .context import BudgetExceeded, RunContext
 from .evidence import numbered_sentences, passage_key, select_passages
-from .grounding import _STOPWORDS, _wordset
 from .models import (
     ClaimExtraction,
     Document,
@@ -141,8 +139,7 @@ async def research_subquestion(
     claims = await _read_and_extract(ctx, llm, local, sq, queries, finding, follow_up, "files")
     if ctx.settings.sources == "local":
         return finding, claims
-    names = uncovered_names(sq.question, claims) if claims else []
-    if claims and not finding.missing and not names:
+    if claims and not finding.missing:  # the model reading the files judged them enough
         return finding, claims
 
     # Go to the web: for the whole sub-question if the files gave nothing, otherwise only for the
@@ -150,11 +147,9 @@ async def research_subquestion(
     # seen in the files (privacy.py); one with too little left is not made.
     if not claims:
         web_queries, why = ctx.web_queries(queries), "not answered by your files"
-    elif finding.missing:
+    else:
         web_queries = ctx.web_queries([finding.missing]) or ctx.web_queries(queries)
         why = f"your files do not say: {finding.missing}"
-    else:
-        web_queries, why = ctx.web_queries(queries), f"your files do not mention {', '.join(names)}"
     if not web_queries:
         ctx.emit("read", f"{sq.id}: {why}; no web search, as each one would carry words from your files")
         if not claims:
@@ -169,43 +164,6 @@ async def research_subquestion(
     if not claims:
         finding.status, finding.note = web.status, web.note
     return finding, claims + web_claims
-
-
-_NAME_RE = re.compile(r"\b(?:[A-Z][\w'’-]*[A-Za-z0-9]|[A-Z]{2,}\d*|[A-Z]\d+)")
-# Capitalised words that are not names: question and command words (a sentence's first word is
-# capitalised), months and days, and period labels (Q3, H1, FY2026) that files rarely spell out.
-_NOT_NAMES = _STOPWORDS | _wordset(
-    """
-    what when where which who whom whose why how is are was were do does did can could should would
-    will the a an in on for of and or compare list explain describe give find our my your their its it
-    this that these those i we if between versus vs please summarize summarise summary show tell name
-    state identify outline calculate estimate check define note see look show also then first last
-    next previous current latest total average all both each new old other
-    january february march april may june july august september october november december
-    jan feb mar apr jun jul aug sep sept oct nov dec
-    monday tuesday wednesday thursday friday saturday sunday today yesterday tomorrow
-    """
-)
-_PERIOD_RE = re.compile(r"(?:Q[1-4]|H[12]|FY\d{0,4})", re.IGNORECASE)
-
-
-def uncovered_names(question: str, claims: list[VerifiedClaim]) -> list[str]:
-    """Names in the question (capitalised words, acronyms) that no fact found mentions.
-
-    A free check: if the sub-question names something ("our budget versus Acme's") and none of
-    the facts from the files mention it, the files did not answer that part.
-    """
-    found = " ".join(f"{c.claim} {c.quote} {c.title}" for c in claims).lower()
-    out = []
-    for raw in _NAME_RE.findall(question):
-        name = re.sub(r"['’]s$", "", raw)
-        if name.lower() in _NOT_NAMES or _PERIOD_RE.fullmatch(name) or name in out:
-            continue
-        # an acronym must appear as a word ("EU" is not in "euros"); a name may have an ending
-        pattern = rf"\b{re.escape(name.lower())}" + (r"\b" if name.isupper() else "")
-        if not re.search(pattern, found):
-            out.append(name)
-    return out
 
 
 MAX_GAP_WORDS = 12
