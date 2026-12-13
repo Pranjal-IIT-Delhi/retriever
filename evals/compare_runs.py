@@ -1,4 +1,4 @@
-"""Compare two eval runs on the same questions, scored the same way (Phase 1's token test).
+"""Compare two eval runs on the same questions, scored the same way (Phase 2's token test, ROADMAP).
 
     uv run python evals/compare_runs.py BEFORE.json AFTER.json [--questions evals/questions.jsonl]
 
@@ -10,7 +10,7 @@ keep their own score.
 
 Prints one row per question and the totals: correct before and after, tokens, model calls,
 and the change in tokens over all questions and over the questions both runs answered
-correctly. Phase 1's bar: at least 30% fewer tokens with no loss in correctness.
+correctly. Phase 2's bar: at least 30% fewer tokens with no loss in correctness.
 """
 
 from __future__ import annotations

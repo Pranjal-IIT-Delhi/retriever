@@ -143,7 +143,7 @@ async def test_budget_is_enforced_and_reserve_kept_for_the_answer(ctx):
 
 @pytest.mark.asyncio
 async def test_token_budget_stops_research_and_keeps_a_share_for_the_answer(ctx):
-    """Phase 0: a token budget next to the call budget. Each fake call uses 15 tokens."""
+    """Phase 1: a token budget next to the call budget. Each fake call uses 15 tokens."""
     ctx.budget.max_tokens = 40  # research may use 75%: 30 tokens
     llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'] * 4)
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)

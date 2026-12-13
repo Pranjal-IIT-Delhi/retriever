@@ -1,6 +1,6 @@
 """Score MiniCheck on the RAGTruth sentences HHEM is measured on (evals/answer_check_ragtruth.py).
 
-This is how MiniCheck was measured before it was removed from the answer check (ROADMAP, "Answer
+This is how MiniCheck was measured before it was removed from the answer check (docs/history.md, "Answer
 check: HHEM", 2026-12-13). It needs the `verify` extra (MiniCheck and PyTorch) and NLTK's sentence
 data, which MiniCheck uses to split long sources:
 

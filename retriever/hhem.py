@@ -9,7 +9,7 @@ FLAN-T5-base tokenizer through the `tokenizers` library, so no PyTorch is needed
     hhem.score([("The Falcon kite has a wingspan of 3.2 metres.", "The Falcon's wingspan is 3.2 m.")])  # [0.9...]
 
 The score is the probability of "consistent", between 0 and 1. Measured on RAGTruth (2026-12-12,
-ROADMAP): with the question and the previous statement in the premise, HHEM at 0.5 matched the
+docs/history.md): with the question and the previous statement in the premise, HHEM at 0.5 matched the
 LLM answer check it replaced. The fp16 export agreed with the PyTorch model on 99.7% of verdicts.
 """
 

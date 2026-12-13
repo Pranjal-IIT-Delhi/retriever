@@ -25,7 +25,7 @@ def pytest_addoption(parser):
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "slow: performance checks; run with --slow")
-    config.addinivalue_line("markers", "assumption: a measured claim from ROADMAP.md, checked against eval results")
+    config.addinivalue_line("markers", "assumption: a measured claim from ROADMAP.md or docs/history.md, checked against eval results")
 
 
 def pytest_collection_modifyitems(config, items):

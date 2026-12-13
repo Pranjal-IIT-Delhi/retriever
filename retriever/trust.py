@@ -8,7 +8,7 @@ Models only propose here; code and lookups decide.
   that one IS in Wikidata) or the Wikipedia page behind the answer say what was assumed instead,
   and the answer starts with a fixed sentence saying so. Meaning models cannot do this check:
   HHEM and an NLI model both scored "Zorbium boils at 4409 °C" as supported by a zirconium quote
-  (0.95 and 0.99), because a made-up name means nothing to them (ROADMAP, 2026-12-13).
+  (0.95 and 0.99), because a made-up name means nothing to them (docs/history.md, 2026-12-13).
 * Assumption: the planner writes what the question takes for granted ("A human has walked on
   Mars."). It is researched first; HHEM judges it against each quote found, and it counts as
   confirmed only when enough independent sites support it. Otherwise the question is not

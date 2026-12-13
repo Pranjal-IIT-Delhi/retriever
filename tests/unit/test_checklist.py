@@ -1,4 +1,4 @@
-"""Phase 1c: the live plan checklist (decision 8), in the pipeline, the terminal and the web page."""
+"""Phase 4: the live plan checklist (decision 8), in the pipeline, the terminal and the web page."""
 
 from __future__ import annotations
 

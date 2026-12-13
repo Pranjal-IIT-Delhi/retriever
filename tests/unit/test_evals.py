@@ -111,7 +111,7 @@ def _summarize_module():
 
 
 def test_the_log_summary_adds_up_tokens_and_time_per_stage():
-    """Phase 0: a script that summarises the model-call log."""
+    """Phase 1: a script that summarises the model-call log."""
     module = _summarize_module()
     lines = [
         {"schema": "Plan", "stage": "plan", "seconds": 2.0, "prompt_tokens": 300, "completion_tokens": 50,
