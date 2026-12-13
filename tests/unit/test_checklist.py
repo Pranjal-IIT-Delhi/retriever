@@ -106,7 +106,7 @@ async def test_the_final_checklist_matches_the_findings_and_the_stats(settings):
         assert items[f.subquestion_id].searches == f.queries
     assert sum(i.facts for i in items.values()) == len(report.claims)
     assert [i.state for i in report.checklist[-2:]] == ["done", "done"]
-    assert report.checklist[-1].note == report.stats.answer_check
+    assert report.checklist[-1].note == "answer check off"  # the unit-test settings turn the check off
     # the run sent the checklist as it changed, and every state it passed through is a known one
     lists = [json.loads(m) for k, m in events if k == "checklist"]
     seen = {(i["id"], i["state"]) for items in lists for i in items}
@@ -241,3 +241,18 @@ def test_the_web_page_draws_the_checklist_and_folds_it_under_the_answer(settings
     answer = json.loads(next(data.removeprefix("data: ") for head, data in events if head == "event: answer"))
     assert [i["id"] for i in answer["checklist"]] == ["S1", "S2", "S3", "write", "check"]
     assert answer["checklist_summary"] == "3 of 3 research steps found verified facts"
+
+
+@pytest.mark.asyncio
+async def test_the_check_step_says_how_many_statements_were_checked_and_removed(settings, monkeypatch):
+    from retriever import pipeline
+
+    async def check(ctx, draft):
+        ctx.stats.answer_check, ctx.stats.statements_checked, ctx.stats.statements_removed = "hhem", 6, 2
+        return draft
+
+    monkeypatch.setattr(pipeline, "check_answer", check)
+    settings.answer_check = "hhem"
+    report = await ResearchPipeline(settings, llm=FakeLLM(handlers()), tools=FakeTools(RESULTS, PAGES)).run("Alpha vs Beta?")
+    assert report.checklist[-1].note == "6 statements checked, 2 removed"
+    assert (report.stats.statements_checked, report.stats.statements_removed) == (6, 2)

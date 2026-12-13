@@ -99,7 +99,15 @@ class ResearchPipeline:
                     before = ctx.stats.prompt_tokens + ctx.stats.completion_tokens
                     draft = await check_answer(ctx, draft)
                     ctx.stats.answer_check_tokens = ctx.stats.prompt_tokens + ctx.stats.completion_tokens - before
-                    ctx.checklist.update("check", state="done", note=ctx.stats.answer_check)
+                    s = ctx.stats
+                    if self.settings.answer_check == "off":
+                        note = "answer check off"
+                    elif s.answer_check.startswith("not checked"):
+                        note = "not checked: the checker is not available"
+                    else:
+                        note = (f"{s.statements_checked} statement{'s' * (s.statements_checked != 1)} checked, "
+                                f"{s.statements_removed} removed")
+                    ctx.checklist.update("check", state="done", note=note)
             finally:
                 ctx.checklist.close()
                 await close_browser(ctx)
