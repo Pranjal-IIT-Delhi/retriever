@@ -107,10 +107,6 @@ class SupportJudgement(ModelReply):
     items: list[SupportItem] = Field(default_factory=list)
 
 
-class UnsupportedStatements(ModelReply):
-    unsupported: list[int | str] = Field(default_factory=list, description="Numbers of the unsupported statements")
-
-
 class Review(ModelReply):
     done: bool = Field(description="True if the verified facts already answer the question well")
     missing: str = Field(description="What is still unknown, or empty if done")
@@ -124,15 +120,23 @@ SectionName = Literal[
 ]
 
 
+CALC_HELP = (
+    "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the "
+    "cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes"
+)
+
+
 class Cited(ModelReply):
     text: str
     claims: list[str] = Field(default_factory=list, description="Ids of the verified facts used, e.g. C1")
+    calc: str = Field(default="", description=CALC_HELP)
 
 
 class KeyPoint(ModelReply):
     term: str = Field(description="The 1-4 word idea this point is about (shown in bold)")
     text: str
     claims: list[str] = Field(default_factory=list)
+    calc: str = Field(default="", description=CALC_HELP)
 
 
 class NumberFact(ModelReply):
@@ -141,6 +145,7 @@ class NumberFact(ModelReply):
     unit: str = ""
     as_of: str = Field(default="", description="Date or period the figure applies to, if stated")
     claims: list[str] = Field(default_factory=list)
+    calc: str = Field(default="", description=CALC_HELP)
 
 
 class TableRow(ModelReply):
@@ -165,6 +170,15 @@ class Term(ModelReply):
     claims: list[str] = Field(
         default_factory=list, description="Ids of facts that define the term; empty if the definition is general knowledge"
     )
+
+
+class ShortAnswer(ModelReply):
+    """The answer to a fact question (framework mode): the shape is known, so the schema is small."""
+
+    title: str = Field(description="Short title")
+    tldr: Cited = Field(description="The direct answer in at most 25 words")
+    key_points: list[KeyPoint] = Field(default_factory=list, description="Up to 3 other facts that help")
+    caveats: list[Cited] = Field(default_factory=list, description="Only if sources disagree or the answer is partial")
 
 
 class AnswerDraft(ModelReply):
@@ -259,7 +273,25 @@ class Finding(BaseModel):
     missing: str = Field(default="", description="What the sources read did not answer, as the model judged it")
 
 
+class StageTokens(BaseModel):
+    """Model use of one stage of a run (plan, extract, write, ...)."""
+
+    calls: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    instruction_tokens: int = Field(
+        default=0,
+        description="Estimated share of prompt_tokens that is the fixed system prompt (and the schema when it is "
+        "in the prompt), by character count: servers report only totals",
+    )
+
+    @property
+    def total(self) -> int:
+        return self.prompt_tokens + self.completion_tokens
+
+
 class RunStats(BaseModel):
+    stages: dict[str, StageTokens] = Field(default_factory=dict, description="Model use per stage")
     llm_calls: int = 0
     prompt_tokens: int = 0
     completion_tokens: int = 0
@@ -270,11 +302,18 @@ class RunStats(BaseModel):
     claims_verified: int = 0
     claims_quote_not_found: int = 0
     claims_unsupported: int = 0
-    claims_merged: int = Field(default=0, description="Repeated facts merged into an earlier one as extra sources")
+    claims_merged: int = Field(
+        default=0, description="Verified claims that repeat a registered fact (same quote, or same fact) and were merged into it"
+    )
     review_rounds: int = 0
     statements_checked: int = Field(default=0, description="Answer statements checked against their cited quotes")
     statements_removed: int = Field(default=0, description="Answer statements removed: not supported by their quotes")
-    answer_check: str = Field(default="", description="Which answer checks ran, e.g. 'numbers and llm'")
+    answer_check: str = Field(default="", description="Which answer checks ran, e.g. 'hhem on 3, 1 copied from quotes'")
+    answer_check_seconds: float = Field(default=0.0, description="Time the answer check took")
+    answer_check_tokens: int = Field(default=0, description="Tokens the answer check used (0 when no model was asked)")
+    calculations: int = Field(default=0, description="Numbers in the answer worked out by code from cited numbers")
+    frame: str = Field(default="", description="Framework mode: the question's template type, or 'other' (planner)")
+    reader_calls: int = Field(default=0, description="Framework mode: passages sets read by the extractive reader")
     seconds: float = 0.0
 
 

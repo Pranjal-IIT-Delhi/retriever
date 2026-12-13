@@ -21,11 +21,13 @@ from .context import BudgetExceeded, EventHandler, RunContext
 from .endpoint import Endpoint, resolve_endpoint
 from .executor import Tools, WebTools, run_questions
 from .fetch import close_browser
+from .framework import SHORT_ANSWER_TYPES, classify, run_framework, slots_for
 from .grounding import check_answer
 from .llm import OpenAICompatibleLLM
 from .local import LocalTools, is_local_server
 from .models import Plan, Report
 from .planner import make_plan
+from .privacy import words_of
 from .render import render_markdown
 from .reviewer import review
 from .writer import write_answer
@@ -76,17 +78,21 @@ class ResearchPipeline:
                 ctx.emit("stage", f"Model: {self.endpoint.model} ({self.endpoint.source})")
             local = await self._prepare_local(ctx)
             try:
-                plan = await self._plan(ctx, local)
-                await self._research(ctx, plan, local)
+                plan = await self._framework(ctx, local) if self.settings.mode == "framework" else None
+                if plan is None:
+                    plan = await self._plan(ctx, local)
+                    await self._research(ctx, plan, local)
                 try:
-                    draft = await write_answer(ctx, self.llm, plan)
+                    draft = await write_answer(ctx, self.llm, plan, short=ctx.stats.frame in SHORT_ANSWER_TYPES)
                 except Exception as exc:  # still render what was verified
                     logger.warning("writing failed: %s", exc)
                     ctx.emit("error", f"could not write the answer: {exc}")
                     draft = None
                 if draft is not None:
                     ctx.emit("stage", "Checking the answer against its sources")
-                    draft = await check_answer(ctx, self.llm, draft)
+                    before = ctx.stats.prompt_tokens + ctx.stats.completion_tokens
+                    draft = await check_answer(ctx, draft)
+                    ctx.stats.answer_check_tokens = ctx.stats.prompt_tokens + ctx.stats.completion_tokens - before
             finally:
                 await close_browser(ctx)
 
@@ -125,6 +131,25 @@ class ResearchPipeline:
             )
         return self.local
 
+    async def _framework(self, ctx: RunContext, local: Tools | None) -> Plan | None:
+        """Framework mode: a template and slots instead of a plan; None sends the question to the planner."""
+        ctx.emit("stage", "Classifying the question")
+        try:
+            frame = await classify(ctx, self.llm)
+        except Exception as exc:
+            logger.warning("classifying failed (%s); planning instead", exc)
+            return None
+        slots = slots_for(frame)
+        ctx.stats.frame = frame.type if slots else "other"
+        if not slots:
+            ctx.emit("stage", "No template fits; planning instead")
+            return None
+        plan = await run_framework(ctx, self.llm, frame, slots, self.tools, local)
+        if plan is None:
+            ctx.stats.frame = f"{frame.type} (planner)"
+            ctx.emit("stage", "The template could not be filled; planning instead")
+        return plan
+
     async def _plan(self, ctx: RunContext, local: Tools | None = None) -> Plan:
         scout = []
         if local is not None:
@@ -137,6 +162,7 @@ class ResearchPipeline:
         plan = await make_plan(ctx, self.llm, scout)
         if plan.clarification_question.strip() and self.ask_user:
             answer = (await self.ask_user(plan.clarification_question.strip())).strip()
+            ctx.user_words |= words_of(answer)  # the user's own words may go to the web
             if answer:
                 plan = await make_plan(ctx, self.llm, scout, clarification=answer)
         plan.clarification_question = ""

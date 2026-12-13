@@ -43,7 +43,11 @@ Budgets are limits, not decisions: the model still decides how many sub-question
 | `llm_concurrency` | 4 | Model calls in flight at once (raise it for vLLM; Ollama serves `OLLAMA_NUM_PARALLEL` at a time) |
 | `llm_timeout` | 180 | Seconds per model call |
 | `llm_rate_limit_wait` | 300 | When the provider rate-limits (HTTP 429), all calls to it wait as long as it asks; this is the most one call will wait in total before giving up (for example when a daily quota is used up) |
-| `structured_output` | `auto` | `json_schema`, `json_object`, or `auto` (try the schema, fall back if the server refuses it) |
+| `structured_output` | `auto` | `json_schema`, `json_object`, or `auto` (try the schema; if the server refuses it, JSON mode with the schema attached, which llama-cpp-python enforces with a grammar; then plain JSON mode) |
+| `mode` | `plan` | `plan`: the model plans, extracts and reviews. `framework` (experimental): one call classifies the question into a template (quantity, date, attribute, definition, comparison, cause, how-to, bridge), code searches for its slots, a small reader fills them, and one call writes; questions that fit no template are planned. See ROADMAP, "Experiment: framework mode" |
+| `reader_model` | `onnx-community/roberta-base-squad2-ONNX` | Framework mode: the extractive reader (SQuAD 2.0, ONNX); downloads once. Empty: the model extracts instead |
+| `reader_file` | `onnx/model_fp16.onnx` | The file in that repository (248 MB) |
+| `reader_min_score` | 0 | How far a span must score above the reader's "no answer" to fill a slot |
 | `llm_reasoning` | `auto` | `auto`: ask the server to skip hidden reasoning on mechanical steps (extraction, query rewriting, checks), which saves many tokens with "thinking" models. It tries `reasoning_effort: "none"` first, then `"low"` (gpt-oss accepts only low, medium or high), then nothing; each rejection happens once. `default`: never send reasoning settings |
 | `llm_log_file` | empty | Write every model call (prompt and reply) to this JSONL file |
 | `max_followups_per_round` | 3 | Follow-up questions the reviewer may add per round |
@@ -73,7 +77,10 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | `index_file` | next to the config file | Where the folder index (SQLite) is kept |
 | `max_file_mb` | 50 | Larger files are not indexed |
 | `local_max_pdf_pages` | 2000 | Pages read from each local PDF |
+| `file_privacy` | `off` | `off`: web searches go as the model wrote them, so a fact from your files can be looked up on the web (they may contain names or numbers from your files); `strict`: web searches never carry words the model saw in your files, unless you typed them (a search with too little left is not made) |
 | `local_min_match` | 0.5 | Share of a search's words a file must contain to be read, so a file matching one common word costs no model call |
+| `local_min_similarity` | 0.35 | Or: how close in meaning (cosine) one of its passages must be to the search. Tuned on the small test folder (right files 0.51 and up, web-only questions 0.18 and below); check it on your own folders |
+| `embedding_model` | `minishlab/potion-base-8M` | Model2Vec model used to find files and passages by meaning ("span" for "wingspan", "automobile" for "car"); downloads once (about 30 MB). Empty: keywords only, which is also what happens when it cannot be downloaded |
 
 ## Reading pages
 
@@ -94,7 +101,7 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | Setting | Default | What it does |
 |---|---|---|
 | `passage_words` | 120 | Words per passage |
-| `bm25_candidates` | 30 | Passages kept by keyword ranking before reranking |
+| `bm25_candidates` | 30 | Passages kept by keyword ranking, and as many by meaning, fused before reranking |
 | `max_passages_per_source` | 3 | So one site cannot fill the evidence |
 | `rerank` | `auto` | Use the cross-encoder if the `rerank` extra is installed; `off` to disable |
 | `rerank_model` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | |
@@ -102,6 +109,10 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | `quote_match_threshold` | 90 | How closely a quote must match the page (50-100) |
 | `min_quote_words` | 4 | Shorter quotes are rejected |
 | `support_check` | `auto` | Checks each extracted claim against its quote: `minicheck`, `llm`, `off`, or `auto` (MiniCheck if the `verify` extra is installed, else off). Whatever the setting, a claim with a number that is not in its quote is dropped |
-| `answer_check` | `auto` | Checks each statement of the written answer against the quotes it cites, and removes what they do not state. `numbers`: only the free check that every number is in the quotes. `llm` / `minicheck`: also a free word check; statements that add words their quotes lack (a synonym, a name, a negation or comparison) then go to one small model call that returns only the failing ids, or to MiniCheck. `off`. `auto`: MiniCheck if installed, else `llm` |
+| `answer_check` | `hhem` | Checks each statement of the written answer against the quotes it cites, and removes what they do not support, without a model call. `hhem`: HHEM-2.1-Open, a small local model (220 MB, ONNX), judges each statement against the user's question, its cited quotes and the statement before it. MiniCheck was measured for this and removed (see ROADMAP). A statement that copies a quote word for word skips the check; a calculated number is checked by code, and the result and its "(calculated: ...)" note are taken out before the model sees the statement (a sentence whose main clause is the calculation, such as "The wingspan is 10.5 feet", is checked by code alone; so is a number the writer typed out when it is exactly the number code computed). If the checker cannot run, the answer is shown as "not checked"; there is no fallback to the language model. `off` |
+| `hhem_model` | empty | Where HHEM-2.1-Open (ONNX) comes from: a Hugging Face repository, a local folder or a local `.onnx` file. Empty: the answer check cannot run and answers are shown as not checked. A hosted copy is not published yet; until then, point this at an export (see ROADMAP, "Answer check: HHEM") |
+| `hhem_file` | `hhem-2.1-open-fp16.onnx` | The ONNX file in that repository or folder |
+| `hhem_tokenizer` | `google/flan-t5-base` | The FLAN-T5-base tokenizer HHEM uses: a Hugging Face repository, a folder or a `tokenizer.json` |
+| `hhem_threshold` | `0.5` | A statement HHEM scores below this is removed. 0.5 is HHEM's own default; a threshold fitted on RAGTruth's training answers (0.65) removed more supported statements, so 0.5 stays |
 | `minicheck_model` | `flan-t5-large` | |
 | `support_threshold` | 0.5 | Minimum support score |

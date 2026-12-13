@@ -17,7 +17,7 @@ Most research agents cite a page and hope the page says what the model wrote. re
 1. **The model must quote.** For every fact it extracts, the model copies the exact words from the source.
 2. **The quote is checked.** Code finds that quote in the downloaded page (fuzzy match ≥ 90/100). No match, no claim.
 3. **Optionally, support is checked.** With the `verify` extra, [MiniCheck](https://github.com/Liyan06/MiniCheck) checks that the quote actually *supports* the claim, not just that it exists.
-4. **The answer is checked against its quotes.** Each sentence of the written answer is compared with the quotes it cites; one that adds a number, date or conclusion the quotes do not state is removed, and the answer says how many were removed.
+4. **The answer is checked against its quotes, without a model call.** A small local model, [HHEM-2.1-Open](https://huggingface.co/vectara/hallucination_evaluation_model), judges each sentence of the written answer against the question and the quotes it cites; one that adds a number, date or conclusion the quotes do not state is removed, and the answer says how many were removed. Sentences copied from a quote skip the check, and calculated numbers are checked by code. On RAGTruth it matched the language-model check it replaced (see ROADMAP). If it cannot run, the answer says "not checked".
 5. **Citations point at the quote.** Links use [text fragments](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments) (`#:~:text=`) so the browser highlights the sentence. PDF citations open the right page.
 
 It also answers in a format built for understanding:
@@ -38,10 +38,13 @@ question
   │             It asks you a clarifying question only if the request is ambiguous.
   ├─ Research   independent sub-questions run in parallel:
   │               search (all providers at once) → fetch pages (parallel)
-  │               → split into passages → BM25 → optional reranker → top 8 passages
+  │               → split into passages → BM25 + meaning (fused) → optional reranker → top 8
   │               → the model extracts claims + exact quotes → code verifies the quotes
   ├─ Review     the model reads the verified facts and decides: done, or which follow-ups to run
-  ├─ Write      the model arranges verified facts into answer blocks (citing fact ids)
+  ├─ Write      the model arranges verified facts into answer blocks (citing fact ids);
+  │             a number it must derive (a year gap, a unit conversion) it writes as a
+  │             calculation, which code works out and shows ("calculated: 2011 − 1969 = 42")
+  ├─ Check      the model judges whether each statement follows from the quotes it cites
   └─ Render     code drops anything uncited and renders Markdown with highlight links
 ```
 
@@ -100,10 +103,11 @@ retriever --sources local "What did we decide about the budget?"   # never searc
 ```
 
 - **Formats:** PDF, Word (.docx), Markdown, text and HTML. Hidden folders and build folders (such as `node_modules`) are skipped.
-- **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer. If the files answer only part of it, the web search covers just the missing part, and is written without names, numbers or other details from your files.
+- **Files first:** each part of the question is looked up in your files; the web is searched only for what they do not answer. If the files answer only part of it, the web search covers just the missing part.
+- **Found by meaning, not only by words:** a file that says "span" is found for a question about "wingspan". Search combines keywords (for exact names and codes) with a small local model (Model2Vec, about 30 MB, downloaded once from Hugging Face; it runs on your computer). Offline, or with `RETRIEVER_EMBEDDING_MODEL=""`, search uses keywords only.
 - **Same checks:** quotes from files are checked against the file, and citations name the file and its page (PDF) or line (text and Markdown).
 - **Kept up to date:** the index (one SQLite file next to the config file) re-reads only files that changed.
-- **Privacy:** with a model on your computer and `--sources local`, nothing leaves your machine. With a hosted model, excerpts of your files are sent to it, and retriever says so. In the default mode, web search queries are written by the model after it has seen your files' titles and snippets, so they can contain words from them.
+- **Privacy:** with a model on your computer and `--sources local`, nothing leaves your machine. With a hosted model, excerpts of your files are sent to it, and retriever says so. In the default mode, web searches are written by the model after it has read parts of your files, so they can contain names or numbers from them; that is what lets a fact from your files be looked up on the web ("which country is the city we were founded in?", where only your files name the city). With `RETRIEVER_FILE_PRIVACY=strict`, every web search is stripped of words the model saw in your files (unless you typed them yourself), so file details never reach a search engine; a search with too little left is not made, and such questions get no web answer for that part.
 
 ## Settings
 
@@ -126,8 +130,9 @@ Most people need none. The three that matter, as environment variables or via `r
 | `verify` extra | MiniCheck checks that each quote *supports* its claim, not just that it exists | `uv tool install "retriever[verify] @ git+https://github.com/Pranjal-IIT-Delhi/retriever"` |
 | `rerank` extra | A cross-encoder picks better passages | same, with `[rerank]` |
 | `browser` extra | Reads pages that only show text after running JavaScript | same, with `[browser]`, then `retriever setup` to fetch the headless browser |
+| Framework mode (experimental) | `RETRIEVER_MODE=framework`: the model only classifies the question and writes; a small local reader (248 MB, downloaded on first use) fills the facts. Used 60% fewer tokens on the test folder's file questions but answered one of five worse; see ROADMAP | set `RETRIEVER_MODE=framework` |
 
-The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB. The base install stays small without them.
+The base install includes onnxruntime (about 74 MB, no PyTorch) for the answer check. Its model, HHEM-2.1-Open (220 MB), is not downloaded automatically yet: set `RETRIEVER_HHEM_MODEL` to the exported file until a hosted copy is published; without it, answers are shown as not checked. The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB.
 
 ### From Python
 
@@ -176,9 +181,11 @@ retriever/
   llm.py        async OpenAI-compatible client with validated JSON output and repair
   search.py     parallel multi-provider search (free search with backoff, Brave, SearXNG, ...)
   fetch.py      page download; HTML via trafilatura, PDF via pypdfium2, optional headless browser
-  evidence.py   passage splitting, BM25, optional reranking, diversity
+  evidence.py   passage splitting, BM25 + meaning ranking, optional reranking, diversity
   verify.py     quote matching and optional support checking
-  local.py      your folders: file reading, the SQLite index, local search
+  local.py      your folders: file reading, the SQLite index, hybrid search
+  semantic.py   search by meaning: passage vectors from a small static model (Model2Vec)
+  privacy.py    keeps words seen in your files out of web searches
   planner.py    scout search + model-made research plan
   executor.py   runs sub-questions in parallel; extract → verify
   reviewer.py   decides whether to stop or research follow-ups
@@ -200,14 +207,16 @@ tests/          offline tests (no network, no model needed)
 git clone https://github.com/Pranjal-IIT-Delhi/retriever
 cd retriever
 uv sync
-uv run pytest
+uv run pytest          # offline: fake model, search and web; about 15 seconds
+uv run pytest --all    # also a 20,000-file folder and the evals with your real model
 ```
 
-The tests use a fake model and fake web, so they run offline in a few seconds.
+[tests/README.md](tests/README.md) explains the levels and how the measured claims in
+[ROADMAP.md](ROADMAP.md) are checked as tests against eval results.
 
 ## Credits
 
-retriever adapts ideas from [open_deep_research](https://github.com/langchain-ai/open_deep_research) (MIT), [GPT Researcher](https://github.com/assafelovic/gpt-researcher) (Apache-2.0) and [STORM](https://github.com/stanford-oval/storm) (MIT); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). It builds on [trafilatura](https://github.com/adbar/trafilatura), [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), [bm25s](https://github.com/xhluca/bm25s), [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) and [ddgs](https://github.com/deedy5/ddgs).
+retriever adapts ideas from [open_deep_research](https://github.com/langchain-ai/open_deep_research) (MIT), [GPT Researcher](https://github.com/assafelovic/gpt-researcher) (Apache-2.0) and [STORM](https://github.com/stanford-oval/storm) (MIT); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). It builds on [trafilatura](https://github.com/adbar/trafilatura), [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), [bm25s](https://github.com/xhluca/bm25s), [Model2Vec](https://github.com/MinishLab/model2vec), [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) and [ddgs](https://github.com/deedy5/ddgs).
 
 ## License
 

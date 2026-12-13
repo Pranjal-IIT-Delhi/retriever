@@ -38,13 +38,22 @@ We will not beat Google on speed, index size or freshness, and we should not cla
    - If its text contradicts a verified fact, the verified fact wins and the disagreement is
      listed with the other contradictions.
 6. **Light install.** The base install stays near 150 MB. Anything heavy (browser, reranker,
-   MiniCheck, OCR, embeddings) is an optional extra.
+   MiniCheck, OCR, large embedding models) is an optional extra. Exception (2026-12-12): the
+   static embedding model for search by meaning (Model2Vec) is in the base install, because
+   keyword search missing synonyms gave wrong "not in your files" answers. Measured: 163 MB
+   before, 202 MB with it, plus a 30 MB model downloaded on first use. Without it, search
+   falls back to keywords; moving it to an extra is a one-line change.
 7. **Prove before claiming.** No README claim (for example "beats Google") without the eval
    numbers behind it.
 8. **Show the plan while it runs.** Every interface (web, CLI, any future app) shows the
    model's plan as a checklist before research starts, and ticks items off live. People trust
    what they can watch: they see what will be looked up, what is being done now, and what
    finished or failed, instead of a spinner.
+9. **Every check lives in `tests/`.** Each fix, feature and measured claim adds its test in the
+   same change (`tests/README.md`): unit tests, end-to-end runs of the real command against fake
+   servers, performance checks, and the claims in this file as assumption tests run against
+   eval results. `uv run pytest --all` shows which assumptions hold and flags the rest. No
+   check stays a one-off script.
 
 ## Phases
 
@@ -138,26 +147,30 @@ What was done (`retriever/grounding.py`):
 - Every answer statement (direct answer, key points, numbers, table rows, steps, trade-offs,
   example, caveats, details, cited glossary entries) is checked against the **quotes** of the
   facts it cites, the same text the reader sees in the evidence list.
-- Numbers check, free and always on: every number must appear in the cited quotes or the
-  question. Rounded forms count (8,849 for 8,848.86), years must match exactly, fractions are
-  read ("23 1/2"), counts up to 10 are left to the model check.
-- Words check, free: a statement whose meaningful words all appear in its cited quotes (word
-  forms compared loosely, the question's names allowed) passes without a model. A synonym, a new
-  name, or a negation or comparison the quotes lack sends it on; so does a negation in the
-  quotes that the statement dropped. Echoing other question words is never a free pass.
-- Meaning check (`RETRIEVER_ANSWER_CHECK`), only for statements the words check could not
-  settle: one small light model call that returns only the failing ids (`llm`), or MiniCheck.
-  Default `auto`: MiniCheck if installed, else `llm`, at every depth.
+- **Revised 2026-12-12: code checks only what code can check exactly; a model judges meaning.**
+  The first version used free regex rules as judges (every number must appear in the quotes;
+  a statement whose words all appear in its quotes passes; a name missing from the facts sends
+  a question to the web). Real runs showed they made the agent a copy machine: a height in
+  metres whose quote gave feet was dropped, "42 years" (2011 - 1969) emptied a whole answer,
+  and the quote ratio fell from 0.951 to 0.831 on the same questions. Research agrees: support
+  is an entailment judgment (ALCE, MiniCheck), and derived numbers come from a calculation code
+  runs (PAL, Program of Thoughts). Now:
+  - a statement that copies one of its quotes word for word is not sent (it only skips a
+    check, never removes anything);
+  - every other statement goes to the meaning check (`RETRIEVER_ANSWER_CHECK`): one small light
+    model call that returns only the failing ids (`llm`), or MiniCheck. Rewording, combining
+    quotes and correct arithmetic or unit conversion count as supported. Default `auto`:
+    MiniCheck if installed, else `llm`;
+  - calculations: see Phase 1d.
 - What fails is removed; the stats line says how many statements were checked and removed. If
   the direct answer fails, the first statement that passed replaces it; if none passed, a fixed
   sentence says the facts give no direct answer (the model's uncited text is never shown).
-- The same free numbers check runs on extracted claims (a number in a claim must be in its
-  quote), whatever `RETRIEVER_SUPPORT_CHECK` says.
 - Glossary entries may cite facts; uncited ones are kept but marked "general definition, not
   from the sources".
 - One model call more is reserved for the end of the run (3 instead of 2).
 
-Tried on the 30 saved answers from the 2026-12-11 Groq run: the numbers check flags 6 of 198
+History of the removed rules, kept for the record. Tried on the 30 saved answers from the
+2026-12-11 Groq run: the numbers check flags 6 of 198
 statements. 5 are real additions from memory (wavelengths of blue and red light, 3,000-5,000
 battery cycles "not specified in the sources", a survey year, a computed range); 1 is a
 worked example ("6% -> 0.06"). Worked examples with numbers the sources do not give will be
@@ -177,6 +190,18 @@ Still to do:
 - A local checker is deferred (see "Ideas for later").
 - Comparisons have the lowest verified ratios (0.625 for cmp-sqlite-pg and cmp-python-go):
   read their call logs to see why quotes are not found.
+
+### Phase 1d: Calculations done by code (implemented 2026-12-12; real-model run pending)
+
+The model decides *what* to calculate; code does the arithmetic (PAL / Program of Thoughts).
+An answer item may carry `calc`: an expression over numbers from its cited facts
+(`2011 - 1969`, `3.2 m to ft`), with `{result}` in its text. `retriever/calc.py` evaluates it
+with simpleeval (safe expressions: + - * / ( ) round abs min max) and Pint (unit conversion,
+so conversion factors come from code, not memory). Code checks only that every number used is
+in the cited quotes (plus 0-10, 100 and 1000 for halves and percentages) and computes the
+result. The answer shows "(calculated: 2011 − 1969 = 42)", and the meaning check judges
+whether that calculation is the right one. A `{result}` with no valid calculation removes its
+statement. Eval questions: `local-wingspan-feet` (10.5) and `both-moon-years` (42).
 
 ### Phase 1c: Live plan checklist
 
@@ -200,7 +225,7 @@ and the checklist matches the run's saved stats.
 - `retriever add <folder>`, `retriever remove <folder>`, `retriever folders`.
 - Index on disk, updated when files change (by modification time and hash). Formats: PDF,
   DOCX, Markdown, text, HTML. OCR for scanned PDFs only as an extra.
-- Keyword search (BM25) by default; semantic search as an optional extra.
+- Hybrid search: keywords (BM25) and meaning (Model2Vec vectors), fused (done 2026-12-12).
 - Each sub-question searches local files first; the web fills gaps and cross-checks key claims.
 - Citations to files: file, page and line, with a viewer in `retriever web` that highlights the
   quote (browsers cannot highlight text in local files).
@@ -221,7 +246,7 @@ quote checks and answer checks stay the same:
 |---|---|---|
 | Read files | Built in: text, Markdown, HTML (trafilatura), PDF (pypdfium2), DOCX (standard library). Later, optional: Docling (IBM, MIT) or MarkItDown (Microsoft, MIT) for more formats | Output is a normal `Document` with page offsets |
 | Keyword search | SQLite FTS5 (in Python's standard library) for files, then the existing BM25 for passages | No new dependency; only changed files are read again |
-| Meaning search (optional extra) | sqlite-vec or LanceDB with a small embedding model such as model2vec | Keeps the base install light (decision 6) |
+| Meaning search | Model2Vec (`potion-base-8M`, 30 MB, no PyTorch) vectors stored in the same SQLite file, compared with numpy; fused with keywords by reciprocal rank fusion | sqlite-vec not needed yet: 20,000 files search in 0.08 s with numpy |
 | Scanned pages (optional extra) | OCR | Later |
 
 Check each part's current version, licence and install size before adding it.
@@ -244,20 +269,18 @@ What 2a does (`retriever/local.py`):
   and the line for text and Markdown (their text is stored unchanged so lines match). The
   terminal shows file citations without links, since its Markdown viewer refuses `file:` links.
 - A warning names the host when a model that is not on this computer or network will receive
-  file excerpts. In `auto` mode the model writes web queries after seeing file snippets; this is
-  documented in the README.
+  file excerpts.
 
 Added the same day, to send only the missing part of a sub-question to the web (no extra call):
 
 - The extraction reply has a `missing` field: what the passages do not answer, as a short
   search query in the sub-question's words. If the files gave facts and `missing` is empty,
   the web is not used; if it is filled, the web is searched for that part only.
-- Privacy: the `missing` query keeps only words from the sub-question or words the files do
-  not contain, so names, numbers and details from the files never reach a search engine. If too
-  little is left, the sub-question's planned queries are used instead. With `sources=local`
-  the gap is only recorded (the reviewer sees it).
-- A free name check backs it up: if a name in the sub-question (a capitalised word or an
-  acronym, such as "Acme" or "Q3") appears in no fact found in the files, the web is searched.
+- With `sources=local` the gap is only recorded (the reviewer sees it).
+- A free name check backed it up (a capitalised name in no fact found sent the question to the
+  web). **Removed 2026-12-12:** a file need not repeat every name in the question; it sent the
+  Falcon wingspan question to the web, which found a different Falcon kite. The model reading
+  the files decides (`missing`), as CRAG's evaluator does.
 - The planner sees which scout results are the user's files (`[your file]`) and is asked to
   split questions that mix file content with web knowledge.
 - The test folder: `evals/folder` (a made-up company, so its facts exist nowhere else) and
@@ -266,6 +289,55 @@ Added the same day, to send only the missing part of a sub-question to the web (
   checks, without a model, that file search finds files for the file questions and nothing for
   the web-only ones. Still missing from the test folder: planted contradictions (2c) and
   unanswerable questions.
+
+Fixed after a review the same day (privacy.py):
+
+- **Planner leak: closed on request (`file_privacy=strict`).** The planner sees file snippets and writes the sub-questions and their
+  searches, so those could carry file details. Now every web search made while folders are in
+  use (planned, rewritten, follow-up or `missing`) keeps only the user's own words (question and
+  clarification answer), words not seen in the files during the run, and common words. Words
+  "seen" are those of every file search result and file read in the run. A search with fewer
+  than two useful words left is not made. Numbers are caught in other spellings
+  ("184,000" also blocks "184000"). The earlier gap filter allowed the sub-question's words,
+  which the planner wrote after seeing the files; that hole is closed too.
+- The cost: under `strict`, questions that bridge a file fact to the web ("the country of the
+  city the company was founded in", where only the files name the city) get no web answer for
+  that part. Decision (2026-12-12): the default is `off`, so those questions work; users who
+  need file details kept from search engines set `RETRIEVER_FILE_PRIVACY=strict`. In the folder
+  evals, `both-country` and `both-trip-country` are such questions.
+- A test runs all 10 folder questions with a model that copies everything it saw in the files
+  into its searches and fails if any word from `evals/folder` (other than the user's own and
+  common words) reaches a web search. With `file_privacy=off` it fails on 8 of 10, as it should.
+- **Search speed.** The index had no index on `files.doc_id`, so each search compared every
+  match with every file: 73 s on 20,000 files. With it: 0.05 s. Indexing 20,000 small files
+  takes ~20 s the first time, and ~0.4 s to check for changes later. Existing index files get
+  the new index when opened.
+
+Search by meaning (2026-12-12, `retriever/semantic.py`):
+
+- Why: keyword search needed half of a search's words in a file. A file that says "span" or
+  "Q3" for a question about "wingspan" or "the third quarter" was not read, and the answer
+  said "not in your files". Synonyms cannot be fixed with word lists; a model is needed.
+- How: each file is split into passages of about 600 characters (paragraphs merged), each
+  passage prefixed with the file's title gets a vector from Model2Vec `potion-base-8M` (a
+  static model: 30 MB, no PyTorch, thousands of passages a second on a CPU). Vectors live in
+  the index (`chunks` table) and are made again when a file changes or the model changes. A
+  search ranks files by keywords (FTS5, BM25) and by their closest passage (cosine), and fuses
+  the two rankings by reciprocal rank fusion (k = 60). A file is read when it has half of the
+  search's words (`local_min_match`) **or** a passage close in meaning
+  (`local_min_similarity`, 0.35). Exact codes ("ERR-4521") still match by keyword.
+- The same vectors rank passages inside pages and files, next to BM25, so a page found by
+  meaning does not lose its answering passage to keyword ranking.
+- Measured on the test folder: the right file is first for all 9 file and mixed questions
+  (closest passage 0.51-0.82); the 2 web-only questions get no file (0.18 and below). Measured
+  synonyms: "car cost" / "automobile was purchased" 0.53, "illness" / "influenza" 0.55,
+  unrelated text about 0. Not caught: "third quarter" for "Q3" (0.16), since a static model
+  knows words, not abbreviations. The floor of 0.35 comes from 5 files; on a real folder it
+  needs checking (a question naming the company scores 0.4-0.5 against every file about it).
+- Speed on 20,000 notes: first index 39 s (25 s keywords only), checking for changes 0.44 s,
+  first search 0.22 s (loads the vectors), then 0.08 s.
+- Found while testing: passage splitting dropped any piece under 8 words, including a file's
+  last line ("Total: 184,000 euros."). Short pieces now join a neighbouring passage.
 
 Still open in 2a: tried only on a fake model and small test folders; nothing measured on a
 real folder yet. The web page links to files with `file:` URLs, which browsers block from a
@@ -277,7 +349,7 @@ Slices:
 - **2b:** a viewer in `retriever web` that opens a local file at the quote and highlights it;
   web cross-checks of key local claims (short answer, numbers, dates).
 - **2c:** contradictions between local and web facts (decision 4).
-- **2d (optional extras):** more formats, meaning search, OCR.
+- **2d (optional extras):** more formats, OCR. (Meaning search moved into 2a, 2026-12-12.)
 
 ### Phase 3: Fallback model
 
@@ -338,11 +410,190 @@ Phase 2 comes first: the fact store and its search are shared.
 A course folder as the source; explanations at a chosen level; quizzes whose answers each link
 to their source sentence.
 
+### Experiment: framework mode (2026-12-12, `RETRIEVER_MODE=framework`, default unchanged)
+
+Goal: the model only classifies and writes; code and small local models do the rest, so a
+simple question costs about 1.5-2.5k tokens with no loss in correctness.
+
+**Step 0, where the tokens go** (tokens per stage are now in RunStats and the eval results;
+"instructions" is the fixed system prompt and schema, estimated by character share). Plan mode,
+Qwen3-4B on CPU, the 5 file questions, average per question:
+
+| Stage | Tokens | Of which instructions |
+|---|---|---|
+| plan | 1,039 | 741 |
+| extract | 902 | 528 |
+| write | 2,088 | 1,905 |
+| answer check (4 of 5 questions) | 285 | 194 |
+| **total** | **4,314** | **about 3,370 (78%)** |
+
+Three quarters of a run is the same instructions and schemas sent again; the writer alone is
+half, because its prompt and the full answer schema (4,400 characters) describe every block
+(tables, steps, trade-offs, glossary) even for a one-number answer. With servers that fall back
+to JSON mode, the schema is also repeated in the prompt. A web question could not be measured
+(the web is blocked in the test environment).
+
+**Templates** (retriever/framework.py), from existing frameworks: Li and Roth's answer types
+(number, date, entity, description), Wikidata's item-property-value model with time and place
+qualifiers, 5W1H (when, why, how), HotpotQA's comparison and bridge questions, MECE for
+comparisons. Types: quantity, date, attribute, definition, comparison, cause, how-to, bridge,
+other. PICO was folded into comparison and cause (fewer types classify better).
+
+**Pipeline:** one classify call (small schema) → code builds slot questions and searches →
+files first, then the web → passages (BM25 + meaning) → an extractive reader fills slots with
+spans, quoted in their sentence → one extraction call for what it could not fill (and for
+definition, cause and how-to, which need sentences, not spans) → write → the same calculations
+and answer check. Fact templates (quantity, date, attribute, bridge) use a short answer schema.
+"Other", or a template missing its slots, goes to the planner.
+
+**Reader** (`evals/reader_squad.py`, 600 SQuAD 2.0 dev questions, about half unanswerable,
+4-core CPU): deberta-v3-base 86.8 F1 (736 MB, only a third-party export without a stated
+licence), roberta-base 84.0 (fp32 497 MB; fp16 248 MB gives the same answers), roberta-base
+int8 83.5 (125 MB), tinyroberta 82.2 (326 MB) / int8 82.7 (82 MB). Chosen: roberta-base fp16,
+the best under 400 MB without loss, run with onnxruntime (74 MB, no PyTorch), as the
+`framework` extra.
+
+**Comparison, same model (Qwen3-4B on CPU), same code, the 5 file questions** (the web is
+blocked here, so the 6 mixed and web folder questions and all 30 fact questions could not run;
+these numbers compare the two modes with each other only, not with gpt-oss-120b runs):
+
+| | plan | framework |
+|---|---|---|
+| correct | 5/5 | 4/5 |
+| sources ok | 5/5 | 5/5 |
+| verified ratio | 1.0 | 1.0 |
+| tokens per question | 4,314 | 1,728 (-60%) |
+| per stage | plan 1,039, extract 902, write 2,088, check 285 | classify 626, write 859, check 243 |
+| model calls | 3.8 | 2.8 |
+| seconds (CPU) | 152 | 54 |
+| statements removed by the check | 0 of 13 | 1 of 5 |
+
+The reader filled all 5 slots (no extraction call was needed). The miss: for "wingspan in
+feet", the writer and the calculation were right ("3.2 metres, which is 10.5 feet, calculated:
+3.2 m = 10.5 ft"), but the answer check (the same 4B model) judged the one statement unsupported
+and removed it, leaving no answer. Plan mode's answer survived the same check.
+
+**Classify alone on all 41 eval questions** (`evals/classify_questions.py`, no web needed):
+617 tokens per call, about 580 of them instructions. 40 got a template, 1 went to "other"
+(correctly: two questions in one). But the 4B model's slots were often lossy or wrong:
+qualifiers dropped ("bones in the adult human body" became "the number of bones"; "Lisbon",
+"at sea level, in Fahrenheit" lost), 6 superlative or attribute questions ("capital of
+Australia") classified as definitions, comparison attributes such as "why" or "main
+differences" that a span reader cannot answer, and all 3 bridge questions with a `first` slot
+that was not a question; "years between two dates" is not a bridge at all. The date template
+also builds broken questions from verb phrases ("When was the landed on the Moon of Apollo 11?").
+
+Conclusion so far: the token target is reachable (1.5-1.8k on file questions), but slot filling
+by a 4B model loses information that the free-form planner keeps, and on these 5 questions
+framework mode was one answer worse. Not tuned to the eval set. Open next steps, in order:
+1. Single-fact templates: give the reader the user's own question (it is a question-answering
+   model), and use slots only to build searches and choose the answer shape; this removes the
+   lossy rebuilding of questions.
+2. Run both modes on the web and mixed questions (needs a network that allows search and pages)
+   and with a stronger model; the classify step is the one most sensitive to model size.
+3. The answer check on reader-filled facts: decide whether a statement that restates a span
+   with a code calculation should still go to the model judge.
+
+### Answer check: HHEM instead of a model call (2026-12-12, default)
+
+The answer check no longer calls the language model. HHEM-2.1-Open (Vectara, Apache-2.0), a
+FLAN-T5-base encoder trained to score whether a premise supports a hypothesis, runs locally as
+ONNX fp16 (220 MB) through onnxruntime and the `tokenizers` library, with no PyTorch
+(retriever/hhem.py). Each statement is judged against the user's question, its cited quotes and
+the statement before it. Copies of a quote still skip the check; a calculated number is checked
+by code, and the result and its "(calculated: ...)" note are taken out before HHEM sees the
+statement; a sentence whose main clause is the calculation ("The wingspan is 10.5 feet") is
+checked by code alone. A writer who typed the number instead of `{result}` is treated the same
+when the number is exactly the one code computed; a different number is left for HHEM. If the model or onnxruntime is missing, the answer is shown as not checked. There is
+no fallback to the language model.
+
+Measured on RAGTruth (wandb/RAGTruth-processed, MIT), question-answering part. A sentence is
+unsupported when it overlaps a span the annotators marked. The head-to-head set is 100 answers,
+50 with a marked span and 50 without (`evals/ragtruth_answer_ids.txt`): 715 sentences, 119 of them
+unsupported. HHEM uses its own threshold of 0.5. The baseline is the LLM check this replaces:
+Qwen3-4B Q4 on CPU with its prompt, one call per answer. The bar was written down before the runs.
+
+| Checker, same 715 sentences | Balanced accuracy | Unsupported caught | Supported wrongly removed | LLM tokens per answer |
+|---|---|---|---|---|
+| Qwen3-4B, the old prompt | 77.91% | 65.55% | 9.73% | 655 |
+| HHEM, sentence alone | 77.24% | 68.91% | 14.43% | 0 |
+| HHEM, with question and previous sentence (shipped) | 78.08% | 66.39% | 10.23% | 0 |
+| HHEM alone, then with context on what failed | 76.98% | 63.87% | 9.90% | 0 |
+
+- HHEM judged alone failed the bar: it removed 14.4% of supported sentences. Most of those were
+  sentences that cannot be judged without the one before ("This will...", "Both countries...").
+  Making a sentence self-contained is the published fix (Enoki, arXiv 2609.00581: about +3 F1 on
+  RAGTruth). With the question and the previous sentence, HHEM ties the LLM: balanced accuracy at
+  least the LLM's, and supported sentences wrongly removed within 2 points (0.5 above). Both gaps
+  are within noise for 119 unsupported sentences.
+- Setup check: on whole answers HHEM scored 75.08% (model card: 74.28%) on question answering and
+  63.59% (64.42%) on summaries.
+- A threshold fitted on 1,729 training sentences (0.65) removed 13.9% of supported sentences, so
+  0.5 stays. A second HHEM pass on the same input gives the same score; a second pass with more
+  context caught fewer errors than one pass with context.
+- The fp16 export agrees with the PyTorch model on 99.7% of verdicts (300 pairs) and takes 216 ms
+  per statement (377 ms at the 95th percentile) on 4 CPU cores. The int8 copy (110 MB) disagreed on
+  14.3%, so it is not used; fp32 is 439 MB. The `tokenizers` library gives the same token ids as
+  transformers on 501 of 501 inputs.
+- Unit conversions defeat both models, which is why code checks them. "3.2 metres, about 10.5 feet"
+  was rejected by both, and HHEM also rejected "0.64 kilograms". With the question in the premise
+  and the conversion taken out, the Falcon kite statement scores 0.955 (it scored 0.072 without the
+  question, because the quote never names Halvorsen).
+- MiniCheck removed from the answer check (2026-12-13). MiniCheck-Flan-T5-Large (the model the
+  `minicheck` option used) on the same 715 sentences, threshold 0.5:
+
+  | Checker | AUROC | Balanced accuracy | Unsupported caught | Supported wrongly removed | Seconds per check |
+  |---|---|---|---|---|---|
+  | HHEM, with question and previous sentence (shipped) | 0.863 | 78.08% | 66.39% | 10.23% | 0.24 |
+  | MiniCheck, quotes alone | 0.811 | 75.31% | 73.95% | 23.32% | 0.83 |
+  | MiniCheck, with question and previous sentence | 0.814 | 72.79% | 70.59% | 25.00% | 0.83 |
+  | HHEM and MiniCheck both fail | | 75.30% | 57.98% | 7.38% | |
+  | HHEM or MiniCheck fails | | 78.09% | 82.35% | 26.17% | |
+
+  AUROC does not depend on a threshold, so the gap is the model, not its cut-off. MiniCheck
+  caught 19 unsupported sentences HHEM missed, at the cost of 95 more supported ones removed.
+  It is also 3 GB and needs PyTorch. Only `hhem` and `off` remain. MiniCheck stays as the
+  optional support check on extracted claims (`support_check`, the `verify` extra), a different
+  stage this did not measure.
+- Reproduce: `uv run --with pyarrow python evals/answer_check_ragtruth.py --model <hhem .onnx>`;
+  MiniCheck: `uv run --extra verify --with pyarrow python evals/answer_check_minicheck.py`.
+- Size: the model is 220 MB on top of onnxruntime (74 MB), now a core dependency. With the base
+  install (202 MB), the search model (30 MB) and the int8 reader (125 MB) the app is about 650 MB.
+- Not yet done: hosting the ONNX file (`RETRIEVER_HHEM_MODEL` is empty by default, so answers show
+  "not checked" until it is set).
+
+The 5 file questions (`--only local-founded local-budget local-wingspan local-trip
+local-wingspan-feet`, depth quick, Qwen3-4B Q4 on 4 CPU cores), before (the LLM check, this
+morning's runs 20261212-101928 and -103244) and after (HHEM, runs 20261212-192808 and -194136):
+
+| | Plan, LLM check | Plan, HHEM | Framework, LLM check | Framework, HHEM |
+|---|---|---|---|---|
+| Correct | 5/5 | 5/5 | 4/5 | 5/5 |
+| Statements removed | 0/13 | 1/13 | 1/5 | 0/5 |
+| Tokens per question | 4,314 | 4,029 | 1,728 | 1,485 |
+| LLM calls per question | 3.8 | 3.0 | 2.8 | 2.0 |
+| Answer-check tokens | 285 | 0 | 243 | 0 |
+| Answer-check seconds | (one LLM call) | 0.59 | (one LLM call) | 0.48 |
+| Seconds per question | 151.7 | 154.5 | 53.5 | 45.8 |
+
+- Worse: plan mode now removes one statement the LLM check kept, the local-wingspan-feet caveat
+  "The original fact provides wingspan in metres, not feet; conversion is required and assumed
+  accurate." (HHEM 0.20). It is a remark about the answer, not something the quote says, so
+  removing it is defensible, but it is a change from 0 removed.
+- Better: framework mode's local-wingspan-feet answer is now correct. The LLM check had removed
+  the correct 10.5 ft direct answer.
+- Two bugs found by these runs and fixed, with tests: taking out only the value left "The wingspan
+  is feet.", which HHEM rejected; and a writer who typed "10.5 feet" instead of `{result}` had the
+  number judged by HHEM, which no quote states (0.116), so the correct direct answer was removed.
+- Seconds per question are within CPU noise: the same plan run took 185 s and 150 s on two
+  earlier tries. The first check in a process also loads the model (about 2.5–3.3 s).
+- `evals/answer_check_ragtruth.py`, which uses the product's sentence splitter and HHEM loader,
+  reproduces the RAGTruth numbers above exactly.
+
 ## Ideas for later
 
 - **A local answer checker (deferred 2026-12-11, may be needed later).** An optional extra that
-  sits between the free words check and the model call, so most questions spend 0 tokens on
-  checking: HHEM-2.1-Open (Vectara, about 110M parameters, Apache-2.0, under 1.5 s on a desktop
+  replaces the model call, so most questions spend 0 tokens on checking: HHEM-2.1-Open (Vectara, about 110M parameters, Apache-2.0, under 1.5 s on a desktop
   CPU), LettuceDetect (MIT, 149M or 395M; also marks which words are unsupported, which would
   allow highlighting instead of removing), or MiniCheck (already wired; 0.4B RoBERTa/DeBERTa,
   or 770M Flan-T5). All need PyTorch, so it must stay an optional extra. Compare them on the
@@ -356,6 +607,13 @@ to their source sentence.
   Phase 0 evals first, to show it beats an untrained model of the same size.
 
 ## How we test
+
+All of this runs from `tests/` (decision 9). Levels: `unit/`, `e2e/` (the real command against
+fake servers), `perf/` (`--slow`), `assumptions/` (measured claims against eval results:
+`--live` runs the evals first, `--results FILE` checks saved ones, `--baseline FILE` compares
+with an older version). Checked on the 2026-12-11 results, the assumption tests flagged the
+reader-check crash on `cmp-http3` (fixed since) and 6 of 198 statements with unquoted numbers
+(that run predates the answer check).
 
 **Useful and correct**
 - Questions with known answers (expanded `evals/`, samples of SimpleQA for facts and FRAMES for

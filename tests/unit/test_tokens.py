@@ -12,7 +12,7 @@ from retriever.render import render_html, render_markdown
 from retriever.search import web_search
 from retriever.verify import claims_from_sentences
 from tests.conftest import FakeLLM, FakeTools
-from tests.test_pipeline import PAGES, RESULTS, handlers, plan_handler
+from tests.unit.test_pipeline import PAGES, RESULTS, handlers, plan_handler
 
 
 def vc(claim, url, quote="some quote words here"):
@@ -38,7 +38,15 @@ def test_repeated_fact_from_another_site_becomes_an_extra_source(ctx):
     assert list(ctx.claims) == ["C1"]
     assert [r.domain for r in first.also] == ["b.org"]
     assert first.domains == ["a.org", "b.org"]
-    assert ctx.stats.claims_merged == 1
+    assert ctx.stats.claims_merged == 2  # both repeats were verified; neither is lost from the counts
+
+
+def test_two_claims_from_one_quote_count_as_verified_not_lost(ctx):
+    quote = "The Falcon kite has a wingspan of 3.2 metres and weighs 640 grams."
+    first = ctx.add_claim(vc("The Falcon's wingspan is 3.2 metres.", "file:///f.md", quote))
+    second = ctx.add_claim(vc("The Falcon weighs 640 grams.", "file:///f.md", quote))
+    assert second is first  # the quote, which holds both, is shown once
+    assert ctx.stats.claims_merged == 1  # so the eval's verified ratio is 2 of 2, not 1 of 2
 
 
 def test_merged_sources_render_without_the_single_source_mark(ctx):

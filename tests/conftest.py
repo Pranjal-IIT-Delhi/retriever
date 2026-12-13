@@ -1,8 +1,40 @@
+"""Shared fakes and the switches for the slower test levels (see tests/README.md).
+
+    uv run pytest                    unit, end-to-end and assumption checks on saved results
+    uv run pytest --slow             also the performance checks (a 20,000-file folder)
+    uv run pytest --live             also run the evals with your real model first (costs tokens)
+    uv run pytest --all              everything
+"""
+
 from __future__ import annotations
 
 from collections.abc import Callable
 
 import pytest
+
+
+def pytest_addoption(parser):
+    group = parser.getgroup("retriever")
+    group.addoption("--slow", action="store_true", help="run the performance checks (tests/perf)")
+    group.addoption("--live", action="store_true", help="run the evals with the configured model (costs tokens)")
+    group.addoption("--all", action="store_true", help="--slow and --live")
+    group.addoption("--results", action="append", default=[], metavar="FILE",
+                    help="eval results to check assumptions against (default: the newest in evals/results)")
+    group.addoption("--baseline", metavar="FILE", help="eval results of an older version, to compare against")
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "slow: performance checks; run with --slow")
+    config.addinivalue_line("markers", "assumption: a measured claim from ROADMAP.md, checked against eval results")
+
+
+def pytest_collection_modifyitems(config, items):
+    if config.getoption("--slow") or config.getoption("--all"):
+        return
+    skip = pytest.mark.skip(reason="performance check: run with --slow")
+    for item in items:
+        if "slow" in item.keywords:
+            item.add_marker(skip)
 
 from retriever.config import Settings
 from retriever.context import RunContext
@@ -14,7 +46,8 @@ def settings() -> Settings:
     return Settings(
         _env_file=None,
         support_check="off",
-        answer_check="numbers",
+        answer_check="off",
+        embedding_model="",  # unit tests stay offline; tests/unit/test_semantic.py covers it
         rerank="off",
         reader_fallback="none",
         search_providers=["ddgs"],

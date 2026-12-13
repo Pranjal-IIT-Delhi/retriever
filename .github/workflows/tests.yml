@@ -16,5 +16,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
       - run: uv run pytest -q
+        if: matrix.os != 'ubuntu-latest'
+      - run: uv run pytest -q --slow
+        if: matrix.os == 'ubuntu-latest'
       - run: uvx ruff@0.16.9 check retriever tests evals --ignore BLE001,DTZ011
         if: matrix.os == 'ubuntu-latest'

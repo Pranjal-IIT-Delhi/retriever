@@ -7,3 +7,8 @@ web fact that these files do not contain (for example a country or an inventor).
 
 Rules when editing: never mention Norway, Portugal, Wallace Carothers or 1969 here; the
 questions that need the web depend on it.
+
+Two of the "both" questions, `both-country` and `both-trip-country`, need a fact from the
+files (the city) looked up on the web. That works with the default `file_privacy=off`. With
+`RETRIEVER_FILE_PRIVACY=strict`, words from your files never reach a search engine, so these two
+are expected to miss the web part.

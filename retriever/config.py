@@ -96,6 +96,23 @@ class Settings(BaseSettings):
         default=300.0, ge=0, description="Longest total wait (seconds) on the provider's rate limits for one call"
     )
     structured_output: Literal["auto", "json_schema", "json_object"] = "auto"
+    mode: Literal["plan", "framework"] = Field(
+        default="plan",
+        description="plan: the model plans the research and extracts facts (the default); framework "
+        "(experimental): the question is matched to a fixed template whose slots code searches for and a small "
+        "reader fills, with the model only classifying and writing",
+    )
+    reader_model: str = Field(
+        default="onnx-community/roberta-base-squad2-ONNX",
+        description="Framework mode: the extractive reader (SQuAD 2.0, ONNX) on Hugging Face. Empty: no reader",
+    )
+    reader_file: str = Field(
+        default="onnx/model_fp16.onnx",
+        description="The ONNX file in that repository (fp16: half the download, the same answers as fp32 on SQuAD 2.0)",
+    )
+    reader_min_score: float = Field(
+        default=0.0, description="Framework mode: how far a span must score above the reader's 'no answer' to count"
+    )
     llm_reasoning: Literal["auto", "default"] = Field(
         default="auto",
         description="auto: ask the server to skip hidden reasoning on mechanical steps (extraction, checks); "
@@ -127,11 +144,26 @@ class Settings(BaseSettings):
         default="auto",
         description="auto: your folders first, the web for what they do not answer; local: folders only; web: web only",
     )
+    file_privacy: Literal["strict", "off"] = Field(
+        default="off",
+        description="off: web searches go as the model wrote them, so a fact from your files can be looked up "
+        "on the web; strict: web searches never carry words seen in your files unless you typed them",
+    )
     index_file: str = Field(default="", description="Empty: index.sqlite3 next to the config file")
     max_file_mb: float = Field(default=50.0, gt=0, description="Larger files are not indexed")
     local_max_pdf_pages: int = Field(default=2000, ge=1)
     local_min_match: float = Field(
         default=0.5, ge=0, le=1, description="Share of a query's words a file must contain to be read"
+    )
+    embedding_model: str = Field(
+        default="minishlab/potion-base-8M",
+        description="Model2Vec model for finding files and passages by meaning (synonyms, rewording); "
+        "downloads once, about 30 MB. Empty: keywords only",
+    )
+    local_min_similarity: float = Field(
+        default=0.35, ge=0, le=1,
+        description="How close in meaning (cosine, 0-1) a passage must be to the query for its file to be read "
+        "when it does not contain enough of the query's words",
     )
 
     # --- Fetching pages ---
@@ -173,11 +205,24 @@ class Settings(BaseSettings):
     support_check: Literal["auto", "minicheck", "llm", "off"] = "auto"
     minicheck_model: str = "flan-t5-large"
     support_threshold: float = Field(default=0.5, ge=0, le=1)
-    answer_check: Literal["auto", "llm", "minicheck", "numbers", "off"] = Field(
-        default="auto",
-        description="Check each answer statement against its cited quotes. numbers: free check that every "
-        "number is in the quotes; llm / minicheck: also a free word check, then a model call or MiniCheck only "
-        "for statements that add words their quotes lack; auto: minicheck if installed, else llm",
+    answer_check: Literal["hhem", "off"] = Field(
+        default="hhem",
+        description="Check each answer statement against its cited quotes without a model call: hhem (a small "
+        "local model, HHEM-2.1-Open) judges meaning; copies of a quote skip it and code checks "
+        "calculated numbers. If the checker cannot run, the answer is shown as not checked",
+    )
+    hhem_model: str = Field(
+        default="",
+        description="Where HHEM-2.1-Open (ONNX) comes from: a Hugging Face repository, a local folder or a local "
+        ".onnx file. Empty: the answer check cannot run and answers are shown as not checked",
+    )
+    hhem_file: str = Field(default="hhem-2.1-open-fp16.onnx", description="The ONNX file in that repository or folder")
+    hhem_tokenizer: str = Field(
+        default="google/flan-t5-base",
+        description="The FLAN-T5-base tokenizer HHEM uses: a Hugging Face repository, a folder or a tokenizer.json",
+    )
+    hhem_threshold: float = Field(
+        default=0.5, ge=0, le=1, description="A statement HHEM scores below this is removed (0.5: HHEM's own default)"
     )
 
     @model_validator(mode="after")

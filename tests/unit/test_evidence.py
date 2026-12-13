@@ -19,6 +19,31 @@ def test_passages_point_back_into_the_document():
         assert doc.text[p.start : p.start + len(p.text)] == p.text
 
 
+def test_no_text_is_dropped_a_short_line_joins_a_passage():
+    text = "Budget\n\n" + "The meeting discussed the plan for the new kites in detail. " * 4 + "\n\nTotal: 184,000 euros.\n"
+    passages = split_passages(Document(url="file:///b.md", title="B", text=text), 20)
+    joined = " ".join(p.text for p in passages)
+    assert "Budget" in joined and "Total: 184,000 euros." in joined  # both once fell below 8 words
+    for p in passages:
+        assert text[p.start : p.start + len(p.text)] == p.text
+    tiny = split_passages(Document(url="file:///w.md", title="W", text="Wifi password: kite2011\n"), 20)
+    assert [p.text for p in tiny] == ["Wifi password: kite2011"]
+
+
+def test_sentences_keep_decimals_and_lines_without_a_full_stop():
+    from retriever.evidence import sentence_spans
+
+    text = "Falcon kite\n| Q3 budget | 184,000 |\nIt has a wingspan of 3.2 metres. It weighs 640 grams.\nHe said \"stop.\" Then left."
+    assert [text[a:b] for a, b in sentence_spans(text)] == [
+        "Falcon kite",  # a heading, and below a table row: once dropped, so they could not be cited
+        "| Q3 budget | 184,000 |",
+        "It has a wingspan of 3.2 metres.",  # once cut into "...of 3." and "2 metres."
+        "It weighs 640 grams.",
+        'He said "stop."',
+        "Then left.",
+    ]
+
+
 def test_very_long_line_is_split_into_sentences():
     long_line = " ".join(f"Sentence number {i} talks about something rather specific." for i in range(60))
     doc = Document(url="https://b.org", text=long_line)

@@ -14,7 +14,7 @@ Your-files questions (a made-up company in evals/folder, plus questions that als
     uv run python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder
 
 Metrics per question:
-* verified_ratio : verified claims / claims the model extracted (how often quotes hold up)
+* verified_ratio : verified claims (merged repeats included) / claims the model extracted
 * correct        : the answer's direct reply (tldr + first block) contains an expected value
                    (`expected_any`), or the visible answer contains all of `expected_all`
 * sources_ok     : with --folder, the facts came from where `expect_sources` says: "local"
@@ -24,6 +24,8 @@ Metrics per question:
 * words          : length of the visible answer (evidence and collapsed sections excluded)
 * reading_ease   : Flesch reading ease of the visible answer (needs the `evals` extra)
 * tokens, llm_calls, seconds : what retriever itself used to answer
+* answer_check_tokens : the part of `tokens` the answer check used (0 since it runs HHEM, not a model call)
+* answer_check_seconds : the time the answer check took
 * reader_tokens  : what the "understood" check used (evaluation cost, not part of an answer)
 
 Results are written to evals/results/<timestamp>.json after every question, so an interrupted
@@ -61,7 +63,10 @@ class ReaderAnswer(BaseModel):
 
 
 def visible_text(markdown: str) -> str:
-    text = re.sub(r"<details>.*?</details>", "", markdown, flags=re.DOTALL)
+    """The answer as a reader sees it: no collapsed sections, footer or links, and no "What was
+    tried" list (its search queries would otherwise count as an answer)."""
+    text = re.sub(r"^## What was tried\n.*?(?=^## |^<sub>|\Z)", "", markdown, flags=re.DOTALL | re.MULTILINE)
+    text = re.sub(r"<details>.*?</details>", "", text, flags=re.DOTALL)
     text = re.sub(r"<sub>.*?</sub>", "", text, flags=re.DOTALL)
     text = re.sub(r"\[\[\d+\]\]\([^)]*\)", "", text)  # citation links
     text = re.sub(r"[#>*_|`-]", " ", text)
@@ -109,16 +114,29 @@ async def evaluate(item: dict, settings) -> dict:
     row = {
         "id": item["id"],
         "kind": item["kind"],
-        "verified_ratio": round(s.claims_verified / s.claims_extracted, 3) if s.claims_extracted else None,
+        # a repeat merged into an earlier fact as an extra source is verified too
+        "verified_ratio": round((s.claims_verified + s.claims_merged) / s.claims_extracted, 3)
+        if s.claims_extracted else None,
         "claims_verified": s.claims_verified,
+        "claims_merged": s.claims_merged,
         "claims_extracted": s.claims_extracted,
         "statements_checked": s.statements_checked,
         "statements_removed": s.statements_removed,
         "answer_check": s.answer_check,
+        "answer_check_tokens": s.answer_check_tokens,
+        "answer_check_seconds": s.answer_check_seconds,
+        "calculations": s.calculations,
         "words": len(visible.split()),
         "reading_ease": reading_ease(visible),
         "tokens": s.prompt_tokens + s.completion_tokens,
         "llm_calls": s.llm_calls,
+        # per stage: tokens (prompt + completion), calls, and the estimated fixed instructions in the prompt
+        "stage_tokens": {name: st.total for name, st in s.stages.items()},
+        "stage_calls": {name: st.calls for name, st in s.stages.items()},
+        "stage_instruction_tokens": {name: st.instruction_tokens for name, st in s.stages.items()},
+        "mode": settings.mode,
+        "frame": s.frame,
+        "reader_calls": s.reader_calls,
         "seconds": round(time.monotonic() - started, 1),
         "answered": report.draft is not None,
     }
@@ -171,9 +189,17 @@ def rate(values: list) -> str:
     return f"{sum(values)}/{len(values)}" if values else "-"
 
 
+def stage_means(rows: list[dict], key: str = "stage_tokens") -> dict[str, float]:
+    """Average per stage over the questions (a stage a question did not use counts as 0)."""
+    with_stages = [r for r in rows if key in r]
+    names = sorted({name for r in with_stages for name in r[key]})
+    return {name: round(sum(r[key].get(name, 0) for r in with_stages) / len(with_stages)) for name in names}
+
+
 def summarize(rows: list[dict], settings) -> dict:
     return {
         "model": settings.llm_model,
+        "mode": settings.mode,
         "depth": settings.depth,
         "questions": len(rows),
         "errors": sum(1 for r in rows if "error" in r),
@@ -187,7 +213,11 @@ def summarize(rows: list[dict], settings) -> dict:
         "avg_words": mean([r.get("words") for r in rows]),
         "avg_reading_ease": mean([r.get("reading_ease") for r in rows]),
         "avg_tokens": mean([r.get("tokens") for r in rows]),
+        "avg_answer_check_tokens": mean([r.get("answer_check_tokens") for r in rows]),
+        "avg_answer_check_seconds": mean([r.get("answer_check_seconds") for r in rows]),
         "avg_llm_calls": mean([r.get("llm_calls") for r in rows]),
+        "avg_stage_tokens": stage_means(rows),
+        "avg_stage_instruction_tokens": stage_means(rows, "stage_instruction_tokens"),
         "avg_seconds": mean([r.get("seconds") for r in rows]),
         "eval_reader_tokens": sum(r.get("reader_tokens") or 0 for r in rows),
     }
@@ -211,6 +241,7 @@ async def main() -> None:
     parser.add_argument("--llm-concurrency", type=int, help="Model calls in flight at once (1 for small rate limits)")
     parser.add_argument("--resume", help="Continue an earlier results file")
     parser.add_argument("--folder", help="Search this folder before the web (for evals/folder_questions.jsonl)")
+    parser.add_argument("--mode", choices=["plan", "framework"], help="plan (default) or framework (experimental)")
     args = parser.parse_args()
 
     items = [json.loads(line) for line in Path(args.questions).read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -220,6 +251,8 @@ async def main() -> None:
         items = items[: args.limit]
 
     settings = load_settings(depth=args.depth, llm_concurrency=args.llm_concurrency)
+    if args.mode:
+        settings.mode = args.mode
     if args.folder:
         # A separate index, so the evals never touch the user's own.
         (HERE / "results").mkdir(exist_ok=True)

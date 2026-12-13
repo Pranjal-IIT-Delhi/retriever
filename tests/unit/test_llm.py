@@ -7,7 +7,7 @@ import pytest
 from retriever import llm as llm_module
 from retriever.context import BudgetExceeded
 from retriever.llm import OpenAICompatibleLLM, RateLimited, extract_json, parse_duration
-from retriever.models import QueryRewrite
+from retriever.models import QueryRewrite, Review
 
 
 @pytest.fixture(autouse=True)
@@ -69,6 +69,18 @@ async def test_valid_reply_is_parsed_and_counted(ctx):
 
 
 @pytest.mark.asyncio
+async def test_tokens_are_recorded_per_stage_with_the_instruction_share(ctx):
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": "oops"}', '{"search_queries": ["fixed"]}', '{"done": true, "missing": ""}'])
+    await llm.structured(ctx, system="s" * 300, user="u" * 100, schema=QueryRewrite)  # a repair is the same stage
+    await llm.structured(ctx, system="s" * 100, user="u" * 300, schema=Review)
+    rewrite, review = ctx.stats.stages["rewrite"], ctx.stats.stages["review"]
+    assert (rewrite.calls, rewrite.prompt_tokens, rewrite.completion_tokens) == (2, 20, 10)
+    assert (review.calls, review.prompt_tokens, review.total) == (1, 10, 15)
+    assert review.instruction_tokens == round(10 * 100 / 400)  # the system prompt's share of the prompt
+    assert sum(st.calls for st in ctx.stats.stages.values()) == ctx.stats.llm_calls == 3
+
+
+@pytest.mark.asyncio
 async def test_invalid_reply_is_repaired_with_error_feedback(ctx):
     llm, completions = make_llm(ctx.settings, ['{"search_queries": "oops"}', '{"search_queries": ["fixed"]}'])
     out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
@@ -78,12 +90,45 @@ async def test_invalid_reply_is_repaired_with_error_feedback(ctx):
 
 @pytest.mark.asyncio
 async def test_server_without_json_schema_switches_to_json_object(ctx):
-    llm, completions = make_llm(ctx.settings, [bad_request(), '{"search_queries": ["x"]}'])
+    llm, completions = make_llm(ctx.settings, [bad_request(), bad_request("unknown field: schema"), '{"search_queries": ["x"]}'])
     out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
     assert out.search_queries == ["x"]
-    assert completions.requests[1]["response_format"] == {"type": "json_object"}
-    assert "JSON Schema" in completions.requests[1]["messages"][0]["content"]
+    # first JSON mode with the schema attached (a grammar on llama-cpp-python), then plain JSON mode
+    assert completions.requests[1]["response_format"] == {"type": "json_object", "schema": QueryRewrite.model_json_schema()}
+    assert completions.requests[2]["response_format"] == {"type": "json_object"}
+    assert "JSON Schema" in completions.requests[2]["messages"][0]["content"]
     assert llm.mode == "json_object"
+
+
+def server_error(status: int, message: str):
+    request = httpx.Request("POST", "http://localhost/v1/chat/completions")
+    error = openai.InternalServerError if status >= 500 else openai.UnprocessableEntityError
+    return error(message, response=httpx.Response(status, request=request), body=None)
+
+
+LLAMA_CPP_PYTHON_REPLY = (
+    "Error code: 500 - 1 validation error: {'type': 'literal_error', 'loc': ('body', 'response_format', 'type'), "
+    "'msg': \"Input should be 'text' or 'json_object'\", 'input': 'json_schema'}"
+)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("status", [500, 422])
+async def test_a_server_refusing_json_schema_with_another_status_also_switches(ctx, status):
+    llm, completions = make_llm(ctx.settings, [server_error(status, LLAMA_CPP_PYTHON_REPLY), '{"search_queries": ["x"]}'])
+    out = await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert out.search_queries == ["x"]
+    assert completions.requests[1]["response_format"]["type"] == "json_object"
+    assert "schema" in completions.requests[1]["response_format"]  # llama-cpp-python enforces it
+    assert llm.mode == "json_object_schema"
+
+
+@pytest.mark.asyncio
+async def test_other_server_errors_are_not_mistaken_for_it(ctx):
+    llm, _ = make_llm(ctx.settings, [server_error(500, "CUDA out of memory")])
+    with pytest.raises(openai.InternalServerError):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert llm.mode == "json_schema"
 
 
 @pytest.mark.asyncio

@@ -116,8 +116,13 @@ Write in {language}.
 
 You may use ONLY the verified facts listed (C1, C2, ...). Every block item must list the ids of
 the facts it relies on in `claims`. Each item is checked against the quotes of the facts it cites
-and removed if they do not state it, so never add numbers, dates, names, causes or conclusions
-that the cited facts do not state. If the facts only partly answer the question, say so in caveats.
+and removed if they do not support it, so never add numbers, dates, names, causes or conclusions
+from memory. If the facts only partly answer the question, say so in caveats.
+
+When the answer needs a number the facts do not state but give the inputs for (a difference
+between two years, a total, a percentage, a unit conversion), do not work it out yourself: put
+the calculation in `calc` using the facts' numbers ("2011 - 1969", "3.2 m to ft") and write
+{{result}} in the text where the number goes. Code works it out and shows how.
 
 How to write so people understand:
 - tldr: the direct answer first, at most 25 words. A reader who stops here must still get the answer.
@@ -135,6 +140,15 @@ How to write so people understand:
 - Prefer structure over paragraphs. Short sentences. Everyday words. No filler, no repetition,
   no generic advice, no headings the question did not call for.
 - Leave unused blocks empty: [] for lists, null for table, tradeoffs and example."""
+
+SHORT_WRITER_SYSTEM = """Answer the question from the verified facts (C1, C2, ...) only. Write in {language}. \
+Today's date is {today}.
+Every item lists the ids of the facts it relies on in `claims`; an item its facts do not support is removed, so \
+never add numbers, dates, names or conclusions from memory.
+If the answer needs a number the facts give only the inputs for (a unit conversion, a difference between years), \
+do not work it out: put the calculation in `calc` ("3.2 m to ft", "2011 - 1969") and {{result}} in the text where \
+the number goes. Code works it out.
+Short sentences, everyday words, no filler. Leave key_points and caveats empty unless they help."""
 
 WRITER_USER = """QUESTION:
 {question}

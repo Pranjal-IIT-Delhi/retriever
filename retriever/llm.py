@@ -1,8 +1,10 @@
 """Async client for any OpenAI-compatible chat endpoint, with validated structured output.
 
 Structured calls ask the server for JSON matching a Pydantic schema. Servers that do not
-support `json_schema` response formats are detected on the first failure and switched to
-plain JSON mode with the schema in the prompt.
+support `json_schema` response formats are detected on the first failure and step down:
+first to JSON mode with the schema attached (llama-cpp-python's server then enforces it with a
+grammar, so even a small model returns the right shape), then to plain JSON mode. Either way
+the schema is also in the prompt.
 
 Token savings:
 * Output that fails validation is repaired with a small call that carries only the broken
@@ -37,11 +39,26 @@ from pydantic import BaseModel, ValidationError
 
 from .config import Settings
 from .context import RunContext
+from .models import StageTokens
 
 logger = logging.getLogger("retriever.llm")
 T = TypeVar("T", bound=BaseModel)
 
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+# The stage each structured reply belongs to, for the per-stage token counts (repairs included).
+STAGES = {
+    "Plan": "plan",
+    "QueryRewrite": "rewrite",
+    "ClaimExtraction": "extract",
+    "SentenceExtraction": "extract",
+    "SlotExtraction": "extract",
+    "SupportJudgement": "support_check",
+    "Review": "review",
+    "QuestionFrame": "classify",
+    "AnswerDraft": "write",
+    "ShortAnswer": "write",
+}
+
 _REASONING_WORDS = ("reasoning", "chat_template", "enable_thinking", "think")
 MAX_REPAIR_CHARS = 12_000
 
@@ -210,15 +227,29 @@ class OpenAICompatibleLLM:
                 if light and self.reasoning_hints and (any(w in message for w in _REASONING_WORDS) or self.mode != "json_schema"):
                     self._drop_reasoning_hint()
                     continue
-                if self.mode == "json_schema" and self.settings.structured_output == "auto":
-                    logger.info("server rejected json_schema output; switching to json_object mode")
-                    self.mode = "json_object"
+                if self._step_down(exc):
                     continue
                 if light and self.reasoning_hints:
                     self._drop_reasoning_hint()
                     continue
                 raise
+            except (openai.UnprocessableEntityError, openai.InternalServerError) as exc:
+                # Not every server says 400 for an output format it does not know: llama-cpp-python's
+                # answers 500 ("Input should be 'text' or 'json_object'"), others 422.
+                last_error = exc
+                if ("response_format" in str(exc) or "schema" in str(exc)) and self._step_down(exc):
+                    continue
+                raise
         raise RuntimeError(f"model did not return a valid {schema.__name__}: {last_error}")
+
+    def _step_down(self, exc: Exception) -> bool:
+        """Use the next simpler output format after the server refused this one (auto only)."""
+        modes = ["json_schema", "json_object_schema", "json_object"]
+        if self.settings.structured_output != "auto" or self.mode == modes[-1]:
+            return False
+        self.mode = modes[modes.index(self.mode) + 1]
+        logger.info("server refused the output format (%s); switching to %s", exc, self.mode)
+        return True
 
     async def _complete(
         self, ctx: RunContext, system: str, user: str, schema: type[BaseModel], max_tokens: int, light: bool = False
@@ -232,6 +263,8 @@ class OpenAICompatibleLLM:
             system_prompt = system
         else:
             response_format = {"type": "json_object"}
+            if self.mode == "json_object_schema":
+                response_format["schema"] = schema_json  # llama-cpp-python turns this into a grammar
             system_prompt = (
                 f"{system}\n\nReply with one JSON object that matches this JSON Schema:\n{json.dumps(schema_json)}"
             )
@@ -275,9 +308,15 @@ class OpenAICompatibleLLM:
         content = choice.message.content or ""
         usage = response.usage
         ctx.stats.llm_calls += 1
+        stage = ctx.stats.stages.setdefault(STAGES.get(schema.__name__, schema.__name__), StageTokens())
+        stage.calls += 1
         if usage:
             ctx.stats.prompt_tokens += usage.prompt_tokens or 0
             ctx.stats.completion_tokens += usage.completion_tokens or 0
+            stage.prompt_tokens += usage.prompt_tokens or 0
+            stage.completion_tokens += usage.completion_tokens or 0
+            share = len(system_prompt) / max(1, len(system_prompt) + len(user))
+            stage.instruction_tokens += round((usage.prompt_tokens or 0) * share)
         self._log(schema.__name__, system_prompt, user, content, time.monotonic() - started)
         return content, getattr(choice, "finish_reason", None)
 

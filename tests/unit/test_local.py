@@ -8,11 +8,11 @@ import pytest
 
 from retriever import cli
 from retriever.config import load_settings
-from retriever.executor import safe_gap, uncovered_names
 from retriever.local import LocalIndex, LocalTools, coverage, docx_to_text, file_url, is_local_server, query_terms
-from retriever.models import SearchHit, VerifiedClaim
+from retriever.models import SearchHit
 from retriever.pipeline import NoFolders, ResearchPipeline
 from retriever.planner import format_scout
+from retriever.privacy import _COMMON, web_safe, words_of
 from tests.conftest import FakeLLM, FakeTools
 
 PLAN_MD = """# Project Zephyr
@@ -296,18 +296,13 @@ async def test_a_hosted_model_receiving_file_excerpts_is_announced(settings, ind
 
 
 
-def test_the_gap_query_never_carries_details_from_the_files():
-    question = "How does the Zephyr budget compare with the industry average?"
-    private = ["The Zephyr budget was approved at 42,000 euros on 3 May by Ingrid Halvorsen."]
-    gap = safe_gap(question, "industry average project budget Halvorsen 42,000 euros", private)
-    assert gap == "industry average project budget"
-    assert safe_gap(question, "Halvorsen 42,000", private) == ""  # nothing safe left to search for
-
-
-def test_names_no_fact_mentions_are_found():
-    claim = VerifiedClaim(claim="The Zephyr budget is 42,000 euros.", quote="Zephyr budget was approved", url="file:///x")
-    assert uncovered_names("How does Zephyr's budget compare with Acme's in Q3?", [claim]) == ["Acme", "Q3"]
-    assert uncovered_names("What is the Zephyr budget?", [claim]) == []
+def test_web_searches_keep_only_the_users_words_and_words_not_seen_in_files():
+    user = words_of("How does the Zephyr budget compare with the industry average?")
+    seen = words_of("The Zephyr budget was approved at 42,000 euros on 3 May by Ingrid Halvorsen's team.")
+    assert web_safe("industry average project budget Halvorsen 42,000 euros", user, seen) == "industry average project budget"
+    assert web_safe("Zephyr 42000 Halvorsen", user, seen) == ""  # the number written another way is still caught
+    assert web_safe("the approved budget", user, seen) == ""  # only one useful word is left
+    assert web_safe("Halvorsen team", user, set()) == "Halvorsen team"  # nothing seen in files: unchanged
 
 
 def test_the_planner_sees_which_results_are_files():
@@ -347,6 +342,7 @@ def run_with(settings, index, folder, extract, plan=compare_plan, events=None):
 
 @pytest.mark.asyncio
 async def test_a_partial_answer_from_files_searches_the_web_for_the_missing_part_only(settings, index, folder):
+    settings.file_privacy = "strict"
     events = []
     web, pipeline = run_with(settings, index, folder, partial_extract("industry average budget 42,000 euros"), events=events)
     report = await pipeline.run("How does the Zephyr budget compare with the industry average?")
@@ -363,16 +359,18 @@ async def test_files_that_answer_fully_keep_the_web_out(settings, index, folder)
 
 
 @pytest.mark.asyncio
-async def test_a_name_the_files_never_mention_sends_the_question_to_the_web(settings, index, folder):
-    def acme_plan(user):
+async def test_the_model_reading_the_files_decides_they_are_enough_not_a_name_rule(settings, index, folder):
+    """A file need not repeat every name in the question (local-wingspan, 2026-12-12: the Falcon
+    file never names the company, a name rule sent it to the web, which found another Falcon)."""
+    def company_plan(user):
         return {"understanding": "x", "language": "English", "clarification_question": "", "sub_questions": [
-            {"id": "S1", "question": "How does the Zephyr budget compare with Acme's budget?",
-             "search_queries": ["Zephyr budget Acme budget"]}]}
+            {"id": "S1", "question": "What budget did Halvorsen Kite Works approve for Zephyr?",
+             "search_queries": ["Zephyr budget approved"]}]}
 
-    web, pipeline = run_with(settings, index, folder, partial_extract(""), plan=acme_plan)
-    report = await pipeline.run("How does the Zephyr budget compare with Acme's?")
-    assert web.fetched == ["https://web.example/zephyr"]
-    assert len(report.claims) == 2
+    web, pipeline = run_with(settings, index, folder, partial_extract(""), plan=company_plan)
+    report = await pipeline.run("What budget did Halvorsen Kite Works approve for Zephyr?")
+    assert web.fetched == []
+    assert [c.url.split(":")[0] for c in report.claims] == ["file"]
 
 
 @pytest.mark.asyncio
@@ -382,3 +380,80 @@ async def test_local_only_records_the_gap_without_searching(settings, index, fol
     report = await pipeline.run("How does the Zephyr budget compare with the industry average?")
     assert web.searched == []
     assert report.findings[0].missing == "industry average budget"
+
+
+# --- words from the files never reach a web search ----------------------------
+
+
+def file_detail_plan(user):
+    return {"understanding": "x", "language": "English", "clarification_question": "", "sub_questions": [
+        {"id": "S1", "question": "What budget was approved for Zephyr?",
+         "search_queries": ["Zephyr budget approved 42,000 euros 3 May", "42,000 euros"]}]}
+
+
+@pytest.mark.asyncio
+async def test_planned_searches_lose_the_details_the_planner_saw_in_files(settings, index, folder):
+    settings.file_privacy = "strict"
+    events = []
+    web, pipeline = run_with(settings, index, folder, lambda u: {"claims": []}, plan=file_detail_plan, events=events)
+    await pipeline.run("What budget was approved for Zephyr?")
+    assert web.searched[1:] == ["Zephyr budget approved"]  # after the scout's search with the question itself
+    assert any("searching the web for: Zephyr budget approved" in m for m in events)
+
+
+@pytest.mark.asyncio
+async def test_by_default_searches_go_as_written(settings, index, folder):
+    assert settings.file_privacy == "off"
+    web, pipeline = run_with(settings, index, folder, lambda u: {"claims": []}, plan=file_detail_plan)
+    await pipeline.run("What budget was approved for Zephyr?")
+    assert web.searched[1:] == ["Zephyr budget approved 42,000 euros 3 May", "42,000 euros"]
+
+
+@pytest.mark.asyncio
+async def test_a_search_made_only_of_file_details_is_not_made(settings, index, folder):
+    def plan(user):
+        return {"understanding": "x", "language": "English", "clarification_question": "", "sub_questions": [
+            {"id": "S1", "question": "What does the autumn launch cost?", "search_queries": ["Zephyr 42,000 euros autumn"]}]}
+
+    settings.file_privacy = "strict"
+    web, pipeline = run_with(settings, index, folder, lambda u: {"claims": []}, plan=plan)
+    report = await pipeline.run("What about the launch?")
+    assert web.searched == ["What about the launch?"] and web.fetched == []  # only the scout's search
+    assert "would have carried words from them" in report.findings[0].note
+
+
+EVAL_FOLDER = Path(__file__).resolve().parents[2] / "evals" / "folder"
+EVAL_QUESTIONS = [json.loads(line) for line in (EVAL_FOLDER.parent / "folder_questions.jsonl").read_text().splitlines()]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("item", EVAL_QUESTIONS, ids=lambda item: item["id"])
+async def test_no_word_from_the_eval_folder_reaches_a_web_search(settings, tmp_path, item):
+    """With file_privacy=strict, a model that copies everything it saw in the files into its
+    searches still leaks nothing."""
+    settings.file_privacy = "strict"
+    settings.folders = [str(EVAL_FOLDER)]
+    index = LocalIndex(tmp_path / "index.sqlite3", settings)
+
+    def leaky_plan(user):
+        seen = [line.removeprefix("- [your file] ") for line in user.splitlines() if line.startswith("- [your file] ")]
+        return {"understanding": "x", "language": "English", "clarification_question": "", "sub_questions": [
+            {"id": "S1", "question": f"{item['question']} {' '.join(seen)}"[:400],
+             "search_queries": [item["question"], *seen][:3] or [item["question"]]}]}
+
+    def leaky_extract(user):
+        return {"claims": [], "missing": user[-300:]}
+
+    web, pipeline = run_with(settings, index, EVAL_FOLDER, leaky_extract, plan=leaky_plan)
+    await pipeline.run(item["question"])
+    files = " ".join(p.read_text(encoding="utf-8") for p in EVAL_FOLDER.rglob("*") if p.is_file())
+    private = words_of(files) - words_of(item["question"]) - _COMMON
+    leaked = {q: words_of(q) & private for q in web.searched}
+    assert not any(leaked.values()), leaked
+
+
+@pytest.mark.asyncio
+async def test_by_default_the_missing_part_goes_to_the_web_as_written(settings, index, folder):
+    web, pipeline = run_with(settings, index, folder, partial_extract("industry average budget 42,000 euros"))
+    await pipeline.run("How does the Zephyr budget compare with the industry average?")
+    assert web.searched[-1] == "industry average budget 42,000 euros"
