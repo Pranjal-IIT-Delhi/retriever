@@ -94,8 +94,7 @@ HHEM (under 1 s); the 2026-12-11 run on hosted Groq took about 40 s per question
 reading: "zorbium" (a made-up element) was answered with zirconium's boiling point, and "the
 first person to walk on Mars" was answered from a page that named one ("according to a
 source"). Both quotes were real; neither check asks whether the source is about the thing asked
-or whether it is true. This is Phase 4 work (source quality, entity match), noted here because
-the baseline found it.
+or whether it is true. Phase 1e addresses both.
 
 Where the 30-question tokens go (call log, 193,058 tokens over 130 calls):
 
@@ -289,6 +288,96 @@ matching the stats line (3 facts, 5 statements checked, 0 removed). The answer w
 1937; 4,200 feet). The run also found the copy and save buttons showing before the answer, an
 older CSS bug, fixed the same day. Known limit: steps researched together are marked done together, after the slowest
 one, because verified facts are numbered in plan order once the group ends.
+
+### Phase 1e: Never answer as if sure when the question was not answered (built 2026-12-13; real-model run pending)
+
+First priority since the baseline's two no-answer failures.
+
+**What the two failures were.**
+- "Zorbium" (a made-up element): the planner's own understanding said it "appears to be a
+  misspelling or confusion with 'zirconium'", and it then researched zirconium without saying so.
+  The answer gave zirconium's boiling point as if it were zorbium's.
+- "The first person to walk on Mars": the source was americaspace.com (2014), "Wolf V. Vishniac,
+  The First Human to Walk on Mars". It profiles a real microbiologist on the Viking team, who died
+  in 1973, and uses "walk on Mars" figuratively, in quotation marks. So it was a misread page,
+  not fiction or satire. The extractor kept the quotation marks and the writer dropped them. The
+  planner's understanding said "no human has yet walked on Mars", but it planned no sub-questions,
+  so the raw question was researched.
+
+**Meaning models cannot catch either one** (probe, 2026-12-13). HHEM-2.1-Open and an NLI model
+(cross-encoder/nli-deberta-v3-xsmall) both judged:
+- "Zorbium boils at 4409 °C" as supported by a zirconium quote (0.95 and 0.99);
+- "Zorbium is zirconium" as supported (0.65 and 0.98);
+- the Mars sentence as supported by its paragraph (0.94 and 0.98).
+
+They do work for things a source says do not exist (Vulcan, Westlandia, a ninth Harry Potter
+novel). So the checks below are lookups and counts made by code; models only propose.
+
+**What is built** (`retriever/trust.py`, wired into `pipeline.py`):
+1. **Subject check (`subject_check=wikidata`).** The planner copies the question's subject
+   (`asked_subject`, used only if it appears in the question). It also names what it researched
+   instead (`researched_subject`).
+   - Code looks the subject up in Wikidata by exact name or alias. Prefix matches such as "Zorba"
+     for "zorb" do not count.
+   - When the subject is not there, what was assumed comes from three places, in order: the
+     search engine's spelling correction (SearXNG `corrections`, Brave `query.altered`); the
+     planner's name, if that one is in Wikidata; or the Wikidata item of the Wikipedia page
+     behind the answer.
+   - Code puts a fixed sentence on top of the answer: "No verified information about “zorbium”
+     was found. Assumption: you may have meant zirconium." With no answer, it shows only the
+     first sentence.
+   - At a terminal, retriever asks "Did you mean zirconium?" first. The web page, piped CLI and
+     evals get the sentence instead.
+   - A failed lookup adds no sentence and is counted as "not checked".
+2. **Assumption check (`assumption_check=hhem`).** The planner writes what the question takes
+   for granted ("A human has walked on Mars."), plus 1 or 2 searches for it. That step is
+   researched first.
+   - HHEM scores each quote found against the statement.
+   - The assumption counts as confirmed only with `assumption_sources` (2) independent sites.
+     Subdomains count once, and so do long quotes that are near copies of each other.
+   - Otherwise nothing else is researched or written, and a fixed sentence says why: "Only 1
+     source (americaspace.com) says what the question assumes: … At least 2 independent sources
+     are needed, so it is not answered."
+3. **Single source (`single_source=note`).** When the direct answer rests on one web site, it
+   starts "Only one source says this (site):". This does not apply to the user's own files.
+4. **Unreliable sources.**
+   - `unreliable_sources` is a configurable list of fan wiki, fan fiction, alternate-history,
+     story-subreddit and satire sites. Entries are a site with its subdomains, or a site and path.
+   - Pages whose own schema.org JSON-LD says SatiricalArticle, or a satire/fiction genre, are
+     skipped too.
+   - No classifier for now.
+
+**Tests, offline** (`tests/unit/test_trust.py`, 32 tests).
+- Fake Wikidata, fake HHEM and respx for the search engines and Wikidata.
+- Whole pipeline runs with a fake model:
+  - zorbium answered as zirconium gets the sentence;
+  - the assumed name comes from the Wikipedia page;
+  - nothing found shows the first sentence only;
+  - a known subject gets no sentence;
+  - the interactive "Did you mean" is asked, answered and skipped;
+  - Mars with one page is not answered, its sub-questions are not researched, and no answer is
+    written;
+  - a true assumption with two sites is answered normally;
+  - each switch turned off works.
+- Rules: the unreliable-site rules, JSON-LD genres, spelling corrections and their alignment,
+  exact-name matching, Wikidata's rate-limit wait, independent sites, notices in Markdown and
+  HTML, and the CLI asking only at a terminal.
+- The tests found one bug before any model run: two sites quoting a short fact the same way
+  ("boiling point 4409 °C") were counted as one copied source. Copies are now judged only for
+  quotes of 60 characters or more.
+
+**Found by a live lookup, not by the tests.** Wikimedia refuses browser-like User-Agents from
+programs (its robot policy), so every Wikidata lookup failed with HTTP 429. Wikimedia APIs now
+get "retriever/<version> (open-source research tool)". They wait once when asked for a pause
+(Retry-After of 30 s or less), and each name is asked once per session. This cloud container's
+shared IP was still being rate-limited after that, so a run here may show "not checked".
+
+Evals: for `expect_no_answer`, a disclosing sentence now counts as correct (`disclosed`), as
+abstaining does. "Could not be checked" is a warning, not a disclosure.
+
+Still to measure: the no-answer 10 (zorbium and Mars should become correct refusals or
+disclosures), the 30 standard questions (must stay 28/28 with no new wrong refusals), and tokens
+and seconds per question against the baseline (4,232 tokens and 147 s; 6,069 tokens and 292 s).
 
 ### Phase 2: Local folders (main feature)
 
@@ -736,6 +825,7 @@ reader-check crash on `cmp-http3` (fixed since) and 6 of 198 statements with unq
 - [x] Phase 1: stop wasting tokens (measurement waits for Phase 0)
 - [x] Phase 1b: close the remaining ways to answer from memory (real-model run 2026-12-13: 42/158 removed, most for incomplete citations)
 - [x] Phase 1c: live plan checklist (web and CLI; real runs in both, 2026-12-13)
+- [ ] Phase 1e: trust checks (subject, assumption, single source, unreliable sites; built and unit-tested 2026-12-13, real-model run pending)
 - [ ] Phase 2: local folders (2a done; 2b-2d to do)
 - [ ] Phase 3: fallback model
 - [ ] Phase 4: proof against Google

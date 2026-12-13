@@ -31,9 +31,34 @@ def normalize_url(url: str) -> str:
     return urlunsplit((parts.scheme.lower(), parts.netloc.lower().removeprefix("www."), path, parts.query, ""))
 
 
+def _on_site(domain: str, site: str) -> bool:
+    return domain == site or domain.endswith("." + site)
+
+
+def is_unreliable(url: str, settings: Settings) -> bool:
+    """A fiction, fan, alternate-history or satire page (`unreliable_sources`): a site with its
+    subdomains, or a site and the path under it ("reddit.com/r/writingprompts")."""
+    if not url.startswith(("http://", "https://")):
+        return False
+    domain = domain_of(url)
+    path = urlsplit(url).path.lower().rstrip("/") + "/"
+    for entry in settings.unreliable_sources:
+        site, _, prefix = entry.lower().strip().strip("/").partition("/")
+        if site and _on_site(domain, site) and (not prefix or path.startswith(f"/{prefix}/")):
+            return True
+    return False
+
+
 def is_skipped(url: str, settings: Settings) -> bool:
     domain = domain_of(url)
-    return any(domain == d or domain.endswith("." + d) for d in settings.skip_domains)
+    return any(_on_site(domain, d) for d in settings.skip_domains) or is_unreliable(url, settings)
+
+
+def record_correction(ctx: RunContext, query: str, corrected: str) -> None:
+    """The search engine rewrote a query ("Showing results for ..."): kept for the subject check."""
+    corrected = " ".join(corrected.split())
+    if corrected and query_key(corrected) != query_key(query):
+        ctx.extras.setdefault("search_corrections", {})[query] = corrected
 
 
 def merge_results(result_lists: list[list[SearchHit]], settings: Settings, limit: int) -> list[SearchHit]:
@@ -66,9 +91,13 @@ async def _brave(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
         timeout=s.search_timeout,
     )
     resp.raise_for_status()
+    data = resp.json()
+    altered = (data.get("query") or {}).get("altered") or ""
+    if altered:
+        record_correction(ctx, query, altered)
     return [
         SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("description") or "", provider="brave")
-        for r in (resp.json().get("web") or {}).get("results", [])
+        for r in (data.get("web") or {}).get("results", [])
     ]
 
 
@@ -143,6 +172,9 @@ async def _searxng(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
             break
         logger.info("SearXNG engines did not answer for %r (%s); retrying", query, data["unresponsive_engines"])
         await asyncio.sleep(2 * (attempt + 1))
+    for corrected in data.get("corrections") or []:
+        record_correction(ctx, query, str(corrected))
+        break
     return [
         SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("content") or "", provider="searxng")
         for r in results[:limit]

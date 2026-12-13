@@ -102,7 +102,8 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
     else:
         claims = {c.id: c for c in report.claims}
         terminal_md = render_markdown(
-            report.question, report.draft, claims, report.findings, report.stats, collapsible=False, link_files=False
+            report.question, report.draft, claims, report.findings, report.stats, collapsible=False, link_files=False,
+            notices=report.notices,
         )
         console.print()
         console.print(Markdown(terminal_md, hyperlinks=True))
@@ -150,7 +151,8 @@ def _ask(argv: list[str]) -> None:
     pipeline = ResearchPipeline(
         settings,
         on_event=None if (args.quiet or args.json) else Progress(console).on_event,
-        ask_user=None if (args.no_clarify or args.json) else _ask_user,
+        # ask only someone at a terminal: piped runs get the note at the top of the answer instead
+        ask_user=None if (args.no_clarify or args.json or not sys.stdin.isatty()) else _ask_user,
     )
     try:
         if args.question:

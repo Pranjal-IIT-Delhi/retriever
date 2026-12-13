@@ -66,6 +66,7 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 | `search_results_per_query` | 6 | Results kept per query |
 | `search_timeout` | 15 | Seconds |
 | `skip_domains` | video and social sites, grokipedia.com | Never read these sites |
+| `unreliable_sources` | fan wikis and fan fiction, alternate-history forums, story subreddits, satire sites (`DEFAULT_UNRELIABLE_SOURCES` in `config.py`) | Never read as evidence. Each entry is a site with its subdomains (`fandom.com`) or a site and a path under it (`reddit.com/r/writingprompts`). Setting it replaces the list. Pages anywhere whose own schema.org metadata says they are satire or fiction (`SatiricalArticle`, or a `genre` such as satire, parody, fiction, fan fiction) are skipped too |
 
 Free search (`ddgs`) needs no key and is always available as the last provider.
 
@@ -115,5 +116,9 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | `hhem_file` | `hhem-2.1-open-fp16.onnx` | The ONNX file in that repository or folder |
 | `hhem_tokenizer` | `google/flan-t5-base@7bcac572…` | The FLAN-T5-base tokenizer HHEM uses: a Hugging Face repository (pinned as for `hhem_model`), a folder or a `tokenizer.json` |
 | `hhem_threshold` | `0.5` | A statement HHEM scores below this is removed. 0.5 is HHEM's own default; a threshold fitted on RAGTruth's training answers (0.65) removed more supported statements, so 0.5 stays |
+| `subject_check` | `wikidata` | Looks the question's subject (as the planner copied it from the question) up in Wikidata, by exact name or alias. When it is not there, the answer starts with a fixed sentence: "No verified information about “zorbium” was found. Assumption: you may have meant zirconium." What was assumed comes from the search engine's spelling correction, the planner's other name (only if that one is in Wikidata) or the Wikipedia page behind the answer. At a terminal, retriever asks "Did you mean zirconium?" before researching instead. A failed lookup (no network, rate limit) adds no sentence; the run's stats say "not checked". Not done when your folders are searched, whose subjects are rarely in Wikidata. `off` |
+| `assumption_check` | `hhem` | When the planner finds the question takes something unusual for granted ("A human has walked on Mars."), that is researched first and HHEM judges it against each quote found. Without `assumption_sources` independent sites supporting it, the question is not answered and a fixed sentence says why. If HHEM cannot run, the question is answered with a sentence saying the assumption could not be checked. `off` |
+| `assumption_sources` | 2 | Independent sites needed to confirm an assumption (1-5). Subdomains count as one site (en. and de.wikipedia.org), and so do two sites whose long quotes are near copies |
+| `single_source` | `note` | When the direct answer rests on one web site only, it starts "Only one source says this (site):". Not when it cites your own files. `off` |
 | `minicheck_model` | `flan-t5-large` | |
 | `support_threshold` | 0.5 | Minimum support score |

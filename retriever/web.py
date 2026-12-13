@@ -38,7 +38,7 @@ button{background:var(--accent);border-color:var(--accent);color:#fff;cursor:poi
 #plan{margin:12px 0;font-size:14px}#plan ul{list-style:none;padding:0;margin:0}#plan li{display:flex;gap:8px;margin:4px 0;align-items:baseline}
 #plan .icon{width:1.2em;text-align:center;flex:none}#plan .detail{color:var(--muted)}#plan .now{font-weight:600}
 #plan .done .icon{color:#15803d}#plan .nothing .icon{color:#b45309}#plan .error .icon{color:#c2412d}#plan .skipped,#plan .waiting{color:var(--muted)}
-#plan details{margin:0}
+#plan details{margin:0}.notice{border-left:4px solid #b45309;padding:8px 12px;background:var(--card)}
 #answer h1{font-size:26px;line-height:1.25;margin:24px 0 12px}#answer h2{font-size:18px;margin:28px 0 8px}#answer h3{font-size:15px;margin:8px 0}
 .tldr{font-size:19px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
 ul,ol{padding-left:22px}li{margin:6px 0}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
@@ -179,7 +179,8 @@ class _Handler(BaseHTTPRequestHandler):
         try:
             settings = self.server.settings_factory(depth)
             report = asyncio.run(ResearchPipeline(settings, on_event=on_event).run(question))
-            body = render_html(report.question, report.draft, {c.id: c for c in report.claims}, report.findings, report.stats)
+            body = render_html(report.question, report.draft, {c.id: c for c in report.claims}, report.findings,
+                               report.stats, report.notices)
             items = [i.model_dump() for i in report.checklist]
             self._event("answer", {"html": body, "markdown": report.markdown, "checklist": items,
                                    "checklist_summary": checklist_summary(report.checklist)})

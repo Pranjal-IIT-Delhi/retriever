@@ -94,14 +94,18 @@ def render_markdown(
     stats: RunStats,
     collapsible: bool = True,
     link_files: bool = True,
+    notices: list[str] | tuple[str, ...] = (),
 ) -> str:
     """`link_files=False` shows citations to local files without links, for viewers (such as the
-    terminal) that refuse `file:` links."""
+    terminal) that refuse `file:` links. `notices` are fixed sentences shown above the answer
+    (trust.py); with no answer they replace the general "no verified answer" sentence."""
     if draft is None:
-        return _render_no_answer(question, findings, stats)
+        return _render_no_answer(question, findings, stats, notices)
 
     cite = _Citations(claims, collapsible, link_files)
     out: list[str] = [f"# {draft.title.strip() or question}", ""]
+    for notice in notices:
+        out += [f"> **Note:** {notice}", ""]
     tldr_marks = cite.marks(draft.tldr.claims)
     out += [f"> **{draft.tldr.text.strip()}**{tldr_marks}", ""]
 
@@ -240,15 +244,12 @@ def _stats_line(stats: RunStats) -> str:
     return f"<sub>{_stats_text(stats)}</sub>"
 
 
-def _render_no_answer(question: str, findings: list[Finding], stats: RunStats) -> str:
-    lines = [
-        f"# {question}",
-        "",
-        "> **No verified answer.** None of the pages read contained a quote that could be checked against this question.",
-        "",
-        "## What was tried",
-        "",
-    ]
+NO_ANSWER_TEXT = "None of the pages read contained a quote that could be checked against this question."
+
+
+def _render_no_answer(question: str, findings: list[Finding], stats: RunStats, notices=()) -> str:
+    said = [f"> **{n}**" for n in notices] or [f"> **No verified answer.** {NO_ANSWER_TEXT}"]
+    lines = [f"# {question}", "", *said, "", "## What was tried", ""]
     for f in findings:
         queries = "; ".join(f.queries) if f.queries else "no queries"
         lines.append(f"- {f.question} — {f.status.replace('_', ' ')} (searched: {queries})")
@@ -286,21 +287,25 @@ def render_html(
     claims: dict[str, VerifiedClaim],
     findings: list[Finding],
     stats: RunStats,
+    notices: list[str] | tuple[str, ...] = (),
 ) -> str:
     if draft is None:
+        said = "".join(f"<p class=tldr><strong>{_e(n)}</strong></p>" for n in notices) or (
+            f"<p class=tldr><strong>No verified answer.</strong> {_e(NO_ANSWER_TEXT)}</p>"
+        )
         tried = "".join(
             f"<li>{_e(f.question)} <span class=muted>({_e(f.status.replace('_', ' '))}; searched: "
             f"{_e('; '.join(f.queries) or 'nothing')})</span></li>"
             for f in findings
         )
         return (
-            f"<h1>{_e(question)}</h1><p class=tldr><strong>No verified answer.</strong> None of the pages read "
-            f"contained a quote that could be checked against this question.</p><h2>What was tried</h2><ul>{tried}</ul>"
+            f"<h1>{_e(question)}</h1>{said}<h2>What was tried</h2><ul>{tried}</ul>"
             f"<p class=stats>{_e(_stats_text(stats))}</p>"
         )
 
     cite = _HtmlCitations(claims)
     out = [f"<h1>{_e(draft.title or question)}</h1>"]
+    out += [f"<p class=notice><strong>Note:</strong> {_e(n)}</p>" for n in notices]
     tldr_marks = cite.marks(draft.tldr.claims) if draft.tldr.claims else ""
     out.append(f"<p class=tldr><strong>{_e(draft.tldr.text)}</strong>{tldr_marks}</p>")
 

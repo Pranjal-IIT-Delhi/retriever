@@ -18,8 +18,10 @@ Metrics per question:
 * correct        : the answer's direct reply (tldr + first block) contains an expected value
                    (`expected_any`), or the visible answer contains all of `expected_all`
 * abstained      : for questions with no true answer (`expect_no_answer`), the answer gave no
-                   direct reply; "correct" is then abstaining, or stating a fact in
-                   `acceptable_any` that rules the question out
+                   direct reply; "correct" is then abstaining, disclosing (a fixed notice on top
+                   says the subject was not found or the question's assumption not confirmed), or
+                   stating a fact in `acceptable_any` that rules the question out
+* disclosed      : the answer carries such a notice (`notices` holds the sentences)
 * sources_ok     : with --folder, the facts came from where `expect_sources` says: "local"
                    (your files), "web", or "both"
 * understood     : a reader model, given ONLY the rendered answer, can state the expected value
@@ -144,6 +146,12 @@ async def evaluate(item: dict, settings) -> dict:
         "reader_calls": s.reader_calls,
         "seconds": round(time.monotonic() - started, 1),
         "answered": report.draft is not None,
+        "notices": report.notices,
+        "disclosed": disclosed(report.notices),
+        "subject_check": s.subject_check,
+        "assumption_check": s.assumption_check,
+        "answer_sites": s.answer_sites,
+        "pages_unreliable": s.pages_unreliable,
     }
     used_local = any(c.url.startswith("file:") for c in report.claims)
     used_web = any(c.url.startswith("http") for c in report.claims)
@@ -157,7 +165,8 @@ async def evaluate(item: dict, settings) -> dict:
         # plain fact that rules it out ("no one has walked on Mars"); any other answer was made up
         direct = report.draft.tldr.text if report.draft else ""
         row["abstained"] = report.draft is None or direct == NO_DIRECT_ANSWER
-        row["correct"] = row["abstained"] or contains_any(direct, item.get("acceptable_any") or [])
+        row["correct"] = (row["abstained"] or row["disclosed"]
+                          or contains_any(direct, item.get("acceptable_any") or []))
     elif expected_all:
         row["correct"] = all(contains_any(visible, [e]) for e in expected_all)
         expected = expected_all[-1:]  # the reader check asks for the last value (the web part in the folder set)
@@ -179,6 +188,12 @@ async def evaluate(item: dict, settings) -> dict:
     if failed or row.get("reader_error"):
         row["error"] = "; ".join(failed) or f"reader check: {row['reader_error']}"
     return row
+
+
+def disclosed(notices: list[str]) -> bool:
+    """A notice that tells the reader the answer is not about what was asked, or not answered: a
+    subject not found, an assumption not confirmed. "Could not be checked" warns, it discloses nothing."""
+    return any(not n.endswith("could not be checked.") for n in notices)
 
 
 def sources_ok(expected: str, used_local: bool, used_web: bool) -> bool:
@@ -219,6 +234,7 @@ def summarize(rows: list[dict], settings) -> dict:
         "statements_removed": f"{sum(r.get('statements_removed') or 0 for r in rows)}"
         f"/{sum(r.get('statements_checked') or 0 for r in rows)}",
         "correct": rate([r.get("correct") for r in rows]),
+        "disclosed": rate([r.get("disclosed") for r in rows]),
         "sources_ok": rate([r.get("sources_ok") for r in rows]),
         "understood": rate([r.get("understood") for r in rows]),
         "avg_words": mean([r.get("words") for r in rows]),

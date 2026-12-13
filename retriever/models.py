@@ -60,6 +60,23 @@ class Plan(ModelReply):
     clarification_question: str = Field(
         description="A question to ask the user ONLY if the request is too ambiguous to research; otherwise empty"
     )
+    asked_subject: str = Field(
+        default="",
+        description="The name of the main thing the question is about, copied exactly as the user wrote it "
+        "(e.g. 'zorbium', 'Eiffel Tower'); empty if the question names no particular thing",
+    )
+    researched_subject: str = Field(
+        default="",
+        description="The name of what the sub-questions will research, if it differs from asked_subject "
+        "(e.g. a spelling you think was meant); otherwise empty",
+    )
+    assumption: str = Field(
+        default="",
+        description="If the question takes for granted something unusual that may be false (that a thing exists, "
+        "that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; "
+        "otherwise empty",
+    )
+    assumption_queries: list[str] = Field(default_factory=list, description="1 or 2 searches that would confirm it")
     sub_questions: list[PlannedQuestion] = Field(default_factory=list)
 
 
@@ -311,6 +328,7 @@ class RunStats(BaseModel):
     searches: int = 0
     pages_fetched: int = 0
     pages_failed: int = 0
+    pages_unreliable: int = Field(default=0, description="Pages skipped because their own tags mark them as satire or fiction")
     claims_extracted: int = 0
     claims_verified: int = 0
     claims_quote_not_found: int = 0
@@ -326,6 +344,9 @@ class RunStats(BaseModel):
     answer_check_tokens: int = Field(default=0, description="Tokens the answer check used (0 when no model was asked)")
     calculations: int = Field(default=0, description="Numbers in the answer worked out by code from cited numbers")
     frame: str = Field(default="", description="Framework mode: the question's template type, or 'other' (planner)")
+    subject_check: str = Field(default="", description="The question's subject in Wikidata: found, not found (and what was assumed)")
+    assumption_check: str = Field(default="", description="The question's assumption: confirmed or not, by how many sources")
+    answer_sites: int | None = Field(default=None, description="Independent web sites behind the direct answer")
     reader_calls: int = Field(default=0, description="Framework mode: passages sets read by the extractive reader")
     seconds: float = 0.0
 
@@ -339,3 +360,6 @@ class Report(BaseModel):
     claims: list[VerifiedClaim] = Field(default_factory=list)
     stats: RunStats = Field(default_factory=RunStats)
     checklist: list[ChecklistItem] = Field(default_factory=list, description="The plan checklist as the run ended")
+    notices: list[str] = Field(
+        default_factory=list, description="Fixed sentences shown above the answer: a subject not found, an assumption not confirmed"
+    )

@@ -31,6 +31,18 @@ Decide how to split the research:
   operators such as site:, filetype:, OR, AND, quotes.
 - Use at most {max_subquestions} sub-questions.
 
+Name the subject and check the question's assumptions:
+- asked_subject: the main thing the question is about, copied exactly as the user wrote it, even
+  if you think it is misspelled or does not exist. Empty for questions about no particular thing
+  (for example how-to questions).
+- researched_subject: if your sub-questions research a different name than asked_subject (for
+  example a spelling you think was meant), that name; otherwise leave it empty. Never research
+  a different thing silently.
+- assumption: if the question takes for granted something unusual that may not be true, write it
+  as one plain sentence: that a thing exists ("Zorbium is a chemical element."), or that an event
+  happened ("A human has walked on Mars."). Leave it empty for ordinary questions about
+  well-known things; most questions have none. Give 1 or 2 assumption_queries to check it.
+
 Ask a clarification_question ONLY if the request is so ambiguous that research would likely
 answer the wrong question (e.g. an unexplained acronym with several common meanings). Otherwise
 leave it empty and proceed.

@@ -41,6 +41,51 @@ DEFAULT_SKIP_DOMAINS = [
     "grokipedia.com",
 ]
 
+# Fiction, fan writing, alternate history and satire: pages that state made-up things as if they
+# were true. An entry is a site (it covers its subdomains) or a site and path ("reddit.com/r/x").
+DEFAULT_UNRELIABLE_SOURCES = [
+    # fan wikis and fan fiction
+    "fandom.com",
+    "wikia.com",
+    "wikia.org",
+    "archiveofourown.org",
+    "fanfiction.net",
+    "fictionpress.com",
+    "wattpad.com",
+    "royalroad.com",
+    "scribblehub.com",
+    "tvtropes.org",
+    # alternate history
+    "alternatehistory.com",
+    "althistory.fandom.com",
+    "reddit.com/r/althistory",
+    "reddit.com/r/imaginarymaps",
+    # writing prompts and stories
+    "reddit.com/r/writingprompts",
+    "reddit.com/r/nosleep",
+    "reddit.com/r/hfy",
+    "reddit.com/r/shortstories",
+    # satire
+    "theonion.com",
+    "babylonbee.com",
+    "clickhole.com",
+    "thebeaverton.com",
+    "newsthump.com",
+    "thedailymash.co.uk",
+    "waterfordwhispersnews.com",
+    "theshovel.com.au",
+    "duffelblog.com",
+    "reductress.com",
+    "newsbiscuit.com",
+    "the-postillon.com",
+    "der-postillon.com",
+    "legorafi.fr",
+    "elmundotoday.com",
+    "worldnewsdailyreport.com",
+    "empirenews.net",
+    "nationalreport.net",
+]
+
 Depth = Literal["quick", "standard", "thorough"]
 
 # Each depth is a set of budgets. Settings given explicitly always win over the preset.
@@ -199,6 +244,11 @@ class Settings(BaseSettings):
         "Chrome/130.0 Safari/537.36 retriever-research-agent"
     )
     skip_domains: list[str] = Field(default_factory=lambda: list(DEFAULT_SKIP_DOMAINS))
+    unreliable_sources: list[str] = Field(
+        default_factory=lambda: list(DEFAULT_UNRELIABLE_SOURCES),
+        description="Fiction, fan, alternate-history and satire sites never read as evidence: a site (with its "
+        "subdomains) or a site and path such as reddit.com/r/writingprompts",
+    )
 
     # --- Evidence selection ---
     passage_words: int = Field(default=120, ge=30, le=600)
@@ -238,6 +288,24 @@ class Settings(BaseSettings):
     )
     hhem_threshold: float = Field(
         default=0.5, ge=0, le=1, description="A statement HHEM scores below this is removed (0.5: HHEM's own default)"
+    )
+
+    # --- Is the answer about what was asked, and is it trusted? (trust.py) ---
+    subject_check: Literal["wikidata", "off"] = Field(
+        default="wikidata",
+        description="Look the question's subject up in Wikidata; when it is not there and the research was about "
+        "something else, the answer says so at the top",
+    )
+    assumption_check: Literal["hhem", "off"] = Field(
+        default="hhem",
+        description="When a question takes something unusual for granted, research that first; HHEM judges it "
+        "against the quotes found, and without enough independent sources the question is not answered",
+    )
+    assumption_sources: int = Field(
+        default=2, ge=1, le=5, description="Independent sites that must support a question's assumption"
+    )
+    single_source: Literal["note", "off"] = Field(
+        default="note", description="Say so when the direct answer rests on one web site only"
     )
 
     @model_validator(mode="after")
