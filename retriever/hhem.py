@@ -50,7 +50,9 @@ class HHEM:
 
 
 def _resolve(name: str, filename: str) -> str:
-    """A local file, a file inside a local folder, or a file in a Hugging Face repository."""
+    """A local file, a file inside a local folder, or a file in a Hugging Face repository, given as
+    "owner/name" or pinned to one revision as "owner/name@commit" (the default is pinned, so a
+    later change to the repository cannot change the model without a release of retriever)."""
     path = Path(name).expanduser()
     if path.is_file():
         return str(path)
@@ -58,7 +60,8 @@ def _resolve(name: str, filename: str) -> str:
         return str(path / filename)
     from huggingface_hub import hf_hub_download
 
-    return hf_hub_download(name, filename)
+    repo, _, revision = name.partition("@")
+    return hf_hub_download(repo, filename, revision=revision or None)
 
 
 @cache

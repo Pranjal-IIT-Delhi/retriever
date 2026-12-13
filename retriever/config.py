@@ -21,6 +21,12 @@ from typing import Literal
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# HHEM-2.1-Open as ONNX fp16 (220 MB), made from vectara/hallucination_evaluation_model at revision
+# de9a5e6b and checked against it (99.7% the same verdicts on 300 RAGTruth pairs); the repository
+# holds the export script. Pinned: a change to the repository needs a release of retriever.
+HHEM_MODEL = "pranjal278/hhem-2.1-open-onnx@04e4b5f7de1d6275c0535a5852eacc671eb2b8d4"
+HHEM_TOKENIZER = "google/flan-t5-base@7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
+
 DEFAULT_SKIP_DOMAINS = [
     # Video and social sites whose pages carry little extractable text.
     "youtube.com",
@@ -212,13 +218,14 @@ class Settings(BaseSettings):
         "calculated numbers. If the checker cannot run, the answer is shown as not checked",
     )
     hhem_model: str = Field(
-        default="",
-        description="Where HHEM-2.1-Open (ONNX) comes from: a Hugging Face repository, a local folder or a local "
-        ".onnx file. Empty: the answer check cannot run and answers are shown as not checked",
+        default=HHEM_MODEL,
+        description="Where HHEM-2.1-Open (ONNX) comes from: a Hugging Face repository (owner/name, or "
+        "owner/name@commit to pin one revision), a local folder or a local .onnx file. Empty: the answer check "
+        "cannot run and answers are shown as not checked",
     )
     hhem_file: str = Field(default="hhem-2.1-open-fp16.onnx", description="The ONNX file in that repository or folder")
     hhem_tokenizer: str = Field(
-        default="google/flan-t5-base",
+        default=HHEM_TOKENIZER,
         description="The FLAN-T5-base tokenizer HHEM uses: a Hugging Face repository, a folder or a tokenizer.json",
     )
     hhem_threshold: float = Field(

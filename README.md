@@ -132,7 +132,7 @@ Most people need none. The three that matter, as environment variables or via `r
 | `browser` extra | Reads pages that only show text after running JavaScript | same, with `[browser]`, then `retriever setup` to fetch the headless browser |
 | Framework mode (experimental) | `RETRIEVER_MODE=framework`: the model only classifies the question and writes; a small local reader (248 MB, downloaded on first use) fills the facts. Used 60% fewer tokens on the test folder's file questions but answered one of five worse; see ROADMAP | set `RETRIEVER_MODE=framework` |
 
-The base install includes onnxruntime (about 74 MB, no PyTorch) for the answer check. Its model, HHEM-2.1-Open (220 MB), is not downloaded automatically yet: set `RETRIEVER_HHEM_MODEL` to the exported file until a hosted copy is published; without it, answers are shown as not checked. The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB.
+The base install includes onnxruntime (about 74 MB, no PyTorch) for the answer check. Its model, HHEM-2.1-Open as ONNX (220 MB, from [pranjal278/hhem-2.1-open-onnx](https://huggingface.co/pranjal278/hhem-2.1-open-onnx)), is downloaded from Hugging Face on the first check; if it cannot be downloaded, answers are shown as not checked. The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB.
 
 ### From Python
 

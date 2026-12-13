@@ -4,11 +4,13 @@ The model itself is not downloaded in these tests. To run the last test against 
 export, set RETRIEVER_TEST_HHEM to the .onnx file (the tokenizer comes from Hugging Face)."""
 
 import os
+import re
 
 import numpy as np
 import pytest
 
 from retriever import hhem
+from retriever.config import Settings
 from retriever.hhem import HHEM, PROMPT, load_hhem
 
 
@@ -71,6 +73,24 @@ def test_local_files_and_folders_are_used_as_they_are(tmp_path):
     (tmp_path / "m.onnx").write_bytes(b"")
     assert hhem._resolve(str(tmp_path / "m.onnx"), "ignored") == str(tmp_path / "m.onnx")
     assert hhem._resolve(str(tmp_path), "m.onnx") == str(tmp_path / "m.onnx")
+
+
+def test_a_repository_can_be_pinned_to_one_revision(monkeypatch):
+    calls = []
+    monkeypatch.setattr("huggingface_hub.hf_hub_download", lambda repo, filename, revision=None: calls.append((repo, filename, revision)) or "x")
+    hhem._resolve("owner/name@0123abc", "m.onnx")
+    hhem._resolve("owner/name", "m.onnx")
+    assert calls == [("owner/name", "m.onnx", "0123abc"), ("owner/name", "m.onnx", None)]
+
+
+def test_the_default_model_and_tokenizer_are_the_checked_ones_pinned():
+    """Hosted 2026-12-13 at huggingface.co/pranjal278/hhem-2.1-open-onnx: the file there has the same
+    sha256 as the one measured (948809bc...99c9). Pinned, so the repository cannot change it."""
+    settings = Settings(_env_file=None)
+    repo, _, revision = settings.hhem_model.partition("@")
+    assert repo == "pranjal278/hhem-2.1-open-onnx" and re.fullmatch(r"[0-9a-f]{40}", revision)
+    assert settings.hhem_file == "hhem-2.1-open-fp16.onnx"
+    assert settings.hhem_tokenizer == "google/flan-t5-base@7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
 
 
 @pytest.mark.skipif(not os.environ.get("RETRIEVER_TEST_HHEM"), reason="set RETRIEVER_TEST_HHEM to the HHEM .onnx file")

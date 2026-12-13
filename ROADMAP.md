@@ -559,8 +559,10 @@ Qwen3-4B Q4 on CPU with its prompt, one call per answer. The bar was written dow
   MiniCheck: `uv run --extra verify --with pyarrow python evals/answer_check_minicheck.py`.
 - Size: the model is 220 MB on top of onnxruntime (74 MB), now a core dependency. With the base
   install (202 MB), the search model (30 MB) and the int8 reader (125 MB) the app is about 650 MB.
-- Not yet done: hosting the ONNX file (`RETRIEVER_HHEM_MODEL` is empty by default, so answers show
-  "not checked" until it is set).
+- Hosted 2026-12-13 at huggingface.co/pranjal278/hhem-2.1-open-onnx, with the model card, the
+  Apache-2.0 licence and the export script. The hosted file has the same sha256 as the measured
+  one; re-running the export script gave the same weights and the same 99.7% agreement. The
+  default `hhem_model` and `hhem_tokenizer` are pinned to the checked revisions.
 
 The 5 file questions (`--only local-founded local-budget local-wingspan local-trip
 local-wingspan-feet`, depth quick, Qwen3-4B Q4 on 4 CPU cores), before (the LLM check, this
