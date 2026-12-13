@@ -76,6 +76,40 @@ per question. Still missing: tokens per stage, the token budget, the log summary
 larger question set (SimpleQA and FRAMES samples, unanswerable questions, the test folder) and
 citation precision and recall, which need a judge model and about 100 human-labelled pairs.
 
+Status (2026-12-13): the token budget, per-stage tokens, the log summary
+(`evals/summarize_llm_log.py`), the run comparison (`evals/compare_runs.py`) and the question
+sets (20 SimpleQA, 10 FRAMES, 10 no-answer) are built. Baseline on a laptop-class setup: Qwen3-4B
+Q4_K_M on 4 CPU cores (llama.cpp), web search through a local SearXNG using only its DuckDuckGo
+engine (Bing via ddgs returned dictionary pages from this server), quick depth, plan mode, HHEM
+answer check.
+
+| Set | Correct | Tokens / question | Model calls | Seconds | Statements removed |
+|---|---|---|---|---|---|
+| 30 questions | 28/28 (2 open questions have no expected value); understood 28/28 | 6,069 | 3.3 | 292 | 42/158 |
+| No-answer (10) | 8/10 (5 said "no verified answer", 3 said why it has none) | 4,232 | 2.5 | 147 | 6/16 |
+| SimpleQA (17 of 20 so far) | 10/17 (one more is right but worded differently) | 5,159 | 2.9 | 221 | 7/36 |
+
+Verified ratio on the 30: 0.993. Seconds are CPU time on 4 cores and include the answer check's
+HHEM (under 1 s); the 2026-12-11 run on hosted Groq took about 40 s per question. The two no-answer failures are worth
+reading: "zorbium" (a made-up element) was answered with zirconium's boiling point, and "the
+first person to walk on Mars" was answered from a page that named one ("according to a
+source"). Both quotes were real; neither check asks whether the source is about the thing asked
+or whether it is true. This is Phase 4 work (source quality, entity match), noted here because
+the baseline found it.
+
+Where the 30-question tokens go (call log, 193,058 tokens over 130 calls):
+
+| Stage | Calls | Tokens per call | Fixed instructions in the prompt |
+|---|---|---|---|
+| extract | 40 | 1,992 | 27% |
+| write | 30 | 2,329 | 90% (about 1,870 tokens) |
+| plan | 31 | 1,195 | 66% |
+
+The writing prompt is almost all fixed instructions: the next place to save tokens.
+
+Still missing: FRAMES and the last 3 SimpleQA questions, the test-folder questions, and citation
+precision and recall (human labels).
+
 ### Phase 1: Stop wasting tokens (implemented; savings not yet measured)
 
 What was done:
@@ -136,7 +170,7 @@ question; Phase 0 replaces this with measured numbers):
 Done when: at least 30% fewer tokens per question, with correctness and citation precision no
 worse than the baseline.
 
-### Phase 1b: Close the remaining ways the model can answer from memory (implemented; real-model run pending)
+### Phase 1b: Close the remaining ways the model can answer from memory (implemented; real-model run 2026-12-13)
 
 Before this, code checked that each answer item cited a verified fact, but not that the item
 said only what the fact says. The writer could cite a real quote and add a date, a figure or a
@@ -184,6 +218,19 @@ On the 30 saved answers, the words check settles 47 of 198 statements (24%) and 
 questions need no model call. Rewording is common, so most statements still go to the model,
 but in a much shorter call. Allowing one reworded word per long statement would settle only 4
 more and could let a key word ("illegal") through, so it was not done.
+
+Real-model run (2026-12-13, Qwen3-4B, HHEM, the 30 questions): 42 of 158 answer statements
+removed, with no loss in correctness (28/28). Reading the drafts against the final answers
+(labels by Claude, not yet by a person): about 15 removals were right (facts from memory: "a
+hobby project during Christmas 1989", "requires Python 3.3", "Neptune and Uranus are larger";
+an "as of the latest measurements" against a 1952 survey), about 10 were remarks about the facts
+("The facts do not specify ..."), and about 13 were statements the quotes do support. Scored
+again against all of the question's quotes, 9 of those 13 pass (HHEM 0.73-0.96) while no single
+cited quote does: the writer cited one fact for a sentence that combines several, so the check
+was right about the citation. Only 2 look like HHEM misses (a terse "Height of Uhuru Peak: 5895
+meters" table row; a git reset sentence). Next step: when a statement fails on its cited quotes
+but passes on the run's other quotes, add the missing citations instead of removing it (code
+can find them), and measure the removal count again.
 
 Still to do:
 - Measure the new call on Groq (tokens per question with `RETRIEVER_ANSWER_CHECK=llm`).
@@ -685,9 +732,9 @@ reader-check crash on `cmp-http3` (fixed since) and 6 of 198 statements with unq
 
 - [x] v2: verified-quote pipeline, model-made plans, structured answers
 - [x] Zero-config install, depth presets, `web`, `setup`, `doctor`, CI
-- [ ] Phase 0: measure (partial: 30-question baseline; per-stage tokens and citation precision missing)
+- [ ] Phase 0: measure (baseline recorded 2026-12-13; FRAMES, test folder and citation precision missing)
 - [x] Phase 1: stop wasting tokens (measurement waits for Phase 0)
-- [x] Phase 1b: close the remaining ways to answer from memory (real-model run pending)
+- [x] Phase 1b: close the remaining ways to answer from memory (real-model run 2026-12-13: 42/158 removed, most for incomplete citations)
 - [x] Phase 1c: live plan checklist (web and CLI; real runs in both, 2026-12-13)
 - [ ] Phase 2: local folders (2a done; 2b-2d to do)
 - [ ] Phase 3: fallback model
