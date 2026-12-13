@@ -70,10 +70,10 @@ def main() -> None:
     from huggingface_hub import hf_hub_download
 
     rng = random.Random(SEED)
-    sq = list(csv.DictReader(open(hf_hub_download("basicv8vc/SimpleQA", "simple_qa_test_set.csv", repo_type="dataset"),
-                                  encoding="utf-8")))
-    fr = list(csv.DictReader(open(hf_hub_download("google/frames-benchmark", "test.tsv", repo_type="dataset"),
-                                  encoding="utf-8"), delimiter="\t"))
+    with open(hf_hub_download("basicv8vc/SimpleQA", "simple_qa_test_set.csv", repo_type="dataset"), encoding="utf-8") as fh:
+        sq = list(csv.DictReader(fh))
+    with open(hf_hub_download("google/frames-benchmark", "test.tsv", repo_type="dataset"), encoding="utf-8") as fh:
+        fr = list(csv.DictReader(fh, delimiter="\t"))
     for name, items in [("simpleqa_sample.jsonl", simpleqa(sq, 20, rng)), ("frames_sample.jsonl", frames(fr, 10, rng))]:
         (HERE / name).write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items), encoding="utf-8")
         print(name, len(items))
