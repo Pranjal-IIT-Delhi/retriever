@@ -234,7 +234,13 @@ or the Statue of Liberty?": both steps went waiting → searching → reading �
 verified facts, 3 pages each), then write and check; the final list matched the stats line (7
 facts, 6 statements checked, 2 removed). The run found three things, fixed the same day: piped
 lines wrapped at 80 columns, the step-start message repeated the checklist, and bm25s printed
-debug lines. Known limit: steps researched together are marked done together, after the slowest
+debug lines. Web page, same setup, "When did the Golden Gate Bridge open, and how long is its main
+span?" (browser driven by Playwright): the checklist drew above the answer as it changed, then
+folded into "2 of 2 research steps found verified facts"; opened, it listed both steps (2 and 1
+verified facts, 5 pages each), write (done) and check ("5 statements checked, 0 removed"),
+matching the stats line (3 facts, 5 statements checked, 0 removed). The answer was right (27 May
+1937; 4,200 feet). The run also found the copy and save buttons showing before the answer, an
+older CSS bug, fixed the same day. Known limit: steps researched together are marked done together, after the slowest
 one, because verified facts are numbered in plan order once the group ends.
 
 ### Phase 2: Local folders (main feature)
@@ -682,7 +688,7 @@ reader-check crash on `cmp-http3` (fixed since) and 6 of 198 statements with unq
 - [ ] Phase 0: measure (partial: 30-question baseline; per-stage tokens and citation precision missing)
 - [x] Phase 1: stop wasting tokens (measurement waits for Phase 0)
 - [x] Phase 1b: close the remaining ways to answer from memory (real-model run pending)
-- [ ] Phase 1c: live plan checklist (web and CLI)
+- [x] Phase 1c: live plan checklist (web and CLI; real runs in both, 2026-12-13)
 - [ ] Phase 2: local folders (2a done; 2b-2d to do)
 - [ ] Phase 3: fallback model
 - [ ] Phase 4: proof against Google
