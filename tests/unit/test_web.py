@@ -32,6 +32,13 @@ def test_page_embeds_token(server):
     assert server.token in body and "__TOKEN__" not in body
 
 
+def test_hidden_elements_stay_hidden(server):
+    # .tools sets display:flex, which beats the hidden attribute unless the page says otherwise:
+    # the copy and save buttons then showed while a run was still going (found in a real run)
+    body = get(server, "/")[1]
+    assert "[hidden]{display:none!important}" in body and 'id="tools" hidden' in body
+
+
 def test_foreign_host_header_is_refused(server):
     assert get(server, "/", host="evil.example:80")[0] == 403
 

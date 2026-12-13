@@ -48,7 +48,7 @@ ul,ol{padding-left:22px}li{margin:6px 0}table{border-collapse:collapse;width:100
 .tradeoffs{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:600px){.tradeoffs{grid-template-columns:1fr}}
 details{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card)}summary{cursor:pointer;font-weight:600}
 .evidence q{font-style:italic}.muted,.stats{color:var(--muted)}.stats{font-size:13px;margin-top:24px}
-.tools{display:flex;gap:8px;margin-top:16px}.tools button{background:var(--card);color:var(--fg);border-color:var(--line);font-size:14px;padding:6px 12px}
+[hidden]{display:none!important}.tools{display:flex;gap:8px;margin-top:16px}.tools button{background:var(--card);color:var(--fg);border-color:var(--line);font-size:14px;padding:6px 12px}
 .error{color:#c2412d}
 </style></head><body><main>
 <div class="brand">retriever <span>&middot; answers backed by verified quotes</span></div>
