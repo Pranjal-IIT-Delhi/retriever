@@ -198,3 +198,37 @@ def test_the_no_answer_set_is_well_formed():
     items = [json.loads(line) for line in (ROOT / "evals" / "unanswerable_questions.jsonl").read_text().splitlines() if line]
     assert len(items) == 10 and len({i["id"] for i in items}) == 10
     assert all(i["expect_no_answer"] and i["kind"] == "unanswerable" and "expected_any" not in i for i in items)
+
+
+def load_compare_runs():
+    spec = importlib.util.spec_from_file_location("compare_runs", ROOT / "evals" / "compare_runs.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_two_runs_are_compared_with_the_same_scoring():
+    run_evals = load_run_evals()
+    compare = load_compare_runs().compare
+    questions = {
+        "q1": {"id": "q1", "expected_any": ["1889"]},
+        "q2": {"id": "q2", "expected_any": ["Paris"]},
+        "q3": {"id": "q3", "expected_any": ["42"]},
+    }
+    before = [
+        # an older run counted "18890" as containing "1889": scored again, it is wrong
+        {"id": "q1", "markdown": "**Answer:** It opened in 18890.", "correct": True, "tokens": 1000, "llm_calls": 4},
+        {"id": "q2", "markdown": "**Answer:** Paris.", "correct": True, "tokens": 3000, "llm_calls": 5},
+        {"id": "q3", "error": "timeout", "tokens": 500, "llm_calls": 1},
+    ]
+    after = [
+        {"id": "q1", "markdown": "**Answer:** It opened in 1889.", "correct": True, "tokens": 800, "llm_calls": 3},
+        {"id": "q2", "markdown": "**Answer:** Paris.", "correct": True, "tokens": 1500, "llm_calls": 3},
+        {"id": "q3", "markdown": "No verified answer.", "correct": False, "tokens": 700, "llm_calls": 2},
+    ]
+    result = compare(before, after, questions, run_evals.contains_any, run_evals.visible_text)
+    assert (result["correct_before"], result["correct_after"]) == (1, 2)
+    assert result["gained"] == ["q1"] and result["lost"] == []
+    assert result["token_change_pct"] == -33.3  # 4,500 -> 3,000
+    assert result["token_change_pct_both_correct"] == -50.0  # only q2: 3,000 -> 1,500
+    assert "| q3 | no | no | 500 | 700 | 1 | 2 |" in load_compare_runs().table(result)
