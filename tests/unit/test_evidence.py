@@ -58,6 +58,16 @@ def test_bm25_ranks_relevant_passages_first_with_stemming():
     assert "sleep" in ranked[0].text
 
 
+def test_bm25_does_not_print_its_debug_lines(caplog):
+    import logging
+
+    passages = split_passages(Document(url="u", title="T", text="Cats sleep a lot.\nDogs bark at night."), 5)
+    with caplog.at_level(logging.ERROR):
+        bm25_rank("cats", passages, k=1)
+    assert logging.getLogger("bm25s").getEffectiveLevel() >= logging.WARNING
+    assert not [r for r in caplog.records if r.name == "bm25s"]
+
+
 def test_diversify_limits_per_source_and_drops_near_duplicates():
     topics = ["apples ripen in autumn orchards", "bees pollinate spring blossoms", "frost damages young buds",
               "pruning happens during winter dormancy", "cider presses run in October"]

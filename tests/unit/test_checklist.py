@@ -180,12 +180,13 @@ def test_piped_output_prints_one_plain_line_per_change():
     from retriever.cli import Progress
 
     out = io.StringIO()
-    progress = Progress(Console(file=out, force_terminal=False, width=200))
+    progress = Progress(Console(file=out, force_terminal=False, width=40))  # long lines are not wrapped
     c = Checklist(progress.on_event)
     c.add("S1", "When was Alpha released?", "planned")
     c.add("S2", "When was Beta released?", "planned")
     c.update("S1", state="searching", searches=["alpha release"])
-    progress.on_event("plan", "Plan: 2 steps")  # the checklist shows the plan: not printed twice
+    progress.on_event("plan", "Plan: 2 steps")  # the checklist shows the plan and the running step: not printed twice
+    progress.on_event("subquestion", "S1: When was Alpha released?")
     progress.on_event("verified", "2 facts verified")
     c.update("S1", state="done", facts=2)
     progress.stop()

@@ -54,8 +54,8 @@ class Progress:
         if kind == "checklist":
             self._checklist(json.loads(message))
             return
-        if kind == "plan":
-            return  # the checklist shows the plan
+        if kind in ("plan", "subquestion"):
+            return  # the checklist shows the plan and which step is running
         style = STYLES.get(kind, "dim")
         (self.live.console if self.live else self.console).print(f"[{style}]{message}[/{style}]", highlight=False)
 
@@ -64,7 +64,8 @@ class Progress:
             for item in items:
                 if self.states.get(item["id"]) != item["state"]:
                     icon, label, detail = describe(item)
-                    self.console.print(f"{icon} {label}" + (f" — {detail}" if detail else ""), highlight=False, markup=False)
+                    self.console.print(f"{icon} {label}" + (f" — {detail}" if detail else ""), highlight=False, markup=False,
+                                       soft_wrap=True)  # one line per change, however long
             self.states = {i["id"]: i["state"] for i in items}
             return
         table = Table.grid(padding=(0, 1))
