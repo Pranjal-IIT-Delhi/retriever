@@ -26,12 +26,13 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 | Budget | quick | standard | thorough |
 |---|---|---|---|
 | `max_llm_calls` | 20 | 50 | 120 |
+| `max_run_tokens` | 40,000 | 120,000 | 300,000 |
 | `max_subquestions` | 2 | 4 | 8 |
 | `max_review_rounds` | 0 | 1 | 3 |
 | `pages_per_subquestion` | 3 | 5 | 8 |
 | `passages_per_subquestion` | 6 | 8 | 10 |
 
-Budgets are limits, not decisions: the model still decides how many sub-questions a question needs, and a one-item plan stays fast at any depth.
+`max_run_tokens` counts prompt and reply tokens as the model server reports them; research stops at 75% of it so the answer can still be written and checked (0: no limit). Budgets are limits, not decisions: the model still decides how many sub-questions a question needs, and a one-item plan stays fast at any depth.
 
 ## Language model
 

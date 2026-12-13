@@ -27,7 +27,10 @@ EventHandler = Callable[[str, str], None]
 
 
 class BudgetExceeded(RuntimeError):
-    """Raised when a run has used up its model-call budget."""
+    """Raised when a run has used up its model-call or token budget."""
+
+
+RESEARCH_TOKEN_SHARE = 0.75  # the rest of the token budget is kept for writing and checking the answer
 
 
 @dataclass
@@ -35,12 +38,19 @@ class Budget:
     max_llm_calls: int
     reserved_for_answer: int = 3  # writing (with one retry) and checking the answer
     llm_calls: int = 0
+    max_tokens: int = 0  # 0: no token limit
+    tokens: int = 0  # prompt and reply tokens used so far, as the server reports them
 
     def charge(self, *, reserved: bool = False) -> None:
-        """Count one model call. Research steps cannot use the calls reserved for writing the answer."""
+        """Count one model call. Research steps cannot use the calls, or the share of the token budget,
+        reserved for writing the answer. Checked before each call: the call that crosses a limit runs."""
         limit = self.max_llm_calls if reserved else self.max_llm_calls - self.reserved_for_answer
         if self.llm_calls >= limit:
             raise BudgetExceeded(f"model-call budget used up ({self.llm_calls}/{self.max_llm_calls})")
+        if self.max_tokens:
+            token_limit = self.max_tokens if reserved else int(self.max_tokens * RESEARCH_TOKEN_SHARE)
+            if self.tokens >= token_limit:
+                raise BudgetExceeded(f"token budget used up ({self.tokens:,}/{self.max_tokens:,})")
         self.llm_calls += 1
 
     @property
@@ -97,7 +107,7 @@ class RunContext:
 
     def __post_init__(self) -> None:
         self.user_words = words_of(self.question)
-        self.budget = Budget(max_llm_calls=self.settings.max_llm_calls)
+        self.budget = Budget(max_llm_calls=self.settings.max_llm_calls, max_tokens=self.settings.max_run_tokens)
         self.llm_slots = asyncio.Semaphore(self.settings.llm_concurrency)
         self.fetch_slots = asyncio.Semaphore(self.settings.fetch_concurrency)
         self._host_slots: dict[str, asyncio.Semaphore] = defaultdict(

@@ -123,17 +123,29 @@ async def _jina(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
     ]
 
 
+SEARXNG_RETRIES = 2  # an engine that timed out or showed a CAPTCHA often answers a moment later
+
+
 async def _searxng(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
+    """A self-hosted SearXNG. No results while it reports unresponsive engines (a timeout, a CAPTCHA)
+    is a failed search, not an empty one, so it is asked again after a short wait."""
     s = ctx.settings
-    resp = await ctx.http.get(
-        s.searxng_url.rstrip("/") + "/search", params={"q": query, "format": "json"}, timeout=s.search_timeout
-    )
-    if resp.status_code == 403:
-        raise RuntimeError("SearXNG refused JSON output: enable `json` under search.formats in its settings.yml")
-    resp.raise_for_status()
+    for attempt in range(SEARXNG_RETRIES + 1):
+        resp = await ctx.http.get(
+            s.searxng_url.rstrip("/") + "/search", params={"q": query, "format": "json"}, timeout=s.search_timeout
+        )
+        if resp.status_code == 403:
+            raise RuntimeError("SearXNG refused JSON output: enable `json` under search.formats in its settings.yml")
+        resp.raise_for_status()
+        data = resp.json()
+        results = data.get("results", [])
+        if results or not data.get("unresponsive_engines") or attempt == SEARXNG_RETRIES:
+            break
+        logger.info("SearXNG engines did not answer for %r (%s); retrying", query, data["unresponsive_engines"])
+        await asyncio.sleep(2 * (attempt + 1))
     return [
         SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("content") or "", provider="searxng")
-        for r in resp.json().get("results", [])[:limit]
+        for r in results[:limit]
     ]
 
 

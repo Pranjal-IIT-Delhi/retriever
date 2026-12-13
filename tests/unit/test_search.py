@@ -43,6 +43,38 @@ async def test_web_search_runs_providers_and_survives_failures(settings):
 
 @pytest.mark.asyncio
 @respx.mock
+async def test_searxng_asks_again_when_its_engines_did_not_answer(settings, monkeypatch):
+    """From a cloud IP, SearXNG's DuckDuckGo engine sometimes times out or shows a CAPTCHA and
+    answers a moment later (2026-12-13). Empty with unresponsive engines is retried; empty with
+    every engine answering is a real empty result."""
+    waits = []
+
+    async def no_wait(seconds):
+        waits.append(seconds)
+
+    monkeypatch.setattr("retriever.search.asyncio.sleep", no_wait)
+    settings.search_providers, settings.searxng_url = ["searxng"], "http://sx.local"
+    failed = {"results": [], "unresponsive_engines": [["duckduckgo", "timeout"]]}
+    found = {"results": [{"title": "Eiffel Tower", "url": "https://en.wikipedia.org/wiki/Eiffel_Tower", "content": "1889"}],
+             "unresponsive_engines": []}
+    route = respx.get("http://sx.local/search").mock(side_effect=[httpx.Response(200, json=failed), httpx.Response(200, json=found)])
+    async with httpx.AsyncClient() as http:
+        hits = await web_search(RunContext(settings=settings, question="q", http=http), "eiffel")
+    assert [h.url for h in hits] == ["https://en.wikipedia.org/wiki/Eiffel_Tower"] and route.call_count == 2 and waits == [2]
+
+    route.side_effect = [httpx.Response(200, json={"results": [], "unresponsive_engines": []})]
+    async with httpx.AsyncClient() as http:
+        assert await web_search(RunContext(settings=settings, question="q", http=http), "nothing") == []
+    assert route.call_count == 3  # a real empty result is not asked again
+
+    route.side_effect = [httpx.Response(200, json=failed)] * 3
+    async with httpx.AsyncClient() as http:
+        assert await web_search(RunContext(settings=settings, question="q", http=http), "down") == []
+    assert route.call_count == 6 and waits == [2, 2, 4]  # two retries, then it gives up
+
+
+@pytest.mark.asyncio
+@respx.mock
 async def test_brave_provider(settings):
     settings.search_providers = ["brave"]
     settings.brave_api_key = "bk"

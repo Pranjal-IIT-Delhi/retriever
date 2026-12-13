@@ -47,6 +47,7 @@ Depth = Literal["quick", "standard", "thorough"]
 DEPTH_PRESETS: dict[str, dict[str, int]] = {
     "quick": {
         "max_llm_calls": 20,
+        "max_run_tokens": 40_000,
         "max_subquestions": 2,
         "max_review_rounds": 0,
         "pages_per_subquestion": 3,
@@ -54,6 +55,7 @@ DEPTH_PRESETS: dict[str, dict[str, int]] = {
     },
     "standard": {
         "max_llm_calls": 50,
+        "max_run_tokens": 120_000,
         "max_subquestions": 4,
         "max_review_rounds": 1,
         "pages_per_subquestion": 5,
@@ -61,6 +63,7 @@ DEPTH_PRESETS: dict[str, dict[str, int]] = {
     },
     "thorough": {
         "max_llm_calls": 120,
+        "max_run_tokens": 300_000,
         "max_subquestions": 8,
         "max_review_rounds": 3,
         "pages_per_subquestion": 8,
@@ -128,6 +131,11 @@ class Settings(BaseSettings):
 
     # --- Budgets (safety limits, not decisions); defaults are the "standard" depth ---
     max_llm_calls: int = Field(default=50, ge=5, le=2000)
+    max_run_tokens: int = Field(
+        default=120_000, ge=0, le=10_000_000,
+        description="Model tokens (prompt and reply) one question may use; research stops at 75% so the answer "
+        "can still be written and checked. 0: no limit",
+    )
     max_subquestions: int = Field(default=4, ge=1, le=50)
     max_review_rounds: int = Field(default=1, ge=0, le=10)
     max_followups_per_round: int = Field(default=3, ge=0, le=20)

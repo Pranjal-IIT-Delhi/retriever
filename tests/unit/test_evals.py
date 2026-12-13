@@ -101,3 +101,38 @@ def test_auroc_measures_ranking_whatever_the_threshold():
     assert module.auroc(truth, [0.9, 0.8, 0.2, 0.1]) == 0.0
     assert module.auroc(truth, [0.5, 0.5, 0.5, 0.5]) == 0.5  # ties count half
     assert module.auroc([True, True], [0.1, 0.2]) == 0.0  # no supported sentence: nothing to rank
+
+
+def _summarize_module():
+    spec = importlib.util.spec_from_file_location("summarize_llm_log", ROOT / "evals" / "summarize_llm_log.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_log_summary_adds_up_tokens_and_time_per_stage():
+    """Phase 0: a script that summarises the model-call log."""
+    module = _summarize_module()
+    lines = [
+        {"schema": "Plan", "stage": "plan", "seconds": 2.0, "prompt_tokens": 300, "completion_tokens": 50,
+         "finish": "stop", "system": "s" * 30, "user": "u" * 10, "output": "{}"},
+        {"schema": "Extraction", "stage": "extract", "seconds": 4.0, "prompt_tokens": 900, "completion_tokens": 100,
+         "finish": "length", "system": "s" * 10, "user": "u" * 90, "output": "{}"},
+        {"schema": "Extraction", "stage": "extract", "seconds": 6.0, "prompt_tokens": 1100, "completion_tokens": 100,
+         "finish": "stop", "system": "s" * 10, "user": "u" * 90, "output": "{}"},
+    ]
+    s = module.summarize(lines)
+    assert (s["calls"], s["tokens"], s["seconds"], s["estimated_calls"]) == (3, 2550, 12.0, 0)
+    assert list(s["stages"]) == ["extract", "plan"]  # most tokens first
+    extract = s["stages"]["extract"]
+    assert (extract["calls"], extract["tokens"], extract["tokens_per_call"], extract["cut_off"]) == (2, 2200, 1100, 1)
+    assert extract["instruction_tokens"] == 90 + 110  # 10% of each prompt is system text
+    assert s["stages"]["plan"]["instruction_tokens"] == 225
+    assert "| extract | 2 | 2,200 |" in module.table(s)
+
+
+def test_old_log_lines_without_token_counts_are_estimated_and_said_to_be():
+    module = _summarize_module()
+    s = module.summarize([{"schema": "Plan", "seconds": 1, "system": "s" * 400, "user": "u" * 400, "output": "o" * 80}])
+    assert s["stages"]["plan"]["prompt_tokens"] == 200 and s["stages"]["plan"]["completion_tokens"] == 20
+    assert s["estimated_calls"] == 1 and "estimated" in module.table(s)

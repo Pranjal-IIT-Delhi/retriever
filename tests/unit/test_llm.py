@@ -141,6 +141,49 @@ async def test_budget_is_enforced_and_reserve_kept_for_the_answer(ctx):
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, reserved=True)
 
 
+@pytest.mark.asyncio
+async def test_token_budget_stops_research_and_keeps_a_share_for_the_answer(ctx):
+    """Phase 0: a token budget next to the call budget. Each fake call uses 15 tokens."""
+    ctx.budget.max_tokens = 40  # research may use 75%: 30 tokens
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'] * 4)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert ctx.budget.tokens == 30
+    with pytest.raises(BudgetExceeded, match="token budget"):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, reserved=True)  # 30 < 40: the answer runs
+    with pytest.raises(BudgetExceeded, match="token budget"):
+        await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, reserved=True)  # 45 >= 40
+
+
+@pytest.mark.asyncio
+async def test_the_call_log_records_tokens_stage_and_why_the_reply_ended(ctx, tmp_path):
+    import json
+
+    ctx.settings.llm_log_file = str(tmp_path / "calls.jsonl")
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'])
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    entry = json.loads((tmp_path / "calls.jsonl").read_text())
+    assert (entry["schema"], entry["stage"], entry["prompt_tokens"], entry["completion_tokens"], entry["finish"]) == (
+        "QueryRewrite", "rewrite", 10, 5, "stop")
+
+
+@pytest.mark.asyncio
+async def test_a_token_budget_of_zero_means_no_limit(ctx):
+    ctx.budget.max_tokens = 0
+    ctx.budget.tokens = 10**9
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'])
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+
+
+def test_each_depth_has_a_token_budget():
+    from retriever.config import Settings
+
+    budgets = [Settings(_env_file=None, depth=d).max_run_tokens for d in ("quick", "standard", "thorough")]
+    assert budgets == [40_000, 120_000, 300_000]
+    assert Settings(_env_file=None, depth="quick", max_run_tokens=5).max_run_tokens == 5  # an explicit setting wins
+
+
 PASSAGES = "PASSAGES: " + "long source text " * 200
 
 
