@@ -106,6 +106,9 @@ class RunContext:
     user_words: set[str] = field(init=False)
 
     def __post_init__(self) -> None:
+        from .checklist import Checklist
+
+        self.checklist = Checklist(self.emit)
         self.user_words = words_of(self.question)
         self.budget = Budget(max_llm_calls=self.settings.max_llm_calls, max_tokens=self.settings.max_run_tokens)
         self.llm_slots = asyncio.Semaphore(self.settings.llm_concurrency)

@@ -131,8 +131,11 @@ async def research_subquestion(
     finding = Finding(subquestion_id=sq.id, question=sq.question)
     ctx.emit("subquestion", f"{sq.id}: {sq.question}")
 
+    ctx.checklist.add(sq.id, sq.question, "follow-up" if follow_up else "planned")
+    ctx.checklist.update(sq.id, state="searching", searches=list(sq.search_queries))
     queries = await _queries_for(ctx, llm, sq)
     finding.queries = queries
+    ctx.checklist.update(sq.id, searches=list(queries))
     if local is None:
         return finding, await _read_and_extract(ctx, llm, tools, sq, queries, finding, follow_up, "pages")
 
@@ -191,6 +194,8 @@ async def _read_and_extract(
     docs = {d.url: d for d in docs_list if d is not None}
     finding.pages_read = list(docs)
     ctx.emit("read", f"{sq.id}: read {len(docs)} of {len(hits)} {what}")
+    if docs:
+        ctx.checklist.update(sq.id, state="reading")
     if not docs:
         finding.status, finding.note = "no_pages", f"no {what[:-1]} could be read"
         return []
@@ -287,6 +292,7 @@ async def run_questions(
         for finding, claims in outcomes:
             _register(ctx, finding, claims)
             ctx.findings[finding.subquestion_id] = finding
+            ctx.checklist.finish_research(finding)
             ctx.ledger.append(ledger_line(finding, ctx))
             results.append(finding)
     return results

@@ -82,18 +82,26 @@ class ResearchPipeline:
                 if plan is None:
                     plan = await self._plan(ctx, local)
                     await self._research(ctx, plan, local)
+                ctx.checklist.add("write", "Write the answer from the verified facts", "writing")
+                ctx.checklist.add("check", "Check each statement against its quotes", "checking")
+                ctx.checklist.update("write", state="working")
                 try:
                     draft = await write_answer(ctx, self.llm, plan, short=ctx.stats.frame in SHORT_ANSWER_TYPES)
+                    ctx.checklist.update("write", state="done")
                 except Exception as exc:  # still render what was verified
                     logger.warning("writing failed: %s", exc)
                     ctx.emit("error", f"could not write the answer: {exc}")
+                    ctx.checklist.update("write", state="error", note=str(exc))
                     draft = None
                 if draft is not None:
                     ctx.emit("stage", "Checking the answer against its sources")
+                    ctx.checklist.update("check", state="working")
                     before = ctx.stats.prompt_tokens + ctx.stats.completion_tokens
                     draft = await check_answer(ctx, draft)
                     ctx.stats.answer_check_tokens = ctx.stats.prompt_tokens + ctx.stats.completion_tokens - before
+                    ctx.checklist.update("check", state="done", note=ctx.stats.answer_check)
             finally:
+                ctx.checklist.close()
                 await close_browser(ctx)
 
         ctx.stats.seconds = time.monotonic() - started
@@ -107,6 +115,7 @@ class ResearchPipeline:
             findings=findings,
             claims=list(ctx.claims.values()),
             stats=ctx.stats,
+            checklist=ctx.checklist.items,
         )
 
     async def _prepare_local(self, ctx: RunContext) -> Tools | None:
@@ -167,6 +176,8 @@ class ResearchPipeline:
                 plan = await make_plan(ctx, self.llm, scout, clarification=answer)
         plan.clarification_question = ""
         ctx.emit("plan", "\n".join(f"{q.id}: {q.question}" for q in plan.sub_questions))
+        for q in plan.sub_questions:
+            ctx.checklist.add(q.id, q.question, "planned")
         return plan
 
     async def _research(self, ctx: RunContext, plan: Plan, local: Tools | None = None) -> None:
@@ -189,6 +200,8 @@ class ResearchPipeline:
                 ctx.emit("stage", "Review: enough verified facts to answer")
                 break
             ctx.emit("stage", f"Review: {result.missing or 'gaps found'}; {len(follow_ups)} follow-up(s)")
+            for q in follow_ups:
+                ctx.checklist.add(q.id, q.question, "follow-up", before="write")
             await run_questions(ctx, self.llm, self.tools, follow_ups, follow_up=True, local=local)
 
 

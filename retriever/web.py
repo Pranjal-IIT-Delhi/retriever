@@ -16,6 +16,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
+from .checklist import summary as checklist_summary
 from .config import load_settings
 from .endpoint import NoModelServer
 from .pipeline import ResearchPipeline
@@ -34,6 +35,10 @@ select,button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid
 button{background:var(--accent);border-color:var(--accent);color:#fff;cursor:pointer}button:disabled{opacity:.5;cursor:default}
 .brand{font-weight:600;font-size:18px;margin-bottom:16px}.brand span{color:var(--muted);font-weight:400}
 #progress{color:var(--muted);font-size:14px;margin:12px 0;white-space:pre-line}
+#plan{margin:12px 0;font-size:14px}#plan ul{list-style:none;padding:0;margin:0}#plan li{display:flex;gap:8px;margin:4px 0;align-items:baseline}
+#plan .icon{width:1.2em;text-align:center;flex:none}#plan .detail{color:var(--muted)}#plan .now{font-weight:600}
+#plan .done .icon{color:#15803d}#plan .nothing .icon{color:#b45309}#plan .error .icon{color:#c2412d}#plan .skipped,#plan .waiting{color:var(--muted)}
+#plan details{margin:0}
 #answer h1{font-size:26px;line-height:1.25;margin:24px 0 12px}#answer h2{font-size:18px;margin:28px 0 8px}#answer h3{font-size:15px;margin:8px 0}
 .tldr{font-size:19px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
 ul,ol{padding-left:22px}li{margin:6px 0}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
@@ -50,22 +55,53 @@ details{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:8p
 <form id="f"><input type="text" id="q" placeholder="Ask a question" autofocus required>
 <select id="depth" title="How much research to do"><option value="quick">Quick</option><option value="standard" selected>Standard</option><option value="thorough">Thorough</option></select>
 <button id="go">Ask</button></form>
-<div id="progress"></div><div id="answer"></div>
+<div id="plan"></div><div id="progress"></div><div id="answer"></div>
 <div class="tools" id="tools" hidden><button id="copy">Copy Markdown</button><button id="save">Save .md</button></div>
 </main><script>
 const TOKEN = "__TOKEN__";
 const f = document.getElementById('f'), q = document.getElementById('q'), go = document.getElementById('go');
 const progress = document.getElementById('progress'), answer = document.getElementById('answer'), tools = document.getElementById('tools');
+const plan = document.getElementById('plan');
+const ICONS = {waiting: '○', searching: '◔', reading: '◑', working: '◕', done: '✓', nothing: '–', error: '✗', skipped: '·'};
+const ACTIVE = ['searching', 'reading', 'working'];
+function detail(i) {
+  const research = i.kind === 'planned' || i.kind === 'follow-up';
+  if (i.state === 'searching') return i.searches.length ? 'searching: ' + i.searches.join('; ') : 'searching';
+  if (i.state === 'done') return research ? `${i.facts} verified fact${i.facts === 1 ? '' : 's'}` + (i.pages ? ` from ${i.pages} read` : '') : (i.note || 'done');
+  if (i.state === 'nothing') return i.note || 'nothing verified found';
+  if (i.state === 'error' || i.state === 'skipped') return i.note || i.state;
+  return ACTIVE.includes(i.state) ? i.state : '';
+}
+function checklist(items) {
+  const ul = document.createElement('ul');
+  for (const i of items) {
+    const li = document.createElement('li'); li.className = i.state + (ACTIVE.includes(i.state) ? ' now' : '');
+    const icon = document.createElement('span'); icon.className = 'icon'; icon.textContent = ICONS[i.state] || '';
+    const text = document.createElement('span');
+    text.textContent = (i.kind === 'planned' || i.kind === 'follow-up' ? i.id + ': ' : '') + i.text + (i.kind === 'follow-up' ? ' (follow-up)' : '');
+    const d = document.createElement('span'); d.className = 'detail'; d.textContent = detail(i);
+    li.append(icon, text, d); ul.append(li);
+  }
+  return ul;
+}
 let markdown = '';
 f.addEventListener('submit', (e) => {
   e.preventDefault();
   const question = q.value.trim(); if (!question) return;
-  go.disabled = true; answer.innerHTML = ''; tools.hidden = true; progress.textContent = 'Starting...';
+  go.disabled = true; answer.innerHTML = ''; tools.hidden = true; plan.replaceChildren(); progress.textContent = 'Starting...';
   const params = new URLSearchParams({q: question, depth: document.getElementById('depth').value, token: TOKEN});
   const es = new EventSource('/api/ask?' + params);
-  es.addEventListener('progress', (ev) => { progress.textContent = JSON.parse(ev.data).message; });
+  es.addEventListener('progress', (ev) => {
+    const data = JSON.parse(ev.data);
+    if (data.kind === 'checklist') plan.replaceChildren(checklist(JSON.parse(data.message)));
+    else if (data.kind !== 'plan') progress.textContent = data.message;
+  });
   es.addEventListener('answer', (ev) => {
     const data = JSON.parse(ev.data); answer.innerHTML = data.html; markdown = data.markdown;
+    if (data.checklist.length) {  // collapse the checklist to one line once the answer is shown
+      const box = document.createElement('details'), sum = document.createElement('summary');
+      sum.textContent = data.checklist_summary; box.append(sum, checklist(data.checklist)); plan.replaceChildren(box);
+    }
     progress.textContent = ''; tools.hidden = false; go.disabled = false; es.close();
   });
   es.addEventListener('failure', (ev) => {
@@ -144,7 +180,9 @@ class _Handler(BaseHTTPRequestHandler):
             settings = self.server.settings_factory(depth)
             report = asyncio.run(ResearchPipeline(settings, on_event=on_event).run(question))
             body = render_html(report.question, report.draft, {c.id: c for c in report.claims}, report.findings, report.stats)
-            self._event("answer", {"html": body, "markdown": report.markdown})
+            items = [i.model_dump() for i in report.checklist]
+            self._event("answer", {"html": body, "markdown": report.markdown, "checklist": items,
+                                   "checklist_summary": checklist_summary(report.checklist)})
         except NoModelServer as exc:
             self._event("failure", {"message": str(exc)})
         except OSError:

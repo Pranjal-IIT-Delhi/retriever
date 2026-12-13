@@ -273,6 +273,19 @@ class Finding(BaseModel):
     missing: str = Field(default="", description="What the sources read did not answer, as the model judged it")
 
 
+class ChecklistItem(BaseModel):
+    """One line of the live plan checklist (checklist.py)."""
+
+    id: str = Field(description="The sub-question id (S1, F1, ...), or 'write' / 'check'")
+    text: str
+    kind: Literal["planned", "follow-up", "writing", "checking"]
+    state: Literal["waiting", "searching", "reading", "working", "done", "nothing", "error", "skipped"] = "waiting"
+    facts: int = Field(default=0, description="Verified facts this step found")
+    searches: list[str] = Field(default_factory=list)
+    pages: int = Field(default=0, description="Pages or files read")
+    note: str = ""
+
+
 class StageTokens(BaseModel):
     """Model use of one stage of a run (plan, extract, write, ...)."""
 
@@ -325,3 +338,4 @@ class Report(BaseModel):
     findings: list[Finding] = Field(default_factory=list)
     claims: list[VerifiedClaim] = Field(default_factory=list)
     stats: RunStats = Field(default_factory=RunStats)
+    checklist: list[ChecklistItem] = Field(default_factory=list, description="The plan checklist as the run ended")
