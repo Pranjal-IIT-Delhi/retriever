@@ -89,3 +89,15 @@ def test_ragtruth_sentences_are_unsupported_when_they_overlap_a_marked_span():
     m = module.metrics([True, True, False, False], [True, False, True, False])
     assert (m["balanced_accuracy"], m["unsupported_caught"], m["supported_wrongly_removed"]) == (50.0, 50.0, 50.0)
     assert len(module.IDS.read_text().split()) == 100
+
+
+def test_auroc_measures_ranking_whatever_the_threshold():
+    """Used to compare HHEM and MiniCheck (2026-12-13) without either's threshold deciding it."""
+    spec = importlib.util.spec_from_file_location("ragtruth", ROOT / "evals" / "answer_check_ragtruth.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    truth = [True, True, False, False]
+    assert module.auroc(truth, [0.1, 0.2, 0.8, 0.9]) == 1.0  # every unsupported sentence scores lower
+    assert module.auroc(truth, [0.9, 0.8, 0.2, 0.1]) == 0.0
+    assert module.auroc(truth, [0.5, 0.5, 0.5, 0.5]) == 0.5  # ties count half
+    assert module.auroc([True, True], [0.1, 0.2]) == 0.0  # no supported sentence: nothing to rank

@@ -183,6 +183,15 @@ def test_the_llm_answer_check_is_gone():
     assert Settings(_env_file=None).answer_check == "hhem"
 
 
+def test_the_minicheck_answer_check_is_gone():
+    """Measured on the 715 RAGTruth sentences (2026-12-13), MiniCheck ranked worse than HHEM and
+    removed 23% of supported sentences, so only hhem and off remain."""
+    assert not hasattr(grounding, "_by_minicheck")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, answer_check="minicheck")
+    assert Settings(_env_file=None, answer_check="off").answer_check == "off"
+
+
 @pytest.mark.asyncio
 async def test_claims_are_not_dropped_for_numbers_their_quote_states_another_way(ctx):
     """The removed number rule dropped a height in metres whose quote gave feet (2026-12-12)."""

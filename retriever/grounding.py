@@ -15,11 +15,14 @@ Code checks only what code can check exactly; meaning is judged by a model:
   judges a calculated number: the result and its "(calculated: ...)" note are taken out of the
   statement before the meaning check sees it.
 - **Meaning (`RETRIEVER_ANSWER_CHECK`).** Every other statement is scored by HHEM-2.1-Open
-  (`hhem`, see hhem.py), a small local model, or MiniCheck (`minicheck`). The premise is the
+  (`hhem`, see hhem.py), a small local model. The premise is the
   user's question, the statement's cited quotes and the statement before it; without the
   question and the previous statement, sentences like "It is 330 m tall" cannot be judged
   (RAGTruth, 2026-12-12: HHEM then removed 14% of supported sentences instead of 10%).
   No model call is made, and if the checker cannot run the answer is shown as not checked.
+  MiniCheck was measured on the same RAGTruth sentences and removed (2026-12-13): it ranked
+  supported and unsupported sentences worse (AUROC 0.81 against 0.86) and removed 23% of
+  supported sentences at its threshold.
 
 Statements that fail are removed, and the count is shown with the answer. If the direct answer
 fails, the first statement that passed takes its place.
@@ -269,10 +272,7 @@ async def check_answer(ctx: RunContext, draft: AnswerDraft) -> AnswerDraft:
     checked_by = ", ".join(notes)
     if to_check:
         try:
-            if mode == "hhem":
-                verdicts = await _by_hhem(ctx, to_check, [previous[st.key] for st in to_check])
-            else:
-                verdicts = await _by_minicheck(ctx, to_check)
+            verdicts = await _by_hhem(ctx, to_check, [previous[st.key] for st in to_check])
         except Exception as exc:
             logger.warning("answer check failed: %s", exc)
             verdicts = None
@@ -307,17 +307,6 @@ async def _by_hhem(ctx: RunContext, items: list[Statement], previous: list[str])
     for st, score in zip(items, scores, strict=True):
         logger.debug("hhem %.3f %s", score, st.hypothesis)
     return [score >= s.hhem_threshold for score in scores]
-
-
-async def _by_minicheck(ctx: RunContext, items: list[Statement]) -> list[bool] | None:
-    from .verify import _minicheck
-
-    scorer = await asyncio.to_thread(_minicheck, ctx.settings.minicheck_model)
-    if scorer is None:
-        return None
-    docs = ["\n".join(_source_text(ctx.claims[c]) for c in st.claims if c in ctx.claims) for st in items]
-    _, probs, _, _ = await asyncio.to_thread(scorer.score, docs=docs, claims=[st.hypothesis for st in items])
-    return [float(p) >= ctx.settings.support_threshold for p in probs]
 
 
 __all__ = ["NO_DIRECT_ANSWER", "check_answer", "copied", "statements"]

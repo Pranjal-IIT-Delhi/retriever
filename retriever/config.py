@@ -205,10 +205,10 @@ class Settings(BaseSettings):
     support_check: Literal["auto", "minicheck", "llm", "off"] = "auto"
     minicheck_model: str = "flan-t5-large"
     support_threshold: float = Field(default=0.5, ge=0, le=1)
-    answer_check: Literal["hhem", "minicheck", "off"] = Field(
+    answer_check: Literal["hhem", "off"] = Field(
         default="hhem",
         description="Check each answer statement against its cited quotes without a model call: hhem (a small "
-        "local model, HHEM-2.1-Open) or minicheck judges meaning; copies of a quote skip it and code checks "
+        "local model, HHEM-2.1-Open) judges meaning; copies of a quote skip it and code checks "
         "calculated numbers. If the checker cannot run, the answer is shown as not checked",
     )
     hhem_model: str = Field(

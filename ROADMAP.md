@@ -539,7 +539,24 @@ Qwen3-4B Q4 on CPU with its prompt, one call per answer. The bar was written dow
   was rejected by both, and HHEM also rejected "0.64 kilograms". With the question in the premise
   and the conversion taken out, the Falcon kite statement scores 0.955 (it scored 0.072 without the
   question, because the quote never names Halvorsen).
-- Reproduce: `uv run --with pyarrow python evals/answer_check_ragtruth.py --model <hhem .onnx>`.
+- MiniCheck removed from the answer check (2026-12-13). MiniCheck-Flan-T5-Large (the model the
+  `minicheck` option used) on the same 715 sentences, threshold 0.5:
+
+  | Checker | AUROC | Balanced accuracy | Unsupported caught | Supported wrongly removed | Seconds per check |
+  |---|---|---|---|---|---|
+  | HHEM, with question and previous sentence (shipped) | 0.863 | 78.08% | 66.39% | 10.23% | 0.24 |
+  | MiniCheck, quotes alone | 0.811 | 75.31% | 73.95% | 23.32% | 0.83 |
+  | MiniCheck, with question and previous sentence | 0.814 | 72.79% | 70.59% | 25.00% | 0.83 |
+  | HHEM and MiniCheck both fail | | 75.30% | 57.98% | 7.38% | |
+  | HHEM or MiniCheck fails | | 78.09% | 82.35% | 26.17% | |
+
+  AUROC does not depend on a threshold, so the gap is the model, not its cut-off. MiniCheck
+  caught 19 unsupported sentences HHEM missed, at the cost of 95 more supported ones removed.
+  It is also 3 GB and needs PyTorch. Only `hhem` and `off` remain. MiniCheck stays as the
+  optional support check on extracted claims (`support_check`, the `verify` extra), a different
+  stage this did not measure.
+- Reproduce: `uv run --with pyarrow python evals/answer_check_ragtruth.py --model <hhem .onnx>`;
+  MiniCheck: `uv run --extra verify --with pyarrow python evals/answer_check_minicheck.py`.
 - Size: the model is 220 MB on top of onnxruntime (74 MB), now a core dependency. With the base
   install (202 MB), the search model (30 MB) and the int8 reader (125 MB) the app is about 650 MB.
 - Not yet done: hosting the ONNX file (`RETRIEVER_HHEM_MODEL` is empty by default, so answers show

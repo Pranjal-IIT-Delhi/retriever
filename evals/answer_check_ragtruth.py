@@ -58,6 +58,16 @@ def metrics(truth: list[bool], removed: list[bool]) -> dict:
             "unsupported_caught": round(100 * recall, 2), "supported_wrongly_removed": round(100 * false_rate, 2)}
 
 
+def auroc(truth: list[bool], scores: list[float]) -> float:
+    """Chance that an unsupported sentence scores below a supported one (ties count half): how
+    well a checker ranks, whatever its threshold."""
+    bad = [s for s, t in zip(scores, truth, strict=True) if t]
+    good = [s for s, t in zip(scores, truth, strict=True) if not t]
+    if not bad or not good:
+        return 0.0
+    return round(sum((b < g) + 0.5 * (b == g) for b in bad for g in good) / (len(bad) * len(good)), 4)
+
+
 IDS = Path(__file__).with_name("ragtruth_answer_ids.txt")
 
 
@@ -106,7 +116,9 @@ def main() -> None:
             per_sentence.append({"id": row["id"], "sentence": text, "unsupported": bad, "alone": round(a, 4), "context": round(c, 4)})
     result = {"answers": args.answers or "measured set", "seed": args.seed, "threshold": args.threshold,
               "seconds_per_check": round((time.monotonic() - started) / max(2 * len(truth), 1), 3),
-              "alone": metrics(truth, alone), "with_question_and_previous": metrics(truth, with_context)}
+              "alone": metrics(truth, alone), "with_question_and_previous": metrics(truth, with_context),
+              "auroc": {"alone": auroc(truth, [s["alone"] for s in per_sentence]),
+                        "with_question_and_previous": auroc(truth, [s["context"] for s in per_sentence])}}
     print(json.dumps(result, indent=1))
     if args.out:
         args.out.write_text(json.dumps({"summary": result, "sentences": per_sentence}, indent=1), encoding="utf-8")
