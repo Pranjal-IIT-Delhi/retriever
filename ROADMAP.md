@@ -370,7 +370,14 @@ novel). So the checks below are lookups and counts made by code; models only pro
 programs (its robot policy), so every Wikidata lookup failed with HTTP 429. Wikimedia APIs now
 get "retriever/<version> (open-source research tool)". They wait once when asked for a pause
 (Retry-After of 30 s or less), and each name is asked once per session. This cloud container's
-shared IP was still being rate-limited after that, so a run here may show "not checked".
+shared IP is rate-limited at times. With the one wait, a live run of the lookups worked:
+- "zorbium" not found;
+- zirconium, Eiffel Tower, Mars, Golden Gate Bridge and "the Statue of Liberty" found;
+- the Zirconium Wikipedia page gave Q1038.
+
+Known limit: "Westlandia" (a made-up country in the no-answer set) is found, because a football
+club, RKVV Westlandia, has it as an alias. The subject check only says that something with that
+name exists. A made-up subject that shares a real name is left to the assumption check.
 
 Evals: for `expect_no_answer`, a disclosing sentence now counts as correct (`disclosed`), as
 abstaining does. "Could not be checked" is a warning, not a disclosure.
