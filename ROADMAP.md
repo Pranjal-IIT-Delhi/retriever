@@ -220,6 +220,23 @@ the web page shows only one progress line that keeps being replaced.
 Done when: a run on the web page and in the CLI shows every planned item and its final state,
 and the checklist matches the run's saved stats.
 
+Built 2026-12-13 (`retriever/checklist.py`). One item per planned sub-question (or framework
+slot), review follow-ups inserted before writing, then "write" and "check"; states waiting,
+searching, reading, working, done (N verified facts from M pages), nothing, error, skipped. Every
+change sends the whole list as a `checklist` event; the final list is saved in `Report.checklist`.
+Tests (`tests/unit/test_checklist.py`): the final checklist matches the findings (state, facts,
+searches) and the claim count; follow-ups go before writing; a budget cut shows failed steps, never
+"waiting"; framework slots and the hand-over to the planner; piped CLI lines; the terminal redraw;
+the web page's events and its folded summary.
+
+Real run, CLI piped, Qwen3-4B on CPU with SearXNG (2026-12-13), "Which is taller, the Eiffel Tower
+or the Statue of Liberty?": both steps went waiting → searching → reading → done (5 and 2
+verified facts, 3 pages each), then write and check; the final list matched the stats line (7
+facts, 6 statements checked, 2 removed). The run found three things, fixed the same day: piped
+lines wrapped at 80 columns, the step-start message repeated the checklist, and bm25s printed
+debug lines. Known limit: steps researched together are marked done together, after the slowest
+one, because verified facts are numbered in plan order once the group ends.
+
 ### Phase 2: Local folders (main feature)
 
 - `retriever add <folder>`, `retriever remove <folder>`, `retriever folders`.
