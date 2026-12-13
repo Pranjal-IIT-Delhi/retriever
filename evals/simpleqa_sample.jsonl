@@ -1,0 +1,20 @@
+{"id": "simpleqa-2324", "kind": "simpleqa", "question": "What day, month, and year did Disney Entertainment Projects open DisneyFest in Singapore?", "expected_any": ["October 30, 1997", "30 October 1997"]}
+{"id": "simpleqa-2904", "kind": "simpleqa", "question": "What were the first, middle, and last names of the 13th Deputy Speaker of the National Assembly of Pakistan?", "expected_any": ["Mohammad Nawaz Khokhar"]}
+{"id": "simpleqa-2343", "kind": "simpleqa", "question": "On what day and month was the first person born in Antarctica?", "expected_any": ["7 January"]}
+{"id": "simpleqa-4300", "kind": "simpleqa", "question": "In what year did Lambda Istanbul become an official organization?", "expected_any": ["2006"]}
+{"id": "simpleqa-3849", "kind": "simpleqa", "question": "Who was awarded the ICTP Ramanujan Prize in 2013?", "expected_any": ["Ye Tian"]}
+{"id": "simpleqa-3793", "kind": "simpleqa", "question": "How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022?", "expected_any": ["27"]}
+{"id": "simpleqa-980", "kind": "simpleqa", "question": "Who was Raúl Alfonsín's first Minister of Defense?", "expected_any": ["Raúl Borrás"]}
+{"id": "simpleqa-168", "kind": "simpleqa", "question": "What month, day, and year did Briana Scurry marry Chryssa Zizos?", "expected_any": ["1 June 2018", "June 1, 2018"]}
+{"id": "simpleqa-2820", "kind": "simpleqa", "question": "Who are the parents of Eleanor Manning O'Connor?", "expected_any": ["Delia Josephine Grady and James Manning"]}
+{"id": "simpleqa-1715", "kind": "simpleqa", "question": "What's the caption of Figure 5 of the paper \"Semantic Maps of Causation: New Hybrid Approaches Based on Corpora and Grammar Descriptions\" by Levshina 2022?", "expected_any": ["A MDS solution Top: dimensions 1 and 2; bottom: dimensions 1 and 3"]}
+{"id": "simpleqa-2596", "kind": "simpleqa", "question": "What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker?", "expected_any": ["2 December 2023", "December 2, 2023"]}
+{"id": "simpleqa-941", "kind": "simpleqa", "question": "What is the first and last name of the first woman to chair the American Heart Association Board of Directors?", "expected_any": ["Anne Golden"]}
+{"id": "simpleqa-411", "kind": "simpleqa", "question": "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?", "expected_any": ["Jesus"]}
+{"id": "simpleqa-72", "kind": "simpleqa", "question": "In Season 3 of the American version of \"The Circle,\" in which episode did Vince enter the game?", "expected_any": ["7", "seven"]}
+{"id": "simpleqa-464", "kind": "simpleqa", "question": "What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress?", "expected_any": ["March 2012"]}
+{"id": "simpleqa-841", "kind": "simpleqa", "question": "In what year did Washington, D.C.'s Gay Pride Day first name a person of color as the Grand Marshal of its parade?", "expected_any": ["1983"]}
+{"id": "simpleqa-1721", "kind": "simpleqa", "question": "Why was Bessie Smith dismissed from Black Swan Records during auditions?", "expected_any": ["she was considered too rough"]}
+{"id": "simpleqa-2876", "kind": "simpleqa", "question": "How many papers did Kunihiko Kodaira publish by 1941?", "expected_any": ["10", "ten"]}
+{"id": "simpleqa-4223", "kind": "simpleqa", "question": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?", "expected_any": ["David DeWitt"]}
+{"id": "simpleqa-295", "kind": "simpleqa", "question": "Marcia Bartusiak traces the term \"black hole\" to which physicist (first name, middle initial, and surname), who reportedly compared the phenomenon in the early 1960s to the Black Hole of Calcutta, a notorious prison where people entered but never left alive?", "expected_any": ["Robert H. Dicke"]}

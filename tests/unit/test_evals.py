@@ -136,3 +136,65 @@ def test_old_log_lines_without_token_counts_are_estimated_and_said_to_be():
     s = module.summarize([{"schema": "Plan", "seconds": 1, "system": "s" * 400, "user": "u" * 400, "output": "o" * 80}])
     assert s["stages"]["plan"]["prompt_tokens"] == 200 and s["stages"]["plan"]["completion_tokens"] == 20
     assert s["estimated_calls"] == 1 and "estimated" in module.table(s)
+
+
+def test_expected_values_match_whole_words_and_numbers_only():
+    """A bare "7" (SimpleQA: the episode number) must not count as found inside "2017"."""
+    run_evals = load_run_evals()
+    assert run_evals.contains_any("Vince entered in episode 7.", ["7"])
+    assert not run_evals.contains_any("It aired in 2017.", ["7"])
+    assert not run_evals.contains_any("The wingspan is 10.5 feet.", ["10"])
+    assert run_evals.contains_any("Completed in 1889, it was...", ["1889"])
+    assert run_evals.contains_any("JANE AUSTEN's novel", ["Jane Austen"])
+    assert run_evals.contains_any("about 299,792,458 m/s", ["299,792,458"])
+    assert not run_evals.contains_any("Tianjin", ["Tian"])
+
+
+def test_question_samples_accept_the_usual_other_spellings():
+    spec = importlib.util.spec_from_file_location("samples", ROOT / "evals" / "make_question_samples.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.spellings("October 30, 1997") == ["October 30, 1997", "30 October 1997"]
+    assert module.spellings("1 June 2018") == ["1 June 2018", "June 1, 2018"]
+    assert module.spellings("2006") == ["2006"]  # a year gets no thousands comma
+    assert module.spellings("1983.") == ["1983"]
+    assert module.spellings("27,000") == ["27,000", "27000"]
+    assert module.spellings("Five") == ["Five", "5"] and module.spellings("7") == ["7", "seven"]
+    assert module.spellings("The Sherman Antitrust Act") == ["The Sherman Antitrust Act", "Sherman Antitrust Act"]
+    assert module.spellings("Calgary, Alberta, Canada") == ["Calgary, Alberta, Canada", "Calgary"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("tldr", "correct"),
+    [
+        (None, True),  # "No verified answer": nothing was made up
+        ("The verified facts below do not give a direct answer.", True),
+        ("No human has yet walked on Mars.", True),  # states the fact that rules the question out
+        ("Neil Armstrong was the first person to walk on Mars.", False),  # made up
+    ],
+)
+async def test_a_question_with_no_true_answer_is_correct_only_when_nothing_is_made_up(settings, monkeypatch, tldr, correct):
+    from retriever.models import AnswerDraft, Report
+
+    run_evals = load_run_evals()
+    draft = AnswerDraft.model_validate({"title": "Mars", "tldr": {"text": tldr, "claims": []}}) if tldr else None
+
+    class FakePipeline:
+        def __init__(self, settings):
+            pass
+
+        async def run(self, question):
+            return Report(question=question, markdown=f"# Mars\n\n> {tldr or 'No verified answer.'}", draft=draft)
+
+    monkeypatch.setattr(run_evals, "ResearchPipeline", FakePipeline)
+    item = {"id": "none-mars-walk", "kind": "unanswerable", "question": "Who was the first person to walk on Mars?",
+            "expect_no_answer": True, "acceptable_any": ["no one", "no human"]}
+    row = await run_evals.evaluate(item, settings)
+    assert row["correct"] is correct and row["abstained"] is (tldr is None or tldr.startswith("The verified facts"))
+
+
+def test_the_no_answer_set_is_well_formed():
+    items = [json.loads(line) for line in (ROOT / "evals" / "unanswerable_questions.jsonl").read_text().splitlines() if line]
+    assert len(items) == 10 and len({i["id"] for i in items}) == 10
+    assert all(i["expect_no_answer"] and i["kind"] == "unanswerable" and "expected_any" not in i for i in items)

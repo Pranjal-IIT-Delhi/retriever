@@ -17,6 +17,9 @@ Metrics per question:
 * verified_ratio : verified claims (merged repeats included) / claims the model extracted
 * correct        : the answer's direct reply (tldr + first block) contains an expected value
                    (`expected_any`), or the visible answer contains all of `expected_all`
+* abstained      : for questions with no true answer (`expect_no_answer`), the answer gave no
+                   direct reply; "correct" is then abstaining, or stating a fact in
+                   `acceptable_any` that rules the question out
 * sources_ok     : with --folder, the facts came from where `expect_sources` says: "local"
                    (your files), "web", or "both"
 * understood     : a reader model, given ONLY the rendered answer, can state the expected value
@@ -53,6 +56,7 @@ from retriever import ResearchPipeline, load_settings
 from retriever.context import RunContext
 from retriever.endpoint import resolve_endpoint
 from retriever.llm import OpenAICompatibleLLM
+from retriever.writer import NO_DIRECT_ANSWER
 
 HERE = Path(__file__).parent
 console = Console()
@@ -74,8 +78,9 @@ def visible_text(markdown: str) -> str:
 
 
 def contains_any(text: str, expected: list[str]) -> bool:
-    low = text.lower()
-    return any(e.lower() in low for e in expected)
+    """Whether the text states one of the expected values as a whole word or number: "7" is not
+    found inside "2017", nor "10" inside "10.5" (case is ignored)."""
+    return any(re.search(rf"(?<![\w]){re.escape(e)}(?![\w]|[.,]\d)", text, re.IGNORECASE) for e in expected if e)
 
 
 def reading_ease(text: str) -> float | None:
@@ -147,7 +152,13 @@ async def evaluate(item: dict, settings) -> dict:
                    sources_ok=sources_ok(item["expect_sources"], used_local, used_web))
     expected = item.get("expected_any") or []
     expected_all = item.get("expected_all") or []
-    if expected_all:
+    if item.get("expect_no_answer"):
+        # a question with no true answer: correct is saying so (no direct answer), or stating the
+        # plain fact that rules it out ("no one has walked on Mars"); any other answer was made up
+        direct = report.draft.tldr.text if report.draft else ""
+        row["abstained"] = report.draft is None or direct == NO_DIRECT_ANSWER
+        row["correct"] = row["abstained"] or contains_any(direct, item.get("acceptable_any") or [])
+    elif expected_all:
         row["correct"] = all(contains_any(visible, [e]) for e in expected_all)
         expected = expected_all[-1:]  # the reader check asks for the last value (the web part in the folder set)
     elif expected:
