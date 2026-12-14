@@ -63,6 +63,13 @@ Baseline, 2026-12-13 (Qwen3-4B on 4 CPU cores, SearXNG with DuckDuckGo, quick de
 
 FRAMES, the folder questions and human-labelled citation precision are measured in Phase 8.
 
+Graded again on 2026-12-14 with the short-answer grader (`evals/run_evals.py`: only the short
+answer counts; dates and numbers are compared as values; "not attempted" is kept apart from
+"incorrect"; what code cannot decide goes to a person once, in `evals/answer_reviews.jsonl`):
+SimpleQA 10 correct, 4 incorrect, 3 not attempted; the 28 standard questions with an expected value
+26 correct and 2 incorrect. All 6 incorrect answers wait for a person's decision
+(`evals/baseline/2026-12-13/*.review.jsonl`).
+
 ### 2. Token savings (done)
 
 Small repair calls for broken JSON, no hidden reasoning on mechanical steps, query cache,

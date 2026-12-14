@@ -10,6 +10,7 @@ answer check.
 | `unanswerable.json` | the 10 questions with no true answer |
 | `simpleqa.json` | 17 of the 20 SimpleQA questions |
 | `*.llm.jsonl.gz` | every model call of those runs: prompt (passages included) and reply |
+| `*.review.jsonl` | the answers the short-answer grader (2026-12-14) could not decide: a person fills in `correct` and appends them to `evals/answer_reviews.jsonl` |
 | `trace.md` | where each wrong SimpleQA answer was lost (`evals/trace_losses.py`), with the cause of each |
 
 Phases 6 and 7 are validated offline on these files: where each answer was lost (search, pages,

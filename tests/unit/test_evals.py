@@ -232,3 +232,64 @@ def test_two_runs_are_compared_with_the_same_scoring():
     assert result["token_change_pct"] == -33.3  # 4,500 -> 3,000
     assert result["token_change_pct_both_correct"] == -50.0  # only q2: 3,000 -> 1,500
     assert "| q3 | no | no | 500 | 700 | 1 | 2 |" in load_compare_runs().table(result)
+
+
+def test_only_the_short_answer_is_graded_with_dates_and_numbers_compared_as_values():
+    grade = load_run_evals().grade
+    item = {"id": "q", "expected_any": ["October 30, 1997"]}
+    assert grade(item, "DisneyFest opened on 30 October 1997.", {}) == ("correct", False)
+    assert grade({"id": "q", "expected_any": ["27"]}, "Twenty-seven climbers died.", {}) == ("correct", False)
+    # a value further down the answer is not the reply to the question
+    assert grade(item, "It opened in the 1997-98 holiday season.", {}) == ("incorrect", True)
+
+
+def test_no_direct_reply_is_not_attempted_rather_than_incorrect():
+    run_evals = load_run_evals()
+    item = {"id": "q", "expected_any": ["1983"]}
+    assert run_evals.grade(item, "", {}) == ("not_attempted", False)
+    assert run_evals.grade(item, run_evals.NO_DIRECT_ANSWER, {}) == ("not_attempted", False)
+    row = {"markdown": "# Q\n\n> **No verified answer.** None of the pages read contained a quote.\n"}
+    assert run_evals.regrade(row, item, {}) == ("not_attempted", False)
+
+
+def test_a_person_decides_each_ungraded_answer_once(tmp_path):
+    """Kamalloo et al. (ACL 2023): over half of lexical-match failures are right, and automatic
+    judges are unreliable, so a person decides; the decision is kept and reused."""
+    run_evals = load_run_evals()
+    item = {"id": "simpleqa-1721", "expected_any": ["she was considered too rough"]}
+    answer = "Bessie Smith was dismissed for her rough singing style."
+    assert run_evals.grade(item, answer, {}) == ("incorrect", True)
+    reviews = tmp_path / "answer_reviews.jsonl"
+    reviews.write_text(json.dumps({"id": "simpleqa-1721", "short_answer": answer, "correct": True}) + "\n")
+    assert run_evals.grade(item, " " + answer.upper(), run_evals.load_reviews(reviews)) == ("correct", False)
+
+
+def test_answers_that_need_a_person_are_written_to_a_review_file(tmp_path, settings):
+    run_evals = load_run_evals()
+    rows = [{"id": "a", "question": "Q?", "expected": ["x"], "short_answer": "y", "grade": "incorrect",
+             "needs_review": True, "correct": False}]
+    summary = run_evals.save(tmp_path / "run.json", rows, settings)
+    assert summary["needs_review"] == 1
+    review = [json.loads(line) for line in (tmp_path / "run.review.jsonl").read_text().splitlines()]
+    assert review == [{"id": "a", "question": "Q?", "expected": ["x"], "short_answer": "y", "correct": None}]
+
+
+def test_baseline_grades_under_the_short_answer_grader():
+    """The 2026-12-13 baseline graded again (ROADMAP, Phase 6): SimpleQA 10 correct, 4 incorrect
+    (all for a person to review) and 3 not attempted; the 28 web30 questions with an expected value
+    26 correct and 2 for review (fact-challenger's short answer gives a depth, not the place;
+    exp-sky's says "scatters")."""
+    run_evals = load_run_evals()
+    reviews = {}  # graded by code alone, before any person's decision
+    for name, questions, expected in (
+        ("simpleqa", "simpleqa_sample.jsonl", {"correct": 10, "incorrect": 4, "not_attempted": 3}),
+        ("web30", "questions.jsonl", {"correct": 26, "incorrect": 2}),
+    ):
+        items = {q["id"]: q for q in map(json.loads, (ROOT / "evals" / questions).read_text().splitlines()) if q}
+        rows = json.loads((ROOT / "evals" / "baseline" / "2026-12-13" / f"{name}.json").read_text())["rows"]
+        grades: dict[str, int] = {}
+        for r in rows:
+            if items[r["id"]].get("expected_any"):
+                g, _ = run_evals.regrade(r, items[r["id"]], reviews)
+                grades[g] = grades.get(g, 0) + 1
+        assert grades == expected, name

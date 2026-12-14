@@ -32,7 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from answer_match import match
+from answer_match import match, short_answer
 
 STAGES = ["search", "passages", "extracted", "verified", "answer"]
 RANK = {"exact": 3, "equivalent": 2, "partial": 1, None: 0}
@@ -72,14 +72,6 @@ def _json(output) -> dict:
     except (TypeError, ValueError):
         return {}
 
-
-def short_answer(markdown: str) -> str:
-    """The direct reply of a rendered answer: its first bold quote line that is not a notice."""
-    for line in (markdown or "").splitlines():
-        m = re.match(r"> \*\*(.+?)\*\*", line)
-        if m and not m.group(1).startswith("Note:"):
-            return m.group(1).strip()
-    return ""
 
 
 def stage_texts(entries: list[dict], markdown: str) -> tuple[dict[str, str], list[str]]:

@@ -40,6 +40,16 @@ _DATE_PATTERNS = [
 _NUMBER = re.compile(r"(?<![\w.,])-?\d{1,3}(?:[,   ]\d{3})+(?:\.\d+)?(?![\w]|[.,]\d)"
                      r"|(?<![\w.,])-?\d+(?:\.\d+)?(?![\w]|[.,]\d)")
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
+_UNITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
+          "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+_TENS = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+# "zero" and "one" are left out: "one of the first" is rarely the number 1
+NUMBER_WORDS = {w: i for i, w in enumerate(_UNITS) if i > 1} | {
+    f"{t}{sep}{u}" if u else t: 20 + 10 * i + j
+    for i, t in enumerate(_TENS) for j, u in enumerate(["", *_UNITS[1:10]]) for sep in ("-", " ")
+}
+_NUMBER_WORD = re.compile(r"(?<![\w-])(" + "|".join(sorted(map(re.escape, NUMBER_WORDS), key=len, reverse=True)) + r")(?![\w-])",
+                          re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -64,8 +74,9 @@ def dates(text: str) -> list[Date]:
 
 
 def numbers(text: str) -> list[float]:
-    """Every number in the text, thousands separators removed."""
-    out = []
+    """Every number in the text, thousands separators removed; numbers under 100 written as words
+    ("twenty-seven") count too."""
+    out = [float(NUMBER_WORDS[m.group(1).lower()]) for m in _NUMBER_WORD.finditer(text)]
     for m in _NUMBER.finditer(text):
         raw = re.sub(r"[,   ]", "", m.group())
         try:
@@ -122,3 +133,12 @@ def match(text: str, expected: list[str], aliases: list[str] | None = None) -> s
 def states(text: str, expected: list[str], aliases: list[str] | None = None) -> bool:
     """Whether the text states the answer, for grading: an exact or equivalent match."""
     return match(text, expected, aliases) in ("exact", "equivalent")
+
+
+def short_answer(markdown: str) -> str:
+    """The direct reply of a rendered answer: its first bold quote line that is not a notice."""
+    for line in (markdown or "").splitlines():
+        m = re.match(r"> \*\*(.+?)\*\*", line)
+        if m and not m.group(1).startswith("Note:"):
+            return m.group(1).strip()
+    return ""

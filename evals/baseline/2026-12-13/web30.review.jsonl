@@ -1,0 +1,2 @@
+{"id": "fact-challenger", "question": "What is the deepest known point in Earth's oceans?", "expected": ["Challenger Deep"], "short_answer": "The deepest known point is 10,935 meters, with a margin of ±6 meters.", "correct": null}
+{"id": "exp-sky", "question": "Why is the sky blue?", "expected": ["Rayleigh", "scatter"], "short_answer": "Blue light scatters more in the atmosphere due to its shorter wavelength, making the sky appear blue during the day.", "correct": null}
