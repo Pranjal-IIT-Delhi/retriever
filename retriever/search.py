@@ -240,13 +240,14 @@ async def _wikipedia(ctx: RunContext, query: str, limit: int) -> list[SearchHit]
     its search does not throttle the way free web search does."""
     s = ctx.settings
     lang = s.wikipedia_language.strip() or "en"
-    resp = await ctx.http.get(
+    from .trust import wikimedia_get  # its own User-Agent: a browser's gets HTTP 429 from Wikimedia
+
+    data = await wikimedia_get(
+        ctx,
         f"https://{lang}.wikipedia.org/w/api.php",
-        params={"action": "query", "list": "search", "srsearch": query, "srlimit": limit, "format": "json", "utf8": 1},
-        timeout=s.search_timeout,
+        {"action": "query", "list": "search", "srsearch": query, "srlimit": limit, "format": "json", "utf8": 1},
     )
-    resp.raise_for_status()
-    items = (resp.json().get("query") or {}).get("search") or []
+    items = (data.get("query") or {}).get("search") or []
     return [
         SearchHit(
             title=r.get("title") or "",

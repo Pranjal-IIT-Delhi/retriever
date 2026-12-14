@@ -18,7 +18,7 @@ import re
 
 import httpx
 
-from .context import RunContext
+from .context import RunContext, is_wikimedia, wikimedia_user_agent
 from .models import Document
 from .search import is_skipped
 
@@ -108,7 +108,8 @@ def looks_like_pdf(url: str, content_type: str, head: bytes) -> bool:
 
 async def _download(ctx: RunContext, url: str) -> tuple[int, str, bytes, bool]:
     s = ctx.settings
-    async with ctx.http.stream("GET", url, timeout=s.fetch_timeout, follow_redirects=True) as resp:
+    headers = {"User-Agent": wikimedia_user_agent(s)} if is_wikimedia(url) else None
+    async with ctx.http.stream("GET", url, headers=headers, timeout=s.fetch_timeout, follow_redirects=True) as resp:
         content_type = resp.headers.get("content-type", "").lower()
         chunks: list[bytes] = []
         size = 0

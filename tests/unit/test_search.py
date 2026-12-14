@@ -174,6 +174,20 @@ async def test_wikipedia_search_gives_article_links_and_plain_snippets(settings)
 
 @pytest.mark.asyncio
 @respx.mock
+async def test_wikipedia_search_is_asked_under_retrievers_own_name(settings):
+    """2026-12-14 capture: every Wikipedia search got HTTP 429 ("we suspect this request is
+    automated") because it carried a browser's User-Agent. It now names retriever and a contact."""
+    settings.search_providers = ["wikipedia"]
+    route = respx.get("https://en.wikipedia.org/w/api.php").mock(
+        return_value=httpx.Response(200, json={"query": {"search": [{"title": "Bridge", "snippet": "x"}]}}))
+    async with httpx.AsyncClient(headers={"User-Agent": settings.user_agent}) as http:
+        await web_search(RunContext(settings=settings, question="q", http=http), "bridge")
+    agent = route.calls[0].request.headers["User-Agent"]
+    assert agent.startswith("retriever/") and "Mozilla" not in agent and "github.com" in agent
+
+
+@pytest.mark.asyncio
+@respx.mock
 async def test_free_providers_are_asked_when_the_configured_ones_find_nothing(settings):
     """simpleqa-2596 and -1715 (2026-12-13 baseline): SearXNG with DuckDuckGo returned nothing for
     every query, so no page was read. A search that finds nothing now asks the fallbacks."""

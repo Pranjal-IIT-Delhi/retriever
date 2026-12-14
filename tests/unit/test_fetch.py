@@ -82,3 +82,24 @@ async def test_reader_fallback_used_when_local_fetch_fails(settings):
         ctx = RunContext(settings=settings, question="q", http=http)
         doc = await fetch_document(ctx, "https://blocked.org/page")
     assert doc is not None and "Readable text" in doc.text
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_wikipedia_pages_are_asked_for_under_retrievers_own_name(settings):
+    """Wikimedia answers a browser's User-Agent from a program with HTTP 429 (2026-12-14 capture):
+    Wikipedia pages are fetched as retriever, with contact details; other sites keep the usual one."""
+    settings.min_document_chars = 10
+    settings.wikimedia_contact = "me@example.org"
+    wiki = respx.get("https://en.wikipedia.org/wiki/Bridge").mock(
+        return_value=httpx.Response(200, html=ARTICLE, headers={"content-type": "text/html; charset=utf-8"}))
+    other = respx.get("https://site.org/article").mock(
+        return_value=httpx.Response(200, html=ARTICLE, headers={"content-type": "text/html; charset=utf-8"}))
+    async with httpx.AsyncClient(headers={"User-Agent": settings.user_agent}) as http:
+        ctx = RunContext(settings=settings, question="q", http=http)
+        assert await fetch_document(ctx, "https://en.wikipedia.org/wiki/Bridge") is not None
+        assert await fetch_document(ctx, "https://site.org/article") is not None
+    agent = wiki.calls[0].request.headers["User-Agent"]
+    assert agent.startswith("retriever/") and "Mozilla" not in agent
+    assert "github.com/Pranjal-IIT-Delhi/retriever" in agent and "me@example.org" in agent
+    assert other.calls[0].request.headers["User-Agent"] == settings.user_agent

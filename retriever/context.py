@@ -25,6 +25,28 @@ from .privacy import web_safe, words_of
 
 EventHandler = Callable[[str, str], None]
 
+# Wikimedia refuses browser-like User-Agents from programs (its robot policy, https://w.wiki/4wJS,
+# treats bot traffic under a browser's name as malicious): its sites are told plainly what is asking
+# and how to reach whoever runs it.
+WIKIMEDIA_SITES = ("wikipedia.org", "wikidata.org", "wikimedia.org", "wiktionary.org", "wikisource.org",
+                   "wikibooks.org", "wikiquote.org", "wikinews.org", "wikiversity.org", "wikivoyage.org",
+                   "mediawiki.org")
+PROJECT_URL = "https://github.com/Pranjal-IIT-Delhi/retriever"
+
+
+def is_wikimedia(url: str) -> bool:
+    host = (urlsplit(url).hostname or "").lower()
+    return any(host == site or host.endswith("." + site) for site in WIKIMEDIA_SITES)
+
+
+def wikimedia_user_agent(settings: Settings) -> str:
+    """`retriever/0.2.0 (https://github.com/...; you@example.org) httpx/0.28.1`: the format the
+    Wikimedia User-Agent policy asks for (name/version, contact details, library/version)."""
+    from . import __version__
+
+    contact = "; ".join(c for c in (PROJECT_URL, settings.wikimedia_contact.strip()) if c)
+    return f"retriever/{__version__} ({contact}) httpx/{httpx.__version__}"
+
 
 class BudgetExceeded(RuntimeError):
     """Raised when a run has used up its model-call or token budget."""
@@ -113,6 +135,7 @@ class RunContext:
         self.budget = Budget(max_llm_calls=self.settings.max_llm_calls, max_tokens=self.settings.max_run_tokens)
         self.llm_slots = asyncio.Semaphore(self.settings.llm_concurrency)
         self.fetch_slots = asyncio.Semaphore(self.settings.fetch_concurrency)
+        self.wikimedia_slots = asyncio.Semaphore(self.settings.wikimedia_concurrency)
         self._host_slots: dict[str, asyncio.Semaphore] = defaultdict(
             lambda: asyncio.Semaphore(self.settings.per_host_concurrency)
         )

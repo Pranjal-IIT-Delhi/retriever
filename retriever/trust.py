@@ -30,15 +30,12 @@ from urllib.parse import unquote, urlsplit
 
 from rapidfuzz import fuzz
 
-from .context import RunContext, domain_of
+from .context import RunContext, domain_of, wikimedia_user_agent
 from .models import Plan, VerifiedClaim
 
 logger = logging.getLogger("retriever.trust")
 
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
-# Wikimedia refuses browser-like User-Agents from programs (its robot policy, https://w.wiki/4wJS):
-# its APIs are told plainly what is asking.
-WIKIMEDIA_USER_AGENT = "retriever/{version} (open-source research tool) httpx"
 MAX_RETRY_AFTER = 30  # seconds: wait this long at most, once, when Wikimedia asks for a pause
 COPY_RATIO = 90  # quotes this similar on two sites are one source copied, not two...
 COPY_MIN_CHARS = 60  # ...when long enough: short facts ("boiling point 4409 °C") are worded alike anyway
@@ -71,12 +68,12 @@ def _name_key(name: str) -> str:
 
 
 async def wikimedia_get(ctx: RunContext, url: str, params: dict) -> dict:
-    """GET a Wikimedia API, waiting once when it asks for a short pause (HTTP 429, Retry-After)."""
-    from . import __version__
-
-    headers = {"User-Agent": WIKIMEDIA_USER_AGENT.format(version=__version__)}
+    """GET a Wikimedia API with its own User-Agent and a few calls at a time, waiting once when it
+    asks for a short pause (HTTP 429, Retry-After)."""
+    headers = {"User-Agent": wikimedia_user_agent(ctx.settings)}
     for attempt in range(2):
-        resp = await ctx.http.get(url, params=params, headers=headers, timeout=ctx.settings.search_timeout)
+        async with ctx.wikimedia_slots:
+            resp = await ctx.http.get(url, params=params, headers=headers, timeout=ctx.settings.search_timeout)
         wait = resp.headers.get("retry-after", "")
         if resp.status_code == 429 and attempt == 0 and wait.isdigit() and int(wait) <= MAX_RETRY_AFTER:
             logger.info("Wikimedia asks to wait %ss", wait)

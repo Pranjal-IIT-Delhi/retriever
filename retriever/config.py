@@ -246,6 +246,14 @@ class Settings(BaseSettings):
     reader_fallback: Literal["jina", "none"] = Field(
         default="jina", description="Retry pages that fail locally through the Jina Reader service"
     )
+    wikimedia_contact: str = Field(
+        default="",
+        description="An email or web address Wikimedia can reach you at, added to the User-Agent sent to "
+        "Wikipedia and Wikidata (their robot policy asks programs for contact details)",
+    )
+    wikimedia_concurrency: int = Field(
+        default=2, ge=1, le=8, description="Wikipedia and Wikidata API calls allowed in flight at once"
+    )
     user_agent: str = (
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/130.0 Safari/537.36 retriever-research-agent"
