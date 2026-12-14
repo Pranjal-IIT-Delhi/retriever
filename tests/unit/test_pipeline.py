@@ -189,3 +189,41 @@ def test_cli_treats_command_words_inside_questions_as_questions(monkeypatch):
     cli.main(["web", "--port", "9000"])
     cli.main(["setup", "a", "vpn", "on", "linux?"])
     assert seen == [("cmd", "doctor"), ("cmd", "web"), ("ask", ["setup", "a", "vpn", "on", "linux?"])]
+
+
+@pytest.mark.asyncio
+async def test_pages_found_for_the_question_as_written_are_read(settings):
+    """simpleqa-841 (2026-12-13 baseline): the planner's queries found nothing, the question as
+    written found the answer, and no page was read. The planned sub-questions now also use the
+    question's own results."""
+    question = "In what year did the city parade first name a person of color as grand marshal?"
+    page = Document(url="https://p.org/parade", title="Parade",
+                    text="Parade history.\nIn 1983 the parade first named a person of color as grand marshal.")
+
+    def plan(user):
+        return {"understanding": "x", "language": "English", "clarification_question": "",
+                "sub_questions": [{"id": "S1", "question": "First grand marshal of color?",
+                                   "search_queries": ["grand marshal history"]}]}
+
+    def extract(user):
+        if "1983" not in user:
+            return {"claims": []}
+        return {"claims": [{"claim": "The first was named in 1983.",
+                            "quote": "In 1983 the parade first named a person of color as grand marshal", "passage_id": "P1"}]}
+
+    tools = FakeTools({question: [SearchHit(url=page.url, title="Parade")]}, {page.url: page})
+    llm = FakeLLM(handlers(Plan=plan, ClaimExtraction=extract))
+    report = await ResearchPipeline(settings, llm=llm, tools=tools).run(question)
+    assert tools.searched == [question, "grand marshal history", question]
+    assert page.url in tools.fetched
+    assert [c.claim for c in report.claims] == ["The first was named in 1983."]
+
+
+@pytest.mark.asyncio
+async def test_follow_ups_do_not_repeat_the_question_as_written(settings):
+    tools = FakeTools(RESULTS, PAGES)
+    follow = {"done": False, "missing": "x", "follow_ups": [{"id": "f1", "question": "More?", "search_queries": ["more"]}]}
+    llm = FakeLLM(handlers(Review=lambda u: follow))
+    await ResearchPipeline(settings, llm=llm, tools=tools).run("Which came first, Alpha or Beta engine?")
+    i = tools.searched.index("more")
+    assert "Which came first, Alpha or Beta engine?" not in tools.searched[i:]

@@ -397,7 +397,9 @@ async def test_planned_searches_lose_the_details_the_planner_saw_in_files(settin
     events = []
     web, pipeline = run_with(settings, index, folder, lambda u: {"claims": []}, plan=file_detail_plan, events=events)
     await pipeline.run("What budget was approved for Zephyr?")
-    assert web.searched[1:] == ["Zephyr budget approved"]  # after the scout's search with the question itself
+    # after the scout's search with the question itself; the question as written comes last
+    # (a real run serves it from the search cache)
+    assert web.searched[1:] == ["Zephyr budget approved", "What budget was approved for Zephyr"]
     assert any("searching the web for: Zephyr budget approved" in m for m in events)
 
 
@@ -406,7 +408,8 @@ async def test_by_default_searches_go_as_written(settings, index, folder):
     assert settings.file_privacy == "off"
     web, pipeline = run_with(settings, index, folder, lambda u: {"claims": []}, plan=file_detail_plan)
     await pipeline.run("What budget was approved for Zephyr?")
-    assert web.searched[1:] == ["Zephyr budget approved 42,000 euros 3 May", "42,000 euros"]
+    assert web.searched[1:] == ["Zephyr budget approved 42,000 euros 3 May", "42,000 euros",
+                                "What budget was approved for Zephyr?"]
 
 
 @pytest.mark.asyncio

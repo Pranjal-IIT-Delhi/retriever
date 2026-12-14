@@ -144,7 +144,9 @@ fetch, passage selection or extraction.
    The fixtures themselves are not saved yet: capturing them needs one networked run of search
    and page reading (no model).
 3. **Fixes, chosen by what steps 1 and 2 show.** Candidates:
-   - always also search the question as written;
+   - always also search the question as written (done 2026-12-14: the planned sub-questions also
+     read the results of the question as written, which the scout search already fetched, so no
+     new request; 841 and 2324 in the trace);
    - more search providers;
    - read further when the first pages lack the answer;
    - passage ranking by a reranker;
