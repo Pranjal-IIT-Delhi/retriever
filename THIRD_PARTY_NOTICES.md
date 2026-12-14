@@ -94,7 +94,8 @@ huggingface-hub) are installed from PyPI under their own permissive licences.
 
 The answer check's model is [HHEM-2.1-Open](https://huggingface.co/vectara/hallucination_evaluation_model)
 by Vectara (Apache-2.0), exported to ONNX (fp16) from upstream revision `de9a5e6b`. It is not shipped
-with the package. Its tokenizer is the [FLAN-T5-base](https://huggingface.co/google/flan-t5-base)
+with the package: it is downloaded on first use from [pranjal278/hhem-2.1-open-onnx](https://huggingface.co/pranjal278/hhem-2.1-open-onnx),
+which holds the export, its licence and the script that made it. Its tokenizer is the [FLAN-T5-base](https://huggingface.co/google/flan-t5-base)
 tokenizer by Google (Apache-2.0), downloaded from Hugging Face on first use. The answer-check
 measurement uses the RAGTruth test set ([wandb/RAGTruth-processed](https://huggingface.co/datasets/wandb/RAGTruth-processed), MIT).
 The framework mode's reader, [deepset/roberta-base-squad2](https://huggingface.co/deepset/roberta-base-squad2)

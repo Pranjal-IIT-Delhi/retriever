@@ -21,6 +21,12 @@ from typing import Literal
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# HHEM-2.1-Open as ONNX fp16 (220 MB), made from vectara/hallucination_evaluation_model at revision
+# de9a5e6b and checked against it (99.7% the same verdicts on 300 RAGTruth pairs); the repository
+# holds the export script. Pinned: a change to the repository needs a release of retriever.
+HHEM_MODEL = "pranjal278/hhem-2.1-open-onnx@04e4b5f7de1d6275c0535a5852eacc671eb2b8d4"
+HHEM_TOKENIZER = "google/flan-t5-base@7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
+
 DEFAULT_SKIP_DOMAINS = [
     # Video and social sites whose pages carry little extractable text.
     "youtube.com",
@@ -35,12 +41,58 @@ DEFAULT_SKIP_DOMAINS = [
     "grokipedia.com",
 ]
 
+# Fiction, fan writing, alternate history and satire: pages that state made-up things as if they
+# were true. An entry is a site (it covers its subdomains) or a site and path ("reddit.com/r/x").
+DEFAULT_UNRELIABLE_SOURCES = [
+    # fan wikis and fan fiction
+    "fandom.com",
+    "wikia.com",
+    "wikia.org",
+    "archiveofourown.org",
+    "fanfiction.net",
+    "fictionpress.com",
+    "wattpad.com",
+    "royalroad.com",
+    "scribblehub.com",
+    "tvtropes.org",
+    # alternate history
+    "alternatehistory.com",
+    "althistory.fandom.com",
+    "reddit.com/r/althistory",
+    "reddit.com/r/imaginarymaps",
+    # writing prompts and stories
+    "reddit.com/r/writingprompts",
+    "reddit.com/r/nosleep",
+    "reddit.com/r/hfy",
+    "reddit.com/r/shortstories",
+    # satire
+    "theonion.com",
+    "babylonbee.com",
+    "clickhole.com",
+    "thebeaverton.com",
+    "newsthump.com",
+    "thedailymash.co.uk",
+    "waterfordwhispersnews.com",
+    "theshovel.com.au",
+    "duffelblog.com",
+    "reductress.com",
+    "newsbiscuit.com",
+    "the-postillon.com",
+    "der-postillon.com",
+    "legorafi.fr",
+    "elmundotoday.com",
+    "worldnewsdailyreport.com",
+    "empirenews.net",
+    "nationalreport.net",
+]
+
 Depth = Literal["quick", "standard", "thorough"]
 
 # Each depth is a set of budgets. Settings given explicitly always win over the preset.
 DEPTH_PRESETS: dict[str, dict[str, int]] = {
     "quick": {
         "max_llm_calls": 20,
+        "max_run_tokens": 40_000,
         "max_subquestions": 2,
         "max_review_rounds": 0,
         "pages_per_subquestion": 3,
@@ -48,6 +100,7 @@ DEPTH_PRESETS: dict[str, dict[str, int]] = {
     },
     "standard": {
         "max_llm_calls": 50,
+        "max_run_tokens": 120_000,
         "max_subquestions": 4,
         "max_review_rounds": 1,
         "pages_per_subquestion": 5,
@@ -55,6 +108,7 @@ DEPTH_PRESETS: dict[str, dict[str, int]] = {
     },
     "thorough": {
         "max_llm_calls": 120,
+        "max_run_tokens": 300_000,
         "max_subquestions": 8,
         "max_review_rounds": 3,
         "pages_per_subquestion": 8,
@@ -122,12 +176,24 @@ class Settings(BaseSettings):
 
     # --- Budgets (safety limits, not decisions); defaults are the "standard" depth ---
     max_llm_calls: int = Field(default=50, ge=5, le=2000)
+    max_run_tokens: int = Field(
+        default=120_000, ge=0, le=10_000_000,
+        description="Model tokens (prompt and reply) one question may use; research stops at 75% so the answer "
+        "can still be written and checked. 0: no limit",
+    )
     max_subquestions: int = Field(default=4, ge=1, le=50)
     max_review_rounds: int = Field(default=1, ge=0, le=10)
     max_followups_per_round: int = Field(default=3, ge=0, le=20)
 
     # --- Search ---
-    search_providers: list[str] = Field(default_factory=lambda: ["brave", "searxng", "exa", "tavily", "jina", "ddgs"])
+    search_providers: list[str] = Field(
+        default_factory=lambda: ["brave", "searxng", "exa", "tavily", "jina", "wikipedia", "ddgs"]
+    )
+    search_fallback: list[str] = Field(
+        default_factory=lambda: ["wikipedia", "ddgs"],
+        description="Free providers asked when every provider in search_providers found nothing or failed",
+    )
+    wikipedia_language: str = Field(default="en", description="Wikipedia edition the wikipedia provider searches")
     search_results_per_query: int = Field(default=6, ge=1, le=20)
     search_timeout: float = Field(default=15.0, ge=2)
     ddgs_retries: int = Field(default=2, ge=0, le=6, description="Retries with backoff when free search is rate-limited")
@@ -185,6 +251,11 @@ class Settings(BaseSettings):
         "Chrome/130.0 Safari/537.36 retriever-research-agent"
     )
     skip_domains: list[str] = Field(default_factory=lambda: list(DEFAULT_SKIP_DOMAINS))
+    unreliable_sources: list[str] = Field(
+        default_factory=lambda: list(DEFAULT_UNRELIABLE_SOURCES),
+        description="Fiction, fan, alternate-history and satire sites never read as evidence: a site (with its "
+        "subdomains) or a site and path such as reddit.com/r/writingprompts",
+    )
 
     # --- Evidence selection ---
     passage_words: int = Field(default=120, ge=30, le=600)
@@ -212,17 +283,36 @@ class Settings(BaseSettings):
         "calculated numbers. If the checker cannot run, the answer is shown as not checked",
     )
     hhem_model: str = Field(
-        default="",
-        description="Where HHEM-2.1-Open (ONNX) comes from: a Hugging Face repository, a local folder or a local "
-        ".onnx file. Empty: the answer check cannot run and answers are shown as not checked",
+        default=HHEM_MODEL,
+        description="Where HHEM-2.1-Open (ONNX) comes from: a Hugging Face repository (owner/name, or "
+        "owner/name@commit to pin one revision), a local folder or a local .onnx file. Empty: the answer check "
+        "cannot run and answers are shown as not checked",
     )
     hhem_file: str = Field(default="hhem-2.1-open-fp16.onnx", description="The ONNX file in that repository or folder")
     hhem_tokenizer: str = Field(
-        default="google/flan-t5-base",
+        default=HHEM_TOKENIZER,
         description="The FLAN-T5-base tokenizer HHEM uses: a Hugging Face repository, a folder or a tokenizer.json",
     )
     hhem_threshold: float = Field(
         default=0.5, ge=0, le=1, description="A statement HHEM scores below this is removed (0.5: HHEM's own default)"
+    )
+
+    # --- Is the answer about what was asked, and is it trusted? (trust.py) ---
+    subject_check: Literal["wikidata", "off"] = Field(
+        default="wikidata",
+        description="Look the question's subject up in Wikidata; when it is not there and the research was about "
+        "something else, the answer says so at the top",
+    )
+    assumption_check: Literal["hhem", "off"] = Field(
+        default="hhem",
+        description="When a question takes something unusual for granted, research that first; HHEM judges it "
+        "against the quotes found, and without enough independent sources the question is not answered",
+    )
+    assumption_sources: int = Field(
+        default=2, ge=1, le=5, description="Independent sites that must support a question's assumption"
+    )
+    single_source: Literal["note", "off"] = Field(
+        default="note", description="Say so when the direct answer rests on one web site only"
     )
 
     @model_validator(mode="after")

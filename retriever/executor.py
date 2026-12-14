@@ -33,7 +33,7 @@ from .models import (
 )
 from .planner import dependency_levels
 from .prompts import EXTRACT_SENTENCES_SYSTEM, EXTRACT_SYSTEM, EXTRACT_USER, QUERY_REWRITE_SYSTEM
-from .search import merge_results
+from .search import merge_results, query_key
 from .verify import check_quotes, check_support, claims_from_sentences
 
 logger = logging.getLogger("retriever.executor")
@@ -106,6 +106,18 @@ async def _queries_for(ctx: RunContext, llm, sq: PlannedQuestion) -> list[str]:
         return sq.search_queries
 
 
+def with_question(ctx: RunContext, queries: list[str]) -> list[str]:
+    """The planned queries plus the question as the user wrote it. The planner rewrites the
+    question, and rewriting can drop the very words that find the page: in the 2026-12-13
+    baseline, two SimpleQA answers were in the results for the question as written but not for
+    the planner's queries (evals/baseline/2026-12-13/trace.md). The question was already searched
+    once before planning, so the results come from the run's search cache, with no new request."""
+    question = ctx.question.strip()
+    if not question or query_key(question) in {query_key(q) for q in queries}:
+        return queries
+    return [*queries, question]
+
+
 SIMILAR_QUESTION = 85  # rapidfuzz token_set_ratio
 
 
@@ -124,17 +136,23 @@ def read_for_similar_question(ctx: RunContext, question: str) -> set[tuple[str, 
 
 
 async def research_subquestion(
-    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False, local: Tools | None = None
+    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False, local: Tools | None = None,
+    question_too: bool = False,
 ) -> tuple[Finding, list[VerifiedClaim]]:
     """Research one sub-question. With `local` (the user's folders), those are read first and
-    the web only for what they do not answer (unless the sources are set to local only)."""
+    the web only for what they do not answer (unless the sources are set to local only).
+    `question_too`: the web search also uses the question as written (`with_question`)."""
     finding = Finding(subquestion_id=sq.id, question=sq.question)
     ctx.emit("subquestion", f"{sq.id}: {sq.question}")
 
+    ctx.checklist.add(sq.id, sq.question, "follow-up" if follow_up else "planned")
+    ctx.checklist.update(sq.id, state="searching", searches=list(sq.search_queries))
     queries = await _queries_for(ctx, llm, sq)
     finding.queries = queries
+    ctx.checklist.update(sq.id, searches=list(queries))
+    web_queries_for = (lambda qs: with_question(ctx, qs)) if question_too else (lambda qs: qs)
     if local is None:
-        return finding, await _read_and_extract(ctx, llm, tools, sq, queries, finding, follow_up, "pages")
+        return finding, await _read_and_extract(ctx, llm, tools, sq, web_queries_for(queries), finding, follow_up, "pages")
 
     claims = await _read_and_extract(ctx, llm, local, sq, queries, finding, follow_up, "files")
     if ctx.settings.sources == "local":
@@ -146,7 +164,7 @@ async def research_subquestion(
     # part they did not answer (the model's `missing`). Every search is first stripped of words
     # seen in the files (privacy.py); one with too little left is not made.
     if not claims:
-        web_queries, why = ctx.web_queries(queries), "not answered by your files"
+        web_queries, why = ctx.web_queries(web_queries_for(queries)), "not answered by your files"
     else:
         web_queries = ctx.web_queries([finding.missing]) or ctx.web_queries(queries)
         why = f"your files do not say: {finding.missing}"
@@ -191,6 +209,8 @@ async def _read_and_extract(
     docs = {d.url: d for d in docs_list if d is not None}
     finding.pages_read = list(docs)
     ctx.emit("read", f"{sq.id}: read {len(docs)} of {len(hits)} {what}")
+    if docs:
+        ctx.checklist.update(sq.id, state="reading")
     if not docs:
         finding.status, finding.note = "no_pages", f"no {what[:-1]} could be read"
         return []
@@ -253,10 +273,11 @@ def _register(ctx: RunContext, finding: Finding, claims: list[VerifiedClaim]) ->
 
 
 async def _safe_research(
-    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False, local: Tools | None = None
+    ctx: RunContext, llm, tools: Tools, sq: PlannedQuestion, follow_up: bool = False, local: Tools | None = None,
+    question_too: bool = False,
 ) -> tuple[Finding, list[VerifiedClaim]]:
     try:
-        return await research_subquestion(ctx, llm, tools, sq, follow_up, local)
+        return await research_subquestion(ctx, llm, tools, sq, follow_up, local, question_too)
     except BudgetExceeded as exc:
         return Finding(subquestion_id=sq.id, question=sq.question, status="error", note=str(exc)), []
     except Exception as exc:  # one failing sub-question must not sink the run
@@ -272,21 +293,26 @@ async def run_questions(
     questions: list[PlannedQuestion],
     follow_up: bool = False,
     local: Tools | None = None,
+    question_too: bool = False,
 ) -> list[Finding]:
     """Run sub-questions level by level; each level runs in parallel.
 
     `follow_up` marks the reviewer's follow-up questions: they skip passages already read for a
-    similar question.
+    similar question. `question_too` (the planned sub-questions) also searches the web for the
+    question as written.
 
     Claims are registered after each level, in plan order, so claim ids (and therefore
     citation numbers) do not depend on which request happened to finish first.
     """
     results: list[Finding] = []
     for level in dependency_levels(questions, already_done=set(ctx.findings)):
-        outcomes = await asyncio.gather(*(_safe_research(ctx, llm, tools, sq, follow_up, local) for sq in level))
+        outcomes = await asyncio.gather(
+            *(_safe_research(ctx, llm, tools, sq, follow_up, local, question_too) for sq in level)
+        )
         for finding, claims in outcomes:
             _register(ctx, finding, claims)
             ctx.findings[finding.subquestion_id] = finding
+            ctx.checklist.finish_research(finding)
             ctx.ledger.append(ledger_line(finding, ctx))
             results.append(finding)
     return results

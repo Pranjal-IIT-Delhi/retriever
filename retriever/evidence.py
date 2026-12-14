@@ -115,6 +115,7 @@ def bm25_rank(query: str, passages: list[Passage], k: int) -> list[Passage]:
         return []
     import bm25s
 
+    logging.getLogger("bm25s").setLevel(logging.WARNING)  # bm25s sets its own logger to DEBUG on import
     stemmer = _stemmer()
     corpus = bm25s.tokenize([p.text for p in passages], stopwords="en", stemmer=stemmer, show_progress=False)
     retriever = bm25s.BM25()

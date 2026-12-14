@@ -1,0 +1,346 @@
+"""Is the answer about what was asked, and does it rest on sources that can be trusted?
+
+Models only propose here; code and lookups decide.
+
+* Subject: the planner copies the question's subject ("zorbium") and names what it researched
+  instead, if anything. Code looks the subject up in Wikidata by exact name or alias. When it is
+  not there, the search engine's own spelling correction, the planner's researched name (only if
+  that one IS in Wikidata) or the Wikipedia page behind the answer say what was assumed instead,
+  and the answer starts with a fixed sentence saying so. Meaning models cannot do this check:
+  HHEM and an NLI model both scored "Zorbium boils at 4409 °C" as supported by a zirconium quote
+  (0.95 and 0.99), because a made-up name means nothing to them (docs/history.md, 2026-12-13).
+* Assumption: the planner writes what the question takes for granted ("A human has walked on
+  Mars."). It is researched first; HHEM judges it against each quote found, and it counts as
+  confirmed only when enough independent sites support it. Otherwise the question is not
+  answered, and a fixed sentence says why.
+* Single source: when the direct answer rests on one web site only, code says so in front of it.
+
+Independent sites: subdomains of one site count once (en.wikipedia.org and de.wikipedia.org), and
+two sites whose long quotes are near copies of each other count once (syndicated text).
+"""
+
+from __future__ import annotations
+
+import asyncio
+import difflib
+import logging
+from dataclasses import dataclass, field
+from typing import Protocol
+from urllib.parse import unquote, urlsplit
+
+from rapidfuzz import fuzz
+
+from .context import RunContext, domain_of
+from .models import Plan, VerifiedClaim
+
+logger = logging.getLogger("retriever.trust")
+
+WIKIDATA_API = "https://www.wikidata.org/w/api.php"
+# Wikimedia refuses browser-like User-Agents from programs (its robot policy, https://w.wiki/4wJS):
+# its APIs are told plainly what is asking.
+WIKIMEDIA_USER_AGENT = "retriever/{version} (open-source research tool) httpx"
+MAX_RETRY_AFTER = 30  # seconds: wait this long at most, once, when Wikimedia asks for a pause
+COPY_RATIO = 90  # quotes this similar on two sites are one source copied, not two...
+COPY_MIN_CHARS = 60  # ...when long enough: short facts ("boiling point 4409 °C") are worded alike anyway
+
+
+@dataclass
+class Entity:
+    id: str
+    label: str
+
+
+class KnowledgeBase(Protocol):
+    async def find(self, ctx: RunContext, name: str) -> list[Entity] | None:
+        """Entities whose name or alias is exactly `name`; None when the lookup could not be made."""
+
+    async def page_entity(self, ctx: RunContext, url: str) -> Entity | None:
+        """The entity a page is about, when the page is one the knowledge base knows (Wikipedia)."""
+
+
+def same_name(a: str, b: str) -> bool:
+    """Two names written the same way, ignoring case, spacing and a leading "the"."""
+    return _name_key(a) == _name_key(b)
+
+
+def _name_key(name: str) -> str:
+    words = name.casefold().replace("_", " ").split()
+    if words and words[0] == "the":
+        words = words[1:]
+    return " ".join(words).strip(" .,;:!?\"'“”‘’")
+
+
+async def wikimedia_get(ctx: RunContext, url: str, params: dict) -> dict:
+    """GET a Wikimedia API, waiting once when it asks for a short pause (HTTP 429, Retry-After)."""
+    from . import __version__
+
+    headers = {"User-Agent": WIKIMEDIA_USER_AGENT.format(version=__version__)}
+    for attempt in range(2):
+        resp = await ctx.http.get(url, params=params, headers=headers, timeout=ctx.settings.search_timeout)
+        wait = resp.headers.get("retry-after", "")
+        if resp.status_code == 429 and attempt == 0 and wait.isdigit() and int(wait) <= MAX_RETRY_AFTER:
+            logger.info("Wikimedia asks to wait %ss", wait)
+            await asyncio.sleep(int(wait))
+            continue
+        resp.raise_for_status()
+        return resp.json()
+    raise RuntimeError("unreachable")
+
+
+class Wikidata:
+    """Exact-name lookups in Wikidata, and the Wikidata item behind a Wikipedia page. Answers are
+    kept for the life of the object, so a session or an eval run asks once per name."""
+
+    def __init__(self):
+        self.found: dict[str, list[Entity]] = {}
+
+    async def find(self, ctx: RunContext, name: str) -> list[Entity] | None:
+        key = _name_key(name)
+        if key in self.found:
+            return self.found[key]
+        try:
+            data = await wikimedia_get(ctx, WIKIDATA_API, {
+                "action": "wbsearchentities", "search": name, "language": "en", "uselang": "en",
+                "type": "item", "limit": 10, "format": "json",
+            })
+            results = data.get("search", [])
+        except Exception as exc:  # no network, an outage, rate limits: the check cannot be made
+            logger.info("Wikidata lookup failed for %r: %s", name, exc)
+            return None
+        self.found[key] = exact_matches(name, results)
+        return self.found[key]
+
+    async def page_entity(self, ctx: RunContext, url: str) -> Entity | None:
+        parts = urlsplit(url)
+        if not parts.netloc.endswith("wikipedia.org") or not parts.path.startswith("/wiki/"):
+            return None
+        title = unquote(parts.path.removeprefix("/wiki/"))
+        try:
+            data = await wikimedia_get(ctx, f"{parts.scheme}://{parts.netloc}/w/api.php", {
+                "action": "query", "prop": "pageprops", "ppprop": "wikibase_item", "redirects": 1,
+                "titles": title, "format": "json",
+            })
+            pages = (data.get("query") or {}).get("pages") or {}
+        except Exception as exc:
+            logger.info("Wikipedia lookup failed for %s: %s", url, exc)
+            return None
+        for page in pages.values():
+            qid = (page.get("pageprops") or {}).get("wikibase_item")
+            if qid:
+                return Entity(id=qid, label=page.get("title") or title.replace("_", " "))
+        return None
+
+
+def exact_matches(name: str, results: list[dict]) -> list[Entity]:
+    """The search results whose label or matched alias is `name` itself: Wikidata's search also
+    returns prefix matches ("zorb" finds "Zorba"), which are other things."""
+    out = []
+    for r in results:
+        matched = (r.get("match") or {}).get("text") or ""
+        if same_name(r.get("label") or "", name) or same_name(matched, name):
+            out.append(Entity(id=r.get("id") or "", label=r.get("label") or matched))
+    return out
+
+
+def subject_in_question(subject: str, question: str) -> bool:
+    """The planner must copy the subject from the question; anything else is not used."""
+    key = _name_key(subject)
+    return bool(key) and key in " ".join(question.casefold().split())
+
+
+def corrected_subject(asked: str, corrections: dict[str, str]) -> str:
+    """What a search engine's correction put in place of `asked` ("zorbium" -> "zirconium"):
+    the corrected words aligned with the asked words, by position in the two queries."""
+    asked_words = _name_key(asked).split()
+    for query, corrected in corrections.items():
+        q = [w.strip(".,;:!?\"'") for w in query.casefold().split()]
+        c = corrected.split()
+        c_key = [w.strip(".,;:!?\"'").casefold() for w in c]
+        for start in range(len(q) - len(asked_words) + 1):
+            if q[start:start + len(asked_words)] != asked_words:
+                continue
+            span = set(range(start, start + len(asked_words)))
+            matcher = difflib.SequenceMatcher(a=q, b=c_key, autojunk=False)
+            for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+                if tag == "replace" and span & set(range(i1, i2)):
+                    return " ".join(w.strip(".,;:!?\"'") for w in c[j1:j2])
+    return ""
+
+
+@dataclass
+class SubjectCheck:
+    asked: str
+    exists: bool | None  # None: the lookup could not be made
+    assumed: str = ""
+    confirmed_by_user: bool = False
+
+    @property
+    def status(self) -> str:
+        if self.exists is None:
+            return "not checked (lookup failed)"
+        if self.exists:
+            return "found"
+        if self.confirmed_by_user:
+            return "not found; the user clarified"
+        return f"not found; assumed {self.assumed}" if self.assumed else "not found"
+
+
+async def check_subject(ctx: RunContext, kb: KnowledgeBase, plan: Plan) -> SubjectCheck | None:
+    """Look the question's subject up; when it is not there, find what the research assumed instead."""
+    asked = plan.asked_subject.strip()
+    if not asked or not subject_in_question(asked, ctx.question):
+        return None
+    found = await kb.find(ctx, asked)
+    if found is None:
+        return SubjectCheck(asked, None)
+    if found:
+        return SubjectCheck(asked, True)
+    check = SubjectCheck(asked, False)
+    for name in (corrected_subject(asked, ctx.extras.get("search_corrections", {})), plan.researched_subject.strip()):
+        if name and not same_name(name, asked):
+            entities = await kb.find(ctx, name)
+            if entities:
+                check.assumed = entities[0].label
+                break
+    return check
+
+
+async def assumed_from_sources(ctx: RunContext, kb: KnowledgeBase, check: SubjectCheck, claim_ids: list[str]) -> None:
+    """For a subject that is not in Wikidata: the Wikipedia page behind the answer names what was
+    answered instead (no model involved)."""
+    if check.exists is not False or check.assumed:
+        return
+    for cid in claim_ids:
+        claim = ctx.claims.get(cid)
+        if claim is None:
+            continue
+        entity = await kb.page_entity(ctx, claim.url)
+        if entity and not same_name(entity.label, check.asked):
+            check.assumed = entity.label
+            return
+
+
+def subject_question(check: SubjectCheck) -> str:
+    return f"No verified information about “{check.asked}” was found. Did you mean {check.assumed}?"
+
+
+def subject_notice(check: SubjectCheck | None, answered: bool) -> str:
+    """The fixed sentence at the top of the answer when the subject was not found."""
+    if check is None or check.exists is not False or check.confirmed_by_user:
+        return ""
+    first = f"No verified information about “{check.asked}” was found."
+    if not answered:
+        return first
+    if check.assumed:
+        return f"{first} Assumption: you may have meant {check.assumed}."
+    return f"“{check.asked}” is not in Wikidata, so it could not be confirmed that the sources below are about it."
+
+
+# --- independent sources -------------------------------------------------------------------------
+
+TWO_PART_SUFFIXES = {"co", "com", "org", "net", "ac", "gov", "edu", "or", "ne", "go"}
+
+
+def site_of(domain: str) -> str:
+    """The site a host belongs to: en.wikipedia.org -> wikipedia.org, news.bbc.co.uk -> bbc.co.uk."""
+    labels = domain.lower().removeprefix("www.").split(".")
+    if len(labels) >= 3 and len(labels[-1]) == 2 and labels[-2] in TWO_PART_SUFFIXES:
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:])
+
+
+def independent_sites(items: list[tuple[str, str]]) -> list[str]:
+    """Distinct sites among (url, quote) pairs; a site whose quote is a near copy of an earlier
+    site's quote is the same source copied, not a second one."""
+    kept: list[tuple[str, str]] = []
+    for url, quote in items:
+        site = site_of(domain_of(url))
+        if any(site == s for s, _ in kept):
+            continue
+        if len(quote) >= COPY_MIN_CHARS and any(
+            len(q) >= COPY_MIN_CHARS and fuzz.ratio(quote.lower(), q.lower()) >= COPY_RATIO for _, q in kept
+        ):
+            continue
+        kept.append((site, quote))
+    return [s for s, _ in kept]
+
+
+def answer_sites(ctx: RunContext, claim_ids: list[str]) -> list[str] | None:
+    """The independent web sites behind the direct answer; None when it cites the user's files
+    (one file is a fine source for "our budget")."""
+    items = []
+    for cid in claim_ids:
+        claim = ctx.claims.get(cid)
+        if claim is None:
+            continue
+        refs = [(claim.url, claim.quote), *((r.url, r.quote) for r in claim.also)]
+        if any(not url.startswith(("http://", "https://")) for url, _ in refs):
+            return None
+        items += refs
+    return independent_sites(items)
+
+
+def single_source_prefix(sites: list[str] | None) -> str:
+    if sites is None or len(sites) != 1:
+        return ""
+    return f"Only one source says this ({sites[0]}): "
+
+
+# --- assumptions ---------------------------------------------------------------------------------
+
+
+@dataclass
+class AssumptionCheck:
+    statement: str
+    needed: int
+    sites: list[str] = field(default_factory=list)  # independent sites whose quotes support it
+    checked: bool = True  # False: HHEM could not run
+
+    @property
+    def confirmed(self) -> bool:
+        return not self.checked or len(self.sites) >= self.needed
+
+    @property
+    def status(self) -> str:
+        if not self.checked:
+            return "not checked (HHEM not available)"
+        return f"{'confirmed' if self.confirmed else 'not confirmed'} by {len(self.sites)} of {self.needed} sources"
+
+
+async def check_assumption(ctx: RunContext, statement: str, claims: list[VerifiedClaim]) -> AssumptionCheck:
+    """HHEM judges the assumption against each quote found for it; supporting quotes are counted
+    by independent site."""
+    from .hhem import load_hhem
+
+    s = ctx.settings
+    check = AssumptionCheck(statement=statement, needed=s.assumption_sources)
+    refs = [(c.url, c.quote) for c in claims] + [(r.url, r.quote) for c in claims for r in c.also]
+    if not refs:
+        return check
+    model = await asyncio.to_thread(load_hhem, s.hhem_model, s.hhem_file, s.hhem_tokenizer)
+    if model is None:
+        check.checked = False
+        return check
+    scores = await asyncio.to_thread(model.score, [(quote, statement) for _, quote in refs])
+    for (url, _), score in zip(refs, scores, strict=True):
+        logger.debug("assumption %.3f %s", score, url)
+    check.sites = independent_sites([ref for ref, score in zip(refs, scores, strict=True) if score >= s.hhem_threshold])
+    return check
+
+
+def assumption_notice(check: AssumptionCheck | None) -> str:
+    """The fixed sentence when the question's assumption was not confirmed (the question is then
+    not answered), or could not be checked (it is answered, with this warning)."""
+    if check is None:
+        return ""
+    said = f"“{check.statement.strip()}”"
+    if not check.checked:
+        return f"The question assumes {said}; this could not be checked."
+    if check.confirmed:
+        return ""
+    if not check.sites:
+        return f"No source found confirms what the question assumes: {said} So it is not answered."
+    named = ", ".join(check.sites)
+    many = "source" if len(check.sites) == 1 else "independent sources"
+    return (f"Only {len(check.sites)} {many} ({named}) {'says' if len(check.sites) == 1 else 'say'} what the question "
+            f"assumes: {said} At least {check.needed} independent sources are needed, so it is not answered.")

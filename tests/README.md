@@ -18,7 +18,7 @@ are listed at the end of every run.
 | `unit/` | each module with fake models, search and pages, in one process; search by meaning with a fake model, plus the real one on the eval folder under `--slow` | nothing (seconds) |
 | `e2e/` | the real `retriever` command against fake model, search and web servers (`e2e/fake_services.py`): settings, retries, page reading, the answer check, folder commands, JSON output | nothing (~10 s) |
 | `perf/` | a big folder is indexed, refreshed and searched in time, with keywords only and with search by meaning | `--slow` (downloads the 30 MB search model once) |
-| `assumptions/` | the measured claims in ROADMAP.md (accuracy, tokens, calls, time, answer check cost, files-first routing), each its own test | eval results: `--live`, `--results FILE`, or the newest in `evals/results/` |
+| `assumptions/` | the measured claims in docs/history.md and ROADMAP.md (accuracy, tokens, calls, time, answer check cost, files-first routing), each its own test | eval results: `--live`, `--results FILE`, or the newest in `evals/results/` |
 
 ## Assumption checks
 
@@ -39,7 +39,7 @@ limits). The thresholds are in each test with the measurement they came from.
 Every new feature, fix or measured claim adds its check here in the same change:
 
 - a bug fixed: a test that fails without the fix;
-- a claim in ROADMAP.md ("search is fast", "the answer check costs under 400 tokens"): a test in
+- a measured claim (ROADMAP.md, docs/history.md) ("search is fast", "the answer check costs under 400 tokens"): a test in
   `assumptions/` or `perf/` with the measured value and the limit in its docstring;
 - a one-off script that checked something (a benchmark, a fake server): turned into a test
   rather than left in a scratch folder.

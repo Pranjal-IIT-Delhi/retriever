@@ -12,7 +12,9 @@ If a page yields too little text (script-rendered sites, cookie walls), it is re
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
+import re
 
 import httpx
 
@@ -40,6 +42,40 @@ def html_to_text(html: str, url: str) -> tuple[str, str]:
     except Exception as exc:  # metadata is optional
         logger.debug("no metadata for %s: %s", url, exc)
     return _clean(text), title.strip()
+
+
+_JSON_LD = re.compile(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", re.IGNORECASE | re.DOTALL)
+UNRELIABLE_TYPES = {"satiricalarticle"}
+UNRELIABLE_GENRES = {"satire", "parody", "fiction", "fan fiction", "fanfiction", "alternate history", "short story"}
+
+
+def page_genre(html: str) -> str:
+    """What the page's own schema.org metadata (JSON-LD) says it is, when that is satire or fiction:
+    a type such as SatiricalArticle, or a `genre` such as "satire". Empty when it says nothing so.
+    Read from the page's tags, not judged from its text; most pages carry no such tag."""
+    for block in _JSON_LD.findall(html):
+        try:
+            data = json.loads(block.strip())
+        except ValueError:
+            continue
+        stack = [data]
+        while stack:
+            item = stack.pop()
+            if isinstance(item, list):
+                stack += item
+                continue
+            if not isinstance(item, dict):
+                continue
+            stack += [v for v in item.values() if isinstance(v, (dict, list))]
+            types = item.get("@type", [])
+            for t in types if isinstance(types, list) else [types]:
+                if isinstance(t, str) and t.lower() in UNRELIABLE_TYPES:
+                    return t
+            genres = item.get("genre", [])
+            for g in genres if isinstance(genres, list) else [genres]:
+                if isinstance(g, str) and g.strip().lower() in UNRELIABLE_GENRES:
+                    return g.strip()
+    return ""
 
 
 def pdf_to_text(data: bytes, max_pages: int) -> tuple[str, list[int]]:
@@ -99,6 +135,11 @@ async def _local_fetch(ctx: RunContext, url: str, title_hint: str) -> Document |
         return Document(url=url, title=title_hint, text=text, kind="pdf", page_offsets=offsets)
     if "html" in content_type or "xml" in content_type or not content_type:
         html = body.decode(resp_encoding(content_type), errors="replace")
+        genre = page_genre(html)
+        if genre:
+            logger.info("skipping %s: the page marks itself as %s", url, genre)
+            ctx.stats.pages_unreliable += 1
+            return None
         text, title = await asyncio.to_thread(html_to_text, html, url)
         return Document(url=url, title=title or title_hint, text=text, kind="html")
     if content_type.startswith("text/"):

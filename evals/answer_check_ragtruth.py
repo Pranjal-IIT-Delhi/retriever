@@ -9,7 +9,7 @@ check: unsupported if it overlaps a marked span. The model runs through retrieve
 
 Two premises are scored: the sentence's passages alone, and the passages with the question and the
 answer's previous sentence, as retriever's answer check builds it (retriever/grounding.py). The
-default set is the one measured on 2026-12-12 (ROADMAP, "Answer check: HHEM"): the 100 question-
+default set is the one measured on 2026-12-12 (docs/history.md, "Answer check: HHEM"): the 100 question-
 answering answers listed in evals/ragtruth_answer_ids.txt, 50 with a marked span and 50 without.
 The language-model baseline from that day is not rerun here (it needs a model server).
 """

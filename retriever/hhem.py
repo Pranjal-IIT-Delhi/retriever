@@ -9,7 +9,7 @@ FLAN-T5-base tokenizer through the `tokenizers` library, so no PyTorch is needed
     hhem.score([("The Falcon kite has a wingspan of 3.2 metres.", "The Falcon's wingspan is 3.2 m.")])  # [0.9...]
 
 The score is the probability of "consistent", between 0 and 1. Measured on RAGTruth (2026-12-12,
-ROADMAP): with the question and the previous statement in the premise, HHEM at 0.5 matched the
+docs/history.md): with the question and the previous statement in the premise, HHEM at 0.5 matched the
 LLM answer check it replaced. The fp16 export agreed with the PyTorch model on 99.7% of verdicts.
 """
 
@@ -50,7 +50,9 @@ class HHEM:
 
 
 def _resolve(name: str, filename: str) -> str:
-    """A local file, a file inside a local folder, or a file in a Hugging Face repository."""
+    """A local file, a file inside a local folder, or a file in a Hugging Face repository, given as
+    "owner/name" or pinned to one revision as "owner/name@commit" (the default is pinned, so a
+    later change to the repository cannot change the model without a release of retriever)."""
     path = Path(name).expanduser()
     if path.is_file():
         return str(path)
@@ -58,7 +60,8 @@ def _resolve(name: str, filename: str) -> str:
         return str(path / filename)
     from huggingface_hub import hf_hub_download
 
-    return hf_hub_download(name, filename)
+    repo, _, revision = name.partition("@")
+    return hf_hub_download(repo, filename, revision=revision or None)
 
 
 @cache

@@ -26,12 +26,13 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 | Budget | quick | standard | thorough |
 |---|---|---|---|
 | `max_llm_calls` | 20 | 50 | 120 |
+| `max_run_tokens` | 40,000 | 120,000 | 300,000 |
 | `max_subquestions` | 2 | 4 | 8 |
 | `max_review_rounds` | 0 | 1 | 3 |
 | `pages_per_subquestion` | 3 | 5 | 8 |
 | `passages_per_subquestion` | 6 | 8 | 10 |
 
-Budgets are limits, not decisions: the model still decides how many sub-questions a question needs, and a one-item plan stays fast at any depth.
+`max_run_tokens` counts prompt and reply tokens as the model server reports them; research stops at 75% of it so the answer can still be written and checked (0: no limit). Budgets are limits, not decisions: the model still decides how many sub-questions a question needs, and a one-item plan stays fast at any depth.
 
 ## Language model
 
@@ -44,7 +45,7 @@ Budgets are limits, not decisions: the model still decides how many sub-question
 | `llm_timeout` | 180 | Seconds per model call |
 | `llm_rate_limit_wait` | 300 | When the provider rate-limits (HTTP 429), all calls to it wait as long as it asks; this is the most one call will wait in total before giving up (for example when a daily quota is used up) |
 | `structured_output` | `auto` | `json_schema`, `json_object`, or `auto` (try the schema; if the server refuses it, JSON mode with the schema attached, which llama-cpp-python enforces with a grammar; then plain JSON mode) |
-| `mode` | `plan` | `plan`: the model plans, extracts and reviews. `framework` (experimental): one call classifies the question into a template (quantity, date, attribute, definition, comparison, cause, how-to, bridge), code searches for its slots, a small reader fills them, and one call writes; questions that fit no template are planned. See ROADMAP, "Experiment: framework mode" |
+| `mode` | `plan` | `plan`: the model plans, extracts and reviews. `framework` (experimental): one call classifies the question into a template (quantity, date, attribute, definition, comparison, cause, how-to, bridge), code searches for its slots, a small reader fills them, and one call writes; questions that fit no template are planned. See docs/history.md, "Experiment: framework mode" |
 | `reader_model` | `onnx-community/roberta-base-squad2-ONNX` | Framework mode: the extractive reader (SQuAD 2.0, ONNX); downloads once. Empty: the model extracts instead |
 | `reader_file` | `onnx/model_fp16.onnx` | The file in that repository (248 MB) |
 | `reader_min_score` | 0 | How far a span must score above the reader's "no answer" to fill a slot |
@@ -56,7 +57,9 @@ Budgets are limits, not decisions: the model still decides how many sub-question
 
 | Setting | Default | What it does |
 |---|---|---|
-| `search_providers` | `["brave","searxng","exa","tavily","jina","ddgs"]` | Providers to use, if configured. All configured ones are queried in parallel |
+| `search_providers` | `["brave","searxng","exa","tavily","jina","wikipedia","ddgs"]` | Providers to use, if configured. All configured ones are queried in parallel, and their results fused by reciprocal rank |
+| `search_fallback` | `["wikipedia","ddgs"]` | Free providers asked when every provider in `search_providers` found nothing or failed for a search (only `wikipedia` and `ddgs` are allowed here) |
+| `wikipedia_language` | `en` | The Wikipedia edition the `wikipedia` provider searches |
 | `brave_api_key` | empty | [Brave Search API](https://brave.com/search/api/) |
 | `searxng_url` | empty | Your SearXNG instance; `json` must be listed under `search.formats` in its `settings.yml` |
 | `exa_api_key`, `tavily_api_key`, `jina_api_key` | empty | Other search APIs |
@@ -65,8 +68,9 @@ Budgets are limits, not decisions: the model still decides how many sub-question
 | `search_results_per_query` | 6 | Results kept per query |
 | `search_timeout` | 15 | Seconds |
 | `skip_domains` | video and social sites, grokipedia.com | Never read these sites |
+| `unreliable_sources` | fan wikis and fan fiction, alternate-history forums, story subreddits, satire sites (`DEFAULT_UNRELIABLE_SOURCES` in `config.py`) | Never read as evidence. Each entry is a site with its subdomains (`fandom.com`) or a site and a path under it (`reddit.com/r/writingprompts`). Setting it replaces the list. Pages anywhere whose own schema.org metadata says they are satire or fiction (`SatiricalArticle`, or a `genre` such as satire, parody, fiction, fan fiction) are skipped too |
 
-Free search (`ddgs`) needs no key and is always available as the last provider.
+Free search (`ddgs`) and Wikipedia's own search (`wikipedia`) need no key and are always available.
 
 ## Your folders
 
@@ -109,10 +113,14 @@ Free search (`ddgs`) needs no key and is always available as the last provider.
 | `quote_match_threshold` | 90 | How closely a quote must match the page (50-100) |
 | `min_quote_words` | 4 | Shorter quotes are rejected |
 | `support_check` | `auto` | Checks each extracted claim against its quote: `minicheck`, `llm`, `off`, or `auto` (MiniCheck if the `verify` extra is installed, else off). Whatever the setting, a claim with a number that is not in its quote is dropped |
-| `answer_check` | `hhem` | Checks each statement of the written answer against the quotes it cites, and removes what they do not support, without a model call. `hhem`: HHEM-2.1-Open, a small local model (220 MB, ONNX), judges each statement against the user's question, its cited quotes and the statement before it. MiniCheck was measured for this and removed (see ROADMAP). A statement that copies a quote word for word skips the check; a calculated number is checked by code, and the result and its "(calculated: ...)" note are taken out before the model sees the statement (a sentence whose main clause is the calculation, such as "The wingspan is 10.5 feet", is checked by code alone; so is a number the writer typed out when it is exactly the number code computed). If the checker cannot run, the answer is shown as "not checked"; there is no fallback to the language model. `off` |
-| `hhem_model` | empty | Where HHEM-2.1-Open (ONNX) comes from: a Hugging Face repository, a local folder or a local `.onnx` file. Empty: the answer check cannot run and answers are shown as not checked. A hosted copy is not published yet; until then, point this at an export (see ROADMAP, "Answer check: HHEM") |
+| `answer_check` | `hhem` | Checks each statement of the written answer against the quotes it cites, and removes what they do not support, without a model call. `hhem`: HHEM-2.1-Open, a small local model (220 MB, ONNX), judges each statement against the user's question, its cited quotes and the statement before it. MiniCheck was measured for this and removed (see docs/history.md). A statement that copies a quote word for word skips the check; a calculated number is checked by code, and the result and its "(calculated: ...)" note are taken out before the model sees the statement (a sentence whose main clause is the calculation, such as "The wingspan is 10.5 feet", is checked by code alone; so is a number the writer typed out when it is exactly the number code computed). If the checker cannot run, the answer is shown as "not checked"; there is no fallback to the language model. `off` |
+| `hhem_model` | `pranjal278/hhem-2.1-open-onnx@04e4b5f7…` | Where HHEM-2.1-Open (ONNX) comes from: a Hugging Face repository (`owner/name`, or `owner/name@commit` to pin one revision), a local folder or a local `.onnx` file. The default is the [hosted export](https://huggingface.co/pranjal278/hhem-2.1-open-onnx), pinned to the revision that was checked. Empty: the answer check cannot run and answers are shown as not checked |
 | `hhem_file` | `hhem-2.1-open-fp16.onnx` | The ONNX file in that repository or folder |
-| `hhem_tokenizer` | `google/flan-t5-base` | The FLAN-T5-base tokenizer HHEM uses: a Hugging Face repository, a folder or a `tokenizer.json` |
+| `hhem_tokenizer` | `google/flan-t5-base@7bcac572…` | The FLAN-T5-base tokenizer HHEM uses: a Hugging Face repository (pinned as for `hhem_model`), a folder or a `tokenizer.json` |
 | `hhem_threshold` | `0.5` | A statement HHEM scores below this is removed. 0.5 is HHEM's own default; a threshold fitted on RAGTruth's training answers (0.65) removed more supported statements, so 0.5 stays |
+| `subject_check` | `wikidata` | Looks the question's subject (as the planner copied it from the question) up in Wikidata, by exact name or alias. When it is not there, the answer starts with a fixed sentence: "No verified information about “zorbium” was found. Assumption: you may have meant zirconium." What was assumed comes from the search engine's spelling correction, the planner's other name (only if that one is in Wikidata) or the Wikipedia page behind the answer. At a terminal, retriever asks "Did you mean zirconium?" before researching instead. A failed lookup (no network, rate limit) adds no sentence; the run's stats say "not checked". Not done when your folders are searched, whose subjects are rarely in Wikidata. `off` |
+| `assumption_check` | `hhem` | When the planner finds the question takes something unusual for granted ("A human has walked on Mars."), that is researched first and HHEM judges it against each quote found. Without `assumption_sources` independent sites supporting it, the question is not answered and a fixed sentence says why. If HHEM cannot run, the question is answered with a sentence saying the assumption could not be checked. `off` |
+| `assumption_sources` | 2 | Independent sites needed to confirm an assumption (1-5). Subdomains count as one site (en. and de.wikipedia.org), and so do two sites whose long quotes are near copies |
+| `single_source` | `note` | When the direct answer rests on one web site only, it starts "Only one source says this (site):". Not when it cites your own files. `off` |
 | `minicheck_model` | `flan-t5-large` | |
 | `support_threshold` | 0.5 | Minimum support score |

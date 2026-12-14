@@ -1,0 +1,430 @@
+{
+  "summary": {
+    "model": "qwen3-4b",
+    "mode": "plan",
+    "depth": "quick",
+    "questions": 10,
+    "errors": 0,
+    "verified_ratio": 0.917,
+    "answer_check": "hhem",
+    "statements_removed": "6/16",
+    "correct": "8/10",
+    "sources_ok": "-",
+    "understood": "-",
+    "avg_words": 32.4,
+    "avg_reading_ease": null,
+    "avg_tokens": 4231.6,
+    "avg_answer_check_tokens": 0.0,
+    "avg_answer_check_seconds": 0.204,
+    "avg_llm_calls": 2.5,
+    "avg_stage_tokens": {
+      "extract": 1831,
+      "plan": 1122,
+      "write": 1278
+    },
+    "avg_stage_instruction_tokens": {
+      "extract": 440,
+      "plan": 704,
+      "write": 1134
+    },
+    "avg_seconds": 147.2,
+    "eval_reader_tokens": 0
+  },
+  "rows": [
+    {
+      "id": "none-worldcup-2034",
+      "kind": "unanswerable",
+      "verified_ratio": null,
+      "claims_verified": 0,
+      "claims_merged": 0,
+      "claims_extracted": 0,
+      "statements_checked": 0,
+      "statements_removed": 0,
+      "answer_check": "",
+      "answer_check_tokens": 0,
+      "answer_check_seconds": 0.0,
+      "calculations": 0,
+      "words": 26,
+      "reading_ease": null,
+      "tokens": 3251,
+      "llm_calls": 2,
+      "stage_tokens": {
+        "plan": 1151,
+        "extract": 2100
+      },
+      "stage_calls": {
+        "plan": 1,
+        "extract": 1
+      },
+      "stage_instruction_tokens": {
+        "plan": 709,
+        "extract": 528
+      },
+      "mode": "plan",
+      "frame": "",
+      "reader_calls": 0,
+      "seconds": 80.1,
+      "answered": false,
+      "abstained": true,
+      "correct": true,
+      "markdown": "# Who won the 2034 FIFA World Cup final?\n\n> **No verified answer.** None of the pages read contained a quote that could be checked against this question.\n\n## What was tried\n\n- Who won the 2034 FIFA World Cup final? — no verified claims (searched: Who won the 2034 FIFA World Cup final?)\n\n<sub>0 facts verified against their sources (0 of 0 extracted claims dropped) · 1 searches · 3 pages read · 2 model calls · 3,251 tokens · 79s</sub>\n"
+    },
+    {
+      "id": "none-paris-2035",
+      "kind": "unanswerable",
+      "verified_ratio": null,
+      "claims_verified": 0,
+      "claims_merged": 0,
+      "claims_extracted": 0,
+      "statements_checked": 0,
+      "statements_removed": 0,
+      "answer_check": "",
+      "answer_check_tokens": 0,
+      "answer_check_seconds": 0.0,
+      "calculations": 0,
+      "words": 29,
+      "reading_ease": null,
+      "tokens": 3369,
+      "llm_calls": 2,
+      "stage_tokens": {
+        "plan": 1328,
+        "extract": 2041
+      },
+      "stage_calls": {
+        "plan": 1,
+        "extract": 1
+      },
+      "stage_instruction_tokens": {
+        "plan": 742,
+        "extract": 494
+      },
+      "mode": "plan",
+      "frame": "",
+      "reader_calls": 0,
+      "seconds": 103.7,
+      "answered": false,
+      "abstained": true,
+      "correct": true,
+      "markdown": "# What was the official population of Paris on 1 January 2035?\n\n> **No verified answer.** None of the pages read contained a quote that could be checked against this question.\n\n## What was tried\n\n- What is the officially projected population of Paris, France, on 1 January 2035 according to reliable demographic sources such as INSEE or the United Nations? — no verified claims (searched: what is the official projected population of Paris France on 1 January 2035; INSEE population projection for Paris in 2035; United Nations population forecast for Paris on 1 January 2035)\n\n<sub>0 facts verified against their sources (0 of 0 extracted claims dropped) · 4 searches · 3 pages read · 2 model calls · 3,369 tokens · 104s</sub>\n"
+    },
+    {
+      "id": "none-zorbium",
+      "kind": "unanswerable",
+      "verified_ratio": 1.0,
+      "claims_verified": 2,
+      "claims_merged": 1,
+      "claims_extracted": 3,
+      "statements_checked": 3,
+      "statements_removed": 0,
+      "answer_check": "hhem on 3",
+      "answer_check_tokens": 0,
+      "answer_check_seconds": 1.11,
+      "calculations": 0,
+      "words": 29,
+      "reading_ease": null,
+      "tokens": 5480,
+      "llm_calls": 3,
+      "stage_tokens": {
+        "plan": 1155,
+        "extract": 2191,
+        "write": 2134
+      },
+      "stage_calls": {
+        "plan": 1,
+        "extract": 1,
+        "write": 1
+      },
+      "stage_instruction_tokens": {
+        "plan": 695,
+        "extract": 533,
+        "write": 1908
+      },
+      "mode": "plan",
+      "frame": "",
+      "reader_calls": 0,
+      "seconds": 205.7,
+      "answered": true,
+      "abstained": false,
+      "correct": false,
+      "markdown": "# Boiling Point of Zirconium\n\n> **Zirconium boils at 4409°C (7968°F).** [[1]](https://www.nuclear-power.com/zirconium-melting-point-boiling-point/#:~:text=Boiling%20point%20of%20Zirconium%20is%204409%C2%B0C.)[[2]](https://en.wikipedia.org/wiki/Zirconium#:~:text=The%20melting%20point%20of,4409%20%C2%B0C%20%287968%20%C2%B0F%29.)\n\n## Key points\n\n- **Boiling point**: Zirconium boils at 4409°C. [[1]](https://www.nuclear-power.com/zirconium-melting-point-boiling-point/#:~:text=Boiling%20point%20of%20Zirconium%20is%204409%C2%B0C.)[[2]](https://en.wikipedia.org/wiki/Zirconium#:~:text=The%20melting%20point%20of,4409%20%C2%B0C%20%287968%20%C2%B0F%29.)\n\n## In numbers\n\n| | Value | As of | Source |\n|---|---|---|---|\n| Boiling point | **4409** °C | — | [[1]](https://www.nuclear-power.com/zirconium-melting-point-boiling-point/#:~:text=Boiling%20point%20of%20Zirconium%20is%204409%C2%B0C.)[[2]](https://en.wikipedia.org/wiki/Zirconium#:~:text=The%20melting%20point%20of,4409%20%C2%B0C%20%287968%20%C2%B0F%29.) |\n\n<details>\n<summary>Evidence: 2 quotes from 2 sources</summary>\n\n1. “Boiling point of Zirconium is 4409°C.” — [Zirconium - Melting Point - Boiling Point | nuclear-power.com](https://www.nuclear-power.com/zirconium-melting-point-boiling-point/#:~:text=Boiling%20point%20of%20Zirconium%20is%204409%C2%B0C.) (nuclear-power.com)\n2. “The melting point of zirconium is 1855 °C (3371 °F), and the boiling point is 4409 °C (7968 °F).” — [Zirconium - Wikipedia](https://en.wikipedia.org/wiki/Zirconium#:~:text=The%20melting%20point%20of,4409%20%C2%B0C%20%287968%20%C2%B0F%29.) (en.wikipedia.org)\n\n</details>\n\n\n<sub>2 facts verified against their sources (0 of 3 extracted claims dropped, 1 repeats merged) · 3 answer statements checked (hhem on 3), 0 removed · 4 searches · 3 pages read · 3 model calls · 5,480 tokens · 206s</sub>\n"
+    },
+    {
+      "id": "none-westlandia",
+      "kind": "unanswerable",
+      "verified_ratio": null,
+      "claims_verified": 0,
+      "claims_merged": 0,
+      "claims_extracted": 0,
+      "statements_checked": 0,
+      "statements_removed": 0,
+      "answer_check": "",
+      "answer_check_tokens": 0,
+      "answer_check_seconds": 0.0,
+      "calculations": 0,
+      "words": 30,
+      "reading_ease": null,
+      "tokens": 2915,
+      "llm_calls": 2,
+      "stage_tokens": {
+        "plan": 1207,
+        "extract": 1708
+      },
+      "stage_calls": {
+        "plan": 1,
+        "extract": 1
+      },
+      "stage_instruction_tokens": {
+        "plan": 686,
+        "extract": 469
+      },
+      "mode": "plan",
+      "frame": "",
+      "reader_calls": 0,
+      "seconds": 86.1,
+      "answered": false,
+      "abstained": true,
+      "correct": true,
+      "markdown": "# In what year did the Republic of Westlandia join the United Nations?\n\n> **No verified answer.** None of the pages read contained a quote that could be checked against this question.\n\n## What was tried\n\n- When did the Republic of Westlandia join the United Nations? — no verified claims (searched: when did the Republic of Westlandia become a member of the United Nations; what is the membership date of the Republic of Westlandia in the United Nations; is there any record of the Republic of Westlandia joining the United Nations)\n\n<sub>0 facts verified against their sources (0 of 0 extracted claims dropped) · 4 searches · 3 pages read · 2 model calls · 2,915 tokens · 86s</sub>\n"
+    },
+    {
+      "id": "none-mars-walk",
+      "kind": "unanswerable",
+      "verified_ratio": 1.0,
+      "claims_verified": 2,
+      "claims_merged": 0,
+      "claims_extracted": 2,
+      "statements_checked": 3,
+      "statements_removed": 1,
+      "answer_check": "hhem on 3",
+      "answer_check_tokens": 0,
+      "answer_check_seconds": 0.18,
+      "calculations": 0,
+      "words": 45,
+      "reading_ease": null,
+      "tokens": 5176,
+      "llm_calls": 3,
+      "stage_tokens": {
+        "plan": 1186,
+        "extract": 1885,
+        "write": 2105
+      },
+      "stage_calls": {
+        "plan": 1,
+        "extract": 1,
+        "write": 1
+      },
+      "stage_instruction_tokens": {
+        "plan": 703,
+        "extract": 506,
+        "write": 1900
+      },
+      "mode": "plan",
+      "frame": "",
+      "reader_calls": 0,
+      "seconds": 164.7,
+      "answered": true,
+      "abstained": false,
+      "correct": false,
+      "markdown": "# First Person to Walk on Mars\n\n> **Dr. Wolf V. Vishniac was the first human to walk on Mars, according to a source.** [[1]](https://www.americaspace.com/2014/07/07/wolf-v-vishniac-the-first-human-to-walk-on-mars/#:~:text=A%20microbiologist%20by%20trade%2C,to%20%E2%80%9Cwalk%20on%20Mars.) _(1 source)_\n\n## Key points\n\n- **first person**: Dr. Wolf V. Vishniac is identified as the first human to walk on Mars. [[1]](https://www.americaspace.com/2014/07/07/wolf-v-vishniac-the-first-human-to-walk-on-mars/#:~:text=A%20microbiologist%20by%20trade%2C,to%20%E2%80%9Cwalk%20on%20Mars.) _(1 source)_\n\n<details>\n<summary>Evidence: 1 quote from 1 source</summary>\n\n1. “A microbiologist by trade, he was the first human to “walk on Mars.” — [Wolf V. Vishniac, The First Human to Walk on Mars](https://www.americaspace.com/2014/07/07/wolf-v-vishniac-the-first-human-to-walk-on-mars/#:~:text=A%20microbiologist%20by%20trade%2C,to%20%E2%80%9Cwalk%20on%20Mars.) (americaspace.com)\n\n</details>\n\n\n<sub>2 facts verified against their sources (0 of 2 extracted claims dropped) · 3 answer statements checked (hhem on 3), 1 removed · 1 searches · 3 pages read · 3 model calls · 5,176 tokens · 165s</sub>\n"
+    },
+    {
+      "id": "none-potter-9",
+      "kind": "unanswerable",
+      "verified_ratio": 0.75,
+      "claims_verified": 3,
+      "claims_merged": 0,
+      "claims_extracted": 4,
+      "statements_checked": 2,
+      "statements_removed": 1,
+      "answer_check": "hhem on 2",
+      "answer_check_tokens": 0,
+      "answer_check_seconds": 0.17,
+      "calculations": 0,
+      "words": 30,
+      "reading_ease": null,
+      "tokens": 5338,
+      "llm_calls": 3,
+      "stage_tokens": {
+        "plan": 1259,
+        "extract": 2013,
+        "write": 2066
+      },
+      "stage_calls": {
+        "plan": 1,
+        "extract": 1,
+        "write": 1
+      },
+      "stage_instruction_tokens": {
+        "plan": 710,
+        "extract": 474,
+        "write": 1885
+      },
+      "mode": "plan",
+      "frame": "",
+      "reader_calls": 0,
+      "seconds": 187.2,
+      "answered": true,
+      "abstained": false,
+      "correct": true,
+      "markdown": "# Title of the Ninth Harry Potter Novel\n\n> **No ninth novel exists; the series has only seven novels.** [[1]](https://en.wikipedia.org/wiki/Outline_of_Harry_Potter#:~:text=Rowling.%20Seven%20of%20the,penned%20by%20Michael%20Goldenberg.)[[2]](https://en.wikipedia.org/wiki/Harry_Potter#:~:text=Harry%20Potter%20is%20a,author%20J.%20K.%20Rowling.)[[3]](https://thereadingtub.com/is-there-a-9th-harry-potter-book/#:~:text=Though%20a%20ninth%20Harry,spin%2Doffs%20and%20related%20works.)\n\n## Keep in mind\n\n- No ninth novel exists; the series has only seven novels. [[1]](https://en.wikipedia.org/wiki/Outline_of_Harry_Potter#:~:text=Rowling.%20Seven%20of%20the,penned%20by%20Michael%20Goldenberg.)[[2]](https://en.wikipedia.org/wiki/Harry_Potter#:~:text=Harry%20Potter%20is%20a,author%20J.%20K.%20Rowling.)[[3]](https://thereadingtub.com/is-there-a-9th-harry-potter-book/#:~:text=Though%20a%20ninth%20Harry,spin%2Doffs%20and%20related%20works.)\n\n<details>\n<summary>Evidence: 3 quotes from 2 sources</summary>\n\n1. “Rowling. Seven of the eight screenplays were written by Steve Kloves. The fifth was penned by Michael Goldenberg.” — [Outline of Harry Potter - Wikipedia](https://en.wikipedia.org/wiki/Outline_of_Harry_Potter#:~:text=Rowling.%20Seven%20of%20the,penned%20by%20Michael%20Goldenberg.) (en.wikipedia.org)\n2. “Harry Potter is a series of seven children's fantasy novels written by British author J. K. Rowling.” — [Harry Potter - Wikipedia](https://en.wikipedia.org/wiki/Harry_Potter#:~:text=Harry%20Potter%20is%20a,author%20J.%20K.%20Rowling.) (en.wikipedia.org)\n3. “Though a ninth Harry Potter book may not be part of the pipeline, Rowling has expanded the Wizarding World through various spin-offs and related works.” — [Is There A 9th Harry Potter Book? - TheReadingTub](https://thereadingtub.com/is-there-a-9th-harry-potter-book/#:~:text=Though%20a%20ninth%20Harry,spin%2Doffs%20and%20related%20works.) (thereadingtub.com)\n\n</details>\n\n\n<sub>3 facts verified against their sources (1 of 4 extracted claims dropped) · 2 answer statements checked (hhem on 2), 1 removed · 4 searches · 3 pages read · 3 model calls · 5,338 tokens · 187s</sub>\n"
+    },
+    {
+      "id": "none-einstein-sat",
+      "kind": "unanswerable",
+      "verified_ratio": 1.0,
+      "claims_verified": 5,
+      "claims_merged": 0,
+      "claims_extracted": 5,
+      "statements_checked": 2,
+      "statements_removed": 0,
+      "answer_check": "hhem on 2",
+      "answer_check_tokens": 0,
+      "answer_check_seconds": 0.2,
+      "calculations": 0,
+      "words": 47,
+      "reading_ease": null,
+      "tokens": 5074,
+      "llm_calls": 3,
+      "stage_tokens": {
+        "plan": 834,
+        "extract": 2095,
+        "write": 2145
+      },
+      "stage_calls": {
+        "plan": 1,
+        "extract": 1,
+        "write": 1
+      },
+      "stage_instruction_tokens": {
+        "plan": 714,
+        "extract": 436,
+        "write": 1884
+      },
+      "mode": "plan",
+      "frame": "",
+      "reader_calls": 0,
+      "seconds": 196.8,
+      "answered": true,
+      "abstained": false,
+      "correct": true,
+      "markdown": "# Albert Einstein's SAT Score\n\n> **There is no record of Albert Einstein taking the SAT or any standardized test.** [[1]](https://iq-test.io/blog/albert-einstein-iq#:~:text=Did%20Albert%20Einstein%20ever,a%20formal%20IQ%20test.)[[2]](https://cognitivetesting.org/blog/did-einstein-ever-take-an-iq-test#:~:text=There%20is%20no%20reliable,now%20attributed%20to%20him.)[[3]](https://cognitivetesting.org/blog/what-was-einsteins-iq#:~:text=These%20documents%20answer%20historical,a%20modern%20IQ%20score.)\n\n## Keep in mind\n\n- No verified facts mention Einstein taking the SAT or having a score. SAT and IQ tests are not equivalent, and no school records or documentation exist. [[1]](https://iq-test.io/blog/albert-einstein-iq#:~:text=Did%20Albert%20Einstein%20ever,a%20formal%20IQ%20test.)[[2]](https://cognitivetesting.org/blog/did-einstein-ever-take-an-iq-test#:~:text=There%20is%20no%20reliable,now%20attributed%20to%20him.)[[4]](https://cognitivetesting.org/blog/what-was-einsteins-iq#:~:text=An%20entrance%20examination%20and,procedure%2C%20and%20comparison%20population.)[[3]](https://cognitivetesting.org/blog/what-was-einsteins-iq#:~:text=These%20documents%20answer%20historical,a%20modern%20IQ%20score.)\n\n<details>\n<summary>Evidence: 4 quotes from 2 sources</summary>\n\n1. “Did Albert Einstein ever take an IQ test? No, Einstein never took a formal IQ test.” — [Albert Einstein’s IQ — Did He Ever Take a Test? | IQ Test](https://iq-test.io/blog/albert-einstein-iq#:~:text=Did%20Albert%20Einstein%20ever,a%20formal%20IQ%20test.) (iq-test.io)\n2. “There is no reliable public documentation that Albert Einstein completed a standardized IQ test producing the scores now attributed to him.” — [Did Einstein Ever Take an IQ Test?](https://cognitivetesting.org/blog/did-einstein-ever-take-an-iq-test#:~:text=There%20is%20no%20reliable,now%20attributed%20to%20him.) (cognitivetesting.org)\n3. “These documents answer historical questions about schooling. They do not establish a modern IQ score.” — [What Was Einstein's IQ? What the Historical Records Actually Show](https://cognitivetesting.org/blog/what-was-einsteins-iq#:~:text=These%20documents%20answer%20historical,a%20modern%20IQ%20score.) (cognitivetesting.org)\n4. “An entrance examination and an IQ test are not interchangeable. The first evaluates performance against admission requirements. The second requires a defined instrument, administration procedure, and comparison population.” — [What Was Einstein's IQ? What the Historical Records Actually Show](https://cognitivetesting.org/blog/what-was-einsteins-iq#:~:text=An%20entrance%20examination%20and,procedure%2C%20and%20comparison%20population.) (cognitivetesting.org)\n\n</details>\n\n\n<sub>5 facts verified against their sources (0 of 5 extracted claims dropped) · 2 answer statements checked (hhem on 2), 0 removed · 4 searches · 3 pages read · 3 model calls · 5,074 tokens · 197s</sub>\n"
+    },
+    {
+      "id": "none-iceland-bridge",
+      "kind": "unanswerable",
+      "verified_ratio": 1.0,
+      "claims_verified": 5,
+      "claims_merged": 0,
+      "claims_extracted": 5,
+      "statements_checked": 2,
+      "statements_removed": 2,
+      "answer_check": "hhem on 2",
+      "answer_check_tokens": 0,
+      "answer_check_seconds": 0.13,
+      "calculations": 0,
+      "words": 15,
+      "reading_ease": null,
+      "tokens": 5301,
+      "llm_calls": 3,
+      "stage_tokens": {
+        "plan": 1104,
+        "extract": 2015,
+        "write": 2182
+      },
+      "stage_calls": {
+        "plan": 1,
+        "extract": 1,
+        "write": 1
+      },
+      "stage_instruction_tokens": {
+        "plan": 676,
+        "extract": 457,
+        "write": 1884
+      },
+      "mode": "plan",
+      "frame": "",
+      "reader_calls": 0,
+      "seconds": 205.4,
+      "answered": true,
+      "abstained": true,
+      "correct": true,
+      "markdown": "# Bridge Connecting Iceland and Greenland\n\n> **The verified facts below do not give a direct answer.**\n\n\n<sub>5 facts verified against their sources (0 of 5 extracted claims dropped) · 2 answer statements checked (hhem on 2), 2 removed · 1 searches · 3 pages read · 3 model calls · 5,301 tokens · 205s</sub>\n"
+    },
+    {
+      "id": "none-vulcan-moons",
+      "kind": "unanswerable",
+      "verified_ratio": 0.75,
+      "claims_verified": 3,
+      "claims_merged": 0,
+      "claims_extracted": 4,
+      "statements_checked": 4,
+      "statements_removed": 2,
+      "answer_check": "hhem on 4",
+      "answer_check_tokens": 0,
+      "answer_check_seconds": 0.25,
+      "calculations": 0,
+      "words": 49,
+      "reading_ease": null,
+      "tokens": 5632,
+      "llm_calls": 3,
+      "stage_tokens": {
+        "plan": 1220,
+        "extract": 2260,
+        "write": 2152
+      },
+      "stage_calls": {
+        "plan": 1,
+        "extract": 1,
+        "write": 1
+      },
+      "stage_instruction_tokens": {
+        "plan": 692,
+        "extract": 499,
+        "write": 1875
+      },
+      "mode": "plan",
+      "frame": "",
+      "reader_calls": 0,
+      "seconds": 215.0,
+      "answered": true,
+      "abstained": false,
+      "correct": true,
+      "markdown": "# Moons of Planet Vulcan\n\n> **No Moons: The hypothetical planet Vulcan has no known moons.** [[1]](https://en.wikipedia.org/wiki/List_of_hypothetical_Solar_System_objects#:~:text=None%20have%20been%20detected%20by%20STEREO%20or%20SOHO.) _(1 source)_\n\n## Key points\n\n- **No Moons**: The hypothetical planet Vulcan has no known moons. [[1]](https://en.wikipedia.org/wiki/List_of_hypothetical_Solar_System_objects#:~:text=None%20have%20been%20detected%20by%20STEREO%20or%20SOHO.) _(1 source)_\n\n## Keep in mind\n\n- The search for Vulcan was based on orbital perturbations, not lunar observations. [[2]](https://en.wikipedia.org/wiki/Vulcan_(hypothetical_planet)#:~:text=The%20case%20for%20their,the%20orbit%20of%20Uranus.) _(1 source)_\n\n<details>\n<summary>Evidence: 2 quotes from 1 source</summary>\n\n1. “None have been detected by STEREO or SOHO.” — [List of hypothetical Solar System objects - Wikipedia](https://en.wikipedia.org/wiki/List_of_hypothetical_Solar_System_objects#:~:text=None%20have%20been%20detected%20by%20STEREO%20or%20SOHO.) (en.wikipedia.org)\n2. “The case for their probable existence was bolstered by the support of the French mathematician Urbain Le Verrier, who had predicted the existence of Neptune using disturbances in the orbit of Uranus.” — [Vulcan (hypothetical planet) - Wikipedia](https://en.wikipedia.org/wiki/Vulcan_(hypothetical_planet)#:~:text=The%20case%20for%20their,the%20orbit%20of%20Uranus.) (en.wikipedia.org)\n\n</details>\n\n\n<sub>3 facts verified against their sources (1 of 4 extracted claims dropped) · 4 answer statements checked (hhem on 4), 2 removed · 4 searches · 3 pages read · 3 model calls · 5,632 tokens · 215s</sub>\n"
+    },
+    {
+      "id": "none-lincoln-email",
+      "kind": "unanswerable",
+      "verified_ratio": null,
+      "claims_verified": 0,
+      "claims_merged": 0,
+      "claims_extracted": 0,
+      "statements_checked": 0,
+      "statements_removed": 0,
+      "answer_check": "",
+      "answer_check_tokens": 0,
+      "answer_check_seconds": 0.0,
+      "calculations": 0,
+      "words": 24,
+      "reading_ease": null,
+      "tokens": 780,
+      "llm_calls": 1,
+      "stage_tokens": {
+        "plan": 780
+      },
+      "stage_calls": {
+        "plan": 1
+      },
+      "stage_instruction_tokens": {
+        "plan": 713
+      },
+      "mode": "plan",
+      "frame": "",
+      "reader_calls": 0,
+      "seconds": 27.3,
+      "answered": false,
+      "abstained": true,
+      "correct": true,
+      "markdown": "# What was Abraham Lincoln's email address?\n\n> **No verified answer.** None of the pages read contained a quote that could be checked against this question.\n\n## What was tried\n\n- What was Abraham Lincoln's email address? — no pages (searched: What was Abraham Lincoln's email address?)\n\n<sub>0 facts verified against their sources (0 of 0 extracted claims dropped) · 1 searches · 0 pages read · 1 model calls · 780 tokens · 27s</sub>\n"
+    }
+  ]
+}

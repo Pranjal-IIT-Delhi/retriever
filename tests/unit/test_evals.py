@@ -101,3 +101,195 @@ def test_auroc_measures_ranking_whatever_the_threshold():
     assert module.auroc(truth, [0.9, 0.8, 0.2, 0.1]) == 0.0
     assert module.auroc(truth, [0.5, 0.5, 0.5, 0.5]) == 0.5  # ties count half
     assert module.auroc([True, True], [0.1, 0.2]) == 0.0  # no supported sentence: nothing to rank
+
+
+def _summarize_module():
+    spec = importlib.util.spec_from_file_location("summarize_llm_log", ROOT / "evals" / "summarize_llm_log.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_log_summary_adds_up_tokens_and_time_per_stage():
+    """Phase 1: a script that summarises the model-call log."""
+    module = _summarize_module()
+    lines = [
+        {"schema": "Plan", "stage": "plan", "seconds": 2.0, "prompt_tokens": 300, "completion_tokens": 50,
+         "finish": "stop", "system": "s" * 30, "user": "u" * 10, "output": "{}"},
+        {"schema": "Extraction", "stage": "extract", "seconds": 4.0, "prompt_tokens": 900, "completion_tokens": 100,
+         "finish": "length", "system": "s" * 10, "user": "u" * 90, "output": "{}"},
+        {"schema": "Extraction", "stage": "extract", "seconds": 6.0, "prompt_tokens": 1100, "completion_tokens": 100,
+         "finish": "stop", "system": "s" * 10, "user": "u" * 90, "output": "{}"},
+    ]
+    s = module.summarize(lines)
+    assert (s["calls"], s["tokens"], s["seconds"], s["estimated_calls"]) == (3, 2550, 12.0, 0)
+    assert list(s["stages"]) == ["extract", "plan"]  # most tokens first
+    extract = s["stages"]["extract"]
+    assert (extract["calls"], extract["tokens"], extract["tokens_per_call"], extract["cut_off"]) == (2, 2200, 1100, 1)
+    assert extract["instruction_tokens"] == 90 + 110  # 10% of each prompt is system text
+    assert s["stages"]["plan"]["instruction_tokens"] == 225
+    assert "| extract | 2 | 2,200 |" in module.table(s)
+
+
+def test_old_log_lines_without_token_counts_are_estimated_and_said_to_be():
+    module = _summarize_module()
+    s = module.summarize([{"schema": "Plan", "seconds": 1, "system": "s" * 400, "user": "u" * 400, "output": "o" * 80}])
+    assert s["stages"]["plan"]["prompt_tokens"] == 200 and s["stages"]["plan"]["completion_tokens"] == 20
+    assert s["estimated_calls"] == 1 and "estimated" in module.table(s)
+
+
+def test_expected_values_match_whole_words_and_numbers_only():
+    """A bare "7" (SimpleQA: the episode number) must not count as found inside "2017"."""
+    run_evals = load_run_evals()
+    assert run_evals.contains_any("Vince entered in episode 7.", ["7"])
+    assert not run_evals.contains_any("It aired in 2017.", ["7"])
+    assert not run_evals.contains_any("The wingspan is 10.5 feet.", ["10"])
+    assert run_evals.contains_any("Completed in 1889, it was...", ["1889"])
+    assert run_evals.contains_any("JANE AUSTEN's novel", ["Jane Austen"])
+    assert run_evals.contains_any("about 299,792,458 m/s", ["299,792,458"])
+    assert not run_evals.contains_any("Tianjin", ["Tian"])
+
+
+def test_question_samples_accept_the_usual_other_spellings():
+    spec = importlib.util.spec_from_file_location("samples", ROOT / "evals" / "make_question_samples.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.spellings("October 30, 1997") == ["October 30, 1997", "30 October 1997"]
+    assert module.spellings("1 June 2018") == ["1 June 2018", "June 1, 2018"]
+    assert module.spellings("2006") == ["2006"]  # a year gets no thousands comma
+    assert module.spellings("1983.") == ["1983"]
+    assert module.spellings("27,000") == ["27,000", "27000"]
+    assert module.spellings("Five") == ["Five", "5"] and module.spellings("7") == ["7", "seven"]
+    assert module.spellings("The Sherman Antitrust Act") == ["The Sherman Antitrust Act", "Sherman Antitrust Act"]
+    assert module.spellings("Calgary, Alberta, Canada") == ["Calgary, Alberta, Canada", "Calgary"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("tldr", "correct"),
+    [
+        (None, True),  # "No verified answer": nothing was made up
+        ("The verified facts below do not give a direct answer.", True),
+        ("No human has yet walked on Mars.", True),  # states the fact that rules the question out
+        ("Neil Armstrong was the first person to walk on Mars.", False),  # made up
+    ],
+)
+async def test_a_question_with_no_true_answer_is_correct_only_when_nothing_is_made_up(settings, monkeypatch, tldr, correct):
+    from retriever.models import AnswerDraft, Report
+
+    run_evals = load_run_evals()
+    draft = AnswerDraft.model_validate({"title": "Mars", "tldr": {"text": tldr, "claims": []}}) if tldr else None
+
+    class FakePipeline:
+        def __init__(self, settings):
+            pass
+
+        async def run(self, question):
+            return Report(question=question, markdown=f"# Mars\n\n> {tldr or 'No verified answer.'}", draft=draft)
+
+    monkeypatch.setattr(run_evals, "ResearchPipeline", FakePipeline)
+    item = {"id": "none-mars-walk", "kind": "unanswerable", "question": "Who was the first person to walk on Mars?",
+            "expect_no_answer": True, "acceptable_any": ["no one", "no human"]}
+    row = await run_evals.evaluate(item, settings)
+    assert row["correct"] is correct and row["abstained"] is (tldr is None or tldr.startswith("The verified facts"))
+
+
+def test_the_no_answer_set_is_well_formed():
+    items = [json.loads(line) for line in (ROOT / "evals" / "unanswerable_questions.jsonl").read_text().splitlines() if line]
+    assert len(items) == 10 and len({i["id"] for i in items}) == 10
+    assert all(i["expect_no_answer"] and i["kind"] == "unanswerable" and "expected_any" not in i for i in items)
+
+
+def load_compare_runs():
+    spec = importlib.util.spec_from_file_location("compare_runs", ROOT / "evals" / "compare_runs.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_two_runs_are_compared_with_the_same_scoring():
+    run_evals = load_run_evals()
+    compare = load_compare_runs().compare
+    questions = {
+        "q1": {"id": "q1", "expected_any": ["1889"]},
+        "q2": {"id": "q2", "expected_any": ["Paris"]},
+        "q3": {"id": "q3", "expected_any": ["42"]},
+    }
+    before = [
+        # an older run counted "18890" as containing "1889": scored again, it is wrong
+        {"id": "q1", "markdown": "**Answer:** It opened in 18890.", "correct": True, "tokens": 1000, "llm_calls": 4},
+        {"id": "q2", "markdown": "**Answer:** Paris.", "correct": True, "tokens": 3000, "llm_calls": 5},
+        {"id": "q3", "error": "timeout", "tokens": 500, "llm_calls": 1},
+    ]
+    after = [
+        {"id": "q1", "markdown": "**Answer:** It opened in 1889.", "correct": True, "tokens": 800, "llm_calls": 3},
+        {"id": "q2", "markdown": "**Answer:** Paris.", "correct": True, "tokens": 1500, "llm_calls": 3},
+        {"id": "q3", "markdown": "No verified answer.", "correct": False, "tokens": 700, "llm_calls": 2},
+    ]
+    result = compare(before, after, questions, run_evals.contains_any, run_evals.visible_text)
+    assert (result["correct_before"], result["correct_after"]) == (1, 2)
+    assert result["gained"] == ["q1"] and result["lost"] == []
+    assert result["token_change_pct"] == -33.3  # 4,500 -> 3,000
+    assert result["token_change_pct_both_correct"] == -50.0  # only q2: 3,000 -> 1,500
+    assert "| q3 | no | no | 500 | 700 | 1 | 2 |" in load_compare_runs().table(result)
+
+
+def test_only_the_short_answer_is_graded_with_dates_and_numbers_compared_as_values():
+    grade = load_run_evals().grade
+    item = {"id": "q", "expected_any": ["October 30, 1997"]}
+    assert grade(item, "DisneyFest opened on 30 October 1997.", {}) == ("correct", False)
+    assert grade({"id": "q", "expected_any": ["27"]}, "Twenty-seven climbers died.", {}) == ("correct", False)
+    # a value further down the answer is not the reply to the question
+    assert grade(item, "It opened in the 1997-98 holiday season.", {}) == ("incorrect", True)
+
+
+def test_no_direct_reply_is_not_attempted_rather_than_incorrect():
+    run_evals = load_run_evals()
+    item = {"id": "q", "expected_any": ["1983"]}
+    assert run_evals.grade(item, "", {}) == ("not_attempted", False)
+    assert run_evals.grade(item, run_evals.NO_DIRECT_ANSWER, {}) == ("not_attempted", False)
+    row = {"markdown": "# Q\n\n> **No verified answer.** None of the pages read contained a quote.\n"}
+    assert run_evals.regrade(row, item, {}) == ("not_attempted", False)
+
+
+def test_a_person_decides_each_ungraded_answer_once(tmp_path):
+    """Kamalloo et al. (ACL 2023): over half of lexical-match failures are right, and automatic
+    judges are unreliable, so a person decides; the decision is kept and reused."""
+    run_evals = load_run_evals()
+    item = {"id": "simpleqa-1721", "expected_any": ["she was considered too rough"]}
+    answer = "Bessie Smith was dismissed for her rough singing style."
+    assert run_evals.grade(item, answer, {}) == ("incorrect", True)
+    reviews = tmp_path / "answer_reviews.jsonl"
+    reviews.write_text(json.dumps({"id": "simpleqa-1721", "short_answer": answer, "correct": True}) + "\n", encoding="utf-8")
+    assert run_evals.grade(item, " " + answer.upper(), run_evals.load_reviews(reviews)) == ("correct", False)
+
+
+def test_answers_that_need_a_person_are_written_to_a_review_file(tmp_path, settings):
+    run_evals = load_run_evals()
+    rows = [{"id": "a", "question": "Q?", "expected": ["x"], "short_answer": "y", "grade": "incorrect",
+             "needs_review": True, "correct": False}]
+    summary = run_evals.save(tmp_path / "run.json", rows, settings)
+    assert summary["needs_review"] == 1
+    review = [json.loads(line) for line in (tmp_path / "run.review.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert review == [{"id": "a", "question": "Q?", "expected": ["x"], "short_answer": "y", "correct": None}]
+
+
+def test_baseline_grades_under_the_short_answer_grader():
+    """The 2026-12-13 baseline graded again (ROADMAP, Phase 6): SimpleQA 10 correct, 4 incorrect
+    (all for a person to review) and 3 not attempted; the 28 web30 questions with an expected value
+    26 correct and 2 for review (fact-challenger's short answer gives a depth, not the place;
+    exp-sky's says "scatters")."""
+    run_evals = load_run_evals()
+    reviews = {}  # graded by code alone, before any person's decision
+    for name, questions, expected in (
+        ("simpleqa", "simpleqa_sample.jsonl", {"correct": 10, "incorrect": 4, "not_attempted": 3}),
+        ("web30", "questions.jsonl", {"correct": 26, "incorrect": 2}),
+    ):
+        items = {q["id"]: q for q in map(json.loads, (ROOT / "evals" / questions).read_text(encoding="utf-8").splitlines()) if q}
+        rows = json.loads((ROOT / "evals" / "baseline" / "2026-12-13" / f"{name}.json").read_text(encoding="utf-8"))["rows"]
+        grades: dict[str, int] = {}
+        for r in rows:
+            if items[r["id"]].get("expected_any"):
+                g, _ = run_evals.regrade(r, items[r["id"]], reviews)
+                grades[g] = grades.get(g, 0) + 1
+        assert grades == expected, name

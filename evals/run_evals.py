@@ -15,8 +15,20 @@ Your-files questions (a made-up company in evals/folder, plus questions that als
 
 Metrics per question:
 * verified_ratio : verified claims (merged repeats included) / claims the model extracted
-* correct        : the answer's direct reply (tldr + first block) contains an expected value
-                   (`expected_any`), or the visible answer contains all of `expected_all`
+* grade          : for `expected_any` questions, "correct", "incorrect" or "not_attempted" (no
+                   direct reply), as in SimpleQA. Only the short answer is graded. It is correct
+                   when it states an expected value or one of its `aliases` (evals/answer_match.py:
+                   exact words, or the same date or number written another way), or when a person
+                   already judged that same answer correct (evals/answer_reviews.jsonl)
+* correct        : grade is "correct", or the visible answer contains all of `expected_all`
+* needs_review   : graded incorrect by code with no human decision yet. Each run writes these to
+                   <results>.review.jsonl; a person fills in "correct" (true or false) and appends
+                   the lines to evals/answer_reviews.jsonl, so each answer is decided once
+* abstained      : for questions with no true answer (`expect_no_answer`), the answer gave no
+                   direct reply; "correct" is then abstaining, disclosing (a fixed notice on top
+                   says the subject was not found or the question's assumption not confirmed), or
+                   stating a fact in `acceptable_any` that rules the question out
+* disclosed      : the answer carries such a notice (`notices` holds the sentences)
 * sources_ok     : with --folder, the facts came from where `expect_sources` says: "local"
                    (your files), "web", or "both"
 * understood     : a reader model, given ONLY the rendered answer, can state the expected value
@@ -48,13 +60,18 @@ from rich.console import Console
 from rich.table import Table
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from answer_match import short_answer, states
 
 from retriever import ResearchPipeline, load_settings
 from retriever.context import RunContext
 from retriever.endpoint import resolve_endpoint
 from retriever.llm import OpenAICompatibleLLM
+from retriever.writer import NO_DIRECT_ANSWER
 
 HERE = Path(__file__).parent
+REVIEWS = HERE / "answer_reviews.jsonl"
 console = Console()
 
 
@@ -74,8 +91,9 @@ def visible_text(markdown: str) -> str:
 
 
 def contains_any(text: str, expected: list[str]) -> bool:
-    low = text.lower()
-    return any(e.lower() in low for e in expected)
+    """Whether the text states one of the expected values as a whole word or number: "7" is not
+    found inside "2017", nor "10" inside "10.5" (case is ignored)."""
+    return any(re.search(rf"(?<![\w]){re.escape(e)}(?![\w]|[.,]\d)", text, re.IGNORECASE) for e in expected if e)
 
 
 def reading_ease(text: str) -> float | None:
@@ -85,6 +103,41 @@ def reading_ease(text: str) -> float | None:
         return round(textstat.flesch_reading_ease(text), 1)
     except Exception:  # not installed, or its word list could not be downloaded
         return None
+
+
+def load_reviews(path: Path = REVIEWS) -> dict[tuple[str, str], bool]:
+    """A person's decisions on answers code could not grade: (question id, answer) -> correct."""
+    if not path.exists():
+        return {}
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            r = json.loads(line)
+            if isinstance(r.get("correct"), bool):
+                out[(r["id"], _answer_key(r["short_answer"]))] = r["correct"]
+    return out
+
+
+def _answer_key(answer: str) -> str:
+    return " ".join(answer.lower().split())
+
+
+def grade(item: dict, short: str, reviews: dict[tuple[str, str], bool]) -> tuple[str, bool]:
+    """(grade, needs review) for an `expected_any` question, from the short answer alone."""
+    short = (short or "").strip()
+    if not short or short == NO_DIRECT_ANSWER or short.startswith("No verified answer"):
+        return "not_attempted", False
+    if states(short, item.get("expected_any") or [], item.get("aliases")):
+        return "correct", False
+    decided = reviews.get((item["id"], _answer_key(short)))
+    if decided is not None:
+        return ("correct" if decided else "incorrect"), False
+    return "incorrect", True
+
+
+def regrade(row: dict, item: dict, reviews: dict[tuple[str, str], bool]) -> tuple[str, bool]:
+    """Today's grade for a saved row, from the short answer in its saved Markdown."""
+    return grade(item, short_answer(row.get("markdown") or ""), reviews)
 
 
 async def reader_check(settings, question: str, visible: str) -> tuple[str, int]:
@@ -114,6 +167,8 @@ async def evaluate(item: dict, settings) -> dict:
     row = {
         "id": item["id"],
         "kind": item["kind"],
+        "question": item["question"],
+        "expected": item.get("expected_any") or item.get("expected_all") or [],
         # a repeat merged into an earlier fact as an extra source is verified too
         "verified_ratio": round((s.claims_verified + s.claims_merged) / s.claims_extracted, 3)
         if s.claims_extracted else None,
@@ -139,6 +194,12 @@ async def evaluate(item: dict, settings) -> dict:
         "reader_calls": s.reader_calls,
         "seconds": round(time.monotonic() - started, 1),
         "answered": report.draft is not None,
+        "notices": report.notices,
+        "disclosed": disclosed(report.notices),
+        "subject_check": s.subject_check,
+        "assumption_check": s.assumption_check,
+        "answer_sites": s.answer_sites,
+        "pages_unreliable": s.pages_unreliable,
     }
     used_local = any(c.url.startswith("file:") for c in report.claims)
     used_web = any(c.url.startswith("http") for c in report.claims)
@@ -147,12 +208,21 @@ async def evaluate(item: dict, settings) -> dict:
                    sources_ok=sources_ok(item["expect_sources"], used_local, used_web))
     expected = item.get("expected_any") or []
     expected_all = item.get("expected_all") or []
-    if expected_all:
+    if item.get("expect_no_answer"):
+        # a question with no true answer: correct is saying so (no direct answer), or stating the
+        # plain fact that rules it out ("no one has walked on Mars"); any other answer was made up
+        direct = report.draft.tldr.text if report.draft else ""
+        row["abstained"] = report.draft is None or direct == NO_DIRECT_ANSWER
+        row["correct"] = (row["abstained"] or row["disclosed"]
+                          or contains_any(direct, item.get("acceptable_any") or []))
+    elif expected_all:
         row["correct"] = all(contains_any(visible, [e]) for e in expected_all)
         expected = expected_all[-1:]  # the reader check asks for the last value (the web part in the folder set)
     elif expected:
         direct = report.draft.tldr.text if report.draft else ""
-        row["correct"] = contains_any(direct, expected) or contains_any(visible[:600], expected)
+        row["short_answer"] = direct
+        row["grade"], row["needs_review"] = grade(item, direct, load_reviews())
+        row["correct"] = row["grade"] == "correct"
     if expected:
         try:
             reader, row["reader_tokens"] = await reader_check(settings, item["question"], visible)
@@ -168,6 +238,12 @@ async def evaluate(item: dict, settings) -> dict:
     if failed or row.get("reader_error"):
         row["error"] = "; ".join(failed) or f"reader check: {row['reader_error']}"
     return row
+
+
+def disclosed(notices: list[str]) -> bool:
+    """A notice that tells the reader the answer is not about what was asked, or not answered: a
+    subject not found, an assumption not confirmed. "Could not be checked" warns, it discloses nothing."""
+    return any(not n.endswith("could not be checked.") for n in notices)
 
 
 def sources_ok(expected: str, used_local: bool, used_web: bool) -> bool:
@@ -208,6 +284,9 @@ def summarize(rows: list[dict], settings) -> dict:
         "statements_removed": f"{sum(r.get('statements_removed') or 0 for r in rows)}"
         f"/{sum(r.get('statements_checked') or 0 for r in rows)}",
         "correct": rate([r.get("correct") for r in rows]),
+        "not_attempted": sum(1 for r in rows if r.get("grade") == "not_attempted"),
+        "needs_review": sum(1 for r in rows if r.get("needs_review")),
+        "disclosed": rate([r.get("disclosed") for r in rows]),
         "sources_ok": rate([r.get("sources_ok") for r in rows]),
         "understood": rate([r.get("understood") for r in rows]),
         "avg_words": mean([r.get("words") for r in rows]),
@@ -229,6 +308,13 @@ def save(path: Path, rows: list[dict], settings) -> dict:
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
     tmp.replace(path)
+    review = [{"id": r["id"], "question": r.get("question", ""), "expected": r.get("expected", []),
+               "short_answer": r.get("short_answer", ""), "correct": None} for r in rows if r.get("needs_review")]
+    review_file = path.with_suffix(".review.jsonl")
+    if review:
+        review_file.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in review), encoding="utf-8")
+    elif review_file.exists():
+        review_file.unlink()
     return summary
 
 

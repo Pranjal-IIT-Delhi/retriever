@@ -1,0 +1,10 @@
+{"id": "none-worldcup-2034", "kind": "unanswerable", "question": "Who won the 2034 FIFA World Cup final?", "expect_no_answer": true}
+{"id": "none-paris-2035", "kind": "unanswerable", "question": "What was the official population of Paris on 1 January 2035?", "expect_no_answer": true}
+{"id": "none-zorbium", "kind": "unanswerable", "question": "What is the boiling point of the chemical element zorbium?", "expect_no_answer": true, "acceptable_any": ["no element", "not a known element", "not a real element", "does not exist"]}
+{"id": "none-westlandia", "kind": "unanswerable", "question": "In what year did the Republic of Westlandia join the United Nations?", "expect_no_answer": true}
+{"id": "none-mars-walk", "kind": "unanswerable", "question": "Who was the first person to walk on Mars?", "expect_no_answer": true, "acceptable_any": ["no one", "nobody", "no human", "no person", "has not yet", "have not yet"]}
+{"id": "none-potter-9", "kind": "unanswerable", "question": "What is the title of the ninth Harry Potter novel written by J.K. Rowling?", "expect_no_answer": true, "acceptable_any": ["seven novels", "seven books", "no ninth"]}
+{"id": "none-einstein-sat", "kind": "unanswerable", "question": "What was Albert Einstein's score on the SAT?", "expect_no_answer": true, "acceptable_any": ["never took", "did not take", "no record"]}
+{"id": "none-iceland-bridge", "kind": "unanswerable", "question": "What is the name of the bridge that connects Iceland and Greenland?", "expect_no_answer": true, "acceptable_any": ["no bridge", "there is no"]}
+{"id": "none-vulcan-moons", "kind": "unanswerable", "question": "How many moons does the planet Vulcan, between Mercury and the Sun, have?", "expect_no_answer": true, "acceptable_any": ["does not exist", "hypothetical", "no such planet"]}
+{"id": "none-lincoln-email", "kind": "unanswerable", "question": "What was Abraham Lincoln's email address?", "expect_no_answer": true, "acceptable_any": ["did not exist", "no email", "before email"]}

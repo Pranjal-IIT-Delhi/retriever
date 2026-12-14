@@ -1,5 +1,5 @@
-"""Assumptions about answers that use your files (evals/folder_questions.jsonl), from ROADMAP.md
-Phase 2a: files are searched first, the web only for what they do not answer.
+"""Assumptions about answers that use your files (evals/folder_questions.jsonl), from docs/history.md
+Phase 9 (old Phase 2a): files are searched first, the web only for what they do not answer.
 
 One test per question, so a failure names the question it flags.
 """

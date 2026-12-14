@@ -20,8 +20,12 @@ import sys
 from pathlib import Path
 
 from rich.console import Console
+from rich.live import Live
 from rich.markdown import Markdown
+from rich.table import Table
+from rich.text import Text
 
+from .checklist import describe
 from .config import config_file, load_settings
 from .endpoint import NoModelServer
 from .local import LocalIndex, index_path, normalize_folder
@@ -33,9 +37,53 @@ COMMANDS = ("web", "setup", "doctor", "folders")
 FOLDER_COMMANDS = ("add", "remove")
 
 
-def _on_event(kind: str, message: str) -> None:
-    style = {"stage": "bold cyan", "plan": "cyan", "error": "bold red", "warning": "yellow"}.get(kind, "dim")
-    console.print(f"[{style}]{message}[/{style}]", highlight=False)
+STYLES = {"stage": "bold cyan", "plan": "cyan", "error": "bold red", "warning": "yellow"}
+ITEM_STYLES = {"done": "green", "nothing": "yellow", "error": "red", "skipped": "dim", "waiting": "dim"}
+
+
+class Progress:
+    """Progress in the terminal: the plan checklist redrawn in place, with other messages above it.
+    When the output is piped, one plain line per checklist change instead (decision 8)."""
+
+    def __init__(self, out: Console):
+        self.console = out
+        self.live: Live | None = None
+        self.states: dict[str, str] = {}
+
+    def on_event(self, kind: str, message: str) -> None:
+        if kind == "checklist":
+            self._checklist(json.loads(message))
+            return
+        if kind in ("plan", "subquestion"):
+            return  # the checklist shows the plan and which step is running
+        style = STYLES.get(kind, "dim")
+        (self.live.console if self.live else self.console).print(f"[{style}]{message}[/{style}]", highlight=False)
+
+    def _checklist(self, items: list[dict]) -> None:
+        if not self.console.is_terminal:
+            for item in items:
+                if self.states.get(item["id"]) != item["state"]:
+                    icon, label, detail = describe(item)
+                    self.console.print(f"{icon} {label}" + (f" — {detail}" if detail else ""), highlight=False, markup=False,
+                                       soft_wrap=True)  # one line per change, however long
+            self.states = {i["id"]: i["state"] for i in items}
+            return
+        table = Table.grid(padding=(0, 1))
+        for item in items:
+            icon, label, detail = describe(item)
+            style = ITEM_STYLES.get(item["state"], "bold")
+            table.add_row(Text(icon, style=style), Text(label, style="bold" if style == "bold" else ""),
+                          Text(detail, style="dim"))
+        if self.live is None:
+            self.live = Live(table, console=self.console, auto_refresh=False, transient=False)
+            self.live.start()
+        self.live.update(table, refresh=True)
+
+    def stop(self) -> None:
+        if self.live is not None:
+            self.live.stop()
+            self.live = None
+        self.states = {}
 
 
 async def _ask_user(question: str) -> str:
@@ -44,13 +92,18 @@ async def _ask_user(question: str) -> str:
 
 
 async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Namespace) -> None:
-    report = await pipeline.run(question)
+    try:
+        report = await pipeline.run(question)
+    finally:
+        if isinstance(getattr(pipeline.on_event, "__self__", None), Progress):
+            pipeline.on_event.__self__.stop()
     if args.json:
         print(report.model_dump_json(indent=2))
     else:
         claims = {c.id: c for c in report.claims}
         terminal_md = render_markdown(
-            report.question, report.draft, claims, report.findings, report.stats, collapsible=False, link_files=False
+            report.question, report.draft, claims, report.findings, report.stats, collapsible=False, link_files=False,
+            notices=report.notices,
         )
         console.print()
         console.print(Markdown(terminal_md, hyperlinks=True))
@@ -97,8 +150,9 @@ def _ask(argv: list[str]) -> None:
         settings.folders = [*settings.folders, normalize_folder(folder)]
     pipeline = ResearchPipeline(
         settings,
-        on_event=None if (args.quiet or args.json) else _on_event,
-        ask_user=None if (args.no_clarify or args.json) else _ask_user,
+        on_event=None if (args.quiet or args.json) else Progress(console).on_event,
+        # ask only someone at a terminal: piped runs get the note at the top of the answer instead
+        ask_user=None if (args.no_clarify or args.json or not sys.stdin.isatty()) else _ask_user,
     )
     try:
         if args.question:

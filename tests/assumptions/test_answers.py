@@ -1,4 +1,4 @@
-"""Assumptions about answers to web questions (evals/questions.jsonl), from ROADMAP.md.
+"""Assumptions about answers to web questions (evals/questions.jsonl), from docs/history.md (old phase names).
 
 Each test is one measured claim. A pass means the latest results still back it; a failure flags
 it, and the message shows the measured value and the results file.

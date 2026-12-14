@@ -155,7 +155,10 @@ async def fill_by_reader(ctx: RunContext, reader: Reader, slot: Slot, tools: Too
         if source is None or not queries:
             continue
         slot.tried += [q for q in queries if q not in slot.tried]
+        ctx.checklist.update(slot.id, state="searching", searches=list(slot.tried))
         docs = await _read(ctx, source, queries)
+        if docs:
+            ctx.checklist.update(slot.id, state="reading")
         passages = await select_passages(_join(slot.question, *queries), list(docs.values()), s)
         if not passages:
             continue
@@ -183,6 +186,7 @@ def _finding(ctx: RunContext, slot: Slot) -> None:
     _register(ctx, finding, [slot.claim] if slot.claim else [])
     ctx.findings[slot.id] = finding
     ctx.ledger.append(ledger_line(finding, ctx))
+    ctx.checklist.finish_research(finding)
 
 
 async def run_framework(
@@ -191,6 +195,8 @@ async def run_framework(
     """Fill the slots and register the verified facts. Returns a plan for the writer (only its language
     is used), or None when the question should go to the planner after all."""
     ctx.emit("plan", f"{frame.type}: " + "; ".join(f"{s.id}: {s.question}" for s in slots))
+    for slot in slots:
+        ctx.checklist.add(slot.id, slot.question, "planned")
     reader = load_reader(ctx.settings.reader_model, ctx.settings.reader_file) if frame.type in READER_TYPES else None
     if frame.type in READER_TYPES and reader is None:
         ctx.emit("warning", "No reader (install retriever[framework]); the model extracts the slots instead")
@@ -199,10 +205,12 @@ async def run_framework(
             first, then = slots
             await fill_by_reader(ctx, reader, first, tools, local)
             if first.claim is None:
+                ctx.checklist.clear()  # the planner makes its own plan
                 return None  # without the middle fact, the planner handles the question as a whole
             if first.claim:
                 answer = first.claim.claim.removeprefix(first.question).strip()
                 then.question = then.question.replace("{X}", answer)
+                ctx.checklist.update(then.id, text=then.question)
                 then.queries = [then.question]
                 await fill_by_reader(ctx, reader, then, tools, local)
         else:
@@ -216,5 +224,7 @@ async def run_framework(
     if open_slots:
         queries = list(dict.fromkeys(q for slot in open_slots for q in slot.queries))[:3]
         question = " ".join(slot.question for slot in open_slots)
+        for slot in open_slots:  # one extraction step (F) covers them; it gets its own line
+            ctx.checklist.update(slot.id, state="skipped", note="covered by one extraction step (F)")
         await run_questions(ctx, llm, tools, [PlannedQuestion(id="F", question=question, search_queries=queries)], local=local)
     return Plan(understanding=ctx.question, language=frame.language or "English", clarification_question="")

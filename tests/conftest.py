@@ -25,7 +25,7 @@ def pytest_addoption(parser):
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "slow: performance checks; run with --slow")
-    config.addinivalue_line("markers", "assumption: a measured claim from ROADMAP.md, checked against eval results")
+    config.addinivalue_line("markers", "assumption: a measured claim from ROADMAP.md or docs/history.md, checked against eval results")
 
 
 def pytest_collection_modifyitems(config, items):
@@ -51,6 +51,7 @@ def settings() -> Settings:
         rerank="off",
         reader_fallback="none",
         search_providers=["ddgs"],
+        search_fallback=[],  # unit tests stay offline; tests/unit/test_search.py covers the fallback
         max_llm_calls=40,
         max_review_rounds=2,
     )

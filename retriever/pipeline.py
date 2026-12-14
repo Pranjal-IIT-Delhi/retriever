@@ -1,7 +1,9 @@
 """The research run, end to end.
 
     scout -> plan -> (ask the user, if the planner needs clarification)
-          -> research sub-questions in parallel -> review -> follow-ups ... -> write -> check -> render
+          -> subject check (Wikidata) -> assumption check (researched first; HHEM)
+          -> research sub-questions in parallel -> review -> follow-ups ... -> write -> check
+          -> single-source note -> render (with the fixed notices of trust.py on top)
 
 With folders added (`retriever add`), each sub-question reads the user's files first and the
 web only for what they do not answer (`RETRIEVER_SOURCES`).
@@ -25,12 +27,26 @@ from .framework import SHORT_ANSWER_TYPES, classify, run_framework, slots_for
 from .grounding import check_answer
 from .llm import OpenAICompatibleLLM
 from .local import LocalTools, is_local_server
-from .models import Plan, Report
+from .models import Plan, PlannedQuestion, Report
 from .planner import make_plan
 from .privacy import words_of
 from .render import render_markdown
 from .reviewer import review
-from .writer import write_answer
+from .trust import (
+    AssumptionCheck,
+    KnowledgeBase,
+    SubjectCheck,
+    Wikidata,
+    answer_sites,
+    assumed_from_sources,
+    assumption_notice,
+    check_assumption,
+    check_subject,
+    single_source_prefix,
+    subject_notice,
+    subject_question,
+)
+from .writer import NO_DIRECT_ANSWER, write_answer
 
 logger = logging.getLogger("retriever.pipeline")
 
@@ -51,6 +67,7 @@ class ResearchPipeline:
         on_event: EventHandler | None = None,
         ask_user: AskUser | None = None,
         local: Tools | None = None,
+        knowledge: KnowledgeBase | None = None,
     ):
         self.settings = settings or load_settings()
         self.llm = llm  # resolved on first run when not given
@@ -59,6 +76,7 @@ class ResearchPipeline:
         self.local = local  # the user's folders; created from the settings when not given
         self.on_event = on_event
         self.ask_user = ask_user
+        self.knowledge = knowledge or Wikidata()
 
     async def ensure_model(self, http: httpx.AsyncClient) -> None:
         """Find the model server and model (raises NoModelServer with setup help)."""
@@ -77,28 +95,29 @@ class ResearchPipeline:
             if self.endpoint:
                 ctx.emit("stage", f"Model: {self.endpoint.model} ({self.endpoint.source})")
             local = await self._prepare_local(ctx)
+            subject: SubjectCheck | None = None
+            assumption: AssumptionCheck | None = None
+            draft = None
             try:
                 plan = await self._framework(ctx, local) if self.settings.mode == "framework" else None
                 if plan is None:
-                    plan = await self._plan(ctx, local)
-                    await self._research(ctx, plan, local)
-                try:
-                    draft = await write_answer(ctx, self.llm, plan, short=ctx.stats.frame in SHORT_ANSWER_TYPES)
-                except Exception as exc:  # still render what was verified
-                    logger.warning("writing failed: %s", exc)
-                    ctx.emit("error", f"could not write the answer: {exc}")
-                    draft = None
-                if draft is not None:
-                    ctx.emit("stage", "Checking the answer against its sources")
-                    before = ctx.stats.prompt_tokens + ctx.stats.completion_tokens
-                    draft = await check_answer(ctx, draft)
-                    ctx.stats.answer_check_tokens = ctx.stats.prompt_tokens + ctx.stats.completion_tokens - before
+                    plan, subject = await self._plan(ctx, local)
+                    assumption = await self._check_assumption(ctx, plan, local)
+                    if assumption is None or assumption.confirmed:
+                        await self._research(ctx, plan, local)
+                if assumption is None or assumption.confirmed:
+                    draft = await self._write_and_check(ctx, plan)
+                if subject is not None:
+                    await assumed_from_sources(ctx, self.knowledge, subject, draft.tldr.claims if draft else [])
+                    ctx.stats.subject_check = subject.status
             finally:
+                ctx.checklist.close()
                 await close_browser(ctx)
 
         ctx.stats.seconds = time.monotonic() - started
         findings = list(ctx.findings.values())
-        markdown = render_markdown(ctx.question, draft, ctx.claims, findings, ctx.stats)
+        notices = [n for n in (assumption_notice(assumption), subject_notice(subject, draft is not None)) if n]
+        markdown = render_markdown(ctx.question, draft, ctx.claims, findings, ctx.stats, notices=notices)
         return Report(
             question=ctx.question,
             markdown=markdown,
@@ -107,7 +126,46 @@ class ResearchPipeline:
             findings=findings,
             claims=list(ctx.claims.values()),
             stats=ctx.stats,
+            checklist=ctx.checklist.items,
+            notices=notices,
         )
+
+    async def _write_and_check(self, ctx: RunContext, plan: Plan):
+        """Write the answer, check each statement against its quotes, and say so when the direct
+        answer rests on one web site only."""
+        ctx.checklist.add("write", "Write the answer from the verified facts", "writing")
+        ctx.checklist.add("check", "Check each statement against its quotes", "checking")
+        ctx.checklist.update("write", state="working")
+        try:
+            draft = await write_answer(ctx, self.llm, plan, short=ctx.stats.frame in SHORT_ANSWER_TYPES)
+            ctx.checklist.update("write", state="done")
+        except Exception as exc:  # still render what was verified
+            logger.warning("writing failed: %s", exc)
+            ctx.emit("error", f"could not write the answer: {exc}")
+            ctx.checklist.update("write", state="error", note=str(exc))
+            return None
+        if draft is None:
+            return None
+        ctx.emit("stage", "Checking the answer against its sources")
+        ctx.checklist.update("check", state="working")
+        before = ctx.stats.prompt_tokens + ctx.stats.completion_tokens
+        draft = await check_answer(ctx, draft)
+        ctx.stats.answer_check_tokens = ctx.stats.prompt_tokens + ctx.stats.completion_tokens - before
+        s = ctx.stats
+        if self.settings.answer_check == "off":
+            note = "answer check off"
+        elif s.answer_check.startswith("not checked"):
+            note = "not checked: the checker is not available"
+        else:
+            note = (f"{s.statements_checked} statement{'s' * (s.statements_checked != 1)} checked, "
+                    f"{s.statements_removed} removed")
+        ctx.checklist.update("check", state="done", note=note)
+        if draft.tldr.claims and draft.tldr.text != NO_DIRECT_ANSWER:
+            sites = answer_sites(ctx, draft.tldr.claims)
+            ctx.stats.answer_sites = None if sites is None else len(sites)
+            if self.settings.single_source == "note":
+                draft.tldr.text = single_source_prefix(sites) + draft.tldr.text
+        return draft
 
     async def _prepare_local(self, ctx: RunContext) -> Tools | None:
         """The folder tools for this run (index brought up to date), or None for web only."""
@@ -150,7 +208,7 @@ class ResearchPipeline:
             ctx.emit("stage", "The template could not be filled; planning instead")
         return plan
 
-    async def _plan(self, ctx: RunContext, local: Tools | None = None) -> Plan:
+    async def _plan(self, ctx: RunContext, local: Tools | None = None) -> tuple[Plan, SubjectCheck | None]:
         scout = []
         if local is not None:
             ctx.emit("stage", "Scouting your folders")
@@ -166,13 +224,54 @@ class ResearchPipeline:
             if answer:
                 plan = await make_plan(ctx, self.llm, scout, clarification=answer)
         plan.clarification_question = ""
+        subject = await self._check_subject(ctx, plan, local)
+        if subject is not None and subject.exists is False and subject.assumed and self.ask_user:
+            asked = subject_question(subject)
+            answer = (await self.ask_user(asked)).strip()
+            if answer:  # the user settled it; no note is needed
+                ctx.user_words |= words_of(answer)
+                plan = await make_plan(ctx, self.llm, scout, clarification=f"{asked} The user answered: {answer}")
+                subject.confirmed_by_user = True
         ctx.emit("plan", "\n".join(f"{q.id}: {q.question}" for q in plan.sub_questions))
-        return plan
+        if plan.assumption.strip() and self.settings.assumption_check != "off":
+            ctx.checklist.add("A1", f"Check the question's assumption: {plan.assumption.strip()}", "planned")
+        for q in plan.sub_questions:
+            ctx.checklist.add(q.id, q.question, "planned")
+        return plan, subject
+
+    async def _check_subject(self, ctx: RunContext, plan: Plan, local: Tools | None) -> SubjectCheck | None:
+        """Is the question's subject in Wikidata? Not for runs over the user's folders, whose
+        subjects (a company, a project) are rarely there."""
+        if self.settings.subject_check == "off" or local is not None:
+            return None
+        check = await check_subject(ctx, self.knowledge, plan)
+        if check is not None:
+            ctx.stats.subject_check = check.status
+            ctx.emit("stage", f"Subject “{check.asked}”: {check.status}")
+        return check
+
+    async def _check_assumption(self, ctx: RunContext, plan: Plan, local: Tools | None) -> AssumptionCheck | None:
+        """Research what the question takes for granted, before anything else; HHEM judges it."""
+        statement = plan.assumption.strip()
+        if not statement or self.settings.assumption_check == "off":
+            return None
+        ctx.emit("stage", f"Checking the question's assumption: {statement}")
+        step = PlannedQuestion(
+            id="A1", question=f"Is this true: {statement}",
+            search_queries=[q for q in plan.assumption_queries if q.strip()][:2] or [statement],
+        )
+        await run_questions(ctx, self.llm, self.tools, [step], local=local)
+        finding = ctx.findings.get("A1")
+        claims = [ctx.claims[c] for c in (finding.claim_ids if finding else []) if c in ctx.claims]
+        check = await check_assumption(ctx, statement, claims)
+        ctx.stats.assumption_check = check.status
+        ctx.emit("stage", f"Assumption {check.status}")
+        return check
 
     async def _research(self, ctx: RunContext, plan: Plan, local: Tools | None = None) -> None:
         s = ctx.settings
         ctx.emit("stage", f"Researching {len(plan.sub_questions)} sub-question(s)")
-        await run_questions(ctx, self.llm, self.tools, plan.sub_questions, local=local)
+        await run_questions(ctx, self.llm, self.tools, plan.sub_questions, local=local, question_too=True)
 
         for round_number in range(1, s.max_review_rounds + 1):
             if ctx.budget.research_calls_left < 2:
@@ -189,6 +288,8 @@ class ResearchPipeline:
                 ctx.emit("stage", "Review: enough verified facts to answer")
                 break
             ctx.emit("stage", f"Review: {result.missing or 'gaps found'}; {len(follow_ups)} follow-up(s)")
+            for q in follow_ups:
+                ctx.checklist.add(q.id, q.question, "follow-up", before="write")
             await run_questions(ctx, self.llm, self.tools, follow_ups, follow_up=True, local=local)
 
 

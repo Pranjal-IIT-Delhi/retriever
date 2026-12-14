@@ -311,19 +311,23 @@ class OpenAICompatibleLLM:
         stage = ctx.stats.stages.setdefault(STAGES.get(schema.__name__, schema.__name__), StageTokens())
         stage.calls += 1
         if usage:
+            ctx.budget.tokens += (usage.prompt_tokens or 0) + (usage.completion_tokens or 0)
             ctx.stats.prompt_tokens += usage.prompt_tokens or 0
             ctx.stats.completion_tokens += usage.completion_tokens or 0
             stage.prompt_tokens += usage.prompt_tokens or 0
             stage.completion_tokens += usage.completion_tokens or 0
             share = len(system_prompt) / max(1, len(system_prompt) + len(user))
             stage.instruction_tokens += round((usage.prompt_tokens or 0) * share)
-        self._log(schema.__name__, system_prompt, user, content, time.monotonic() - started)
+        self._log(schema.__name__, system_prompt, user, content, time.monotonic() - started, usage,
+                  getattr(choice, "finish_reason", None))
         return content, getattr(choice, "finish_reason", None)
 
-    def _log(self, name: str, system: str, user: str, output: str, seconds: float) -> None:
+    def _log(self, name: str, system: str, user: str, output: str, seconds: float, usage=None, finish=None) -> None:
         if not self.settings.llm_log_file:
             return
-        entry = {"ts": time.time(), "schema": name, "seconds": round(seconds, 2), "system": system, "user": user, "output": output}
+        entry = {"ts": time.time(), "schema": name, "stage": STAGES.get(name, name), "seconds": round(seconds, 2),
+                 "prompt_tokens": getattr(usage, "prompt_tokens", None), "completion_tokens": getattr(usage, "completion_tokens", None),
+                 "finish": finish, "system": system, "user": user, "output": output}
         try:
             with open(self.settings.llm_log_file, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
