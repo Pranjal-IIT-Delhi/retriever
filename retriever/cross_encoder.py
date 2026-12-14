@@ -17,6 +17,7 @@ comparable across models. evals/rerank_bench.py compares models on the saved dis
 from __future__ import annotations
 
 import logging
+import threading
 from functools import cache
 from pathlib import Path
 
@@ -81,11 +82,22 @@ def _pad_id(tokenizer) -> int:
     return 0 if token_id is None else token_id
 
 
-@cache
+_LOADING = threading.Lock()
+
+
 def load_cross_encoder(model: str, filename: str, tokenizer: str = "") -> CrossEncoder | None:
     """The model, downloaded once; None (with one warning) if it cannot be loaded. `model` and
     `tokenizer` are a local file or folder, "owner/name" or "owner/name@commit"; an empty
-    `tokenizer` means the model's own tokenizer.json."""
+    `tokenizer` means the model's own tokenizer.json. Sub-questions running at once share one load."""
+    with _LOADING:
+        return _load(model, filename, tokenizer)
+
+
+load_cross_encoder.cache_clear = lambda: _load.cache_clear()  # type: ignore[attr-defined]
+
+
+@cache
+def _load(model: str, filename: str, tokenizer: str) -> CrossEncoder | None:
     try:
         import onnxruntime
         from tokenizers import Tokenizer

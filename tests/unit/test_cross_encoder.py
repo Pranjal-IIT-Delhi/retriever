@@ -177,3 +177,30 @@ async def test_rerank_off_and_auto_without_sentence_transformers_leave_the_order
     settings.rerank = "auto"
     assert await evidence.rerank("q", passages, settings) == passages
 
+
+
+def test_sub_questions_loading_at_once_share_one_load(tmp_path, monkeypatch):
+    import threading
+    import time
+
+    (tmp_path / "model.onnx").write_bytes(b"")
+    tiny_tokenizer().save(str(tmp_path / "tokenizer.json"))
+    import onnxruntime
+
+    loads = []
+
+    def slow_session(*a, **k):
+        loads.append(1)
+        time.sleep(0.05)
+        return FakeSession()
+
+    monkeypatch.setattr(onnxruntime, "InferenceSession", slow_session)
+    load_cross_encoder.cache_clear()
+    threads = [threading.Thread(target=load_cross_encoder, args=(str(tmp_path / "model.onnx"), "model.onnx", ""))
+               for _ in range(4)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    load_cross_encoder.cache_clear()
+    assert len(loads) == 1
