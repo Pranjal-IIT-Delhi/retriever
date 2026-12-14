@@ -11,11 +11,27 @@ def hit(url, provider="p"):
     return SearchHit(url=url, title=url, provider=provider)
 
 
-def test_merge_interleaves_dedupes_and_skips(settings):
+def test_merge_fuses_dedupes_and_skips(settings):
     a = [hit("https://a.org/1"), hit("https://www.b.org/2/"), hit("https://youtube.com/watch")]
     b = [hit("https://b.org/2"), hit("https://c.org/3"), hit("ftp://d.org")]
     merged = merge_results([a, b], settings, limit=10)
-    assert [h.url for h in merged] == ["https://a.org/1", "https://b.org/2", "https://c.org/3"]
+    # b.org/2 was found by both lists, so it comes first (reciprocal rank fusion)
+    assert [h.url for h in merged] == ["https://b.org/2", "https://a.org/1", "https://c.org/3"]
+
+
+def test_merge_of_lists_with_nothing_in_common_takes_their_results_in_turn(settings):
+    a = [hit("https://a.org/1"), hit("https://a.org/2")]
+    b = [hit("https://b.org/1"), hit("https://b.org/2")]
+    merged = merge_results([a, b], settings, limit=3)
+    assert [h.url for h in merged] == ["https://a.org/1", "https://b.org/1", "https://a.org/2"]
+
+
+def test_merge_ranks_a_page_several_queries_found_above_a_single_top_result(settings):
+    """Cormack, Clarke and Buettcher (SIGIR 2009), k = 60: third in two lists (2/62) beats first
+    in one (1/60)."""
+    lists = [[hit("https://x.org/top"), hit("https://a.org"), hit("https://both.org")],
+             [hit("https://y.org/top"), hit("https://b.org"), hit("https://both.org")]]
+    assert merge_results(lists, settings, limit=1)[0].url == "https://both.org"
 
 
 def test_normalize_url():

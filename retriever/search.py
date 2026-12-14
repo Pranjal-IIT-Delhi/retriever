@@ -21,6 +21,7 @@ from urllib.parse import urlsplit, urlunsplit
 from .config import Settings
 from .context import RunContext, domain_of
 from .models import SearchHit
+from .semantic import RRF_K
 
 logger = logging.getLogger("retriever.search")
 
@@ -62,8 +63,13 @@ def record_correction(ctx: RunContext, query: str, corrected: str) -> None:
 
 
 def merge_results(result_lists: list[list[SearchHit]], settings: Settings, limit: int) -> list[SearchHit]:
-    merged: list[SearchHit] = []
-    seen: set[str] = set()
+    """One list from several (one per query, or per provider), by reciprocal rank fusion: a page
+    found high by any list comes early, and a page found by several lists comes before a page
+    found by one (Cormack, Clarke and Buettcher, SIGIR 2009). With no page in common this is the
+    same order as taking the lists' first results in turn. The same page under two addresses
+    (`normalize_url`) counts once, as the address seen first in that order."""
+    scores: dict[str, float] = {}
+    first: dict[str, SearchHit] = {}
     depth = max((len(r) for r in result_lists), default=0)
     for rank in range(depth):
         for results in result_lists:
@@ -73,13 +79,10 @@ def merge_results(result_lists: list[list[SearchHit]], settings: Settings, limit
             if not hit.url.startswith(("http://", "https://", "file:")) or is_skipped(hit.url, settings):
                 continue
             key = normalize_url(hit.url)
-            if key in seen:
-                continue
-            seen.add(key)
-            merged.append(hit)
-            if len(merged) >= limit:
-                return merged
-    return merged
+            first.setdefault(key, hit)
+            scores[key] = scores.get(key, 0.0) + 1 / (RRF_K + rank)
+    order = sorted(first, key=lambda key: -scores[key])  # stable: ties keep the order seen
+    return [first[key] for key in order[:limit]]
 
 
 async def _brave(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
