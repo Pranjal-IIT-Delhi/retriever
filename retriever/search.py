@@ -15,8 +15,9 @@ from __future__ import annotations
 import asyncio
 import logging
 import random
+import re
 import threading
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import quote, urlsplit, urlunsplit
 
 from .config import Settings
 from .context import RunContext, domain_of
@@ -231,7 +232,35 @@ async def _ddgs(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
     ]
 
 
-PROVIDERS = {"brave": _brave, "searxng": _searxng, "exa": _exa, "tavily": _tavily, "jina": _jina, "ddgs": _ddgs}
+_TAG = re.compile(r"<[^>]+>")
+
+
+async def _wikipedia(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
+    """Wikipedia's own search (MediaWiki API, no key). Many factual answers are on Wikipedia, and
+    its search does not throttle the way free web search does."""
+    s = ctx.settings
+    lang = s.wikipedia_language.strip() or "en"
+    resp = await ctx.http.get(
+        f"https://{lang}.wikipedia.org/w/api.php",
+        params={"action": "query", "list": "search", "srsearch": query, "srlimit": limit, "format": "json", "utf8": 1},
+        timeout=s.search_timeout,
+    )
+    resp.raise_for_status()
+    items = (resp.json().get("query") or {}).get("search") or []
+    return [
+        SearchHit(
+            title=r.get("title") or "",
+            url=f"https://{lang}.wikipedia.org/wiki/" + quote((r.get("title") or "").replace(" ", "_")),
+            snippet=" ".join(_TAG.sub("", r.get("snippet") or "").split()),
+            provider="wikipedia",
+        )
+        for r in items[:limit]
+        if r.get("title")
+    ]
+
+
+PROVIDERS = {"brave": _brave, "searxng": _searxng, "exa": _exa, "tavily": _tavily, "jina": _jina,
+             "wikipedia": _wikipedia, "ddgs": _ddgs}
 
 
 def enabled_providers(s: Settings) -> list[str]:
@@ -241,9 +270,16 @@ def enabled_providers(s: Settings) -> list[str]:
         "exa": bool(s.exa_api_key),
         "tavily": bool(s.tavily_api_key),
         "jina": bool(s.jina_api_key),
+        "wikipedia": True,
         "ddgs": True,
     }
     return [p for p in s.search_providers if available.get(p)]
+
+
+def fallback_providers(s: Settings) -> list[str]:
+    """Free providers to ask when the configured ones found nothing, minus those already asked."""
+    used = set(enabled_providers(s))
+    return [p for p in dict.fromkeys(s.search_fallback) if p in ("wikipedia", "ddgs") and p not in used]
 
 
 def query_key(query: str) -> str:
@@ -271,6 +307,14 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
 
     result_lists = await asyncio.gather(*(one(n) for n in names))
     hits = merge_results(list(result_lists), s, limit)
+    if not hits:
+        # every configured provider found nothing or failed (a throttled engine often returns an
+        # empty page): ask the free fallbacks before giving up on this search
+        backup = fallback_providers(s)
+        if backup:
+            logger.info("no results from %s for %r; trying %s", names, query, backup)
+            result_lists = await asyncio.gather(*(one(n) for n in backup))
+            hits = merge_results(list(result_lists), s, limit)
     ctx.stats.searches += 1
     ctx.search_cache[key] = hits
     return hits

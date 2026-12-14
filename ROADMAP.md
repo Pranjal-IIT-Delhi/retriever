@@ -147,7 +147,9 @@ fetch, passage selection or extraction.
    - always also search the question as written (done 2026-12-14: the planned sub-questions also
      read the results of the question as written, which the scout search already fetched, so no
      new request; 841 and 2324 in the trace);
-   - more search providers;
+   - more search providers (done 2026-12-14: Wikipedia's own search is a provider, and a search
+     whose configured providers find nothing or fail asks the free ones, Wikipedia and ddgs;
+     2596 and 1715 in the trace got no search results at all);
    - read further when the first pages lack the answer;
    - passage ranking by a reranker;
    - pages that need JavaScript.

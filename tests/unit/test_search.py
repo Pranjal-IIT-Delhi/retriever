@@ -157,3 +157,51 @@ async def test_ddgs_gives_up_after_retries(settings, monkeypatch):
     settings.ddgs_retries = 1
     with pytest.raises(RatelimitException):
         await search._ddgs(RunContext(settings=settings, question="q"), "query", 5)
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_wikipedia_search_gives_article_links_and_plain_snippets(settings):
+    settings.search_providers = ["wikipedia"]
+    respx.get("https://en.wikipedia.org/w/api.php").mock(return_value=httpx.Response(200, json={"query": {"search": [
+        {"title": "Walt Disney Imagineering", "snippet": 'opened on <span class="searchmatch">October</span> 30, 1997'},
+    ]}}))
+    async with httpx.AsyncClient() as http:
+        hits = await web_search(RunContext(settings=settings, question="q", http=http), "DisneyFest Singapore")
+    assert [(h.url, h.snippet, h.provider) for h in hits] == [
+        ("https://en.wikipedia.org/wiki/Walt_Disney_Imagineering", "opened on October 30, 1997", "wikipedia")]
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_free_providers_are_asked_when_the_configured_ones_find_nothing(settings):
+    """simpleqa-2596 and -1715 (2026-12-13 baseline): SearXNG with DuckDuckGo returned nothing for
+    every query, so no page was read. A search that finds nothing now asks the fallbacks."""
+    settings.search_providers, settings.searxng_url = ["searxng"], "http://sx.local"
+    settings.search_fallback = ["wikipedia"]
+    respx.get("http://sx.local/search").mock(return_value=httpx.Response(200, json={"results": []}))
+    wiki = respx.get("https://en.wikipedia.org/w/api.php").mock(
+        return_value=httpx.Response(200, json={"query": {"search": [{"title": "Vanessa Hudgens", "snippet": "x"}]}}))
+    async with httpx.AsyncClient() as http:
+        hits = await web_search(RunContext(settings=settings, question="q", http=http), "Hudgens Tucker wedding")
+    assert [h.provider for h in hits] == ["wikipedia"] and wiki.called
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_fallbacks_are_not_asked_when_a_configured_provider_found_pages(settings):
+    settings.search_providers, settings.searxng_url = ["searxng"], "http://sx.local"
+    settings.search_fallback = ["wikipedia"]
+    respx.get("http://sx.local/search").mock(return_value=httpx.Response(
+        200, json={"results": [{"title": "T", "url": "https://t.org/x", "content": "c"}]}))
+    wiki = respx.get("https://en.wikipedia.org/w/api.php").mock(return_value=httpx.Response(500))
+    async with httpx.AsyncClient() as http:
+        hits = await web_search(RunContext(settings=settings, question="q", http=http), "query")
+    assert [h.url for h in hits] == ["https://t.org/x"] and not wiki.called
+
+
+def test_a_provider_already_configured_is_not_asked_again_as_a_fallback(settings):
+    from retriever.search import fallback_providers
+
+    settings.search_providers, settings.search_fallback = ["ddgs"], ["wikipedia", "ddgs", "brave"]
+    assert fallback_providers(settings) == ["wikipedia"]
