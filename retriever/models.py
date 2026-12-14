@@ -242,6 +242,11 @@ class Passage(BaseModel):
     text: str
     start: int = Field(description="Offset of the passage inside its document text")
     score: float = 0.0
+    context: str = Field(
+        default="",
+        description="For a passage that starts inside a table or list: the heading above it and the table's "
+        "header row. Used for ranking and shown beside the passage, never part of its quotable text",
+    )
 
 
 class SourceRef(BaseModel):

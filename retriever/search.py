@@ -21,8 +21,9 @@ from urllib.parse import quote, urlsplit, urlunsplit
 
 from .config import Settings
 from .context import RunContext, domain_of
+from .cross_encoder import load_cross_encoder
 from .models import SearchHit
-from .semantic import RRF_K
+from .semantic import RRF_K, fuse
 
 logger = logging.getLogger("retriever.search")
 
@@ -84,6 +85,42 @@ def merge_results(result_lists: list[list[SearchHit]], settings: Settings, limit
             scores[key] = scores.get(key, 0.0) + 1 / (RRF_K + rank)
     order = sorted(first, key=lambda key: -scores[key])  # stable: ties keep the order seen
     return [first[key] for key in order[:limit]]
+
+
+def hit_text(hit: SearchHit) -> str:
+    """What the page reranker reads of a search result: its title, address and snippet."""
+    return "\n".join(part for part in (hit.title, hit.url.split("://", 1)[-1], hit.snippet) if part)
+
+
+async def pick_pages(query: str, result_lists: list[list[SearchHit]], settings: Settings) -> list[SearchHit]:
+    """The pages to read: the merged results cut to pages_per_subquestion. With page_rerank on, the
+    first page_rerank_candidates merged results are ordered by the ONNX cross-encoder first, so a
+    page whose title and snippet answer the question is read even when the engines ranked it 8th.
+    If the model cannot load, the search order stands."""
+    s = settings
+    limit = s.pages_per_subquestion
+    if s.page_rerank == "off":
+        return merge_results(result_lists, s, limit)
+    hits = merge_results(result_lists, s, max(limit, s.page_rerank_candidates))
+    if len(hits) <= limit:
+        return hits
+    model = await asyncio.to_thread(load_cross_encoder, s.rerank_onnx_model, s.rerank_onnx_file, s.rerank_onnx_tokenizer)
+    if model is None:
+        return hits[:limit]
+    scores = await asyncio.to_thread(model.score, [(query, hit_text(h)) for h in hits])
+    by_model = sorted(range(len(hits)), key=lambda i: -scores[i])
+    order = fuse(list(range(len(hits))), by_model) if s.page_rerank == "fuse" else by_model
+    return [hits[i] for i in order[:limit]]
+
+
+async def choose_pages(ctx: RunContext, query: str, result_lists: list[list[SearchHit]]) -> list[SearchHit]:
+    """`pick_pages` for a run, timed as its own step when the page reranker is on."""
+    if ctx.settings.page_rerank == "off":
+        return await pick_pages(query, result_lists, ctx.settings)
+    with ctx.timed("page_rerank") as t:
+        hits = await pick_pages(query, result_lists, ctx.settings)
+        t["pages"] = len(hits)
+    return hits
 
 
 async def _brave(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
