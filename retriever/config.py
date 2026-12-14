@@ -186,7 +186,14 @@ class Settings(BaseSettings):
     max_followups_per_round: int = Field(default=3, ge=0, le=20)
 
     # --- Search ---
-    search_providers: list[str] = Field(default_factory=lambda: ["brave", "searxng", "exa", "tavily", "jina", "ddgs"])
+    search_providers: list[str] = Field(
+        default_factory=lambda: ["brave", "searxng", "exa", "tavily", "jina", "wikipedia", "ddgs"]
+    )
+    search_fallback: list[str] = Field(
+        default_factory=lambda: ["wikipedia", "ddgs"],
+        description="Free providers asked when every provider in search_providers found nothing or failed",
+    )
+    wikipedia_language: str = Field(default="en", description="Wikipedia edition the wikipedia provider searches")
     search_results_per_query: int = Field(default=6, ge=1, le=20)
     search_timeout: float = Field(default=15.0, ge=2)
     ddgs_retries: int = Field(default=2, ge=0, le=6, description="Retries with backoff when free search is rate-limited")

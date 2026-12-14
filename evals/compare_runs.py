@@ -4,9 +4,9 @@
 
 Runs made by different commits may have scored "correct" differently (older runs matched a
 value anywhere inside a word, so "1889" matched "18890"). This script scores both runs again
-with today's matching, on what both saved: the first 600 characters of the visible answer for
-`expected_any`, the whole visible answer for `expected_all`. Questions with no expected value
-keep their own score.
+with today's grading, on what both saved: the short answer for `expected_any` (run_evals.regrade:
+exact words, the same date or number, or a person's earlier decision in evals/answer_reviews.jsonl),
+the whole visible answer for `expected_all`. Questions with no expected value keep their own score.
 
 Prints one row per question and the totals: correct before and after, tokens, model calls,
 and the change in tokens over all questions and over the questions both runs answered
@@ -30,19 +30,23 @@ def _run_evals():
     return module
 
 
-def rescore(row: dict, item: dict, contains_any, visible_text) -> bool | None:
-    """Today's "correct" for a saved row, from its saved answer."""
+def rescore(row: dict, item: dict, contains_any, visible_text, grade_row=None) -> bool | None:
+    """Today's "correct" for a saved row, from its saved answer. `grade_row(row, item)` grades the
+    short answer of `expected_any` questions; without it, the first 600 visible characters are read."""
     if "error" in row and not row.get("markdown"):
         return False
     visible = visible_text(row.get("markdown") or "")
     if item.get("expected_any"):
+        if grade_row is not None:
+            return grade_row(row, item)[0] == "correct"
         return contains_any(visible[:600], item["expected_any"])
     if item.get("expected_all"):
         return all(contains_any(visible, [e]) for e in item["expected_all"])
     return row.get("correct")
 
 
-def compare(before: list[dict], after: list[dict], questions: dict[str, dict], contains_any, visible_text) -> dict:
+def compare(before: list[dict], after: list[dict], questions: dict[str, dict], contains_any, visible_text,
+            grade_row=None) -> dict:
     b = {r["id"]: r for r in before}
     a = {r["id"]: r for r in after}
     ids = [i for i in questions if i in b and i in a]
@@ -50,8 +54,8 @@ def compare(before: list[dict], after: list[dict], questions: dict[str, dict], c
     for i in ids:
         rows.append({
             "id": i,
-            "correct_before": rescore(b[i], questions[i], contains_any, visible_text),
-            "correct_after": rescore(a[i], questions[i], contains_any, visible_text),
+            "correct_before": rescore(b[i], questions[i], contains_any, visible_text, grade_row),
+            "correct_after": rescore(a[i], questions[i], contains_any, visible_text, grade_row),
             "tokens_before": b[i].get("tokens") or 0,
             "tokens_after": a[i].get("tokens") or 0,
             "calls_before": b[i].get("llm_calls") or 0,
@@ -112,7 +116,9 @@ def main() -> None:
     with open(args.questions, encoding="utf-8") as fh:
         questions = {q["id"]: q for q in (json.loads(line) for line in fh if line.strip())}
     runs = [json.loads(Path(p).read_text(encoding="utf-8"))["rows"] for p in (args.before, args.after)]
-    result = compare(*runs, questions, run_evals.contains_any, run_evals.visible_text)
+    reviews = run_evals.load_reviews()
+    result = compare(*runs, questions, run_evals.contains_any, run_evals.visible_text,
+                     grade_row=lambda row, item: run_evals.regrade(row, item, reviews))
     print(json.dumps(result, indent=2) if args.json else table(result))
 
 

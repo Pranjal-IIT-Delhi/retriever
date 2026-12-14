@@ -63,6 +63,13 @@ Baseline, 2026-12-13 (Qwen3-4B on 4 CPU cores, SearXNG with DuckDuckGo, quick de
 
 FRAMES, the folder questions and human-labelled citation precision are measured in Phase 8.
 
+Graded again on 2026-12-14 with the short-answer grader (`evals/run_evals.py`: only the short
+answer counts; dates and numbers are compared as values; "not attempted" is kept apart from
+"incorrect"; what code cannot decide goes to a person once, in `evals/answer_reviews.jsonl`):
+SimpleQA 10 correct, 4 incorrect, 3 not attempted; the 28 standard questions with an expected value
+26 correct and 2 incorrect. All 6 incorrect answers wait for a person's decision
+(`evals/baseline/2026-12-13/*.review.jsonl`).
+
 ### 2. Token savings (done)
 
 Small repair calls for broken JSON, no hidden reasoning on mechanical steps, query cache,
@@ -118,17 +125,47 @@ fetch, passage selection or extraction.
    - the extracted facts;
    - the verified facts;
    - the answer.
+
+   Done 2026-12-14 (`evals/trace_losses.py`, causes in `evals/baseline/2026-12-13/trace.md`). The
+   log holds the quick search results but not the results of the planner's queries or the pages
+   read, so those two stages wait for step 2. Of the 7 wrong SimpleQA answers: 4 were lost at
+   search (2 of them had the answer in the quick search for the question as written, whose pages
+   were never read; 2 got no search results at all), 1 at passage selection (2904: the numbered
+   list was cut at row 7), 1 by the writer (411: the answer was among the verified facts), and 1
+   was right but graded wrong (1721).
 2. **Discovery fixtures.** For every eval question, the search results and page texts are saved
    once (network only, no model) with the answer sentence marked. An offline test then measures
    **passage recall**: whether a passage holding the answer reaches the extractor, for the
    queries recorded in the logs and for code-made queries. Every change to search, fetch or
    passage ranking is judged on this number, and none may lower it on any set.
+
+   Tools done 2026-12-14 (`evals/discovery_fixtures.py`): `capture` saves the fixtures, `recall`
+   measures passage recall offline for the logged queries, the question as written, and both.
+   The fixtures themselves are not saved yet: capturing them needs one networked run of search
+   and page reading (no model).
 3. **Fixes, chosen by what steps 1 and 2 show.** Candidates:
-   - always also search the question as written;
-   - more search providers;
+   - always also search the question as written (done 2026-12-14: the planned sub-questions also
+     read the results of the question as written, which the scout search already fetched, so no
+     new request; 841 and 2324 in the trace);
+   - more search providers (done 2026-12-14: Wikipedia's own search is a provider, and a search
+     whose configured providers find nothing or fail asks the free ones, Wikipedia and ddgs;
+     2596 and 1715 in the trace got no search results at all);
    - read further when the first pages lack the answer;
    - passage ranking by a reranker;
    - pages that need JavaScript.
+
+   Not done yet, each with its reason (2026-12-14):
+   - a reranker: already there (`rerank`, a cross-encoder, needs `sentence-transformers`); whether
+     to turn it on waits for the fixtures, which show if 2904's row 13 was on the page read;
+   - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
+   - splitting figure and table captions into their own passages: web PDFs are already read
+     (pypdfium2), and 1715 was lost at search, before any page;
+   - a code check that the chosen quote holds the kind of value asked (a full date, a number):
+     it would guess the kind of question from its words, against rules 3 and 7; left for a decision;
+   - ranking candidate answers by independent sites: sites are already counted (`trust.py`), and
+     no traced loss came from a weakly supported candidate (411 misread a verified fact);
+   - a code-made query of the question's rare words in quotes: an extra live search per
+     sub-question, kept until the fixtures show it finds pages the other queries miss.
 
 Done when: every lost answer in the baseline has a named cause, and each cause has a fix proved
 on the fixtures or a written reason why it stays.

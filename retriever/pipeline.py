@@ -271,7 +271,7 @@ class ResearchPipeline:
     async def _research(self, ctx: RunContext, plan: Plan, local: Tools | None = None) -> None:
         s = ctx.settings
         ctx.emit("stage", f"Researching {len(plan.sub_questions)} sub-question(s)")
-        await run_questions(ctx, self.llm, self.tools, plan.sub_questions, local=local)
+        await run_questions(ctx, self.llm, self.tools, plan.sub_questions, local=local, question_too=True)
 
         for round_number in range(1, s.max_review_rounds + 1):
             if ctx.budget.research_calls_left < 2:

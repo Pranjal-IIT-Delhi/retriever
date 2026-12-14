@@ -31,6 +31,7 @@ def run(fake: FakeServices, home, *args: str) -> subprocess.CompletedProcess:
         "RETRIEVER_LLM_MODEL": "fake-model",
         "RETRIEVER_LLM_API_KEY": "not-needed",
         "RETRIEVER_SEARCH_PROVIDERS": '["searxng"]',
+        "RETRIEVER_SEARCH_FALLBACK": "[]",  # no real search engine from the tests
         "RETRIEVER_SEARXNG_URL": fake.base,
         "RETRIEVER_ANSWER_CHECK": "hhem",
         "RETRIEVER_HHEM_MODEL": "",  # no model offline: the answer must say it was not checked

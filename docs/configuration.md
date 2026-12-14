@@ -57,7 +57,9 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 
 | Setting | Default | What it does |
 |---|---|---|
-| `search_providers` | `["brave","searxng","exa","tavily","jina","ddgs"]` | Providers to use, if configured. All configured ones are queried in parallel |
+| `search_providers` | `["brave","searxng","exa","tavily","jina","wikipedia","ddgs"]` | Providers to use, if configured. All configured ones are queried in parallel, and their results fused by reciprocal rank |
+| `search_fallback` | `["wikipedia","ddgs"]` | Free providers asked when every provider in `search_providers` found nothing or failed for a search (only `wikipedia` and `ddgs` are allowed here) |
+| `wikipedia_language` | `en` | The Wikipedia edition the `wikipedia` provider searches |
 | `brave_api_key` | empty | [Brave Search API](https://brave.com/search/api/) |
 | `searxng_url` | empty | Your SearXNG instance; `json` must be listed under `search.formats` in its `settings.yml` |
 | `exa_api_key`, `tavily_api_key`, `jina_api_key` | empty | Other search APIs |
@@ -68,7 +70,7 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 | `skip_domains` | video and social sites, grokipedia.com | Never read these sites |
 | `unreliable_sources` | fan wikis and fan fiction, alternate-history forums, story subreddits, satire sites (`DEFAULT_UNRELIABLE_SOURCES` in `config.py`) | Never read as evidence. Each entry is a site with its subdomains (`fandom.com`) or a site and a path under it (`reddit.com/r/writingprompts`). Setting it replaces the list. Pages anywhere whose own schema.org metadata says they are satire or fiction (`SatiricalArticle`, or a `genre` such as satire, parody, fiction, fan fiction) are skipped too |
 
-Free search (`ddgs`) needs no key and is always available as the last provider.
+Free search (`ddgs`) and Wikipedia's own search (`wikipedia`) need no key and are always available.
 
 ## Your folders
 
