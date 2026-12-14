@@ -131,6 +131,11 @@ fetch, passage selection or extraction.
    **passage recall**: whether a passage holding the answer reaches the extractor, for the
    queries recorded in the logs and for code-made queries. Every change to search, fetch or
    passage ranking is judged on this number, and none may lower it on any set.
+
+   Tools done 2026-12-14 (`evals/discovery_fixtures.py`): `capture` saves the fixtures, `recall`
+   measures passage recall offline for the logged queries, the question as written, and both.
+   The fixtures themselves are not saved yet: capturing them needs one networked run of search
+   and page reading (no model).
 3. **Fixes, chosen by what steps 1 and 2 show.** Candidates:
    - always also search the question as written;
    - more search providers;
