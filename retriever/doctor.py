@@ -109,11 +109,32 @@ async def run_checks(settings: Settings) -> list[Check]:
     # 6. Optional upgrades
     checks.append(Check("Support check (MiniCheck)", "info", "installed" if _installed("minicheck") else "not installed",
                         "" if _installed("minicheck") else "Optional: install with the `verify` extra"))
-    checks.append(Check("Reranker", "info", "installed" if _installed("sentence_transformers") else "not installed",
-                        "" if _installed("sentence_transformers") else "Optional: install with the `rerank` extra"))
+    checks.append(await _reranker_check(settings))
     checks.append(Check("Browser for script-heavy pages", "info", "installed" if browser_available() else "not installed",
                         "" if browser_available() else "Optional: install with the `browser` extra, then `retriever setup`"))
     return checks
+
+
+async def _reranker_check(settings) -> Check:
+    """The cross-encoder that picks pages and passages: loaded once here, so the first run does not wait
+    for its download."""
+    if settings.rerank == "auto":
+        found = _installed("sentence_transformers")
+        return Check("Reranker", "info", "installed" if found else "not installed",
+                     "" if found else "Optional: install with the `rerank` extra, or set rerank = \"onnx\"")
+    if settings.rerank == "off" and settings.page_rerank == "off":
+        return Check("Reranker", "info", "off", "")
+    import asyncio
+
+    from .cross_encoder import load_cross_encoder
+
+    model = await asyncio.to_thread(load_cross_encoder, settings.rerank_onnx_model, settings.rerank_onnx_file,
+                                    settings.rerank_onnx_tokenizer)
+    if model is None:
+        return Check("Reranker", "warn", f"could not load {settings.rerank_onnx_model}/{settings.rerank_onnx_file}",
+                     "Pages and passages keep the search and keyword order. Check the connection to Hugging Face, "
+                     "or set RETRIEVER_RERANK_ONNX_MODEL to a local folder.")
+    return Check("Reranker", "ok", f"{settings.rerank_onnx_model}/{settings.rerank_onnx_file}")
 
 
 def print_checks(checks: list[Check]) -> bool:

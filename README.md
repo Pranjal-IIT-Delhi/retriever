@@ -37,8 +37,9 @@ question
   │             one per item when comparing, with dependencies when one needs another.
   │             It asks you a clarifying question only if the request is ambiguous.
   ├─ Research   independent sub-questions run in parallel:
-  │               search (all providers at once) → fetch pages (parallel)
-  │               → split into passages → BM25 + meaning (fused) → optional reranker → top 8
+  │               search (all providers at once) → a small reranker picks the pages
+  │               → fetch pages (parallel) → split into passages (table rows keep their header)
+  │               → BM25 + meaning (fused) → the reranker again → top 8
   │               → the model extracts claims + exact quotes → code verifies the quotes
   ├─ Review     the model reads the verified facts and decides: done, or which follow-ups to run
   ├─ Write      the model arranges verified facts into answer blocks (citing fact ids);
@@ -128,11 +129,11 @@ Most people need none. The three that matter, as environment variables or via `r
 | Brave Search key | Free search can be rate-limited when used heavily; an API key avoids that | Get a key at [brave.com/search/api](https://brave.com/search/api/) (check its current free allowance), then `retriever setup` |
 | Your own SearXNG | Unlimited metasearch over Google, Bing and others, if you already run it | Enable the `json` format in its `settings.yml`, then set `RETRIEVER_SEARXNG_URL` |
 | `verify` extra | MiniCheck checks that each quote *supports* its claim, not just that it exists | `uv tool install "retriever[verify] @ git+https://github.com/Pranjal-IIT-Delhi/retriever"` |
-| `rerank` extra | A cross-encoder picks better passages | same, with `[rerank]` |
+| `rerank` extra | The same reranker through sentence-transformers and PyTorch (the built-in ONNX one needs neither) | same, with `[rerank]`, and `RETRIEVER_RERANK=auto` |
 | `browser` extra | Reads pages that only show text after running JavaScript | same, with `[browser]`, then `retriever setup` to fetch the headless browser |
 | Framework mode (experimental) | `RETRIEVER_MODE=framework`: the model only classifies the question and writes; a small local reader (248 MB, downloaded on first use) fills the facts. Used 60% fewer tokens on the test folder's file questions but answered one of five worse; see docs/history.md | set `RETRIEVER_MODE=framework` |
 
-The base install includes onnxruntime (about 74 MB, no PyTorch) for the answer check. Its model, HHEM-2.1-Open as ONNX (220 MB, from [pranjal278/hhem-2.1-open-onnx](https://huggingface.co/pranjal278/hhem-2.1-open-onnx)), is downloaded from Hugging Face on the first check; if it cannot be downloaded, answers are shown as not checked. The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB.
+The base install includes onnxruntime (about 74 MB, no PyTorch) for the answer check. Its model, HHEM-2.1-Open as ONNX (220 MB, from [pranjal278/hhem-2.1-open-onnx](https://huggingface.co/pranjal278/hhem-2.1-open-onnx)), is downloaded from Hugging Face on the first check; if it cannot be downloaded, answers are shown as not checked. The reranker that picks pages and passages, MS MARCO MiniLM-L6 as int8 ONNX (23 MB, from [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2)), runs on the same onnxruntime; if it cannot be downloaded, pages and passages keep the search and keyword order. The `verify` and `rerank` extras pull in PyTorch (from several hundred MB to a few GB, depending on your platform); the `browser` extra adds about 450 MB.
 
 ### From Python
 
@@ -181,7 +182,8 @@ retriever/
   llm.py        async OpenAI-compatible client with validated JSON output and repair
   search.py     parallel multi-provider search (free search with backoff, Brave, SearXNG, ...)
   fetch.py      page download; HTML via trafilatura, PDF via pypdfium2, optional headless browser
-  evidence.py   passage splitting, BM25 + meaning ranking, optional reranking, diversity
+  evidence.py   passage splitting, BM25 + meaning ranking, reranking, diversity
+  cross_encoder.py  the ONNX reranker for pages and passages (onnxruntime, no PyTorch)
   verify.py     quote matching and optional support checking
   local.py      your folders: file reading, the SQLite index, hybrid search
   semantic.py   search by meaning: passage vectors from a small static model (Model2Vec)

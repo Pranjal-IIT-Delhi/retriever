@@ -42,8 +42,11 @@ MODELS = {
     "jina-tiny-int8": ("jinaai/jina-reranker-v1-tiny-en", "onnx/model_int8.onnx"),  # 33 MB
     "jina-turbo-int8": ("jinaai/jina-reranker-v1-turbo-en", "onnx/model_int8.onnx"),  # 38 MB
     "mxbai-xsmall-int8": ("mixedbread-ai/mxbai-rerank-xsmall-v1", "onnx/model_quantized.onnx"),  # 87 MB
+    "gte-modernbert-int8": ("Alibaba-NLP/gte-reranker-modernbert-base", "onnx/model_int8.onnx"),  # 151 MB
 }
-DEFAULT_MODELS = ["minilm-l6", "minilm-l6-int8", "minilm-l12-int8", "jina-turbo-int8", "mxbai-xsmall-int8"]
+# the default (minilm-l6-int8) first, then the candidates it was chosen over
+DEFAULT_MODELS = ["minilm-l6-int8", "minilm-l6", "jina-turbo-int8", "mxbai-xsmall-int8", "gte-modernbert-int8"]
+MAX_SECONDS = 2.0  # a reranker that costs more than this per question (all three query sets) does not qualify
 
 
 def parse_model(spec: str) -> tuple[str, str, str]:
@@ -123,6 +126,19 @@ def table(results: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def best(results: list[dict]) -> str:
+    """The row that keeps the most answers for the query set "both" (then "logged"), within MAX_SECONDS
+    a question, the faster on a tie."""
+    rows = [r for r in results if "counts" in r and r["seconds_per_question"] <= MAX_SECONDS]
+    if not rows:
+        return "no setup ran within the time limit"
+    top = max(rows, key=lambda r: (r["counts"]["both"]["passages"], r["counts"]["logged"]["passages"],
+                                   r["counts"]["both"]["pages"], -r["seconds_per_question"]))
+    c = top["counts"]["both"]
+    return f"best: {top['label']} ({c['passages']} of {c['questions']} answers reach the extractor, " \
+           f"{top['seconds_per_question']:.2f} s a question)"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("folders", type=Path, nargs="+")
@@ -138,7 +154,8 @@ def main() -> None:
             base = load_settings(depth=depth)
             print(f"\n## {folder.name}, {depth} depth: {base.pages_per_subquestion} pages, "
                   f"{base.passages_per_subquestion} passages, {len(fixtures)} questions\n")
-            print(table(asyncio.run(bench(fixtures, base, rows))), flush=True)
+            results = asyncio.run(bench(fixtures, base, rows))
+            print(table(results), "", best(results), sep="\n", flush=True)
 
 
 if __name__ == "__main__":

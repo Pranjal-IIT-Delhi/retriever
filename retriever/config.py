@@ -24,7 +24,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # HHEM-2.1-Open as ONNX fp16 (220 MB), made from vectara/hallucination_evaluation_model at revision
 # de9a5e6b and checked against it (99.7% the same verdicts on 300 RAGTruth pairs); the repository
 # holds the export script. Pinned: a change to the repository needs a release of retriever.
-RERANK_ONNX_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"  # pinned once evals/rerank_bench.py picks one
+# MS MARCO MiniLM-L6 (Apache-2.0), int8: 23 MB, under a second for 60 passages on 4 CPU cores
+# (chosen 2026-12-14 over jina-turbo, mxbai-xsmall and gte-modernbert: ROADMAP.md, Phase 6, step 3)
+RERANK_ONNX_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
+RERANK_ONNX_FILE = "onnx/model_quint8_avx2.onnx"
 HHEM_MODEL = "pranjal278/hhem-2.1-open-onnx@04e4b5f7de1d6275c0535a5852eacc671eb2b8d4"
 HHEM_TOKENIZER = "google/flan-t5-base@7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
 
@@ -277,11 +280,11 @@ class Settings(BaseSettings):
     bm25_candidates: int = Field(default=30, ge=1, le=500)
     passages_per_subquestion: int = Field(default=8, ge=1, le=50)
     max_passages_per_source: int = Field(default=3, ge=1, le=50)
-    rerank: Literal["auto", "onnx", "off"] = Field(
-        default="auto",
-        description="Re-score the passage candidates with a cross-encoder before the cut. auto: with "
-        "sentence-transformers (rerank_model) when that extra is installed, else not at all; onnx: with "
-        "the ONNX model below on onnxruntime, no PyTorch; off: BM25 and meaning order only",
+    rerank: Literal["onnx", "auto", "off"] = Field(
+        default="onnx",
+        description="Re-score the passage candidates with a cross-encoder before the cut. onnx: with the "
+        "ONNX model below on onnxruntime, no PyTorch; auto: with sentence-transformers (rerank_model) when "
+        "the rerank extra is installed, else not at all; off: BM25 and meaning order only",
     )
     rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     rerank_onnx_model: str = Field(
@@ -289,7 +292,7 @@ class Settings(BaseSettings):
         description="The ONNX cross-encoder for rerank=onnx and page_rerank: a Hugging Face repository "
         "(owner/name, or owner/name@commit to pin it), a local folder or a local file",
     )
-    rerank_onnx_file: str = Field(default="onnx/model.onnx", description="The ONNX file in that repository or folder")
+    rerank_onnx_file: str = Field(default=RERANK_ONNX_FILE, description="The ONNX file in that repository or folder")
     rerank_onnx_tokenizer: str = Field(
         default="", description="Where its tokenizer.json is; empty: the same repository or folder as the model"
     )
@@ -298,14 +301,14 @@ class Settings(BaseSettings):
         description="A passage that starts inside a table or list carries the table's header row and the "
         "heading above it, for ranking and for the extractor to read (never as quotable text)",
     )
-    page_rerank: Literal["off", "onnx", "fuse"] = Field(
-        default="off",
+    page_rerank: Literal["onnx", "fuse", "off"] = Field(
+        default="onnx",
         description="Order the merged search results by the ONNX cross-encoder (question and queries "
         "against title, address and snippet) before taking pages_per_subquestion of them. onnx: the "
         "model's order; fuse: the model's order fused with the search order; off: the search order",
     )
     page_rerank_candidates: int = Field(
-        default=15, ge=1, le=100, description="How many merged search results the page reranker scores"
+        default=20, ge=1, le=100, description="How many merged search results the page reranker scores"
     )
 
     # --- Claim verification ---

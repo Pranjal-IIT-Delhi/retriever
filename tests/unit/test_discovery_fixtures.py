@@ -120,3 +120,9 @@ def test_rerank_bench_runs_offline_with_a_stand_in_model(settings, monkeypatch):
     results = asyncio.run(bench.bench([FIXTURE], settings, bench.configs([("fake", "me/fake", "m.onnx")])))
     assert len(results) == 5 and all(r["counts"]["both"]["passages"] == 1 for r in results)
     assert "| fake: passages + pages | 0 / 0 of 1 | 1 / 1 of 1 |" in bench.table(results)
+    for r in results:
+        r["seconds_per_question"] = 0.5
+    results[2]["seconds_per_question"] = 0.1
+    assert bench.best(results).startswith("best: fake: passages (1 of 1")  # all equal: the fastest
+    results[2]["seconds_per_question"] = 9.0
+    assert not bench.best(results).startswith("best: fake: passages (")  # too slow to qualify
