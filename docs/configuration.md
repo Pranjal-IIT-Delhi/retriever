@@ -57,8 +57,9 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 
 | Setting | Default | What it does |
 |---|---|---|
-| `search_providers` | `["brave","searxng","exa","tavily","jina","wikipedia","ddgs"]` | Providers to use, if configured. All configured ones are queried in parallel, and their results fused by reciprocal rank |
-| `search_fallback` | `["wikipedia","ddgs"]` | Free providers asked when every provider in `search_providers` found nothing or failed for a search (only `wikipedia` and `ddgs` are allowed here) |
+| `search_providers` | `["brave","searxng","exa","tavily","jina","wikipedia","ddgs"]` | Providers to use, if configured. All configured ones are queried in parallel, and their results fused by reciprocal rank. Free search (`ddgs`) is left out of this first round while two or more web search providers with a key are working (see `ddgs_primary`) |
+| `search_fallback` | `["wikipedia","ddgs"]` | Free providers asked when a search found nothing, or when every web search provider asked (`brave`, `searxng`, `exa`, `tavily`, `jina`, `ddgs`) found nothing or failed, whatever Wikipedia found (only `wikipedia` and `ddgs` are allowed here; a provider already asked is not asked again) |
+| `ddgs_primary` | `auto` | `auto`: free search runs beside the others only while fewer than 2 of `brave`, `searxng`, `exa`, `tavily` and `jina` are configured and working (a provider that fails twice in a row stops counting until it succeeds again), and otherwise waits for `search_fallback`. `always`: it runs on every search |
 | `wikipedia_language` | `en` | The Wikipedia edition the `wikipedia` provider searches |
 | `wikimedia_contact` | (empty) | An email or web address added to the User-Agent sent to Wikipedia and Wikidata. Wikimedia asks programs to name themselves and give contact details; without them it answers HTTP 429 |
 | `wikimedia_concurrency` | `2` | Wikipedia and Wikidata API calls allowed in flight at once |

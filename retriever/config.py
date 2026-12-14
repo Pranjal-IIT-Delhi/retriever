@@ -193,6 +193,12 @@ class Settings(BaseSettings):
         default_factory=lambda: ["wikipedia", "ddgs"],
         description="Free providers asked when every provider in search_providers found nothing or failed",
     )
+    ddgs_primary: Literal["auto", "always"] = Field(
+        default="auto",
+        description="auto: free search (ddgs) runs beside the others only while fewer than 2 web search "
+        "providers with a key (brave, searxng, exa, tavily, jina) are working, and is otherwise kept for "
+        "search_fallback; always: it runs on every search",
+    )
     wikipedia_language: str = Field(default="en", description="Wikipedia edition the wikipedia provider searches")
     search_results_per_query: int = Field(default=6, ge=1, le=20)
     search_timeout: float = Field(default=15.0, ge=2)
