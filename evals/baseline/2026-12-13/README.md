@@ -10,6 +10,7 @@ answer check.
 | `unanswerable.json` | the 10 questions with no true answer |
 | `simpleqa.json` | 17 of the 20 SimpleQA questions |
 | `*.llm.jsonl.gz` | every model call of those runs: prompt (passages included) and reply |
+| `trace.md` | where each wrong SimpleQA answer was lost (`evals/trace_losses.py`), with the cause of each |
 
 Phases 6 and 7 are validated offline on these files: where each answer was lost (search, pages,
 passages, extraction, check), and how the citation matcher does on the saved drafts, with no new

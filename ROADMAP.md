@@ -118,6 +118,14 @@ fetch, passage selection or extraction.
    - the extracted facts;
    - the verified facts;
    - the answer.
+
+   Done 2026-12-14 (`evals/trace_losses.py`, causes in `evals/baseline/2026-12-13/trace.md`). The
+   log holds the quick search results but not the results of the planner's queries or the pages
+   read, so those two stages wait for step 2. Of the 7 wrong SimpleQA answers: 4 were lost at
+   search (2 of them had the answer in the quick search for the question as written, whose pages
+   were never read; 2 got no search results at all), 1 at passage selection (2904: the numbered
+   list was cut at row 7), 1 by the writer (411: the answer was among the verified facts), and 1
+   was right but graded wrong (1721).
 2. **Discovery fixtures.** For every eval question, the search results and page texts are saved
    once (network only, no model) with the answer sentence marked. An offline test then measures
    **passage recall**: whether a passage holding the answer reaches the extractor, for the
