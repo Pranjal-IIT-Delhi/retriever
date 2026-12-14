@@ -260,7 +260,7 @@ def test_a_person_decides_each_ungraded_answer_once(tmp_path):
     answer = "Bessie Smith was dismissed for her rough singing style."
     assert run_evals.grade(item, answer, {}) == ("incorrect", True)
     reviews = tmp_path / "answer_reviews.jsonl"
-    reviews.write_text(json.dumps({"id": "simpleqa-1721", "short_answer": answer, "correct": True}) + "\n")
+    reviews.write_text(json.dumps({"id": "simpleqa-1721", "short_answer": answer, "correct": True}) + "\n", encoding="utf-8")
     assert run_evals.grade(item, " " + answer.upper(), run_evals.load_reviews(reviews)) == ("correct", False)
 
 
@@ -270,7 +270,7 @@ def test_answers_that_need_a_person_are_written_to_a_review_file(tmp_path, setti
              "needs_review": True, "correct": False}]
     summary = run_evals.save(tmp_path / "run.json", rows, settings)
     assert summary["needs_review"] == 1
-    review = [json.loads(line) for line in (tmp_path / "run.review.jsonl").read_text().splitlines()]
+    review = [json.loads(line) for line in (tmp_path / "run.review.jsonl").read_text(encoding="utf-8").splitlines()]
     assert review == [{"id": "a", "question": "Q?", "expected": ["x"], "short_answer": "y", "correct": None}]
 
 
@@ -285,8 +285,8 @@ def test_baseline_grades_under_the_short_answer_grader():
         ("simpleqa", "simpleqa_sample.jsonl", {"correct": 10, "incorrect": 4, "not_attempted": 3}),
         ("web30", "questions.jsonl", {"correct": 26, "incorrect": 2}),
     ):
-        items = {q["id"]: q for q in map(json.loads, (ROOT / "evals" / questions).read_text().splitlines()) if q}
-        rows = json.loads((ROOT / "evals" / "baseline" / "2026-12-13" / f"{name}.json").read_text())["rows"]
+        items = {q["id"]: q for q in map(json.loads, (ROOT / "evals" / questions).read_text(encoding="utf-8").splitlines()) if q}
+        rows = json.loads((ROOT / "evals" / "baseline" / "2026-12-13" / f"{name}.json").read_text(encoding="utf-8"))["rows"]
         grades: dict[str, int] = {}
         for r in rows:
             if items[r["id"]].get("expected_any"):
