@@ -154,6 +154,19 @@ fetch, passage selection or extraction.
    - passage ranking by a reranker;
    - pages that need JavaScript.
 
+   Not done yet, each with its reason (2026-12-14):
+   - a reranker: already there (`rerank`, a cross-encoder, needs `sentence-transformers`); whether
+     to turn it on waits for the fixtures, which show if 2904's row 13 was on the page read;
+   - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
+   - splitting figure and table captions into their own passages: web PDFs are already read
+     (pypdfium2), and 1715 was lost at search, before any page;
+   - a code check that the chosen quote holds the kind of value asked (a full date, a number):
+     it would guess the kind of question from its words, against rules 3 and 7; left for a decision;
+   - ranking candidate answers by independent sites: sites are already counted (`trust.py`), and
+     no traced loss came from a weakly supported candidate (411 misread a verified fact);
+   - a code-made query of the question's rare words in quotes: an extra live search per
+     sub-question, kept until the fixtures show it finds pages the other queries miss.
+
 Done when: every lost answer in the baseline has a named cause, and each cause has a fix proved
 on the fixtures or a written reason why it stays.
 
