@@ -336,3 +336,16 @@ async def test_rejected_generation_twice_gives_up(ctx):
     llm, _ = make_llm(ctx.settings, [generation_rejected(""), generation_rejected("")])
     with pytest.raises(RuntimeError, match="valid QueryRewrite"):
         await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+
+
+@pytest.mark.asyncio
+async def test_each_model_call_is_timed_with_its_stage_and_rate_limit_wait(ctx):
+    import time
+
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": ["a"]}', '{"search_queries": ["b"]}'])
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    llm_module._RESUME_AT[llm.server] = time.monotonic() + 5  # another call was told to pause
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    first, second = [t for t in ctx.stats.timings if t["step"] == "model"]
+    assert first["stage"] == "rewrite" and first["rate_limit_wait"] == 0 and first["prompt_tokens"] == 10
+    assert 4 < second["rate_limit_wait"] <= 5

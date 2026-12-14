@@ -15,6 +15,7 @@ import asyncio
 import json
 import logging
 import re
+import time
 
 import httpx
 
@@ -125,14 +126,18 @@ async def _download(ctx: RunContext, url: str) -> tuple[int, str, bytes, bool]:
 
 async def _local_fetch(ctx: RunContext, url: str, title_hint: str) -> Document | None:
     s = ctx.settings
-    status, content_type, body, truncated = await _download(ctx, url)
+    with ctx.timed("download", url=url) as t:
+        status, content_type, body, truncated = await _download(ctx, url)
+        t["outcome"], t["status"], t["bytes"] = ("ok" if status == 200 and body else "failed"), status, len(body)
     if status != 200 or not body:
         logger.info("fetch %s -> HTTP %s", url, status)
         return None
     if looks_like_pdf(url, content_type, body[:5]):
         if truncated:
             return None  # a cut-off PDF cannot be parsed
-        text, offsets = await asyncio.to_thread(pdf_to_text, body, s.max_pdf_pages)
+        with ctx.timed("extract", url=url, kind="pdf") as t:
+            text, offsets = await asyncio.to_thread(pdf_to_text, body, s.max_pdf_pages)
+            t["chars"] = len(text)
         return Document(url=url, title=title_hint, text=text, kind="pdf", page_offsets=offsets)
     if "html" in content_type or "xml" in content_type or not content_type:
         html = body.decode(resp_encoding(content_type), errors="replace")
@@ -141,7 +146,9 @@ async def _local_fetch(ctx: RunContext, url: str, title_hint: str) -> Document |
             logger.info("skipping %s: the page marks itself as %s", url, genre)
             ctx.stats.pages_unreliable += 1
             return None
-        text, title = await asyncio.to_thread(html_to_text, html, url)
+        with ctx.timed("extract", url=url, kind="html") as t:
+            text, title = await asyncio.to_thread(html_to_text, html, url)
+            t["chars"] = len(text)
         return Document(url=url, title=title or title_hint, text=text, kind="html")
     if content_type.startswith("text/"):
         text = _clean(body.decode(resp_encoding(content_type), errors="replace"))
@@ -231,7 +238,10 @@ async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Doc
         return ctx.fetch_cache[url]
 
     doc: Document | None = None
+    queued = time.monotonic()
     async with ctx.fetch_slots, ctx.host_slot(url):
+        ctx.record("fetch_wait", time.monotonic() - queued, started=queued, url=url)
+        page_started = time.monotonic()
         try:
             doc = await _local_fetch(ctx, url, title_hint)
         except (httpx.HTTPError, ValueError, OSError) as exc:
@@ -239,20 +249,26 @@ async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Doc
         except Exception as exc:  # parser crashes on hostile pages must not end the run
             logger.warning("extraction failed for %s: %s", url, exc)
 
-        if doc is None or len(doc.text) < s.min_document_chars:
+        if (doc is None or len(doc.text) < s.min_document_chars) and s.browser_fallback == "auto" and browser_available():
             try:
-                doc = await _browser_fetch(ctx, url, title_hint) or doc
+                with ctx.timed("browser", url=url) as t:
+                    doc = await _browser_fetch(ctx, url, title_hint) or doc
+                    t["chars"] = len(doc.text) if doc else 0
             except Exception as exc:  # a browser failure must not end the run
                 logger.info("browser fallback failed for %s: %s", url, exc)
 
         if (doc is None or len(doc.text) < s.min_document_chars) and s.reader_fallback == "jina":
             try:
-                doc = await _reader_fetch(ctx, url, title_hint) or doc
+                with ctx.timed("reader", url=url) as t:
+                    doc = await _reader_fetch(ctx, url, title_hint) or doc
+                    t["chars"] = len(doc.text) if doc else 0
             except httpx.HTTPError as exc:
                 logger.info("reader fallback failed for %s: %s", url, exc)
 
     if doc is not None and len(doc.text) < s.min_document_chars:
         doc = None
+    ctx.record("page", time.monotonic() - page_started, started=page_started, url=url,
+               outcome="ok" if doc else "failed", chars=len(doc.text) if doc else 0)
     if doc is None:
         ctx.stats.pages_failed += 1
     else:

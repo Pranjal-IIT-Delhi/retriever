@@ -32,6 +32,7 @@ import asyncio
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -128,6 +129,7 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
                 continue
             ctx = RunContext(settings=settings, question=item["question"])
             ctx.http = http
+            started = time.monotonic()
             queries = list(dict.fromkeys([item["question"], *logged.get(item["question"], [])]))
             searches = {}
             for q in queries:
@@ -142,10 +144,14 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
                 "searches": searches, "pages": pages,
                 "answer_sentences": {u: answer_sentences(p["text"], expected, item.get("aliases"))
                                      for u, p in pages.items()},
+                # what each search and page cost (evals/timing_report.py sums them up)
+                "seconds": round(time.monotonic() - started, 1),
+                "timings": ctx.stats.timings,
             }
             (out / f"{item['id']}.json").write_text(json.dumps(fixture, ensure_ascii=False, indent=1), encoding="utf-8")
             found = sum(bool(v) for v in fixture["answer_sentences"].values())
-            print(f"{item['id']}: {len(queries)} queries, {len(pages)} of {len(urls)} pages read, answer on {found}")
+            print(f"{item['id']}: {len(queries)} queries, {len(pages)} of {len(urls)} pages read, answer on {found}, "
+                  f"{fixture['seconds']}s")
 
 
 def main() -> None:

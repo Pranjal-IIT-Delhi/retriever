@@ -349,6 +349,11 @@ class RunStats(BaseModel):
     answer_sites: int | None = Field(default=None, description="Independent web sites behind the direct answer")
     reader_calls: int = Field(default=0, description="Framework mode: passages sets read by the extractive reader")
     seconds: float = 0.0
+    timings: list[dict] = Field(
+        default_factory=list,
+        description="One entry per timed step (search per provider, page download, text extraction, browser, "
+        "reader service, passage choice, model call): step, start (seconds after the run began), seconds, outcome",
+    )
 
 
 class Report(BaseModel):

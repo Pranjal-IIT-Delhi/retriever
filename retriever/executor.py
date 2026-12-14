@@ -217,7 +217,9 @@ async def _read_and_extract(
 
     focus = " ".join([sq.question, *queries])
     exclude = read_for_similar_question(ctx, sq.question) if follow_up else None
-    passages = await select_passages(focus, list(docs.values()), s, exclude=exclude)
+    with ctx.timed("passages", pages=len(docs)) as t:
+        passages = await select_passages(focus, list(docs.values()), s, exclude=exclude)
+        t["passages"] = len(passages)
     if not passages:
         finding.status = "no_evidence"
         finding.note = "only passages already read for a similar question" if exclude else f"{what} had no relevant passages"

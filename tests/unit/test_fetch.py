@@ -103,3 +103,31 @@ async def test_wikipedia_pages_are_asked_for_under_retrievers_own_name(settings)
     assert agent.startswith("retriever/") and "Mozilla" not in agent
     assert "github.com/Pranjal-IIT-Delhi/retriever" in agent and "me@example.org" in agent
     assert other.calls[0].request.headers["User-Agent"] == settings.user_agent
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_each_page_step_is_timed(settings):
+    """The 2026-12-14 capture took minutes a question, and nothing said which step: every page now
+    records the wait for a download slot, the download, the text extraction and any fallback."""
+    settings.reader_fallback = "jina"
+    settings.min_document_chars = 10
+    respx.get("https://site.org/article").mock(
+        return_value=httpx.Response(200, html=ARTICLE, headers={"content-type": "text/html; charset=utf-8"}))
+    respx.get("https://blocked.org/page").mock(return_value=httpx.Response(403))
+    respx.get("https://r.jina.ai/https://blocked.org/page").mock(
+        return_value=httpx.Response(200, text="Readable text recovered through the reader service."))
+    async with httpx.AsyncClient() as http:
+        ctx = RunContext(settings=settings, question="q", http=http)
+        await fetch_document(ctx, "https://site.org/article")
+        await fetch_document(ctx, "https://blocked.org/page")
+    steps = [(t["step"], t["url"], t.get("outcome")) for t in ctx.stats.timings]
+    assert steps == [
+        ("fetch_wait", "https://site.org/article", None), ("download", "https://site.org/article", "ok"),
+        ("extract", "https://site.org/article", None), ("page", "https://site.org/article", "ok"),
+        ("fetch_wait", "https://blocked.org/page", None), ("download", "https://blocked.org/page", "failed"),
+        ("reader", "https://blocked.org/page", None), ("page", "https://blocked.org/page", "ok"),
+    ]
+    extract = next(t for t in ctx.stats.timings if t["step"] == "extract")
+    assert extract["kind"] == "html" and extract["chars"] > 0
+    assert next(t for t in ctx.stats.timings if t["step"] == "download" and t["status"] == 403)["bytes"] >= 0

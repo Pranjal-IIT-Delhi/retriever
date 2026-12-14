@@ -272,11 +272,13 @@ class OpenAICompatibleLLM:
 
         started = time.monotonic()
         waited = 0.0
+        slept = 0.0  # time spent waiting out rate limits, this call's or another's
         attempt = 0
         while True:
             pause = _RESUME_AT.get(self.server, 0.0) - time.monotonic()
             if pause > 0:
                 await asyncio.sleep(pause)
+                slept += pause
             try:
                 async with ctx.llm_slots:
                     response = await self.client.chat.completions.create(
@@ -318,7 +320,11 @@ class OpenAICompatibleLLM:
             stage.completion_tokens += usage.completion_tokens or 0
             share = len(system_prompt) / max(1, len(system_prompt) + len(user))
             stage.instruction_tokens += round((usage.prompt_tokens or 0) * share)
-        self._log(schema.__name__, system_prompt, user, content, time.monotonic() - started, usage,
+        seconds = time.monotonic() - started
+        ctx.record("model", seconds, started=started, stage=STAGES.get(schema.__name__, schema.__name__),
+                   rate_limit_wait=round(slept, 2), prompt_tokens=getattr(usage, "prompt_tokens", None),
+                   completion_tokens=getattr(usage, "completion_tokens", None))
+        self._log(schema.__name__, system_prompt, user, content, seconds, usage,
                   getattr(choice, "finish_reason", None))
         return content, getattr(choice, "finish_reason", None)
 

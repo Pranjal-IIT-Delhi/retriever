@@ -219,3 +219,20 @@ def test_a_provider_already_configured_is_not_asked_again_as_a_fallback(settings
 
     settings.search_providers, settings.search_fallback = ["ddgs"], ["wikipedia", "ddgs", "brave"]
     assert fallback_providers(settings) == ["wikipedia"]
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_each_provider_search_is_timed_with_what_it_returned(settings):
+    settings.search_providers, settings.searxng_url = ["searxng", "wikipedia"], "http://sx.local"
+    settings.search_fallback = []
+    respx.get("http://sx.local/search").mock(side_effect=httpx.ConnectError("refused"))
+    respx.get("https://en.wikipedia.org/w/api.php").mock(
+        return_value=httpx.Response(200, json={"query": {"search": [{"title": "Bridge", "snippet": "x"}]}}))
+    async with httpx.AsyncClient() as http:
+        ctx = RunContext(settings=settings, question="q", http=http)
+        await web_search(ctx, "bridge")
+    by_provider = {t["provider"]: t for t in ctx.stats.timings if t["step"] == "search"}
+    assert by_provider["searxng"]["outcome"] == "ConnectError" and "refused" in by_provider["searxng"]["error"]
+    assert by_provider["wikipedia"]["outcome"] == "results" and by_provider["wikipedia"]["results"] == 1
+    assert all(t["seconds"] >= 0 and t["start"] >= 0 and t["query"] == "bridge" for t in by_provider.values())

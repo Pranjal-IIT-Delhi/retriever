@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
@@ -133,12 +135,33 @@ class RunContext:
         self.checklist = Checklist(self.emit)
         self.user_words = words_of(self.question)
         self.budget = Budget(max_llm_calls=self.settings.max_llm_calls, max_tokens=self.settings.max_run_tokens)
+        self.started_at = time.monotonic()
         self.llm_slots = asyncio.Semaphore(self.settings.llm_concurrency)
         self.fetch_slots = asyncio.Semaphore(self.settings.fetch_concurrency)
         self.wikimedia_slots = asyncio.Semaphore(self.settings.wikimedia_concurrency)
         self._host_slots: dict[str, asyncio.Semaphore] = defaultdict(
             lambda: asyncio.Semaphore(self.settings.per_host_concurrency)
         )
+
+    def record(self, step: str, seconds: float, started: float | None = None, **fields: Any) -> None:
+        """Add one timed step to the run's stats (`timings`): what ran, when, for how long."""
+        begun = (time.monotonic() - seconds) if started is None else started
+        entry = {"step": step, "start": round(begun - self.started_at, 3), "seconds": round(seconds, 3), **fields}
+        self.stats.timings.append(entry)
+
+    @contextmanager
+    def timed(self, step: str, **fields: Any) -> Iterator[dict]:
+        """Time a block as one step. The block may add fields (an `outcome`, a count) to the yielded
+        dict; an exception leaving the block is recorded as the outcome and raised again."""
+        extra: dict = dict(fields)
+        begun = time.monotonic()
+        try:
+            yield extra
+        except BaseException as exc:
+            extra.setdefault("outcome", type(exc).__name__)
+            raise
+        finally:
+            self.record(step, time.monotonic() - begun, started=begun, **extra)
 
     def host_slot(self, url: str) -> asyncio.Semaphore:
         return self._host_slots[domain_of(url)]

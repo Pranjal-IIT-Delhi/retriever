@@ -143,6 +143,14 @@ fetch, passage selection or extraction.
    measures passage recall offline for the logged queries, the question as written, and both.
    The fixtures themselves are not saved yet: capturing them needs one networked run of search
    and page reading (no model).
+
+   Timing added 2026-12-14: a first capture took 1.5 to 4.5 minutes a question with no model
+   call, and nothing recorded which step. Every run and capture now records each search per
+   provider (with what it returned), each page's slot wait, download, text extraction, browser
+   and reader fallback, passage choice and each model call (with its rate-limit wait), in
+   `RunStats.timings`. `evals/timing_report.py` sums them: busy time per step against the wall
+   clock, the slow providers, the slowest pages. Speed fixes are judged on these numbers, and
+   none may lower passage recall.
 3. **Fixes, chosen by what steps 1 and 2 show.** Candidates:
    - always also search the question as written (done 2026-12-14: the planned sub-questions also
      read the results of the question as written, which the scout search already fetched, so no
