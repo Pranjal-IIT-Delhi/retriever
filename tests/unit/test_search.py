@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import httpx
 import pytest
 import respx
@@ -236,3 +238,114 @@ async def test_each_provider_search_is_timed_with_what_it_returned(settings):
     assert by_provider["searxng"]["outcome"] == "ConnectError" and "refused" in by_provider["searxng"]["error"]
     assert by_provider["wikipedia"]["outcome"] == "results" and by_provider["wikipedia"]["results"] == 1
     assert all(t["seconds"] >= 0 and t["start"] >= 0 and t["query"] == "bridge" for t in by_provider.values())
+
+
+def _web(url: str) -> httpx.Response:
+    return httpx.Response(200, json={"results": [{"title": "T", "url": url, "content": "c"}]})
+
+
+def _wiki(title: str = "Bridge") -> httpx.Response:
+    return httpx.Response(200, json={"query": {"search": [{"title": title, "snippet": "x"}]}})
+
+
+@pytest.fixture
+def two_web_providers(settings):
+    """SearXNG and Tavily configured beside Wikipedia and free search (ddgs)."""
+    settings.search_providers = ["searxng", "tavily", "wikipedia", "ddgs"]
+    settings.searxng_url, settings.tavily_api_key = "http://sx.local", "tvly-test"
+    settings.search_fallback = ["wikipedia", "ddgs"]
+    return settings
+
+
+def test_free_search_waits_for_the_fallback_beside_two_working_web_providers(two_web_providers):
+    """2026-12-14 web30 run: free search alone held up 987 of 1,740 seconds; with exa, tavily, jina
+    and wikipedia, leaving it out lost no page or passage on 48 saved questions."""
+    from retriever.search import primary_providers
+
+    ctx = RunContext(settings=two_web_providers, question="q")
+    assert primary_providers(ctx) == ["searxng", "tavily", "wikipedia"]
+    two_web_providers.ddgs_primary = "always"
+    assert primary_providers(ctx) == ["searxng", "tavily", "wikipedia", "ddgs"]
+
+
+def test_free_search_stays_first_with_one_web_provider_or_none(settings):
+    """With exa alone, ddgs still added a page; with no key, it is most of the web search there is."""
+    from retriever.search import primary_providers
+
+    settings.search_providers = ["exa", "wikipedia", "ddgs"]
+    assert primary_providers(RunContext(settings=settings, question="q")) == ["wikipedia", "ddgs"]
+    settings.exa_api_key = "exa-test"
+    assert primary_providers(RunContext(settings=settings, question="q")) == ["exa", "wikipedia", "ddgs"]
+
+
+def test_a_web_provider_that_keeps_failing_brings_free_search_back(two_web_providers):
+    """A key whose quota runs out mid-run: after two failures in a row Tavily no longer counts as
+    working, so ddgs runs again; one success puts it back."""
+    from retriever.search import primary_providers
+
+    ctx = RunContext(settings=two_web_providers, question="q")
+    ctx.provider_failures["tavily"] = 1
+    assert "ddgs" not in primary_providers(ctx)
+    ctx.provider_failures["tavily"] = 2
+    assert primary_providers(ctx)[-1] == "ddgs"
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_fallback_runs_when_only_wikipedia_found_something(two_web_providers):
+    """Wikipedia nearly always returns something, so "nothing found" alone would never ask ddgs
+    when the web providers fail; it is asked whenever every web search came back empty or failed."""
+    from retriever import search
+
+    respx.get("http://sx.local/search").mock(return_value=httpx.Response(200, json={"results": []}))
+    tavily = respx.post("https://api.tavily.com/search").mock(return_value=httpx.Response(432))
+    respx.get("https://en.wikipedia.org/w/api.php").mock(return_value=_wiki())
+    asked = []
+
+    async def free(ctx, query, limit):
+        asked.append(query)
+        return [SearchHit(title="Free", url="https://free.example/x", snippet="s", provider="ddgs")]
+
+    with patch.dict(search.PROVIDERS, {"ddgs": free}):
+        async with httpx.AsyncClient() as http:
+            ctx = RunContext(settings=two_web_providers, question="q", http=http)
+            hits = await web_search(ctx, "bridge")
+    assert tavily.called and asked == ["bridge"]
+    assert {h.provider for h in hits} == {"wikipedia", "ddgs"}
+    assert ctx.provider_failures == {"searxng": 0, "tavily": 1, "wikipedia": 0, "ddgs": 0}
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_fallback_is_not_asked_when_a_web_provider_found_pages(two_web_providers):
+    from retriever import search
+
+    respx.get("http://sx.local/search").mock(return_value=_web("https://t.org/x"))
+    respx.post("https://api.tavily.com/search").mock(return_value=httpx.Response(200, json={"results": []}))
+    respx.get("https://en.wikipedia.org/w/api.php").mock(return_value=_wiki())
+
+    async def free(ctx, query, limit):
+        raise AssertionError("free search asked although SearXNG found a page")
+
+    with patch.dict(search.PROVIDERS, {"ddgs": free}):
+        async with httpx.AsyncClient() as http:
+            hits = await web_search(RunContext(settings=two_web_providers, question="q", http=http), "bridge")
+    assert "https://t.org/x" in [h.url for h in hits]
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_wikipedia_alone_by_choice_does_not_ask_free_search(settings):
+    """Someone who lists only Wikipedia gets only Wikipedia while it finds something."""
+    from retriever import search
+
+    settings.search_providers, settings.search_fallback = ["wikipedia"], ["ddgs"]
+    respx.get("https://en.wikipedia.org/w/api.php").mock(return_value=_wiki())
+
+    async def free(ctx, query, limit):
+        raise AssertionError("free search asked although Wikipedia, the only provider listed, found a page")
+
+    with patch.dict(search.PROVIDERS, {"ddgs": free}):
+        async with httpx.AsyncClient() as http:
+            hits = await web_search(RunContext(settings=settings, question="q", http=http), "bridge")
+    assert [h.provider for h in hits] == ["wikipedia"]

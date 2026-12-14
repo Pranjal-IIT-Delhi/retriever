@@ -56,3 +56,17 @@ def test_planner_queries_are_read_from_the_baseline_log():
     asked = ("In what year did Washington, D.C.'s Gay Pride Day first name a person of color as the "
              "Grand Marshal of its parade?")
     assert len(queries[asked]) == 3
+
+
+def test_recall_can_replay_only_some_providers_results(settings):
+    """2026-12-14: is free search (ddgs) still needed beside exa, tavily and Wikipedia? Measured
+    offline by keeping only the other providers' saved results."""
+    import asyncio
+    import copy
+
+    fixture = copy.deepcopy(FIXTURE)
+    fixture["searches"][QUESTION][0]["provider"] = "ddgs"
+    module = load()
+    with_ddgs = asyncio.run(module.measure([fixture], settings))
+    without = asyncio.run(module.measure([fixture], settings, ["exa", "tavily", "wikipedia"]))
+    assert with_ddgs["question"]["pages"] == 1 and without["question"]["pages"] == 0

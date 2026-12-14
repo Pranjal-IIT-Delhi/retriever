@@ -124,6 +124,9 @@ class RunContext:
     findings: dict[str, Finding] = field(default_factory=dict)
     ledger: list[str] = field(default_factory=list)
     extras: dict[str, Any] = field(default_factory=dict)
+    # Search providers' failures in a row during this run (a success resets it): one that keeps
+    # failing, such as a key whose quota ran out, no longer counts as working (see search.py)
+    provider_failures: dict[str, int] = field(default_factory=dict)
     # Words seen in the user's files during this run, and the words the user typed: web searches
     # may not carry the first unless they are also in the second (see privacy.py).
     private_words: set[str] = field(default_factory=set)

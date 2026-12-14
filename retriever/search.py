@@ -278,10 +278,47 @@ def enabled_providers(s: Settings) -> list[str]:
     return [p for p in s.search_providers if available.get(p)]
 
 
-def fallback_providers(s: Settings) -> list[str]:
-    """Free providers to ask when the configured ones found nothing, minus those already asked."""
-    used = set(enabled_providers(s))
+# Providers that search the whole web with a key or a server of the user's own. Wikipedia only
+# searches the encyclopedia, so it never counts as one of these.
+WEB_PROVIDERS = ("brave", "searxng", "exa", "tavily", "jina")
+# Failures in a row after which a provider no longer counts as working for the rest of the run
+DOWN_AFTER_FAILURES = 2
+# Working web providers needed before free search (ddgs) waits for the fallback (ddgs_primary auto).
+# Measured 2026-12-14 on 48 saved questions: with exa, tavily, jina and wikipedia, leaving ddgs out
+# lost no page or passage, while ddgs alone held up 57% of a 30-question run; with exa alone,
+# ddgs still added a page.
+WEB_PROVIDERS_TO_SKIP_DDGS = 2
+
+
+def working_web_providers(ctx: RunContext) -> list[str]:
+    """Web providers that are configured and have not failed DOWN_AFTER_FAILURES times in a row."""
+    return [p for p in enabled_providers(ctx.settings)
+            if p in WEB_PROVIDERS and ctx.provider_failures.get(p, 0) < DOWN_AFTER_FAILURES]
+
+
+def primary_providers(ctx: RunContext) -> list[str]:
+    """The providers asked first. Free search is slow and often rate-limited, so with enough working
+    web providers it is left to the fallback (unless ddgs_primary is "always")."""
+    names = enabled_providers(ctx.settings)
+    if ("ddgs" in names and ctx.settings.ddgs_primary == "auto"
+            and len(working_web_providers(ctx)) >= WEB_PROVIDERS_TO_SKIP_DDGS):
+        names = [n for n in names if n != "ddgs"]
+    return names
+
+
+def fallback_providers(s: Settings, asked: list[str] | None = None) -> list[str]:
+    """Free providers to ask when the first ones found nothing, minus those already asked."""
+    used = set(enabled_providers(s) if asked is None else asked)
     return [p for p in dict.fromkeys(s.search_fallback) if p in ("wikipedia", "ddgs") and p not in used]
+
+
+def needs_fallback(names: list[str], result_lists: list[list[SearchHit]]) -> bool:
+    """Ask the fallbacks when nothing was found, or when every web search asked found nothing or
+    failed: Wikipedia nearly always returns something, and alone it misses most of the web."""
+    if not any(result_lists):
+        return True
+    web = [found for name, found in zip(names, result_lists, strict=True) if name in (*WEB_PROVIDERS, "ddgs")]
+    return bool(web) and not any(web)
 
 
 def query_key(query: str) -> str:
@@ -298,7 +335,7 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
         return ctx.search_cache[key]
     s = ctx.settings
     limit = limit or s.search_results_per_query
-    names = enabled_providers(s)
+    names = primary_providers(ctx)
 
     async def one(name: str) -> list[SearchHit]:
         with ctx.timed("search", provider=name, query=query) as t:
@@ -307,20 +344,21 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
             except Exception as exc:  # one failing provider must not sink the search
                 logger.warning("search provider %s failed for %r: %s", name, query, exc)
                 t["outcome"], t["error"] = type(exc).__name__, str(exc)[:200]
+                ctx.provider_failures[name] = ctx.provider_failures.get(name, 0) + 1
                 return []
+            ctx.provider_failures[name] = 0
             t["outcome"], t["results"] = ("results" if found else "empty"), len(found)
             return found
 
-    result_lists = await asyncio.gather(*(one(n) for n in names))
-    hits = merge_results(list(result_lists), s, limit)
-    if not hits:
-        # every configured provider found nothing or failed (a throttled engine often returns an
-        # empty page): ask the free fallbacks before giving up on this search
-        backup = fallback_providers(s)
+    result_lists = list(await asyncio.gather(*(one(n) for n in names)))
+    if needs_fallback(names, result_lists):
+        # nothing found, or no web search found anything (a throttled engine often returns an empty
+        # page, a key's quota can run out): ask the free fallbacks before settling for less
+        backup = fallback_providers(s, names)
         if backup:
-            logger.info("no results from %s for %r; trying %s", names, query, backup)
-            result_lists = await asyncio.gather(*(one(n) for n in backup))
-            hits = merge_results(list(result_lists), s, limit)
+            logger.info("no web results from %s for %r; trying %s", names, query, backup)
+            result_lists += await asyncio.gather(*(one(n) for n in backup))
+    hits = merge_results(result_lists, s, limit)
     ctx.stats.searches += 1
     ctx.search_cache[key] = hits
     return hits

@@ -17,12 +17,21 @@ the expected answer (evals/answer_match.py: exact text, or the same date or numb
 Measure (offline, no network):
 
     uv run python evals/discovery_fixtures.py recall evals/fixtures/simpleqa
+    uv run python evals/discovery_fixtures.py recall evals/fixtures/simpleqa --providers exa tavily wikipedia
 
 For each way of choosing queries (the planner's logged queries; the question as written; both),
 it repeats what the pipeline does with the saved results (merge, take the first pages, pick
 passages) and counts the questions whose answer is still present after each step: the search
 results (titles and snippets), the pages read, the passages sent to the extractor. Every change to
 search, page reading or passage choice is judged on these numbers.
+
+--providers keeps only the saved results that came from those providers, to see what a setup
+without the others would have found. The capture saved at most search_results_per_query merged
+results per query, so results that a left-out provider pushed below that line are missing: the
+numbers are a floor for the smaller setup.
+
+The capture asks every configured provider, free search (ddgs) included, so that any subset can be
+measured later.
 """
 
 from __future__ import annotations
@@ -73,8 +82,9 @@ def queries_for(fixture: dict, which: str) -> list[str]:
     return [*logged, fixture["question"]]
 
 
-async def measure(fixtures: list[dict], settings) -> dict[str, dict[str, int]]:
-    """Per query set: the number of questions whose answer is present after each step."""
+async def measure(fixtures: list[dict], settings, providers: list[str] | None = None) -> dict[str, dict[str, int]]:
+    """Per query set: the number of questions whose answer is present after each step (only the
+    results of `providers`, when given)."""
     from retriever.evidence import select_passages
     from retriever.models import Document, SearchHit
     from retriever.search import merge_results
@@ -87,7 +97,8 @@ async def measure(fixtures: list[dict], settings) -> dict[str, dict[str, int]]:
             if not queries:
                 continue
             counts[which]["questions"] += 1
-            lists = [[SearchHit(**h) for h in f["searches"].get(q, [])] for q in queries]
+            lists = [[SearchHit(**h) for h in f["searches"].get(q, [])
+                      if providers is None or h.get("provider") in providers] for q in queries]
             hits = merge_results(lists, settings, limit=settings.pages_per_subquestion)
             if any(states(f"{h.title}: {h.snippet}", expected, aliases) for h in hits):
                 counts[which]["search"] += 1
@@ -122,6 +133,8 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
     from retriever.search import web_search
 
     out.mkdir(parents=True, exist_ok=True)
+    # save every provider's results, ddgs included, so that any subset can be measured later
+    settings = settings.model_copy(update={"ddgs_primary": "always"})
     async with httpx.AsyncClient(headers={"User-Agent": settings.user_agent}, follow_redirects=True) as http:
         for item in questions:
             expected = item.get("expected_any") or []
@@ -164,6 +177,7 @@ def main() -> None:
     rec = sub.add_parser("recall", help="measure passage recall on saved fixtures (offline)")
     rec.add_argument("folder", type=Path)
     rec.add_argument("--json", action="store_true")
+    rec.add_argument("--providers", nargs="+", help="keep only these providers' saved results")
     args = parser.parse_args()
 
     from retriever import load_settings
@@ -175,7 +189,7 @@ def main() -> None:
         logged = planner_queries(args.log) if args.log else {}
         asyncio.run(capture(read_jsonl(args.questions), logged, args.out, settings))
     else:
-        counts = asyncio.run(measure(load_fixtures(args.folder), settings))
+        counts = asyncio.run(measure(load_fixtures(args.folder), settings, args.providers))
         print(json.dumps(counts, indent=1) if args.json else table(counts))
 
 

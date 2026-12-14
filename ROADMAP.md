@@ -158,6 +158,13 @@ fetch, passage selection or extraction.
    - more search providers (done 2026-12-14: Wikipedia's own search is a provider, and a search
      whose configured providers find nothing or fail asks the free ones, Wikipedia and ddgs;
      2596 and 1715 in the trace got no search results at all);
+   - free search (ddgs) only as a fallback beside enough web providers (done 2026-12-14: in a
+     30-question run, questions spent 987 of 1,740 seconds waiting only on ddgs after the other
+     providers had answered; replaying 48 saved questions without its results lost no page or
+     passage with exa, tavily, jina and Wikipedia, while with exa alone it still added a page. So
+     ddgs runs first only while fewer than 2 keyed web providers are working, and the fallback
+     now also runs when every web search came back empty or failed, since Wikipedia alone nearly
+     always returns something. `recall --providers` replays any subset of saved results);
    - read further when the first pages lack the answer;
    - passage ranking by a reranker;
    - pages that need JavaScript.
