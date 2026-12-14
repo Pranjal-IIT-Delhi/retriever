@@ -174,6 +174,20 @@ async def test_wikipedia_search_gives_article_links_and_plain_snippets(settings)
 
 @pytest.mark.asyncio
 @respx.mock
+async def test_wikipedia_search_is_asked_under_retrievers_own_name(settings):
+    """2026-12-14 capture: every Wikipedia search got HTTP 429 ("we suspect this request is
+    automated") because it carried a browser's User-Agent. It now names retriever and a contact."""
+    settings.search_providers = ["wikipedia"]
+    route = respx.get("https://en.wikipedia.org/w/api.php").mock(
+        return_value=httpx.Response(200, json={"query": {"search": [{"title": "Bridge", "snippet": "x"}]}}))
+    async with httpx.AsyncClient(headers={"User-Agent": settings.user_agent}) as http:
+        await web_search(RunContext(settings=settings, question="q", http=http), "bridge")
+    agent = route.calls[0].request.headers["User-Agent"]
+    assert agent.startswith("retriever/") and "Mozilla" not in agent and "github.com" in agent
+
+
+@pytest.mark.asyncio
+@respx.mock
 async def test_free_providers_are_asked_when_the_configured_ones_find_nothing(settings):
     """simpleqa-2596 and -1715 (2026-12-13 baseline): SearXNG with DuckDuckGo returned nothing for
     every query, so no page was read. A search that finds nothing now asks the fallbacks."""
@@ -205,3 +219,20 @@ def test_a_provider_already_configured_is_not_asked_again_as_a_fallback(settings
 
     settings.search_providers, settings.search_fallback = ["ddgs"], ["wikipedia", "ddgs", "brave"]
     assert fallback_providers(settings) == ["wikipedia"]
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_each_provider_search_is_timed_with_what_it_returned(settings):
+    settings.search_providers, settings.searxng_url = ["searxng", "wikipedia"], "http://sx.local"
+    settings.search_fallback = []
+    respx.get("http://sx.local/search").mock(side_effect=httpx.ConnectError("refused"))
+    respx.get("https://en.wikipedia.org/w/api.php").mock(
+        return_value=httpx.Response(200, json={"query": {"search": [{"title": "Bridge", "snippet": "x"}]}}))
+    async with httpx.AsyncClient() as http:
+        ctx = RunContext(settings=settings, question="q", http=http)
+        await web_search(ctx, "bridge")
+    by_provider = {t["provider"]: t for t in ctx.stats.timings if t["step"] == "search"}
+    assert by_provider["searxng"]["outcome"] == "ConnectError" and "refused" in by_provider["searxng"]["error"]
+    assert by_provider["wikipedia"]["outcome"] == "results" and by_provider["wikipedia"]["results"] == 1
+    assert all(t["seconds"] >= 0 and t["start"] >= 0 and t["query"] == "bridge" for t in by_provider.values())

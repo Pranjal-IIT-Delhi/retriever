@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
@@ -24,6 +26,28 @@ from .models import Document, Finding, RunStats, SearchHit, SourceRef, VerifiedC
 from .privacy import web_safe, words_of
 
 EventHandler = Callable[[str, str], None]
+
+# Wikimedia refuses browser-like User-Agents from programs (its robot policy, https://w.wiki/4wJS,
+# treats bot traffic under a browser's name as malicious): its sites are told plainly what is asking
+# and how to reach whoever runs it.
+WIKIMEDIA_SITES = ("wikipedia.org", "wikidata.org", "wikimedia.org", "wiktionary.org", "wikisource.org",
+                   "wikibooks.org", "wikiquote.org", "wikinews.org", "wikiversity.org", "wikivoyage.org",
+                   "mediawiki.org")
+PROJECT_URL = "https://github.com/Pranjal-IIT-Delhi/retriever"
+
+
+def is_wikimedia(url: str) -> bool:
+    host = (urlsplit(url).hostname or "").lower()
+    return any(host == site or host.endswith("." + site) for site in WIKIMEDIA_SITES)
+
+
+def wikimedia_user_agent(settings: Settings) -> str:
+    """`retriever/0.2.0 (https://github.com/...; you@example.org) httpx/0.28.1`: the format the
+    Wikimedia User-Agent policy asks for (name/version, contact details, library/version)."""
+    from . import __version__
+
+    contact = "; ".join(c for c in (PROJECT_URL, settings.wikimedia_contact.strip()) if c)
+    return f"retriever/{__version__} ({contact}) httpx/{httpx.__version__}"
 
 
 class BudgetExceeded(RuntimeError):
@@ -111,11 +135,33 @@ class RunContext:
         self.checklist = Checklist(self.emit)
         self.user_words = words_of(self.question)
         self.budget = Budget(max_llm_calls=self.settings.max_llm_calls, max_tokens=self.settings.max_run_tokens)
+        self.started_at = time.monotonic()
         self.llm_slots = asyncio.Semaphore(self.settings.llm_concurrency)
         self.fetch_slots = asyncio.Semaphore(self.settings.fetch_concurrency)
+        self.wikimedia_slots = asyncio.Semaphore(self.settings.wikimedia_concurrency)
         self._host_slots: dict[str, asyncio.Semaphore] = defaultdict(
             lambda: asyncio.Semaphore(self.settings.per_host_concurrency)
         )
+
+    def record(self, step: str, seconds: float, started: float | None = None, **fields: Any) -> None:
+        """Add one timed step to the run's stats (`timings`): what ran, when, for how long."""
+        begun = (time.monotonic() - seconds) if started is None else started
+        entry = {"step": step, "start": round(begun - self.started_at, 3), "seconds": round(seconds, 3), **fields}
+        self.stats.timings.append(entry)
+
+    @contextmanager
+    def timed(self, step: str, **fields: Any) -> Iterator[dict]:
+        """Time a block as one step. The block may add fields (an `outcome`, a count) to the yielded
+        dict; an exception leaving the block is recorded as the outcome and raised again."""
+        extra: dict = dict(fields)
+        begun = time.monotonic()
+        try:
+            yield extra
+        except BaseException as exc:
+            extra.setdefault("outcome", type(exc).__name__)
+            raise
+        finally:
+            self.record(step, time.monotonic() - begun, started=begun, **extra)
 
     def host_slot(self, url: str) -> asyncio.Semaphore:
         return self._host_slots[domain_of(url)]

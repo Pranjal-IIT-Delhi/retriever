@@ -60,6 +60,8 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 | `search_providers` | `["brave","searxng","exa","tavily","jina","wikipedia","ddgs"]` | Providers to use, if configured. All configured ones are queried in parallel, and their results fused by reciprocal rank |
 | `search_fallback` | `["wikipedia","ddgs"]` | Free providers asked when every provider in `search_providers` found nothing or failed for a search (only `wikipedia` and `ddgs` are allowed here) |
 | `wikipedia_language` | `en` | The Wikipedia edition the `wikipedia` provider searches |
+| `wikimedia_contact` | (empty) | An email or web address added to the User-Agent sent to Wikipedia and Wikidata. Wikimedia asks programs to name themselves and give contact details; without them it answers HTTP 429 |
+| `wikimedia_concurrency` | `2` | Wikipedia and Wikidata API calls allowed in flight at once |
 | `brave_api_key` | empty | [Brave Search API](https://brave.com/search/api/) |
 | `searxng_url` | empty | Your SearXNG instance; `json` must be listed under `search.formats` in its `settings.yml` |
 | `exa_api_key`, `tavily_api_key`, `jina_api_key` | empty | Other search APIs |

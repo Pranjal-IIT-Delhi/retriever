@@ -221,7 +221,8 @@ async def _ddgs(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
                 raise
             wait = 2.0 * (2**attempt) + random.uniform(0, 1)
             ctx.emit("warning", f"Free search is rate-limiting ({type(exc).__name__}); retrying in {wait:.0f}s")
-            await asyncio.sleep(wait)
+            with ctx.timed("search_backoff", provider="ddgs", query=query, outcome=type(exc).__name__):
+                await asyncio.sleep(wait)
         except DDGSException as exc:
             if "no results" in str(exc).lower():
                 return []
@@ -240,13 +241,14 @@ async def _wikipedia(ctx: RunContext, query: str, limit: int) -> list[SearchHit]
     its search does not throttle the way free web search does."""
     s = ctx.settings
     lang = s.wikipedia_language.strip() or "en"
-    resp = await ctx.http.get(
+    from .trust import wikimedia_get  # its own User-Agent: a browser's gets HTTP 429 from Wikimedia
+
+    data = await wikimedia_get(
+        ctx,
         f"https://{lang}.wikipedia.org/w/api.php",
-        params={"action": "query", "list": "search", "srsearch": query, "srlimit": limit, "format": "json", "utf8": 1},
-        timeout=s.search_timeout,
+        {"action": "query", "list": "search", "srsearch": query, "srlimit": limit, "format": "json", "utf8": 1},
     )
-    resp.raise_for_status()
-    items = (resp.json().get("query") or {}).get("search") or []
+    items = (data.get("query") or {}).get("search") or []
     return [
         SearchHit(
             title=r.get("title") or "",
@@ -299,11 +301,15 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
     names = enabled_providers(s)
 
     async def one(name: str) -> list[SearchHit]:
-        try:
-            return await PROVIDERS[name](ctx, query, limit)
-        except Exception as exc:  # one failing provider must not sink the search
-            logger.warning("search provider %s failed for %r: %s", name, query, exc)
-            return []
+        with ctx.timed("search", provider=name, query=query) as t:
+            try:
+                found = await PROVIDERS[name](ctx, query, limit)
+            except Exception as exc:  # one failing provider must not sink the search
+                logger.warning("search provider %s failed for %r: %s", name, query, exc)
+                t["outcome"], t["error"] = type(exc).__name__, str(exc)[:200]
+                return []
+            t["outcome"], t["results"] = ("results" if found else "empty"), len(found)
+            return found
 
     result_lists = await asyncio.gather(*(one(n) for n in names))
     hits = merge_results(list(result_lists), s, limit)

@@ -193,6 +193,8 @@ async def evaluate(item: dict, settings) -> dict:
         "frame": s.frame,
         "reader_calls": s.reader_calls,
         "seconds": round(time.monotonic() - started, 1),
+        # each search, page and model call, with its time (evals/timing_report.py sums them up)
+        "timings": s.timings,
         "answered": report.draft is not None,
         "notices": report.notices,
         "disclosed": disclosed(report.notices),
