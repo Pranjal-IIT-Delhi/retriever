@@ -300,7 +300,8 @@ async def test_rate_limit_pause_is_shared_by_parallel_calls(ctx, no_real_waiting
     llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'])
     llm_module._RESUME_AT[llm.server] = llm_module.time.monotonic() + 30
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
-    assert len(no_real_waiting) == 1 and 29 < no_real_waiting[0] <= 30
+    # (now + 30) - now can come out a hair above 30 in floating point when the clock has not moved
+    assert len(no_real_waiting) == 1 and 29 < no_real_waiting[0] <= 30 + 1e-6
 
 
 def generation_rejected(failed: str):
