@@ -390,6 +390,45 @@ fetch, passage selection or extraction.
      sentence made that page worse (the answer sentence against the row alone: 0.48 to 0.30), so it
      stays in; the sentence format was not tuned to these scores.
 
+     Caption units, for 1715 (2026-12-15; the one idea kept from the list below). Built, with unit
+     tests: a line starting `Figure`/`Fig.`/`Table`, a number and `:` or `.` (a layout marker, as a
+     table's `|` is) is a passage of its own, ranked like any other (BM25, meaning, reranker,
+     `diversify`); a chosen one reaches the extractor with up to `caption_context_words` (N) words
+     of the text before it, never across a table row nor into a passage already chosen from the
+     page, as the page's own text at its real offset. A page without a caption splits as before.
+     The rule, fixed before any number was seen: N = 0 is the baseline and qualifies; among the N
+     that lose no answer the baseline keeps (standard 19, quick 18) and send no more words (1,146
+     and 778), the smallest that recovers 1715, else the smallest qualifying, which is 0 (off).
+     Sweep on simpleqa-cloud (passages reaching the extractor per query set; words per choice):
+
+     | Depth | N | logged | question | both | words | lost (both) |
+     |---|---|---|---|---|---|---|
+     | standard | 0 | 15 of 17 | 19 of 20 | 19 of 20 | 1,145.7 | 1715 |
+     | standard | 30 | 15 of 17 | 19 of 20 | 19 of 20 | 1,145.2 | 1715 |
+     | standard | 60 | 15 of 17 | 19 of 20 | 19 of 20 | 1,145.2 | 1715 |
+     | standard | 100 | 15 of 17 | 19 of 20 | 19 of 20 | 1,145.2 | 1715 |
+     | standard | 150 | 15 of 17 | 19 of 20 | 19 of 20 | 1,145.2 | 1715 |
+     | quick | 0 | 16 of 17 | 18 of 20 | 18 of 20 | 777.9 | 1715, 2876 |
+     | quick | 30 | 16 of 17 | 18 of 20 | 18 of 20 | 779.4 | 1715, 2876 |
+     | quick | 60 | 16 of 17 | 18 of 20 | 18 of 20 | 779.4 | 1715, 2876 |
+     | quick | 100 | 16 of 17 | 18 of 20 | 18 of 20 | 779.4 | 1715, 2876 |
+     | quick | 150 | 16 of 17 | 18 of 20 | 18 of 20 | 779.4 | 1715, 2876 |
+
+     No N recovered 1715, and every N above 0 sent 1.5 more words a choice at quick depth, so by
+     the rule caption units stay off (`caption_context_words` 0). Why: of 52 caption units on the
+     pages read at standard depth (40 at quick), none was chosen on any question, so N never
+     mattered; the word changes come from captions cutting the prose around them differently.
+     1715's caption, as a unit of its own, ranked 29th of 40 hybrid candidates for the query set
+     "both" (26th for the question alone), still outside `rerank_candidates` (20): BM25 and meaning
+     see "Figure 5" and little else of the question in it. 1715 is one question in 20, so even a
+     recovery would have been weak evidence; none came.
+     Validation on web30, questions N was not chosen on (fixtures captured in the cloud the same
+     day; Jina's search refused all 130 of its queries with HTTP 402, the account's balance spent,
+     and Wikipedia 66 with HTTP 429, so they hold exa, tavily and ddgs results): N = 0 keeps 28 of
+     28 at both depths (1,118.0 words a choice at standard, 847.9 at quick), and so does N = 30
+     with the same words: no caption was chosen there either. `rerank_bench` has rows for N = 0 and
+     30, to check the choice on the PC's fixtures.
+
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
    - splitting figure and table captions into their own passages: web PDFs are already read
