@@ -525,6 +525,67 @@ fetch, passage selection or extraction.
        (28th to outside), so it leaves the block both rankers list and falls from 14th to 22nd
        after fusion, past the cut of 20, although the cross-encoder ranks it 4th of 39. The cut
        of Q1.1 again, not the cross-encoder.
+   - An extractive reader as a ranker (diagnostic, nothing in `retriever/` changes). The rankers
+     score how like the question a passage is; 1715's caption answers the question without being
+     like it. A SQuAD 2.0 reader asks where in the passage the answer is. The reader is the one the
+     repo has (`retriever/reader.py`, `reader_model` onnx-community/roberta-base-squad2-ONNX, file
+     onnx/model_fp16.onnx); a passage's score is its best span's score over "no answer".
+     Accept rule, written before any number: the reader as an extra ranker is worth building only
+     if, at standard and quick depth on simpleqa-cloud (query set "both"), (a) every answer
+     passage the baseline sends to the extractor would also be in the reader's top 8 or the
+     baseline's 8, and (b) 1715's caption is in the reader's top 8, and (c) the seconds per
+     question are reported (flagged if the reader adds more than 2 s a question). Every passage of
+     the pages read is scored (through `read_pages`, as `measure` reads them), with caption units
+     off and at 30 words. As written, (a) holds whenever the reader's passages are added to the
+     baseline's 8 rather than put in their place; so the reader's top 8 alone is reported too,
+     for information, not as part of the rule.
+
+     Result (`evals/reader_rank.py`; the reader reads the question as written; ranks 1 = best, of
+     every passage of the pages read; the cross-encoder scores the joined query, as a run does).
+     Caption units off; with caption units at 30 words only 1715 changes much (below):
+
+     | Question | standard: reader / hybrid / cross-encoder | quick: reader / hybrid / cross-encoder |
+     |---|---|---|
+     | 168 | 1 / 2 / 1 | 1 / 2 / 1 |
+     | 1715 | 28 / 28 / 27 | 28 / 27 / 25 |
+     | 1721 | 4 / 3 / 1 | 3 / 2 / 1 |
+     | 2324 | 1 / 4 / 1 | 1 / 4 / 1 |
+     | 2343 | 1 / 1 / 1 | 1 / 1 / 1 |
+     | 2596 | 1 / 1 / 3 | 1 / 1 / 2 |
+     | 2820 | 1 / 3 / 1 | 1 / 3 / 1 |
+     | 2876 | 1 / 8 / 1 | 6 / 15 / 10 (the baseline loses it) |
+     | 2904 | 3 / 8 / 3 | 3 / 14 / 5 |
+     | 295 | 1 / 1 / 1 | 1 / 1 / 1 |
+     | 3793 | 2 / 1 / 2 | 1 / 1 / 2 |
+     | 3849 | 1 / 2 / 1 | 1 / 2 / 1 |
+     | 411 | 4 / 2 / 2 | 4 / 2 / 2 |
+     | 4223 | 1 / 1 / 1 | 1 / 1 / 1 |
+     | 4300 | 2 / 1 / 1 | 1 / 1 / 1 |
+     | 464 | **82** / 2 / 3 | **51** / 9 / 9 |
+     | 72 | 5 / 1 / 1 | 5 / 1 / 1 |
+     | 841 | 3 / 3 / 1 | 2 / 4 / 1 |
+     | 941 | 6 / 4 / 1 | 4 / 3 / 1 |
+     | 980 | 2 / 1 / 1 | 1 / 1 / 1 |
+
+     - 1715 with caption units at 30 words: the reader ranks the caption **1st** of 125 passages
+       (standard; hybrid 30th, cross-encoder 48th) and 1st of 123 (quick; hybrid 29th,
+       cross-encoder 46th). With caption units off, the 131-word passage holding it is 28th by
+       the reader too: the caption has to be a passage of its own for the reader to find it.
+     - 464 is the one answer the reader misses: it does find "March 2012" in the passage, but
+       scores it below "no answer" (-5.79) for a question that says "came into effect" where the
+       passage says "entered into force".
+     - Rule: (a) holds at both depths with either caption setting (as written; the reader's top 8
+       alone holds the answer on 18 of the 19 questions the baseline answers at standard, 17 of 18
+       at quick, all but 464). (b) holds only with caption units at 30 words (1st at both depths);
+       with them off it fails (28th). (c) is flagged: the reader took 15.6 s a question at
+       standard (14.6 with caption units) and 8.5 s at quick (9.1), about 0.17 s a passage over
+       88 to 90 passages a question at standard and 48 to 49 at quick, on this container's CPU
+       (fp16 weights, run on CPU). So with caption units on, (a) and (b) pass and the time is far
+       over the 2 s flag. Reading only the fused candidates (37 to 51 at standard, from the
+       --both-sizes table) would be about 6 to 9 s a question by the same rate: an estimate, not
+       measured.
+     - Also seen, not part of the rule: at quick depth the reader's top 8 holds 2876's answer
+       (6th), which the baseline loses.
 
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
