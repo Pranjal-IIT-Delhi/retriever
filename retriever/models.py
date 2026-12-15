@@ -225,6 +225,7 @@ class SearchHit(BaseModel):
     url: str
     snippet: str = ""
     provider: str = ""
+    content: str = Field(default="", description="The page's text as the provider read it (Exa, Tavily), if it gave it")
 
 
 class Document(BaseModel):
@@ -233,6 +234,7 @@ class Document(BaseModel):
     text: str
     kind: Literal["html", "pdf", "text", "docx"] = "html"
     page_offsets: list[int] = Field(default_factory=list, description="Start offset of each PDF page in text")
+    canonical: str = Field(default="", description="The page's own canonical address (<link rel=canonical>), if any")
 
 
 class Passage(BaseModel):
@@ -333,6 +335,9 @@ class RunStats(BaseModel):
     searches: int = 0
     pages_fetched: int = 0
     pages_failed: int = 0
+    pages_blocked: int = Field(default=0, description="Pages that were bot walls or refusals and no other route could read")
+    pages_duplicate: int = Field(default=0, description="Pages that were the same page as one already read")
+    pages_via_fallback: int = Field(default=0, description="Pages read from another route: provider copy, open access, archive...")
     pages_unreliable: int = Field(default=0, description="Pages skipped because their own tags mark them as satire or fiction")
     claims_extracted: int = 0
     claims_verified: int = 0

@@ -19,7 +19,7 @@ import logging
 import sys
 from pathlib import Path
 
-from rich.console import Console
+from rich.console import Console, Group
 from rich.live import Live
 from rich.markdown import Markdown
 from rich.table import Table
@@ -29,6 +29,7 @@ from .checklist import describe
 from .config import config_file, load_settings
 from .endpoint import NoModelServer
 from .local import LocalIndex, index_path, normalize_folder
+from .pages import FINAL_STATES, grid_summary
 from .pipeline import NoFolders, ResearchPipeline
 from .render import render_markdown
 
@@ -41,18 +42,50 @@ STYLES = {"stage": "bold cyan", "plan": "cyan", "error": "bold red", "warning": 
 ITEM_STYLES = {"done": "green", "nothing": "yellow", "error": "red", "skipped": "dim", "waiting": "dim"}
 
 
+CARD_STYLES = {"read": "green", "used": "bold green", "blocked": "red", "downloading": "cyan", "reading": "cyan",
+               "fallback": "cyan", "waiting": "dim", "duplicate": "dim", "short": "dim", "failed": "dim",
+               "skipped": "dim", "not needed": "dim"}
+CARD_ICONS = {"waiting": "○", "downloading": "↓", "reading": "◑", "fallback": "↻", "read": "✓", "used": "★",
+              "blocked": "⛔", "duplicate": "=", "short": "…", "failed": "✗", "skipped": "·", "not needed": "·"}
+GRID_COLUMNS = 5
+
+
+def page_grid(grid: dict) -> Table:
+    """The page cards of one sub-question as a 5-column table: site, then state (and why)."""
+    table = Table.grid(padding=(0, 2))
+    for _ in range(GRID_COLUMNS):
+        table.add_column(ratio=1, overflow="ellipsis", no_wrap=True)
+    cells = []
+    for c in grid["cards"]:
+        style = CARD_STYLES.get(c["state"], "")
+        detail = c["note"] if c["state"] in ("blocked", "duplicate", "short", "failed", "fallback") else (
+            f"{c['chars'] // 1000}k chars" if c["chars"] else c["state"])
+        cells.append(Text.assemble((f"{CARD_ICONS.get(c['state'], '')} {c['site']}", style), "\n", (detail, "dim")))
+    for start in range(0, len(cells), GRID_COLUMNS):
+        row = cells[start:start + GRID_COLUMNS]
+        table.add_row(*row, *[""] * (GRID_COLUMNS - len(row)))
+    return table
+
+
 class Progress:
-    """Progress in the terminal: the plan checklist redrawn in place, with other messages above it.
-    When the output is piped, one plain line per checklist change instead (decision 8)."""
+    """Progress in the terminal: the plan checklist and the live page cards redrawn in place, with
+    other messages above them. When the output is piped, one plain line per checklist change, and
+    one line per sub-question when its pages are done, instead (decision 8)."""
 
     def __init__(self, out: Console):
         self.console = out
         self.live: Live | None = None
         self.states: dict[str, str] = {}
+        self.table: Table | None = None
+        self.grids: dict[str, dict] = {}
+        self.grids_said: set[str] = set()
 
     def on_event(self, kind: str, message: str) -> None:
         if kind == "checklist":
             self._checklist(json.loads(message))
+            return
+        if kind == "pages":
+            self._pages(json.loads(message))
             return
         if kind in ("plan", "subquestion"):
             return  # the checklist shows the plan and which step is running
@@ -74,16 +107,44 @@ class Progress:
             style = ITEM_STYLES.get(item["state"], "bold")
             table.add_row(Text(icon, style=style), Text(label, style="bold" if style == "bold" else ""),
                           Text(detail, style="dim"))
+        self.table = table
+        self._draw()
+
+    def _pages(self, grid: dict) -> None:
+        self.grids[grid["grid"]] = grid
+        done = all(c["state"] in FINAL_STATES for c in grid["cards"])
+        if not self.console.is_terminal:
+            if done and grid["grid"] not in self.grids_said:
+                self.grids_said.add(grid["grid"])
+                self.console.print(f"  {grid['grid']} pages: {grid_summary(grid['cards'])}", highlight=False,
+                                   markup=False, soft_wrap=True)
+            return
+        self._draw()
+
+    def _draw(self) -> None:
+        """The checklist, then the cards of sub-questions still reading; finished ones as one line."""
+        parts = [self.table] if self.table is not None else []
+        for grid in self.grids.values():
+            if all(c["state"] in FINAL_STATES for c in grid["cards"]):
+                parts.append(Text(f"  {grid['grid']} pages: {grid_summary(grid['cards'])}", style="dim"))
+            else:
+                parts += [Text(f"{grid['grid']}: reading pages", style="bold"), page_grid(grid)]
+        if not parts:
+            return
+        view = Group(*parts)
         if self.live is None:
-            self.live = Live(table, console=self.console, auto_refresh=False, transient=False)
+            self.live = Live(view, console=self.console, auto_refresh=False, transient=False)
             self.live.start()
-        self.live.update(table, refresh=True)
+        self.live.update(view, refresh=True)
 
     def stop(self) -> None:
         if self.live is not None:
             self.live.stop()
             self.live = None
         self.states = {}
+        self.table = None
+        self.grids = {}
+        self.grids_said = set()
 
 
 async def _ask_user(question: str) -> str:

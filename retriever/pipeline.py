@@ -112,6 +112,8 @@ class ResearchPipeline:
                     ctx.stats.subject_check = subject.status
             finally:
                 ctx.checklist.close()
+                for task in ctx.extras.get("inflight_fetches", {}).values():
+                    task.cancel()  # pages still loading that no step waited for
                 await close_browser(ctx)
 
         ctx.stats.seconds = time.monotonic() - started

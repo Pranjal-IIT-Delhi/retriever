@@ -30,6 +30,7 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 | `max_subquestions` | 2 | 4 | 8 |
 | `max_review_rounds` | 0 | 1 | 3 |
 | `pages_per_subquestion` | 3 | 5 | 8 |
+| `page_candidates` | 10 | 15 | 20 |
 | `passages_per_subquestion` | 6 | 8 | 10 |
 
 `max_run_tokens` counts prompt and reply tokens as the model server reports them; research stops at 75% of it so the answer can still be written and checked (0: no limit). Budgets are limits, not decisions: the model still decides how many sub-questions a question needs, and a one-item plan stays fast at any depth.
@@ -93,12 +94,19 @@ Free search (`ddgs`) and Wikipedia's own search (`wikipedia`) need no key and ar
 
 | Setting | Default | What it does |
 |---|---|---|
-| `fetch_concurrency` | 8 | Pages downloaded at once |
+| `fetch_concurrency` | 16 | Pages downloaded at once (it was 8; a sub-question now tries up to `page_candidates` at once) |
 | `per_host_concurrency` | 2 | Pages downloaded at once from one site |
 | `fetch_timeout` | 15 | Seconds per page |
 | `max_page_bytes` | 8000000 | Larger pages are skipped |
 | `max_pdf_pages` | 60 | PDF pages read |
 | `min_document_chars` | 200 | Pages with less text are treated as failed |
+| `page_candidates` | 15 (by depth, above) | Search results a sub-question tries, best first and many at once. A page that is a bot wall, a copy of a page already read, too short or unreadable gives its slot to the next one. Reading stops when `pages_per_subquestion` good pages are in and every better-ranked result has finished |
+| `page_budget_seconds` | 10 | Once this has passed and at least one good page is in, stop waiting for the rest. Every good page that arrived goes to passage selection |
+| `page_fallbacks` | `["provider","doi","browser","reader","archive"]` | Other routes to a page that refused, tried in this order, for the best-ranked `pages_per_subquestion` results only: `provider` the search provider's own copy of the page (Exa, Tavily), `doi` an open-access copy of a paper found through OpenAlex, `browser` headless Chromium (needs `browser_fallback`), `reader` the Jina Reader (needs `reader_fallback`), `archive` the Internet Archive's copy, cited at the archive's address. A route that does not apply to a page (no copy, no DOI) is not tried. Nothing is done to get past a wall itself |
+| `blocked_site_limit` | 2 | After this many pages of one site were blocked in a run, its other results are skipped |
+| `provider_text` | `fallback` | Ask Exa and Tavily for the page text with each result, kept for the `provider` route; `off` asks for snippets only |
+| `provider_text_chars` | 20000 | Most characters of page text asked for per result |
+| `page_grid` | `on` | Live page cards on the web page and in the terminal: one card per result tried, with what became of it (reading, blocked, copy, used). `off` hides them |
 | `browser_fallback` | `auto` | With the `browser` extra, render pages that need JavaScript in headless Chromium; `off` to disable |
 | `reader_fallback` | `jina` | Retry failed pages through the Jina Reader service, or `none` |
 | `user_agent` | a desktop Chrome string | Sent with every request |

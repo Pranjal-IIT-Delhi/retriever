@@ -4,9 +4,16 @@
 * PDFs are extracted page by page with pypdfium2, so quotes can link to `#page=N`.
 * Plain text is used as is.
 
-If a page yields too little text (script-rendered sites, cookie walls), it is retried:
-1. in a headless browser, if the optional `browser` extra (Playwright) is installed;
-2. through the Jina Reader service, unless `RETRIEVER_READER_FALLBACK=none`.
+A page that is a bot wall or a refusal (pages.wall_reason), fails, or yields too little text is read
+from another route (`page_fallbacks`), for the best-ranked results only, in this order by default:
+1. the search provider's own copy of the page (Exa, Tavily), if it gave one;
+2. an open-access copy, for a DOI (OpenAlex);
+3. a headless browser, if the optional `browser` extra (Playwright) is installed;
+4. the Jina Reader service, unless `RETRIEVER_READER_FALLBACK=none`;
+5. an archived copy (Internet Archive), cited at its archive address.
+
+Each page's state (downloading, reading, another route, then read, blocked, short or failed) goes to
+the run's page board, which the live page cards show, and its verdict to `ctx.page_verdicts`.
 """
 
 from __future__ import annotations
@@ -16,11 +23,14 @@ import json
 import logging
 import re
 import time
+from dataclasses import dataclass, field
+from urllib.parse import quote
 
 import httpx
 
 from .context import RunContext, is_wikimedia, wikimedia_user_agent
 from .models import Document
+from .pages import PageVerdict, preview, url_key, wall_reason
 from .search import is_skipped
 
 logger = logging.getLogger("retriever.fetch")
@@ -107,7 +117,33 @@ def looks_like_pdf(url: str, content_type: str, head: bytes) -> bool:
     return "application/pdf" in content_type or head.startswith(b"%PDF") or url.lower().split("?")[0].endswith(".pdf")
 
 
-async def _download(ctx: RunContext, url: str) -> tuple[int, str, bytes, bool]:
+# headers worth keeping with a page's verdict (fixtures, and to tell a wall from a failure)
+KEPT_HEADERS = ("content-type", "server", "cf-mitigated", "cf-ray", "x-cache", "retry-after", "location",
+                "x-amzn-waf-action", "x-datadome", "x-px-block")
+
+
+@dataclass
+class Download:
+    status: int
+    content_type: str
+    body: bytes
+    truncated: bool
+    final_url: str
+    headers: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass
+class Fetched:
+    """One route's attempt at a page: the document, or why there is none."""
+
+    doc: Document | None
+    reason: str = ""  # "" when doc is good; else "blocked: ...", "HTTP 404", "too short", ...
+    status: int | None = None
+    final_url: str = ""
+    blocked: bool = False
+
+
+async def _download(ctx: RunContext, url: str) -> Download:
     s = ctx.settings
     headers = {"User-Agent": wikimedia_user_agent(s)} if is_wikimedia(url) else None
     async with ctx.http.stream("GET", url, headers=headers, timeout=s.fetch_timeout, follow_redirects=True) as resp:
@@ -121,39 +157,76 @@ async def _download(ctx: RunContext, url: str) -> tuple[int, str, bytes, bool]:
             if size > s.max_page_bytes:
                 truncated = True
                 break
-        return resp.status_code, content_type, b"".join(chunks), truncated
+        kept = {k: resp.headers[k] for k in KEPT_HEADERS if k in resp.headers}
+        return Download(resp.status_code, content_type, b"".join(chunks), truncated, str(resp.url), kept)
 
 
-async def _local_fetch(ctx: RunContext, url: str, title_hint: str) -> Document | None:
+_CANONICAL = re.compile(r"<link\b[^>]*\brel=[\"']?canonical[\"']?[^>]*>", re.IGNORECASE)
+_HREF = re.compile(r"\bhref=[\"']([^\"']+)[\"']", re.IGNORECASE)
+_TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
+
+
+def canonical_of(html: str) -> str:
+    """The page's own canonical address, from <link rel="canonical" href="...">, if absolute."""
+    tag = _CANONICAL.search(html[:200_000])
+    href = _HREF.search(tag.group(0)) if tag else None
+    url = href.group(1).strip() if href else ""
+    return url if url.startswith(("http://", "https://")) else ""
+
+
+def html_title(html: str) -> str:
+    m = _TITLE.search(html[:50_000])
+    return " ".join(m.group(1).split()) if m else ""
+
+
+async def _local_fetch(ctx: RunContext, url: str, title_hint: str, *, source: str = "") -> Fetched:
+    """Download one address and turn it into text. `source`: the page this address stands in for
+    (an archived or open-access copy); the document keeps the address actually read."""
     s = ctx.settings
+    page = source or url
     with ctx.timed("download", url=url) as t:
-        status, content_type, body, truncated = await _download(ctx, url)
-        t["outcome"], t["status"], t["bytes"] = ("ok" if status == 200 and body else "failed"), status, len(body)
-    if status != 200 or not body:
-        logger.info("fetch %s -> HTTP %s", url, status)
-        return None
-    if looks_like_pdf(url, content_type, body[:5]):
-        if truncated:
-            return None  # a cut-off PDF cannot be parsed
+        dl = await _download(ctx, url)
+        t["outcome"], t["status"], t["bytes"] = ("ok" if dl.status == 200 and dl.body else "failed"), dl.status, len(dl.body)
+    raw = ctx.extras.get("raw_pages")
+    if raw is not None and not source:  # fixtures keep what the server sent (evals/discovery_fixtures.py)
+        raw[url] = {"status": dl.status, "final_url": dl.final_url, "headers": dl.headers,
+                    "html": dl.body[:2_000_000].decode(resp_encoding(dl.content_type), errors="replace")
+                    if ("html" in dl.content_type or not dl.content_type) else ""}
+    if dl.status != 200 or not dl.body:
+        logger.info("fetch %s -> HTTP %s", url, dl.status)
+        text = dl.body[:20_000].decode("utf-8", errors="replace") if dl.body else ""
+        why = wall_reason(dl.status, dl.headers, text)
+        if why:
+            return Fetched(None, f"blocked: {why}", dl.status, dl.final_url, blocked=True)
+        return Fetched(None, f"HTTP {dl.status}" if dl.status != 200 else "empty response", dl.status, dl.final_url)
+    ctx.pages.update(page, state="reading")
+    if looks_like_pdf(url, dl.content_type, dl.body[:5]):
+        if dl.truncated:
+            return Fetched(None, "PDF too large", dl.status, dl.final_url)  # a cut-off PDF cannot be parsed
         with ctx.timed("extract", url=url, kind="pdf") as t:
-            text, offsets = await asyncio.to_thread(pdf_to_text, body, s.max_pdf_pages)
+            text, offsets = await asyncio.to_thread(pdf_to_text, dl.body, s.max_pdf_pages)
             t["chars"] = len(text)
-        return Document(url=url, title=title_hint, text=text, kind="pdf", page_offsets=offsets)
-    if "html" in content_type or "xml" in content_type or not content_type:
-        html = body.decode(resp_encoding(content_type), errors="replace")
+        return Fetched(Document(url=url, title=title_hint, text=text, kind="pdf", page_offsets=offsets), "",
+                       dl.status, dl.final_url)
+    if "html" in dl.content_type or "xml" in dl.content_type or not dl.content_type:
+        html = dl.body.decode(resp_encoding(dl.content_type), errors="replace")
         genre = page_genre(html)
         if genre:
             logger.info("skipping %s: the page marks itself as %s", url, genre)
             ctx.stats.pages_unreliable += 1
-            return None
+            return Fetched(None, f"marks itself as {genre}", dl.status, dl.final_url)
         with ctx.timed("extract", url=url, kind="html") as t:
             text, title = await asyncio.to_thread(html_to_text, html, url)
             t["chars"] = len(text)
-        return Document(url=url, title=title or title_hint, text=text, kind="html")
-    if content_type.startswith("text/"):
-        text = _clean(body.decode(resp_encoding(content_type), errors="replace"))
-        return Document(url=url, title=title_hint, text=text, kind="text")
-    return None  # images, archives, video...
+        why = wall_reason(dl.status, dl.headers, text, html_title(html))
+        if why:
+            return Fetched(None, f"blocked: {why}", dl.status, dl.final_url, blocked=True)
+        doc = Document(url=url, title=title or title_hint, text=text, kind="html", canonical=canonical_of(html))
+        return Fetched(doc, "", dl.status, dl.final_url)
+    if dl.content_type.startswith("text/"):
+        text = _clean(dl.body.decode(resp_encoding(dl.content_type), errors="replace"))
+        return Fetched(Document(url=url, title=title_hint, text=text, kind="text"), "", dl.status, dl.final_url)
+    return Fetched(None, f"not a readable type ({dl.content_type.split(';')[0] or 'unknown'})", dl.status, dl.final_url)
 
 
 def resp_encoding(content_type: str) -> str:
@@ -171,6 +244,62 @@ async def _reader_fetch(ctx: RunContext, url: str, title_hint: str) -> Document 
     if resp.status_code != 200:
         return None
     return Document(url=url, title=title_hint, text=_clean(resp.text), kind="html")
+
+
+def _provider_copy(ctx: RunContext, url: str, title_hint: str) -> Document | None:
+    """The page's text as a search provider read it (Exa, Tavily), if one gave it (search.py)."""
+    copy = ctx.extras.get("provider_text", {}).get(url_key(url))
+    if not copy:
+        return None
+    return Document(url=url, title=copy.get("title") or title_hint, text=_clean(copy["text"]), kind="html")
+
+
+_DOI = re.compile(r"\b(10\.\d{4,9}/[^\s?#\"<>]+)")
+
+
+def doi_of(url: str) -> str:
+    """The DOI in an address: doi.org/10.1000/xyz, or a publisher's /doi/10.1000/xyz."""
+    from urllib.parse import unquote, urlsplit
+
+    parts = urlsplit(url)
+    path = unquote(parts.path)
+    if parts.netloc.lower().endswith("doi.org") or "/doi/" in path.lower():
+        m = _DOI.search(path)
+        return m.group(1).rstrip(".") if m else ""
+    return ""
+
+
+async def _doi_fetch(ctx: RunContext, url: str, title_hint: str) -> Fetched | None:
+    """An open-access copy of a paper with a DOI, found through OpenAlex (no key)."""
+    doi = doi_of(url)
+    if not doi:
+        return None
+    resp = await ctx.http.get(f"https://api.openalex.org/works/doi:{quote(doi, safe='/')}", timeout=ctx.settings.fetch_timeout)
+    if resp.status_code != 200:
+        return None
+    data = resp.json()
+    best = data.get("best_oa_location") or {}
+    oa_url = best.get("pdf_url") or (data.get("open_access") or {}).get("oa_url") or best.get("landing_page_url") or ""
+    if not oa_url or url_key(oa_url) == url_key(url):
+        return None
+    return await _local_fetch(ctx, oa_url, title_hint or data.get("title") or "", source=url)
+
+
+async def _archive_fetch(ctx: RunContext, url: str, title_hint: str) -> Fetched | None:
+    """The Internet Archive's copy closest to now. The document is cited at the archive's address,
+    since that is the text that was read."""
+    resp = await ctx.http.get("https://archive.org/wayback/available", params={"url": url},
+                              timeout=ctx.settings.fetch_timeout)
+    if resp.status_code != 200:
+        return None
+    snap = (resp.json().get("archived_snapshots") or {}).get("closest") or {}
+    stamp = str(snap.get("timestamp") or "")
+    if not snap.get("available") or not stamp.isdigit():
+        return None
+    got = await _local_fetch(ctx, f"https://web.archive.org/web/{stamp}id_/{url}", title_hint, source=url)
+    if got.doc is not None:
+        got.doc.url = f"https://web.archive.org/web/{stamp}/{url}"
+    return got
 
 
 def browser_available() -> bool:
@@ -230,6 +359,54 @@ async def _browser_fetch(ctx: RunContext, url: str, title_hint: str) -> Document
     return Document(url=url, title=title or title_hint, text=text, kind="html")
 
 
+FALLBACK_LABELS = {"provider": "search provider's copy", "doi": "open-access copy", "browser": "headless browser",
+                   "reader": "Jina Reader", "archive": "Internet Archive copy"}
+
+
+def _applies(ctx: RunContext, name: str, url: str) -> bool:
+    """Whether a route can be tried for this page at all (so only real attempts are shown and timed)."""
+    s = ctx.settings
+    if name == "provider":
+        return s.provider_text != "off" and url_key(url) in ctx.extras.get("provider_text", {})
+    if name == "doi":
+        return bool(doi_of(url))
+    if name == "browser":
+        return s.browser_fallback == "auto" and browser_available() and ctx.extras.get("browser", False) is not None
+    if name == "reader":
+        return s.reader_fallback == "jina"
+    return name == "archive" and url.startswith(("http://", "https://")) and "web.archive.org" not in url
+
+
+def _good(ctx: RunContext, doc: Document | None) -> bool:
+    return doc is not None and len(doc.text) >= ctx.settings.min_document_chars
+
+
+async def _fallback(ctx: RunContext, name: str, url: str, title_hint: str) -> Fetched | None:
+    """One other route to a page; None when the route does not apply or found nothing."""
+    s = ctx.settings
+    if name == "provider":
+        doc = _provider_copy(ctx, url, title_hint)
+        return Fetched(doc) if doc else None
+    if name == "doi":
+        return await _doi_fetch(ctx, url, title_hint)
+    if name == "browser":
+        if s.browser_fallback != "auto" or not browser_available():
+            return None
+        doc = await _browser_fetch(ctx, url, title_hint)
+    elif name == "reader":
+        if s.reader_fallback != "jina":
+            return None
+        doc = await _reader_fetch(ctx, url, title_hint)
+    elif name == "archive":
+        return await _archive_fetch(ctx, url, title_hint)
+    else:
+        return None
+    if doc is None:
+        return None
+    why = wall_reason(200, None, doc.text, doc.title)  # a browser or reader can be shown the wall too
+    return Fetched(None, f"blocked: {why}", blocked=True) if why else Fetched(doc)
+
+
 async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Document | None:
     s = ctx.settings
     if is_skipped(url, s):
@@ -237,41 +414,62 @@ async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Doc
     if url in ctx.fetch_cache:
         return ctx.fetch_cache[url]
 
-    doc: Document | None = None
     queued = time.monotonic()
     async with ctx.fetch_slots, ctx.host_slot(url):
         ctx.record("fetch_wait", time.monotonic() - queued, started=queued, url=url)
         page_started = time.monotonic()
+        ctx.pages.update(url, state="downloading")
         try:
-            doc = await _local_fetch(ctx, url, title_hint)
+            got = await _local_fetch(ctx, url, title_hint)
         except (httpx.HTTPError, ValueError, OSError) as exc:
             logger.info("local fetch failed for %s: %s", url, exc)
+            got = Fetched(None, type(exc).__name__)
         except Exception as exc:  # parser crashes on hostile pages must not end the run
             logger.warning("extraction failed for %s: %s", url, exc)
+            got = Fetched(None, f"extraction failed ({type(exc).__name__})")
+        first = got
+        if got.doc is not None and not _good(ctx, got.doc):
+            got = Fetched(None, f"too short ({len(got.doc.text)} characters)", got.status, got.final_url)
+            first = got
+        via = "direct"
+        allowed = ctx.extras.get("fallback_ok")
+        if not _good(ctx, got.doc) and (allowed is None or url in allowed):
+            for name in s.page_fallbacks:
+                if not _applies(ctx, name, url):
+                    continue
+                ctx.pages.update(url, state="fallback", note=f"trying the {FALLBACK_LABELS[name]}")
+                try:
+                    with ctx.timed(name if name in ("browser", "reader") else f"fallback_{name}", url=url) as t:
+                        alt = await _fallback(ctx, name, url, title_hint)
+                        t["chars"] = len(alt.doc.text) if alt and alt.doc else 0
+                except Exception as exc:  # another route failing must not end the run
+                    logger.info("%s fallback failed for %s: %s", name, url, exc)
+                    continue
+                if alt is not None and _good(ctx, alt.doc):
+                    got, via = alt, name
+                    ctx.stats.pages_via_fallback += 1
+                    break
 
-        if (doc is None or len(doc.text) < s.min_document_chars) and s.browser_fallback == "auto" and browser_available():
-            try:
-                with ctx.timed("browser", url=url) as t:
-                    doc = await _browser_fetch(ctx, url, title_hint) or doc
-                    t["chars"] = len(doc.text) if doc else 0
-            except Exception as exc:  # a browser failure must not end the run
-                logger.info("browser fallback failed for %s: %s", url, exc)
-
-        if (doc is None or len(doc.text) < s.min_document_chars) and s.reader_fallback == "jina":
-            try:
-                with ctx.timed("reader", url=url) as t:
-                    doc = await _reader_fetch(ctx, url, title_hint) or doc
-                    t["chars"] = len(doc.text) if doc else 0
-            except httpx.HTTPError as exc:
-                logger.info("reader fallback failed for %s: %s", url, exc)
-
-    if doc is not None and len(doc.text) < s.min_document_chars:
-        doc = None
+    doc = got.doc if _good(ctx, got.doc) else None
+    if doc is not None:
+        state, reason = "read", ""
+    elif first.blocked:
+        state, reason = "blocked", first.reason.removeprefix("blocked: ")
+    elif first.doc is not None or first.reason.startswith("too short"):
+        state, reason = "short", first.reason
+    else:
+        state, reason = "failed", first.reason
+    ctx.page_verdicts[url] = PageVerdict(state=state, reason=reason, via="" if via == "direct" else FALLBACK_LABELS[via],
+                                         status=first.status, final_url=first.final_url, chars=len(doc.text) if doc else 0)
     ctx.record("page", time.monotonic() - page_started, started=page_started, url=url,
-               outcome="ok" if doc else "failed", chars=len(doc.text) if doc else 0)
+               outcome="ok" if doc else state, chars=len(doc.text) if doc else 0, via=via)
     if doc is None:
         ctx.stats.pages_failed += 1
+        if state == "blocked":
+            ctx.stats.pages_blocked += 1
     else:
         ctx.stats.pages_fetched += 1
+    ctx.pages.update(url, state=state if doc is None else "reading", note=reason,
+                     chars=len(doc.text) if doc else 0, preview=preview(doc.text) if doc else "")
     ctx.fetch_cache[url] = doc
     return doc

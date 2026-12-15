@@ -31,6 +31,7 @@ from .models import (
     SentenceExtraction,
     VerifiedClaim,
 )
+from .pages import mark_used, read_pages
 from .planner import dependency_levels
 from .prompts import EXTRACT_SENTENCES_SYSTEM, EXTRACT_SYSTEM, EXTRACT_USER, QUERY_REWRITE_SYSTEM
 from .search import choose_pages, query_key
@@ -60,7 +61,9 @@ class WebTools:
         inflight: dict[str, asyncio.Task] = ctx.extras.setdefault("inflight_fetches", {})
         if url not in inflight:
             inflight[url] = asyncio.ensure_future(fetch_document(ctx, url, title_hint))
-        return await inflight[url]
+        # shielded: a sub-question that stops waiting (pages.read_pages) does not cancel a download
+        # another one may still need; the pipeline cancels what is left when the run ends
+        return await asyncio.shield(inflight[url])
 
 
 def facts_for(ctx: RunContext, subquestion_ids: list[str]) -> str:
@@ -206,8 +209,8 @@ async def _read_and_extract(
         finding.status, finding.note = "no_pages", f"no matching {what}" if what == "files" else "search returned nothing"
         return []
 
-    docs_list = await asyncio.gather(*(tools.fetch(ctx, h.url, h.title) for h in hits))
-    docs = {d.url: d for d in docs_list if d is not None}
+    reading = await read_pages(ctx, tools, hits, grid=sq.id, title=sq.question)
+    docs = {d.url: d for d in reading.docs}
     finding.pages_read = list(docs)
     ctx.emit("read", f"{sq.id}: read {len(docs)} of {len(hits)} {what}")
     if docs:
@@ -224,6 +227,7 @@ async def _read_and_extract(
         finding.status = "no_evidence"
         finding.note = "only passages already read for a similar question" if exclude else f"{what} had no relevant passages"
         return []
+    mark_used(ctx, sq.id, {p.url for p in passages})
     seen = seen_passages(ctx)
     for p in passages:
         seen.setdefault(passage_key(p), []).append(sq.question)

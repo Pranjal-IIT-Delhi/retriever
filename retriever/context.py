@@ -136,6 +136,10 @@ class RunContext:
         from .checklist import Checklist
 
         self.checklist = Checklist(self.emit)
+        from .pages import PageBoard
+
+        self.pages = PageBoard(self.emit, enabled=self.settings.page_grid == "on")
+        self.page_verdicts: dict[str, Any] = {}  # address -> pages.PageVerdict
         self.user_words = words_of(self.question)
         self.budget = Budget(max_llm_calls=self.settings.max_llm_calls, max_tokens=self.settings.max_run_tokens)
         self.started_at = time.monotonic()
