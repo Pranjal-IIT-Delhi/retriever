@@ -135,10 +135,12 @@ def _has(draft: AnswerDraft, name: str) -> bool:
 def _first_cited_statement(draft: AnswerDraft) -> Cited | None:
     if draft.key_points:
         kp = draft.key_points[0]
-        return Cited(text=f"{kp.term}: {kp.text}" if kp.term else kp.text, claims=kp.claims)
+        return Cited(text=f"{kp.term}: {kp.text}" if kp.term else kp.text, claims=kp.claims,
+                     support=kp.support, support_score=kp.support_score)
     if draft.numbers:
         n = draft.numbers[0]
-        return Cited(text=f"{n.label}: {n.value} {n.unit}".strip(), claims=n.claims)
+        return Cited(text=f"{n.label}: {n.value} {n.unit}".strip(), claims=n.claims,
+                     support=n.support, support_score=n.support_score)
     for block in (draft.steps, draft.caveats, draft.details):
         if block:
             return block[0]

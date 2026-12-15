@@ -14,6 +14,7 @@ from __future__ import annotations
 from typing import Any, Literal, get_origin
 
 from pydantic import BaseModel, Field, model_validator
+from pydantic.json_schema import SkipJsonSchema
 
 # ---------------------------------------------------------------------------
 # Model-facing schemas
@@ -143,20 +144,33 @@ CALC_HELP = (
 )
 
 
-class Cited(ModelReply):
+# Set by the answer check (grounding.py) on every statement that cites a fact, never by the writer:
+# both fields are left out of the schema the writer is given, and the check overwrites them.
+# "source": its quotes were found and HHEM (or a copy, or code) backs it; "agent_claim": its quotes
+# were found but HHEM scored it below the threshold, so it is shown as the agent's claim (kept,
+# never removed); "not_checked": the meaning check did not run.
+Support = Literal["", "source", "agent_claim", "not_checked"]
+
+
+class Marked(ModelReply):
+    support: SkipJsonSchema[Support] = ""
+    support_score: SkipJsonSchema[float | None] = None
+
+
+class Cited(Marked):
     text: str
     claims: list[str] = Field(default_factory=list, description="Ids of the verified facts used, e.g. C1")
     calc: str = Field(default="", description=CALC_HELP)
 
 
-class KeyPoint(ModelReply):
+class KeyPoint(Marked):
     term: str = Field(description="The 1-4 word idea this point is about (shown in bold)")
     text: str
     claims: list[str] = Field(default_factory=list)
     calc: str = Field(default="", description=CALC_HELP)
 
 
-class NumberFact(ModelReply):
+class NumberFact(Marked):
     label: str
     value: str
     unit: str = ""
@@ -165,7 +179,7 @@ class NumberFact(ModelReply):
     calc: str = Field(default="", description=CALC_HELP)
 
 
-class TableRow(ModelReply):
+class TableRow(Marked):
     cells: list[str]
     claims: list[str] = Field(default_factory=list)
 
@@ -181,7 +195,7 @@ class Tradeoffs(ModelReply):
     cons: list[Cited] = Field(default_factory=list)
 
 
-class Term(ModelReply):
+class Term(Marked):
     term: str
     definition: str
     claims: list[str] = Field(
@@ -279,6 +293,9 @@ class VerifiedClaim(BaseModel):
     row_sentence: str = Field(
         default="", description="A quote from table rows as a sentence for the meaning checks: each cell named by its "
         "column ('Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar'); empty for other quotes")
+    passage: str = Field(
+        default="", exclude=True, repr=False,
+        description="The text of the passage the quote was found in, for the answer check's quote check; not saved")
     also: list[SourceRef] = Field(default_factory=list, description="Other sources that state the same fact")
 
     @property
@@ -352,7 +369,10 @@ class RunStats(BaseModel):
     )
     review_rounds: int = 0
     statements_checked: int = Field(default=0, description="Answer statements checked against their cited quotes")
-    statements_removed: int = Field(default=0, description="Answer statements removed: not supported by their quotes")
+    statements_removed: int = Field(
+        default=0, description="Answer statements removed: a cited quote not found in its passage, or a failed calculation")
+    statements_agent_claim: int = Field(
+        default=0, description="Answer statements kept but marked as the agent's claim: HHEM scored them below the threshold")
     answer_check: str = Field(default="", description="Which answer checks ran, e.g. 'hhem on 3, 1 copied from quotes'")
     answer_check_seconds: float = Field(default=0.0, description="Time the answer check took")
     answer_check_tokens: int = Field(default=0, description="Tokens the answer check used (0 when no model was asked)")

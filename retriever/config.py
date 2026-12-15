@@ -356,9 +356,10 @@ class Settings(BaseSettings):
     support_threshold: float = Field(default=0.5, ge=0, le=1)
     answer_check: Literal["hhem", "off"] = Field(
         default="hhem",
-        description="Check each answer statement against its cited quotes without a model call: hhem (a small "
-        "local model, HHEM-2.1-Open) judges meaning; copies of a quote skip it and code checks "
-        "calculated numbers. If the checker cannot run, the answer is shown as not checked",
+        description="Check each answer statement against its cited quotes without a model call. A statement is kept "
+        "only when its cited quotes are found in their passages; hhem (a small local model, HHEM-2.1-Open) then marks "
+        "it as sourced or, below hhem_threshold, as the agent's claim, and never removes it; copies of a quote skip it "
+        "and code checks calculated numbers. off: the quote check only",
     )
     hhem_model: str = Field(
         default=HHEM_MODEL,
@@ -372,7 +373,8 @@ class Settings(BaseSettings):
         description="The FLAN-T5-base tokenizer HHEM uses: a Hugging Face repository, a folder or a tokenizer.json",
     )
     hhem_threshold: float = Field(
-        default=0.5, ge=0, le=1, description="A statement HHEM scores below this is removed (0.5: HHEM's own default)"
+        default=0.5, ge=0, le=1,
+        description="A statement HHEM scores below this is kept but shown as the agent's claim (0.5: HHEM's own default)"
     )
 
     # --- Is the answer about what was asked, and is it trusted? (trust.py) ---

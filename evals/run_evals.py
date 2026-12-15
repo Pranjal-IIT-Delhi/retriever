@@ -36,6 +36,9 @@ Metrics per question:
 * words          : length of the visible answer (evidence and collapsed sections excluded)
 * reading_ease   : Flesch reading ease of the visible answer (needs the `evals` extra)
 * tokens, llm_calls, seconds : what retriever itself used to answer
+* statements_removed : answer statements removed (a cited quote not found in its passage, or a
+                   failed calculation); statements_agent_claim: kept but shown as the agent's
+                   claim (HHEM below its threshold); statement_support: each statement's mark
 * answer_check_tokens : the part of `tokens` the answer check used (0 since it runs HHEM, not a model call)
 * answer_check_seconds : the time the answer check took
 * reader_tokens  : what the "understood" check used (evaluation cost, not part of an answer)
@@ -67,6 +70,7 @@ from answer_match import short_answer, states
 from retriever import ResearchPipeline, load_settings
 from retriever.context import RunContext
 from retriever.endpoint import resolve_endpoint
+from retriever.grounding import support_marks
 from retriever.llm import OpenAICompatibleLLM
 from retriever.writer import NO_DIRECT_ANSWER
 
@@ -177,6 +181,9 @@ async def evaluate(item: dict, settings) -> dict:
         "claims_extracted": s.claims_extracted,
         "statements_checked": s.statements_checked,
         "statements_removed": s.statements_removed,
+        # kept but shown as the agent's claim (HHEM below the threshold), and every statement's mark
+        "statements_agent_claim": s.statements_agent_claim,
+        "statement_support": support_marks(report.draft),
         "answer_check": s.answer_check,
         "answer_check_tokens": s.answer_check_tokens,
         "answer_check_seconds": s.answer_check_seconds,
@@ -284,6 +291,8 @@ def summarize(rows: list[dict], settings) -> dict:
         "verified_ratio": mean([r.get("verified_ratio") for r in rows]),
         "answer_check": settings.answer_check,
         "statements_removed": f"{sum(r.get('statements_removed') or 0 for r in rows)}"
+        f"/{sum(r.get('statements_checked') or 0 for r in rows)}",
+        "statements_agent_claim": f"{sum(r.get('statements_agent_claim') or 0 for r in rows)}"
         f"/{sum(r.get('statements_checked') or 0 for r in rows)}",
         "correct": rate([r.get("correct") for r in rows]),
         "not_attempted": sum(1 for r in rows if r.get("grade") == "not_attempted"),

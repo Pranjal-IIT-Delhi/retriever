@@ -91,6 +91,9 @@ In the baseline it removed 42 of 158 statements:
 
 The last two groups are citation problems, handled in Phase 7.
 
+Since 2026-12-15 HHEM marks and no longer removes: the quote check is the gate (Phase 6 note,
+"HHEM becomes a flag").
+
 ### 4. Live plan checklist (done)
 
 The plan is shown as a checklist that is ticked off live, in the web page and the CLI, and saved
@@ -724,6 +727,64 @@ fetch, passage selection or extraction.
      default, so a run is unchanged. `rerank_bench`'s default row before and after, on the same
      fixtures: the same counts and words (simpleqa-cloud 20 of 20, 1,151 words a choice;
      web30-cloud 28 of 28, 1,139), and 1.02 → 1.03 s and 0.85 → 0.85 s a choice.
+   - HHEM becomes a flag, never a gate (2026-12-15).
+     - Where HHEM decided before: two callers of `load_hhem`.
+       - The answer check (`grounding.check_answer`): a statement HHEM scored below 0.5 was
+         removed; a removed direct answer was replaced by the first statement that passed, or by
+         the fixed "do not give a direct answer" sentence. It triggered no repeat: nothing was
+         searched, read or written again.
+       - The assumption check (`trust.check_assumption`): a quote HHEM scores below 0.5 does not
+         count as a site supporting the question's assumption, and with fewer than
+         `assumption_sources` sites the question is not answered. Its second judgement after the
+         research (`_recheck_assumption`) is HHEM again on the quotes the research found anyway;
+         it starts no search either. **Unchanged, waiting for a decision.**
+     - Now, in the answer check:
+       - the gate is the quote check (`grounding.quote_found`): every quote a statement cites
+         must appear in the passage it was found in (kept on `VerifiedClaim.passage`, not
+         saved), after normalising whitespace, quote marks and layout markers (table bars,
+         Markdown emphasis and code marks, heading, list and quote-block marks) only. A quote not
+         found removes the statement; so does a failed calculation, as before. Nothing else does;
+       - HHEM still scores each statement that passed, unless it copies a quote or is only a
+         calculation. At or above 0.5 it is marked `support: "source"`; below it,
+         `support: "agent_claim"`, with `support_score`, kept with its citation, and no new
+         search, reading or round follows. Without HHEM, `not_checked`;
+       - the mark shows: in the answer ("_(agent's claim, not confirmed by the cited source;
+         HHEM 0.10)_" after the citation, and "N shown as the agent's claim" in the footer), in
+         the HTML page, in the JSON report (`support` and `support_score` on each item; the
+         writer's schema is unchanged, the fields are left out of it) and in the eval output
+         (`statements_agent_claim` and `statement_support` a row, `statements_agent_claim` in
+         the summary).
+     - In the current pipeline every cited quote is the page span `verify.py` found, so the gate
+       passes by construction; it will decide when the round's call copies quotes itself (TO DO
+       step 4). `verify.py`'s own quote match is unchanged: case-folded, dashes mapped and fuzzy
+       at 90 of 100.
+     - Counted on saved answers: the discovery fixtures hold no written answers, so
+       `evals/answer_check_replay.py` replays the check on the 50 drafts of the 2026-12-13
+       baseline. It rebuilds each fact from the model-call log (its quote found in its passage)
+       and runs HHEM for real. Every fact the writer was given was rebuilt (218 of 218), and the
+       statement counts are the logged ones.
+
+       | Set (answers) | Statements | Removed in the saved run | Removed by the rule before (replay) | Removed now | Shown as the agent's claim now |
+       |---|---|---|---|---|---|
+       | simpleqa (14) | 36 | 7 | 7 | 0 | 7 |
+       | web30 (30) | 158 | 42 | 41 | 1 | 40 |
+       | unanswerable (6) | 16 | 6 | 6 | 0 | 6 |
+       | all (50) | 210 | 55 | 54 | 1 | 53 |
+
+       The one removed now is a failed calculation (fact-kilimanjaro), removed before too; no
+       quote failed. The replay differs from the saved run on one answer (cmp-http3: 3 removed,
+       4 logged). The first version of the quote check failed 6 statements in 3 web30 answers:
+       a verified quote has its line breaks collapsed, so its list marks sit mid-line, and the
+       check removed them only at a line's start. Fixed before counting, with a test.
+     - Direct answers: 7 of the 53 are direct answers (simpleqa 1, web30 3, unanswerable 3) that
+       the old rule replaced and that now stay, marked. Graded with `run_evals`' grader, 6 are
+       still correct (all three web30 ones and simpleqa-72's "Episode 7" among them, which HHEM
+       scored 0.004 to 0.116) and **1 gets worse**: none-vulcan-moons now answers "Planet Vulcan
+       has no known moons." (HHEM 0.37), where the replacement said "hypothetical", so the
+       unanswerable set goes from 8 to 7 of 10 on these saved runs. Its mark says it is the
+       agent's claim.
+     - Round repeats: none disappeared, as none existed: HHEM never started a search, a reading
+       or a round in either caller.
    - LATER, from the TO DO list (1715 dropped: its loss was the replay's):
      - read further when no passage answers: the extractive reader as a fallback ranker. On its
        own merits: its top 8 alone held the answer on 18 of the 19 questions the baseline

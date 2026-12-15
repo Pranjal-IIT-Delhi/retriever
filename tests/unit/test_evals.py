@@ -293,3 +293,25 @@ def test_baseline_grades_under_the_short_answer_grader():
                 g, _ = run_evals.regrade(r, items[r["id"]], reviews)
                 grades[g] = grades.get(g, 0) + 1
         assert grades == expected, name
+
+
+@pytest.mark.asyncio
+async def test_the_eval_output_shows_each_statements_mark(settings, monkeypatch):
+    """HHEM marks, never removes (2026-12-15): each row carries the count of statements shown as
+    the agent's claim and every statement's mark, and the summary adds them up."""
+    from retriever.pipeline import ResearchPipeline
+    from tests.conftest import FakeLLM, FakeTools
+    from tests.unit.test_pipeline import PAGES, RESULTS, FixedHHEM, handlers
+
+    run_evals = load_run_evals()
+    settings.answer_check, settings.hhem_model = "hhem", "fake"
+    monkeypatch.setattr("retriever.hhem.load_hhem", lambda *args: FixedHHEM(0.2))
+    monkeypatch.setattr(run_evals, "ResearchPipeline",
+                        lambda s: ResearchPipeline(s, llm=FakeLLM(handlers()), tools=FakeTools(RESULTS, PAGES)))
+    row = await run_evals.evaluate({"id": "q", "kind": "web", "question": "Which came first, Alpha or Beta?"}, settings)
+    assert row["statements_agent_claim"] == 4 and row["statements_removed"] == 0
+    marks = row["statement_support"]
+    assert [m["key"] for m in marks] == ["tldr", "key_points.0", "table.0", "table.1"]
+    assert {(m["support"], m["hhem_score"]) for m in marks} == {("agent_claim", 0.2)}
+    assert marks[0]["claims"] and marks[0]["text"] == "Alpha came first (2019); Beta followed in 2021."
+    assert run_evals.summarize([row], settings)["statements_agent_claim"] == "4/4"

@@ -66,6 +66,23 @@ def test_check_quotes_keeps_real_and_drops_fabricated(ctx):
     assert ctx.stats.claims_quote_not_found == 2
 
 
+
+def test_a_verified_claim_keeps_the_passage_its_quote_was_found_in_for_the_answer_check(ctx):
+    from retriever.grounding import quote_found
+
+    doc, passages = _doc_and_passages()
+    spanning = TEXT.split("\n")[0][-20:] + " " + TEXT.split("\n")[1][:20]  # runs over both passages
+    extracted = [
+        ExtractedClaim(claim="It is 330 m tall.", quote="It is 330 metres tall", passage_id="P2"),
+        ExtractedClaim(claim="Both.", quote=spanning, passage_id="P1"),
+    ]
+    tall, both = (c for c, _ in check_quotes(ctx, extracted, passages, {doc.url: doc}, "S1"))
+    assert tall.passage == passages[1].text
+    assert both.passage == TEXT[: TEXT.index("tall") + 4]  # from the cited passage's start to the quote's end (whole words)
+    assert quote_found(tall.quote, tall.passage) and quote_found(both.quote, both.passage)
+    assert "passage" not in tall.model_dump()
+
+
 def test_pdf_page_numbers():
     doc = Document(url="u", text="page one\n\npage two\n\npage three", kind="pdf", page_offsets=[0, 10, 20])
     assert page_for_offset(doc, 0) == 1

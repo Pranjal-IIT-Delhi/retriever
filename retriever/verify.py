@@ -163,8 +163,18 @@ def _verified(
         subquestion_id=subquestion_id,
         quote_score=round(score, 1),
         row_sentence=table_sentence(doc.text, start, end),
+        passage=_passage_around(passage, doc, start, end),
     )
     return claim, doc.text[max(0, start - 600) : end + 600]
+
+
+def _passage_around(passage: Passage, doc: Document, start: int, end: int) -> str:
+    """The cited passage's text; for a quote that runs past it (found in the whole page), the
+    page text from the passage's start to the quote's end, so the quote is in it."""
+    p_end = passage.start + len(passage.text)
+    if passage.start <= start and end <= p_end and doc.text[passage.start:p_end] == passage.text:
+        return passage.text
+    return doc.text[min(start, passage.start) : max(end, p_end)]
 
 
 def _sentence_refs(ids: list[str]) -> list[tuple[str, int]]:

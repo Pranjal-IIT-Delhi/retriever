@@ -166,6 +166,8 @@ class ResearchPipeline:
         else:
             note = (f"{s.statements_checked} statement{'s' * (s.statements_checked != 1)} checked, "
                     f"{s.statements_removed} removed")
+            if s.statements_agent_claim:
+                note += f", {s.statements_agent_claim} shown as the agent's claim"
         ctx.checklist.update("check", state="done", note=note)
         if draft.tldr.claims and draft.tldr.text != NO_DIRECT_ANSWER:
             sites = answer_sites(ctx, draft.tldr.claims)
