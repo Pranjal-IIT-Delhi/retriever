@@ -56,6 +56,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import logging
 import re
 import sys
 import time
@@ -63,6 +64,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+logger = logging.getLogger("evals.discovery_fixtures")
 
 from answer_match import states
 
@@ -306,11 +309,39 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
                   f"{fixture['seconds']}s")
 
 
-async def capture_missing(folder: Path, which: str, settings) -> list[str]:
+async def search_every_provider(ctx, query: str, tries: int = 4, wait: float = 30.0) -> tuple[list, list[str]]:
+    """One search as `search.web_search` makes it (every primary provider, fused by
+    `merge_results`), for a fixture: a provider that fails is asked again, after `wait`, then twice
+    as long, up to `tries` times (Wikipedia answers HTTP 429 to a burst of searches). Returns the
+    fused hits and the providers that failed every try: a search with one is incomplete."""
+    from retriever.search import PROVIDERS, keep_provider_text, merge_results, primary_providers
+
+    limit = ctx.settings.search_results_per_query
+    lists, down = [], []
+    for name in primary_providers(ctx):
+        found: list = []
+        for attempt in range(tries):
+            try:
+                found = await PROVIDERS[name](ctx, query, limit)
+                break
+            except Exception as exc:
+                logger.warning("capture: %s failed for %r (try %d of %d): %s", name, query, attempt + 1, tries, exc)
+                if attempt + 1 == tries:
+                    down.append(name)
+                else:
+                    await asyncio.sleep(wait * 2**attempt)
+        lists.append(found)
+    keep_provider_text(ctx, lists)
+    return merge_results(lists, ctx.settings, limit), down
+
+
+async def capture_missing(folder: Path, which: str, settings, tries: int = 4, wait: float = 30.0) -> list[str]:
     """Search the queries of `which` that the saved fixtures hold no search for, read only the pages
     never tried before (not saved, and no verdict: a page that failed or was refused at capture is not
     tried again, so the other query sets replay as before), and add both to the fixtures (network, no
-    model). Nothing saved is overwritten. Returns one line per question changed."""
+    model). Nothing saved is overwritten. A search on which a provider failed every try is not saved
+    (it would replay as that provider finding nothing): it is listed under "failed_searches" and
+    searched again by the next run. Returns one line per question changed."""
     import gzip
     from dataclasses import asdict
 
@@ -318,8 +349,6 @@ async def capture_missing(folder: Path, which: str, settings) -> list[str]:
 
     from retriever.context import RunContext
     from retriever.fetch import fetch_document
-    from retriever.search import web_search
-
     settings = settings.model_copy(update={"ddgs_primary": "always"})  # as capture: every provider's results
     report = []
     async with httpx.AsyncClient(headers={"User-Agent": settings.user_agent}, follow_redirects=True) as http:
@@ -331,8 +360,17 @@ async def capture_missing(folder: Path, which: str, settings) -> list[str]:
             ctx = RunContext(settings=settings, question=f["question"])
             ctx.http = http
             ctx.extras["raw_pages"] = {}
-            for q in todo:
-                f["searches"][q] = [h.model_dump() for h in await web_search(ctx, q)]
+            failed = f.setdefault("failed_searches", {})
+            for q in list(todo):
+                hits, down = await search_every_provider(ctx, q, tries, wait)
+                if down:  # an incomplete search is not saved: it stays missing, to try again later
+                    failed[q] = down
+                    todo.remove(q)
+                    continue
+                failed.pop(q, None)
+                f["searches"][q] = [h.model_dump() for h in hits]
+            if not failed:
+                f.pop("failed_searches")
             tried = set(f["pages"]) | set(f.get("verdicts") or {})
             new = list(dict.fromkeys(h["url"] for q in todo for h in f["searches"][q] if h["url"] not in tried))
             docs = await asyncio.gather(*(fetch_document(ctx, u) for u in new))
@@ -357,7 +395,8 @@ async def capture_missing(folder: Path, which: str, settings) -> list[str]:
                     raw.setdefault(u, r["html"])
             with gzip.open(raw_path, "wt", encoding="utf-8") as fh:
                 json.dump(raw, fh, ensure_ascii=False)
-            report.append(f"{f['id']}: searched {len(todo)}, read {sum(d is not None for d in docs)} of {len(new)} new pages")
+            note = f"; not saved, a provider failed: {failed}" if failed else ""
+            report.append(f"{f['id']}: searched {len(todo)}, read {sum(d is not None for d in docs)} of {len(new)} new pages{note}")
     return report
 
 

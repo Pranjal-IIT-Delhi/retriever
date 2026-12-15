@@ -621,6 +621,65 @@ fetch, passage selection or extraction.
      keywords, returned the page "Were"); the planner's rewordings ("When was the U.S.-South Korea
      trade agreement passed by Congress?") found it through Tavily and Wikipedia.
 
+   - Statement-to-passage benchmark (TO DO step 3; rules written 2026-12-15, before any score).
+     In the new design the round's model call cites passage ids, not quotes, so code must judge a
+     statement against a whole cited passage. `evals/statement_bench.py` measures that with
+     HHEM-2.1-Open, built the way the answer check was validated on RAGTruth
+     (`answer_check_ragtruth.py`: same loader, same metrics, threshold 0.5 fixed, AUROC beside it).
+     - Questions: the 20 of simpleqa-cloud and the 15 `fact-*` of web30-cloud.
+     - Passages, chosen by code, then read by hand: `select_passages` with the defaults on the
+       "both" query set (fixed replay).
+       - The answer passage is the first passage sent that states the expected answer
+         (`answer_match.states`, a value match) and, read by hand, supports it. Only 72 needed
+         the hand check: its first match was a footnote "Note 7", so its episode table is taken.
+       - The wrong passage is chosen from up to 10 candidates that do not state the answer: those
+         sent first, then the next by hybrid rank that were not sent (in 10 web30 questions
+         every passage sent states it). It is the first that, read by hand with its page title
+         (the title is in the premise), supports no part of the answer. Candidates skipped for
+         this: a table of contents with the date; the day without the year (2596); arithmetic
+         that gives the year (the Eiffel Tower's "twenty-one months later"); a title that names
+         the answer (Austen, Everest, Challenger Deep).
+       - Table sets: for each question with another table passage (sent or not) that states the
+         answer in a row, the first by rank that, read by hand, supports it gets S1, S2 and U1 of
+         its own, written in the row's words (14 questions; none for Canberra, where the row
+         says Canberra is the capital of the territory, nor for 4300, whose answer is in prose).
+         A passage counts as a table when at least one of its lines becomes a row sentence.
+     - Four cases a question, written by hand (by the assistant, not by the project's model)
+       into `evals/statement_cases.jsonl` before HHEM is run on any of them:
+       - S1, supported, close wording: one sentence giving the answer, in the passage's words;
+       - S2, supported paraphrase: the same fact in other words and order;
+       - U1, near miss: S1 with a wrong value on the right subject; a wrong date or number when
+         the answer is one, otherwise another name of the same kind;
+       - U2, wrong citation: S1, true, citing the wrong passage.
+     - The premise is what code would build: "Question: {question}\n\n({title}) {passage}", the
+       passage with its table or list context in front. Each table row of the passage is checked
+       through its row sentence (`evidence.table_sentence`: each cell named by its column), as the
+       answer check does for a quoted row. The passage alone (no question) is scored for
+       information only.
+     - Accept rule: balanced accuracy ≥ 90% on the premise with the question, at threshold 0.5,
+       with the recall of each class reported (supported kept: S1 and S2; unsupported caught: U1
+       and U2), and per case type and for table passages. If it falls short, the round's single
+       call keeps the model copying quotes (code checks the quote is on the page, HHEM checks the
+       statement against the quote, as today), and the passage-id design waits.
+     - Result (2026-12-15; 182 cases: 35 questions × 4, and 14 table sets × 3; 98 supported, 84
+       not): **it falls short of the rule**, so the round's single call keeps the model copying
+       quotes.
+
+       | Premise | Balanced accuracy | Supported kept | Unsupported caught | AUROC | S1 | S2 | U1 | U2 | Table passages (51) |
+       |---|---|---|---|---|---|---|---|---|---|
+       | with the question (the rule) | **85.4%** | 96.9% | 73.8% | 0.942 | 47 of 49 | 48 of 49 | 32 of 49 | 30 of 35 | 82.4% |
+       | passage alone (information) | 85.8% | 91.8% | 79.8% | 0.928 | 45 of 49 | 45 of 49 | 32 of 49 | 35 of 35 | 72.1% |
+
+       0.29 s a case on this machine's CPU (fp16 ONNX). What fails is the near miss: 17 of 49
+       wrong values pass, and in 12 of them the wrong value is written elsewhere in the cited
+       passage, on another subject (the Eiffel Tower's 1887 start, 1984's "Heroes of Pride", the
+       14th Deputy Speaker in the same table, Wheeler beside Dicke, Mount Kenya ranked 2nd,
+       Bernstein listed for 1994 beside DeWitt for 1995). A quote of one sentence would not hold those other values. 5 wrong
+       citations pass, each on the right subject (Canberra's ACT reference list, Challenger Deep's
+       trench page, the Kodaira biography that counts his father's papers). Of the supported, 3
+       are dropped: 2 table rows (Borrás's term, Kilimanjaro ranked first) and the carbon-14
+       paraphrase that turns a half-life into "decays every 5,730 years".
+
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
    - splitting figure and table captions into their own passages: web PDFs are already read

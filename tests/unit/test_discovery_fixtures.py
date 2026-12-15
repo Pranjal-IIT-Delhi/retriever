@@ -172,12 +172,21 @@ def test_a_query_the_fixture_never_searched_is_counted_not_hidden(settings):
     assert "| question+keywords | 1 | 1 | 1 | 1 | 1 |" in df.table(counts)
 
 
+def every(fake_search):
+    """A stand-in for search_every_provider: the fake search, and no provider failed."""
+
+    async def run(ctx, query, tries=4, wait=30.0):
+        return await fake_search(ctx, query), []
+
+    return run
+
+
 def test_add_queries_searches_only_what_is_missing_and_keeps_what_was_saved(tmp_path, settings, monkeypatch):
     import asyncio
     import gzip
     import json
 
-    from retriever import fetch, search
+    from retriever import fetch
     from retriever.models import Document, SearchHit
 
     df = load()
@@ -195,7 +204,7 @@ def test_add_queries_searches_only_what_is_missing_and_keeps_what_was_saved(tmp_
         fetched.append(url)
         return Document(url=url, title="Marshals", text="The first grand marshal of color led the parade in 1983.")
 
-    monkeypatch.setattr(search, "web_search", fake_search)
+    monkeypatch.setattr(df, "search_every_provider", every(fake_search))
     monkeypatch.setattr(fetch, "fetch_document", fake_fetch)
     report = asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings))
     assert searched == ["city parade first person color grand marshal"]
@@ -217,7 +226,7 @@ def test_add_queries_does_not_try_again_a_page_that_failed_at_capture(tmp_path, 
     import asyncio
     import json
 
-    from retriever import fetch, search
+    from retriever import fetch
     from retriever.models import Document, SearchHit
 
     df = load()
@@ -234,10 +243,74 @@ def test_add_queries_does_not_try_again_a_page_that_failed_at_capture(tmp_path, 
         fetched.append(url)
         return Document(url=url, title="t", text="In 1983 the parade named its first grand marshal of color.")
 
-    monkeypatch.setattr(search, "web_search", fake_search)
+    monkeypatch.setattr(df, "search_every_provider", every(fake_search))
     monkeypatch.setattr(fetch, "fetch_document", fake_fetch)
     asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings))
     saved = json.loads((tmp_path / "q1.json").read_text())
     assert fetched == ["https://example.org/new"]
     assert saved["verdicts"]["https://example.org/refused"] == {"state": "blocked", "status": 403}
     assert "https://example.org/refused" not in saved["pages"]
+
+
+def test_search_every_provider_asks_a_failing_provider_again_and_fuses_as_a_run_does(settings, monkeypatch):
+    """Wikipedia answered HTTP 429 to the keyword searches (2026-12-15): saved as is, they would
+    replay as Wikipedia finding nothing."""
+    import asyncio
+
+    from retriever import search
+    from retriever.context import RunContext
+    from retriever.models import SearchHit
+
+    df = load()
+    calls = {"wikipedia": 0, "ddgs": 0}
+
+    async def wiki(ctx, query, limit):
+        calls["wikipedia"] += 1
+        if calls["wikipedia"] < 3:
+            raise RuntimeError("429 Too Many Requests")
+        return [SearchHit(url="https://en.wikipedia.org/wiki/KORUS", title="KORUS", provider="wikipedia")]
+
+    async def ddgs(ctx, query, limit):
+        calls["ddgs"] += 1
+        raise RuntimeError("RequestError")
+
+    monkeypatch.setitem(search.PROVIDERS, "wikipedia", wiki)
+    monkeypatch.setitem(search.PROVIDERS, "ddgs", ddgs)
+    s = settings.model_copy(update={"search_providers": ["wikipedia", "ddgs"], "ddgs_primary": "always"})
+    hits, down = asyncio.run(df.search_every_provider(RunContext(settings=s, question="q"), "q", tries=3, wait=0))
+    assert [h.url for h in hits] == ["https://en.wikipedia.org/wiki/KORUS"]
+    assert calls == {"wikipedia": 3, "ddgs": 3}
+    assert down == ["ddgs"]
+
+
+def test_add_queries_does_not_save_a_search_a_provider_failed(tmp_path, settings, monkeypatch):
+    import asyncio
+    import json
+
+    from retriever import fetch
+    from retriever.models import Document, SearchHit
+
+    df = load()
+    (tmp_path / "q1.json").write_text(json.dumps(FIXTURE))
+    down = ["wikipedia"]
+
+    async def fake_every(ctx, query, tries=4, wait=30.0):
+        return [SearchHit(title="t", url="https://example.org/new", snippet="s", provider="exa")], list(down)
+
+    async def fake_fetch(ctx, url):
+        return Document(url=url, title="t", text="In 1983 the parade named its first grand marshal of color.")
+
+    monkeypatch.setattr(df, "search_every_provider", fake_every)
+    monkeypatch.setattr(fetch, "fetch_document", fake_fetch)
+    report = asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings))
+    saved = json.loads((tmp_path / "q1.json").read_text())
+    query = "city parade first person color grand marshal"
+    assert query not in saved["searches"]
+    assert saved["failed_searches"] == {query: ["wikipedia"]}
+    assert "added_queries" not in saved or query not in saved["added_queries"]
+    assert report == ["q1: searched 0, read 0 of 0 new pages; not saved, a provider failed: " + str({query: ["wikipedia"]})]
+    down.clear()  # the provider answers again: the next run saves the search
+    asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings))
+    saved = json.loads((tmp_path / "q1.json").read_text())
+    assert query in saved["searches"]
+    assert "failed_searches" not in saved
