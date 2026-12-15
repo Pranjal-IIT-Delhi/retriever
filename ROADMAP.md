@@ -330,6 +330,66 @@ fetch, passage selection or extraction.
      passages and on tables; until then, at most as a signal to read further. Not measured yet:
      both need the fixtures, on a PC.
 
+     2904 and 1715 still lost after that (2026-12-15, traced on a PC). Done, each with a unit test:
+     - the short line above a table (its heading) starts the table's passage; alone it was a
+       passage of its own, outranked the table and took a top slot. No heading is a passage alone;
+     - BM25 reads an ordinal's number too, the same in queries and passages ("13th" also 13,
+       "first" to "twentieth" as 1 to 20), and a lone digit is a word: "13th" did not match "| 13 |";
+     - `diversify` gives slots left empty after the per-page cap and the copy filter to the next
+       best passages (never a near copy): 1715 had filled 4 of 8;
+     - a quote from table rows is checked as a sentence of its cells named by the header row, with
+       the table's heading ("Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar; ..."), by HHEM in
+       the answer check and the assumption check (`row_sentence`; the reader still sees the row);
+       quote matching ignores the `|` between cells. A run on 2904 had extracted the row and then
+       verified "0 of 1" claims; with the default `support_check` (off without MiniCheck) only the
+       quote match can drop a claim there, so the pipes are the likely cause (not re-run: no model);
+     - the subject check takes a subject that is not in Wikidata, but has a run of 2 or more of its
+       words at its start or end that is, as a description of that entity ("13th Deputy Speaker of
+       the National Assembly of Pakistan": "National Assembly of Pakistan"), and adds no "No verified
+       information" sentence; whether it exists is the assumption check's job. A one-word run is
+       not enough ("Zorbium Corporation" is still not found although "corporation" is an item).
+       Not tried live: Wikidata refused this cloud server.
+
+     Measured on fixtures captured in the cloud on 2026-12-15 (`capture` with exa, tavily, jina,
+     Wikipedia and ddgs, 20 SimpleQA questions; Wikipedia's search answered HTTP 429 to 49 of the 81
+     queries and ddgs failed 6 times, so these fixtures hold fewer Wikipedia results than the PC's).
+     `audit`: 287 pages read, 3 blocked, no wall kept as a page, 12 slots spent on copies in 9
+     questions, the answer lost in cleaning on 4 pages (168, 2343, 72, 980). Answers reaching the
+     extractor (query set "both", jina-turbo, best 20; words of the passages sent per choice), the
+     code before (25c3f61) and after, on the same fixtures:
+
+     | Code | Tables whole up to | standard | words | quick | words |
+     |---|---|---|---|---|---|
+     | before | 400 (default) | 18 (lost 1715, 2904) | 1,062 | 17 (1715, 2876, 2904) | 702 |
+     | before | 150 | 19 (1715) | 1,047 | 18 (1715, 2876) | 686 |
+     | after | 400 (default) | 19 (1715) | 1,146 | 18 (1715, 2876) | 778 |
+     | after | 150 | 19 (1715) | 1,126 | 17 (1715, 2876, 2904) | 765 |
+
+     The "before, 400" row matches the PC (18 of 20, 1715 and 2904 lost). The planner's logged
+     queries alone kept 15 of 17 throughout (16 after, at quick depth). One change undone at a time
+     (after, tables 400): without the heading joining its table 2904 is lost at both depths; without
+     ordinal numbers it is lost at quick depth; without the slot fill no answer changes, and the
+     words fall to 1,112 and 751. Worse, plainly: words sent rose 8% at standard depth and 11% at
+     quick, about a third of it the slot fill, which gained no answer on these fixtures; the rest is
+     2904's whole table (418 words) now chosen. Tables cut at 150 words lost 2904 at quick depth: the
+     window with row 13 ranked 5th, behind three passages of the same page, and the cap of 3 per
+     page kept it out with all 6 slots full. 1715 is still lost: its answer (a figure caption at the
+     end of a 131-word PDF passage) ranks 27th of 37 hybrid candidates, outside `rerank_candidates`
+     (20), and all 8 slots fill with better-ranked passages. Neither target is met yet: 1715 is not
+     recovered, and the words sent are higher than before. `rerank_bench` now has rows for tables
+     whole up to 150 and 400 words, to be run on the PC's fixtures.
+
+     HHEM (the real model) on 2904's captured pages, the row naming the 13th Deputy Speaker, bare
+     against as a sentence: for the assumption "There is a distinct 13th Deputy Speaker." Wikipedia
+     0.24 to 0.74, na.gov.pk's print list 0.40 to 0.70, its content page 0.69 to 0.70, its list with
+     a picture cell 0.56 to 0.47 (now below 0.5), another copy 0.40 to 0.40; so wikipedia.org and
+     na.gov.pk both support it as sentences (2 sites, as `assumption_sources` asks), against
+     na.gov.pk alone before. For the answer "Mohammad Nawaz Khokhar was the 13th Deputy Speaker of
+     the National Assembly of Pakistan." every page scored 0.5 or more either way (Wikipedia 0.89
+     and 0.88), so the answer check was not what dropped it. Leaving the picture cell out of the
+     sentence made that page worse (the answer sentence against the row alone: 0.48 to 0.30), so it
+     stays in; the sentence format was not tuned to these scores.
+
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
    - splitting figure and table captions into their own passages: web PDFs are already read
