@@ -296,10 +296,26 @@ QUESTION_WORDS = frozenset((
 ))
 
 
+# The endings a word takes in a contraction ("what's", "they're", "who'd"); "n't" is not one of
+# them: a negation is kept.
+_CLITICS = frozenset(("s", "re", "ve", "ll", "d", "m"))
+_EDGE_RE = re.compile(r"^[^\w’'\-.]+|[^\w’'\-.]+$")
+
+
+def _framing(word: str) -> bool:
+    """A word the question is framed with, or such a word with a contraction ("What's", "who'd")."""
+    low = word.lower().replace("’", "'").strip(".'")
+    base, mark, ending = low.rpartition("'")
+    return low in QUESTION_WORDS or bool(mark and ending in _CLITICS and base in QUESTION_WORDS)
+
+
 def keyword_query(query: str) -> str:
-    """The query without the words it is framed with; the query itself if nothing would be left."""
-    words = re.findall(r"[\w’'\-.]+", query)
-    kept = [w.strip(".") for w in words if w.lower().strip(".’'") not in QUESTION_WORDS and w.strip(".")]
+    """The query without the words it is framed with; the query itself if nothing would be left.
+    Words are split at spaces, so a token such as "HTTP/2" or "5,730" stays whole; only the
+    punctuation around a word goes. Word removal and token normalisation, never a judgement of
+    what the question means."""
+    words = [_EDGE_RE.sub("", w) for w in query.split()]
+    kept = [w.strip(".") for w in words if w.strip(".") and not _framing(w)]
     return " ".join(kept) if kept else query
 
 

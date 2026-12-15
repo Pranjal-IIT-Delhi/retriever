@@ -621,6 +621,38 @@ fetch, passage selection or extraction.
      keywords, returned the page "Were"); the planner's rewordings ("When was the U.S.-South Korea
      trade agreement passed by Congress?") found it through Tavily and Wikipedia.
 
+     The keyword queries captured (2026-12-15, `capture --add-queries question+keywords`, Exa,
+     Tavily, Wikipedia and ddgs; Jina left out). Only searches the fixtures lacked and only pages
+     never tried before; nothing saved was changed (checked against copies taken before). Saved:
+     20 searches and 53 new pages on simpleqa-cloud (54 tried), 28 searches and 59 new pages on
+     web30-cloud. Wikipedia answered HTTP 429 to a burst of searches, and a first run saved 12
+     simpleqa searches without its results: capture now asks a failed provider again (30 s, then
+     twice as long, 4 tries), never saves a search a provider failed, and records it to search
+     again. Those 12 were searched again whole. In all, 62 searches were made for the 48 saved (12
+     redone, 2 stopped before saving).
+
+     | Fixtures | Providers | logged | question | both | question+keywords | words a choice: both sets / question+keywords | s a choice |
+     |---|---|---|---|---|---|---|---|
+     | simpleqa-cloud | all | 15 of 17 | 20 of 20 | 20 of 20 | 20 of 20 | 1,151 / 1,158 | 1.02 |
+     | simpleqa-cloud | without Jina | 15 of 17 | 19 of 20 | 20 of 20 | **20 of 20** | | |
+     | web30-cloud | all (no Jina results saved) | 28 of 28 | 28 of 28 | 28 of 28 | 28 of 28 | 1,139 / 1,117 | 0.85 |
+
+     (Answers in the passages sent; words and seconds from `rerank_bench`'s default row, "words a
+     choice: both sets" averaged over logged, question and both as before; seconds are a choice of
+     pages and passages, the same work for any query set.) **The step-2 verdict: discovery holds
+     without the planner**, with Jina and without it: "question+keywords" keeps every answer
+     "both" keeps, on both sets, and loses none. 464 is recovered without Jina: Exa returned
+     BBC's report of the pact coming into force (March 2012) for the keyword query. The keyword
+     query costs 7 more words a choice on simpleqa-cloud and 22 fewer on web30-cloud.
+
+     `keyword_query` fixed (TO DO step 5, queued here): a framing word with a contraction
+     ("What's", "who'd") is dropped, and a word is split only at spaces, so "HTTP/2" and "5,730"
+     stay whole (a negation, "didn't", and a name's possessive stay). Of the 48 questions, the
+     query changes for 2: 1715 ("What's caption Figure 5 ..." → "caption Figure 5 ...") and
+     cmp-http3 ("... HTTP 2 HTTP 3" → "... HTTP/2 HTTP/3"). `recall` after the fix: unchanged,
+     20 of 20 (with and without Jina) and 28 of 28, but with those 2 new queries not in the
+     fixtures, so the 2 questions count on the question alone: a floor until they are captured.
+
    - Statement-to-passage benchmark (TO DO step 3; rules written 2026-12-15, before any score).
      In the new design the round's model call cites passage ids, not quotes, so code must judge a
      statement against a whole cited passage. `evals/statement_bench.py` measures that with
@@ -679,6 +711,27 @@ fetch, passage selection or extraction.
        trench page, the Kodaira biography that counts his father's papers). Of the supported, 3
        are dropped: 2 table rows (Borrás's term, Kilimanjaro ranked first) and the carbon-14
        paraphrase that turns a half-life into "decays every 5,730 years".
+
+   - Cleanup after the replay bug (2026-12-15). Removed, with their code paths: caption units
+     (`caption_context_words`: the caption line split in `split_passages`, `caption_window`,
+     `Passage.caption_start` and the caption offset in `passage_key`) and the page title in
+     ranking (`rank_with_title`: the title argument of `passage_text`, `bm25_rank` and
+     `meaning_rank`). Also gone: their 5 `rerank_bench` rows (caption units off, at 30, at 30
+     with every candidate scored; title; title with caption units), their 2 rows in
+     docs/configuration.md and their tests (8 in test_evidence.py, 2 in test_why_lost.py).
+     `evidence.py` is again as it was before caption units. `why_lost.py` loses `--caption-words`,
+     and `reader_rank.py` runs once, without the caption sweep. Both settings were off by
+     default, so a run is unchanged. `rerank_bench`'s default row before and after, on the same
+     fixtures: the same counts and words (simpleqa-cloud 20 of 20, 1,151 words a choice;
+     web30-cloud 28 of 28, 1,139), and 1.02 → 1.03 s and 0.85 → 0.85 s a choice.
+   - LATER, from the TO DO list (1715 dropped: its loss was the replay's):
+     - read further when no passage answers: the extractive reader as a fallback ranker. On its
+       own merits: its top 8 alone held the answer on 18 of the 19 questions the baseline
+       answered (all but 464), and held 2876's at the old quick amount of reading, which the
+       baseline lost. At about 0.17 s a passage it is far over 2 s a question, so a fallback
+       only. Its numbers above stand as recorded (measured with the replay bug);
+     - re-measure `max_passages_per_source`;
+     - a per-site page cap and a wait for slow sites.
 
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;

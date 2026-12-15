@@ -524,6 +524,20 @@ def test_wikipedia_is_searched_with_the_questions_keywords():
     assert keyword_query("what is it") == "what is it"  # nothing left: the query as it was
 
 
+def test_keyword_query_drops_a_framing_word_with_a_contraction_and_keeps_a_token_whole():
+    """2026-12-15: the code-made query kept "What's" (simpleqa-1715) and turned "HTTP/2" into
+    "HTTP 2" (cmp-http3)."""
+    assert keyword_query("What's the caption of Figure 5 of the paper?") == "caption Figure 5 paper"
+    assert keyword_query("What’s the capital?") == "capital"  # a typographic apostrophe too
+    assert keyword_query("Who'd won, and where're they now?") == "won now"
+    assert keyword_query("What are the main differences between HTTP/2 and HTTP/3?") == "main differences between HTTP/2 HTTP/3"
+    assert keyword_query("Is the half-life 5,730 years (or 5,700)?") == "half-life 5,730 years 5,700"
+    # a name's possessive and a negation carry meaning: kept
+    assert keyword_query("Who was Raúl Alfonsín's first Minister of Defense?") == "Raúl Alfonsín's first Minister Defense"
+    assert keyword_query("Why didn't the bill pass?") == "didn't bill pass"
+    assert keyword_query("Washington, D.C.'s Gay Pride") == "Washington D.C.'s Gay Pride"
+
+
 def test_merging_counts_one_page_under_two_addresses_once(settings):
     a = [SearchHit(url="https://en.wikipedia.org/wiki/Fran%C3%A7ois", title="A")]
     b = [SearchHit(url="http://en.m.wikipedia.org/wiki/François/", title="B"), SearchHit(url="https://x.org/", title="X")]
