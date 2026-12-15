@@ -156,7 +156,7 @@ def audit(folder: Path) -> dict:
     from collections import Counter
 
     from retriever.models import Document
-    from retriever.pages import fingerprint, url_key, wall_reason
+    from retriever.pages import fingerprint, needs_javascript, url_key, wall_reason
 
     verdicts, routes = Counter(), Counter()
     walls_kept, dup_questions, dup_slots = [], [], 0
@@ -176,7 +176,8 @@ def audit(folder: Path) -> dict:
                 verdicts["not read (no verdict saved)"] += 1
         # walls that older captures kept as pages
         for u, p in f["pages"].items():
-            why = wall_reason(200, None, p["text"], p.get("title", ""))
+            why = wall_reason(200, None, p["text"], p.get("title", "")) or (
+                "needs JavaScript" if needs_javascript(p["text"], p.get("title", "")) else "")
             if why:
                 walls_kept.append(f"{f['id']}: {u} ({len(p['text'])} chars, {why})")
         # one page under several addresses among the pages read

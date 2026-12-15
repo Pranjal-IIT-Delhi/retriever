@@ -43,6 +43,10 @@ TRACKING_PARAMS = {"fbclid", "gclid", "dclid", "msclkid", "mc_cid", "mc_eid", "i
                    "_hsenc", "_hsmi", "spm", "cmpid", "ocid", "src"}
 MOBILE_PREFIXES = ("www.", "m.", "mobile.")
 INDEX_PAGES = ("/index.html", "/index.htm", "/index.php", "/default.aspx")
+# Other views of one MediaWiki page (Wikipedia, Fandom...): the raw wikitext, the printable page.
+# simpleqa-2904 (2026-12-15) read `?action=raw` beside the article itself as two pages.
+VIEW_PARAMS = {"printable", "mobileaction", "useskin", "redirect"}
+VIEW_ACTIONS = {"raw", "render", "view"}
 
 
 def url_key(url: str) -> str:
@@ -64,12 +68,18 @@ def url_key(url: str) -> str:
     if len(labels) > 3 and labels[1] in ("m", "mobile"):  # en.m.wikipedia.org is en.wikipedia.org
         host = ".".join(labels[:1] + labels[2:])
     path = unquote(parts.path)
+    pairs = parse_qsl(parts.query, keep_blank_values=True)
+    title = next((v for k, v in pairs if k == "title"), "")
+    if title and path.lower().endswith("/index.php"):  # MediaWiki: /w/index.php?title=X is /wiki/X
+        path = "/wiki/" + title.replace(" ", "_")
+        pairs = [(k, v) for k, v in pairs if k != "title"]
     for index in INDEX_PAGES:
         if path.lower().endswith(index):
             path = path[: -len(index)]
     path = path.rstrip("/") or "/"
-    params = sorted((k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
-                    if not k.lower().startswith("utm_") and k.lower() not in TRACKING_PARAMS)
+    params = sorted((k, v) for k, v in pairs
+                    if not k.lower().startswith("utm_") and k.lower() not in TRACKING_PARAMS
+                    and k.lower() not in VIEW_PARAMS and not (k.lower() == "action" and v.lower() in VIEW_ACTIONS))
     query = unquote(urlencode(params)) if params else ""
     return host + path + (f"?{query}" if query else "")
 
@@ -104,12 +114,35 @@ def wall_reason(status: int, headers: dict[str, str] | None, text: str, title: s
         return f"HTTP {status}"
     if headers.get("cf-mitigated", "").lower() == "challenge":
         return "Cloudflare challenge"
+    if headers.get("x-amzn-waf-action", "").lower() in ("challenge", "captcha"):
+        return "AWS WAF challenge"
+    # 202 Accepted to a page request is a challenge, not a page (degruyterbrill.com, 2026-12-15:
+    # three such pages showed as failed, so the site was never counted as blocking)
+    if status == 202 and len(text) <= WALL_MAX_CHARS:
+        return "HTTP 202 (challenge)"
     if len(text) <= WALL_MAX_CHARS:
         head = f"{title}\n{text[:1200]}".casefold().replace("’", "'")
         for phrase in WALL_PHRASES:
             if phrase in head:
                 return f"bot wall (“{phrase}”)"
     return ""
+
+
+# A short page that only says it needs JavaScript is not the page (scribd.com, 2026-12-15: a
+# 286-character notice was kept as a page read). Unlike a wall, a browser can read it.
+JS_MAX_CHARS = 1000
+JS_PHRASES = (
+    "javascript is disabled", "enable javascript", "javascript is required", "requires javascript",
+    "javascript must be enabled", "turn on javascript", "javascript is not enabled", "javascript to run this app",
+    "browser does not support javascript", "javascript is turned off", "activate javascript",
+)
+
+
+def needs_javascript(text: str, title: str = "") -> bool:
+    if len(text) > JS_MAX_CHARS:
+        return False
+    head = f"{title}\n{text}".casefold()
+    return any(phrase in head for phrase in JS_PHRASES)
 
 
 # --- what happened to each page ------------------------------------------------------------------
@@ -270,8 +303,6 @@ async def read_pages(ctx, tools: Fetcher, hits: list[SearchHit], grid: str, titl
             if doc is None:
                 state = verdict.state if verdict and verdict.state in FINAL_STATES else "failed"
                 out.states[hit.url] = state
-                if state == "blocked":
-                    blocked_sites[domain_of(hit.url)] += 1
                 ctx.pages.update(hit.url, grid, state=state, note=verdict.reason if verdict else "")
                 continue
             keys = [url_key(hit.url), url_key(doc.url), fingerprint(doc.text)]
@@ -330,7 +361,7 @@ def first_good(hits: list[SearchHit], pages: dict[str, Document], verdicts: dict
         verdict = verdicts.get(hit.url) or {}
         if doc is None or verdict.get("state", "read") != "read":
             continue
-        if wall_reason(verdict.get("status") or 200, None, doc.text, doc.title):
+        if wall_reason(verdict.get("status") or 200, None, doc.text, doc.title) or needs_javascript(doc.text, doc.title):
             continue  # fixtures saved before walls were recognised
         keys = {url_key(hit.url), url_key(doc.url), fingerprint(doc.text)}
         if verdict.get("final_url"):

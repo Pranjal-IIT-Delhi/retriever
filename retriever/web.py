@@ -104,7 +104,7 @@ function card(c) {
   const site = document.createElement('div'); site.className = 'site'; site.textContent = c.rank + '. ' + c.site;
   const ttl = document.createElement('div'); ttl.className = 'ttl'; ttl.textContent = c.title;
   const st = document.createElement('div'); st.className = 'st';
-  st.textContent = (STATE_LABELS[c.state] || c.state) + (c.chars ? ' · ' + Math.round(c.chars / 100) / 10 + 'k chars' : '') + (c.via ? ' · ' + c.via : '');
+  st.textContent = (STATE_LABELS[c.state] || c.state) + (c.chars ? ' · ' + (c.chars < 1000 ? c.chars + ' chars' : Math.round(c.chars / 100) / 10 + 'k chars') : '') + (c.via ? ' · ' + c.via : '');
   const pv = document.createElement('div'); pv.className = 'pv'; pv.textContent = c.preview || c.note || '';
   d.append(site, ttl, st, pv); return d;
 }

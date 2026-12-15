@@ -23,14 +23,15 @@ import json
 import logging
 import re
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from urllib.parse import quote
 
 import httpx
 
-from .context import RunContext, is_wikimedia, wikimedia_user_agent
+from .context import RunContext, domain_of, is_wikimedia, wikimedia_user_agent
 from .models import Document
-from .pages import PageVerdict, preview, url_key, wall_reason
+from .pages import PageVerdict, needs_javascript, preview, url_key, wall_reason
 from .search import is_skipped
 
 logger = logging.getLogger("retriever.fetch")
@@ -221,6 +222,8 @@ async def _local_fetch(ctx: RunContext, url: str, title_hint: str, *, source: st
         why = wall_reason(dl.status, dl.headers, text, html_title(html))
         if why:
             return Fetched(None, f"blocked: {why}", dl.status, dl.final_url, blocked=True)
+        if needs_javascript(text, html_title(html)):
+            return Fetched(None, NEEDS_JS, dl.status, dl.final_url)
         doc = Document(url=url, title=title or title_hint, text=text, kind="html", canonical=canonical_of(html))
         return Fetched(doc, "", dl.status, dl.final_url)
     if dl.content_type.startswith("text/"):
@@ -359,6 +362,9 @@ async def _browser_fetch(ctx: RunContext, url: str, title_hint: str) -> Document
     return Document(url=url, title=title or title_hint, text=text, kind="html")
 
 
+NEEDS_JS = "needs JavaScript"
+SITE_BLOCKED = "this site blocked earlier pages"
+
 FALLBACK_LABELS = {"provider": "search provider's copy", "doi": "open-access copy", "browser": "headless browser",
                    "reader": "Jina Reader", "archive": "Internet Archive copy"}
 
@@ -404,7 +410,9 @@ async def _fallback(ctx: RunContext, name: str, url: str, title_hint: str) -> Fe
     if doc is None:
         return None
     why = wall_reason(200, None, doc.text, doc.title)  # a browser or reader can be shown the wall too
-    return Fetched(None, f"blocked: {why}", blocked=True) if why else Fetched(doc)
+    if why:
+        return Fetched(None, f"blocked: {why}", blocked=True)
+    return Fetched(None, NEEDS_JS) if needs_javascript(doc.text, doc.title) else Fetched(doc)
 
 
 async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Document | None:
@@ -418,9 +426,16 @@ async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Doc
     async with ctx.fetch_slots, ctx.host_slot(url):
         ctx.record("fetch_wait", time.monotonic() - queued, started=queued, url=url)
         page_started = time.monotonic()
-        ctx.pages.update(url, state="downloading")
+        blocked_sites: Counter = ctx.extras.setdefault("blocked_sites", Counter())
+        site = domain_of(url)
         try:
-            got = await _local_fetch(ctx, url, title_hint)
+            if blocked_sites[site] >= s.blocked_site_limit:
+                # pages of one site start together; once it has blocked enough of them, the rest
+                # wait for their slot only to be refused: go straight to the other routes
+                got = Fetched(None, SITE_BLOCKED)
+            else:
+                ctx.pages.update(url, state="downloading")
+                got = await _local_fetch(ctx, url, title_hint)
         except (httpx.HTTPError, ValueError, OSError) as exc:
             logger.info("local fetch failed for %s: %s", url, exc)
             got = Fetched(None, type(exc).__name__)
@@ -453,8 +468,11 @@ async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Doc
     doc = got.doc if _good(ctx, got.doc) else None
     if doc is not None:
         state, reason = "read", ""
+    elif first.reason == SITE_BLOCKED:
+        state, reason = "skipped", SITE_BLOCKED
     elif first.blocked:
         state, reason = "blocked", first.reason.removeprefix("blocked: ")
+        blocked_sites[site] += 1
     elif first.doc is not None or first.reason.startswith("too short"):
         state, reason = "short", first.reason
     else:

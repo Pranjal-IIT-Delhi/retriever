@@ -292,6 +292,18 @@ fetch, passage selection or extraction.
      already held ranks 4, 6 and 7; raising it is a trade against other sites and waits for its
      own measurement.
 
+     The page cards, on the first runs on a PC (2026-12-15), showed four things the counters hid.
+     Fixed, with unit tests: an `HTTP 202` challenge (degruyterbrill.com, 3 pages) and AWS WAF's
+     challenge header now count as walls, and a site's blocked count is kept as each page is
+     refused, so its pages already queued are not downloaded (they still try the other routes);
+     a short page that only asks for JavaScript (scribd.com, 286 characters, kept as read) is not a
+     page, and goes to the browser and the other routes; MediaWiki's other views of one article
+     (`?action=raw`, `/w/index.php?title=`, printable) have the article's key (2904 read the raw
+     wikitext beside the article); cards show a page under 1,000 characters in characters, not as
+     "0k", and the route a rescued page came by. Not changed, waiting for numbers: how many pages
+     one site may fill (4 Wikipedia and 6 na.gov.pk results on 2904), and how long a slow site
+     ranked high may hold the others (na.gov.pk used the 10 s budget).
+
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
    - splitting figure and table captions into their own passages: web PDFs are already read

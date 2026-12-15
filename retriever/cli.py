@@ -50,6 +50,11 @@ CARD_ICONS = {"waiting": "○", "downloading": "↓", "reading": "◑", "fallbac
 GRID_COLUMNS = 5
 
 
+def chars_label(chars: int) -> str:
+    """60k chars, but 286 chars: a tiny page must not look like a real one rounded down to 0k."""
+    return f"{chars // 1000}k chars" if chars >= 1000 else f"{chars} chars"
+
+
 def page_grid(grid: dict) -> Table:
     """The page cards of one sub-question as a 5-column table: site, then state (and why)."""
     table = Table.grid(padding=(0, 2))
@@ -58,8 +63,8 @@ def page_grid(grid: dict) -> Table:
     cells = []
     for c in grid["cards"]:
         style = CARD_STYLES.get(c["state"], "")
-        detail = c["note"] if c["state"] in ("blocked", "duplicate", "short", "failed", "fallback") else (
-            f"{c['chars'] // 1000}k chars" if c["chars"] else c["state"])
+        detail = c["note"] if c["state"] in ("blocked", "duplicate", "short", "failed", "fallback", "skipped") else (
+            (chars_label(c["chars"]) + (f" · {c['via']}" if c["via"] else "")) if c["chars"] else c["state"])
         cells.append(Text.assemble((f"{CARD_ICONS.get(c['state'], '')} {c['site']}", style), "\n", (detail, "dim")))
     for start in range(0, len(cells), GRID_COLUMNS):
         row = cells[start:start + GRID_COLUMNS]
