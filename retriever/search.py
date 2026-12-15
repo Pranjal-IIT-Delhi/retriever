@@ -303,6 +303,14 @@ def keyword_query(query: str) -> str:
     return " ".join(kept) if kept else query
 
 
+def code_queries(question: str) -> list[str]:
+    """Search queries made by code from the question as written, for discovery without a planner:
+    the question without the words it is framed with (keyword_query), when that differs. Word
+    removal only, never a judgement of what the question means."""
+    keywords = keyword_query(question)
+    return [keywords] if keywords.casefold() != question.casefold() else []
+
+
 async def _wikipedia(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
     """Wikipedia's own search (MediaWiki API, no key). Many factual answers are on Wikipedia, and
     its search does not throttle the way free web search does."""

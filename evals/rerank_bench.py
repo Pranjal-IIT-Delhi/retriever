@@ -74,6 +74,7 @@ def parse_model(spec: str) -> tuple[str, str, str]:
 
 
 SPLIT_AS_BEFORE = {"table_passage_words": 0, "whole_page_words": 0}
+WORDS_SETS = ("logged", "question", "both")  # what "words sent" averages over
 
 
 def configs(models: list[tuple[str, str, str]]) -> list[tuple[str, dict]]:
@@ -138,26 +139,33 @@ async def bench(fixtures: list[dict], base, rows: list[tuple[str, dict]]) -> lis
         counts = await measure(fixtures, settings, lost=lost, words=words)
         seconds = time.monotonic() - started
         choices = sum(c["questions"] for c in counts.values())
-        out.append({"label": label, "counts": counts, "lost": lost.get("both", []), "size_mb": size,
+        # words a choice over the first three query sets, as measured before question+keywords was added,
+        # so the numbers in the ROADMAP stay comparable; the new set's own words beside them
+        old = [w for w in counts if w in WORDS_SETS]
+        out.append({"label": label, "counts": counts, "lost": lost.get("both", []),
+                    "lost_keywords": lost.get("question+keywords", []), "size_mb": size,
                     "seconds_per_choice": seconds / max(1, choices),
-                    "words_per_choice": sum(words.values()) / max(1, choices)})
+                    "words_per_choice": sum(words.get(w, 0) for w in old) / max(1, sum(counts[w]["questions"] for w in old)),
+                    "words_keywords": words.get("question+keywords", 0) / max(1, counts["question+keywords"]["questions"])})
     return out
 
 
 def table(results: list[dict]) -> str:
-    lines = ["| Setup | logged: pages / passages | both: pages / passages | words sent | s per choice | MB | lost (both) |",
-             "|---|---|---|---|---|---|---|"]
+    sets = ("logged", "both", "question+keywords")
+    header = ("| Setup | logged: pages / passages | both: pages / passages | question+keywords: pages / passages | "
+              "words sent | words sent (question+keywords) | s per choice | MB | lost (both) | lost (question+keywords) |")
+    lines = [header, "|---|---|---|---|---|---|---|---|---|---|"]
     for r in results:
         if "error" in r:
-            lines.append(f"| {r['label']} | {r['error']} | | | | | |")
+            lines.append(f"| {r['label']} | {r['error']} | | | | | | | | |")
             continue
         c = r["counts"]
         cell = {w: (f"{c[w]['pages']} / {c[w]['passages']} of {c[w]['questions']}" if c[w]["questions"] else "-")
-                for w in ("logged", "both")}
+                for w in sets}
         size = f"{r['size_mb']:.0f}" if r["size_mb"] else "-"
-        lines.append(f"| {r['label']} | {cell['logged']} | {cell['both']} | {r['words_per_choice']:.0f} | "
-                     f"{r['seconds_per_choice']:.2f} | {size} | "
-                     f"{', '.join(r['lost']) or '-'} |")
+        lines.append(f"| {r['label']} | {cell['logged']} | {cell['both']} | {cell['question+keywords']} | "
+                     f"{r['words_per_choice']:.0f} | {r.get('words_keywords', 0):.0f} | {r['seconds_per_choice']:.2f} | {size} | "
+                     f"{', '.join(r['lost']) or '-'} | {', '.join(r.get('lost_keywords', [])) or '-'} |")
     return "\n".join(lines)
 
 

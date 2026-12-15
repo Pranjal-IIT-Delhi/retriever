@@ -361,7 +361,10 @@ def first_good(hits: list[SearchHit], pages: dict[str, Document], verdicts: dict
         verdict = verdicts.get(hit.url) or {}
         if doc is None or verdict.get("state", "read") != "read":
             continue
-        if wall_reason(verdict.get("status") or 200, None, doc.text, doc.title) or needs_javascript(doc.text, doc.title):
+        # a page read through another route (a search provider's copy, an archive...) kept the status the
+        # site refused with; its text is what was read, so only the text is checked (a run keeps it too)
+        status = 200 if verdict.get("via") else verdict.get("status") or 200
+        if wall_reason(status, None, doc.text, doc.title) or needs_javascript(doc.text, doc.title):
             continue  # fixtures saved before walls were recognised
         keys = {url_key(hit.url), url_key(doc.url), fingerprint(doc.text)}
         if verdict.get("final_url"):

@@ -39,8 +39,8 @@ def test_recall_counts_the_answer_at_each_step_for_each_query_set(settings):
     import asyncio
 
     counts = asyncio.run(load().measure([FIXTURE], settings))
-    assert counts["logged"] == {"search": 0, "pages": 0, "passages": 0, "questions": 1}
-    assert counts["question"] == {"search": 1, "pages": 1, "passages": 1, "questions": 1}
+    assert counts["logged"] == {"search": 0, "pages": 0, "passages": 0, "questions": 1, "unsearched": 0}
+    assert counts["question"] == {"search": 1, "pages": 1, "passages": 1, "questions": 1, "unsearched": 0}
     assert counts["both"]["passages"] == 1
 
 
@@ -149,3 +149,63 @@ def test_rerank_bench_runs_offline_with_a_stand_in_model(settings, monkeypatch):
     results[3]["counts"]["both"]["passages"] = 2  # more answers win, whatever the time
     assert bench.best(results).startswith("best: fake: pages + passages, best 30 (2 of 1")
     assert bench.best(results).endswith("0.30 s a choice, 0.20 s more than the fastest row)")
+
+
+def test_the_keyword_query_set_is_the_question_and_the_query_code_makes():
+    df = load()
+    assert df.queries_for(FIXTURE, "question+keywords") == [
+        QUESTION, "city parade first person color grand marshal"]
+    from retriever.search import code_queries
+
+    assert code_queries("Bloom filters") == []  # nothing to take away: no second query
+
+
+def test_a_query_the_fixture_never_searched_is_counted_not_hidden(settings):
+    import asyncio
+
+    df = load()
+    assert df.unsearched(FIXTURE, df.queries_for(FIXTURE, "question+keywords")) == [
+        "city parade first person color grand marshal"]
+    counts = asyncio.run(df.measure([FIXTURE], settings))
+    assert counts["question+keywords"]["unsearched"] == 1 and counts["both"]["unsearched"] == 0
+    assert counts["question+keywords"]["passages"] == 1  # the question's own results still count
+    assert "| question+keywords | 1 | 1 | 1 | 1 | 1 |" in df.table(counts)
+
+
+def test_add_queries_searches_only_what_is_missing_and_keeps_what_was_saved(tmp_path, settings, monkeypatch):
+    import asyncio
+    import gzip
+    import json
+
+    from retriever import fetch, search
+    from retriever.models import Document, SearchHit
+
+    df = load()
+    (tmp_path / "q1.json").write_text(json.dumps(FIXTURE))
+    with gzip.open(tmp_path / "q1.raw.json.gz", "wt", encoding="utf-8") as fh:
+        json.dump({"https://example.org/parade": "<p>old</p>"}, fh)
+    searched, fetched = [], []
+
+    async def fake_search(ctx, query):
+        searched.append(query)
+        return [SearchHit(title="Marshals", url="https://example.org/marshals", snippet="s", provider="exa"),
+                SearchHit(title="Parade history", url="https://example.org/parade", snippet="s", provider="exa")]
+
+    async def fake_fetch(ctx, url):
+        fetched.append(url)
+        return Document(url=url, title="Marshals", text="The first grand marshal of color led the parade in 1983.")
+
+    monkeypatch.setattr(search, "web_search", fake_search)
+    monkeypatch.setattr(fetch, "fetch_document", fake_fetch)
+    report = asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings))
+    assert searched == ["city parade first person color grand marshal"]
+    assert fetched == ["https://example.org/marshals"]  # the saved page is not read again
+    saved = json.loads((tmp_path / "q1.json").read_text())
+    assert saved["pages"]["https://example.org/parade"] == FIXTURE["pages"]["https://example.org/parade"]
+    assert set(saved["searches"]) == {*FIXTURE["searches"], "city parade first person color grand marshal"}
+    assert saved["added_queries"] == ["city parade first person color grand marshal"]
+    assert saved["answer_sentences"]["https://example.org/marshals"]
+    with gzip.open(tmp_path / "q1.raw.json.gz", "rt", encoding="utf-8") as fh:
+        assert json.load(fh) == {"https://example.org/parade": "<p>old</p>"}  # kept
+    assert report == ["q1: searched 1, read 1 of 1 new pages"]
+    assert asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings)) == []  # nothing left

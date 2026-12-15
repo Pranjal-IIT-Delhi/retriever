@@ -503,6 +503,17 @@ def test_the_offline_replay_skips_walls_refusals_and_copies():
     assert [d.url for d in first_good(order, pages, verdicts, 2)] == ["https://a.org/x", "https://b.org/x"]
 
 
+def test_the_offline_replay_keeps_a_page_read_through_another_route():
+    """simpleqa-3793 (2026-12-15): telegraphindia.com answered 403 and the page was read from the search
+    provider's copy; the replay took the saved 403 for a wall and dropped a page the run had read."""
+    pages = {"https://t.org/x": doc("https://t.org/x"), "https://b.org/x": doc("https://b.org/x", "other text")}
+    verdicts = {"https://t.org/x": {"state": "read", "status": 403, "via": "search provider's copy"},
+                "https://b.org/x": {"state": "read", "status": 403}}  # no other route: still a wall
+    assert [d.url for d in first_good(hits("https://t.org/x", "https://b.org/x"), pages, verdicts, 2)] == ["https://t.org/x"]
+    walled = {"https://t.org/x": Document(url="https://t.org/x", title="Just a moment...", text="Checking your browser")}
+    assert first_good(hits("https://t.org/x"), walled, verdicts, 1) == []  # a copy that is a wall is still one
+
+
 # --- search ------------------------------------------------------------------------------------------
 
 

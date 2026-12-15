@@ -587,6 +587,40 @@ fetch, passage selection or extraction.
      - Also seen, not part of the rule: at quick depth the reader's top 8 holds 2876's answer
        (6th), which the baseline loses.
 
+   - **The offline replay dropped pages a run reads (fixed 2026-12-15; every fixture number above
+     is affected).** `pages.first_good`, the replay of `read_pages`, passed a page's saved HTTP
+     status to `wall_reason` even when the page had been read through another route (the search
+     provider's copy, an archive) after the site refused, so it skipped the page as a wall. It did
+     so for 45 of the 71 pages read that way on simpleqa-cloud and 85 of 110 on web30-cloud. A run
+     keeps those pages. Now only their text is checked. Only the evals use `first_good`.
+     - 1715 was lost by the replay, not by discovery: the answer is on academia.edu's page for the
+       figure ("Figure 5 - from Semantic maps of causation ..."), read from the provider's copy
+       after a 403; its passage ranks 4th in BM25, 9th fused and 6th by the cross-encoder, and
+       reaches the extractor. The caption-unit sweep, P1.4 and the reader diagnostic above were
+       measured against a loss a run does not have; their own numbers stand as measured, on the
+       replay of the time.
+     - Baseline again with the fixed replay (defaults; rerank_bench row "pages + passages, best
+       20"; words a choice over the logged, question and both sets, as before): simpleqa-cloud
+       "both" 20 of 20, 1,151 words a choice, 0.98 s; web30-cloud 28 of 28, 1,139 words, 0.81 s.
+   - Discovery without the planner (TO DO step 2; offline, no model; fixed replay). Query set
+     "question+keywords": the question as written plus the query code makes from it
+     (`search.code_queries`: the question without the words it is framed with, `keyword_query`).
+     The fixtures hold no search for the keyword queries (captured with the planner's queries
+     only), so that set equals "question" until `capture --add-queries question+keywords` fills
+     them in; `recall` counts such questions in its last column.
+
+     | Fixtures | Providers | logged | question | both | question+keywords (keyword query not searched) |
+     |---|---|---|---|---|---|
+     | simpleqa-cloud | all | 15 of 17 | 20 of 20 | 20 of 20 | 20 of 20 |
+     | simpleqa-cloud | without Jina | 15 of 17 | 19 of 20 | 20 of 20 | 19 of 20 |
+     | web30-cloud | all (no Jina results saved) | 28 of 28 | 28 of 28 | 28 of 28 | 28 of 28 |
+
+     Jina's account is out of credit, so "without Jina" is what a run gets today. There the
+     question alone loses 464 at the pages step: for the question as written only Jina found an
+     answer page (Wikipedia's KORUS FTA page; Wikipedia's own search, given the question's
+     keywords, returned the page "Were"); the planner's rewordings ("When was the U.S.-South Korea
+     trade agreement passed by Congress?") found it through Tavily and Wikipedia.
+
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
    - splitting figure and table captions into their own passages: web PDFs are already read
