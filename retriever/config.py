@@ -323,18 +323,6 @@ class Settings(BaseSettings):
         default=400, ge=0, le=5000,
         description="A page of at most this many words is one passage, not split. 0: off",
     )
-    caption_context_words: int = Field(
-        default=0, ge=0, le=1000,
-        description="A figure or table caption (a line starting 'Figure 5:', 'Fig. 2.', 'Table 3:') is ranked "
-        "as a passage of its own; when chosen, the extractor gets it with up to this many words of the text "
-        "before it, never across a table. 0: off",
-    )
-    rank_with_title: bool = Field(
-        default=False,
-        description="BM25, meaning and the cross-encoder read each passage with its page's title in front, so "
-        "a passage that names its subject only in the title (a caption, a paragraph saying 'it') can be "
-        "found by the subject. For ranking only: the extractor reads the passage as before",
-    )
     rerank_query: Literal["joined", "question"] = Field(
         default="joined",
         description="What the cross-encoder scores pages and passages against: joined, the sub-question and its "

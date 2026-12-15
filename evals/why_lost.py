@@ -17,10 +17,9 @@ what `discovery_fixtures.py recall` does and, for each question lost on the way,
 
 Pages are picked and read by `discovery_fixtures.read_pages`, the replay `measure` uses (page
 candidates, pages already read, the query the cross-encoder scores against), and passages are split
-with every setting, caption_context_words included, so a question lost here is lost in the count.
+with every setting, so a question lost here is lost in the count.
 
     uv run python evals/why_lost.py evals/fixtures/simpleqa-cloud --trace simpleqa-1715
-    uv run python evals/why_lost.py evals/fixtures/simpleqa-cloud --trace simpleqa-1715 --caption-words 30
     uv run python evals/why_lost.py evals/fixtures/simpleqa-cloud --both-sizes
 
 --trace prints, for each passage of the question that states the answer: its BM25 rank, meaning
@@ -104,8 +103,7 @@ def split_all(docs: list, settings) -> list:
     from retriever.evidence import split_passages
 
     return [p for d in docs for p in split_passages(d, settings.passage_words, settings.table_headers,
-                                                   settings.table_passage_words, settings.whole_page_words,
-                                                   settings.caption_context_words)]
+                                                   settings.table_passage_words, settings.whole_page_words)]
 
 
 def ranked_lists(focus: str, passages: list, settings) -> tuple[list, list, list]:
@@ -115,11 +113,11 @@ def ranked_lists(focus: str, passages: list, settings) -> tuple[list, list, list
     from retriever.semantic import fuse
 
     k = settings.bm25_candidates
-    words = [evidence.passage_key(p) for p in evidence.bm25_rank(focus, passages, k, settings.rank_with_title)]
+    words = [evidence.passage_key(p) for p in evidence.bm25_rank(focus, passages, k)]
     embedder = evidence.load_embedder(settings.embedding_model)
     if embedder is None or len(passages) <= 1:
         return words, [], words
-    meaning = [evidence.passage_key(p) for p in evidence.meaning_rank(focus, passages, k, embedder, settings.rank_with_title)]
+    meaning = [evidence.passage_key(p) for p in evidence.meaning_rank(focus, passages, k, embedder)]
     return words, meaning, fuse(words, meaning)
 
 
@@ -155,7 +153,7 @@ async def trace(fixture: dict, settings, model, which: str = "both") -> dict:
     focus, model_query, _hits, docs = await read_pages(fixture, queries_for(fixture, which), settings)
     passages = split_all(docs, settings)
     words, meaning, fused = await asyncio.to_thread(ranked_lists, focus, passages, settings)
-    scores = await asyncio.to_thread(model.score, [(model_query, passage_text(p, settings.rank_with_title)) for p in passages])
+    scores = await asyncio.to_thread(model.score, [(model_query, passage_text(p)) for p in passages])
     by_score = sorted(range(len(passages)), key=lambda i: -scores[i])
     order_all = [passage_key(passages[i]) for i in by_score]
     order_candidates = [key for key in order_all if key in set(fused)]
@@ -169,10 +167,10 @@ async def trace(fixture: dict, settings, model, which: str = "both") -> dict:
             continue
         key = passage_key(p)
         answers.append({
-            "page": p.url, "caption": p.caption_start is not None, "words": len(p.text.split()),
+            "page": p.url, "words": len(p.text.split()),
             "bm25": rank(key, words), "meaning": rank(key, meaning), "fused": rank(key, fused),
             "cross_encoder_in_candidates": rank(key, order_candidates), "cross_encoder_in_all": rank(key, order_all),
-            "tokens": pair_tokens(model.tokenizer, model_query, passage_text(p, settings.rank_with_title), MAX_TOKENS, expected, aliases),
+            "tokens": pair_tokens(model.tokenizer, model_query, passage_text(p), MAX_TOKENS, expected, aliases),
             "text": _short(p.text, 200),
         })
     return {"id": fixture["id"], "passages": len(passages), "bm25_list": len(words), "meaning_list": len(meaning),
@@ -228,7 +226,7 @@ def trace_report(t: dict) -> str:
               f"{t['rerank_candidates'] or 'all'}")]
     for a in t["answers"]:
         tok = a["tokens"]
-        lines.append(f"  {'caption unit' if a['caption'] else 'passage'} ({a['words']} words) on {a['page']}")
+        lines.append(f"  passage ({a['words']} words) on {a['page']}")
         lines.append(f"    ranks: BM25 {a['bm25'] or '-'}, meaning {a['meaning'] or '-'}, fused {a['fused'] or '-'}, "
                      f"cross-encoder {a['cross_encoder_in_candidates'] or '-'} of the candidates, "
                      f"{a['cross_encoder_in_all']} of all {t['passages']}")
@@ -243,13 +241,10 @@ def main() -> None:
     parser.add_argument("folder", type=Path)
     parser.add_argument("--trace", metavar="ID", help="where one question's answer passages rank at each step")
     parser.add_argument("--both-sizes", action="store_true", help="per question, how many passages both rankers list")
-    parser.add_argument("--caption-words", type=int, help="caption_context_words for this run (default: the setting)")
     args = parser.parse_args()
     from retriever import load_settings
 
     settings = load_settings()
-    if args.caption_words is not None:
-        settings = settings.model_copy(update={"caption_context_words": args.caption_words})
     fixtures = load_fixtures(args.folder)
 
     if args.trace:

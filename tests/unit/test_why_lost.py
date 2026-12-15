@@ -124,7 +124,7 @@ def test_trace_ranks_the_answer_at_each_step_and_scores_every_passage(settings, 
     assert answer["meaning"] == (meaning.index(key) + 1 if key in meaning else None)
     assert answer["fused"] == fused.index(key) + 1
     assert answer["cross_encoder_in_all"] == 1 and answer["cross_encoder_in_candidates"] == 1
-    assert answer["tokens"]["answer_kept"] and not answer["caption"]
+    assert answer["tokens"]["answer_kept"]
     assert f"ranks: BM25 1, meaning {answer['meaning'] or '-'}, fused {answer['fused']}" in why.trace_report(t)
 
 
@@ -157,30 +157,3 @@ def test_both_sizes_lists_each_question(settings, monkeypatch):
 def test_an_answer_that_reaches_the_extractor_is_not_reported(settings):
     why = load()
     assert asyncio.run(why.diagnose(FIXTURE, settings)) is None
-
-
-def test_split_all_uses_the_caption_setting(settings):
-    why = load()
-    text = "\n\n".join([*FILLER, "Figure 5: Rain in the hills by month.", ANSWER])
-    doc = evidence.Document(url="https://example.org/f", title="F", text=text)
-    s = settings.model_copy(update={"passage_words": 30, "whole_page_words": 0})
-    off = why.split_all([doc], s)
-    on = why.split_all([doc], s.model_copy(update={"caption_context_words": 30}))
-    assert not any(p.caption_start is not None for p in off)
-    assert any(p.caption_start is not None and p.text.startswith("Figure 5:") for p in on)
-
-
-def test_trace_scores_what_the_run_scores_with_the_page_title(settings):
-    why = load()
-    seen = []
-
-    class Recording(Model):
-        def score(self, pairs):
-            seen.extend(t for _, t in pairs)
-            return super().score(pairs)
-
-    asyncio.run(why.trace(FIXTURE, settings.model_copy(update={"rank_with_title": True}), Recording()))
-    assert seen and all(t.startswith("Ministers\n") for t in seen)
-    seen.clear()
-    asyncio.run(why.trace(FIXTURE, settings, Recording()))
-    assert seen and not any(t.startswith("Ministers\n") for t in seen)

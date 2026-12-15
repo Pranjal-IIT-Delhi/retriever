@@ -101,22 +101,15 @@ def test_rerank_bench_rows_and_model_names():
         "minilm-l6: pages + passages, best 30", "minilm-l6: pages + passages, best 20",
         "minilm-l6, best 20: tables and pages split as before", "minilm-l6, best 20: tables whole, pages split",
         "minilm-l6, best 20: pages up to 800 words whole", "minilm-l6, best 20: tables whole up to 150 words",
-        "minilm-l6, best 20: tables whole up to 400 words", "minilm-l6, best 20: caption units off",
-        "minilm-l6, best 20: caption units, 30 words before", "minilm-l6, best 20: the sub-question alone to the cross-encoder",
-            "minilm-l6: caption units, 30 words before, all candidates", "minilm-l6, best 20: page title in ranking",
-            "minilm-l6, best 20: page title in ranking, caption units, 30 words before"]
+        "minilm-l6, best 20: tables whole up to 400 words",
+        "minilm-l6, best 20: the sub-question alone to the cross-encoder"]
     assert rows[0][1] == {"rerank": "off", "page_rerank": "off", "table_headers": False,
                           "table_passage_words": 0, "whole_page_words": 0}
     assert rows[4][1]["rerank_candidates"] == 20 and rows[4][1]["rerank_onnx_model"] == "cross-encoder/ms-marco-MiniLM-L6-v2"
     assert rows[5][1]["table_passage_words"] == 0 and rows[6][1]["whole_page_words"] == 0
-    assert rows[7][1]["whole_page_words"] == 800 and rows[12][1]["rerank_query"] == "question"
-    assert (rows[10][1]["caption_context_words"], rows[11][1]["caption_context_words"]) == (0, 30)
+    assert rows[7][1]["whole_page_words"] == 800 and rows[10][1]["rerank_query"] == "question"
     assert (rows[8][1]["table_passage_words"], rows[9][1]["table_passage_words"]) == (150, 400)
-    assert (rows[13][1]["caption_context_words"], rows[13][1]["rerank_candidates"]) == (30, 0)
-    assert rows[13][0] == "minilm-l6: caption units, 30 words before, all candidates"
-    assert rows[14][1]["rank_with_title"] and rows[14][1].get("caption_context_words", 0) == 0
-    assert rows[15][1]["rank_with_title"] and rows[15][1]["caption_context_words"] == 30
-    assert len(bench.configs([bench.parse_model("minilm-l6"), bench.parse_model("tinybert-l2")])) == 19  # first model only
+    assert len(bench.configs([bench.parse_model("minilm-l6"), bench.parse_model("tinybert-l2")])) == 14  # first model only
     assert bench.DEFAULT_MODELS == ["jina-turbo-int8"]
 
 
@@ -137,7 +130,7 @@ def test_rerank_bench_runs_offline_with_a_stand_in_model(settings, monkeypatch):
     spec.loader.exec_module(bench)
     monkeypatch.setattr(bench, "warm_up", lambda s: (23.2, 0.1))
     results = asyncio.run(bench.bench([FIXTURE], settings, bench.configs([("fake", "me/fake", "m.onnx")])))
-    assert len(results) == 16 and all(r["counts"]["both"]["passages"] == 1 for r in results)
+    assert len(results) == 11 and all(r["counts"]["both"]["passages"] == 1 for r in results)
     assert "| fake: pages + passages | 0 / 0 of 1 | 1 / 1 of 1 | " in bench.table(results)
     assert all(r["words_per_choice"] > 0 for r in results)
     for r in results:

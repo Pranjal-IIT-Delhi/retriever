@@ -9,7 +9,7 @@ BM25, meaning and the cross-encoder score how like the question a passage is. A 
 (retriever/reader.py, settings.reader_model) asks where in the passage the answer is; a passage's
 score is its best span's score over the reader's "no answer" score. For each question (query set
 "both"), every passage of the pages read (`read_pages`, as `measure` reads them) is read with the
-question as written, with caption units off and at 30 words, and ranked by that score.
+question as written, and ranked by that score.
 
 Per question it prints the best rank of a passage stating the answer by: the reader, the hybrid
 (fused BM25 and meaning) order, and the cross-encoder over all passages (rank 1 is best; "-": no
@@ -37,7 +37,6 @@ from why_lost import ranked_lists, split_all
 
 TOP = 8  # the accept rule's top 8, at standard and at the old quick amount of reading
 SLOW_SECONDS = 2.0  # flagged when the reader takes more a question
-CAPTION_WORDS = (0, 30)
 CAPTION_QUESTION = "simpleqa-1715"
 
 
@@ -65,7 +64,7 @@ async def question_row(fixture: dict, settings, reader, cross_encoder) -> dict:
     focus, model_query, _hits, docs = await read_pages(fixture, queries_for(fixture, "both"), settings)
     passages = split_all(docs, settings)
     keys = [passage_key(p) for p in passages]
-    texts = [passage_text(p, settings.rank_with_title) for p in passages]
+    texts = [passage_text(p) for p in passages]
     answers = {k for k, p in zip(keys, passages, strict=True) if states(p.text, expected, aliases)}
     sent = await select_passages(focus, docs, settings, rerank_query=model_query) if docs else []
     _words, _meaning, fused = await asyncio.to_thread(ranked_lists, focus, passages, settings)
@@ -84,7 +83,7 @@ async def question_row(fixture: dict, settings, reader, cross_encoder) -> dict:
 
 
 def verdict(rows: list[dict]) -> dict:
-    """The accept rule over the rows of one amount of reading and caption setting."""
+    """The accept rule over the rows of one amount of reading."""
     sends = [r for r in rows if r["baseline_sends"]]
     caption = next((r for r in rows if r["id"] == CAPTION_QUESTION), None)
     seconds = sum(r["reader_seconds"] for r in rows) / max(1, len(rows))
@@ -127,14 +126,12 @@ def main() -> None:
     reader.read("warm up", ["warm up"])
     fixtures = load_fixtures(args.folder)
     print(f"reader: {reader.name}; {base.pages_per_subquestion} pages, {base.passages_per_subquestion} passages")
-    for n in CAPTION_WORDS:
-        settings = base.model_copy(update={"caption_context_words": n})
-        rows = [asyncio.run(question_row(f, settings, reader, cross_encoder)) for f in fixtures]
-        print(f"\n## caption units {'off' if not n else f'at {n} words'}\n")
-        print(table(rows))
-        v = verdict(rows)
-        print(f"\n(a) {v['a']} (reader's top {TOP} alone: {v['reader_top_alone']}); (b) {v['b']}; "
-              f"(c) {v['seconds_per_question']:.2f} s a question{' (over 2 s)' if v['slow'] else ''}", flush=True)
+    rows = [asyncio.run(question_row(f, base, reader, cross_encoder)) for f in fixtures]
+    print()
+    print(table(rows))
+    v = verdict(rows)
+    print(f"\n(a) {v['a']} (reader's top {TOP} alone: {v['reader_top_alone']}); (b) {v['b']}; "
+          f"(c) {v['seconds_per_question']:.2f} s a question{' (over 2 s)' if v['slow'] else ''}", flush=True)
 
 
 if __name__ == "__main__":
