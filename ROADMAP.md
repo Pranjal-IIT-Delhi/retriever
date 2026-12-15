@@ -581,9 +581,9 @@ fetch, passage selection or extraction.
        standard (14.6 with caption units) and 8.5 s at quick (9.1), about 0.17 s a passage over
        88 to 90 passages a question at standard and 48 to 49 at quick, on this container's CPU
        (fp16 weights, run on CPU). So with caption units on, (a) and (b) pass and the time is far
-       over the 2 s flag. Reading only the fused candidates (37 to 51 at standard, from the
-       --both-sizes table) would be about 6 to 9 s a question by the same rate: an estimate, not
-       measured.
+       over the 2 s flag. Reading only the fused candidates (31 a question on average at standard,
+       5 to 51, from the --both-sizes table) would be about 5 s a question on average and 9 s at
+       most by the same rate: an estimate, not measured.
      - Also seen, not part of the rule: at quick depth the reader's top 8 holds 2876's answer
        (6th), which the baseline loses.
 
