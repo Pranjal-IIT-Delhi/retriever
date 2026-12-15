@@ -44,7 +44,7 @@ def run(fake: FakeServices, home, *args: str) -> subprocess.CompletedProcess:
 
 
 def ask(fake, home, question: str, *flags: str) -> dict:
-    done = run(fake, home, "-d", "quick", "--no-clarify", "-q", "--json", *flags, question)
+    done = run(fake, home, "-b", "small", "--no-clarify", "-q", "--json", *flags, question)
     assert done.returncode == 0, done.stderr
     return json.loads(done.stdout)
 
