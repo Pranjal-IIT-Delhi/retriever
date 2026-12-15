@@ -18,8 +18,9 @@ questions keep their answer up to the pages read and up to the passages sent to 
   (table_passage_words; a bigger table comes in windows of rows), caption units off and with 30
   words before them (caption_context_words), and the sub-question alone given to the cross-encoder
   (rerank_query); last, caption units with 30 words before and every candidate scored
-  (rerank_candidates 0), which tells whether only the cut hides a caption. "today" and "headers"
-  split tables and pages as before.
+  (rerank_candidates 0), which tells whether only the cut hides a caption; and the page title in
+  front of each passage for the rankers (rank_with_title), alone and with caption units at 30
+  words. "today" and "headers" split tables and pages as before.
 
 Each row shows the words of the passages sent to the extractor per choice (what a run pays in
 prompt tokens for them, about 1.3 tokens a word), the seconds per choice (one sub-question choosing its pages and passages, model
@@ -96,7 +97,11 @@ def configs(models: list[tuple[str, str, str]]) -> list[tuple[str, dict]]:
                      (f"{name}, best 20: the sub-question alone to the cross-encoder", m | {"rerank_query": "question"}),
                      # whether only the rerank cut hides a caption (report P1.1): the cross-encoder scores them all
                      (f"{name}: caption units, {CAPTION_WORDS[-1]} words before, all candidates",
-                      m | {"caption_context_words": CAPTION_WORDS[-1], "rerank_candidates": 0})]
+                      m | {"caption_context_words": CAPTION_WORDS[-1], "rerank_candidates": 0}),
+                     # report P1.4: the page title in front of each passage, for the rankers only
+                     (f"{name}, best 20: page title in ranking", m | {"rank_with_title": True}),
+                     (f"{name}, best 20: page title in ranking, caption units, {CAPTION_WORDS[-1]} words before",
+                      m | {"rank_with_title": True, "caption_context_words": CAPTION_WORDS[-1]})]
     return rows
 
 

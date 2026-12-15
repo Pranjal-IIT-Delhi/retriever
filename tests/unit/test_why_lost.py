@@ -168,3 +168,19 @@ def test_split_all_uses_the_caption_setting(settings):
     on = why.split_all([doc], s.model_copy(update={"caption_context_words": 30}))
     assert not any(p.caption_start is not None for p in off)
     assert any(p.caption_start is not None and p.text.startswith("Figure 5:") for p in on)
+
+
+def test_trace_scores_what_the_run_scores_with_the_page_title(settings):
+    why = load()
+    seen = []
+
+    class Recording(Model):
+        def score(self, pairs):
+            seen.extend(t for _, t in pairs)
+            return super().score(pairs)
+
+    asyncio.run(why.trace(FIXTURE, settings.model_copy(update={"rank_with_title": True}), Recording()))
+    assert seen and all(t.startswith("Ministers\n") for t in seen)
+    seen.clear()
+    asyncio.run(why.trace(FIXTURE, settings, Recording()))
+    assert seen and not any(t.startswith("Ministers\n") for t in seen)

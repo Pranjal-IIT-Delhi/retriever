@@ -452,3 +452,61 @@ async def test_a_caption_at_the_end_of_a_long_passage_reaches_the_extractor(sett
     assert hit and hit[0].text.endswith(caption)
     assert len(hit[0].text.split()) == 30 + len(caption.split())  # the caption and 30 words before it
     assert paper.text[hit[0].start : hit[0].start + len(hit[0].text)] == hit[0].text
+
+
+def test_passage_text_puts_the_page_title_first_only_when_asked():
+    from retriever.evidence import passage_text
+
+    p = Passage(url="u", title="Semantic maps of causation", text="| 5 | MDS |", start=0, context="Figures; | No. | Name |")
+    assert passage_text(p) == "Figures; | No. | Name |\n| 5 | MDS |"
+    assert passage_text(p, title=True) == "Semantic maps of causation\nFigures; | No. | Name |\n| 5 | MDS |"
+    untitled = Passage(url="u", text="Figure 5: A MDS solution", start=0)
+    assert passage_text(untitled, title=True) == passage_text(untitled) == "Figure 5: A MDS solution"
+
+
+def test_bm25_finds_a_passage_by_its_page_title_when_asked():
+    """A caption that names its subject only in the page's title (report P1.4)."""
+    caption = Passage(url="https://a.org/p.pdf", title="Semantic maps of causation", start=0,
+                      text="Figure 5: A MDS solution Top: dimensions 1 and 2.")
+    others = [Passage(url=f"https://s{i}.org", title=f"Notes {i}", start=0,
+                      text=f"The caption of Figure 5 in paper {i} on rainfall names its dimensions.") for i in range(6, 12)]
+    query = "semantic maps of causation figure 5 caption"
+    assert bm25_rank(query, [*others, caption], 1)[0].url != caption.url
+    assert bm25_rank(query, [*others, caption], 1, title=True)[0].url == caption.url
+
+
+async def test_rank_with_title_reaches_every_ranker_but_never_the_extractor(settings, monkeypatch):
+    from retriever import evidence
+
+    scored, embedded = [], []
+
+    class Model:
+        def score(self, pairs):
+            scored.extend(pairs)
+            return [float("causation" in text.lower()) for _, text in pairs]
+
+    class Embedder:
+        def encode(self, texts):
+            import numpy as np
+
+            embedded.extend(texts)
+            return np.ones((len(texts), 2), dtype=np.float32)
+
+    monkeypatch.setattr(evidence, "load_cross_encoder", lambda *a: Model())
+    monkeypatch.setattr(evidence, "load_embedder", lambda name: Embedder())
+    settings.rerank, settings.whole_page_words, settings.passage_words = "onnx", 0, 30
+    caption = "Figure 5: A MDS solution Top: dimensions 1 and 2; bottom: dimensions 1 and 3."
+    paper = Document(url="https://a.org/p.pdf", title="Semantic maps of causation",
+                     text=FILLER + "\n\n" + caption + "\n\n" + FILLER)
+    question = "What is the caption of Figure 5 in the semantic maps of causation paper?"
+    settings.rank_with_title = False
+    await select_passages(question, [paper], settings)
+    assert not any("Semantic maps" in t for _, t in scored) and not any("Semantic maps" in t for t in embedded)
+    scored.clear()
+    embedded.clear()
+    settings.rank_with_title = True
+    chosen = await select_passages(question, [paper], settings)
+    assert scored and all(t.startswith("Semantic maps of causation\n") for _, t in scored)
+    assert embedded and all(t.startswith("Semantic maps of causation\n") for t in embedded[:-1])  # the last: the query
+    assert all(not p.text.startswith("Semantic maps") and paper.text[p.start : p.start + len(p.text)] == p.text
+               for p in chosen)  # the extractor reads the page's own text

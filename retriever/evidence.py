@@ -376,9 +376,10 @@ def table_sentence(text: str, start: int, end: int) -> str:
     return f"{'; '.join(context)}. {body}" if context else body
 
 
-def passage_text(p: Passage) -> str:
-    """What the rankers read: the passage with its table or list context in front."""
-    return f"{p.context}\n{p.text}" if p.context else p.text
+def passage_text(p: Passage, title: bool = False) -> str:
+    """What the rankers read: the passage with its table or list context in front, and with
+    `title`, its page's title before that (settings.rank_with_title). Never what the extractor reads."""
+    return "\n".join(x for x in (p.title if title else "", p.context, p.text) if x)
 
 
 def source_label(p: Passage) -> str:
@@ -410,7 +411,7 @@ def bm25_text(text: str) -> str:
     return _ORDINAL_RE.sub(number, text)
 
 
-def bm25_rank(query: str, passages: list[Passage], k: int) -> list[Passage]:
+def bm25_rank(query: str, passages: list[Passage], k: int, title: bool = False) -> list[Passage]:
     if not passages:
         return []
     import bm25s
@@ -422,7 +423,7 @@ def bm25_rank(query: str, passages: list[Passage], k: int) -> list[Passage]:
         return bm25s.tokenize([bm25_text(t) for t in texts], token_pattern=_BM25_TOKEN_PATTERN, stopwords="en",
                               stemmer=stemmer, show_progress=False)
 
-    corpus = tokenize([passage_text(p) for p in passages])
+    corpus = tokenize([passage_text(p, title) for p in passages])
     retriever = bm25s.BM25()
     retriever.index(corpus, show_progress=False)
     query_tokens = tokenize([query])
@@ -440,11 +441,11 @@ def bm25_rank(query: str, passages: list[Passage], k: int) -> list[Passage]:
     return ranked
 
 
-def meaning_rank(query: str, passages: list[Passage], k: int, embedder) -> list[Passage]:
+def meaning_rank(query: str, passages: list[Passage], k: int, embedder, title: bool = False) -> list[Passage]:
     """Passages closest in meaning to the query (cosine of static embeddings), best first."""
     if not passages:
         return []
-    vectors = embedder.encode([passage_text(p) for p in passages])
+    vectors = embedder.encode([passage_text(p, title) for p in passages])
     similarities = vectors @ embedder.encode([query])[0]
     return [passages[int(i)] for i in similarities.argsort()[::-1][:k]]
 
@@ -454,11 +455,11 @@ def hybrid_rank(query: str, passages: list[Passage], settings: Settings) -> list
 
     BM25 alone misses a passage that answers in other words ("span" for "wingspan")."""
     k = settings.bm25_candidates
-    by_words = bm25_rank(query, passages, k)
+    by_words = bm25_rank(query, passages, k, settings.rank_with_title)
     embedder = load_embedder(settings.embedding_model)
     if embedder is None or len(passages) <= 1:
         return by_words
-    by_meaning = meaning_rank(query, passages, k, embedder)
+    by_meaning = meaning_rank(query, passages, k, embedder, settings.rank_with_title)
     copies = {passage_key(p): p for p in by_words}  # carry the BM25 score where there is one
     keys = fuse([passage_key(p) for p in by_words], [passage_key(p) for p in by_meaning])  # up to 2k
     originals = {passage_key(p): p for p in passages}
@@ -501,7 +502,7 @@ async def rerank(query: str, passages: list[Passage], settings: Settings) -> lis
     if score is None:
         return passages
     passages, rest = (passages[: s.rerank_candidates], passages[s.rerank_candidates :]) if s.rerank_candidates else (passages, [])
-    scores = await asyncio.to_thread(score, [(query, passage_text(p)) for p in passages])
+    scores = await asyncio.to_thread(score, [(query, passage_text(p, s.rank_with_title)) for p in passages])
     rescored = []
     for passage, score in zip(passages, scores):
         p = passage.model_copy()

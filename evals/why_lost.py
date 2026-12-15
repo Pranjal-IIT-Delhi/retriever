@@ -114,11 +114,11 @@ def ranked_lists(focus: str, passages: list, settings) -> tuple[list, list, list
     from retriever.semantic import fuse
 
     k = settings.bm25_candidates
-    words = [evidence.passage_key(p) for p in evidence.bm25_rank(focus, passages, k)]
+    words = [evidence.passage_key(p) for p in evidence.bm25_rank(focus, passages, k, settings.rank_with_title)]
     embedder = evidence.load_embedder(settings.embedding_model)
     if embedder is None or len(passages) <= 1:
         return words, [], words
-    meaning = [evidence.passage_key(p) for p in evidence.meaning_rank(focus, passages, k, embedder)]
+    meaning = [evidence.passage_key(p) for p in evidence.meaning_rank(focus, passages, k, embedder, settings.rank_with_title)]
     return words, meaning, fuse(words, meaning)
 
 
@@ -154,7 +154,7 @@ async def trace(fixture: dict, settings, model, which: str = "both") -> dict:
     focus, model_query, _hits, docs = await read_pages(fixture, queries_for(fixture, which), settings)
     passages = split_all(docs, settings)
     words, meaning, fused = await asyncio.to_thread(ranked_lists, focus, passages, settings)
-    scores = await asyncio.to_thread(model.score, [(model_query, passage_text(p)) for p in passages])
+    scores = await asyncio.to_thread(model.score, [(model_query, passage_text(p, settings.rank_with_title)) for p in passages])
     by_score = sorted(range(len(passages)), key=lambda i: -scores[i])
     order_all = [passage_key(passages[i]) for i in by_score]
     order_candidates = [key for key in order_all if key in set(fused)]
@@ -171,7 +171,7 @@ async def trace(fixture: dict, settings, model, which: str = "both") -> dict:
             "page": p.url, "caption": p.caption_start is not None, "words": len(p.text.split()),
             "bm25": rank(key, words), "meaning": rank(key, meaning), "fused": rank(key, fused),
             "cross_encoder_in_candidates": rank(key, order_candidates), "cross_encoder_in_all": rank(key, order_all),
-            "tokens": pair_tokens(model.tokenizer, model_query, passage_text(p), MAX_TOKENS, expected, aliases),
+            "tokens": pair_tokens(model.tokenizer, model_query, passage_text(p, settings.rank_with_title), MAX_TOKENS, expected, aliases),
             "text": _short(p.text, 200),
         })
     return {"id": fixture["id"], "passages": len(passages), "bm25_list": len(words), "meaning_list": len(meaning),

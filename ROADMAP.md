@@ -486,6 +486,45 @@ fetch, passage selection or extraction.
        judged. No cleaning fix: the causes are a body choice inside trafilatura (168), an infobox and
        a navbox deleted as page furniture (2343, 980) and a false match in the audit (72). None
        costs an answer today.
+   - P1.4, the page title in front of each passage for ranking only (setting `rank_with_title`,
+     built off). BM25, meaning and the cross-encoder read `title`, then the table or list context,
+     then the passage; the extractor gets the passage as before. Plan, written before any number:
+     two setups, each judged by the accept rule above, on simpleqa-cloud and web30-cloud at
+     standard and quick depth: (A) `rank_with_title` on, caption units off; (B) `rank_with_title`
+     on, caption units at 30 words (the report's case for 1715: the caption unit gains the paper's
+     title). If both pass, the one that recovers 1715; if that does not decide, A (one change
+     fewer). If neither passes, the setting stays off. No other setup is tried, and nothing is
+     tuned after the numbers.
+
+     Result (`rerank_bench`, best 20, same run; query set "both"):
+
+     | Fixtures | Depth | Setup | both | words a choice | s a choice | lost (both) |
+     |---|---|---|---|---|---|---|
+     | simpleqa-cloud | standard | baseline | 19 of 20 | 1,146 | 1.07 | 1715 |
+     | simpleqa-cloud | standard | A: title | 19 of 20 | 1,132 | 1.11 | 1715 |
+     | simpleqa-cloud | standard | B: title, caption units 30 | 19 of 20 | 1,129 | 1.09 | 1715 |
+     | simpleqa-cloud | quick | baseline | 18 of 20 | 778 | 1.00 | 1715, 2876 |
+     | simpleqa-cloud | quick | A: title | **17 of 20** | 773 | 1.02 | 1715, 2876, **2904** |
+     | simpleqa-cloud | quick | B: title, caption units 30 | **17 of 20** | 773 | 1.01 | 1715, 2876, **2904** |
+     | web30-cloud | standard | baseline | 28 of 28 | 1,118 | 0.97 | - |
+     | web30-cloud | standard | A: title | 28 of 28 | 1,123 | 1.04 | - |
+     | web30-cloud | standard | B: title, caption units 30 | 28 of 28 | 1,122 | 1.00 | - |
+     | web30-cloud | quick | baseline | 28 of 28 | 848 | 0.90 | - |
+     | web30-cloud | quick | A: title | 28 of 28 | 858 | 0.89 | - |
+     | web30-cloud | quick | B: title, caption units 30 | 28 of 28 | 858 | 0.90 | - |
+
+     Both setups fail the rule: each loses 2904 at quick depth, a question the baseline keeps,
+     and neither recovers 1715. So `rank_with_title` stays off (default false); the setting and
+     its two `rerank_bench` rows stay, to check on other fixtures. Why (`why_lost.py --trace`):
+     - 1715: the title makes the caption rank worse at every step (caption units at 30,
+       standard: BM25 22 to 26, fused 30 to 32, cross-encoder 33rd to 37th of 40 candidates).
+       The passages it competes with are mostly the same paper's, and they gain the same words.
+       The 131-word passage (caption units off) moves up in BM25 (15 to 13) and fusion (28 to
+       24 of 39) but still misses the cut, and the cross-encoder ranks it 33rd of 39.
+     - 2904 at quick depth: with the title, the answer passage drops out of the meaning top 30
+       (28th to outside), so it leaves the block both rankers list and falls from 14th to 22nd
+       after fusion, past the cut of 20, although the cross-encoder ranks it 4th of 39. The cut
+       of Q1.1 again, not the cross-encoder.
 
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
