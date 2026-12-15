@@ -275,6 +275,23 @@ fetch, passage selection or extraction.
      representative): `capture` new fixtures, then `recall` against today's 19/20 and 28/28, and
      `audit` for the walls, copies and cleaning losses left.
 
+     Measured 2026-12-15 on the saved fixtures (2-core PC, query set "both"): `audit` found 14 bot
+     walls and 22 slots spent on copies in 13 of 20 SimpleQA questions, and 14 walls and 15 copy
+     slots in 12 of 28 web30 questions. With the refill, search order alone ("today") read the
+     answer's page on 20 of 20 SimpleQA questions at standard depth (19 before). web30 kept 28 of
+     28. Worse: with jina-turbo, answers reaching the extractor fell from 19 to 18 at standard
+     depth (2904 lost) and from 18 to 18 with 1715 now lost at pages at quick depth. Cause: the cut
+     passed to `pick_pages` became `page_candidates` (15, 10 at quick), and it skipped the
+     reranker whenever a search had that many results or fewer: 15 of 20 SimpleQA and 17 of 28
+     web30 questions at standard depth, so pages were read in search order (1715's PDF was 8th of
+     9). Fixed: the reranker orders the results whenever there are two or more. Not yet
+     re-measured. `rerank_candidates` 20 kept the same answers as all candidates at both depths in
+     2.2 s a choice instead of 4.5 s, so it is now the default, to be confirmed in the same rerun
+     (back to 0 if 20 loses an answer that all candidates keep). Not changed: on 2904,
+     `max_passages_per_source` (3) passed over the answer at passage rank 8 because Wikipedia
+     already held ranks 4, 6 and 7; raising it is a trade against other sites and waits for its
+     own measurement.
+
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
    - splitting figure and table captions into their own passages: web PDFs are already read

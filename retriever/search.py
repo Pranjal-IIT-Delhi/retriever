@@ -107,7 +107,7 @@ async def pick_pages(
     if s.page_rerank == "off":
         return merge_results(result_lists, s, limit)
     hits = merge_results(result_lists, s, max(limit, s.page_rerank_candidates))
-    if len(hits) <= limit:
+    if len(hits) <= 1:  # fewer results than `limit` still need ordering: pages are read best first
         return hits
     model = await asyncio.to_thread(load_cross_encoder, s.rerank_onnx_model, s.rerank_onnx_file, s.rerank_onnx_tokenizer)
     if model is None:

@@ -552,7 +552,8 @@ def test_a_terminal_shows_the_cards_while_reading_and_one_line_after():
     from retriever.cli import Progress
 
     out = io.StringIO()
-    progress = Progress(Console(file=out, force_terminal=True, width=150))
+    # legacy_windows off: on Windows, rich's default draws a Live into a StringIO only when it stops
+    progress = Progress(Console(file=out, force_terminal=True, legacy_windows=False, width=150))
     progress.on_event("pages", grid_event(["read", "blocked", "downloading", "waiting", "fallback", "waiting"]))
     assert progress.live is not None
     shown = out.getvalue()

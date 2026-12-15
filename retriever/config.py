@@ -328,7 +328,7 @@ class Settings(BaseSettings):
         default="", description="Where its tokenizer.json is; empty: the same repository or folder as the model"
     )
     rerank_candidates: int = Field(
-        default=0, ge=0, le=500,
+        default=20, ge=0, le=500,
         description="How many of the BM25 and meaning candidates (up to 2 x bm25_candidates) the cross-encoder "
         "scores, best first; 0: all. Fewer is faster (the time grows with the count) but can drop an answer "
         "that BM25 and meaning ranked low",

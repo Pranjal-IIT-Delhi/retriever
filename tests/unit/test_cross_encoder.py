@@ -145,13 +145,13 @@ async def test_fused_page_order_keeps_the_top_search_result_and_moves_the_answer
     assert [h.title for h in chosen] == ["Page 1", "Page 2", "Page 3", "Page 8", "Page 4"]
 
 
-async def test_page_rerank_scores_only_the_candidates_and_skips_when_few(settings, keyword_model):
+async def test_page_rerank_scores_only_the_candidates_and_skips_a_single_result(settings, keyword_model):
     settings.pages_per_subquestion, settings.page_rerank, settings.page_rerank_candidates = 3, "onnx", 5
     await search.pick_pages("q", [hits(10, answer_at=8)], settings)
     assert len(keyword_model.pairs) == 5  # the answer at rank 8 is outside the candidates
     keyword_model.pairs.clear()
-    assert len(await search.pick_pages("q", [hits(3)], settings)) == 3
-    assert keyword_model.pairs == []
+    assert len(await search.pick_pages("q", [hits(1)], settings)) == 1
+    assert keyword_model.pairs == []  # nothing to order
 
 
 async def test_page_rerank_without_a_model_keeps_the_search_order(settings, monkeypatch):
@@ -230,3 +230,13 @@ async def test_rerank_candidates_scores_only_the_best_and_keeps_the_rest_after(s
     passages = [Passage(url=f"u{i}", text=t, start=0) for i, t in enumerate(["rain", "the khokhar", "khokhar khokhar", "khokhar khokhar khokhar"])]
     ranked = await evidence.rerank("who", passages, s)
     assert [p.url for p in ranked] == ["u1", "u0", "u2", "u3"]  # only the first two were scored
+
+
+async def test_page_rerank_orders_the_results_even_when_all_of_them_are_tried(settings, keyword_model):
+    """2026-12-15 fixtures: with page_candidates (15) passed as the cut, a search with 15 results or
+    fewer skipped the reranker (15 of 20 SimpleQA, 17 of 28 web30 questions at standard depth), so
+    pages were read in search order: 1715 lost its PDF at rank 8 of 9 at quick depth."""
+    settings.page_rerank, settings.page_rerank_candidates = "onnx", 20
+    chosen = await search.pick_pages("who", [hits(9, answer_at=8)], settings, limit=10)
+    assert len(chosen) == 9 and chosen[0].title == "Page 8"
+    assert len(keyword_model.pairs) == 9
