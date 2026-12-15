@@ -48,7 +48,8 @@ def settings() -> Settings:
         support_check="off",
         answer_check="off",
         embedding_model="",  # unit tests stay offline; tests/unit/test_semantic.py covers it
-        rerank="off",
+        rerank="off",  # unit tests stay offline; tests/unit/test_cross_encoder.py covers the reranker
+        page_rerank="off",
         reader_fallback="none",
         search_providers=["ddgs"],
         search_fallback=[],  # unit tests stay offline; tests/unit/test_search.py covers the fallback

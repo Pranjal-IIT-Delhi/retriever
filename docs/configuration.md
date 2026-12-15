@@ -110,8 +110,14 @@ Free search (`ddgs`) and Wikipedia's own search (`wikipedia`) need no key and ar
 | `passage_words` | 120 | Words per passage |
 | `bm25_candidates` | 30 | Passages kept by keyword ranking, and as many by meaning, fused before reranking |
 | `max_passages_per_source` | 3 | So one site cannot fill the evidence |
-| `rerank` | `auto` | Use the cross-encoder if the `rerank` extra is installed; `off` to disable |
+| `rerank` | `onnx` | Re-score passage candidates with a cross-encoder. `onnx`: with `rerank_onnx_model` on onnxruntime, no PyTorch; `auto`: with sentence-transformers (`rerank_model`) when the `rerank` extra is installed, else not at all; `off` to disable |
 | `rerank_model` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | |
+| `rerank_onnx_model` | `cross-encoder/ms-marco-MiniLM-L6-v2` | The ONNX cross-encoder for `rerank=onnx` and `page_rerank`: a Hugging Face repository (`owner/name`, or `owner/name@commit` to pin it), a local folder or file |
+| `rerank_onnx_file` | `onnx/model_quint8_avx2.onnx` | The ONNX file in that repository or folder (int8, 23 MB; `onnx/model.onnx` is the 91 MB fp32 export) |
+| `rerank_onnx_tokenizer` | empty | Where its `tokenizer.json` is; empty: beside the model |
+| `table_headers` | `true` | A passage that starts inside a table or list carries the heading above it and the table's header row, for ranking and in the extractor's view (never as quotable text) |
+| `page_rerank` | `onnx` | Order the merged search results by the ONNX cross-encoder before taking `pages_per_subquestion` of them. `onnx`: the model's order; `fuse`: the model's order fused with the search order |
+| `page_rerank_candidates` | 20 | How many merged search results the page reranker scores |
 | `extraction_citations` | `quote` | `quote`: the model copies the exact words, and code finds them on the page. `sentence`: the model cites numbered sentences and code builds the quote, which spends fewer output tokens; pair it with a support check, since the copying step no longer forces the model to read closely |
 | `quote_match_threshold` | 90 | How closely a quote must match the page (50-100) |
 | `min_quote_words` | 4 | Shorter quotes are rejected |

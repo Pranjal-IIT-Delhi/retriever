@@ -70,3 +70,59 @@ def test_recall_can_replay_only_some_providers_results(settings):
     with_ddgs = asyncio.run(module.measure([fixture], settings))
     without = asyncio.run(module.measure([fixture], settings, ["exa", "tavily", "wikipedia"]))
     assert with_ddgs["question"]["pages"] == 1 and without["question"]["pages"] == 0
+
+
+def test_an_initial_does_not_end_a_sentence():
+    """2026-12-14: simpleqa-295 counted as lost because "Robert H. Dicke" was split at "H."."""
+    df = load()
+    text = "The idea came later. Robert H. Dicke compared it with the data. J. R. R. Tolkien wrote it."
+    assert df.answer_sentences(text, ["Robert H. Dicke"]) == ["Robert H. Dicke compared it with the data."]
+    assert len(df._SENTENCE_BREAK.split(text)) == 3
+
+
+def test_recall_lists_the_questions_lost_at_the_passages(settings):
+    import asyncio
+
+    lost = {}
+    asyncio.run(load().measure([FIXTURE], settings, lost=lost))
+    assert lost == {"logged": ["q1 (pages)"]}  # the planner's query found no page; the others kept it
+
+
+def test_rerank_bench_rows_and_model_names():
+    sys.path.insert(0, str(EVALS))
+    spec = importlib.util.spec_from_file_location("rerank_bench", EVALS / "rerank_bench.py")
+    bench = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bench)
+    assert bench.parse_model("minilm-l6-int8")[2] == "onnx/model_quint8_avx2.onnx"
+    assert bench.parse_model("mine=me/reranker:onnx/model.onnx") == ("mine", "me/reranker", "onnx/model.onnx")
+    rows = bench.configs([bench.parse_model("minilm-l6")])
+    assert [label for label, _ in rows][:3] == ["today", "headers", "minilm-l6: passages"]
+    assert rows[0][1] == {"rerank": "off", "page_rerank": "off", "table_headers": False}
+    assert rows[-1][1]["page_rerank"] == "fuse" and rows[-1][1]["rerank_onnx_model"] == "cross-encoder/ms-marco-MiniLM-L6-v2"
+
+
+def test_rerank_bench_runs_offline_with_a_stand_in_model(settings, monkeypatch):
+    import asyncio
+
+    from retriever import evidence, search
+
+    class Model:
+        def score(self, pairs):
+            return [float("1983" in text) for _, text in pairs]
+
+    monkeypatch.setattr(search, "load_cross_encoder", lambda *a: Model())
+    monkeypatch.setattr(evidence, "load_cross_encoder", lambda *a: Model())
+    sys.path.insert(0, str(EVALS))
+    spec = importlib.util.spec_from_file_location("rerank_bench", EVALS / "rerank_bench.py")
+    bench = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bench)
+    monkeypatch.setattr(bench, "warm_up", lambda s: (23.2, 0.1))
+    results = asyncio.run(bench.bench([FIXTURE], settings, bench.configs([("fake", "me/fake", "m.onnx")])))
+    assert len(results) == 5 and all(r["counts"]["both"]["passages"] == 1 for r in results)
+    assert "| fake: passages + pages | 0 / 0 of 1 | 1 / 1 of 1 |" in bench.table(results)
+    for r in results:
+        r["seconds_per_question"] = 0.5
+    results[2]["seconds_per_question"] = 0.1
+    assert bench.best(results).startswith("best: fake: passages (1 of 1")  # all equal: the fastest
+    results[2]["seconds_per_question"] = 9.0
+    assert not bench.best(results).startswith("best: fake: passages (")  # too slow to qualify

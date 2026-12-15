@@ -42,7 +42,7 @@ from .evidence import select_passages
 from .executor import Tools, _register, ledger_line, run_questions
 from .models import Document, Finding, ModelReply, Plan, PlannedQuestion, VerifiedClaim
 from .reader import Reader, load_reader, sentence_around
-from .search import merge_results
+from .search import choose_pages
 from .verify import _verified
 
 logger = logging.getLogger("retriever.framework")
@@ -137,10 +137,9 @@ def slots_for(frame: QuestionFrame) -> list[Slot] | None:
     return None
 
 
-async def _read(ctx: RunContext, tools: Tools, queries: list[str]) -> dict[str, Document]:
-    s = ctx.settings
+async def _read(ctx: RunContext, tools: Tools, question: str, queries: list[str]) -> dict[str, Document]:
     hit_lists = await asyncio.gather(*(tools.search(ctx, q) for q in queries))
-    hits = merge_results(list(hit_lists), s, limit=s.pages_per_subquestion)
+    hits = await choose_pages(ctx, _join(question, *queries), list(hit_lists))
     docs = await asyncio.gather(*(tools.fetch(ctx, h.url, h.title) for h in hits))
     return {d.url: d for d in docs if d is not None}
 
@@ -156,7 +155,7 @@ async def fill_by_reader(ctx: RunContext, reader: Reader, slot: Slot, tools: Too
             continue
         slot.tried += [q for q in queries if q not in slot.tried]
         ctx.checklist.update(slot.id, state="searching", searches=list(slot.tried))
-        docs = await _read(ctx, source, queries)
+        docs = await _read(ctx, source, slot.question, queries)
         if docs:
             ctx.checklist.update(slot.id, state="reading")
         passages = await select_passages(_join(slot.question, *queries), list(docs.values()), s)

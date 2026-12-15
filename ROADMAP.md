@@ -166,12 +166,65 @@ fetch, passage selection or extraction.
      now also runs when every web search came back empty or failed, since Wikipedia alone nearly
      always returns something. `recall --providers` replays any subset of saved results);
    - read further when the first pages lack the answer;
-   - passage ranking by a reranker;
+   - pages and passages picked by a small cross-encoder run as ONNX, no PyTorch (built and made the
+     default 2026-12-14; still to be measured on the saved fixtures, below). `evals/why_lost.py` on the timed SimpleQA fixtures (standard
+     depth, both query sets) found 3 of 20 answers that missed the extractor: 1715's PDF was the
+     8th merged search result, past the 5 pages read; 2876's passage ranked 17 of 45 candidates;
+     2904's table row ranked 14 of 41, because a passage cut from the middle of a table has no
+     header row. Now `page_rerank` (`onnx` or `fuse`) scores title, address and snippet of the
+     first `page_rerank_candidates` merged results before the cut; `rerank=onnx` scores the
+     passage candidates with the same model on onnxruntime (the `rerank` extra pulls PyTorch,
+     several GB); `table_headers` (on) gives a passage that starts inside a table or list its
+     heading and header row, for ranking and in the extractor's label, never as quotable text.
+     `evals/rerank_bench.py` compares models on the fixtures (recall at each depth, seconds per
+     question, file size); the default model is chosen and pinned from its numbers. Candidates,
+     Apache-2.0 unless noted (size of the ONNX file; BEIR NDCG@10 over 17 sets as published on
+     Jina's model card, so a vendor's numbers):
+
+     | Model | Parameters | ONNX file | BEIR |
+     |---|---|---|---|
+     | ms-marco-MiniLM-L6-v2 | 22.7M | 91 MB, 23 MB int8 | 48.6 |
+     | ms-marco-MiniLM-L12-v2 | 33.4M | 134 MB, 34 MB int8 | |
+     | ms-marco-TinyBERT-L2-v2 | 4.4M | 18 MB, 4.5 MB int8 | |
+     | jina-reranker-v1-tiny-en | 33.0M | 132 MB, 33 MB int8 | 48.5 |
+     | jina-reranker-v1-turbo-en | 37.8M | 151 MB, 38 MB int8 | 49.6 |
+     | mxbai-rerank-xsmall-v1 | 70.8M | 284 MB, 87 MB int8 | 48.8 |
+     | mxbai-rerank-base-v1 | 184M | 738 MB, 244 MB int8 | 49.2 |
+     | gte-reranker-modernbert-base | 150M | 599 MB, 151 MB int8 | |
+     | bge-reranker-base (MIT) | 278M | 1.1 GB only | 47.9 |
+
+     bge-reranker-v2-m3 (568M) has no ONNX export in its repository. gte-reranker-modernbert-base
+     publishes BEIR 56.7 over 15 sets, on its own first stage, so not comparable with the column above.
+
+     Speed, measured 2026-12-14 on 4 CPU cores (Xeon 2.3 GHz) with onnxruntime: each model's shape
+     (layers, width, vocabulary) built with random weights, so the file sizes match the real exports
+     and the timing is real but says nothing of accuracy. 60 passages of 224 tokens, the most one
+     sub-question reranks:
+
+     | Shape | fp32 | int8 |
+     |---|---|---|
+     | MiniLM-L6 | 0.89 s | 0.80 s |
+     | jina-tiny | 0.83 s | 0.74 s |
+     | jina-turbo | 1.15 s | 1.32 s |
+     | mxbai-xsmall | 2.03 s | 1.83 s |
+     | MiniLM-L12 | 2.21 s | 1.97 s |
+     | gte-modernbert | 8.65 s | 6.24 s |
+
+     Chosen: MiniLM-L6 as int8 (23 MB), for pages (the first 20 merged results, by title, address
+     and snippet, before the cut to 3, 5 or 8 pages) and passages. It is trained on web search
+     queries against web passages, the case here, and is the most used of these models. jina-turbo
+     publishes one BEIR point more for 50% more time; gte-modernbert costs 6 to 9 s a sub-question,
+     several times the whole passage step today, against rule 8. The accuracy of each model on our
+     questions was not measured: the saved fixtures and the models were not reachable from the
+     machine that built this. To measure, on the fixtures:
+     `uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed evals/fixtures/web30`.
+     It reports, at each depth, today's order, table headers alone, and each model for passages,
+     pages and passages, and pages fused with the search order. The model stays unless another
+     keeps more answers at both depths for under 2 s a question; `page_rerank=fuse` or `off`
+     replaces the model's page order if the model loses a page that the search order kept;
    - pages that need JavaScript.
 
    Not done yet, each with its reason (2026-12-14):
-   - a reranker: already there (`rerank`, a cross-encoder, needs `sentence-transformers`); whether
-     to turn it on waits for the fixtures, which show if 2904's row 13 was on the page read;
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
    - splitting figure and table captions into their own passages: web PDFs are already read
      (pypdfium2), and 1715 was lost at search, before any page;

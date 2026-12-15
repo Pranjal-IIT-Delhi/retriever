@@ -87,3 +87,45 @@ async def test_select_passages_assigns_ids(settings):
     selected = await select_passages("cat sleep hours", docs, settings)
     assert [p.id for p in selected] == [f"P{i}" for i in range(1, len(selected) + 1)]
     assert len(selected) <= settings.passages_per_subquestion
+
+
+TABLE_PAGE = (
+    "List of Chief Ministers\n"
+    "The chief ministers of the province since it was formed, with the dates of their terms in office.\n"
+    "| No. | Name | Took office |\n"
+    "|---|---|---|\n"
+    + "".join(f"| {i} | Minister number {i} of the province | 19{60 + i} |\n" for i in range(1, 15))
+    + "After the table, a paragraph about the elections that followed in the province.\n"
+)
+
+
+def test_a_passage_starting_inside_a_table_carries_the_heading_and_header_row():
+    doc = Document(url="https://w.org/cm", title="CM", text=TABLE_PAGE)
+    passages = split_passages(doc, target_words=30)
+    first, inside = passages[0], [p for p in passages if p.text.startswith("| ") and p is not passages[0]]
+    assert first.context == ""  # it starts above the table and shows the header itself
+    assert inside, "the table should be split over several passages"
+    for p in inside:
+        assert p.context == "List of Chief Ministers; | No. | Name | Took office |"
+        assert doc.text[p.start : p.start + len(p.text)] == p.text  # the quotable text is unchanged
+    assert not any(p.context for p in split_passages(doc, target_words=30, headers=False))
+
+
+def test_list_items_carry_the_heading_but_paragraphs_carry_nothing():
+    text = "Winners\n" + "".join(f"- Winner {i} of the yearly prize for kites and gliders\n" for i in range(12))
+    passages = split_passages(Document(url="u", text=text), target_words=20)
+    assert passages[0].context == "" and all(p.context == "Winners" for p in passages[1:])
+    assert all(p.context == "" for p in split_passages(Document(url="u", text="\n".join(PARAS * 3)), 30))
+
+
+def test_bm25_reads_the_table_header():
+    rows = [Passage(url="u", text=f"| {i} | Someone {i} | 19{70 + i} |", start=i * 40,
+                    context="| No. | Chief minister | Took office |" if i == 13 else "") for i in range(10, 16)]
+    assert bm25_rank("chief minister", rows, k=1)[0].text.startswith("| 13 |")
+
+
+def test_the_extractor_label_shows_the_context():
+    from retriever.evidence import source_label
+
+    assert source_label(Passage(url="u", title="CM", text="t", start=0)) == "(from CM)"
+    assert source_label(Passage(url="u", title="CM", text="t", start=0, context="H; | a | b |")) == "(from CM; H; | a | b |)"

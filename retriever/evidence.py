@@ -3,7 +3,8 @@
 1. Split every page into passages of roughly `PASSAGE_WORDS` words, along line and
    sentence boundaries. Each passage remembers where it sits in its page.
 2. Rank all passages with BM25 (keyword relevance) and keep the best `BM25_CANDIDATES`.
-3. If sentence-transformers is installed, re-score those with a cross-encoder reranker.
+3. Re-score those with a cross-encoder reranker: an ONNX model (rerank=onnx,
+   retriever/cross_encoder.py) or sentence-transformers when that extra is installed.
 4. Keep the top `PASSAGES_PER_SUBQUESTION`, at most `MAX_PASSAGES_PER_SOURCE` from one page,
    skipping near-duplicates.
 
@@ -22,6 +23,7 @@ from functools import lru_cache
 from rapidfuzz import fuzz
 
 from .config import Settings
+from .cross_encoder import load_cross_encoder
 from .models import Document, Passage
 from .semantic import fuse, load_embedder
 
@@ -74,9 +76,12 @@ def _segments(text: str, max_words: int) -> list[tuple[int, int]]:
 MIN_PASSAGE_WORDS = 8
 
 
-def split_passages(doc: Document, target_words: int) -> list[Passage]:
+def split_passages(doc: Document, target_words: int, headers: bool = True) -> list[Passage]:
     """Passages of about `target_words`. No text is dropped: a short piece (a heading, a one-line
-    fact such as "Total: 184,000 euros.") joins the next passage, or the previous one at the end."""
+    fact such as "Total: 184,000 euros.") joins the next passage, or the previous one at the end.
+    With `headers`, a passage that starts inside a table or list carries its heading and header row
+    as `context` (a table row alone, "| 13 | Mohammad Nawaz Khokhar | 1993 |", says nothing of what
+    the numbers are)."""
     passages: list[Passage] = []
     group: list[tuple[int, int]] = []
     words = 0
@@ -103,7 +108,65 @@ def split_passages(doc: Document, target_words: int) -> list[Passage]:
         passages[-1] = passage(passages[-1].start, group[-1][1])
         group = []
     flush()
+    if headers:
+        for p in passages:
+            p.context = block_context(doc.text, p.start)
     return passages
+
+
+_LIST_MARKERS = ("- ", "* ", "• ")
+MAX_HEADING_WORDS = 12
+
+
+def _line_kind(line: str) -> str:
+    line = line.lstrip()
+    if line.startswith("|"):
+        return "table"
+    return "list" if line.startswith(_LIST_MARKERS) else ""
+
+
+def _is_separator(line: str) -> bool:
+    return bool(line.strip()) and not line.strip().strip("|-: ")
+
+
+def block_context(text: str, start: int) -> str:
+    """The heading above, and for a table the header row of, the table or list that the text at
+    `start` sits inside; "" when it is not inside one or starts at the block's first line (so the
+    passage already shows the header). Structure only: trafilatura writes tables as "| a | b |" rows
+    with a "|---|" row under the header, and list items as "- item"."""
+    lines: list[tuple[int, str]] = []
+    offset = 0
+    for line in text.split("\n"):
+        lines.append((offset, line))
+        offset += len(line) + 1
+    at = max(i for i, (o, _) in enumerate(lines) if o <= start)
+    kind = _line_kind(lines[at][1])
+    if not kind:
+        return ""
+    first = at
+    while first > 0 and _line_kind(lines[first - 1][1]) == kind:
+        first -= 1
+    if first == at:
+        return ""
+    parts = []
+    before = [line.strip() for _, line in lines[max(0, first - 3) : first] if line.strip()]
+    heading = next((b for b in reversed(before)
+                    if len(b.split()) <= MAX_HEADING_WORDS and not b.endswith((".", ":", ";", ","))), "")
+    if heading:
+        parts.append(heading)
+    if kind == "table" and first + 1 < len(lines) and _is_separator(lines[first + 1][1]) and first + 1 < at:
+        parts.append(lines[first][1].strip())
+    return "; ".join(parts)
+
+
+def passage_text(p: Passage) -> str:
+    """What the rankers read: the passage with its table or list context in front."""
+    return f"{p.context}\n{p.text}" if p.context else p.text
+
+
+def source_label(p: Passage) -> str:
+    """How a passage is introduced to the extractor: its page, and its table or list context."""
+    return f"(from {p.title or p.url}; {p.context})" if p.context else f"(from {p.title or p.url})"
 
 
 def _lstrip_len(s: str) -> int:
@@ -117,7 +180,7 @@ def bm25_rank(query: str, passages: list[Passage], k: int) -> list[Passage]:
 
     logging.getLogger("bm25s").setLevel(logging.WARNING)  # bm25s sets its own logger to DEBUG on import
     stemmer = _stemmer()
-    corpus = bm25s.tokenize([p.text for p in passages], stopwords="en", stemmer=stemmer, show_progress=False)
+    corpus = bm25s.tokenize([passage_text(p) for p in passages], stopwords="en", stemmer=stemmer, show_progress=False)
     retriever = bm25s.BM25()
     retriever.index(corpus, show_progress=False)
     query_tokens = bm25s.tokenize([query], stopwords="en", stemmer=stemmer, show_progress=False)
@@ -139,7 +202,7 @@ def meaning_rank(query: str, passages: list[Passage], k: int, embedder) -> list[
     """Passages closest in meaning to the query (cosine of static embeddings), best first."""
     if not passages:
         return []
-    vectors = embedder.encode([p.text for p in passages])
+    vectors = embedder.encode([passage_text(p) for p in passages])
     similarities = vectors @ embedder.encode([query])[0]
     return [passages[int(i)] for i in similarities.argsort()[::-1][:k]]
 
@@ -184,12 +247,18 @@ def _cross_encoder(model_name: str):
 
 
 async def rerank(query: str, passages: list[Passage], settings: Settings) -> list[Passage]:
-    if settings.rerank == "off" or len(passages) < 2:
+    s = settings
+    if s.rerank == "off" or len(passages) < 2:
         return passages
-    model = await asyncio.to_thread(_cross_encoder, settings.rerank_model)
-    if model is None:
+    if s.rerank == "onnx":
+        model = await asyncio.to_thread(load_cross_encoder, s.rerank_onnx_model, s.rerank_onnx_file, s.rerank_onnx_tokenizer)
+        score = model.score if model is not None else None
+    else:
+        model = await asyncio.to_thread(_cross_encoder, s.rerank_model)
+        score = model.predict if model is not None else None
+    if score is None:
         return passages
-    scores = await asyncio.to_thread(model.predict, [(query, p.text) for p in passages])
+    scores = await asyncio.to_thread(score, [(query, passage_text(p)) for p in passages])
     rescored = []
     for passage, score in zip(passages, scores):
         p = passage.model_copy()
@@ -217,7 +286,7 @@ async def select_passages(
     query: str, docs: list[Document], settings: Settings, exclude: set[tuple[str, int]] | None = None
 ) -> list[Passage]:
     """The best passages for `query`. Passages whose key is in `exclude` are left out."""
-    passages = [p for doc in docs for p in split_passages(doc, settings.passage_words)]
+    passages = [p for doc in docs for p in split_passages(doc, settings.passage_words, settings.table_headers)]
     if exclude:
         passages = [p for p in passages if passage_key(p) not in exclude]
     candidates = await asyncio.to_thread(hybrid_rank, query, passages, settings)

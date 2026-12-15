@@ -19,7 +19,7 @@ from typing import Protocol
 from rapidfuzz import fuzz
 
 from .context import BudgetExceeded, RunContext
-from .evidence import numbered_sentences, passage_key, select_passages
+from .evidence import numbered_sentences, passage_key, select_passages, source_label
 from .models import (
     ClaimExtraction,
     Document,
@@ -33,7 +33,7 @@ from .models import (
 )
 from .planner import dependency_levels
 from .prompts import EXTRACT_SENTENCES_SYSTEM, EXTRACT_SYSTEM, EXTRACT_USER, QUERY_REWRITE_SYSTEM
-from .search import merge_results, query_key
+from .search import choose_pages, query_key
 from .verify import check_quotes, check_support, claims_from_sentences
 
 logger = logging.getLogger("retriever.executor")
@@ -200,7 +200,8 @@ async def _read_and_extract(
     """Search, read, select passages, extract and verify claims; records the outcome in `finding`."""
     s = ctx.settings
     hit_lists = await asyncio.gather(*(tools.search(ctx, q) for q in queries))
-    hits = merge_results(list(hit_lists), s, limit=s.pages_per_subquestion)
+    focus = " ".join([sq.question, *queries])
+    hits = await choose_pages(ctx, focus, list(hit_lists))
     if not hits:
         finding.status, finding.note = "no_pages", f"no matching {what}" if what == "files" else "search returned nothing"
         return []
@@ -215,7 +216,6 @@ async def _read_and_extract(
         finding.status, finding.note = "no_pages", f"no {what[:-1]} could be read"
         return []
 
-    focus = " ".join([sq.question, *queries])
     exclude = read_for_similar_question(ctx, sq.question) if follow_up else None
     with ctx.timed("passages", pages=len(docs)) as t:
         passages = await select_passages(focus, list(docs.values()), s, exclude=exclude)
@@ -246,9 +246,9 @@ async def _extract(
     Returns (kept, number extracted, what the passages did not answer)."""
     by_sentence = ctx.settings.extraction_citations == "sentence"
     if by_sentence:
-        passages_text = "\n\n".join(f"[{p.id}] (from {p.title or p.url})\n{numbered_sentences(p)}" for p in passages)
+        passages_text = "\n\n".join(f"[{p.id}] {source_label(p)}\n{numbered_sentences(p)}" for p in passages)
     else:
-        passages_text = "\n\n".join(f"[{p.id}] (from {p.title or p.url})\n{p.text}" for p in passages)
+        passages_text = "\n\n".join(f"[{p.id}] {source_label(p)}\n{p.text}" for p in passages)
     extraction = await llm.structured(
         ctx,
         system=(EXTRACT_SENTENCES_SYSTEM if by_sentence else EXTRACT_SYSTEM).format(max_claims=MAX_CLAIMS_PER_SUBQUESTION),

@@ -1,0 +1,115 @@
+"""A small cross-encoder reranker run as ONNX: onnxruntime and `tokenizers`, no PyTorch.
+
+A cross-encoder reads a query and a text together and scores how well the text answers the query.
+It is slower than BM25 or embeddings (it reads every pair) but much better at ordering a short list,
+so it runs only on candidates already picked: the merged search results before the page cut, and
+the BM25 and meaning candidates before the passage cut (retriever/evidence.py).
+
+    model = load_cross_encoder("cross-encoder/ms-marco-MiniLM-L6-v2", "onnx/model.onnx", "")
+    model.score([("Who was the 13th chief minister?", "| 13 | Mohammad Nawaz Khokhar | 1993 |")])
+
+Any Hugging Face cross-encoder with an ONNX export and a tokenizer.json works: the session is fed
+only the inputs it declares, and a one-logit head (MS MARCO MiniLM, mxbai, jina) is used as is while
+a two-logit head gives the probability of the second class. Scores order a list; they are not
+comparable across models. evals/rerank_bench.py compares models on the saved discovery fixtures.
+"""
+
+from __future__ import annotations
+
+import logging
+import threading
+from functools import cache
+from pathlib import Path
+
+import numpy as np
+
+from .hhem import _resolve
+
+logger = logging.getLogger("retriever.cross_encoder")
+
+MAX_TOKENS = 512  # pairs longer than this lose words from the longer side (passages are ~120 words)
+BATCH = 16
+
+
+class CrossEncoder:
+    def __init__(self, session, tokenizer, name: str = "", max_tokens: int = MAX_TOKENS, batch: int = BATCH) -> None:
+        self.session = session
+        self.tokenizer = tokenizer
+        self.name = name
+        self.batch = batch
+        self.inputs = [i.name for i in session.get_inputs()]
+        tokenizer.enable_truncation(max_tokens, strategy="longest_first")
+        tokenizer.enable_padding(pad_id=_pad_id(tokenizer), pad_token=_pad_token(tokenizer))
+
+    def score(self, pairs: list[tuple[str, str]]) -> list[float]:
+        """A relevance score for each (query, text) pair; higher is more relevant."""
+        scores: list[float] = []
+        for i in range(0, len(pairs), self.batch):
+            encodings = self.tokenizer.encode_batch(pairs[i : i + self.batch])
+            arrays = {
+                "input_ids": [e.ids for e in encodings],
+                "attention_mask": [e.attention_mask for e in encodings],
+                "token_type_ids": [e.type_ids for e in encodings],
+            }
+            feed = {name: np.array(arrays[name], dtype=np.int64) for name in self.inputs if name in arrays}
+            logits = np.asarray(self.session.run(None, feed)[0], dtype=np.float64)
+            scores.extend(_relevance(logits.reshape(len(encodings), -1)))
+        return scores
+
+
+def _relevance(logits: np.ndarray) -> list[float]:
+    if logits.shape[1] == 1:
+        return [float(x) for x in logits[:, 0]]
+    exp = np.exp(logits - logits.max(axis=1, keepdims=True))
+    return [float(x) for x in exp[:, -1] / exp.sum(axis=1)]
+
+
+_PAD_TOKENS = ("[PAD]", "<pad>")
+
+
+def _pad_token(tokenizer) -> str:
+    padding = tokenizer.padding
+    if padding:
+        return padding["pad_token"]
+    return next((t for t in _PAD_TOKENS if tokenizer.token_to_id(t) is not None), "[PAD]")
+
+
+def _pad_id(tokenizer) -> int:
+    padding = tokenizer.padding
+    if padding:
+        return padding["pad_id"]
+    token_id = tokenizer.token_to_id(_pad_token(tokenizer))
+    return 0 if token_id is None else token_id
+
+
+_LOADING = threading.Lock()
+
+
+def load_cross_encoder(model: str, filename: str, tokenizer: str = "") -> CrossEncoder | None:
+    """The model, downloaded once; None (with one warning) if it cannot be loaded. `model` and
+    `tokenizer` are a local file or folder, "owner/name" or "owner/name@commit"; an empty
+    `tokenizer` means the model's own tokenizer.json. Sub-questions running at once share one load."""
+    with _LOADING:
+        return _load(model, filename, tokenizer)
+
+
+load_cross_encoder.cache_clear = lambda: _load.cache_clear()  # type: ignore[attr-defined]
+
+
+@cache
+def _load(model: str, filename: str, tokenizer: str) -> CrossEncoder | None:
+    try:
+        import onnxruntime
+        from tokenizers import Tokenizer
+
+        model_file = _resolve(model, filename)
+        if not tokenizer:  # the model's own: beside a local file, or in the same folder or repository
+            tokenizer = str(Path(model).expanduser().parent) if Path(model).expanduser().is_file() else model
+        tokenizer_file = _resolve(tokenizer, "tokenizer.json")
+        options = onnxruntime.SessionOptions()
+        options.log_severity_level = 3
+        session = onnxruntime.InferenceSession(model_file, options, providers=["CPUExecutionProvider"])
+        return CrossEncoder(session, Tokenizer.from_file(tokenizer_file), name=f"{model}/{filename}")
+    except Exception as exc:  # no network, a bad name, a file that is not a cross-encoder
+        logger.warning("reranker %s/%s unavailable (%s); keeping the order without it", model, filename, exc)
+        return None

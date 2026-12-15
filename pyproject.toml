@@ -35,7 +35,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Cross-encoder reranking of passages (downloads a ~90 MB model on first use).
+# The reranker through sentence-transformers and PyTorch (RETRIEVER_RERANK=auto). The default
+# reranker runs as ONNX on the base install's onnxruntime and needs no extra.
 rerank = ["sentence-transformers>=6.3.0"]
 # MiniCheck: checks that each quote actually supports its claim (downloads a model on first use).
 verify = ["minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"]

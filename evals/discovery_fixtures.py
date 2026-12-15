@@ -51,7 +51,8 @@ from answer_match import states
 
 QUERY_SETS = ("logged", "question", "both")
 STEPS = ("search", "pages", "passages")
-_SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"“(])|\n+")  # "Oct. 30" stays one sentence
+# "Oct. 30" and "Robert H. Dicke" stay one sentence: no break after a lone capital and its full stop
+_SENTENCE_BREAK = re.compile(r"(?<=[.!?])(?<!\b[A-Z]\.)\s+(?=[A-Z\"“(])|\n+")
 
 
 def answer_sentences(text: str, expected: list[str], aliases: list[str] | None = None) -> list[str]:
@@ -82,12 +83,15 @@ def queries_for(fixture: dict, which: str) -> list[str]:
     return [*logged, fixture["question"]]
 
 
-async def measure(fixtures: list[dict], settings, providers: list[str] | None = None) -> dict[str, dict[str, int]]:
+async def measure(
+    fixtures: list[dict], settings, providers: list[str] | None = None, lost: dict[str, list[str]] | None = None
+) -> dict[str, dict[str, int]]:
     """Per query set: the number of questions whose answer is present after each step (only the
-    results of `providers`, when given)."""
+    results of `providers`, when given). `lost`, when given, collects per query set the ids of the
+    questions whose answer was on a page read but in no passage sent."""
     from retriever.evidence import select_passages
     from retriever.models import Document, SearchHit
-    from retriever.search import merge_results
+    from retriever.search import pick_pages
 
     counts = {which: dict.fromkeys(STEPS, 0) | {"questions": 0} for which in QUERY_SETS}
     for f in fixtures:
@@ -99,16 +103,18 @@ async def measure(fixtures: list[dict], settings, providers: list[str] | None = 
             counts[which]["questions"] += 1
             lists = [[SearchHit(**h) for h in f["searches"].get(q, [])
                       if providers is None or h.get("provider") in providers] for q in queries]
-            hits = merge_results(lists, settings, limit=settings.pages_per_subquestion)
+            focus = " ".join([f["question"], *queries])
+            hits = await pick_pages(focus, lists, settings)
             if any(states(f"{h.title}: {h.snippet}", expected, aliases) for h in hits):
                 counts[which]["search"] += 1
             docs = [Document(**f["pages"][h.url]) for h in hits if h.url in f["pages"]]
-            if any(states(d.text, expected, aliases) for d in docs):
-                counts[which]["pages"] += 1
-            focus = " ".join([f["question"], *queries])
+            on_pages = any(states(d.text, expected, aliases) for d in docs)
+            counts[which]["pages"] += on_pages
             passages = await select_passages(focus, docs, settings) if docs else []
             if any(states(p.text, expected, aliases) for p in passages):
                 counts[which]["passages"] += 1
+            elif lost is not None:
+                lost.setdefault(which, []).append(f"{f['id']}{'' if on_pages else ' (pages)'}")
     return counts
 
 
