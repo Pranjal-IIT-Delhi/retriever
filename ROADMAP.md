@@ -655,6 +655,13 @@ fetch, passage selection or extraction.
      cmp-http3 ("... HTTP 2 HTTP 3" → "... HTTP/2 HTTP/3"). `recall` after the fix: unchanged,
      20 of 20 (with and without Jina) and 28 of 28, but with those 2 new queries not in the
      fixtures, so the 2 questions count on the question alone: a floor until they are captured.
+     Captured 2026-12-15 (Exa, Tavily, Wikipedia and ddgs; 2 searches, 3 and 2 new pages read,
+     nothing saved before changed; Wikipedia answered 429 once and the retry was saved). Now
+     every question's queries are in the fixtures, and `recall` for question+keywords is
+     unchanged: answer in search results 19 of 20 and 27 of 28; in passages to the extractor
+     20 of 20 (with and without Jina) and 28 of 28. Both new queries find the answer
+     themselves: 1715's brings back the academia.edu page of Figure 5's caption (Tavily), and
+     cmp-http3's six results all state QUIC.
 
    - Statement-to-passage benchmark (TO DO step 3; rules written 2026-12-15, before any score).
      In the new design the round's model call cites passage ids, not quotes, so code must judge a
