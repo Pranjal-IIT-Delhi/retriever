@@ -17,7 +17,9 @@ questions keep their answer up to the pages read and up to the passages sent to 
   tables whole only, pages up to 800 words whole, tables whole up to 150 and up to 400 words
   (table_passage_words; a bigger table comes in windows of rows), caption units off and with 30
   words before them (caption_context_words), and the sub-question alone given to the cross-encoder
-  (rerank_query). "today" and "headers" split tables and pages as before.
+  (rerank_query); last, caption units with 30 words before and every candidate scored
+  (rerank_candidates 0), which tells whether only the cut hides a caption. "today" and "headers"
+  split tables and pages as before.
 
 Each row shows the words of the passages sent to the extractor per choice (what a run pays in
 prompt tokens for them, about 1.3 tokens a word), the seconds per choice (one sub-question choosing its pages and passages, model
@@ -91,7 +93,10 @@ def configs(models: list[tuple[str, str, str]]) -> list[tuple[str, dict]]:
                      (f"{name}, best 20: tables whole up to 400 words", m | {"table_passage_words": 400}),
                      *((f"{name}, best 20: caption units, {n} words before" if n else f"{name}, best 20: caption units off",
                         m | {"caption_context_words": n}) for n in CAPTION_WORDS),
-                     (f"{name}, best 20: the sub-question alone to the cross-encoder", m | {"rerank_query": "question"})]
+                     (f"{name}, best 20: the sub-question alone to the cross-encoder", m | {"rerank_query": "question"}),
+                     # whether only the rerank cut hides a caption (report P1.1): the cross-encoder scores them all
+                     (f"{name}: caption units, {CAPTION_WORDS[-1]} words before, all candidates",
+                      m | {"caption_context_words": CAPTION_WORDS[-1], "rerank_candidates": 0})]
     return rows
 
 

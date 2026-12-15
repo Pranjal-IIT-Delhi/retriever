@@ -95,6 +95,24 @@ def queries_for(fixture: dict, which: str) -> list[str]:
     return [*logged, fixture["question"]]
 
 
+async def read_pages(fixture: dict, queries: list[str], settings, providers: list[str] | None = None) -> tuple:
+    """What discovery reads for one question and query set, as a run would: (focus, the query the
+    cross-encoder scores against, the pages picked, the pages read). The one replay `measure` and
+    evals/why_lost.py share, so a diagnosis sees what the count saw."""
+    from retriever.models import Document, SearchHit
+    from retriever.pages import first_good
+    from retriever.search import pick_pages
+
+    lists = [[SearchHit(**h) for h in fixture["searches"].get(q, [])
+              if providers is None or h.get("provider") in providers] for q in queries]
+    focus = " ".join([fixture["question"], *queries])
+    model_query = fixture["question"] if settings.rerank_query == "question" else focus
+    hits = await pick_pages(model_query, lists, settings, max(settings.page_candidates, settings.pages_per_subquestion))
+    pages = {u: Document(**p) for u, p in fixture["pages"].items()}
+    docs = first_good(hits, pages, fixture.get("verdicts") or {}, settings.pages_per_subquestion)
+    return focus, model_query, hits, docs
+
+
 async def measure(
     fixtures: list[dict], settings, providers: list[str] | None = None, lost: dict[str, list[str]] | None = None,
     words: dict[str, int] | None = None,
@@ -104,9 +122,6 @@ async def measure(
     questions whose answer was on a page read but in no passage sent; `words`, the words of the
     passages sent, summed per query set."""
     from retriever.evidence import select_passages
-    from retriever.models import Document, SearchHit
-    from retriever.pages import first_good
-    from retriever.search import pick_pages
 
     counts = {which: dict.fromkeys(STEPS, 0) | {"questions": 0} for which in QUERY_SETS}
     for f in fixtures:
@@ -116,16 +131,9 @@ async def measure(
             if not queries:
                 continue
             counts[which]["questions"] += 1
-            lists = [[SearchHit(**h) for h in f["searches"].get(q, [])
-                      if providers is None or h.get("provider") in providers] for q in queries]
-            focus = " ".join([f["question"], *queries])
-            model_query = f["question"] if settings.rerank_query == "question" else focus
-            hits = await pick_pages(model_query, lists, settings,
-                                    max(settings.page_candidates, settings.pages_per_subquestion))
+            focus, model_query, hits, docs = await read_pages(f, queries, settings, providers)
             if any(states(f"{h.title}: {h.snippet}", expected, aliases) for h in hits):
                 counts[which]["search"] += 1
-            pages = {u: Document(**p) for u, p in f["pages"].items()}
-            docs = first_good(hits, pages, f.get("verdicts") or {}, settings.pages_per_subquestion)
             on_pages = any(states(d.text, expected, aliases) for d in docs)
             counts[which]["pages"] += on_pages
             passages = await select_passages(focus, docs, settings, rerank_query=model_query) if docs else []

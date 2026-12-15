@@ -428,6 +428,64 @@ fetch, passage selection or extraction.
      28 at both depths (1,118.0 words a choice at standard, 847.9 at quick), and so does N = 30
      with the same words: no caption was chosen there either. `rerank_bench` has rows for N = 0 and
      30, to check the choice on the PC's fixtures.
+   - Diagnostics for the discovery-gaps report (2026-12-15; nothing in `retriever/` changed;
+     [report](https://github.com/Pranjal-IIT-Delhi/retriever/blob/research/discovery-gaps/docs/research/discovery-gaps.md)),
+     on simpleqa-cloud, query set "both":
+     - Q1.1 holds: `fuse` adds `1/(60 + rank)`, rank from 0, over two lists 30 deep, so a passage
+       in both scores at least 2/89 = 0.0225 and one in a single list at most 1/60 = 0.0167. All
+       passages both rankers list come first; the cut to `rerank_candidates` (20) takes only them
+       when there are 20 or more. That is 9 of 20 questions at both depths (`why_lost.py
+       --both-sizes`); on 9 at standard and 7 at quick the cut leaves out every passage only one
+       ranker listed.
+     - 1715 (`why_lost.py --trace`, which now replays `measure`: pages through `read_pages`, the
+       cross-encoder's query, `caption_context_words`). Ranks are 1 = best; "-": not in that top 30.
+
+       | Depth | Caption units | Answer passage | BM25 | meaning | fused | cross-encoder, of the candidates | of all passages | tokens (query + passage) |
+       |---|---|---|---|---|---|---|---|---|
+       | standard | off | 131 words, caption at the end | 15 | - | 28 of 37 | 26 of 37 | 27 of 109 | 290 |
+       | standard | 30 | the caption, 15 words | 22 | - | 30 of 40 | 33 of 40 | 48 of 125 | 125 |
+       | quick | off | 131 words | 13 | - | 27 of 37 | 24 of 37 | 25 of 107 | 290 |
+       | quick | 30 | the caption | 20 | - | 29 of 40 | 33 of 40 | 46 of 123 | 125 |
+
+       No pair is near the cross-encoder's 512 tokens, so nothing is cut off the passage (report
+       H1.c does not hold). The cross-encoder itself ranks the caption low, not only the cut.
+     - `rerank_bench` row "caption units, 30 words before, all candidates" (every candidate
+       scored), against the same run's rows at best 20:
+
+       | Depth | Row | logged | both | words a choice | s a choice | lost (both) |
+       |---|---|---|---|---|---|---|
+       | standard | caption units off | 15 of 17 | 19 of 20 | 1,146 | 1.13 | 1715 |
+       | standard | caption units, 30 | 15 of 17 | 19 of 20 | 1,145 | 1.06 | 1715 |
+       | standard | caption units, 30, all candidates | 16 of 17 | 19 of 20 | 1,119 | 1.43 | 1715 |
+       | quick | caption units off | 16 of 17 | 18 of 20 | 778 | 1.03 | 1715, 2876 |
+       | quick | caption units, 30 | 16 of 17 | 18 of 20 | 779 | 1.03 | 1715, 2876 |
+       | quick | caption units, 30, all candidates | 16 of 17 | 18 of 20 | 775 | 1.30 | 1715, 2876 |
+
+       1715 does not reach the extractor even when every candidate is scored. The one question it
+       gains is 2904 for the planner's queries alone ("logged", standard), a passage the cut had
+       left out. Scoring all costs about 0.3 s a choice (27 % at standard).
+     - The 4 answers lost in cleaning (`evals/cleaning_loss.py`). None changes an answer: all 4
+       questions keep it through other pages at standard depth.
+
+       | Question | Page | Where the answer is in the HTML | Cause |
+       |---|---|---|---|
+       | 168 | brainhealth.com | a plain `<p>` in the third of the article's sibling `rich-text-content` blocks (and in a hidden print copy) | other: trafilatura's main extractor takes the first element its body XPath matches (8 match; it kept the first block, 3,796 of the article body's 10,822 characters) |
+       | 2343 | biographies.net | `<dd>` in `<aside class="bio-infobox">` | H2.d by tag: `aside` is deleted with its text |
+       | 72 | decider.com | "Episode 7" in links to another show's recap (sidebar, footer) | H2.g: an audit artefact, the grader's "7" is not this question's answer |
+       | 980 | a.osmarks.net (Wikipedia copy) | a link in a collapsed `navbox` table | H2.d: the navbox class matches trafilatura's discard XPath |
+
+       Re-extracted with today's options, `include_images`, `favor_recall`, both, and `fast`: the
+       answer is lost on all 4 pages in all 5, so no trafilatura option fixes any of them.
+     - Next, by the rule set before these numbers (P1.2 if the cross-encoder ranks 1715's caption
+       in its top 8 when it sees it, P1.4 if it ranks it low too): P1.4, the page title in front of
+       each passage for ranking only, since the caption ranks 33rd of 40. Not built yet. Accept rule
+       for P1.2 or P1.4, fixed before any of their numbers: on simpleqa-cloud (query set "both") no
+       answer is lost that the baseline keeps (19 of 20 standard, 18 of 20 quick), web30-cloud stays
+       28 of 28 at both depths, and words a choice are no more than the baseline's (1,146 standard,
+       778 quick); recovering 1715 is preferred, not required. Seconds a choice are reported, not
+       judged. No cleaning fix: the causes are a body choice inside trafilatura (168), an infobox and
+       a navbox deleted as page furniture (2343, 980) and a false match in the audit (72). None
+       costs an answer today.
 
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
