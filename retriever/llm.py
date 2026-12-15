@@ -57,6 +57,7 @@ STAGES = {
     "QuestionFrame": "classify",
     "AnswerDraft": "write",
     "ShortAnswer": "write",
+    "RoundReply": "round",
 }
 
 _REASONING_WORDS = ("reasoning", "chat_template", "enable_thinking", "think")

@@ -229,6 +229,29 @@ class AnswerDraft(ModelReply):
     glossary: list[Term] = Field(default_factory=list)
 
 
+class RoundFact(ModelReply):
+    id: str = Field(description="A new id for this fact: F1, F2, ...")
+    passage_id: str = Field(description="The passage the quote is copied from: P1, P2, ...")
+    quote: str = Field(description="The exact words of that passage that state the fact, 6 to 40 words, copied "
+                       "character for character")
+
+
+class RoundReply(ModelReply):
+    """Rounds mode: everything the model does in one round, in one reply (rounds.py)."""
+
+    facts: list[RoundFact] = Field(default_factory=list, description="The quotes the answer relies on")
+    answer: AnswerDraft = Field(description="The whole answer so far; each item cites fact ids (F1, or C1 from "
+                                "earlier rounds) in `claims`")
+    assumption: str = Field(
+        default="",
+        description="If the question takes for granted something unusual that may be false (that a thing exists, "
+        "that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; "
+        "otherwise empty",
+    )
+    follow_ups: list[str] = Field(
+        default_factory=list, description="Standalone questions for what is still missing; empty when nothing is")
+
+
 # ---------------------------------------------------------------------------
 # Internal records
 # ---------------------------------------------------------------------------

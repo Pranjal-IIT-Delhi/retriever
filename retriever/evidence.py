@@ -338,6 +338,28 @@ def table_sentence(text: str, start: int, end: int) -> str:
     return f"{'; '.join(context)}. {body}" if context else body
 
 
+def passage_body(doc_text: str, p: Passage) -> tuple[str, bool]:
+    """The passage as HHEM reads it (evals/statement_bench.py, the round loop's assumption check), and whether it holds table rows. Each table row becomes
+    its row sentence (`table_sentence`: each cell named by its column, the table's heading in
+    front); "|---|" rows and the header row (its names are in every row sentence) go. The table or
+    list context goes in front, unless the rows already carry it."""
+    end = p.start + len(p.text)
+    out, rows = [], False
+    for offset, line in _lines(doc_text):
+        if offset + len(line) <= p.start or offset >= end or not line.strip():
+            continue
+        a, b = max(offset, p.start), min(offset + len(line), end)
+        if _line_kind(line) == "table":
+            sentence = "" if _is_separator(line) else table_sentence(doc_text, a, b)
+            if sentence:
+                out.append(sentence)
+                rows = True
+            continue
+        out.append(doc_text[a:b].strip())
+    body = "\n".join(out)
+    return ("\n".join(x for x in (p.context, body) if x) if not rows else body), rows
+
+
 def passage_text(p: Passage) -> str:
     """What the rankers read: the passage with its table or list context in front."""
     return f"{p.context}\n{p.text}" if p.context else p.text

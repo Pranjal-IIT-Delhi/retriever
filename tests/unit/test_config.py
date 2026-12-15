@@ -25,7 +25,9 @@ def test_budget_presets_set_the_model_budgets(clean_env, budget):
     s = load_settings(budget=budget)
     for name, value in BUDGET_PRESETS[budget].items():
         assert getattr(s, name) == value
-    assert set(BUDGET_PRESETS[budget]) == {"max_llm_calls", "max_run_tokens", "max_subquestions", "max_review_rounds"}
+    assert set(BUDGET_PRESETS[budget]) == {"max_llm_calls", "max_run_tokens", "max_subquestions", "max_review_rounds",
+                                           "max_rounds"}  # max_rounds: rounds mode's model calls
+    assert s.max_rounds == s.max_review_rounds + 1  # the same research steps as the plan path at each budget
 
 
 @pytest.mark.parametrize("budget", ["small", "standard", "large"])

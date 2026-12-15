@@ -33,7 +33,7 @@ from answer_check_ragtruth import auroc, metrics
 from answer_match import states
 
 from retriever.context import domain_of
-from retriever.evidence import _is_separator, _line_kind, _lines, table_sentence
+from retriever.evidence import passage_body
 from retriever.models import Passage
 
 CASES = Path(__file__).with_name("statement_cases.jsonl")
@@ -41,28 +41,6 @@ PASSAGES = Path(__file__).with_name("fixtures") / "statement-passages.json"
 FOLDERS = ("simpleqa-cloud", "web30-cloud")
 KINDS = {"S1": False, "S2": False, "U1": True, "U2": True}  # kind -> unsupported
 WRONG_CANDIDATES = 10
-
-
-def passage_body(doc_text: str, p: Passage) -> tuple[str, bool]:
-    """The passage as the check reads it, and whether it holds table rows. Each table row becomes
-    its row sentence (`table_sentence`: each cell named by its column, the table's heading in
-    front); "|---|" rows and the header row (its names are in every row sentence) go. The table or
-    list context goes in front, unless the rows already carry it."""
-    end = p.start + len(p.text)
-    out, rows = [], False
-    for offset, line in _lines(doc_text):
-        if offset + len(line) <= p.start or offset >= end or not line.strip():
-            continue
-        a, b = max(offset, p.start), min(offset + len(line), end)
-        if _line_kind(line) == "table":
-            sentence = "" if _is_separator(line) else table_sentence(doc_text, a, b)
-            if sentence:
-                out.append(sentence)
-                rows = True
-            continue
-        out.append(doc_text[a:b].strip())
-    body = "\n".join(out)
-    return ("\n".join(x for x in (p.context, body) if x) if not rows else body), rows
 
 
 def premise(question: str, label: str, body: str, with_question: bool = True) -> str:

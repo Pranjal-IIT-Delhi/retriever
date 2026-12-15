@@ -1,0 +1,285 @@
+"""Rounds mode: discovery is code, and the model is called once a round (ROADMAP, Phase 6, TO DO step 4).
+
+    round 1: code searches the question as written and its keyword query (search.code_queries),
+             picks pages, reads them and selects passages
+    each round: ONE model call gets the question, the new passages (P ids), and the answer so far
+             with the facts it cites (C ids). In one reply it copies the quotes it relies on
+             (facts: passage id and quote), writes or extends the answer citing them, states what
+             the question takes for granted, and asks follow-up questions
+    code:    keeps a fact only when its quote is in the passage it names (grounding.quote_found:
+             whitespace, quote marks and layout markers normalised, nothing else), registers it as
+             a verified fact, and drops answer items that cite no kept fact. Follow-ups go through
+             discovery into the next round, until there are none, nothing new is found, or the
+             round limit (`max_rounds`) or the model budget is reached.
+
+The answer of the last round that kept a statement is the answer. It is then checked as in plan
+mode (grounding.check_answer: calculations, the quote check, HHEM marks), and the question's
+assumption is judged by HHEM against every passage shown (trust.check_assumption; a table row as
+its row sentence). An assumption without enough independent sites still means no answer.
+
+The statement-to-passage benchmark (evals/statement_bench.py, 2026-12-15) fell short of its accept
+rule, so the model copies quotes instead of citing passage ids alone.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from dataclasses import dataclass, field
+
+from .context import BudgetExceeded, RunContext
+from .evidence import passage_body, passage_key, select_passages, source_label
+from .grounding import quote_found, statements
+from .models import AnswerDraft, Document, Finding, Passage, RoundFact, RoundReply, VerifiedClaim
+from .pages import mark_used, read_pages
+from .prompts import ROUND_SYSTEM, ROUND_USER
+from .search import choose_pages, code_queries
+from .verify import _verified, locate_quote
+from .writer import sanitize
+
+logger = logging.getLogger("retriever.rounds")
+
+NOTHING_YET = "(none yet)"
+
+
+@dataclass
+class Shown:
+    """The passages shown to the model in a run, with their pages and the research step of each."""
+
+    passages: dict[str, Passage] = field(default_factory=dict)  # P id -> passage
+    docs: dict[str, Document] = field(default_factory=dict)  # url -> page
+    unit: dict[str, str] = field(default_factory=dict)  # P id -> research step (R1, R2.1, ...)
+
+    def keys(self) -> set[tuple[str, int]]:
+        return {passage_key(p) for p in self.passages.values()}
+
+
+@dataclass
+class RoundsResult:
+    draft: AnswerDraft | None
+    assumption: str  # what the question takes for granted, as the model last stated it ("" for none)
+    shown: Shown
+    dropped: int = 0  # items of the answer that cited no fact whose quote was found
+    rounds: int = 0
+
+
+# --- discovery: code only ------------------------------------------------------------------------
+
+
+async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Shown, local=None) -> tuple[Finding, list[Passage]]:
+    """Search the question as written and its keyword query, read the best pages and select the
+    passages not shown before. With the user's folders, they are read first, and the web only when
+    they give nothing (unless the sources are local only); web searches carry no word seen in the
+    files (privacy.py)."""
+    queries = [question, *code_queries(question)]
+    finding = Finding(subquestion_id=unit, question=question, queries=queries)
+    ctx.checklist.update(unit, state="searching", searches=list(queries))
+    passages: list[Passage] = []
+    if local is not None:
+        passages = await _passages(ctx, local, unit, question, queries, shown, finding, "files")
+        if passages or ctx.settings.sources == "local":
+            return finding, passages
+        queries = ctx.web_queries(queries)
+        if not queries:
+            finding.note = "not in your files; a web search would have carried words from them"
+            return finding, []
+    return finding, await _passages(ctx, tools, unit, question, queries, shown, finding, "pages")
+
+
+async def _passages(ctx, tools, unit: str, question: str, queries: list[str], shown: Shown, finding: Finding,
+                    what: str) -> list[Passage]:
+    s = ctx.settings
+    hit_lists = await asyncio.gather(*(tools.search(ctx, q) for q in queries))
+    focus = " ".join([question, *queries])
+    model_query = question if s.rerank_query == "question" else focus
+    hits = await choose_pages(ctx, model_query, list(hit_lists))
+    if not hits:
+        finding.status, finding.note = "no_pages", "search returned nothing" if what == "pages" else "no matching files"
+        return []
+    reading = await read_pages(ctx, tools, hits, grid=unit, title=question)
+    docs = {d.url: d for d in reading.docs}
+    finding.pages_read += [u for u in docs if u not in finding.pages_read]
+    ctx.emit("read", f"{unit}: read {len(docs)} of {len(hits)} {what}")
+    if not docs:
+        finding.status, finding.note = "no_pages", f"no {what[:-1]} could be read"
+        return []
+    ctx.checklist.update(unit, state="reading")
+    with ctx.timed("passages", pages=len(docs)) as t:
+        passages = await select_passages(focus, list(docs.values()), s, exclude=shown.keys(), rerank_query=model_query)
+        t["passages"] = len(passages)
+    if not passages:
+        finding.status, finding.note = "no_evidence", f"{what} had no new relevant passages"
+        return []
+    mark_used(ctx, unit, {p.url for p in passages})
+    for p in passages:  # ids run on through the whole run, so a later round never reuses one
+        p.id = f"P{len(shown.passages) + 1}"
+        shown.passages[p.id] = p
+        shown.unit[p.id] = unit
+        shown.docs.setdefault(p.url, docs[p.url])
+    return passages
+
+
+# --- the model's reply, checked by code ----------------------------------------------------------
+
+
+def keep_facts(ctx: RunContext, facts: list[RoundFact], shown: Shown, findings: dict[str, Finding]) -> dict[str, str]:
+    """Register each fact whose quote is in the passage it names; returns F id -> verified fact id
+    (C1, ...). A fact naming a passage not shown, or quoting words that are not in its passage, is
+    not kept. That is the only reason a fact fails."""
+    kept: dict[str, str] = {}
+    ctx.stats.claims_extracted += len(facts)
+    for fact in facts:
+        pid = fact.passage_id.strip().strip("[]").upper()
+        passage = shown.passages.get(pid)
+        quote = " ".join(fact.quote.split()).strip().strip('"“”').strip()
+        if passage is None or not quote_found(quote, passage.text):
+            ctx.stats.claims_quote_not_found += 1
+            logger.info("fact %s: quote not in %s: %r", fact.id, pid, quote[:80])
+            continue
+        claim = _claim(quote, passage, shown.docs.get(passage.url), shown.unit[pid])
+        registered = ctx.add_claim(claim)
+        kept[fact.id.strip().strip("[]").upper()] = registered.id
+        finding = findings.get(shown.unit[pid])
+        if finding is not None and registered.id not in finding.claim_ids:
+            finding.claim_ids.append(registered.id)
+    ctx.stats.claims_verified = len(ctx.claims)
+    return kept
+
+
+def _claim(quote: str, passage: Passage, doc: Document | None, unit: str) -> VerifiedClaim:
+    """The verified fact of a quote found in its passage: the page's own words when they can be
+    placed exactly (for the highlight link, page and row sentence), else the quote as copied."""
+    hit = locate_quote(quote, passage.text, 100.0)
+    if hit and doc is not None and doc.text[passage.start:passage.start + len(passage.text)] == passage.text:
+        start, end = passage.start + hit[0], passage.start + hit[1]
+        claim, _ = _verified(quote, passage, doc, start, end, 100.0, unit)
+        claim.claim = claim.quote
+        return claim
+    from .context import domain_of
+
+    return VerifiedClaim(claim=quote, quote=quote, url=passage.url, title=passage.title, domain=domain_of(passage.url),
+                         subquestion_id=unit, passage=passage.text)
+
+
+def _items(draft: AnswerDraft):
+    yield draft.tldr
+    yield from draft.key_points
+    yield from draft.numbers
+    if draft.table:
+        yield from draft.table.rows
+    for block in (draft.steps, draft.caveats, draft.details):
+        yield from block
+    if draft.tradeoffs:
+        yield from draft.tradeoffs.pros
+        yield from draft.tradeoffs.cons
+    if draft.example:
+        yield draft.example
+    yield from draft.glossary
+
+
+def cite_verified(draft: AnswerDraft, kept: dict[str, str], valid: set[str]) -> tuple[AnswerDraft, int]:
+    """The answer with each F id replaced by its verified fact's id; items left citing no verified
+    fact are dropped (writer.sanitize). Returns the answer and how many items were dropped."""
+    for item in _items(draft):
+        item.claims = [kept.get(c.strip().strip("[]").upper(), c) for c in item.claims]
+        item.support, item.support_score = "", None  # the answer check sets these
+    dropped = sum(1 for item in _items(draft)
+                  if item.claims and not any(c.strip().strip("[]").upper() in valid for c in item.claims))
+    return sanitize(draft, valid), dropped
+
+
+# --- the loop ------------------------------------------------------------------------------------
+
+
+def draft_text(draft: AnswerDraft | None) -> str:
+    if draft is None:
+        return NOTHING_YET
+    return draft.model_dump_json(exclude_defaults=True, exclude={"sections"})
+
+
+def facts_text(ctx: RunContext) -> str:
+    if not ctx.claims:
+        return NOTHING_YET
+    return "\n".join(f"{c.id} [{c.domain}]: “{c.quote}”" for c in ctx.claims.values())
+
+
+def passages_text(passages: list[Passage]) -> str:
+    return "\n\n".join(f"[{p.id}] {source_label(p)}\n{p.text}" for p in passages)
+
+
+async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
+    s = ctx.settings
+    shown = Shown()
+    result = RoundsResult(draft=None, assumption="", shown=shown)
+    steps = [("R1", ctx.question)]
+    for n in range(1, s.max_rounds + 1):
+        for unit, question in steps:
+            ctx.checklist.add(unit, question, "planned" if n == 1 else "follow-up")
+        found = await asyncio.gather(*(discover(ctx, tools, unit, q, shown, local) for unit, q in steps))
+        findings = {f.subquestion_id: f for f, _ in found}
+        new = [p for _, passages in found for p in passages]
+        if not new:  # nothing new to read: another round could only repeat the last
+            _finish(ctx, findings)
+            break
+        ctx.emit("stage", f"Round {n}: writing from {len(new)} passages")
+        try:
+            reply = await llm.structured(
+                ctx,
+                system=ROUND_SYSTEM.format(today=ctx.today, max_followups=s.max_followups_per_round),
+                user=ROUND_USER.format(question=ctx.question, draft=draft_text(result.draft), facts=facts_text(ctx),
+                                       passages=passages_text(new)),
+                schema=RoundReply,
+                max_tokens=3000,
+                reserved=n == 1,  # the first round writes the answer; later ones stop at the research share
+            )
+        except BudgetExceeded as exc:
+            ctx.emit("warning", f"Round {n} not run: {exc}")
+            _finish(ctx, findings)
+            break
+        except Exception as exc:  # keep what earlier rounds verified
+            logger.warning("round %d failed: %s", n, exc)
+            ctx.emit("error", f"round {n} failed: {exc}")
+            for finding in findings.values():
+                finding.status, finding.note = "error", f"{type(exc).__name__}: {exc}"
+            _finish(ctx, findings)
+            break
+        result.rounds = n
+        ctx.stats.review_rounds = n - 1
+        kept = keep_facts(ctx, reply.facts, shown, findings)
+        ctx.emit("verified", f"Round {n}: {len(kept)} of {len(reply.facts)} quotes found in their passages")
+        draft, dropped = cite_verified(reply.answer, kept, set(ctx.claims))
+        if statements(draft):  # an answer that kept a statement replaces the last one
+            result.draft, result.dropped = draft, dropped
+        if reply.assumption.strip():
+            result.assumption = reply.assumption.strip()
+        _finish(ctx, findings)
+        follow_ups = list(dict.fromkeys(q.strip() for q in reply.follow_ups if q.strip()))[: s.max_followups_per_round]
+        if not follow_ups:
+            break
+        if n == s.max_rounds:
+            ctx.emit("stage", f"Round limit ({s.max_rounds}) reached; not researched: {'; '.join(follow_ups)}")
+            break
+        steps = [(f"R{n + 1}.{i}", q) for i, q in enumerate(follow_ups, 1)]
+    return result
+
+
+def _finish(ctx: RunContext, findings: dict[str, Finding]) -> None:
+    for unit, finding in findings.items():
+        if finding.status == "answered" and not finding.claim_ids:
+            finding.status = "no_verified_claims"
+            finding.note = finding.note or "no quote from these passages was used"
+        ctx.findings[unit] = finding
+        ctx.checklist.finish_research(finding)
+
+
+def passage_claims(shown: Shown) -> list[VerifiedClaim]:
+    """Every passage shown, as HHEM reads it for the assumption check (a table row as its row sentence)."""
+    out = []
+    for p in shown.passages.values():
+        doc = shown.docs.get(p.url)
+        body, rows = passage_body(doc.text, p) if doc is not None else (p.text, False)
+        out.append(VerifiedClaim(claim=body, quote=body, url=p.url, title=p.title, row_sentence=body if rows else ""))
+    return out
+
+
+__all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "passage_claims", "run_rounds"]

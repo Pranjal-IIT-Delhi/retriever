@@ -29,6 +29,9 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 | `max_run_tokens` | 40,000 | 120,000 | 300,000 |
 | `max_subquestions` | 2 | 4 | 8 |
 | `max_review_rounds` | 0 | 1 | 3 |
+| `max_rounds` | 1 | 2 | 4 |
+
+`max_rounds` applies to rounds mode only (below): the number of model calls, each a round; plan mode uses `max_subquestions` and `max_review_rounds` instead.
 
 `max_run_tokens` counts prompt and reply tokens as the model server reports them; research stops at 75% of it so the answer can still be written and checked (0: no limit). Budgets are limits, not decisions: the model still decides how many sub-questions a question needs, and a one-item plan stays fast at any budget.
 
@@ -52,7 +55,7 @@ The budget does not change discovery (search, pages, passages), which is code an
 | `llm_timeout` | 180 | Seconds per model call |
 | `llm_rate_limit_wait` | 300 | When the provider rate-limits (HTTP 429), all calls to it wait as long as it asks; this is the most one call will wait in total before giving up (for example when a daily quota is used up) |
 | `structured_output` | `auto` | `json_schema`, `json_object`, or `auto` (try the schema; if the server refuses it, JSON mode with the schema attached, which llama-cpp-python enforces with a grammar; then plain JSON mode) |
-| `mode` | `plan` | `plan`: the model plans, extracts and reviews. `framework` (experimental): one call classifies the question into a template (quantity, date, attribute, definition, comparison, cause, how-to, bridge), code searches for its slots, a small reader fills them, and one call writes; questions that fit no template are planned. See docs/history.md, "Experiment: framework mode" |
+| `mode` | `plan` | `plan`: the model plans, extracts and reviews. `framework` (experimental): one call classifies the question into a template (quantity, date, attribute, definition, comparison, cause, how-to, bridge), code searches for its slots, a small reader fills them, and one call writes; questions that fit no template are planned. See docs/history.md, "Experiment: framework mode". `rounds` (experimental, being validated): no planner, extraction or review call. Code searches the question and its keyword query, reads pages and picks passages; one call a round copies quotes from them, writes or extends the answer, states what the question assumes and asks follow-up questions. Code keeps a quote only if it is in the passage it names, checks the assumption against every passage shown (HHEM), and researches the follow-ups in the next round, up to `max_rounds` |
 | `reader_model` | `onnx-community/roberta-base-squad2-ONNX` | Framework mode: the extractive reader (SQuAD 2.0, ONNX); downloads once. Empty: the model extracts instead |
 | `reader_file` | `onnx/model_fp16.onnx` | The file in that repository (248 MB) |
 | `reader_min_score` | 0 | How far a span must score above the reader's "no answer" to fill a slot |

@@ -100,9 +100,12 @@ Budget = Literal["small", "standard", "large"]
 # passages at any budget (pages_per_subquestion 5, page_candidates 15, passages_per_subquestion 8;
 # ROADMAP Phase 6: on the saved fixtures the smaller "quick" values lost answers and saved little).
 BUDGET_PRESETS: dict[str, dict[str, int]] = {
-    "small": {"max_llm_calls": 20, "max_run_tokens": 40_000, "max_subquestions": 2, "max_review_rounds": 0},
-    "standard": {"max_llm_calls": 50, "max_run_tokens": 120_000, "max_subquestions": 4, "max_review_rounds": 1},
-    "large": {"max_llm_calls": 120, "max_run_tokens": 300_000, "max_subquestions": 8, "max_review_rounds": 3},
+    "small": {"max_llm_calls": 20, "max_run_tokens": 40_000, "max_subquestions": 2, "max_review_rounds": 0,
+              "max_rounds": 1},
+    "standard": {"max_llm_calls": 50, "max_run_tokens": 120_000, "max_subquestions": 4, "max_review_rounds": 1,
+                 "max_rounds": 2},
+    "large": {"max_llm_calls": 120, "max_run_tokens": 300_000, "max_subquestions": 8, "max_review_rounds": 3,
+              "max_rounds": 4},
 }
 
 
@@ -139,11 +142,14 @@ class Settings(BaseSettings):
         default=300.0, ge=0, description="Longest total wait (seconds) on the provider's rate limits for one call"
     )
     structured_output: Literal["auto", "json_schema", "json_object"] = "auto"
-    mode: Literal["plan", "framework"] = Field(
+    mode: Literal["plan", "framework", "rounds"] = Field(
         default="plan",
         description="plan: the model plans the research and extracts facts (the default); framework "
         "(experimental): the question is matched to a fixed template whose slots code searches for and a small "
-        "reader fills, with the model only classifying and writing",
+        "reader fills, with the model only classifying and writing; rounds (experimental, being validated): code "
+        "finds the passages, and one model call a round copies the quotes it relies on, writes or extends the "
+        "answer, states what the question assumes and asks follow-up questions, which code researches for the "
+        "next round",
     )
     reader_model: str = Field(
         default="onnx-community/roberta-base-squad2-ONNX",
@@ -172,6 +178,9 @@ class Settings(BaseSettings):
     )
     max_subquestions: int = Field(default=4, ge=1, le=50)
     max_review_rounds: int = Field(default=1, ge=0, le=10)
+    max_rounds: int = Field(
+        default=2, ge=1, le=10, description="Rounds mode: model calls (rounds) at most; each later round researches "
+        "the previous round's follow-up questions")
     max_followups_per_round: int = Field(default=3, ge=0, le=20)
 
     # --- Search ---

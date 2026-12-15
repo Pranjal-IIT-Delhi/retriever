@@ -1,0 +1,269 @@
+"""Rounds mode end to end, with a mocked model, fake search and fake pages (retriever/rounds.py).
+
+One model call a round copies quotes, writes or extends the answer, states the assumption and asks
+follow-ups; code finds the passages, keeps a quote only when it is in the passage it names, runs
+the follow-ups' discovery and stops at the round limit."""
+
+import re
+
+import pytest
+
+from retriever.models import Document, Passage, SearchHit
+from retriever.pipeline import ResearchPipeline
+from retriever.rounds import Shown, cite_verified, keep_facts, passage_claims
+from tests.conftest import FakeLLM, FakeTools
+from tests.unit.test_grounding import FakeHHEM
+
+ALPHA = ("Alpha Engine overview.\n"
+         "The Alpha Engine was first released in March 2019 by the Northwind group after four years of work.\n"
+         "It is written mostly in Rust and is used by several game studios for physics simulation.")
+NORTHWIND = ("Northwind group history.\n"
+             "The Northwind group was founded by Ada Lindqvist in Uppsala in 2009.\n"
+             "It makes tools for game studios and employs about forty people.")
+BETA = ("Beta Engine history.\n"
+        "Beta Engine version 1.0 shipped in 2021 and focuses on rendering large open worlds efficiently.")
+MARS_A = ("Mars exploration.\n"
+          "No human has ever walked on Mars; only robotic rovers have explored its surface so far.")
+MARS_B = ("Crewed missions.\n"
+          "Astronauts have walked on the Moon, but no crewed mission has landed on Mars yet.")
+PAGES = {url: Document(url=url, title=title, text=text) for url, title, text in [
+    ("https://a.org/alpha", "Alpha", ALPHA),
+    ("https://n.org/northwind", "Northwind", NORTHWIND),
+    ("https://b.org/beta", "Beta", BETA),
+    ("https://mars.org/explore", "Mars", MARS_A),
+    ("https://space.net/crewed", "Crewed", MARS_B),
+]}
+
+
+def hits(*urls):
+    return [SearchHit(url=u, title=PAGES[u].title) for u in urls]
+
+
+def passage_ids(user: str) -> dict[str, str]:
+    """P id -> passage text, as the round's prompt shows them."""
+    return {m.group(1): m.group(2) for m in re.finditer(r"^\[(P\d+)\] \(from [^)]*\)\n(.*?)(?=\n\n\[P|\Z)", user,
+                                                       flags=re.MULTILINE | re.DOTALL)}
+
+
+def pid(user: str, words: str) -> str:
+    return next(p for p, text in passage_ids(user).items() if words in text)
+
+
+def reply(facts=(), tldr="", tldr_claims=(), key_points=(), assumption="", follow_ups=()):
+    return {
+        "facts": [{"id": f, "passage_id": p, "quote": q} for f, p, q in facts],
+        "answer": {"title": "Answer", "tldr": {"text": tldr, "claims": list(tldr_claims)},
+                   "key_points": [{"term": t, "text": x, "claims": list(c)} for t, x, c in key_points]},
+        "assumption": assumption,
+        "follow_ups": list(follow_ups),
+    }
+
+
+@pytest.fixture
+def rounds(settings):
+    settings.mode = "rounds"
+    settings.max_rounds = 2
+    return settings
+
+
+async def run(settings, handler, results, question, default=None):
+    llm = FakeLLM({"RoundReply": handler})
+    tools = FakeTools(results, PAGES, default=default)
+    events = []
+    report = await ResearchPipeline(settings, llm=llm, tools=tools, on_event=lambda k, m: events.append((k, m))).run(
+        question)
+    return report, llm, tools, events
+
+
+@pytest.mark.asyncio
+async def test_a_one_round_answer_takes_one_model_call_and_nothing_else(rounds):
+    question = "When was the Alpha Engine released?"
+
+    def handler(user):
+        return reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                     tldr="The Alpha Engine was released in March 2019.", tldr_claims=["F1"])
+
+    report, llm, tools, _ = await run(rounds, handler, {question: hits("https://a.org/alpha")}, question)
+    assert [name for name, _ in llm.calls] == ["RoundReply"]  # no plan, extraction, review or writing call
+    assert tools.searched == [question, "Alpha Engine released"]  # the question as written and its keyword query
+    first = llm.calls[0][1]
+    assert "ANSWER SO FAR:\n(none yet)" in first and "[P1] (from Alpha)" in first
+    assert report.draft.tldr.text == "Only one source says this (a.org): The Alpha Engine was released in March 2019."
+    assert report.draft.tldr.claims == ["C1"]
+    (claim,) = report.claims
+    assert (claim.url, claim.quote) == ("https://a.org/alpha", "first released in March 2019 by the Northwind group")
+    assert claim.start == ALPHA.index("first released")  # placed on the page, for the highlight link
+    assert report.stats.review_rounds == 0 and report.stats.llm_calls == 1
+    assert report.findings[0].subquestion_id == "R1" and report.findings[0].claim_ids == ["C1"]
+    assert "March 2019" in report.markdown
+
+
+@pytest.mark.asyncio
+async def test_a_two_round_multi_hop_question_researches_the_follow_up_and_extends_the_answer(rounds):
+    question = "Who founded the group that released the Alpha Engine?"
+    follow_up = "Who founded the Northwind group?"
+
+    def handler(user):
+        if "founded by Ada" not in user:  # round 1: the Alpha page names the group, not its founder
+            return reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                         tldr="The Alpha Engine was released by the Northwind group.", tldr_claims=["F1"],
+                         follow_ups=[follow_up])
+        return reply(facts=[("F1", pid(user, "founded by Ada"), "The Northwind group was founded by Ada Lindqvist")],
+                     tldr="Ada Lindqvist founded the Northwind group, which released the Alpha Engine.",
+                     tldr_claims=["F1", "C1"])
+
+    results = {question: hits("https://a.org/alpha"), follow_up: hits("https://n.org/northwind", "https://a.org/alpha")}
+    report, llm, tools, _ = await run(rounds, handler, results, question)
+    assert [name for name, _ in llm.calls] == ["RoundReply", "RoundReply"]
+    assert follow_up in tools.searched and "founded Northwind group" in tools.searched
+    second = llm.calls[1][1]
+    assert "C1 [a.org]: “first released in March 2019 by the Northwind group”" in second
+    assert '"text":"The Alpha Engine was released by the Northwind group."' in second  # the answer so far
+    assert list(passage_ids(second)) == ["P2"]  # ids run on, and the Alpha passage is not shown again
+    assert report.draft.tldr.claims == ["C2", "C1"]
+    assert [f.subquestion_id for f in report.findings] == ["R1", "R2.1"]
+    assert report.findings[1].claim_ids == ["C2"] and report.stats.review_rounds == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("score", "answered"), [(0.1, False), (0.9, True)])
+async def test_a_false_premise_is_not_answered_with_the_fixed_sentence(rounds, monkeypatch, score, answered):
+    """The model states what the question assumes; HHEM judges it against every passage shown, and
+    without two independent sites supporting it the question is not answered."""
+    question = "Who was the first person to walk on Mars?"
+    rounds.assumption_check, rounds.hhem_model = "hhem", "fake"
+    hhem = FakeHHEM(score=score)
+    monkeypatch.setattr("retriever.hhem.load_hhem", lambda *args: hhem)
+
+    def handler(user):
+        return reply(facts=[("F1", pid(user, "No human"), "No human has ever walked on Mars")],
+                     tldr="No human has walked on Mars.", tldr_claims=["F1"], assumption="A human has walked on Mars.")
+
+    results = {question: hits("https://mars.org/explore", "https://space.net/crewed")}
+    report, llm, _, _ = await run(rounds, handler, results, question)
+    assert len(llm.calls) == 1
+    assert {hyp for _, hyp in hhem.pairs} == {"A human has walked on Mars."}
+    assert {premise for premise, _ in hhem.pairs} == {MARS_A, MARS_B}  # every passage shown, as HHEM reads it
+    if answered:
+        assert report.draft is not None and report.stats.assumption_check == "confirmed by 2 of 2 sources"
+    else:
+        assert report.draft is None
+        assert report.notices == [("No source found confirms what the question assumes: “A human has walked on "
+                                   "Mars.” So it is not answered.")]
+        assert report.notices[0] in report.markdown and "No human has walked" not in report.markdown
+
+
+@pytest.mark.asyncio
+async def test_a_statement_citing_the_wrong_passage_is_dropped(rounds):
+    question = "When did the Alpha and Beta engines come out?"
+
+    def handler(user):
+        alpha, beta = pid(user, "March 2019"), pid(user, "shipped in 2021")
+        assert alpha != beta  # the quote below is in alpha's passage, cited as beta's
+        return reply(
+            facts=[("F1", beta, "first released in March 2019 by the Northwind group"),  # the Alpha quote, Beta's id
+                   ("F2", beta, "Beta Engine version 1.0 shipped in 2021")],
+            tldr="Beta 1.0 shipped in 2021.", tldr_claims=["F2"],
+            key_points=[("Alpha", "Alpha came out in March 2019.", ["F1"]), ("Beta", "Beta shipped in 2021.", ["F2"])],
+        )
+
+    results = {question: hits("https://a.org/alpha", "https://b.org/beta")}
+    report, _, _, _ = await run(rounds, handler, results, question)
+    assert [k.term for k in report.draft.key_points] == ["Beta"]
+    assert report.stats.claims_extracted == 2 and report.stats.claims_quote_not_found == 1
+    assert [c.quote for c in report.claims] == ["Beta Engine version 1.0 shipped in 2021"]
+    assert report.stats.statements_removed == 1  # counted with the answer check's removals
+    assert "Alpha came out" not in report.markdown
+
+
+@pytest.mark.asyncio
+async def test_the_round_limit_stops_the_follow_ups(rounds):
+    rounds.max_rounds = 3
+    pages = ["https://a.org/alpha", "https://n.org/northwind", "https://b.org/beta", "https://mars.org/explore"]
+    results = {f"engine detail {n}": hits(url) for n, url in enumerate(pages, 1)}
+    calls = []
+
+    def handler(user):
+        calls.append(user)
+        n = len(calls)
+        (first, text), *_ = passage_ids(user).items()
+        quote = text.splitlines()[1][:60].rsplit(" ", 1)[0]
+        return reply(facts=[("F1", first, quote)], tldr=f"Round {n} answer.", tldr_claims=["F1"],
+                     follow_ups=[f"engine detail {n + 1}"])
+
+    report, llm, tools, events = await run(rounds, handler, results, "engine detail 1")
+    assert len(llm.calls) == 3 and report.stats.review_rounds == 2
+    assert "engine detail 4" not in tools.searched  # the last round's follow-up is not researched
+    assert ("stage", "Round limit (3) reached; not researched: engine detail 4") in events
+    assert report.draft.tldr.text.endswith(": Round 3 answer.")
+    assert [f.subquestion_id for f in report.findings] == ["R1", "R2.1", "R3.1"]
+
+
+@pytest.mark.asyncio
+async def test_a_follow_up_that_finds_nothing_new_ends_the_rounds(rounds):
+    question = "When was the Alpha Engine released?"
+
+    def handler(user):
+        return reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                     tldr="March 2019.", tldr_claims=["F1"], follow_ups=["Alpha Engine release date"])
+
+    results = {question: hits("https://a.org/alpha"), "Alpha Engine release date": hits("https://a.org/alpha")}
+    report, llm, _, _ = await run(rounds, handler, results, question)
+    assert len(llm.calls) == 1  # the follow-up found only the passage already shown
+    assert report.draft.tldr.text.endswith(": March 2019.") and report.findings[-1].status == "no_evidence"
+
+
+@pytest.mark.asyncio
+async def test_a_later_round_that_keeps_no_statement_leaves_the_last_answer(rounds):
+    question = "When was the Alpha Engine released?"
+
+    def handler(user):
+        if "[P1]" in user:
+            return reply(facts=[("F1", "P1", "first released in March 2019 by the Northwind group")],
+                         tldr="March 2019.", tldr_claims=["F1"], follow_ups=["Who founded the Northwind group?"])
+        return reply(facts=[("F1", "P2", "words that are on no page at all")], tldr="Made up.", tldr_claims=["F1"])
+
+    results = {question: hits("https://a.org/alpha"), "Who founded the Northwind group?": hits("https://n.org/northwind")}
+    report, llm, _, _ = await run(rounds, handler, results, question)
+    assert len(llm.calls) == 2 and report.draft.tldr.text.endswith(": March 2019.")
+
+
+@pytest.mark.asyncio
+async def test_no_passages_at_all_gives_the_honest_empty_answer(rounds):
+    report, llm, _, _ = await run(rounds, lambda user: reply(), {}, "What is zorbium?")
+    assert llm.calls == [] and report.draft is None and "No verified answer" in report.markdown
+
+
+def test_keep_facts_registers_only_quotes_found_in_the_passage_they_name(ctx):
+    doc = PAGES["https://a.org/alpha"]
+    shown = Shown(passages={"P1": Passage(id="P1", url=doc.url, title="Alpha", text=ALPHA, start=0)},
+                  docs={doc.url: doc}, unit={"P1": "R1"})
+    from retriever.models import RoundFact
+
+    facts = [RoundFact(id="F1", passage_id="P1", quote="“written  mostly in Rust”"),  # quote marks, spacing
+             RoundFact(id="F2", passage_id="P9", quote="written mostly in Rust"),  # no such passage
+             RoundFact(id="f3", passage_id="[p1]", quote="written in Rust")]  # not the page's words
+    kept = keep_facts(ctx, facts, shown, {})
+    assert kept == {"F1": "C1"} and ctx.stats.claims_quote_not_found == 2
+    assert ctx.claims["C1"].passage == ALPHA and ctx.claims["C1"].subquestion_id == "R1"
+
+
+def test_cite_verified_maps_fact_ids_and_counts_the_items_it_drops():
+    from retriever.models import AnswerDraft
+
+    draft = AnswerDraft.model_validate(reply(tldr="A.", tldr_claims=["f1"],
+                                             key_points=[("x", "B.", ["F2"]), ("y", "C.", ["F1", "C3"])])["answer"])
+    draft.tldr.support = "agent_claim"  # whatever the model wrote there, the answer check decides
+    cited, dropped = cite_verified(draft, {"F1": "C1"}, {"C1", "C3"})
+    assert cited.tldr.claims == ["C1"] and cited.tldr.support == ""
+    assert [(k.term, k.claims) for k in cited.key_points] == [("y", ["C1", "C3"])] and dropped == 1
+
+
+def test_the_assumption_reads_a_table_passage_as_row_sentences():
+    page = "Deputy Speakers\n\n| Order | Name |\n|---|---|\n| 13 | Mohammad Nawaz Khokhar |\n"
+    doc = Document(url="https://w.org/t", title="T", text=page)
+    row = "| 13 | Mohammad Nawaz Khokhar |"
+    shown = Shown(passages={"P1": Passage(id="P1", url=doc.url, title="T", text=row, start=page.index(row))},
+                  docs={doc.url: doc})
+    (claim,) = passage_claims(shown)
+    assert claim.row_sentence == claim.quote and "Order: 13; Name: Mohammad Nawaz Khokhar" in claim.quote

@@ -792,6 +792,60 @@ fetch, passage selection or extraction.
        agent's claim.
      - Round repeats: none disappeared, as none existed: HHEM never started a search, a reading
        or a round in either caller.
+   - The round loop (TO DO step 4, 2026-12-15), behind `RETRIEVER_MODE=rounds`. Plan mode
+     stays the default and is unchanged until rounds mode is validated.
+     - Discovery is code (`retriever/rounds.py`). Round 1 searches the question as written and
+       its keyword query, picks and reads pages and selects passages. Each later round does the
+       same for the previous round's follow-up questions (at most `max_followups_per_round`).
+       Passages already shown are not shown again, and their ids (P1, P2, ...) run on across
+       rounds.
+     - One model call a round (`RoundReply`) gets the question, the answer so far, the facts
+       already verified (C ids) and the new passages. In the same reply it:
+       - copies quotes as facts (F ids, each naming its passage);
+       - writes or extends the answer, citing F and C ids;
+       - states what the question assumes;
+       - lists follow-up questions.
+       Step 3 fell short of its rule, so the model copies quotes instead of citing passage ids.
+     - Code then does the rest:
+       - A fact is kept only if its quote is in the passage it names (`grounding.quote_found`).
+         A kept fact is placed on its page and becomes a verified claim (C id). Otherwise it
+         counts in `claims_quote_not_found`.
+       - A statement that cites no kept fact is dropped and counted with the answer check's
+         removals.
+       - A later answer replaces the previous one only if it keeps a statement.
+       - After the last round, the answer check runs as in plan mode: the quote gate, HHEM as a
+         flag, and the single-source note.
+       - The assumption (the latest one stated) is checked by HHEM against every passage shown,
+         a table row read as its row sentence. It still gates: without `assumption_sources`
+         independent sites the question is not answered, and the fixed sentence is shown. Plan
+         mode checks it before the research (A1); rounds mode checks it once, after the rounds.
+       - The rounds stop when no follow-up is asked, when the follow-ups find no new passage, or
+         at `max_rounds` (presets: small 1, standard 2, large 4). The follow-ups left unresearched
+         are named in the progress.
+     - This retires the planner, the extraction calls, the review call and A1 in this mode.
+       Their code stays for plan mode.
+     - Tests (`tests/unit/test_rounds.py`, mocked model, 12):
+       - a one-round answer: one model call, no other;
+       - a two-round multi-hop question;
+       - a false premise: not answered, with the fixed sentence; and the same question answered
+         when HHEM confirms the assumption;
+       - a statement citing the wrong passage: dropped;
+       - the round limit;
+       - follow-ups that find nothing new;
+       - a later round that keeps nothing;
+       - no passages at all;
+       - three unit tests of the fact gate, the citation map and the table row sentence.
+     - Size, estimated with no model: the round-1 prompt on the discovery fixtures (question
+       and keyword query, passages as selected). Tokens are estimated at 0.259 a character, a
+       fit on the 2026-12-13 baseline's 221 logged calls (residual sd 155 tokens).
+       - simpleqa (20 questions): median 2,682 tokens, max 3,373.
+       - web30 (28 questions): median 2,531 tokens, max 3,151.
+       - The system prompt is about 580 of those tokens.
+       - The `RoundReply` schema is about 1,530 tokens more if the server counts it. The fit's
+         intercept (−13) suggests the baseline server did not.
+       - For comparison, the baseline used a median of 5,399 (simpleqa) and 5,495 (web30) tokens
+         a question, prompt and reply, over a median of 3 calls.
+       - Not measured: the reply's size, and a real run. Validating needs the model.
    - LATER, from the TO DO list (1715 dropped: its loss was the replay's):
      - read further when no passage answers: the extractive reader as a fallback ranker. On its
        own merits: its top 8 alone held the answer on 18 of the 19 questions the baseline
@@ -923,5 +977,6 @@ link to their source sentence.
 - [ ] 13. Reach
 - [ ] 14. Teaching mode
 
+Being validated: rounds mode (`RETRIEVER_MODE=rounds`, phase 6, TO DO step 4).
 Experimental and not on the path: framework mode (`RETRIEVER_MODE=framework`), measured in
 docs/history.md.

@@ -168,3 +168,43 @@ WRITER_USER = """QUESTION:
 VERIFIED FACTS:
 {facts}
 """
+
+ROUND_SYSTEM = """You answer a question from source passages, for a reader who wants to understand quickly. \
+Today's date is {today}. Write in the language the question is written in.
+
+You get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites \
+(C1, C2, ...). In one reply:
+
+1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 \
+words, character for character, without adding or changing anything; set passage_id to that passage and give it a \
+new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that \
+cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.
+2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new \
+facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those \
+facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the \
+question, say so in caveats.
+   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit \
+conversion), do not work it out: put the calculation in `calc` ("2011 - 1969", "3.2 m to ft") and write {{result}} \
+in the text where the number goes. Code works it out.
+   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in \
+reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing \
+2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave \
+unused blocks empty: [] for lists, null for table, tradeoffs and example.
+3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that \
+an event happened), that as one plain sentence ("A human has walked on Mars."). Otherwise empty; most questions \
+have none.
+4. follow_ups: what the question asks that the facts do not answer yet, as up to {max_followups} standalone \
+questions to search for (names spelled out, no search operators). Empty when the answer is complete."""
+
+ROUND_USER = """QUESTION:
+{question}
+
+ANSWER SO FAR:
+{draft}
+
+FACTS ALREADY VERIFIED:
+{facts}
+
+PASSAGES:
+{passages}
+"""

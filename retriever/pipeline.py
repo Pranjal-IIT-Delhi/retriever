@@ -7,6 +7,13 @@
 
 With folders added (`retriever add`), each sub-question reads the user's files first and the
 web only for what they do not answer (`RETRIEVER_SOURCES`).
+
+`RETRIEVER_MODE=rounds` (experimental, kept beside the plan path until it is validated) replaces
+plan, extraction, review and writing with one model call a round (rounds.py):
+
+    discovery (code) -> round: quotes, answer, assumption, follow-ups (one call) -> quote check
+          -> follow-ups: discovery and the next round ... -> assumption check (HHEM on the passages)
+          -> answer check -> single-source note -> render
 """
 
 from __future__ import annotations
@@ -32,6 +39,7 @@ from .planner import make_plan
 from .privacy import words_of
 from .render import render_markdown
 from .reviewer import review
+from .rounds import passage_claims, run_rounds
 from .trust import (
     AssumptionCheck,
     KnowledgeBase,
@@ -99,19 +107,23 @@ class ResearchPipeline:
             assumption: AssumptionCheck | None = None
             draft = None
             try:
-                plan = await self._framework(ctx, local) if self.settings.mode == "framework" else None
-                if plan is None:
-                    plan, subject = await self._plan(ctx, local)
-                    assumption = await self._check_assumption(ctx, plan, local)
-                    # the question is researched either way: its own pages often confirm what it
-                    # assumes (simpleqa-2904: the assumption's search found nothing, while the
-                    # Deputy Speakers table on Wikipedia lists the 13th); then the assumption is
-                    # judged again against every verified fact
-                    await self._research(ctx, plan, local)
-                    if assumption is not None and not assumption.confirmed:
-                        assumption = await self._recheck_assumption(ctx, assumption)
-                if assumption is None or assumption.confirmed:
-                    draft = await self._write_and_check(ctx, plan)
+                if self.settings.mode == "rounds":
+                    plan = None
+                    draft, assumption = await self._rounds(ctx, local)
+                else:
+                    plan = await self._framework(ctx, local) if self.settings.mode == "framework" else None
+                    if plan is None:
+                        plan, subject = await self._plan(ctx, local)
+                        assumption = await self._check_assumption(ctx, plan, local)
+                        # the question is researched either way: its own pages often confirm what it
+                        # assumes (simpleqa-2904: the assumption's search found nothing, while the
+                        # Deputy Speakers table on Wikipedia lists the 13th); then the assumption is
+                        # judged again against every verified fact
+                        await self._research(ctx, plan, local)
+                        if assumption is not None and not assumption.confirmed:
+                            assumption = await self._recheck_assumption(ctx, assumption)
+                    if assumption is None or assumption.confirmed:
+                        draft = await self._write_and_check(ctx, plan)
                 if subject is not None:
                     await assumed_from_sources(ctx, self.knowledge, subject, draft.tldr.claims if draft else [])
                     ctx.stats.subject_check = subject.status
@@ -153,6 +165,31 @@ class ResearchPipeline:
             return None
         if draft is None:
             return None
+        return await self._check(ctx, draft)
+
+    async def _rounds(self, ctx: RunContext, local: Tools | None):
+        """Rounds mode: research and write in rounds of one model call, then judge the question's
+        assumption against every passage shown and check the answer."""
+        result = await run_rounds(ctx, self.llm, self.tools, local=local)
+        assumption = None
+        if result.assumption and self.settings.assumption_check != "off":
+            ctx.checklist.add("A1", f"Check the question's assumption: {result.assumption}", "planned")
+            assumption = await check_assumption(ctx, result.assumption, passage_claims(result.shown))
+            ctx.stats.assumption_check = assumption.status
+            ctx.checklist.update("A1", state="done" if assumption.confirmed else "nothing", note=assumption.status)
+            ctx.emit("stage", f"Assumption {assumption.status}")
+        if result.draft is None or (assumption is not None and not assumption.confirmed):
+            return None, assumption
+        ctx.checklist.add("check", "Check each statement against its quotes", "checking")
+        draft = await self._check(ctx, result.draft)
+        # items that cited only quotes not found in their passages were dropped before the check
+        ctx.stats.statements_checked += result.dropped
+        ctx.stats.statements_removed += result.dropped
+        return draft, assumption
+
+    async def _check(self, ctx: RunContext, draft):
+        """Check each statement against its quotes, and say so when the direct answer rests on one
+        web site only."""
         ctx.emit("stage", "Checking the answer against its sources")
         ctx.checklist.update("check", state="working")
         before = ctx.stats.prompt_tokens + ctx.stats.completion_tokens
