@@ -2,7 +2,7 @@
 fixtures (ROADMAP, Phase 6, step 3). No language model runs; the models download once.
 
     uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed evals/fixtures/web30
-    uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed --models minilm-l6-int8 jina-turbo-int8 \\
+    uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed --models jina-turbo-int8 minilm-l6-int8 \\
         --depths quick standard
 
 For each fixture folder and depth it measures, as `discovery_fixtures.py recall` does, how many
@@ -10,12 +10,12 @@ questions keep their answer up to the pages read and up to the passages sent to 
 
 - today: search order, BM25 and meaning order, no table headers;
 - headers: the same with table and list headers on split passages;
-- then for each model: passages reranked by it (with headers), and that plus pages reranked
-  before the cut (page_rerank onnx: the model's order; fuse: fused with the search order).
+- then for each model: pages and passages reranked by it (with headers), with every passage
+  candidate scored, then only the best 30 and the best 20 of them (rerank_candidates).
 
-Each row shows the seconds per question (all three query sets, so the total time of choosing
-pages and passages, model included), the questions still lost at the passages for the query set
-"both", and the model file's size. A model is warmed up (downloaded and loaded) before it is
+Each row shows the seconds per choice (one sub-question choosing its pages and passages, model
+included: the time a real run adds to each sub-question on this computer), the questions still
+lost at the passages for the query set "both", and the model file's size. A model is warmed up (downloaded and loaded) before it is
 timed. --models takes names from MODELS below, or name=owner/repo:file for any other export.
 """
 
@@ -44,9 +44,9 @@ MODELS = {
     "mxbai-xsmall-int8": ("mixedbread-ai/mxbai-rerank-xsmall-v1", "onnx/model_quantized.onnx"),  # 87 MB
     "gte-modernbert-int8": ("Alibaba-NLP/gte-reranker-modernbert-base", "onnx/model_int8.onnx"),  # 151 MB
 }
-# the default (minilm-l6-int8) first, then the candidates it was chosen over
-DEFAULT_MODELS = ["minilm-l6-int8", "minilm-l6", "jina-turbo-int8", "mxbai-xsmall-int8", "gte-modernbert-int8"]
-MAX_SECONDS = 2.0  # a reranker that costs more than this per question (all three query sets) does not qualify
+# the default (jina-turbo-int8); add others with --models
+DEFAULT_MODELS = ["jina-turbo-int8"]
+CANDIDATES = (0, 30, 20)  # rerank_candidates per row; 0: all
 
 
 def parse_model(spec: str) -> tuple[str, str, str]:
@@ -66,11 +66,8 @@ def configs(models: list[tuple[str, str, str]]) -> list[tuple[str, dict]]:
     rows = [("today", off | {"table_headers": False}), ("headers", off | {"table_headers": True})]
     for name, repo, filename in models:
         model = {"rerank_onnx_model": repo, "rerank_onnx_file": filename, "rerank_onnx_tokenizer": "", "table_headers": True}
-        rows += [
-            (f"{name}: passages", model | {"rerank": "onnx", "page_rerank": "off"}),
-            (f"{name}: passages + pages", model | {"rerank": "onnx", "page_rerank": "onnx"}),
-            (f"{name}: passages + pages fused", model | {"rerank": "onnx", "page_rerank": "fuse"}),
-        ]
+        rows += [(f"{name}: pages + passages" + (f", best {n}" if n else ""),
+                  model | {"rerank": "onnx", "page_rerank": "onnx", "rerank_candidates": n}) for n in CANDIDATES]
     return rows
 
 
@@ -105,13 +102,14 @@ async def bench(fixtures: list[dict], base, rows: list[tuple[str, dict]]) -> lis
         started = time.monotonic()
         counts = await measure(fixtures, settings, lost=lost)
         seconds = time.monotonic() - started
+        choices = sum(c["questions"] for c in counts.values())
         out.append({"label": label, "counts": counts, "lost": lost.get("both", []), "size_mb": size,
-                    "seconds_per_question": seconds / max(1, len(fixtures))})
+                    "seconds_per_choice": seconds / max(1, choices)})
     return out
 
 
 def table(results: list[dict]) -> str:
-    lines = ["| Setup | logged: pages / passages | both: pages / passages | s per question | MB | lost (both) |",
+    lines = ["| Setup | logged: pages / passages | both: pages / passages | s per choice | MB | lost (both) |",
              "|---|---|---|---|---|---|"]
     for r in results:
         if "error" in r:
@@ -121,22 +119,23 @@ def table(results: list[dict]) -> str:
         cell = {w: (f"{c[w]['pages']} / {c[w]['passages']} of {c[w]['questions']}" if c[w]["questions"] else "-")
                 for w in ("logged", "both")}
         size = f"{r['size_mb']:.0f}" if r["size_mb"] else "-"
-        lines.append(f"| {r['label']} | {cell['logged']} | {cell['both']} | {r['seconds_per_question']:.2f} | {size} | "
+        lines.append(f"| {r['label']} | {cell['logged']} | {cell['both']} | {r['seconds_per_choice']:.2f} | {size} | "
                      f"{', '.join(r['lost']) or '-'} |")
     return "\n".join(lines)
 
 
 def best(results: list[dict]) -> str:
-    """The row that keeps the most answers for the query set "both" (then "logged"), within MAX_SECONDS
-    a question, the faster on a tie."""
-    rows = [r for r in results if "counts" in r and r["seconds_per_question"] <= MAX_SECONDS]
+    """The row that keeps the most answers for the query set "both" (then "logged", then pages), the
+    faster on a tie, and how much time it adds to a choice over the fastest row."""
+    rows = [r for r in results if "counts" in r]
     if not rows:
-        return "no setup ran within the time limit"
+        return "no setup ran"
     top = max(rows, key=lambda r: (r["counts"]["both"]["passages"], r["counts"]["logged"]["passages"],
-                                   r["counts"]["both"]["pages"], -r["seconds_per_question"]))
+                                   r["counts"]["both"]["pages"], -r["seconds_per_choice"]))
     c = top["counts"]["both"]
+    extra = top["seconds_per_choice"] - min(r["seconds_per_choice"] for r in rows)
     return f"best: {top['label']} ({c['passages']} of {c['questions']} answers reach the extractor, " \
-           f"{top['seconds_per_question']:.2f} s a question)"
+           f"{top['seconds_per_choice']:.2f} s a choice, {extra:.2f} s more than the fastest row)"
 
 
 def main() -> None:

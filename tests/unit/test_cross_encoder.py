@@ -204,3 +204,29 @@ def test_sub_questions_loading_at_once_share_one_load(tmp_path, monkeypatch):
         t.join()
     load_cross_encoder.cache_clear()
     assert len(loads) == 1
+
+
+def test_batches_group_pairs_of_similar_length_and_keep_the_scores_in_order():
+    session = FakeSession()
+    model = CrossEncoder(session, tiny_tokenizer(), batch=2)
+    pairs = [("who", "khokhar " * 9), ("who", "rain"), ("who", "khokhar " * 8), ("who", "khokhar")]
+    assert model.score(pairs) == [9.0, 0.0, 8.0, 1.0]
+    widths = [feed["input_ids"].shape[1] for feed in session.feeds]
+    assert widths == [5, 13]  # the two short pairs together, the two long ones together
+    short = session.feeds[0]
+    assert short["attention_mask"].tolist() == [[1, 1, 1, 1, 1]] * 2
+    assert model.score([]) == [] and len(session.feeds) == 2
+
+
+def test_padding_does_not_change_a_score():
+    tok = tiny_tokenizer()
+    alone = CrossEncoder(FakeSession(), tok).score([("who", "khokhar")])
+    mixed = CrossEncoder(FakeSession(), tiny_tokenizer(), batch=4).score([("who", "khokhar"), ("who", "rain " * 30)])
+    assert alone[0] == mixed[0]
+
+
+async def test_rerank_candidates_scores_only_the_best_and_keeps_the_rest_after(settings, keyword_model):
+    s = settings.model_copy(update={"rerank": "onnx", "rerank_candidates": 2})
+    passages = [Passage(url=f"u{i}", text=t, start=0) for i, t in enumerate(["rain", "the khokhar", "khokhar khokhar", "khokhar khokhar khokhar"])]
+    ranked = await evidence.rerank("who", passages, s)
+    assert [p.url for p in ranked] == ["u1", "u0", "u2", "u3"]  # only the first two were scored

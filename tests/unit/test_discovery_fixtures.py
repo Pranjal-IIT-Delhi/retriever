@@ -96,9 +96,11 @@ def test_rerank_bench_rows_and_model_names():
     assert bench.parse_model("minilm-l6-int8")[2] == "onnx/model_quint8_avx2.onnx"
     assert bench.parse_model("mine=me/reranker:onnx/model.onnx") == ("mine", "me/reranker", "onnx/model.onnx")
     rows = bench.configs([bench.parse_model("minilm-l6")])
-    assert [label for label, _ in rows][:3] == ["today", "headers", "minilm-l6: passages"]
+    assert [label for label, _ in rows] == ["today", "headers", "minilm-l6: pages + passages",
+                                            "minilm-l6: pages + passages, best 30", "minilm-l6: pages + passages, best 20"]
     assert rows[0][1] == {"rerank": "off", "page_rerank": "off", "table_headers": False}
-    assert rows[-1][1]["page_rerank"] == "fuse" and rows[-1][1]["rerank_onnx_model"] == "cross-encoder/ms-marco-MiniLM-L6-v2"
+    assert rows[-1][1]["rerank_candidates"] == 20 and rows[-1][1]["rerank_onnx_model"] == "cross-encoder/ms-marco-MiniLM-L6-v2"
+    assert bench.DEFAULT_MODELS == ["jina-turbo-int8"]
 
 
 def test_rerank_bench_runs_offline_with_a_stand_in_model(settings, monkeypatch):
@@ -119,10 +121,13 @@ def test_rerank_bench_runs_offline_with_a_stand_in_model(settings, monkeypatch):
     monkeypatch.setattr(bench, "warm_up", lambda s: (23.2, 0.1))
     results = asyncio.run(bench.bench([FIXTURE], settings, bench.configs([("fake", "me/fake", "m.onnx")])))
     assert len(results) == 5 and all(r["counts"]["both"]["passages"] == 1 for r in results)
-    assert "| fake: passages + pages | 0 / 0 of 1 | 1 / 1 of 1 |" in bench.table(results)
+    assert "| fake: pages + passages | 0 / 0 of 1 | 1 / 1 of 1 |" in bench.table(results)
     for r in results:
-        r["seconds_per_question"] = 0.5
-    results[2]["seconds_per_question"] = 0.1
-    assert bench.best(results).startswith("best: fake: passages (1 of 1")  # all equal: the fastest
-    results[2]["seconds_per_question"] = 9.0
-    assert not bench.best(results).startswith("best: fake: passages (")  # too slow to qualify
+        r["seconds_per_choice"] = 0.5
+    results[0]["seconds_per_choice"] = 0.1
+    results[3]["seconds_per_choice"] = 0.3
+    assert bench.best(results) == ("best: today (1 of 1 answers reach the extractor, 0.10 s a choice, "
+                                   "0.00 s more than the fastest row)")  # all equal: the fastest
+    results[3]["counts"]["both"]["passages"] = 2  # more answers win, whatever the time
+    assert bench.best(results).startswith("best: fake: pages + passages, best 30 (2 of 1")
+    assert bench.best(results).endswith("0.30 s a choice, 0.20 s more than the fastest row)")

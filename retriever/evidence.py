@@ -258,13 +258,14 @@ async def rerank(query: str, passages: list[Passage], settings: Settings) -> lis
         score = model.predict if model is not None else None
     if score is None:
         return passages
+    passages, rest = (passages[: s.rerank_candidates], passages[s.rerank_candidates :]) if s.rerank_candidates else (passages, [])
     scores = await asyncio.to_thread(score, [(query, passage_text(p)) for p in passages])
     rescored = []
     for passage, score in zip(passages, scores):
         p = passage.model_copy()
         p.score = float(score)
         rescored.append(p)
-    return sorted(rescored, key=lambda p: p.score, reverse=True)
+    return sorted(rescored, key=lambda p: p.score, reverse=True) + rest
 
 
 def diversify(passages: list[Passage], limit: int, per_source: int) -> list[Passage]:

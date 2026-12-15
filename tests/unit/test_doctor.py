@@ -36,7 +36,7 @@ async def test_reranker_check_loads_the_onnx_model_once_ahead_of_the_first_run(s
     settings.rerank, settings.page_rerank = "onnx", "onnx"
     monkeypatch.setattr(cross_encoder, "load_cross_encoder", lambda *a: object())
     ok = await doctor._reranker_check(settings)
-    assert ok.status == "ok" and "model_quint8_avx2.onnx" in ok.detail
+    assert ok.status == "ok" and "jina-reranker-v1-turbo-en/onnx/model_int8.onnx" in ok.detail
     monkeypatch.setattr(cross_encoder, "load_cross_encoder", lambda *a: None)
     missing = await doctor._reranker_check(settings)
     assert missing.status == "warn" and "keep the search and keyword order" in missing.fix
@@ -49,4 +49,4 @@ def test_the_default_reranker_is_the_small_onnx_model_for_pages_and_passages():
 
     s = Settings(_env_file=None)
     assert (s.rerank, s.page_rerank, s.page_rerank_candidates) == ("onnx", "onnx", 20)
-    assert (s.rerank_onnx_model, s.rerank_onnx_file) == ("cross-encoder/ms-marco-MiniLM-L6-v2", "onnx/model_quint8_avx2.onnx")
+    assert (s.rerank_onnx_model, s.rerank_onnx_file) == ("jinaai/jina-reranker-v1-turbo-en", "onnx/model_int8.onnx")

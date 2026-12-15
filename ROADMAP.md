@@ -210,18 +210,32 @@ fetch, passage selection or extraction.
      | MiniLM-L12 | 2.21 s | 1.97 s |
      | gte-modernbert | 8.65 s | 6.24 s |
 
-     Chosen: MiniLM-L6 as int8 (23 MB), for pages (the first 20 merged results, by title, address
-     and snippet, before the cut to 3, 5 or 8 pages) and passages. It is trained on web search
-     queries against web passages, the case here, and is the most used of these models. jina-turbo
-     publishes one BEIR point more for 50% more time; gte-modernbert costs 6 to 9 s a sub-question,
-     several times the whole passage step today, against rule 8. The accuracy of each model on our
-     questions was not measured: the saved fixtures and the models were not reachable from the
-     machine that built this. To measure, on the fixtures:
-     `uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed evals/fixtures/web30`.
-     It reports, at each depth, today's order, table headers alone, and each model for passages,
-     pages and passages, and pages fused with the search order. The model stays unless another
-     keeps more answers at both depths for under 2 s a question; `page_rerank=fuse` or `off`
-     replaces the model's page order if the model loses a page that the search order kept;
+     First chosen (2026-12-14, without accuracy data): MiniLM-L6 as int8 (23 MB), for pages (the
+     first 20 merged results, by title, address and snippet) and passages, as the fastest.
+
+     Measured 2026-12-15 on the saved fixtures, on a 2-core PC (simpleqa-timed, 20 questions; query
+     set "both"; answers reaching the extractor, today 17 of 20 at standard depth and 16 at quick):
+
+     | Setup | standard | quick | lost at standard |
+     |---|---|---|---|
+     | today (no reranker) | 17 | 16 | 1715 (pages), 2876, 2904 |
+     | table headers alone | 17 | | the same |
+     | MiniLM-L6 int8, pages + passages | 17 | 16 | 1715, 2904, 464 (464 and 168 newly lost) |
+     | jina-turbo int8, pages + passages | 19 | 18 | 1715 |
+
+     web30 kept 28 of 28 with either. MiniLM fixed 2876 but lost 464 (and 168 at quick), so it gained
+     nothing; jina-turbo fixed 2876 and 2904 and lost none. Chosen: jina-turbo-v1 int8 (38 MB). The
+     cost on that PC was about 12 s per fixture question in the benchmark, which runs three query
+     sets: about 3 s each time one sub-question chooses its pages and passages, nearly all of it the
+     passage scoring (up to 60 candidates of about 250 tokens; the 20 page snippets take about 0.4 s).
+     Batches are now sorted by length, so a short passage is not padded to a long one: the same
+     scores in about 70% of the time. `rerank_candidates` scores only the best N of the BM25 and
+     meaning candidates (30: about half the time, 20: about a third); its effect on answers is
+     not measured yet. To measure, on the fixtures:
+     `uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed --depths standard quick`.
+     It reports today, headers alone, and jina-turbo for pages and passages with every candidate,
+     the best 30 and the best 20, with the seconds a choice adds; the smallest count that keeps
+     19 and 18 becomes the default;
    - pages that need JavaScript.
 
    Not done yet, each with its reason (2026-12-14):

@@ -5,7 +5,7 @@ It is slower than BM25 or embeddings (it reads every pair) but much better at or
 so it runs only on candidates already picked: the merged search results before the page cut, and
 the BM25 and meaning candidates before the passage cut (retriever/evidence.py).
 
-    model = load_cross_encoder("cross-encoder/ms-marco-MiniLM-L6-v2", "onnx/model.onnx", "")
+    model = load_cross_encoder("jinaai/jina-reranker-v1-turbo-en", "onnx/model_int8.onnx", "")
     model.score([("Who was the 13th chief minister?", "| 13 | Mohammad Nawaz Khokhar | 1993 |")])
 
 Any Hugging Face cross-encoder with an ONNX export and a tokenizer.json works: the session is fed
@@ -38,23 +38,41 @@ class CrossEncoder:
         self.name = name
         self.batch = batch
         self.inputs = [i.name for i in session.get_inputs()]
+        self.pad_id = _pad_id(tokenizer)
         tokenizer.enable_truncation(max_tokens, strategy="longest_first")
-        tokenizer.enable_padding(pad_id=_pad_id(tokenizer), pad_token=_pad_token(tokenizer))
+        tokenizer.no_padding()  # batches are padded here, after sorting by length
+        self._running = threading.Lock()
 
     def score(self, pairs: list[tuple[str, str]]) -> list[float]:
-        """A relevance score for each (query, text) pair; higher is more relevant."""
-        scores: list[float] = []
-        for i in range(0, len(pairs), self.batch):
-            encodings = self.tokenizer.encode_batch(pairs[i : i + self.batch])
+        """A relevance score for each (query, text) pair; higher is more relevant.
+
+        Pairs are scored in batches of similar length, so a short pair is not padded to the length of
+        a long one: the scores are the same as in any other order (padding is masked), at about two
+        thirds of the time for passages of mixed length. One batch runs at a time, because
+        sub-questions that score at once would only share the same CPU cores."""
+        if not pairs:
+            return []
+        encodings = self.tokenizer.encode_batch(pairs)
+        order = sorted(range(len(encodings)), key=lambda i: len(encodings[i].ids))
+        scores = [0.0] * len(pairs)
+        for start in range(0, len(order), self.batch):
+            chunk = order[start : start + self.batch]
+            width = max(len(encodings[i].ids) for i in chunk)
             arrays = {
-                "input_ids": [e.ids for e in encodings],
-                "attention_mask": [e.attention_mask for e in encodings],
-                "token_type_ids": [e.type_ids for e in encodings],
+                "input_ids": [_pad(encodings[i].ids, width, self.pad_id) for i in chunk],
+                "attention_mask": [_pad(encodings[i].attention_mask, width, 0) for i in chunk],
+                "token_type_ids": [_pad(encodings[i].type_ids, width, 0) for i in chunk],
             }
             feed = {name: np.array(arrays[name], dtype=np.int64) for name in self.inputs if name in arrays}
-            logits = np.asarray(self.session.run(None, feed)[0], dtype=np.float64)
-            scores.extend(_relevance(logits.reshape(len(encodings), -1)))
+            with self._running:
+                logits = np.asarray(self.session.run(None, feed)[0], dtype=np.float64)
+            for i, value in zip(chunk, _relevance(logits.reshape(len(chunk), -1))):
+                scores[i] = value
         return scores
+
+
+def _pad(values: list[int], width: int, pad: int) -> list[int]:
+    return list(values) + [pad] * (width - len(values))
 
 
 def _relevance(logits: np.ndarray) -> list[float]:

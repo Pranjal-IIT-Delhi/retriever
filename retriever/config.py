@@ -24,10 +24,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # HHEM-2.1-Open as ONNX fp16 (220 MB), made from vectara/hallucination_evaluation_model at revision
 # de9a5e6b and checked against it (99.7% the same verdicts on 300 RAGTruth pairs); the repository
 # holds the export script. Pinned: a change to the repository needs a release of retriever.
-# MS MARCO MiniLM-L6 (Apache-2.0), int8: 23 MB, under a second for 60 passages on 4 CPU cores
-# (chosen 2026-12-14 over jina-turbo, mxbai-xsmall and gte-modernbert: ROADMAP.md, Phase 6, step 3)
-RERANK_ONNX_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
-RERANK_ONNX_FILE = "onnx/model_quint8_avx2.onnx"
+# jina-reranker-v1-turbo-en (Apache-2.0), int8: 38 MB. On the saved SimpleQA fixtures it brought 19 of 20
+# answers to the extractor at standard depth and 18 at quick (17 and 16 without it); MS MARCO MiniLM-L6
+# gained none and lost two others (2026-12-15: ROADMAP.md, Phase 6, step 3)
+RERANK_ONNX_MODEL = "jinaai/jina-reranker-v1-turbo-en"
+RERANK_ONNX_FILE = "onnx/model_int8.onnx"
 HHEM_MODEL = "pranjal278/hhem-2.1-open-onnx@04e4b5f7de1d6275c0535a5852eacc671eb2b8d4"
 HHEM_TOKENIZER = "google/flan-t5-base@7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
 
@@ -295,6 +296,12 @@ class Settings(BaseSettings):
     rerank_onnx_file: str = Field(default=RERANK_ONNX_FILE, description="The ONNX file in that repository or folder")
     rerank_onnx_tokenizer: str = Field(
         default="", description="Where its tokenizer.json is; empty: the same repository or folder as the model"
+    )
+    rerank_candidates: int = Field(
+        default=0, ge=0, le=500,
+        description="How many of the BM25 and meaning candidates (up to 2 x bm25_candidates) the cross-encoder "
+        "scores, best first; 0: all. Fewer is faster (the time grows with the count) but can drop an answer "
+        "that BM25 and meaning ranked low",
     )
     table_headers: bool = Field(
         default=True,
