@@ -19,3 +19,6 @@ llm_calls*.jsonl
 # Eval outputs and saved answers
 evals/results/
 answers/
+
+# Discovery fixtures: saved search results and pages, large and re-captured on demand
+evals/fixtures/

@@ -378,3 +378,20 @@ def test_statements_cover_every_block():
     )
     keys = [s.key for s in grounding.statements(draft)]
     assert keys == ["tldr", "numbers.0", "table.0", "steps.0", "pros.0", "cons.0", "example", "glossary.0"]
+
+
+@pytest.mark.asyncio
+async def test_a_table_row_is_judged_as_a_sentence_with_its_column_names(ctx, hhem):
+    """simpleqa-2904 (2026-12-15): a bare row ("| 13 | Mohammad Nawaz Khokhar | 1990 |") says
+    nothing of what 13 is. The reader still sees the row; HHEM reads it with the header's names."""
+    ctx.question = "Who was the 13th Deputy Speaker?"
+    ctx.settings.answer_check, ctx.settings.hhem_model = "hhem", "fake"
+    ctx.add_claim(VerifiedClaim(claim="Khokhar was 13th.", quote="| 13 | Mohammad Nawaz Khokhar | 1990–1993 |",
+                                url="https://en.wikipedia.org/wiki/DS", title="Deputy Speaker",
+                                row_sentence="Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar; Time Duration: 1990–1993."))
+    model = hhem(FakeHHEM())
+    draft = sanitize(AnswerDraft.model_validate({"title": "DS", "tldr": {
+        "text": "The 13th Deputy Speaker was Mohammad Nawaz Khokhar.", "claims": ["C1"]}}), {"C1"})
+    await check_answer(ctx, draft)
+    assert model.pairs[0][0] == ("Question: Who was the 13th Deputy Speaker?\n\n(Deputy Speaker) Order: 13; "
+                                 "Deputy Speaker: Mohammad Nawaz Khokhar; Time Duration: 1990–1993.")

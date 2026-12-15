@@ -212,8 +212,10 @@ def calculate(ctx: RunContext, draft: AnswerDraft) -> tuple[set[str], dict[str, 
 # ---------------------------------------------------------------------------
 
 def _source_text(claim: VerifiedClaim) -> str:
+    """A cited quote as HHEM reads it; a table row as a sentence with its column names."""
     label = (claim.title or claim.domain)[:80]
-    return f"({label}) {claim.quote}" if label else claim.quote
+    quote = claim.row_sentence or claim.quote
+    return f"({label}) {quote}" if label else quote
 
 
 _PUNCT = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-"})

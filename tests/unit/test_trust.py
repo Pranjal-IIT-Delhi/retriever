@@ -655,3 +655,52 @@ def test_evals_count_a_disclosure_and_not_a_could_not_check_warning():
     assert run_evals.disclosed(["Only 1 source (a.org) says what the question assumes: “x” At least 2 ..."])
     assert not run_evals.disclosed(["The question assumes “x”; this could not be checked."])
     assert not run_evals.disclosed([])
+
+
+@pytest.mark.asyncio
+async def test_the_assumption_check_reads_table_rows_as_sentences_but_counts_sites_by_quote(settings, hhem):
+    """simpleqa-2904 (2026-12-15): "There is a distinct 13th Deputy Speaker" was "not confirmed by
+    0 of 2 sources" while Wikipedia's table row named him; HHEM scored the bare row 0.24 and the
+    row as a sentence with its column names 0.74 (the real model, on the captured page)."""
+    ctx = RunContext(settings=settings, question="Who was the 13th Deputy Speaker?")
+    row = claim("C1", "https://en.wikipedia.org/wiki/DS", "13 | Mohammad Nawaz Khokhar | 1990–1993",
+                also=[("https://na.gov.pk/list", "13 | Haji M. Nawaz Khokhar | 04-11-1990 To 18-07-1993")])
+    row.row_sentence = "Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar; Time Duration: 1990–1993."
+    row.also[0].row_sentence = "S/No: 13; Name: Haji M. Nawaz Khokhar; Tenure: 04-11-1990 To 18-07-1993."
+    model = hhem(FakeHHEM(score=0.9))
+    check = await check_assumption(ctx, "There is a distinct 13th Deputy Speaker.", [row])
+    assert [p for p, _ in model.pairs] == [row.row_sentence, row.also[0].row_sentence]
+    assert check.confirmed and check.sites == ["wikipedia.org", "na.gov.pk"]
+
+
+def test_name_parts_are_the_word_runs_at_either_end_longest_first():
+    from retriever.trust import name_parts
+
+    parts = name_parts("13th Deputy Speaker of the National Assembly of Pakistan")
+    assert parts[:5] == ["Deputy Speaker of the National Assembly of Pakistan", "Speaker of the National Assembly of Pakistan",
+                         "13th Deputy Speaker of the National Assembly", "13th Deputy Speaker of the National",
+                         "National Assembly of Pakistan"]  # within the 6 looked up
+    assert not any(p.split()[0] in ("of", "the") or p.split()[-1] in ("of", "the") for p in parts)
+    assert "Pakistan" not in parts  # one word alone is too often a common noun with an item of its own
+    assert name_parts("zorbium") == [] and name_parts("Eiffel Tower") == []
+    assert name_parts("Pakistan's 13th Deputy Speaker")[-1] == "Pakistan 13th"
+
+
+@pytest.mark.asyncio
+async def test_a_description_around_a_known_name_is_not_reported_as_not_found(settings):
+    """simpleqa-2904 (2026-12-15): the subject "13th Deputy Speaker of the National Assembly of
+    Pakistan" is a role, not an entity; the run printed "No verified information about ... was found"."""
+    question = "Who was the 13th Deputy Speaker of the National Assembly of Pakistan?"
+    ctx = RunContext(settings=settings, question=question)
+    kb = FakeKB(known=["National Assembly of Pakistan", "Pakistan"])
+    check = await check_subject(ctx, kb, plan_for("13th Deputy Speaker of the National Assembly of Pakistan"))
+    assert (check.exists, check.described) == (True, "National Assembly of Pakistan")
+    assert check.status == "a description, not a name: built around National Assembly of Pakistan (found)"
+    assert subject_notice(check, answered=False) == ""
+    assert len(kb.looked_up) <= 1 + 6  # the subject, then at most 6 of its parts
+
+    # a made-up name is still not found, even with a real word in it
+    ctx = RunContext(settings=settings, question="When was the Zorbium Corporation founded?")
+    kb = FakeKB(known=["corporation"])
+    check = await check_subject(ctx, kb, plan_for("Zorbium Corporation"))
+    assert check.exists is False and "No verified information" in subject_notice(check, answered=False)

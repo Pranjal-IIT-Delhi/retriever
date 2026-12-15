@@ -260,6 +260,7 @@ class SourceRef(BaseModel):
     domain: str = ""
     page: int | None = None
     line: int | None = None
+    row_sentence: str = ""
 
 
 class VerifiedClaim(BaseModel):
@@ -275,6 +276,9 @@ class VerifiedClaim(BaseModel):
     subquestion_id: str = ""
     quote_score: float = 100.0
     support_score: float | None = None
+    row_sentence: str = Field(
+        default="", description="A quote from table rows as a sentence for the meaning checks: each cell named by its "
+        "column ('Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar'); empty for other quotes")
     also: list[SourceRef] = Field(default_factory=list, description="Other sources that state the same fact")
 
     @property

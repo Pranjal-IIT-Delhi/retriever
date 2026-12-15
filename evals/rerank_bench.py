@@ -14,8 +14,9 @@ questions keep their answer up to the pages read and up to the passages sent to 
   candidate scored, then only the best 30 and the best 20 of them (rerank_candidates);
 - then, for the first model at best 20, one change at a time against today's defaults (tables
   as whole passages, pages of 400 words or fewer whole): tables and pages split as before,
-  tables whole only, pages up to 800 words whole, and the sub-question alone given to the
-  cross-encoder (rerank_query). "today" and "headers" split tables and pages as before.
+  tables whole only, pages up to 800 words whole, tables whole up to 150 and up to 400 words
+  (table_passage_words; a bigger table comes in windows of rows), and the sub-question alone given
+  to the cross-encoder (rerank_query). "today" and "headers" split tables and pages as before.
 
 Each row shows the words of the passages sent to the extractor per choice (what a run pays in
 prompt tokens for them, about 1.3 tokens a word), the seconds per choice (one sub-question choosing its pages and passages, model
@@ -82,6 +83,8 @@ def configs(models: list[tuple[str, str, str]]) -> list[tuple[str, dict]]:
             rows += [(f"{name}, best 20: tables and pages split as before", m | SPLIT_AS_BEFORE),
                      (f"{name}, best 20: tables whole, pages split", m | {"whole_page_words": 0}),
                      (f"{name}, best 20: pages up to 800 words whole", m | {"whole_page_words": 800}),
+                     (f"{name}, best 20: tables whole up to 150 words", m | {"table_passage_words": 150}),
+                     (f"{name}, best 20: tables whole up to 400 words", m | {"table_passage_words": 400}),
                      (f"{name}, best 20: the sub-question alone to the cross-encoder", m | {"rerank_query": "question"})]
     return rows
 

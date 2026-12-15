@@ -16,6 +16,7 @@ so follow-up research spends tokens only on new text.
 from __future__ import annotations
 
 import asyncio
+import itertools
 import logging
 import re
 from functools import lru_cache
@@ -120,6 +121,15 @@ def _table_units(text: str, rows: list[tuple[int, int]], max_words: int) -> list
     return units
 
 
+def _table_lead(text: str, group: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """The line just above a table when it is short (a heading such as "List of Deputy Speakers"):
+    it starts the table's passage instead of ending the prose before it. Alone, such a heading
+    was a passage of its own and outranked the table (simpleqa-2904, 2026-12-15)."""
+    if group and len(text[group[-1][0] : group[-1][1]].split()) <= MAX_HEADING_WORDS:
+        return group[-1:]
+    return []
+
+
 def split_passages(
     doc: Document, target_words: int, headers: bool = True, table_words: int = 0, whole_page_words: int = 0
 ) -> list[Passage]:
@@ -130,7 +140,8 @@ def split_passages(
     the numbers are).
 
     `table_words` (0: off): a table is a passage of its own, whole up to that many words, else in
-    windows of rows, never cut in the middle of a row or merged with the prose around it.
+    windows of rows, never cut in the middle of a row or merged with the prose around it; the short
+    line just above it (its heading) starts its first passage, so no heading is a passage alone.
     simpleqa-2904 (2026-12-15): the Deputy Speakers table was cut after row 9, and the passage with
     row 13 ranked 8th, behind three passages of the same page. `whole_page_words` (0: off): a page
     of at most that many words is one passage."""
@@ -158,8 +169,16 @@ def split_passages(
         if table is not None:
             if table not in done_tables:
                 done_tables.add(table)
+                lead = _table_lead(doc.text, group)
+                group = group[: len(group) - len(lead)]
+                words = sum(len(doc.text[a:b].split()) for a, b in group)
+                if group and words < MIN_PASSAGE_WORDS:  # too little left on its own: it goes too
+                    lead, group = group + lead, []
                 flush()
-                passages.extend(passage(a, b) for a, b in _table_units(doc.text, tables[table][2], table_words))
+                units = _table_units(doc.text, tables[table][2], table_words)
+                if lead:
+                    units[0] = (lead[0][0], units[0][1])
+                passages.extend(passage(a, b) for a, b in units)
             continue
         n = len(doc.text[span[0] : span[1]].split())
         if group and words >= MIN_PASSAGE_WORDS and words + n > target_words * 1.5:
@@ -193,16 +212,35 @@ def _is_separator(line: str) -> bool:
     return bool(line.strip()) and not line.strip().strip("|-: ")
 
 
-def block_context(text: str, start: int) -> str:
-    """The heading above, and for a table the header row of, the table or list that the text at
-    `start` sits inside; "" when it is not inside one or starts at the block's first line (so the
-    passage already shows the header). Structure only: trafilatura writes tables as "| a | b |" rows
-    with a "|---|" row under the header, and list items as "- item"."""
+def _lines(text: str) -> list[tuple[int, str]]:
+    """(offset, line) for every line of `text`."""
     lines: list[tuple[int, str]] = []
     offset = 0
     for line in text.split("\n"):
         lines.append((offset, line))
         offset += len(line) + 1
+    return lines
+
+
+_BRACKETED_RE = re.compile(r"\[[^\]]*\]")
+
+
+def _heading_above(lines: list[tuple[int, str]], first: int) -> str:
+    """The short line (no sentence end) among the 3 lines above line `first`, nearest first. Not a
+    table row (an empty "|  |  |" row above a table), nor a line of brackets only (Wikipedia's
+    "[edit]" link on a line of its own)."""
+    before = [line.strip() for _, line in lines[max(0, first - 3) : first]
+              if _BRACKETED_RE.sub("", line).strip() and _line_kind(line) != "table"]
+    return next((b for b in reversed(before)
+                 if len(b.split()) <= MAX_HEADING_WORDS and not b.endswith((".", ":", ";", ","))), "")
+
+
+def block_context(text: str, start: int) -> str:
+    """The heading above, and for a table the header row of, the table or list that the text at
+    `start` sits inside; "" when it is not inside one or starts at the block's first line (so the
+    passage already shows the header). Structure only: trafilatura writes tables as "| a | b |" rows
+    with a "|---|" row under the header, and list items as "- item"."""
+    lines = _lines(text)
     at = max(i for i, (o, _) in enumerate(lines) if o <= start)
     kind = _line_kind(lines[at][1])
     if not kind:
@@ -213,9 +251,7 @@ def block_context(text: str, start: int) -> str:
     if first == at:
         return ""
     parts = []
-    before = [line.strip() for _, line in lines[max(0, first - 3) : first] if line.strip()]
-    heading = next((b for b in reversed(before)
-                    if len(b.split()) <= MAX_HEADING_WORDS and not b.endswith((".", ":", ";", ","))), "")
+    heading = _heading_above(lines, first)
     if heading:
         parts.append(heading)
     if kind == "table":
@@ -227,16 +263,16 @@ def _filled_cells(line: str) -> list[str]:
     return [c.strip() for c in line.strip().strip("|").split("|") if c.strip()]
 
 
-def _table_header(lines: list[tuple[int, str]], first: int, at: int) -> list[str]:
-    """The table's title and header row, when the passage starts below the header. The header is
-    the first row with two or more cells filled, at the top or just under the first "|---|" row
-    (trafilatura marks the header with it): a Wikipedia table can open with a one-cell title row
-    ("| Deputy Speakers of the National Assembly | | | |") above the real header ("| Order |
-    Deputy Speaker | Time Duration | Party |")."""
+def _header_rows(lines: list[tuple[int, str]], first: int) -> tuple[list[str], int | None]:
+    """The title cells and the line index of the header row of the table whose first line is
+    `first`; ([], None) without a header. The header is the first row with two or more cells
+    filled, at the top or just under the first "|---|" row (trafilatura marks the header with it):
+    a Wikipedia table can open with a one-cell title row ("| Deputy Speakers of the National
+    Assembly | | | |") above the real header ("| Order | Deputy Speaker | Time Duration | Party |")."""
     top = lines[first : first + 4]
     separator = next((first + k for k, (_, line) in enumerate(top) if _is_separator(line)), None)
     if separator is None:
-        return []
+        return [], None
     title = []
     for i in range(first, min(separator + 2, len(lines))):
         line = lines[i][1]
@@ -244,10 +280,62 @@ def _table_header(lines: list[tuple[int, str]], first: int, at: int) -> list[str
             continue
         cells = _filled_cells(line)
         if len(cells) >= 2:
-            return [*title, line.strip()] if i < at else []
+            return title, i
         if cells:
             title.append(cells[0])
-    return []
+    return [], None
+
+
+def _table_header(lines: list[tuple[int, str]], first: int, at: int) -> list[str]:
+    """The table's title and header row, when the passage starts below the header."""
+    title, header = _header_rows(lines, first)
+    return [*title, lines[header][1].strip()] if header is not None and header < at else []
+
+
+def _cells(line: str, offset: int) -> list[tuple[str, int, int]]:
+    """Each cell of a "| a | b |" row, empty ones too (they keep the columns aligned): (text, start,
+    end), the offsets in the page text."""
+    bars = [i for i, ch in enumerate(line) if ch == "|"]
+    if not line.rstrip().endswith("|"):
+        bars.append(len(line))
+    return [(line[a + 1 : b].strip(), offset + a + 1, offset + b) for a, b in itertools.pairwise(bars)]
+
+
+def table_sentence(text: str, start: int, end: int) -> str:
+    """The text at `start:end` of a page, when it lies in table rows, as a sentence the meaning
+    checks can read: each cell it covers named by its column, with the table's heading and title
+    in front ("Deputy Speakers. Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar; Time Duration:
+    1993–1996."). "" when the text is not in a table. A row alone ("| 13 | Mohammad Nawaz Khokhar
+    | 1993–1996 |") says nothing of what its values are: on simpleqa-2904 (2026-12-15) the row that
+    answered was dropped and the question's assumption was not confirmed. Structure only: the
+    header row is found as `block_context` finds it."""
+    lines = _lines(text)
+    touched = [i for i, (o, line) in enumerate(lines) if o < end and o + len(line) > start and line.strip()]
+    if not touched or any(_line_kind(lines[i][1]) != "table" for i in touched):
+        return ""
+    first = touched[0]
+    while first > 0 and _line_kind(lines[first - 1][1]) == "table":
+        first -= 1
+    title, header_at = _header_rows(lines, first)
+    names = [c for c, _, _ in _cells(lines[header_at][1], 0)] if header_at is not None else []
+    rows = []
+    for i in touched:
+        offset, line = lines[i]
+        if _is_separator(line) or i == header_at:
+            continue
+        said = []
+        for k, (value, a, b) in enumerate(_cells(line, offset)):
+            if not value or b <= start or a >= end:
+                continue
+            name = names[k] if k < len(names) else ""
+            said.append(f"{name}: {value}" if name and name != value else value)
+        if said:
+            rows.append("; ".join(said))
+    if not rows:
+        return ""
+    context = list(dict.fromkeys(x for x in (_heading_above(lines, first), *title) if x))
+    body = ". ".join(rows) + "."
+    return f"{'; '.join(context)}. {body}" if context else body
 
 
 def passage_text(p: Passage) -> str:
@@ -264,6 +352,26 @@ def _lstrip_len(s: str) -> int:
     return len(s) - len(s.lstrip())
 
 
+_ORDINAL_WORDS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
+                  "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth",
+                  "eighteenth", "nineteenth", "twentieth"]
+_ORDINAL_RE = re.compile(r"\b(?:(\d+)(?:st|nd|rd|th)|(" + "|".join(_ORDINAL_WORDS) + r"))\b", re.IGNORECASE)
+# bm25s's own pattern keeps words of two or more characters; a lone digit ("| 1 |") counts too
+_BM25_TOKEN_PATTERN = r"(?u)\b\w\w+\b|\b\d\b"
+
+
+def bm25_text(text: str) -> str:
+    """Text as BM25 indexes it, for passages and queries alike: an ordinal also gives its number
+    ("13th" -> "13th 13", "first" -> "first 1"), so "the 13th Deputy Speaker" finds the table row
+    "| 13 | Mohammad Nawaz Khokhar |" (simpleqa-2904). Token normalisation, as stemming is."""
+
+    def number(m: re.Match) -> str:
+        n = m.group(1) or str(_ORDINAL_WORDS.index(m.group(2).lower()) + 1)
+        return f"{m.group(0)} {n}"
+
+    return _ORDINAL_RE.sub(number, text)
+
+
 def bm25_rank(query: str, passages: list[Passage], k: int) -> list[Passage]:
     if not passages:
         return []
@@ -271,10 +379,15 @@ def bm25_rank(query: str, passages: list[Passage], k: int) -> list[Passage]:
 
     logging.getLogger("bm25s").setLevel(logging.WARNING)  # bm25s sets its own logger to DEBUG on import
     stemmer = _stemmer()
-    corpus = bm25s.tokenize([passage_text(p) for p in passages], stopwords="en", stemmer=stemmer, show_progress=False)
+
+    def tokenize(texts: list[str]):
+        return bm25s.tokenize([bm25_text(t) for t in texts], token_pattern=_BM25_TOKEN_PATTERN, stopwords="en",
+                              stemmer=stemmer, show_progress=False)
+
+    corpus = tokenize([passage_text(p) for p in passages])
     retriever = bm25s.BM25()
     retriever.index(corpus, show_progress=False)
-    query_tokens = bm25s.tokenize([query], stopwords="en", stemmer=stemmer, show_progress=False)
+    query_tokens = tokenize([query])
     k = min(k, len(passages))
     try:
         indices, scores = retriever.retrieve(query_tokens, k=k, show_progress=False)
@@ -360,18 +473,28 @@ async def rerank(query: str, passages: list[Passage], settings: Settings) -> lis
 
 
 def diversify(passages: list[Passage], limit: int, per_source: int) -> list[Passage]:
+    """Up to `limit` passages, best first, at most `per_source` from one page and no near copies.
+    Slots still empty after that go to the next best passages over the per-page cap (still no
+    near copies): the cap spreads the slots over pages, it must not leave them empty. simpleqa-1715
+    (2026-12-15): 4 of 8 slots were filled, while the answer waited further down one page."""
     chosen: list[Passage] = []
     per_url: dict[str, int] = {}
-    for p in passages:
-        if per_url.get(p.url, 0) >= per_source:
-            continue
+
+    def take(p: Passage, capped: bool) -> None:
+        if (capped and per_url.get(p.url, 0) >= per_source) or any(p is c for c in chosen):
+            return
         if any(fuzz.token_set_ratio(p.text, c.text) >= 92 for c in chosen):
-            continue
+            return
         chosen.append(p)
         per_url[p.url] = per_url.get(p.url, 0) + 1
-        if len(chosen) >= limit:
-            break
-    return chosen
+
+    for capped in (True, False):
+        for p in passages:
+            if len(chosen) >= limit:
+                break
+            take(p, capped)
+    rank = {id(p): i for i, p in enumerate(passages)}
+    return sorted(chosen, key=lambda p: rank[id(p)])  # best first, as ranked
 
 
 async def select_passages(

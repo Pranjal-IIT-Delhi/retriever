@@ -210,7 +210,7 @@ class RunContext:
                     existing.also.append(
                         SourceRef(
                             quote=claim.quote, url=claim.url, title=claim.title, domain=claim.domain,
-                            page=claim.page, line=claim.line,
+                            page=claim.page, line=claim.line, row_sentence=claim.row_sentence,
                         )
                     )
                 self.stats.claims_merged += 1

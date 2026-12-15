@@ -29,7 +29,7 @@ from functools import lru_cache
 from rapidfuzz import fuzz
 
 from .context import RunContext, domain_of
-from .evidence import sentence_spans
+from .evidence import sentence_spans, table_sentence
 from .models import Document, ExtractedClaim, Passage, SentenceClaim, SupportJudgement, VerifiedClaim
 
 logger = logging.getLogger("retriever.verify")
@@ -43,12 +43,14 @@ _CHAR_MAP = {
 
 
 def normalize_with_map(text: str) -> tuple[str, list[int]]:
-    """Normalise text for matching and remember, for each output char, its index in the input."""
+    """Normalise text for matching and remember, for each output char, its index in the input.
+    The "|" between table cells counts as a space: a quote of a table row matches with or without
+    them ("13 Mohammad Nawaz Khokhar" in "| 13 | Mohammad Nawaz Khokhar |")."""
     out: list[str] = []
     index: list[int] = []
     previous_space = True
     for i, ch in enumerate(text):
-        if ch.isspace():
+        if ch.isspace() or ch == "|":
             if not previous_space:
                 out.append(" ")
                 index.append(i)
@@ -160,6 +162,7 @@ def _verified(
         start=start,
         subquestion_id=subquestion_id,
         quote_score=round(score, 1),
+        row_sentence=table_sentence(doc.text, start, end),
     )
     return claim, doc.text[max(0, start - 600) : end + 600]
 
