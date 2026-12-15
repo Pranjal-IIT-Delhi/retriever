@@ -572,7 +572,7 @@ MARS_RESULTS = {
 
 
 @pytest.mark.asyncio
-async def test_mars_one_page_is_not_enough_and_nothing_else_is_researched(settings, hhem):
+async def test_mars_one_page_is_not_enough_even_after_the_question_is_researched(settings, hhem):
     model = hhem(FakeHHEM(score=0.94))
     plan = assumption_plan("A human has walked on Mars.", ["first human walk on mars"],
                            "Who was the first person to walk on Mars?", ["first person to walk on mars"])
@@ -585,10 +585,10 @@ async def test_mars_one_page_is_not_enough_and_nothing_else_is_researched(settin
         "At least 2 independent sources are needed, so it is not answered.")]
     assert report.notices[0] in report.markdown and "Wolf V. Vishniac." not in report.markdown
     assert report.stats.assumption_check == "not confirmed by 1 of 2 sources"
-    # the scout searched the question, then only the assumption: the sub-questions were not researched
-    assert tools.searched == ["Who was the first person to walk on Mars?", "first human walk on mars"]
-    names = [name for name, _ in llm.calls]
-    assert "AnswerDraft" not in names and "Review" not in names
+    # the question is researched too, and its pages are judged again: still one site, so no answer
+    assert tools.searched[:2] == ["Who was the first person to walk on Mars?", "first human walk on mars"]
+    assert "first person to walk on mars" in tools.searched
+    assert "AnswerDraft" not in [name for name, _ in llm.calls]  # researched, but nothing is written
     assert model.pairs and all(h == "A human has walked on Mars." for _, h in model.pairs)
     assert [i.id for i in report.checklist][:2] == ["A1", "S1"]
 
@@ -606,6 +606,21 @@ async def test_a_true_assumption_with_two_sites_is_answered_normally(settings, h
     assert report.draft is not None and report.notices == []
     assert report.stats.assumption_check == "confirmed by 2 of 2 sources"
     assert "Neil Armstrong" in report.draft.tldr.text
+
+
+@pytest.mark.asyncio
+async def test_an_assumption_the_questions_own_pages_confirm_is_answered(settings, hhem):
+    """simpleqa-2904 (2026-12-15): the assumption's own search found nothing, and the question was
+    never researched; the Deputy Speakers table that answers it would have confirmed it too."""
+    hhem(FakeHHEM(score=0.9))
+    plan = assumption_plan("A human has walked on the Moon.", ["moon walk assumption query"],
+                           "Who was the first person to walk on the Moon?", ["first person on the moon"])
+    results = {"first person on the moon": [SearchHit(url=MOON_A, title="A"), SearchHit(url=MOON_B, title="B")]}
+    llm = FakeLLM(handlers(plan, "Neil Armstrong, on 20 July 1969."))
+    report = await ResearchPipeline(settings, llm=llm, tools=FakeTools(results, PAGES), knowledge=FakeKB()).run(
+        "Who was the first person to walk on the Moon?")
+    assert report.stats.assumption_check == "confirmed by 2 of 2 sources"
+    assert report.draft is not None and report.notices == [] and "Neil Armstrong" in report.draft.tldr.text
 
 
 @pytest.mark.asyncio

@@ -63,7 +63,8 @@ async def diagnose(fixture: dict, settings) -> dict | None:
     sent = await select_passages(focus, docs, settings)
     if any(states(p.text, expected, aliases) for p in sent):
         return None
-    passages = [p for d in docs for p in split_passages(d, settings.passage_words, settings.table_headers)]
+    passages = [p for d in docs for p in split_passages(d, settings.passage_words, settings.table_headers,
+                                                   settings.table_passage_words, settings.whole_page_words)]
     candidates = await rerank(focus, await asyncio.to_thread(hybrid_rank, focus, passages, settings), settings)
     rank = next((i for i, p in enumerate(candidates, 1) if states(p.text, expected, aliases)), None)
     # the passage that ranked (or, when none did, the first one stating the answer)

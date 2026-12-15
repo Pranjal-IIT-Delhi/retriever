@@ -103,8 +103,13 @@ class ResearchPipeline:
                 if plan is None:
                     plan, subject = await self._plan(ctx, local)
                     assumption = await self._check_assumption(ctx, plan, local)
-                    if assumption is None or assumption.confirmed:
-                        await self._research(ctx, plan, local)
+                    # the question is researched either way: its own pages often confirm what it
+                    # assumes (simpleqa-2904: the assumption's search found nothing, while the
+                    # Deputy Speakers table on Wikipedia lists the 13th); then the assumption is
+                    # judged again against every verified fact
+                    await self._research(ctx, plan, local)
+                    if assumption is not None and not assumption.confirmed:
+                        assumption = await self._recheck_assumption(ctx, assumption)
                 if assumption is None or assumption.confirmed:
                     draft = await self._write_and_check(ctx, plan)
                 if subject is not None:
@@ -250,6 +255,13 @@ class ResearchPipeline:
         if check is not None:
             ctx.stats.subject_check = check.status
             ctx.emit("stage", f"Subject “{check.asked}”: {check.status}")
+        return check
+
+    async def _recheck_assumption(self, ctx: RunContext, first: AssumptionCheck) -> AssumptionCheck:
+        """The assumption judged again by HHEM, against every quote the research verified."""
+        check = await check_assumption(ctx, first.statement, list(ctx.claims.values()))
+        ctx.stats.assumption_check = check.status
+        ctx.emit("stage", f"Assumption, after the research: {check.status}")
         return check
 
     async def _check_assumption(self, ctx: RunContext, plan: Plan, local: Tools | None) -> AssumptionCheck | None:

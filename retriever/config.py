@@ -333,6 +333,20 @@ class Settings(BaseSettings):
         "scores, best first; 0: all. Fewer is faster (the time grows with the count) but can drop an answer "
         "that BM25 and meaning ranked low",
     )
+    table_passage_words: int = Field(
+        default=400, ge=0, le=5000,
+        description="A table is a passage of its own: whole up to this many words, else windows of whole rows "
+        "of about this size, each with the table's header row as context. 0: tables are split like prose",
+    )
+    whole_page_words: int = Field(
+        default=400, ge=0, le=5000,
+        description="A page of at most this many words is one passage, not split. 0: off",
+    )
+    rerank_query: Literal["joined", "question"] = Field(
+        default="joined",
+        description="What the cross-encoder scores pages and passages against: joined, the sub-question and its "
+        "search queries together; question, the sub-question alone (BM25 and meaning still use them all)",
+    )
     table_headers: bool = Field(
         default=True,
         description="A passage that starts inside a table or list carries the table's header row and the "

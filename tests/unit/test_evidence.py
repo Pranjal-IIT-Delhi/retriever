@@ -129,3 +129,96 @@ def test_the_extractor_label_shows_the_context():
 
     assert source_label(Passage(url="u", title="CM", text="t", start=0)) == "(from CM)"
     assert source_label(Passage(url="u", title="CM", text="t", start=0, context="H; | a | b |")) == "(from CM; H; | a | b |)"
+
+
+# --- tables and small pages as whole passages (simpleqa-2904, 2026-12-15) ---------------------------
+
+NAMES = ["Muhammad Hashim Gazdar", "Ghulam Mustafa", "Tamizuddin Khan", "Abdul Wahab Khan", "Sardar Bahadur",
+         "Ali Bakhsh Talpur", "Abdul Jabbar Khan", "Fazal Ilahi", "Ashraf Khatoon Abbasi", "Syed Sharifuddin",
+         "Mir Abdul Rehman", "Hamid Nasir Chattha", "Mohammad Nawaz Khokhar", "Zafar Ali Shah", "Rasheed Akbar",
+         "Sardar Muhammad Yaqoob", "Faisal Karim Kundi", "Murtaza Javed Abbasi", "Qasim Suri", "Zahid Akram Durrani"]
+ROWS = "\n".join(f"| {i + 1} | {name} | {1947 + 3 * i}–{1950 + 3 * i} | Party {i % 4} |" for i, name in enumerate(NAMES))
+DEPUTY = Document(url="https://en.wikipedia.org/wiki/Deputy_Speaker", title="Deputy Speaker", text=(
+    "The Deputy Speaker of the National Assembly of Pakistan is the second-highest officer of the house. "
+    "Currently, the position is held by Ghulam Mustafa Shah, elected by the members after a general election. " * 2
+    + "\n\nRole and responsibilities\n"
+    + "The Deputy Speaker presides over the house when the Speaker is absent and keeps order in debates. " * 4
+    + "\n\nList of Deputy Speakers [edit]\n"
+    + "| Deputy Speakers of the National Assembly |  |  |  |\n|---|---|---|---|\n"
+    + "| Order | Deputy Speaker | Time Duration | Party |\n" + ROWS
+    + "\n\nSee also\nSpeaker of the National Assembly of Pakistan."))
+
+
+def test_a_table_is_one_passage_of_its_own_with_every_row():
+    """2904: the table was cut after row 9, and the passage holding row 13 ranked 8th of the page."""
+    passages = split_passages(DEPUTY, target_words=120, table_words=400)
+    tables = [p for p in passages if "| 13 | Mohammad Nawaz Khokhar" in p.text]
+    assert len(tables) == 1
+    table = tables[0]
+    assert table.text.startswith("| Deputy Speakers of the National Assembly") and "| 20 | Zahid Akram Durrani" in table.text
+    assert "Role and responsibilities" not in table.text and "See also" not in table.text  # no prose merged in
+    for p in passages:
+        assert DEPUTY.text[p.start : p.start + len(p.text)] == p.text
+
+
+def test_a_big_table_comes_in_windows_of_whole_rows_each_with_the_real_header():
+    passages = split_passages(DEPUTY, target_words=120, table_words=60)
+    windows = [p for p in passages if p.text.lstrip().startswith("|")]
+    assert len(windows) > 2
+    rows_seen = []
+    for w in windows:
+        assert all(line.startswith("|") and line.endswith("|") for line in w.text.splitlines())  # never cut in a row
+        rows_seen += w.text.splitlines()
+    for i, name in enumerate(NAMES):
+        assert any(f"| {i + 1} | {name} |" in r for r in rows_seen)
+    first_rows = [w.text.splitlines()[0] for w in windows[1:]]
+    assert all(any(r == f for r in windows[k].text.splitlines()) for k, f in enumerate(first_rows))  # one row shared
+    # the header is the real one, not the one-cell title row above it
+    assert windows[1].context == ("List of Deputy Speakers [edit]; Deputy Speakers of the National Assembly; "
+                                  "| Order | Deputy Speaker | Time Duration | Party |")
+    assert windows[0].context == ""  # the first window shows the header itself
+
+
+def test_with_table_passages_off_a_table_is_split_like_prose():
+    passages = split_passages(DEPUTY, target_words=60, table_words=0)
+    assert not any("| 1 | Muhammad Hashim Gazdar" in p.text and "| 20 | Zahid Akram Durrani" in p.text for p in passages)
+
+
+def test_a_small_page_is_one_passage_and_a_long_one_is_split():
+    small = Document(url="https://a.org", title="A", text="\n".join(PARAS))
+    assert len(split_passages(small, target_words=30, whole_page_words=400)) == 1
+    assert split_passages(small, target_words=30, whole_page_words=400)[0].text == small.text.strip()
+    long = Document(url="https://a.org", title="A", text="\n".join(PARAS * 20))
+    assert len(split_passages(long, target_words=30, whole_page_words=400)) > 1
+    assert len(split_passages(small, target_words=30, whole_page_words=0)) > 1
+
+
+async def test_the_cross_encoder_can_score_against_the_question_alone(settings, monkeypatch):
+    from retriever import evidence
+
+    class Model:
+        def __init__(self):
+            self.queries = []
+
+        def score(self, pairs):
+            self.queries += [q for q, _ in pairs]
+            return [0.0] * len(pairs)
+
+    model = Model()
+    monkeypatch.setattr(evidence, "load_cross_encoder", lambda *a: model)
+    settings.rerank, settings.embedding_model, settings.whole_page_words = "onnx", "", 0
+    doc = Document(url="https://a.org", title="A", text="\n".join(PARAS * 3))
+    await select_passages("cats sleep hours domestic cats", [doc], settings, rerank_query="How long do cats sleep?")
+    assert model.queries and set(model.queries) == {"How long do cats sleep?"}
+
+
+@pytest.mark.parametrize("whole_page_words", [400, 0])
+async def test_row_13_reaches_the_extractor_with_the_table_whole(settings, whole_page_words):
+    """2904 with today's defaults: the table, header and row 13 included, is among the passages
+    sent, whether the small page is kept whole or split around the table."""
+    settings.whole_page_words, settings.embedding_model = whole_page_words, ""
+    settings.passages_per_subquestion, settings.max_passages_per_source = 3, 3
+    question = "Who was the 13th Deputy Speaker of the National Assembly of Pakistan?"
+    chosen = await select_passages(question, [DEPUTY], settings)
+    holder = [p for p in chosen if "| 13 | Mohammad Nawaz Khokhar" in p.text]
+    assert holder and "| Order | Deputy Speaker | Time Duration | Party |" in holder[0].text

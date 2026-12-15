@@ -76,12 +76,67 @@ def _segments(text: str, max_words: int) -> list[tuple[int, int]]:
 MIN_PASSAGE_WORDS = 8
 
 
-def split_passages(doc: Document, target_words: int, headers: bool = True) -> list[Passage]:
+def _cell_words(text: str) -> int:
+    """Words in table text, the "|" between cells not counted."""
+    return len(text.replace("|", " ").split())
+
+
+def _table_blocks(text: str) -> list[tuple[int, int, list[tuple[int, int]]]]:
+    """Each table (a run of "| ... |" lines, as trafilatura writes them): (start, end, row spans)."""
+    blocks: list[tuple[int, int, list[tuple[int, int]]]] = []
+    rows: list[tuple[int, int]] = []
+    for line in _LINE_RE.finditer(text):
+        if line.group().lstrip().startswith("|"):
+            rows.append((line.start(), line.end()))
+            continue
+        if rows:
+            blocks.append((rows[0][0], rows[-1][1], rows))
+            rows = []
+    if rows:
+        blocks.append((rows[0][0], rows[-1][1], rows))
+    return blocks
+
+
+def _table_units(text: str, rows: list[tuple[int, int]], max_words: int) -> list[tuple[int, int]]:
+    """A table as passages: whole when it has at most `max_words`; else windows of rows of about
+    `max_words`, one row shared between neighbours. The first window starts at the table's top, so
+    it shows the header; the others get it as context (`block_context`)."""
+    if _cell_words(text[rows[0][0] : rows[-1][1]]) <= max_words:
+        return [(rows[0][0], rows[-1][1])]
+    units: list[tuple[int, int]] = []
+    first = 0
+    while first < len(rows):
+        last, words = first, 0
+        while last < len(rows):
+            n = _cell_words(text[rows[last][0] : rows[last][1]])
+            if words and words + n > max_words:
+                break
+            words += n
+            last += 1
+        units.append((rows[first][0], rows[last - 1][1]))
+        if last >= len(rows):
+            break
+        first = last - 1 if last - 1 > first else last  # share a row, unless the window is one row
+    return units
+
+
+def split_passages(
+    doc: Document, target_words: int, headers: bool = True, table_words: int = 0, whole_page_words: int = 0
+) -> list[Passage]:
     """Passages of about `target_words`. No text is dropped: a short piece (a heading, a one-line
     fact such as "Total: 184,000 euros.") joins the next passage, or the previous one at the end.
     With `headers`, a passage that starts inside a table or list carries its heading and header row
     as `context` (a table row alone, "| 13 | Mohammad Nawaz Khokhar | 1993 |", says nothing of what
-    the numbers are)."""
+    the numbers are).
+
+    `table_words` (0: off): a table is a passage of its own, whole up to that many words, else in
+    windows of rows, never cut in the middle of a row or merged with the prose around it.
+    simpleqa-2904 (2026-12-15): the Deputy Speakers table was cut after row 9, and the passage with
+    row 13 ranked 8th, behind three passages of the same page. `whole_page_words` (0: off): a page
+    of at most that many words is one passage."""
+    if whole_page_words and doc.text.strip() and _cell_words(doc.text) <= whole_page_words:
+        raw = doc.text
+        return [Passage(url=doc.url, title=doc.title, text=raw.strip(), start=_lstrip_len(raw))]
     passages: list[Passage] = []
     group: list[tuple[int, int]] = []
     words = 0
@@ -96,7 +151,16 @@ def split_passages(doc: Document, target_words: int, headers: bool = True) -> li
             passages.append(passage(group[0][0], group[-1][1]))
         group, words = [], 0
 
+    tables = _table_blocks(doc.text) if table_words else []
+    done_tables: set[int] = set()
     for span in _segments(doc.text, max_words=target_words * 2):
+        table = next((i for i, (a, b, _) in enumerate(tables) if a <= span[0] < b), None)
+        if table is not None:
+            if table not in done_tables:
+                done_tables.add(table)
+                flush()
+                passages.extend(passage(a, b) for a, b in _table_units(doc.text, tables[table][2], table_words))
+            continue
         n = len(doc.text[span[0] : span[1]].split())
         if group and words >= MIN_PASSAGE_WORDS and words + n > target_words * 1.5:
             flush()
@@ -154,9 +218,36 @@ def block_context(text: str, start: int) -> str:
                     if len(b.split()) <= MAX_HEADING_WORDS and not b.endswith((".", ":", ";", ","))), "")
     if heading:
         parts.append(heading)
-    if kind == "table" and first + 1 < len(lines) and _is_separator(lines[first + 1][1]) and first + 1 < at:
-        parts.append(lines[first][1].strip())
+    if kind == "table":
+        parts += _table_header(lines, first, at)
     return "; ".join(parts)
+
+
+def _filled_cells(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|") if c.strip()]
+
+
+def _table_header(lines: list[tuple[int, str]], first: int, at: int) -> list[str]:
+    """The table's title and header row, when the passage starts below the header. The header is
+    the first row with two or more cells filled, at the top or just under the first "|---|" row
+    (trafilatura marks the header with it): a Wikipedia table can open with a one-cell title row
+    ("| Deputy Speakers of the National Assembly | | | |") above the real header ("| Order |
+    Deputy Speaker | Time Duration | Party |")."""
+    top = lines[first : first + 4]
+    separator = next((first + k for k, (_, line) in enumerate(top) if _is_separator(line)), None)
+    if separator is None:
+        return []
+    title = []
+    for i in range(first, min(separator + 2, len(lines))):
+        line = lines[i][1]
+        if _is_separator(line):
+            continue
+        cells = _filled_cells(line)
+        if len(cells) >= 2:
+            return [*title, line.strip()] if i < at else []
+        if cells:
+            title.append(cells[0])
+    return []
 
 
 def passage_text(p: Passage) -> str:
@@ -284,14 +375,17 @@ def diversify(passages: list[Passage], limit: int, per_source: int) -> list[Pass
 
 
 async def select_passages(
-    query: str, docs: list[Document], settings: Settings, exclude: set[tuple[str, int]] | None = None
+    query: str, docs: list[Document], settings: Settings, exclude: set[tuple[str, int]] | None = None,
+    rerank_query: str = "",
 ) -> list[Passage]:
-    """The best passages for `query`. Passages whose key is in `exclude` are left out."""
-    passages = [p for doc in docs for p in split_passages(doc, settings.passage_words, settings.table_headers)]
+    """The best passages for `query`. Passages whose key is in `exclude` are left out. The
+    cross-encoder scores against `rerank_query` when given (settings.rerank_query)."""
+    passages = [p for doc in docs for p in split_passages(doc, settings.passage_words, settings.table_headers,
+                                                       settings.table_passage_words, settings.whole_page_words)]
     if exclude:
         passages = [p for p in passages if passage_key(p) not in exclude]
     candidates = await asyncio.to_thread(hybrid_rank, query, passages, settings)
-    ranked = await rerank(query, candidates, settings)
+    ranked = await rerank(rerank_query or query, candidates, settings)
     selected = diversify(ranked, settings.passages_per_subquestion, settings.max_passages_per_source)
     for i, p in enumerate(selected, 1):
         p.id = f"P{i}"

@@ -96,11 +96,13 @@ def queries_for(fixture: dict, which: str) -> list[str]:
 
 
 async def measure(
-    fixtures: list[dict], settings, providers: list[str] | None = None, lost: dict[str, list[str]] | None = None
+    fixtures: list[dict], settings, providers: list[str] | None = None, lost: dict[str, list[str]] | None = None,
+    words: dict[str, int] | None = None,
 ) -> dict[str, dict[str, int]]:
     """Per query set: the number of questions whose answer is present after each step (only the
     results of `providers`, when given). `lost`, when given, collects per query set the ids of the
-    questions whose answer was on a page read but in no passage sent."""
+    questions whose answer was on a page read but in no passage sent; `words`, the words of the
+    passages sent, summed per query set."""
     from retriever.evidence import select_passages
     from retriever.models import Document, SearchHit
     from retriever.pages import first_good
@@ -117,14 +119,18 @@ async def measure(
             lists = [[SearchHit(**h) for h in f["searches"].get(q, [])
                       if providers is None or h.get("provider") in providers] for q in queries]
             focus = " ".join([f["question"], *queries])
-            hits = await pick_pages(focus, lists, settings, max(settings.page_candidates, settings.pages_per_subquestion))
+            model_query = f["question"] if settings.rerank_query == "question" else focus
+            hits = await pick_pages(model_query, lists, settings,
+                                    max(settings.page_candidates, settings.pages_per_subquestion))
             if any(states(f"{h.title}: {h.snippet}", expected, aliases) for h in hits):
                 counts[which]["search"] += 1
             pages = {u: Document(**p) for u, p in f["pages"].items()}
             docs = first_good(hits, pages, f.get("verdicts") or {}, settings.pages_per_subquestion)
             on_pages = any(states(d.text, expected, aliases) for d in docs)
             counts[which]["pages"] += on_pages
-            passages = await select_passages(focus, docs, settings) if docs else []
+            passages = await select_passages(focus, docs, settings, rerank_query=model_query) if docs else []
+            if words is not None:
+                words[which] = words.get(which, 0) + sum(len(p.text.replace("|", " ").split()) for p in passages)
             if any(states(p.text, expected, aliases) for p in passages):
                 counts[which]["passages"] += 1
             elif lost is not None:

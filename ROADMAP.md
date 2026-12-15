@@ -105,7 +105,9 @@ check is validated with offline tests (`tests/unit/test_trust.py`).
   zirconium?" first.
 - **Assumption:** what the question takes for granted is researched first and needs two
   independent sites supporting it (judged by HHEM); otherwise the question is not answered, and
-  the sentence says why.
+  the sentence says why. Changed 2026-12-15: the question is researched either way, and the
+  assumption is judged again against every verified quote before that decision (simpleqa-2904
+  was never researched because the assumption's own search found nothing).
 - **Single source:** a direct answer from one site starts "Only one source says this".
 - **Unreliable sources:** satire, fiction and fan sites are never read.
 
@@ -303,6 +305,30 @@ fetch, passage selection or extraction.
      "0k", and the route a rescued page came by. Not changed, waiting for numbers: how many pages
      one site may fill (4 Wikipedia and 6 na.gov.pk results on 2904), and how long a slow site
      ranked high may hold the others (na.gov.pk used the 10 s budget).
+
+     simpleqa-2904 traced on a PC (2026-12-15): the answer is row 13 of a numbered table on a
+     3,480-character Wikipedia page. It was lost twice: (1) the assumption check found no source
+     for "a 13th Deputy Speaker existed" and the question was never researched; (2) when it was,
+     the table was cut after row 9, the passage with rows 10-16 ranked 8th, behind three
+     passages of the same page, and the per-site cap of 3 dropped it; the header given to it as
+     context was the table's one-cell title row, not "| Order | Deputy Speaker | ... |". Done:
+     - the question is researched whatever the assumption check found, and the assumption is
+       judged again against every verified quote (Phase 5);
+     - a table is a passage of its own, never merged with prose: whole up to
+       `table_passage_words` (400), else windows of whole rows with one row shared, each with
+       the real header row (the first with two or more cells filled) and the title row;
+     - a page of `whole_page_words` (400) or fewer is one passage;
+     - `rerank_query`: the cross-encoder can score against the sub-question alone (default still
+       the sub-question with its queries, until measured).
+     `rerank_bench` now runs each against today's defaults, with the words sent to the extractor
+     per choice (the token cost), so a gain in answers is weighed against what it costs.
+     `evals/answer_passage_bench.py` measures whether a small model can tell the passages that
+     answer from the rest (the cross-encoder's own score, and the SQuAD 2.0 reader), labelled from
+     the expected answers, with hand labels for "helps without answering" (ok). A model is used
+     to accept or drop passages only if it keeps 95% of the answering passages with a balanced
+     accuracy of 90% or more (plain accuracy is meaningless at 1 answer in 40 passages), on all
+     passages and on tables; until then, at most as a signal to read further. Not measured yet:
+     both need the fixtures, on a PC.
 
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;

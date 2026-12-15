@@ -11,9 +11,14 @@ questions keep their answer up to the pages read and up to the passages sent to 
 - today: search order, BM25 and meaning order, no table headers;
 - headers: the same with table and list headers on split passages;
 - then for each model: pages and passages reranked by it (with headers), with every passage
-  candidate scored, then only the best 30 and the best 20 of them (rerank_candidates).
+  candidate scored, then only the best 30 and the best 20 of them (rerank_candidates);
+- then, for the first model at best 20, one change at a time against today's defaults (tables
+  as whole passages, pages of 400 words or fewer whole): tables and pages split as before,
+  tables whole only, pages up to 800 words whole, and the sub-question alone given to the
+  cross-encoder (rerank_query). "today" and "headers" split tables and pages as before.
 
-Each row shows the seconds per choice (one sub-question choosing its pages and passages, model
+Each row shows the words of the passages sent to the extractor per choice (what a run pays in
+prompt tokens for them, about 1.3 tokens a word), the seconds per choice (one sub-question choosing its pages and passages, model
 included: the time a real run adds to each sub-question on this computer), the questions still
 lost at the passages for the query set "both", and the model file's size. A model is warmed up (downloaded and loaded) before it is
 timed. --models takes names from MODELS below, or name=owner/repo:file for any other export.
@@ -60,14 +65,24 @@ def parse_model(spec: str) -> tuple[str, str, str]:
     return name, repo, filename
 
 
+SPLIT_AS_BEFORE = {"table_passage_words": 0, "whole_page_words": 0}
+
+
 def configs(models: list[tuple[str, str, str]]) -> list[tuple[str, dict]]:
     """(label, settings changes) for each row."""
     off = {"rerank": "off", "page_rerank": "off"}
-    rows = [("today", off | {"table_headers": False}), ("headers", off | {"table_headers": True})]
-    for name, repo, filename in models:
+    rows = [("today", off | SPLIT_AS_BEFORE | {"table_headers": False}),
+            ("headers", off | SPLIT_AS_BEFORE | {"table_headers": True})]
+    for k, (name, repo, filename) in enumerate(models):
         model = {"rerank_onnx_model": repo, "rerank_onnx_file": filename, "rerank_onnx_tokenizer": "", "table_headers": True}
         rows += [(f"{name}: pages + passages" + (f", best {n}" if n else ""),
                   model | {"rerank": "onnx", "page_rerank": "onnx", "rerank_candidates": n}) for n in CANDIDATES]
+        if k == 0:  # one change at a time, against the defaults
+            m = model | {"rerank": "onnx", "page_rerank": "onnx", "rerank_candidates": 20}
+            rows += [(f"{name}, best 20: tables and pages split as before", m | SPLIT_AS_BEFORE),
+                     (f"{name}, best 20: tables whole, pages split", m | {"whole_page_words": 0}),
+                     (f"{name}, best 20: pages up to 800 words whole", m | {"whole_page_words": 800}),
+                     (f"{name}, best 20: the sub-question alone to the cross-encoder", m | {"rerank_query": "question"})]
     return rows
 
 
@@ -99,27 +114,30 @@ async def bench(fixtures: list[dict], base, rows: list[tuple[str, dict]]) -> lis
                 out.append({"label": label, "error": f"model did not load ({load_seconds:.0f}s)"})
                 continue
         lost: dict[str, list[str]] = {}
+        words: dict[str, int] = {}
         started = time.monotonic()
-        counts = await measure(fixtures, settings, lost=lost)
+        counts = await measure(fixtures, settings, lost=lost, words=words)
         seconds = time.monotonic() - started
         choices = sum(c["questions"] for c in counts.values())
         out.append({"label": label, "counts": counts, "lost": lost.get("both", []), "size_mb": size,
-                    "seconds_per_choice": seconds / max(1, choices)})
+                    "seconds_per_choice": seconds / max(1, choices),
+                    "words_per_choice": sum(words.values()) / max(1, choices)})
     return out
 
 
 def table(results: list[dict]) -> str:
-    lines = ["| Setup | logged: pages / passages | both: pages / passages | s per choice | MB | lost (both) |",
-             "|---|---|---|---|---|---|"]
+    lines = ["| Setup | logged: pages / passages | both: pages / passages | words sent | s per choice | MB | lost (both) |",
+             "|---|---|---|---|---|---|---|"]
     for r in results:
         if "error" in r:
-            lines.append(f"| {r['label']} | {r['error']} | | | | |")
+            lines.append(f"| {r['label']} | {r['error']} | | | | | |")
             continue
         c = r["counts"]
         cell = {w: (f"{c[w]['pages']} / {c[w]['passages']} of {c[w]['questions']}" if c[w]["questions"] else "-")
                 for w in ("logged", "both")}
         size = f"{r['size_mb']:.0f}" if r["size_mb"] else "-"
-        lines.append(f"| {r['label']} | {cell['logged']} | {cell['both']} | {r['seconds_per_choice']:.2f} | {size} | "
+        lines.append(f"| {r['label']} | {cell['logged']} | {cell['both']} | {r['words_per_choice']:.0f} | "
+                     f"{r['seconds_per_choice']:.2f} | {size} | "
                      f"{', '.join(r['lost']) or '-'} |")
     return "\n".join(lines)
 
