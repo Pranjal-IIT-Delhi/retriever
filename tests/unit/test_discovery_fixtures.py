@@ -209,3 +209,35 @@ def test_add_queries_searches_only_what_is_missing_and_keeps_what_was_saved(tmp_
         assert json.load(fh) == {"https://example.org/parade": "<p>old</p>"}  # kept
     assert report == ["q1: searched 1, read 1 of 1 new pages"]
     assert asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings)) == []  # nothing left
+
+
+def test_add_queries_does_not_try_again_a_page_that_failed_at_capture(tmp_path, settings, monkeypatch):
+    """A page refused at capture keeps its verdict: reading it now would change what the other query
+    sets replay (2026-12-15: the first add-queries run re-read such pages and was stopped)."""
+    import asyncio
+    import json
+
+    from retriever import fetch, search
+    from retriever.models import Document, SearchHit
+
+    df = load()
+    fixture = json.loads(json.dumps(FIXTURE))
+    fixture["verdicts"] = {"https://example.org/refused": {"state": "blocked", "status": 403}}
+    (tmp_path / "q1.json").write_text(json.dumps(fixture))
+    fetched = []
+
+    async def fake_search(ctx, query):
+        return [SearchHit(title="t", url="https://example.org/refused", snippet="s", provider="exa"),
+                SearchHit(title="t", url="https://example.org/new", snippet="s", provider="exa")]
+
+    async def fake_fetch(ctx, url):
+        fetched.append(url)
+        return Document(url=url, title="t", text="In 1983 the parade named its first grand marshal of color.")
+
+    monkeypatch.setattr(search, "web_search", fake_search)
+    monkeypatch.setattr(fetch, "fetch_document", fake_fetch)
+    asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings))
+    saved = json.loads((tmp_path / "q1.json").read_text())
+    assert fetched == ["https://example.org/new"]
+    assert saved["verdicts"]["https://example.org/refused"] == {"state": "blocked", "status": 403}
+    assert "https://example.org/refused" not in saved["pages"]

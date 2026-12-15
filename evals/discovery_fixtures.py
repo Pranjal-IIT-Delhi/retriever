@@ -308,8 +308,9 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
 
 async def capture_missing(folder: Path, which: str, settings) -> list[str]:
     """Search the queries of `which` that the saved fixtures hold no search for, read only the pages
-    not saved yet, and add both to the fixtures (network, no model). What was saved stays as it is.
-    Returns one line per question changed."""
+    never tried before (not saved, and no verdict: a page that failed or was refused at capture is not
+    tried again, so the other query sets replay as before), and add both to the fixtures (network, no
+    model). Nothing saved is overwritten. Returns one line per question changed."""
     import gzip
     from dataclasses import asdict
 
@@ -332,15 +333,18 @@ async def capture_missing(folder: Path, which: str, settings) -> list[str]:
             ctx.extras["raw_pages"] = {}
             for q in todo:
                 f["searches"][q] = [h.model_dump() for h in await web_search(ctx, q)]
-            new = list(dict.fromkeys(h["url"] for q in todo for h in f["searches"][q] if h["url"] not in f["pages"]))
+            tried = set(f["pages"]) | set(f.get("verdicts") or {})
+            new = list(dict.fromkeys(h["url"] for q in todo for h in f["searches"][q] if h["url"] not in tried))
             docs = await asyncio.gather(*(fetch_document(ctx, u) for u in new))
             for d in docs:
-                if d is not None:
+                if d is not None and d.url not in f["pages"]:
                     f["pages"][d.url] = d.model_dump()
                     f.setdefault("answer_sentences", {})[d.url] = answer_sentences(d.text, f["expected"], f.get("aliases"))
-            f.setdefault("verdicts", {}).update({u: asdict(v) for u, v in ctx.page_verdicts.items()})
-            f.setdefault("raw_headers", {}).update({u: {k: r[k] for k in ("status", "final_url", "headers")}
-                                                     for u, r in ctx.extras["raw_pages"].items()})
+            verdicts, headers = f.setdefault("verdicts", {}), f.setdefault("raw_headers", {})
+            for u, v in ctx.page_verdicts.items():
+                verdicts.setdefault(u, asdict(v))
+            for u, r in ctx.extras["raw_pages"].items():
+                headers.setdefault(u, {k: r[k] for k in ("status", "final_url", "headers")})
             f.setdefault("added_queries", []).extend(todo)  # what was searched later than the rest
             path.write_text(json.dumps(f, ensure_ascii=False, indent=1), encoding="utf-8")
             raw_path = folder / f"{f['id']}.raw.json.gz"
@@ -348,7 +352,9 @@ async def capture_missing(folder: Path, which: str, settings) -> list[str]:
             if raw_path.exists():
                 with gzip.open(raw_path, "rt", encoding="utf-8") as fh:
                     raw = json.load(fh)
-            raw.update({u: r["html"] for u, r in ctx.extras["raw_pages"].items() if r.get("html")})
+            for u, r in ctx.extras["raw_pages"].items():
+                if r.get("html"):
+                    raw.setdefault(u, r["html"])
             with gzip.open(raw_path, "wt", encoding="utf-8") as fh:
                 json.dump(raw, fh, ensure_ascii=False)
             report.append(f"{f['id']}: searched {len(todo)}, read {sum(d is not None for d in docs)} of {len(new)} new pages")
