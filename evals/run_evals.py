@@ -3,12 +3,12 @@
 Usage:
     uv run python evals/run_evals.py                      # all questions
     uv run python evals/run_evals.py --only fact-eiffel   # one question
-    uv run python evals/run_evals.py --limit 5 --depth quick
+    uv run python evals/run_evals.py --limit 5 --budget small
     uv run python evals/run_evals.py --resume evals/results/20261211-101500.json
 
 On a provider with a small rate limit (for example 8,000 tokens per minute), run one model call
 at a time and a few questions first:
-    uv run python evals/run_evals.py --limit 5 --depth quick --llm-concurrency 1
+    uv run python evals/run_evals.py --limit 5 --budget small --llm-concurrency 1
 
 Your-files questions (a made-up company in evals/folder, plus questions that also need the web):
     uv run python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder
@@ -278,7 +278,7 @@ def summarize(rows: list[dict], settings) -> dict:
     return {
         "model": settings.llm_model,
         "mode": settings.mode,
-        "depth": settings.depth,
+        "budget": settings.budget,
         "questions": len(rows),
         "errors": sum(1 for r in rows if "error" in r),
         "verified_ratio": mean([r.get("verified_ratio") for r in rows]),
@@ -325,7 +325,7 @@ async def main() -> None:
     parser.add_argument("--only", nargs="*", help="Question ids to run")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--questions", default=str(HERE / "questions.jsonl"))
-    parser.add_argument("--depth", choices=["quick", "standard", "thorough"])
+    parser.add_argument("--budget", choices=["small", "standard", "large"], help="The model's budget (search reads the same)")
     parser.add_argument("--llm-concurrency", type=int, help="Model calls in flight at once (1 for small rate limits)")
     parser.add_argument("--resume", help="Continue an earlier results file")
     parser.add_argument("--folder", help="Search this folder before the web (for evals/folder_questions.jsonl)")
@@ -338,7 +338,7 @@ async def main() -> None:
     if args.limit:
         items = items[: args.limit]
 
-    settings = load_settings(depth=args.depth, llm_concurrency=args.llm_concurrency)
+    settings = load_settings(budget=args.budget, llm_concurrency=args.llm_concurrency)
     if args.mode:
         settings.mode = args.mode
     if args.folder:
@@ -361,7 +361,7 @@ async def main() -> None:
     done = {r["id"] for r in rows}
     todo = [i for i in items if i["id"] not in done]
     console.print(
-        f"Model: {endpoint.model} ({endpoint.source}), depth: {settings.depth}, "
+        f"Model: {endpoint.model} ({endpoint.source}), budget: {settings.budget}, "
         f"{len(todo)} to run, {len(done)} already done. Saving to {out_file}"
     )
 

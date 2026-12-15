@@ -13,27 +13,33 @@ From lowest to highest priority:
    - Anywhere else: set `RETRIEVER_CONFIG_DIR`
 2. A `.env` file in the current folder
 3. Environment variables
-4. Command-line flags such as `--depth`
+4. Command-line flags such as `--budget`
 
 Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_calls` is `RETRIEVER_MAX_LLM_CALLS`. Lists are written as JSON, for example `RETRIEVER_SEARCH_PROVIDERS='["brave","ddgs"]'`.
 
 `retriever doctor` shows which config file is in use and checks each part of the setup.
 
-## Depth
+## Model budget
 
-`depth` (`quick`, `standard`, `thorough`; default `standard`) sets the research budgets below at once. A budget you set yourself always wins over the preset.
+`budget` (`small`, `standard`, `large`; default `standard`; `--budget` on the command line) sets the model's budgets below at once. A budget you set yourself always wins over the preset.
 
-| Budget | quick | standard | thorough |
+| Budget | small | standard | large |
 |---|---|---|---|
 | `max_llm_calls` | 20 | 50 | 120 |
 | `max_run_tokens` | 40,000 | 120,000 | 300,000 |
 | `max_subquestions` | 2 | 4 | 8 |
 | `max_review_rounds` | 0 | 1 | 3 |
-| `pages_per_subquestion` | 3 | 5 | 8 |
-| `page_candidates` | 10 | 15 | 20 |
-| `passages_per_subquestion` | 6 | 8 | 10 |
 
-`max_run_tokens` counts prompt and reply tokens as the model server reports them; research stops at 75% of it so the answer can still be written and checked (0: no limit). Budgets are limits, not decisions: the model still decides how many sub-questions a question needs, and a one-item plan stays fast at any depth.
+`max_run_tokens` counts prompt and reply tokens as the model server reports them; research stops at 75% of it so the answer can still be written and checked (0: no limit). Budgets are limits, not decisions: the model still decides how many sub-questions a question needs, and a one-item plan stays fast at any budget.
+
+The budget does not change discovery (search, pages, passages), which is code and reads the same amount for every question. `RETRIEVER_DEPTH` and `--depth` (`quick`, `standard`, `thorough`), which used to set both, are gone; an old `RETRIEVER_DEPTH` line in a config file is ignored (`retriever setup` removes it).
+
+## Discovery
+
+| Setting | Default | What it does |
+|---|---|---|
+| `pages_per_subquestion` | 5 | Pages read for each sub-question. The old quick depth read 3: on the saved SimpleQA fixtures it brought one answer fewer to the extractor than 5 (18 of 20 against 19; ROADMAP, Phase 6) |
+| `passages_per_subquestion` | 8 | Passages sent to the extractor for each sub-question (quick read 6) |
 
 ## Language model
 
@@ -100,7 +106,7 @@ Free search (`ddgs`) and Wikipedia's own search (`wikipedia`) need no key and ar
 | `max_page_bytes` | 8000000 | Larger pages are skipped |
 | `max_pdf_pages` | 60 | PDF pages read |
 | `min_document_chars` | 200 | Pages with less text are treated as failed |
-| `page_candidates` | 15 (by depth, above) | Search results a sub-question tries, best first and many at once. A page that is a bot wall, a copy of a page already read, too short or unreadable gives its slot to the next one. Reading stops when `pages_per_subquestion` good pages are in and every better-ranked result has finished |
+| `page_candidates` | 15 | Search results a sub-question tries, best first and many at once. A page that is a bot wall, a copy of a page already read, too short or unreadable gives its slot to the next one. Reading stops when `pages_per_subquestion` good pages are in and every better-ranked result has finished |
 | `page_budget_seconds` | 10 | Once this has passed and at least one good page is in, stop waiting for the rest. Every good page that arrived goes to passage selection |
 | `page_fallbacks` | `["provider","doi","browser","reader","archive"]` | Other routes to a page that refused, tried in this order, for the best-ranked `pages_per_subquestion` results only: `provider` the search provider's own copy of the page (Exa, Tavily), `doi` an open-access copy of a paper found through OpenAlex, `browser` headless Chromium (needs `browser_fallback`), `reader` the Jina Reader (needs `reader_fallback`), `archive` the Internet Archive's copy, cited at the archive's address. A route that does not apply to a page (no copy, no DOI) is not tried. Nothing is done to get past a wall itself |
 | `blocked_site_limit` | 2 | After this many pages of one site were blocked in a run, its other pages are not downloaded, also those already waiting for a slot (the other routes are still tried) |

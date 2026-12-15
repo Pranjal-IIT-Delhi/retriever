@@ -104,11 +104,12 @@ def _search_step(current: dict[str, str]) -> dict[str, str | None]:
     return updates
 
 
-def _depth_step(current: dict[str, str]) -> dict[str, str | None]:
-    console.print("\n[bold cyan]3/3 Default depth[/bold cyan]")
-    console.print("quick: a few pages, no follow-ups · standard: balanced · thorough: more pages and follow-up rounds")
-    depth = Prompt.ask("Depth", choices=["quick", "standard", "thorough"], default=current.get("RETRIEVER_DEPTH", "standard"))
-    return {"RETRIEVER_DEPTH": None if depth == "standard" else depth}
+def _budget_step(current: dict[str, str]) -> dict[str, str | None]:
+    console.print("\n[bold cyan]3/3 Default model budget[/bold cyan]")
+    console.print("small: fewest model calls, no follow-ups · standard: balanced · large: more calls and follow-up rounds")
+    console.print("(search reads the same pages at any budget)")
+    budget = Prompt.ask("Budget", choices=["small", "standard", "large"], default=current.get("RETRIEVER_BUDGET", "standard"))
+    return {"RETRIEVER_BUDGET": None if budget == "standard" else budget, "RETRIEVER_DEPTH": None}
 
 
 def _browser_step() -> None:
@@ -125,7 +126,7 @@ def run_setup() -> None:
     updates: dict[str, str | None] = {}
     updates.update(asyncio.run(_model_step()))
     updates.update(_search_step(current))
-    updates.update(_depth_step(current))
+    updates.update(_budget_step(current))
     write_config(path, updates)
     console.print(f"\n[green]Saved {path}[/green]")
     _browser_step()

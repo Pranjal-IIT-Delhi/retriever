@@ -2,7 +2,8 @@
 fixtures; no language model runs (ROADMAP, Phase 6).
 
     uv run python evals/reader_rank.py evals/fixtures/simpleqa-cloud
-    RETRIEVER_DEPTH=quick uv run python evals/reader_rank.py evals/fixtures/simpleqa-cloud
+    # the old "quick" amount of reading, as the ROADMAP's quick-depth numbers were measured:
+    RETRIEVER_PAGES_PER_SUBQUESTION=3 RETRIEVER_PAGE_CANDIDATES=10 RETRIEVER_PASSAGES_PER_SUBQUESTION=6 uv run python evals/reader_rank.py evals/fixtures/simpleqa-cloud
 
 BM25, meaning and the cross-encoder score how like the question a passage is. A SQuAD 2.0 reader
 (retriever/reader.py, settings.reader_model) asks where in the passage the answer is; a passage's
@@ -34,7 +35,7 @@ from answer_match import states
 from discovery_fixtures import load_fixtures, queries_for, read_pages
 from why_lost import ranked_lists, split_all
 
-TOP = 8  # the accept rule's top 8, at both depths
+TOP = 8  # the accept rule's top 8, at standard and at the old quick amount of reading
 SLOW_SECONDS = 2.0  # flagged when the reader takes more a question
 CAPTION_WORDS = (0, 30)
 CAPTION_QUESTION = "simpleqa-1715"
@@ -83,7 +84,7 @@ async def question_row(fixture: dict, settings, reader, cross_encoder) -> dict:
 
 
 def verdict(rows: list[dict]) -> dict:
-    """The accept rule over the rows of one depth and caption setting."""
+    """The accept rule over the rows of one amount of reading and caption setting."""
     sends = [r for r in rows if r["baseline_sends"]]
     caption = next((r for r in rows if r["id"] == CAPTION_QUESTION), None)
     seconds = sum(r["reader_seconds"] for r in rows) / max(1, len(rows))

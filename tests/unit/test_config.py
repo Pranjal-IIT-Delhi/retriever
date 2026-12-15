@@ -1,6 +1,6 @@
 import pytest
 
-from retriever.config import DEPTH_PRESETS, config_file, load_settings
+from retriever.config import BUDGET_PRESETS, config_file, load_settings
 
 
 @pytest.fixture
@@ -15,36 +15,52 @@ def clean_env(tmp_path, monkeypatch):
 
 def test_defaults_need_no_configuration(clean_env):
     s = load_settings()
-    assert s.depth == "standard"
+    assert s.budget == "standard"
     assert s.llm_base_url == "" and s.llm_model == ""  # detected at run time
     assert s.search_providers[-1] == "ddgs"
 
 
-@pytest.mark.parametrize("depth", ["quick", "standard", "thorough"])
-def test_depth_presets_set_budgets(clean_env, depth):
-    s = load_settings(depth=depth)
-    for name, value in DEPTH_PRESETS[depth].items():
+@pytest.mark.parametrize("budget", ["small", "standard", "large"])
+def test_budget_presets_set_the_model_budgets(clean_env, budget):
+    s = load_settings(budget=budget)
+    for name, value in BUDGET_PRESETS[budget].items():
         assert getattr(s, name) == value
+    assert set(BUDGET_PRESETS[budget]) == {"max_llm_calls", "max_run_tokens", "max_subquestions", "max_review_rounds"}
+
+
+@pytest.mark.parametrize("budget", ["small", "standard", "large"])
+def test_discovery_reads_the_same_at_every_budget(clean_env, budget):
+    """Discovery is code: its amount of reading is fixed at the old standard values, whatever the model may spend."""
+    s = load_settings(budget=budget)
+    assert (s.pages_per_subquestion, s.page_candidates, s.passages_per_subquestion) == (5, 15, 8)
+
+
+def test_an_old_depth_setting_no_longer_changes_anything(clean_env, monkeypatch):
+    monkeypatch.setenv("RETRIEVER_DEPTH", "quick")
+    s = load_settings()
+    assert not hasattr(s, "depth") and s.budget == "standard"
+    assert (s.pages_per_subquestion, s.passages_per_subquestion, s.max_llm_calls) == (5, 8, 50)
 
 
 def test_explicit_values_beat_the_preset(clean_env, monkeypatch):
     monkeypatch.setenv("RETRIEVER_MAX_LLM_CALLS", "33")
-    s = load_settings(depth="thorough")
-    assert s.max_llm_calls == 33
-    assert s.max_subquestions == DEPTH_PRESETS["thorough"]["max_subquestions"]
+    monkeypatch.setenv("RETRIEVER_PASSAGES_PER_SUBQUESTION", "6")
+    s = load_settings(budget="large")
+    assert s.max_llm_calls == 33 and s.passages_per_subquestion == 6
+    assert s.max_subquestions == BUDGET_PRESETS["large"]["max_subquestions"]
 
 
 def test_sources_in_order_config_file_then_dotenv_then_env(clean_env, monkeypatch):
     config_file().parent.mkdir(parents=True)
-    config_file().write_text("RETRIEVER_LLM_MODEL=from-file\nRETRIEVER_BRAVE_API_KEY=k\nRETRIEVER_DEPTH=quick\n")
+    config_file().write_text("RETRIEVER_LLM_MODEL=from-file\nRETRIEVER_BRAVE_API_KEY=k\nRETRIEVER_BUDGET=small\n")
     (clean_env / ".env").write_text("RETRIEVER_LLM_MODEL=from-dotenv\n")
     s = load_settings()
     assert s.llm_model == "from-dotenv"
     assert s.brave_api_key == "k"
-    assert s.max_llm_calls == DEPTH_PRESETS["quick"]["max_llm_calls"]
+    assert s.max_llm_calls == BUDGET_PRESETS["small"]["max_llm_calls"]
     monkeypatch.setenv("RETRIEVER_LLM_MODEL", "from-env")
     assert load_settings().llm_model == "from-env"
-    assert load_settings(llm_model="from-arg", depth=None).llm_model == "from-arg"
+    assert load_settings(llm_model="from-arg", budget=None).llm_model == "from-arg"
 
 
 def test_unprefixed_names_are_ignored(clean_env, monkeypatch):

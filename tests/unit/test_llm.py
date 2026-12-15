@@ -176,12 +176,12 @@ async def test_a_token_budget_of_zero_means_no_limit(ctx):
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
 
 
-def test_each_depth_has_a_token_budget():
+def test_each_budget_has_a_token_limit():
     from retriever.config import Settings
 
-    budgets = [Settings(_env_file=None, depth=d).max_run_tokens for d in ("quick", "standard", "thorough")]
+    budgets = [Settings(_env_file=None, budget=b).max_run_tokens for b in ("small", "standard", "large")]
     assert budgets == [40_000, 120_000, 300_000]
-    assert Settings(_env_file=None, depth="quick", max_run_tokens=5).max_run_tokens == 5  # an explicit setting wins
+    assert Settings(_env_file=None, budget="small", max_run_tokens=5).max_run_tokens == 5  # an explicit setting wins
 
 
 PASSAGES = "PASSAGES: " + "long source text " * 200

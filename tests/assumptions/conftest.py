@@ -44,7 +44,7 @@ class Results:
         return next((r for r in self.rows if r["id"] == question_id), None)
 
     def __str__(self) -> str:
-        return f"{self.path.name} ({self.summary.get('model')}, depth {self.summary.get('depth')})"
+        return f"{self.path.name} ({self.summary.get('model')}, budget {self.summary.get('budget') or self.summary.get('depth')})"
 
 
 def load(path: Path) -> Results:
@@ -62,7 +62,7 @@ def run_evals(questions: str, *extra: str) -> Path:
     RESULTS.mkdir(exist_ok=True)
     before = set(RESULTS.glob("*.json"))
     command = [sys.executable, str(EVALS / "run_evals.py"), "--questions", str(EVALS / questions),
-               "--depth", "quick", "--llm-concurrency", "1", *extra]
+               "--budget", "small", "--llm-concurrency", "1", *extra]
     subprocess.run(command, cwd=ROOT, check=True)
     new = sorted(set(RESULTS.glob("*.json")) - before, key=lambda p: p.stat().st_mtime)
     if not new:

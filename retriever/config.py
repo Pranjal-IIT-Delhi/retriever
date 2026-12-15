@@ -2,13 +2,15 @@
 
 Settings are read, in increasing priority, from: the user config file written by
 `retriever setup`, a `.env` file in the current folder, environment variables prefixed
-`RETRIEVER_`, and finally explicit arguments (such as `--depth`).
+`RETRIEVER_`, and finally explicit arguments (such as `--budget`).
 
 Everything here is a connection setting or a *budget*. None of these values decide what
 kind of question was asked or how to answer it: the model decides that.
 
 Most people need none of this: the model server and model are detected automatically,
-and `RETRIEVER_DEPTH` (quick / standard / thorough) sets all budgets at once.
+and `RETRIEVER_BUDGET` (small / standard / large) sets all the model's budgets at once.
+Discovery (search, pages, passages) is code and always reads the same amount: its settings
+below are fixed values, not tied to a budget.
 """
 
 from __future__ import annotations
@@ -91,37 +93,16 @@ DEFAULT_UNRELIABLE_SOURCES = [
     "nationalreport.net",
 ]
 
-Depth = Literal["quick", "standard", "thorough"]
+Budget = Literal["small", "standard", "large"]
 
-# Each depth is a set of budgets. Settings given explicitly always win over the preset.
-DEPTH_PRESETS: dict[str, dict[str, int]] = {
-    "quick": {
-        "max_llm_calls": 20,
-        "max_run_tokens": 40_000,
-        "max_subquestions": 2,
-        "max_review_rounds": 0,
-        "pages_per_subquestion": 3,
-        "page_candidates": 10,
-        "passages_per_subquestion": 6,
-    },
-    "standard": {
-        "max_llm_calls": 50,
-        "max_run_tokens": 120_000,
-        "max_subquestions": 4,
-        "max_review_rounds": 1,
-        "pages_per_subquestion": 5,
-        "page_candidates": 15,
-        "passages_per_subquestion": 8,
-    },
-    "thorough": {
-        "max_llm_calls": 120,
-        "max_run_tokens": 300_000,
-        "max_subquestions": 8,
-        "max_review_rounds": 3,
-        "pages_per_subquestion": 8,
-        "page_candidates": 20,
-        "passages_per_subquestion": 10,
-    },
+# Each budget is a set of limits on the model: calls, tokens, sub-questions, rounds. Settings given
+# explicitly always win over the preset. Discovery is not in it: it reads the same pages and
+# passages at any budget (pages_per_subquestion 5, page_candidates 15, passages_per_subquestion 8;
+# ROADMAP Phase 6: on the saved fixtures the smaller "quick" values lost answers and saved little).
+BUDGET_PRESETS: dict[str, dict[str, int]] = {
+    "small": {"max_llm_calls": 20, "max_run_tokens": 40_000, "max_subquestions": 2, "max_review_rounds": 0},
+    "standard": {"max_llm_calls": 50, "max_run_tokens": 120_000, "max_subquestions": 4, "max_review_rounds": 1},
+    "large": {"max_llm_calls": 120, "max_run_tokens": 300_000, "max_subquestions": 8, "max_review_rounds": 3},
 }
 
 
@@ -145,8 +126,8 @@ def config_file() -> Path:
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="RETRIEVER_", env_file_encoding="utf-8", extra="ignore")
 
-    # --- How much research to do: sets all budgets below at once ---
-    depth: Depth = "standard"
+    # --- How much the model may do: sets the model budgets below at once (not discovery) ---
+    budget: Budget = "standard"
 
     # --- Language model (any OpenAI-compatible server: Ollama, LM Studio, vLLM, llama.cpp, OpenRouter, OpenAI) ---
     llm_base_url: str = Field(default="", description="Empty: detect a local server automatically")
@@ -182,7 +163,7 @@ class Settings(BaseSettings):
     )
     llm_log_file: str = Field(default="", description="Optional JSONL file recording every model call")
 
-    # --- Budgets (safety limits, not decisions); defaults are the "standard" depth ---
+    # --- Model budgets (safety limits, not decisions); defaults are the "standard" budget ---
     max_llm_calls: int = Field(default=50, ge=5, le=2000)
     max_run_tokens: int = Field(
         default=120_000, ge=0, le=10_000_000,
@@ -425,8 +406,8 @@ class Settings(BaseSettings):
     )
 
     @model_validator(mode="after")
-    def _apply_depth(self) -> Settings:
-        for name, value in DEPTH_PRESETS[self.depth].items():
+    def _apply_budget(self) -> Settings:
+        for name, value in BUDGET_PRESETS[self.budget].items():
             if name not in self.model_fields_set:
                 setattr(self, name, value)
         return self

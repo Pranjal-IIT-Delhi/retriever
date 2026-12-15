@@ -51,7 +51,7 @@ def test_ask_requires_the_token(server):
 def test_bad_requests(server):
     t = server.token
     assert get(server, f"/api/ask?token={t}")[0] == 400
-    assert get(server, f"/api/ask?q=hi&depth=extreme&token={t}")[0] == 400
+    assert get(server, f"/api/ask?q=hi&budget=extreme&token={t}")[0] == 400
     assert get(server, "/nope")[0] == 404
 
 

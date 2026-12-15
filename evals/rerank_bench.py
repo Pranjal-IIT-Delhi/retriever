@@ -2,11 +2,11 @@
 fixtures (ROADMAP, Phase 6, step 3). No language model runs; the models download once.
 
     uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed evals/fixtures/web30
-    uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed --models jina-turbo-int8 minilm-l6-int8 \\
-        --depths quick standard
+    uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed --models jina-turbo-int8 minilm-l6-int8
 
-For each fixture folder and depth it measures, as `discovery_fixtures.py recall` does, how many
-questions keep their answer up to the pages read and up to the passages sent to the extractor:
+For each fixture folder it measures, at discovery's settings (one amount of reading, not tied to
+the model budget) and as `discovery_fixtures.py recall` does, how many questions keep their
+answer up to the pages read and up to the passages sent to the extractor:
 
 - today: search order, BM25 and meaning order, no table headers;
 - headers: the same with table and list headers on split passages;
@@ -179,19 +179,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("folders", type=Path, nargs="+")
     parser.add_argument("--models", nargs="+", default=DEFAULT_MODELS)
-    parser.add_argument("--depths", nargs="+", default=["standard", "quick"], choices=["quick", "standard", "thorough"])
     args = parser.parse_args()
     from retriever import load_settings
 
     rows = configs([parse_model(m) for m in args.models])
+    base = load_settings()
     for folder in args.folders:
         fixtures = load_fixtures(folder)
-        for depth in args.depths:
-            base = load_settings(depth=depth)
-            print(f"\n## {folder.name}, {depth} depth: {base.pages_per_subquestion} pages, "
-                  f"{base.passages_per_subquestion} passages, {len(fixtures)} questions\n")
-            results = asyncio.run(bench(fixtures, base, rows))
-            print(table(results), "", best(results), sep="\n", flush=True)
+        print(f"\n## {folder.name}: {base.pages_per_subquestion} pages, "
+              f"{base.passages_per_subquestion} passages, {len(fixtures)} questions\n")
+        results = asyncio.run(bench(fixtures, base, rows))
+        print(table(results), "", best(results), sep="\n", flush=True)
 
 
 if __name__ == "__main__":

@@ -191,7 +191,8 @@ def _ask(argv: list[str]) -> None:
         "`retriever setup`, `retriever doctor`.",
     )
     parser.add_argument("question", nargs="*", help="Question to research (omit for interactive mode)")
-    parser.add_argument("-d", "--depth", choices=["quick", "standard", "thorough"], help="How much research to do")
+    parser.add_argument("-b", "--budget", choices=["small", "standard", "large"],
+                        help="How much the model may do: calls, tokens, sub-questions, rounds (search reads the same)")
     parser.add_argument("-o", "--output", help="Also save the Markdown answer to this file")
     parser.add_argument("--json", action="store_true", help="Print the full report as JSON")
     parser.add_argument(
@@ -208,7 +209,7 @@ def _ask(argv: list[str]) -> None:
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.ERROR, format="%(levelname)s %(name)s: %(message)s")
-    settings = load_settings(depth=args.depth, sources=args.sources)
+    settings = load_settings(budget=args.budget, sources=args.sources)
     for folder in args.folder:
         if not Path(folder).expanduser().is_dir():
             console.print(f"[red]Not a folder: {folder}[/red]")

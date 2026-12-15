@@ -1,7 +1,8 @@
 """Why a question's answer did not reach the extractor (offline, on saved discovery fixtures).
 
     uv run python evals/why_lost.py evals/fixtures/simpleqa-timed
-    RETRIEVER_DEPTH=quick uv run python evals/why_lost.py evals/fixtures/simpleqa-timed
+    # the old "quick" amount of reading, as the ROADMAP's quick-depth numbers were measured:
+    RETRIEVER_PAGES_PER_SUBQUESTION=3 RETRIEVER_PAGE_CANDIDATES=10 RETRIEVER_PASSAGES_PER_SUBQUESTION=6 uv run python evals/why_lost.py evals/fixtures/simpleqa-timed
 
 For the query set "both" (the planner's logged queries and the question as written), it repeats
 what `discovery_fixtures.py recall` does and, for each question lost on the way, prints where:
