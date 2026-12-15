@@ -38,7 +38,8 @@ _SENTENCE_SPLIT_RE = re.compile(r"(?:[^.!?\n]|[.!?]+(?=[^\s.!?\"'”’)\]]))+(?
 
 
 def passage_key(p: Passage) -> tuple[str, int]:
-    return (p.url, p.start)
+    """A passage's identity: its page and offset; a caption keeps its own offset once widened."""
+    return (p.url, p.start if p.caption_start is None else p.caption_start)
 
 
 def sentence_spans(text: str) -> list[tuple[int, int]]:
@@ -130,8 +131,24 @@ def _table_lead(text: str, group: list[tuple[int, int]]) -> list[tuple[int, int]
     return []
 
 
+# A caption line, as PDFs and pages lay them out: "Figure 5: ...", "Fig. 2. ...", "TABLE 3: ...". A
+# layout marker, as the "|" of a table row is, not a judgement of what the line means.
+_CAPTION_RE = re.compile(r"\s*(?:Figure|FIGURE|Fig\.|FIG\.|Table|TABLE)\s+\d+(?:\.\d+)*\s*[:.]")
+
+
+def _caption_line(text: str, at: int) -> int | None:
+    """The end of the line at offset `at` when that line is a caption and `at` is its start; else None."""
+    line_start = text.rfind("\n", 0, at) + 1
+    if text[line_start:at].strip():
+        return None
+    end = text.find("\n", at)
+    end = len(text) if end < 0 else end
+    return end if _CAPTION_RE.match(text, line_start, end) else None
+
+
 def split_passages(
-    doc: Document, target_words: int, headers: bool = True, table_words: int = 0, whole_page_words: int = 0
+    doc: Document, target_words: int, headers: bool = True, table_words: int = 0, whole_page_words: int = 0,
+    caption_words: int = 0,
 ) -> list[Passage]:
     """Passages of about `target_words`. No text is dropped: a short piece (a heading, a one-line
     fact such as "Total: 184,000 euros.") joins the next passage, or the previous one at the end.
@@ -144,7 +161,12 @@ def split_passages(
     line just above it (its heading) starts its first passage, so no heading is a passage alone.
     simpleqa-2904 (2026-12-15): the Deputy Speakers table was cut after row 9, and the passage with
     row 13 ranked 8th, behind three passages of the same page. `whole_page_words` (0: off): a page
-    of at most that many words is one passage."""
+    of at most that many words is one passage.
+
+    `caption_words` (0: off): a caption line ("Figure 5: A MDS solution ...") is a passage of its
+    own, ranked on its own words; `select_passages` widens a chosen one with up to that many words
+    before it (`caption_window`). simpleqa-1715: the caption that answered closed a 131-word PDF
+    passage about other things, which ranked 27th of 37."""
     if whole_page_words and doc.text.strip() and _cell_words(doc.text) <= whole_page_words:
         raw = doc.text
         return [Passage(url=doc.url, title=doc.title, text=raw.strip(), start=_lstrip_len(raw))]
@@ -164,7 +186,21 @@ def split_passages(
 
     tables = _table_blocks(doc.text) if table_words else []
     done_tables: set[int] = set()
+    caption_end = -1
     for span in _segments(doc.text, max_words=target_words * 2):
+        if span[0] < caption_end:  # the rest of a caption line already taken
+            continue
+        end = _caption_line(doc.text, span[0]) if caption_words else None
+        if end is not None and not any(a <= span[0] < b for a, b, _ in tables):
+            lead = group if words < MIN_PASSAGE_WORDS else []  # a short heading goes with the caption
+            if lead:
+                group, words = [], 0
+            flush()
+            unit = passage(lead[0][0] if lead else span[0], end)
+            unit.caption_start = unit.start
+            passages.append(unit)
+            caption_end = end
+            continue
         table = next((i for i, (a, b, _) in enumerate(tables) if a <= span[0] < b), None)
         if table is not None:
             if table not in done_tables:
@@ -188,7 +224,9 @@ def split_passages(
         if words >= target_words:
             flush()
     if group and words < MIN_PASSAGE_WORDS and passages:  # a short end joins the passage before it
-        passages[-1] = passage(passages[-1].start, group[-1][1])
+        joined = passage(passages[-1].start, group[-1][1])
+        joined.caption_start = passages[-1].caption_start
+        passages[-1] = joined
         group = []
     flush()
     if headers:
@@ -497,6 +535,25 @@ def diversify(passages: list[Passage], limit: int, per_source: int) -> list[Pass
     return sorted(chosen, key=lambda p: rank[id(p)])  # best first, as ranked
 
 
+def caption_window(text: str, p: Passage, words: int, taken: list[tuple[int, int]]) -> Passage:
+    """A chosen caption as the extractor reads it: with up to `words` words of the page text before
+    it, never across a table row nor into the text of another passage chosen from the page (`taken`,
+    (start, end) spans), so nothing is sent twice. The text is the page's own, from its real offset."""
+    floor = max([e for s, e in taken if s < p.start and e <= p.start] + [0])
+    pos, counted = p.start, 0
+    while pos > floor and counted < words:  # line by line, back to a table, the floor or enough words
+        line_start = max(text.rfind("\n", 0, pos - 1) + 1, floor)
+        if _line_kind(text[line_start:pos]) == "table":
+            floor = pos
+            break
+        counted += len(text[line_start:pos].split())
+        pos = line_start
+    before = list(re.finditer(r"\S+", text[max(pos, floor) : p.start]))[-words:] if words else []
+    start = max(pos, floor) + before[0].start() if before else p.start
+    end = p.start + len(p.text)
+    return p.model_copy(update={"text": text[start:end].rstrip(), "start": start})
+
+
 async def select_passages(
     query: str, docs: list[Document], settings: Settings, exclude: set[tuple[str, int]] | None = None,
     rerank_query: str = "",
@@ -504,12 +561,19 @@ async def select_passages(
     """The best passages for `query`. Passages whose key is in `exclude` are left out. The
     cross-encoder scores against `rerank_query` when given (settings.rerank_query)."""
     passages = [p for doc in docs for p in split_passages(doc, settings.passage_words, settings.table_headers,
-                                                       settings.table_passage_words, settings.whole_page_words)]
+                                                       settings.table_passage_words, settings.whole_page_words,
+                                                       settings.caption_context_words)]
     if exclude:
         passages = [p for p in passages if passage_key(p) not in exclude]
     candidates = await asyncio.to_thread(hybrid_rank, query, passages, settings)
     ranked = await rerank(rerank_query or query, candidates, settings)
     selected = diversify(ranked, settings.passages_per_subquestion, settings.max_passages_per_source)
+    if settings.caption_context_words:
+        texts = {d.url: d.text for d in docs}
+        for i, p in enumerate(selected):
+            if p.caption_start is not None:
+                taken = [(q.start, q.start + len(q.text)) for q in selected if q.url == p.url and q is not p]
+                selected[i] = caption_window(texts[p.url], p, settings.caption_context_words, taken)
     for i, p in enumerate(selected, 1):
         p.id = f"P{i}"
     return selected

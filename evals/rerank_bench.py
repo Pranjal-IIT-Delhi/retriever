@@ -15,8 +15,9 @@ questions keep their answer up to the pages read and up to the passages sent to 
 - then, for the first model at best 20, one change at a time against today's defaults (tables
   as whole passages, pages of 400 words or fewer whole): tables and pages split as before,
   tables whole only, pages up to 800 words whole, tables whole up to 150 and up to 400 words
-  (table_passage_words; a bigger table comes in windows of rows), and the sub-question alone given
-  to the cross-encoder (rerank_query). "today" and "headers" split tables and pages as before.
+  (table_passage_words; a bigger table comes in windows of rows), caption units off and with 30
+  words before them (caption_context_words), and the sub-question alone given to the cross-encoder
+  (rerank_query). "today" and "headers" split tables and pages as before.
 
 Each row shows the words of the passages sent to the extractor per choice (what a run pays in
 prompt tokens for them, about 1.3 tokens a word), the seconds per choice (one sub-question choosing its pages and passages, model
@@ -53,6 +54,9 @@ MODELS = {
 # the default (jina-turbo-int8); add others with --models
 DEFAULT_MODELS = ["jina-turbo-int8"]
 CANDIDATES = (0, 30, 20)  # rerank_candidates per row; 0: all
+# caption_context_words per row: off (the default, chosen by the sweep in ROADMAP Phase 6) and the
+# smallest value swept, so the choice can be checked on other fixtures
+CAPTION_WORDS = (0, 30)
 
 
 def parse_model(spec: str) -> tuple[str, str, str]:
@@ -85,6 +89,8 @@ def configs(models: list[tuple[str, str, str]]) -> list[tuple[str, dict]]:
                      (f"{name}, best 20: pages up to 800 words whole", m | {"whole_page_words": 800}),
                      (f"{name}, best 20: tables whole up to 150 words", m | {"table_passage_words": 150}),
                      (f"{name}, best 20: tables whole up to 400 words", m | {"table_passage_words": 400}),
+                     *((f"{name}, best 20: caption units, {n} words before" if n else f"{name}, best 20: caption units off",
+                        m | {"caption_context_words": n}) for n in CAPTION_WORDS),
                      (f"{name}, best 20: the sub-question alone to the cross-encoder", m | {"rerank_query": "question"})]
     return rows
 
