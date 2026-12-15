@@ -20,10 +20,22 @@ Measure (offline, no network):
     uv run python evals/discovery_fixtures.py recall evals/fixtures/simpleqa --providers exa tavily wikipedia
 
 For each way of choosing queries (the planner's logged queries; the question as written; both),
-it repeats what the pipeline does with the saved results (merge, take the first pages, pick
-passages) and counts the questions whose answer is still present after each step: the search
-results (titles and snippets), the pages read, the passages sent to the extractor. Every change to
-search, page reading or passage choice is judged on these numbers.
+it repeats what the pipeline does with the saved results (merge, try page_candidates of them best
+first, keep the first pages_per_subquestion good and distinct ones: a bot wall, a duplicate or an
+unreadable page gives its slot to the next, as retriever/pages.py does; pick passages) and counts
+the questions whose answer is still present after each step: the search results (titles and
+snippets), the pages read, the passages sent to the extractor. Every change to search, page
+reading or passage choice is judged on these numbers.
+
+Audit what reading the pages lost (offline, no network):
+
+    uv run python evals/discovery_fixtures.py audit evals/fixtures/simpleqa
+
+It counts the pages tried by what became of them (read, blocked, short, failed; and through which
+other route), the slots a question would have spent on one page under several addresses, and the
+pages whose raw HTML holds the expected answer while the extracted text does not (the cleaning
+lost it). Fixtures captured since 2026-12-15 keep each page's verdict, HTTP status, final address
+and kept headers in the fixture, and the raw HTML in `<id>.raw.json.gz` beside it.
 
 --providers keeps only the saved results that came from those providers, to see what a setup
 without the others would have found. The capture saved at most search_results_per_query merged
@@ -91,6 +103,7 @@ async def measure(
     questions whose answer was on a page read but in no passage sent."""
     from retriever.evidence import select_passages
     from retriever.models import Document, SearchHit
+    from retriever.pages import first_good
     from retriever.search import pick_pages
 
     counts = {which: dict.fromkeys(STEPS, 0) | {"questions": 0} for which in QUERY_SETS}
@@ -104,10 +117,11 @@ async def measure(
             lists = [[SearchHit(**h) for h in f["searches"].get(q, [])
                       if providers is None or h.get("provider") in providers] for q in queries]
             focus = " ".join([f["question"], *queries])
-            hits = await pick_pages(focus, lists, settings)
+            hits = await pick_pages(focus, lists, settings, max(settings.page_candidates, settings.pages_per_subquestion))
             if any(states(f"{h.title}: {h.snippet}", expected, aliases) for h in hits):
                 counts[which]["search"] += 1
-            docs = [Document(**f["pages"][h.url]) for h in hits if h.url in f["pages"]]
+            pages = {u: Document(**p) for u, p in f["pages"].items()}
+            docs = first_good(hits, pages, f.get("verdicts") or {}, settings.pages_per_subquestion)
             on_pages = any(states(d.text, expected, aliases) for d in docs)
             counts[which]["pages"] += on_pages
             passages = await select_passages(focus, docs, settings) if docs else []
@@ -119,7 +133,80 @@ async def measure(
 
 
 def load_fixtures(folder: Path) -> list[dict]:
-    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*.json"))]
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*.json"))
+            if not p.name.endswith(".raw.json")]
+
+
+def visible_text(html: str) -> str:
+    """All the text a browser would show, scripts and styles left out: what cleaning starts from."""
+    import lxml.html
+
+    try:
+        tree = lxml.html.fromstring(html)
+    except Exception:  # empty or broken markup
+        return ""
+    for bad in tree.xpath("//script|//style|//noscript|//template"):
+        bad.drop_tree()
+    return " ".join(tree.text_content().split())
+
+
+def audit(folder: Path) -> dict:
+    """What reading the saved pages lost: verdicts, duplicate slots, and answers lost in cleaning."""
+    import gzip
+    from collections import Counter
+
+    from retriever.models import Document
+    from retriever.pages import fingerprint, url_key, wall_reason
+
+    verdicts, routes = Counter(), Counter()
+    walls_kept, dup_questions, dup_slots = [], [], 0
+    lost_in_cleaning, raw_pages = [], 0
+    for f in load_fixtures(folder):
+        urls = list(dict.fromkeys(h["url"] for hits in f["searches"].values() for h in hits))
+        saved = f.get("verdicts") or {}
+        for u in urls:
+            v = saved.get(u)
+            if v:
+                verdicts[v["state"]] += 1
+                if v.get("via"):
+                    routes[v["via"]] += 1
+            elif u in f["pages"]:
+                verdicts["read (no verdict saved)"] += 1
+            else:
+                verdicts["not read (no verdict saved)"] += 1
+        # walls that older captures kept as pages
+        for u, p in f["pages"].items():
+            why = wall_reason(200, None, p["text"], p.get("title", ""))
+            if why:
+                walls_kept.append(f"{f['id']}: {u} ({len(p['text'])} chars, {why})")
+        # one page under several addresses among the pages read
+        seen, dups = set(), 0
+        for u in urls:
+            p = f["pages"].get(u)
+            if p is None:
+                continue
+            doc = Document(**p)
+            keys = {url_key(u), fingerprint(doc.text)} | ({url_key(doc.canonical)} if doc.canonical else set())
+            if keys & seen:
+                dups += 1
+            seen |= keys
+        if dups:
+            dup_questions.append(f["id"])
+            dup_slots += dups
+        raw_path = folder / f"{f['id']}.raw.json.gz"
+        if raw_path.exists():
+            with gzip.open(raw_path, "rt", encoding="utf-8") as fh:
+                raw = json.load(fh)
+            for u, html in raw.items():
+                raw_pages += 1
+                if not states(visible_text(html), f["expected"], f.get("aliases")):
+                    continue
+                text = (f["pages"].get(u) or {}).get("text", "")
+                if not states(text, f["expected"], f.get("aliases")):
+                    lost_in_cleaning.append(f"{f['id']}: {u}" + ("" if text else " (no text kept)"))
+    return {"verdicts": dict(verdicts), "other_routes": dict(routes), "walls_kept_as_pages": walls_kept,
+            "questions_with_duplicate_pages": dup_questions, "duplicate_slots": dup_slots,
+            "raw_pages": raw_pages, "answer_lost_in_cleaning": lost_in_cleaning}
 
 
 def table(counts: dict[str, dict[str, int]]) -> str:
@@ -132,6 +219,9 @@ def table(counts: dict[str, dict[str, int]]) -> str:
 
 
 async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path, settings) -> None:
+    import gzip
+    from dataclasses import asdict
+
     import httpx
 
     from retriever.context import RunContext
@@ -148,6 +238,7 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
                 continue
             ctx = RunContext(settings=settings, question=item["question"])
             ctx.http = http
+            ctx.extras["raw_pages"] = {}  # what each server sent (fetch.py), for the cleaning audit
             started = time.monotonic()
             queries = list(dict.fromkeys([item["question"], *logged.get(item["question"], [])]))
             searches = {}
@@ -163,11 +254,18 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
                 "searches": searches, "pages": pages,
                 "answer_sentences": {u: answer_sentences(p["text"], expected, item.get("aliases"))
                                      for u, p in pages.items()},
+                # what became of every address tried: read, blocked, short or failed, why, and how
+                "verdicts": {u: asdict(v) for u, v in ctx.page_verdicts.items()},
+                "raw_headers": {u: {k: r[k] for k in ("status", "final_url", "headers")}
+                                for u, r in ctx.extras["raw_pages"].items()},
                 # what each search and page cost (evals/timing_report.py sums them up)
                 "seconds": round(time.monotonic() - started, 1),
                 "timings": ctx.stats.timings,
             }
             (out / f"{item['id']}.json").write_text(json.dumps(fixture, ensure_ascii=False, indent=1), encoding="utf-8")
+            raw = {u: r["html"] for u, r in ctx.extras["raw_pages"].items() if r.get("html")}
+            with gzip.open(out / f"{item['id']}.raw.json.gz", "wt", encoding="utf-8") as fh:
+                json.dump(raw, fh, ensure_ascii=False)
             found = sum(bool(v) for v in fixture["answer_sentences"].values())
             print(f"{item['id']}: {len(queries)} queries, {len(pages)} of {len(urls)} pages read, answer on {found}, "
                   f"{fixture['seconds']}s")
@@ -184,7 +282,12 @@ def main() -> None:
     rec.add_argument("folder", type=Path)
     rec.add_argument("--json", action="store_true")
     rec.add_argument("--providers", nargs="+", help="keep only these providers' saved results")
+    aud = sub.add_parser("audit", help="walls, duplicates and answers lost in cleaning, on saved fixtures (offline)")
+    aud.add_argument("folder", type=Path)
     args = parser.parse_args()
+    if args.command == "audit":
+        print(json.dumps(audit(args.folder), indent=1, ensure_ascii=False))
+        return
 
     from retriever import load_settings
 

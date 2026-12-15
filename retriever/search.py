@@ -17,7 +17,7 @@ import logging
 import random
 import re
 import threading
-from urllib.parse import quote, urlsplit, urlunsplit
+from urllib.parse import quote, urlsplit
 
 from .config import Settings
 from .context import RunContext, domain_of
@@ -29,9 +29,11 @@ logger = logging.getLogger("retriever.search")
 
 
 def normalize_url(url: str) -> str:
-    parts = urlsplit(url.strip())
-    path = parts.path.rstrip("/") or "/"
-    return urlunsplit((parts.scheme.lower(), parts.netloc.lower().removeprefix("www."), path, parts.query, ""))
+    """One key for one page under several addresses (pages.url_key: percent-encoding, http and
+    https, www. and m., trailing slash, tracking parameters)."""
+    from .pages import url_key
+
+    return url_key(url)
 
 
 def _on_site(domain: str, site: str) -> bool:
@@ -92,13 +94,16 @@ def hit_text(hit: SearchHit) -> str:
     return "\n".join(part for part in (hit.title, hit.url.split("://", 1)[-1], hit.snippet) if part)
 
 
-async def pick_pages(query: str, result_lists: list[list[SearchHit]], settings: Settings) -> list[SearchHit]:
-    """The pages to read: the merged results cut to pages_per_subquestion. With page_rerank on, the
-    first page_rerank_candidates merged results are ordered by the ONNX cross-encoder first, so a
-    page whose title and snippet answer the question is read even when the engines ranked it 8th.
-    If the model cannot load, the search order stands."""
+async def pick_pages(
+    query: str, result_lists: list[list[SearchHit]], settings: Settings, limit: int | None = None
+) -> list[SearchHit]:
+    """The pages to try, best first: the merged results cut to `limit` (pages_per_subquestion when
+    not given; a run passes page_candidates, and pages.read_pages reads them until enough are good).
+    With page_rerank on, the first page_rerank_candidates merged results are ordered by the ONNX
+    cross-encoder first, so a page whose title and snippet answer the question is tried even when
+    the engines ranked it 8th. If the model cannot load, the search order stands."""
     s = settings
-    limit = s.pages_per_subquestion
+    limit = limit or s.pages_per_subquestion
     if s.page_rerank == "off":
         return merge_results(result_lists, s, limit)
     hits = merge_results(result_lists, s, max(limit, s.page_rerank_candidates))
@@ -114,11 +119,12 @@ async def pick_pages(query: str, result_lists: list[list[SearchHit]], settings: 
 
 
 async def choose_pages(ctx: RunContext, query: str, result_lists: list[list[SearchHit]]) -> list[SearchHit]:
-    """`pick_pages` for a run, timed as its own step when the page reranker is on."""
+    """`pick_pages` for a run (page_candidates of them), timed as its own step when the page reranker is on."""
+    limit = max(ctx.settings.page_candidates, ctx.settings.pages_per_subquestion)
     if ctx.settings.page_rerank == "off":
-        return await pick_pages(query, result_lists, ctx.settings)
+        return await pick_pages(query, result_lists, ctx.settings, limit)
     with ctx.timed("page_rerank") as t:
-        hits = await pick_pages(query, result_lists, ctx.settings)
+        hits = await pick_pages(query, result_lists, ctx.settings, limit)
         t["pages"] = len(hits)
     return hits
 
@@ -147,12 +153,15 @@ async def _exa(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
     resp = await ctx.http.post(
         "https://api.exa.ai/search",
         headers={"x-api-key": s.exa_api_key},
-        json={"query": query, "numResults": limit, "type": "auto", "contents": {"text": {"maxCharacters": 800}}},
+        json={"query": query, "numResults": limit, "type": "auto",
+              "contents": {"text": {"maxCharacters": s.provider_text_chars if s.provider_text != "off" else SNIPPET_CHARS}}},
         timeout=s.search_timeout,
     )
     resp.raise_for_status()
     return [
-        SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("text") or "", provider="exa")
+        SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=(r.get("text") or "")[:SNIPPET_CHARS],
+                  content=(r.get("text") or "")[: s.provider_text_chars] if s.provider_text != "off" else "",
+                  provider="exa")
         for r in resp.json().get("results", [])
     ]
 
@@ -162,12 +171,14 @@ async def _tavily(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
     resp = await ctx.http.post(
         "https://api.tavily.com/search",
         headers={"Authorization": f"Bearer {s.tavily_api_key}"},
-        json={"query": query, "max_results": limit, "search_depth": "basic"},
+        json={"query": query, "max_results": limit, "search_depth": "basic",
+              **({"include_raw_content": True} if s.provider_text != "off" else {})},
         timeout=s.search_timeout,
     )
     resp.raise_for_status()
     return [
-        SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("content") or "", provider="tavily")
+        SearchHit(title=r.get("title") or "", url=r.get("url") or "", snippet=r.get("content") or "",
+                  content=(r.get("raw_content") or "")[: s.provider_text_chars], provider="tavily")
         for r in resp.json().get("results", [])
     ]
 
@@ -271,6 +282,25 @@ async def _ddgs(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
 
 
 _TAG = re.compile(r"<[^>]+>")
+# Words a question is framed with. Wikipedia's search ranks by every word given and by popularity, so
+# a whole question ("What day, month, and year did ...") returned unrelated popular pages (Thunderbolts*,
+# The Eras Tour) for a DisneyFest question on 2026-12-15; it is given the remaining words instead.
+QUESTION_WORDS = frozenset((
+    "a", "an", "the", "of", "in", "on", "at", "to", "for", "by", "with", "from", "into", "about", "as", "and",
+    "or", "but", "nor", "than", "then", "that", "this", "these", "those", "it", "its", "is", "are", "was",
+    "were", "be", "been", "being", "am", "do", "does", "did", "done", "has", "have", "had", "having", "can",
+    "could", "will", "would", "shall", "should", "may", "might", "must", "what", "which", "who", "whom",
+    "whose", "when", "where", "why", "how", "whether", "if", "please", "tell", "me", "us", "you", "i", "we",
+    "they", "he", "she", "his", "her", "their", "our", "your", "my", "there", "here", "day", "month", "year",
+    "date", "name", "names", "named", "called", "exactly",
+))
+
+
+def keyword_query(query: str) -> str:
+    """The query without the words it is framed with; the query itself if nothing would be left."""
+    words = re.findall(r"[\w’'\-.]+", query)
+    kept = [w.strip(".") for w in words if w.lower().strip(".’'") not in QUESTION_WORDS and w.strip(".")]
+    return " ".join(kept) if kept else query
 
 
 async def _wikipedia(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
@@ -283,7 +313,8 @@ async def _wikipedia(ctx: RunContext, query: str, limit: int) -> list[SearchHit]
     data = await wikimedia_get(
         ctx,
         f"https://{lang}.wikipedia.org/w/api.php",
-        {"action": "query", "list": "search", "srsearch": query, "srlimit": limit, "format": "json", "utf8": 1},
+        {"action": "query", "list": "search", "srsearch": keyword_query(query), "srlimit": limit, "format": "json",
+         "utf8": 1},
     )
     items = (data.get("query") or {}).get("search") or []
     return [
@@ -358,6 +389,21 @@ def needs_fallback(names: list[str], result_lists: list[list[SearchHit]]) -> boo
     return bool(web) and not any(web)
 
 
+SNIPPET_CHARS = 800  # of a provider's page text, shown to the page reranker as the snippet
+
+
+def keep_provider_text(ctx: RunContext, result_lists: list[list[SearchHit]]) -> None:
+    """Keep the page texts providers returned, by address, for when the page itself cannot be read
+    (fetch.py, the "provider" fallback). The longest copy of a page wins."""
+    store = ctx.extras.setdefault("provider_text", {})
+    for results in result_lists:
+        for hit in results:
+            if hit.content:
+                key = normalize_url(hit.url)
+                if len(hit.content) > len(store.get(key, {}).get("text", "")):
+                    store[key] = {"text": hit.content, "title": hit.title, "provider": hit.provider}
+
+
 def query_key(query: str) -> str:
     """Queries that differ only in case, spacing or end punctuation are the same search."""
     return " ".join(query.lower().split()).strip(" ?!.,;:")
@@ -395,6 +441,7 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
         if backup:
             logger.info("no web results from %s for %r; trying %s", names, query, backup)
             result_lists += await asyncio.gather(*(one(n) for n in backup))
+    keep_provider_text(ctx, result_lists)
     hits = merge_results(result_lists, s, limit)
     ctx.stats.searches += 1
     ctx.search_cache[key] = hits

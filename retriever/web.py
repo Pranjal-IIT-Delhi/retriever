@@ -48,6 +48,16 @@ ul,ol{padding-left:22px}li{margin:6px 0}table{border-collapse:collapse;width:100
 .tradeoffs{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:600px){.tradeoffs{grid-template-columns:1fr}}
 details{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card)}summary{cursor:pointer;font-weight:600}
 .evidence q{font-style:italic}.muted,.stats{color:var(--muted)}.stats{font-size:13px;margin-top:24px}
+#pages section{margin:10px 0}#pages h3{font-size:13px;font-weight:600;margin:0 0 6px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media (max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;line-height:1.35;background:var(--card);min-height:86px;overflow:hidden;transition:border-color .2s,opacity .2s}
+.card .site{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .st{font-size:11px;text-transform:uppercase;letter-spacing:.03em;margin:2px 0}.card .pv{color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card.waiting{opacity:.55}.card.downloading,.card.reading,.card.fallback{border-color:var(--accent)}
+.card.downloading .st,.card.reading .st,.card.fallback .st{color:var(--accent);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}.card.read{border-color:#15803d}.card.used{border-color:#15803d;box-shadow:inset 0 0 0 1px #15803d}
+.card.read .st,.card.used .st{color:#15803d}.card.blocked{border-color:#c2412d}.card.blocked .st{color:#c2412d}
+.card.duplicate,.card.short,.card.failed,.card.skipped,.card.not-needed{opacity:.6}
 [hidden]{display:none!important}.tools{display:flex;gap:8px;margin-top:16px}.tools button{background:var(--card);color:var(--fg);border-color:var(--line);font-size:14px;padding:6px 12px}
 .error{color:#c2412d}
 </style></head><body><main>
@@ -55,7 +65,7 @@ details{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:8p
 <form id="f"><input type="text" id="q" placeholder="Ask a question" autofocus required>
 <select id="depth" title="How much research to do"><option value="quick">Quick</option><option value="standard" selected>Standard</option><option value="thorough">Thorough</option></select>
 <button id="go">Ask</button></form>
-<div id="plan"></div><div id="progress"></div><div id="answer"></div>
+<div id="plan"></div><div id="pages"></div><div id="progress"></div><div id="answer"></div>
 <div class="tools" id="tools" hidden><button id="copy">Copy Markdown</button><button id="save">Save .md</button></div>
 </main><script>
 const TOKEN = "__TOKEN__";
@@ -84,16 +94,52 @@ function checklist(items) {
   }
   return ul;
 }
+const STATE_LABELS = {waiting: 'waiting', downloading: 'downloading', reading: 'reading text', fallback: 'another route',
+  read: 'read', used: 'used', blocked: 'blocked', duplicate: 'duplicate', short: 'too short', failed: 'failed',
+  skipped: 'skipped', 'not needed': 'not needed'};
+const FINAL = ['read', 'used', 'blocked', 'duplicate', 'short', 'failed', 'skipped', 'not needed'];
+const pagesBox = document.getElementById('pages'); let grids = {};
+function card(c) {
+  const d = document.createElement('div'); d.className = 'card ' + c.state.replace(' ', '-'); d.title = c.url;
+  const site = document.createElement('div'); site.className = 'site'; site.textContent = c.rank + '. ' + c.site;
+  const ttl = document.createElement('div'); ttl.className = 'ttl'; ttl.textContent = c.title;
+  const st = document.createElement('div'); st.className = 'st';
+  st.textContent = (STATE_LABELS[c.state] || c.state) + (c.chars ? ' · ' + Math.round(c.chars / 100) / 10 + 'k chars' : '') + (c.via ? ' · ' + c.via : '');
+  const pv = document.createElement('div'); pv.className = 'pv'; pv.textContent = c.preview || c.note || '';
+  d.append(site, ttl, st, pv); return d;
+}
+function gridSummary(cards) {
+  const n = {}; for (const c of cards) n[c.state] = (n[c.state] || 0) + 1;
+  const read = (n.read || 0) + (n.used || 0);
+  const parts = [`${read} page${read === 1 ? '' : 's'} read` + (n.used ? ` (${n.used} used)` : '')];
+  for (const s of ['blocked', 'duplicate', 'short', 'failed', 'skipped', 'not needed']) if (n[s]) parts.push(`${n[s]} ${s}`);
+  return parts.join(', ');
+}
+function drawPages(folded) {
+  const boxes = Object.values(grids).map((g) => {
+    const sec = document.createElement('section'), h = document.createElement('h3');
+    const done = g.cards.every((c) => FINAL.includes(c.state));
+    h.textContent = g.grid + ': ' + g.title + (done ? ' — ' + gridSummary(g.cards) : '');
+    const box = document.createElement('div'); box.className = 'cards'; box.append(...g.cards.map(card));
+    sec.append(h, box); return sec;
+  });
+  if (!folded || !boxes.length) { pagesBox.replaceChildren(...boxes); return; }
+  const all = Object.values(grids).flatMap((g) => g.cards);
+  const det = document.createElement('details'), sum = document.createElement('summary');
+  sum.textContent = 'Pages: ' + gridSummary(all); det.append(sum, ...boxes); pagesBox.replaceChildren(det);
+}
 let markdown = '';
 f.addEventListener('submit', (e) => {
   e.preventDefault();
   const question = q.value.trim(); if (!question) return;
   go.disabled = true; answer.innerHTML = ''; tools.hidden = true; plan.replaceChildren(); progress.textContent = 'Starting...';
+  grids = {}; pagesBox.replaceChildren();
   const params = new URLSearchParams({q: question, depth: document.getElementById('depth').value, token: TOKEN});
   const es = new EventSource('/api/ask?' + params);
   es.addEventListener('progress', (ev) => {
     const data = JSON.parse(ev.data);
     if (data.kind === 'checklist') plan.replaceChildren(checklist(JSON.parse(data.message)));
+    else if (data.kind === 'pages') { const g = JSON.parse(data.message); grids[g.grid] = g; drawPages(false); }
     else if (data.kind !== 'plan') progress.textContent = data.message;
   });
   es.addEventListener('answer', (ev) => {
@@ -102,6 +148,7 @@ f.addEventListener('submit', (e) => {
       const box = document.createElement('details'), sum = document.createElement('summary');
       sum.textContent = data.checklist_summary; box.append(sum, checklist(data.checklist)); plan.replaceChildren(box);
     }
+    drawPages(true);  // fold the page cards to one line once the answer is shown
     progress.textContent = ''; tools.hidden = false; go.disabled = false; es.close();
   });
   es.addEventListener('failure', (ev) => {

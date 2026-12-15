@@ -101,6 +101,7 @@ DEPTH_PRESETS: dict[str, dict[str, int]] = {
         "max_subquestions": 2,
         "max_review_rounds": 0,
         "pages_per_subquestion": 3,
+        "page_candidates": 10,
         "passages_per_subquestion": 6,
     },
     "standard": {
@@ -109,6 +110,7 @@ DEPTH_PRESETS: dict[str, dict[str, int]] = {
         "max_subquestions": 4,
         "max_review_rounds": 1,
         "pages_per_subquestion": 5,
+        "page_candidates": 15,
         "passages_per_subquestion": 8,
     },
     "thorough": {
@@ -117,6 +119,7 @@ DEPTH_PRESETS: dict[str, dict[str, int]] = {
         "max_subquestions": 8,
         "max_review_rounds": 3,
         "pages_per_subquestion": 8,
+        "page_candidates": 20,
         "passages_per_subquestion": 10,
     },
 }
@@ -245,7 +248,7 @@ class Settings(BaseSettings):
 
     # --- Fetching pages ---
     pages_per_subquestion: int = Field(default=5, ge=1, le=20)
-    fetch_concurrency: int = Field(default=8, ge=1, le=64)
+    fetch_concurrency: int = Field(default=16, ge=1, le=64)
     per_host_concurrency: int = Field(default=2, ge=1, le=16)
     fetch_timeout: float = Field(default=15.0, ge=2)
     max_page_bytes: int = Field(default=8_000_000, ge=100_000)
@@ -256,6 +259,33 @@ class Settings(BaseSettings):
     )
     reader_fallback: Literal["jina", "none"] = Field(
         default="jina", description="Retry pages that fail locally through the Jina Reader service"
+    )
+    page_candidates: int = Field(
+        default=15, ge=1, le=50,
+        description="Search results tried per sub-question, best first and many at once; a walled, duplicate or "
+        "unreadable page gives its slot to the next",
+    )
+    page_budget_seconds: float = Field(
+        default=10.0, ge=1,
+        description="Reading stops after this long once at least one good page is in, without waiting for slow pages",
+    )
+    page_fallbacks: list[Literal["provider", "doi", "browser", "reader", "archive"]] = Field(
+        default_factory=lambda: ["provider", "doi", "browser", "reader", "archive"],
+        description="Other routes to a page that is walled, failed or too short, in order, for the best-ranked "
+        "results only: the search provider's own copy, an open-access copy of a DOI, a headless browser, the "
+        "Jina Reader, an archived copy (Internet Archive)",
+    )
+    blocked_site_limit: int = Field(
+        default=2, ge=1, le=20, description="After this many walled pages from one site, its other results are skipped"
+    )
+    provider_text: Literal["fallback", "off"] = Field(
+        default="fallback",
+        description="Ask search providers that can return page text (Exa, Tavily) for it, and use it when the page "
+        "itself cannot be read",
+    )
+    provider_text_chars: int = Field(default=20000, ge=1000, le=200000, description="Most characters kept per provider copy")
+    page_grid: Literal["on", "off"] = Field(
+        default="on", description="Show the pages being read as live cards (web page and terminal)"
     )
     wikimedia_contact: str = Field(
         default="",

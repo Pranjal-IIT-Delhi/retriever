@@ -236,7 +236,44 @@ fetch, passage selection or extraction.
      It reports today, headers alone, and jina-turbo for pages and passages with every candidate,
      the best 30 and the best 20, with the seconds a choice adds; the smallest count that keeps
      19 and 18 becomes the default;
-   - pages that need JavaScript.
+   - pages that need JavaScript;
+   - bot walls, copies of one page and slots that are not refilled (built 2026-12-15, not yet
+     measured). Measured on the saved fixtures first: 8 SimpleQA and 14 web30 pages were bot walls
+     of 233 to 670 characters ("Just a moment...", "Access Denied", "Performing security
+     verification") that passed the 200-character rule and took a slot; on simpleqa-1715, 4 of the
+     5 pages picked were walls. 4 of 20 SimpleQA and 4 of 28 web30 questions spent 2 to 3 of their
+     5 slots on one page under several addresses (percent-encoding, http and https, doi.org and the
+     publisher, `/seasons` and `/seasons/en/`). What changed (`retriever/pages.py`, `fetch.py`):
+     - a page is a wall by facts, not by judging its meaning: a refusing HTTP status, Cloudflare's
+       `cf-mitigated: challenge` header, or a short page whose text is a known interstitial;
+     - one key per page: percent-decoded address without scheme, `www.`/`m.`, index page, trailing
+       slash or tracking parameters; also the page's canonical address, the address it redirected
+       to, and a fingerprint of its text;
+     - a sub-question tries up to `page_candidates` results at once (15 at standard depth), and a
+       wall, copy, short or failed page gives its slot to the next result. It stops when 5 good
+       pages are in and every better-ranked result has finished, or after `page_budget_seconds`
+       (10) with at least one good page. Every good page that arrived goes to passage selection;
+     - a page that refused is read from another route, for the 5 best-ranked results only: the
+       search provider's copy (Exa text, Tavily raw content), an open-access copy through OpenAlex,
+       headless Chromium, the Jina Reader (both checked for walls too), or the Internet Archive.
+       A site that blocked 2 pages is not asked again in that run. No CAPTCHA solving, rotating
+       proxies or disguised browsers;
+     - Wikipedia's search gets the question's keywords: a whole question ("What day, month, and
+       year did ...") returned unrelated popular pages (Thunderbolts*, The Eras Tour) on 2026-12-15;
+     - live page cards (5 a row, web page and terminal; `page_grid`), so the 10-30 s of reading
+       shows what is happening;
+     - fixtures now save each page's verdict (read, blocked, short, failed; why; which route),
+       status, kept headers and final address, and the raw HTML beside them; `recall` replays the
+       refill on them. `audit` counts verdicts, walls older fixtures kept as pages, slots spent on
+       copies, and pages whose visible HTML holds the answer while the cleaned text does not
+       (answers lost in cleaning).
+
+     Found by the new unit tests: when a page and its copy finished together, the copy could keep
+     the slot and the better-ranked original was called the duplicate; the better-ranked address
+     now keeps it. Still to measure, on a PC with search keys (this cloud server gets no ddgs
+     results and HTTP 429 from Wikipedia within minutes, so its numbers would not be
+     representative): `capture` new fixtures, then `recall` against today's 19/20 and 28/28, and
+     `audit` for the walls, copies and cleaning losses left.
 
    Not done yet, each with its reason (2026-12-14):
    - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;

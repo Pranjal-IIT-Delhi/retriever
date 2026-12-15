@@ -137,11 +137,13 @@ def slots_for(frame: QuestionFrame) -> list[Slot] | None:
     return None
 
 
-async def _read(ctx: RunContext, tools: Tools, question: str, queries: list[str]) -> dict[str, Document]:
+async def _read(ctx: RunContext, tools: Tools, question: str, queries: list[str], grid: str = "") -> dict[str, Document]:
+    from .pages import read_pages
+
     hit_lists = await asyncio.gather(*(tools.search(ctx, q) for q in queries))
     hits = await choose_pages(ctx, _join(question, *queries), list(hit_lists))
-    docs = await asyncio.gather(*(tools.fetch(ctx, h.url, h.title) for h in hits))
-    return {d.url: d for d in docs if d is not None}
+    reading = await read_pages(ctx, tools, hits, grid=grid or question, title=question)
+    return {d.url: d for d in reading.docs}
 
 
 async def fill_by_reader(ctx: RunContext, reader: Reader, slot: Slot, tools: Tools, local: Tools | None) -> None:
@@ -155,7 +157,7 @@ async def fill_by_reader(ctx: RunContext, reader: Reader, slot: Slot, tools: Too
             continue
         slot.tried += [q for q in queries if q not in slot.tried]
         ctx.checklist.update(slot.id, state="searching", searches=list(slot.tried))
-        docs = await _read(ctx, source, slot.question, queries)
+        docs = await _read(ctx, source, slot.question, queries, grid=slot.id)
         if docs:
             ctx.checklist.update(slot.id, state="reading")
         passages = await select_passages(_join(slot.question, *queries), list(docs.values()), s)
