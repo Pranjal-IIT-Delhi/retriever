@@ -1,3 +1,4 @@
+import json
 from types import SimpleNamespace
 
 import httpx
@@ -6,7 +7,15 @@ import pytest
 
 from retriever import llm as llm_module
 from retriever.context import BudgetExceeded
-from retriever.llm import OpenAICompatibleLLM, RateLimited, extract_json, parse_duration
+from retriever.llm import (
+    OpenAICompatibleLLM,
+    RateLimited,
+    extract_json,
+    fixed_share,
+    parse_duration,
+    reasoning_text,
+    token_count,
+)
 from retriever.models import QueryRewrite, Review
 
 
@@ -26,9 +35,11 @@ def no_real_waiting(monkeypatch):
 
 
 class FakeCompletions:
-    def __init__(self, replies):
+    def __init__(self, replies, usage=None, message=None):
         self.replies = list(replies)
         self.requests = []
+        self.usage = usage or {"prompt_tokens": 10, "completion_tokens": 5}
+        self.message = message or {}  # extra reply fields, such as the reasoning text
 
     async def create(self, **kwargs):
         self.requests.append(kwargs)
@@ -37,15 +48,15 @@ class FakeCompletions:
             raise reply
         reply, finish = reply if isinstance(reply, tuple) else (reply, "stop")
         return SimpleNamespace(
-            choices=[SimpleNamespace(message=SimpleNamespace(content=reply), finish_reason=finish)],
-            usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5),
+            choices=[SimpleNamespace(message=SimpleNamespace(content=reply, **self.message), finish_reason=finish)],
+            usage=SimpleNamespace(**self.usage),
         )
 
 
-def make_llm(settings, replies):
-    completions = FakeCompletions(replies)
+def make_llm(settings, replies, model=None, usage=None, message=None):
+    completions = FakeCompletions(replies, usage, message)
     client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
-    return OpenAICompatibleLLM(settings, client=client), completions
+    return OpenAICompatibleLLM(settings, client=client, model=model), completions
 
 
 def bad_request(message="response_format not supported"):
@@ -69,15 +80,121 @@ async def test_valid_reply_is_parsed_and_counted(ctx):
 
 
 @pytest.mark.asyncio
-async def test_tokens_are_recorded_per_stage_with_the_instruction_share(ctx):
-    llm, _ = make_llm(ctx.settings, ['{"search_queries": "oops"}', '{"search_queries": ["fixed"]}', '{"done": true, "missing": ""}'])
+async def test_tokens_are_recorded_per_stage_with_the_fixed_prompt_and_schema_apart(ctx):
+    usage = {"prompt_tokens": 1000, "completion_tokens": 50}
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": "oops"}', '{"search_queries": ["fixed"]}',
+                                     '{"done": true, "missing": ""}'], usage=usage)
     await llm.structured(ctx, system="s" * 300, user="u" * 100, schema=QueryRewrite)  # a repair is the same stage
-    await llm.structured(ctx, system="s" * 100, user="u" * 300, schema=Review)
+    system, user = "Review the facts. " * 20, "The facts found so far. " * 60
+    await llm.structured(ctx, system=system, user=user, schema=Review)
     rewrite, review = ctx.stats.stages["rewrite"], ctx.stats.stages["review"]
-    assert (rewrite.calls, rewrite.prompt_tokens, rewrite.completion_tokens) == (2, 20, 10)
-    assert (review.calls, review.prompt_tokens, review.total) == (1, 10, 15)
-    assert review.instruction_tokens == round(10 * 100 / 400)  # the system prompt's share of the prompt
-    assert sum(st.calls for st in ctx.stats.stages.values()) == ctx.stats.llm_calls == 3
+    assert (rewrite.calls, rewrite.prompt_tokens, rewrite.completion_tokens) == (2, 2000, 100)
+    assert (review.calls, review.prompt_tokens, review.total) == (1, 1000, 1050)
+    # json_schema mode: the fixed part is the system prompt and the schema sent beside the messages
+    fixed = system + "\n" + json.dumps(Review.model_json_schema())
+    assert review.instruction_tokens == round(1000 * fixed_share(fixed, user))
+    assert review.instruction_tokens > round(1000 * fixed_share(system, user))  # the schema counts too
+    assert review.used == 1050 - review.instruction_tokens
+    s = ctx.stats
+    assert s.instruction_tokens == sum(st.instruction_tokens for st in s.stages.values())
+    assert (s.input_used, s.tokens_used) == (3000 - s.instruction_tokens, 3150 - s.instruction_tokens)
+    assert sum(st.calls for st in s.stages.values()) == s.llm_calls == 3
+
+
+@pytest.mark.asyncio
+async def test_in_json_mode_the_schema_is_counted_once_inside_the_system_prompt(ctx):
+    ctx.settings.structured_output = "json_object"
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'], usage={"prompt_tokens": 1000,
+                                                                                "completion_tokens": 5})
+    await llm.structured(ctx, system="Write queries.", user="the question " * 50, schema=QueryRewrite)
+    sent_system = completions.requests[0]["messages"][0]["content"]
+    assert json.dumps(QueryRewrite.model_json_schema()) in sent_system
+    assert ctx.stats.instruction_tokens == round(1000 * fixed_share(sent_system, "the question " * 50))
+
+
+def test_the_fixed_share_counts_words_and_runs_of_punctuation():
+    assert fixed_share("one two three", "four") == 0.75
+    assert fixed_share('{"a": {"b": 1}}', "x y z") == 8 / 11  # {" a ": {" b ": 1 }}, then x y z
+    assert fixed_share("", "") == 0.0
+    assert fixed_share("the system prompt", "") == 1.0
+
+
+def test_cached_input_tokens_are_read_as_each_server_reports_them():
+    openai_style = {"prompt_tokens": 2000, "completion_tokens": 10, "prompt_tokens_details": {"cached_tokens": 1920}}
+    deepseek = {"prompt_tokens": 2000, "completion_tokens": 10, "prompt_cache_hit_tokens": 1792}
+    assert token_count(openai_style).cached == 1920
+    assert token_count(deepseek).cached == 1792
+    assert token_count({"prompt_tokens": 2000, "completion_tokens": 10}).cached == 0
+    assert token_count({"prompt_tokens": 9, "completion_tokens": 1, "prompt_tokens_details": None}).cached == 0
+    assert token_count({"prompt_tokens": 9, "completion_tokens": 1,
+                        "prompt_tokens_details": {"cached_tokens": None}}).cached == 0
+
+
+@pytest.mark.asyncio
+async def test_cached_input_is_counted_per_run_and_stage_and_logged(ctx, tmp_path):
+    ctx.settings.llm_log_file = str(tmp_path / "calls.jsonl")
+    usage = {"prompt_tokens": 2000, "completion_tokens": 10, "prompt_tokens_details": {"cached_tokens": 1536}}
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'] * 2, usage=usage)
+    for _ in range(2):
+        await llm.structured(ctx, system="Write queries.", user="the question", schema=QueryRewrite)
+    assert ctx.stats.cached_tokens == ctx.stats.stages["rewrite"].cached_tokens == 3072
+    entry = json.loads((tmp_path / "calls.jsonl").read_text().splitlines()[0])
+    assert entry["cached_tokens"] == 1536 and 0 < entry["instruction_tokens"] < 2000
+
+
+def _hint(request: dict):
+    body = request.get("extra_body") or {}
+    return {k: body[k] for k in ("prompt_cache_key", "cache_prompt") if k in body}
+
+
+@pytest.mark.asyncio
+async def test_openai_gets_a_prompt_cache_key_per_schema(ctx):
+    ctx.settings.llm_base_url = "https://api.openai.com/v1"
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}', '{"done": true, "missing": ""}'])
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    await llm.structured(ctx, system="s", user="u", schema=Review)
+    assert [_hint(r) for r in completions.requests] == [{"prompt_cache_key": "retriever-QueryRewrite"},
+                                                        {"prompt_cache_key": "retriever-Review"}]
+
+
+@pytest.mark.asyncio
+async def test_a_detected_llama_cpp_gets_cache_prompt_beside_the_reasoning_settings(ctx):
+    client = SimpleNamespace(chat=SimpleNamespace(completions=FakeCompletions(['{"search_queries": []}'])))
+    llm = OpenAICompatibleLLM(ctx.settings, client=client, server_name="detected llama.cpp")
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    body = client.chat.completions.requests[0]["extra_body"]
+    assert body == {"chat_template_kwargs": {"enable_thinking": False}, "cache_prompt": True}
+    assert llm_module.REASONING_HINTS[0]["extra_body"] == {"chat_template_kwargs": {"enable_thinking": False}}
+
+
+@pytest.mark.parametrize("base_url", ["https://api.groq.com/openai/v1", "https://openrouter.ai/api/v1",
+                                      "http://localhost:11434/v1", "https://api.deepseek.com/v1"])
+@pytest.mark.asyncio
+async def test_no_other_server_is_sent_a_cache_hint(ctx, base_url):
+    ctx.settings.llm_base_url = base_url
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'])
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert _hint(completions.requests[0]) == {}
+
+
+@pytest.mark.asyncio
+async def test_prompt_cache_off_sends_no_hint(ctx):
+    ctx.settings.llm_base_url = "https://api.openai.com/v1"
+    ctx.settings.prompt_cache = "off"
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'])
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert _hint(completions.requests[0]) == {}
+
+
+@pytest.mark.asyncio
+async def test_a_rejected_cache_hint_is_dropped_once_and_the_call_goes_on(ctx):
+    ctx.settings.llm_base_url = "https://api.openai.com/v1"
+    llm, completions = make_llm(ctx.settings, [bad_request("Unrecognized request argument: prompt_cache_key"),
+                                               '{"search_queries": ["a"]}', '{"search_queries": ["b"]}'])
+    assert (await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)).search_queries == ["a"]
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert [_hint(r) for r in completions.requests] == [{"prompt_cache_key": "retriever-QueryRewrite"}, {}, {}]
+    assert llm.mode == "json_schema"  # not taken for a refused output format
 
 
 @pytest.mark.asyncio
@@ -176,12 +293,12 @@ async def test_a_token_budget_of_zero_means_no_limit(ctx):
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
 
 
-def test_each_depth_has_a_token_budget():
+def test_each_budget_has_a_token_limit():
     from retriever.config import Settings
 
-    budgets = [Settings(_env_file=None, depth=d).max_run_tokens for d in ("quick", "standard", "thorough")]
+    budgets = [Settings(_env_file=None, budget=b).max_run_tokens for b in ("small", "standard", "large")]
     assert budgets == [40_000, 120_000, 300_000]
-    assert Settings(_env_file=None, depth="quick", max_run_tokens=5).max_run_tokens == 5  # an explicit setting wins
+    assert Settings(_env_file=None, budget="small", max_run_tokens=5).max_run_tokens == 5  # an explicit setting wins
 
 
 PASSAGES = "PASSAGES: " + "long source text " * 200
@@ -350,3 +467,104 @@ async def test_each_model_call_is_timed_with_its_stage_and_rate_limit_wait(ctx):
     first, second = [t for t in ctx.stats.timings if t["step"] == "model"]
     assert first["stage"] == "rewrite" and first["rate_limit_wait"] == 0 and first["prompt_tokens"] == 10
     assert 4 < second["rate_limit_wait"] <= 5
+
+
+# --- input, output and reasoning tokens ------------------------------------------------------------
+
+
+def test_token_count_keeps_input_and_output_apart_with_the_reasoning_inside_the_output():
+    usage = SimpleNamespace(prompt_tokens=2000, completion_tokens=700,
+                            completion_tokens_details=SimpleNamespace(reasoning_tokens=500))
+    c = token_count(usage)
+    assert (c.input, c.output, c.reasoning, c.estimated) == (2000, 700, 500, False)
+    # a server whose output count leaves the reasoning out: it is added to the output
+    c = token_count({"prompt_tokens": 100, "completion_tokens": 40, "completion_tokens_details": {"reasoning_tokens": 60}})
+    assert (c.output, c.reasoning) == (100, 60)
+    # no count but the reasoning text: estimated by its share of the output's characters
+    c = token_count(SimpleNamespace(prompt_tokens=100, completion_tokens=300), thinking="t" * 600, content="a" * 300)
+    assert (c.output, c.reasoning, c.estimated) == (300, 200, True)
+    c = token_count(SimpleNamespace(prompt_tokens=100, completion_tokens=300,
+                                    completion_tokens_details=SimpleNamespace(reasoning_tokens=0)),
+                    thinking="t" * 300, content="a" * 300)
+    assert (c.reasoning, c.estimated) == (150, True)  # a 0 count beside reasoning text is not believed
+    # neither: none shown, and None says it is unknown
+    c = token_count(SimpleNamespace(prompt_tokens=100, completion_tokens=30))
+    assert (c.output, c.reasoning, c.estimated) == (30, None, False)
+    assert not token_count(None).reported
+
+
+def test_reasoning_text_is_read_from_the_field_the_server_uses_or_a_think_block():
+    assert reasoning_text(SimpleNamespace(reasoning_content="step 1"), "{}") == "step 1"
+    assert reasoning_text(SimpleNamespace(reasoning="step 2"), "{}") == "step 2"
+    assert reasoning_text(SimpleNamespace(), "<think>step 3</think>{}") == "<think>step 3</think>"
+    assert reasoning_text(SimpleNamespace(), "{}") == ""
+
+
+@pytest.mark.asyncio
+async def test_a_run_counts_input_output_and_reasoning_per_stage_and_in_the_log(ctx, tmp_path):
+    import json
+
+    ctx.settings.llm_log_file = str(tmp_path / "calls.jsonl")
+    usage = {"prompt_tokens": 1000, "completion_tokens": 400, "completion_tokens_details": {"reasoning_tokens": 300}}
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'] * 2, model="openai/gpt-oss-120b", usage=usage,
+                      message={"reasoning": "The user wants..."})
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    s, stage = ctx.stats, ctx.stats.stages["rewrite"]
+    assert (s.prompt_tokens, s.completion_tokens, s.reasoning_tokens, s.reasoning_estimated_calls) == (2000, 800, 600, 0)
+    assert (stage.prompt_tokens, stage.completion_tokens, stage.reasoning_tokens) == (2000, 800, 600)
+    assert ctx.budget.tokens == 2800  # the budget counts input and output (reasoning is already in the output)
+    entry = json.loads((tmp_path / "calls.jsonl").read_text().splitlines()[0])
+    assert (entry["prompt_tokens"], entry["completion_tokens"], entry["reasoning_tokens"]) == (1000, 400, 300)
+    assert (entry["reasoning_estimated"], entry["reasoning"], entry["reasoning_effort"]) == (False, "The user wants...",
+                                                                                             "low")
+
+
+# --- gpt-oss: low reasoning effort on every call -----------------------------------------------------
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("model", ["openai/gpt-oss-120b", "gpt-oss:20b", "GPT-OSS-20B"])
+async def test_gpt_oss_is_asked_for_low_reasoning_effort_on_every_call(ctx, model):
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'] * 2, model=model)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)  # not light: plan, write, round
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    for request in completions.requests:
+        assert request["reasoning_effort"] == "low" and "extra_body" not in request  # never "none": gpt-oss rejects it
+    assert len(completions.requests) == 2  # no rejected request first
+
+
+@pytest.mark.asyncio
+async def test_other_models_get_no_reasoning_setting_on_calls_that_are_not_light(ctx):
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'], model="qwen3-4b")
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert "reasoning_effort" not in completions.requests[0]
+
+
+@pytest.mark.asyncio
+async def test_gpt_oss_low_effort_is_dropped_when_the_server_rejects_it_or_reasoning_settings_are_off(ctx):
+    llm, completions = make_llm(ctx.settings, [bad_request("Unsupported parameter: reasoning_effort"),
+                                               '{"search_queries": []}', '{"search_queries": []}'], model="gpt-oss-20b")
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    assert completions.requests[0]["reasoning_effort"] == "low"
+    assert all("reasoning_effort" not in r for r in completions.requests[1:]) and llm.mode == "json_schema"
+
+    ctx.settings.llm_reasoning = "default"
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'], model="gpt-oss-20b")
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert "reasoning_effort" not in completions.requests[0]
+
+
+@pytest.mark.asyncio
+async def test_the_pipeline_tells_the_model_client_how_the_server_was_found(settings, monkeypatch):
+    from retriever import pipeline as pipeline_module
+    from retriever.endpoint import Endpoint
+
+    async def found(s, http):
+        return Endpoint("http://localhost:8080/v1", "qwen", "", "detected llama.cpp")
+
+    monkeypatch.setattr(pipeline_module, "resolve_endpoint", found)
+    research = pipeline_module.ResearchPipeline(settings)
+    await research.ensure_model(None)
+    assert research.llm.server_name == "detected llama.cpp" and research.llm.cache_hint

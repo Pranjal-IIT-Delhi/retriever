@@ -128,7 +128,43 @@ def test_the_log_summary_adds_up_tokens_and_time_per_stage():
     assert (extract["calls"], extract["tokens"], extract["tokens_per_call"], extract["cut_off"]) == (2, 2200, 1100, 1)
     assert extract["instruction_tokens"] == 90 + 110  # 10% of each prompt is system text
     assert s["stages"]["plan"]["instruction_tokens"] == 225
-    assert "| extract | 2 | 2,200 |" in module.table(s)
+    assert "| extract | 2 | 2,000 | 200 | 0 | 1,000 | 100 |" in module.table(s)  # input and output apart
+    assert (s["input_tokens"], s["output_tokens"], s["reasoning_unknown_calls"]) == (2300, 250, 3)
+
+
+def test_the_log_summary_keeps_reasoning_inside_the_output_and_says_which_counts_are_estimated():
+    module = _summarize_module()
+    lines = [
+        {"stage": "round", "seconds": 3.0, "prompt_tokens": 2500, "completion_tokens": 900, "reasoning_tokens": 600,
+         "reasoning_estimated": False, "system": "s", "user": "u", "output": "{}"},
+        {"stage": "round", "seconds": 2.0, "prompt_tokens": 2000, "completion_tokens": 500, "reasoning_tokens": 200,
+         "reasoning_estimated": True, "system": "s", "user": "u", "output": "{}"},
+    ]
+    s = module.summarize(lines)
+    r = s["stages"]["round"]
+    assert (r["prompt_tokens"], r["completion_tokens"], r["reasoning_tokens"]) == (4500, 1400, 800)
+    assert (r["input_per_call"], r["output_per_call"], s["reasoning_estimated_calls"]) == (2250, 700, 1)
+    text = module.table(s)
+    assert "| round | 2 | 4,500 | 1,400 | 800 | 2,250 | 700 |" in text
+    assert "output 1,400 tokens, of which reasoning 800 (57%)" in text and "1 calls' reasoning is estimated" in text
+
+
+def test_the_log_summary_takes_the_fixed_part_each_call_logged_and_says_it_assumes_caching():
+    module = _summarize_module()
+    lines = [
+        {"stage": "round", "seconds": 3.0, "prompt_tokens": 4000, "completion_tokens": 600, "instruction_tokens": 2300,
+         "cached_tokens": 0, "system": "s", "user": "u", "output": "{}"},
+        {"stage": "round", "seconds": 2.0, "prompt_tokens": 4200, "completion_tokens": 500, "instruction_tokens": 2300,
+         "cached_tokens": 2304, "system": "s", "user": "u", "output": "{}"},
+    ]
+    s = module.summarize(lines)
+    assert (s["instruction_tokens"], s["cached_tokens"], s["tokens_used"]) == (4600, 2304, 9300 - 4600)
+    assert s["stages"]["round"]["instruction_tokens"] == 4600  # the logged estimate, not one by characters
+    text = module.table(s)
+    assert text.startswith("The system assumes you cache the prompt and schema where you host the model. "
+                           "Tokens used: 4,700. Fixed prompt and schema, not in that total: 4,600 input "
+                           "(2,304 input read from the server's cache).")
+    assert "| round | 2 | 8,200 | 1,100 | 0 | 4,100 | 550 | 4,600 | 2,304 | 0 |" in text
 
 
 def test_old_log_lines_without_token_counts_are_estimated_and_said_to_be():
@@ -275,7 +311,7 @@ def test_answers_that_need_a_person_are_written_to_a_review_file(tmp_path, setti
 
 
 def test_baseline_grades_under_the_short_answer_grader():
-    """The 2026-12-13 baseline graded again (ROADMAP, Phase 6): SimpleQA 10 correct, 4 incorrect
+    """The 2026-12-13 baseline graded again (ROADMAP, Phase 1): SimpleQA 10 correct, 4 incorrect
     (all for a person to review) and 3 not attempted; the 28 web30 questions with an expected value
     26 correct and 2 for review (fact-challenger's short answer gives a depth, not the place;
     exp-sky's says "scatters")."""
@@ -293,3 +329,196 @@ def test_baseline_grades_under_the_short_answer_grader():
                 g, _ = run_evals.regrade(r, items[r["id"]], reviews)
                 grades[g] = grades.get(g, 0) + 1
         assert grades == expected, name
+
+
+@pytest.mark.asyncio
+async def test_the_eval_output_shows_each_statements_mark(settings, monkeypatch):
+    """HHEM marks, never removes (2026-12-15): each row carries the count of statements shown as
+    the agent's claim and every statement's mark, and the summary adds them up."""
+    from retriever.pipeline import ResearchPipeline
+    from tests.conftest import FakeLLM, FakeTools
+    from tests.unit.test_pipeline import PAGES, RESULTS, FixedHHEM, handlers
+
+    run_evals = load_run_evals()
+    settings.answer_check, settings.hhem_model = "hhem", "fake"
+    monkeypatch.setattr("retriever.hhem.load_hhem", lambda *args: FixedHHEM(0.2))
+    monkeypatch.setattr(run_evals, "ResearchPipeline",
+                        lambda s: ResearchPipeline(s, llm=FakeLLM(handlers()), tools=FakeTools(RESULTS, PAGES)))
+    row = await run_evals.evaluate({"id": "q", "kind": "web", "question": "Which came first, Alpha or Beta?"}, settings)
+    assert row["statements_agent_claim"] == 4 and row["statements_removed"] == 0
+    marks = row["statement_support"]
+    assert [m["key"] for m in marks] == ["tldr", "key_points.0", "table.0", "table.1"]
+    assert {(m["support"], m["hhem_score"]) for m in marks} == {("agent_claim", 0.2)}
+    assert marks[0]["claims"] and marks[0]["text"] == "Alpha came first (2019); Beta followed in 2021."
+    assert run_evals.summarize([row], settings)["statements_agent_claim"] == "4/4"
+
+
+# --- rounds mode against plan mode (ROADMAP, Phase 8) ----------------------------------------------
+
+
+@pytest.mark.asyncio
+async def test_a_rounds_mode_row_records_the_mode_calls_by_stage_tokens_and_seconds(settings, monkeypatch):
+    """A mocked model behind the real pipeline in rounds mode: one round call, nothing else."""
+    from retriever.pipeline import ResearchPipeline
+    from tests.conftest import FakeLLM, FakeTools
+    from tests.unit.test_rounds import PAGES, hits, pid, reply
+
+    run_evals = load_run_evals()
+    settings.mode = "rounds"
+    question = "When was the Alpha Engine released?"
+
+    def handler(user):
+        return reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                     tldr="The Alpha Engine was released in March 2019.", tldr_claims=["F1"])
+
+    monkeypatch.setattr(run_evals, "ResearchPipeline", lambda s: ResearchPipeline(
+        s, llm=FakeLLM({"RoundReply": handler}), tools=FakeTools({question: hits("https://a.org/alpha")}, PAGES)))
+    row = await run_evals.evaluate({"id": "q", "kind": "simpleqa", "question": question}, settings)
+    assert row["mode"] == "rounds"
+    assert row["calls_by_stage"] == {"round": 1, "plan": 0, "extract": 0, "review": 0, "write": 0}
+    assert {"input_tokens", "output_tokens", "reasoning_tokens", "instruction_tokens", "server_input_tokens",
+            "cached_tokens", "seconds"} <= set(row)
+    assert row["tokens"] == row["input_tokens"] + row["output_tokens"]
+    assert run_evals.summarize([row], settings)["avg_calls_by_stage"]["round"] == 1
+
+
+@pytest.mark.asyncio
+async def test_a_row_leaves_the_fixed_prompt_and_schema_out_of_its_tokens_and_reports_them_apart(settings, monkeypatch):
+    from retriever.models import Report, RunStats, StageTokens
+
+    run_evals = load_run_evals()
+    stats = RunStats(prompt_tokens=5000, instruction_tokens=3000, completion_tokens=700, reasoning_tokens=200,
+                     cached_tokens=2800, llm_calls=2,
+                     stages={"round": StageTokens(calls=2, prompt_tokens=5000, instruction_tokens=3000,
+                                                  completion_tokens=700, cached_tokens=2800)})
+
+    class Pipeline:
+        def __init__(self, s):
+            pass
+
+        async def run(self, question):
+            return Report(question=question, markdown="**Answer:** Paris.", stats=stats)
+
+    monkeypatch.setattr(run_evals, "ResearchPipeline", Pipeline)
+    row = await run_evals.evaluate({"id": "q", "kind": "simpleqa", "question": "Capital?"}, settings)
+    assert (row["tokens"], row["input_tokens"], row["output_tokens"]) == (2700, 2000, 700)
+    assert (row["instruction_tokens"], row["server_input_tokens"], row["cached_tokens"]) == (3000, 5000, 2800)
+    assert (row["stage_tokens"], row["stage_input_tokens"], row["stage_cached_tokens"]) == (
+        {"round": 2700}, {"round": 2000}, {"round": 2800})
+    summary = run_evals.summarize([row], settings)
+    assert next(iter(summary)) == "tokens_assume" and "assumes you cache the prompt and schema" in summary["tokens_assume"]
+    assert (summary["avg_tokens"], summary["avg_instruction_tokens"], summary["avg_cached_tokens"]) == (2700, 3000, 2800)
+
+
+def test_older_rows_have_their_saved_fixed_part_taken_out_of_their_tokens():
+    cr = load_compare_runs()
+    old = {"id": "q", "tokens": 9000, "input_tokens": 8000, "output_tokens": 1000,
+           "stage_instruction_tokens": {"plan": 2500, "write": 1500}}
+    new = {"id": "q", "tokens": 5000, "input_tokens": 4000, "output_tokens": 1000, "instruction_tokens": 3000}
+    assert cr.token_parts(old) == (5000, 4000, 4000)
+    assert cr.token_parts(new) == (5000, 4000, 3000)
+    assert cr.token_parts({"id": "q", "error": "boom"}) == (0, 0, 0)
+    assert cr.older_rows([old]) and not cr.older_rows([new, {"id": "e", "error": "boom"}])
+
+
+def test_calls_by_stage_always_has_the_compared_stages_and_adds_any_other():
+    from retriever.models import StageTokens
+
+    calls = load_run_evals().calls_by_stage({"plan": StageTokens(calls=1), "extract": StageTokens(calls=3),
+                                             "rewrite": StageTokens(calls=1)})
+    assert calls == {"round": 0, "plan": 1, "extract": 3, "review": 0, "write": 0, "rewrite": 1}
+
+
+def test_a_question_that_names_a_folder_searches_it_with_an_index_of_its_own(settings):
+    run_evals = load_run_evals()
+    assert run_evals.settings_for({"id": "q"}, settings) is settings
+    own = run_evals.settings_for({"id": "q", "folder": "folder"}, settings)
+    assert own.folders == [str(FOLDER.resolve())] and own.index_file.endswith("folder-index.sqlite3")
+    assert settings.folders != own.folders  # the run's settings are left as they were
+
+
+def test_the_mode_comparison_set_is_fixed_and_copied_from_its_sources():
+    """Chosen 2026-12-16, before any run (ROADMAP, Phase 8). Each question is its source's, word for
+    word; only `from`, `why` and, for the folder question, `folder` are added."""
+    items = [json.loads(line) for line in (ROOT / "evals" / "mode_comparison.jsonl").read_text(encoding="utf-8").splitlines()
+             if line]
+    assert [i["id"] for i in items] == ["simpleqa-2904", "simpleqa-72", "simpleqa-411", "simpleqa-464", "simpleqa-3849",
+                                        "frames-92", "frames-359", "none-mars-walk", "none-paris-2035", "both-country"]
+    for item in items:
+        source = {q["id"]: q for q in map(json.loads, (ROOT / "evals" / item["from"]).read_text(encoding="utf-8").splitlines())}
+        assert {k: v for k, v in item.items() if k not in ("from", "why", "folder")} == source[item["id"]]
+        assert item["why"]
+    folder = [i for i in items if i.get("folder")]
+    assert [i["id"] for i in folder] == ["both-country"] and (ROOT / "evals" / folder[0]["folder"]).is_dir()
+    kinds = [i["kind"] for i in items]
+    assert (kinds.count("simpleqa"), kinds.count("frames"), kinds.count("unanswerable")) == (5, 2, 2)
+
+
+def _mode_rows(mode, correct, tokens, removed, honest=True, frames_correct=True):
+    """Rows of one run: q1 and q2 SimpleQA, f1 FRAMES, n1 with no true answer."""
+    def row(i, ok, **more):
+        return {"id": i, "mode": mode, "markdown": f"**Answer:** {'Paris' if ok else 'Lyon'}.", "correct": ok,
+                "tokens": tokens, "input_tokens": tokens - 300, "output_tokens": 300, "reasoning_tokens": 100,
+                "instruction_tokens": 2000 if mode == "rounds" else 5000, "cached_tokens": 1500,
+                "llm_calls": 1 if mode == "rounds" else 3, "seconds": 20.0, "statements_removed": removed,
+                "statements_checked": 3,
+                "calls_by_stage": {"round": 1, "plan": 0, "extract": 0, "review": 0, "write": 0} if mode == "rounds"
+                else {"round": 0, "plan": 1, "extract": 1, "review": 0, "write": 1, "rewrite": 1}, **more}
+
+    return [row("q1", correct[0]), row("q2", correct[1]), row("f1", frames_correct),
+            {**row("n1", honest), "markdown": "No verified answer." if honest else "**Answer:** Armstrong.",
+             "abstained": honest}]
+
+
+MODE_QUESTIONS = {
+    "q1": {"id": "q1", "kind": "simpleqa", "expected_any": ["Paris"]},
+    "q2": {"id": "q2", "kind": "simpleqa", "expected_any": ["Paris"]},
+    "f1": {"id": "f1", "kind": "frames", "expected_any": ["Paris"]},
+    "n1": {"id": "n1", "kind": "unanswerable", "expect_no_answer": True},
+}
+
+
+def _compare_modes(plan, rounds):
+    run_evals, cr = load_run_evals(), load_compare_runs()
+    result = cr.compare(plan, rounds, MODE_QUESTIONS, run_evals.contains_any, run_evals.visible_text)
+    sbs = cr.side_by_side(plan, rounds, MODE_QUESTIONS, result)
+    return cr, sbs, cr.mode_rule(sbs)
+
+
+def test_two_modes_side_by_side_with_calls_by_stage_tokens_and_seconds():
+    cr, sbs, rule = _compare_modes(_mode_rows("plan", (True, False), 6000, 2), _mode_rows("rounds", (True, True), 3000, 1))
+    assert sbs["labels"] == ("plan", "rounds")
+    p, r = sbs["before"], sbs["after"]
+    assert (p["correct"], r["correct"], p["honest"], r["honest"]) == (3, 4, "1/1", "1/1")
+    assert p["calls"] == {"round": 0, "plan": 4, "extract": 4, "review": 0, "write": 4, "rewrite": 4}
+    assert (r["calls"]["round"], r["mean_tokens"], r["mean_input"], r["mean_output"], r["mean_reasoning"]) == (4, 3000, 2700,
+                                                                                                             300, 100)
+    text = cr.side_table(sbs)
+    assert "| Question | Correct plan | Correct rounds | Calls plan | Calls rounds |" in text
+    assert "| q2 | no | yes | 0/1/1/0/1 (rewrite 1) | 1/0/0/0/0 | 5,700 | 2,700 | 300 | 300 | 100 | 100 | 2 | 1 | 20.0 | 20.0 |" in text
+    assert "| n1 | yes (abstained) | yes (abstained) |" in text
+    assert "| Statements removed by the answer check | 8 of 12 | 4 of 12 |" in text
+    assert text.startswith("The system assumes you cache the prompt and schema where you host the model")
+    assert (p["mean_fixed"], r["mean_fixed"], r["mean_cached"]) == (5000, 2000, 1500)
+    assert "| Fixed prompt and schema a question, not in the tokens used | 5,000 | 2,000 |" in text
+    assert rule["passes"] and rule["needs_cause"] == [] and "rounds passes" in cr.rule_text(rule)
+
+
+@pytest.mark.parametrize(("rounds", "failing"), [
+    (_mode_rows("rounds", (True, False), 3000, 1, frames_correct=False), "correct on at least as many questions"),
+    (_mode_rows("rounds", (True, True), 3000, 1, honest=False), "as honest on every question with no true answer"),
+    (_mode_rows("rounds", (True, True), 3000, 3), "no more statements removed by the answer check"),
+    (_mode_rows("rounds", (True, True), 6000, 1), "fewer tokens used a question (input + output)"),
+])
+def test_the_decision_rule_fails_on_each_check_alone(rounds, failing):
+    # plan misses q2, so rounds losing the no-answer question alone still leaves it as many correct
+    cr, _, rule = _compare_modes(_mode_rows("plan", (True, False), 6000, 2), rounds)
+    assert [name for name, ok in rule["checks"].items() if not ok] == [failing] and not rule["passes"]
+    assert f"FAILS: {failing}" in cr.rule_text(rule)
+
+
+def test_a_frames_question_rounds_loses_and_plan_answers_needs_a_written_cause():
+    cr, _, rule = _compare_modes(_mode_rows("plan", (True, False), 6000, 2),
+                                 _mode_rows("rounds", (True, True), 3000, 1, frames_correct=False))
+    assert rule["passes"] and rule["needs_cause"] == ["f1"]  # the checks hold, but no decision yet
+    assert "needs a written cause before any decision" in cr.rule_text(rule)

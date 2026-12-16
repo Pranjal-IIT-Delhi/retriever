@@ -98,17 +98,22 @@ def _search_step(current: dict[str, str]) -> dict[str, str | None]:
     console.print("Optional: a Brave Search API key (https://brave.com/search/api) or your own SearXNG URL.")
     brave = Prompt.ask("Brave Search API key (Enter to skip)", password=True, default="").strip()
     searx = Prompt.ask("SearXNG URL (Enter to skip)", default=current.get("RETRIEVER_SEARXNG_URL", "")).strip()
-    updates: dict[str, str | None] = {"RETRIEVER_SEARXNG_URL": searx or None}
+    console.print("Wikipedia and Wikidata ask programs for a way to reach whoever runs them, and rate-limit those "
+                  "that give none (HTTP 429). It is sent to Wikimedia only.")
+    contact = Prompt.ask("Your email or web address for Wikimedia (Enter to skip)",
+                         default=current.get("RETRIEVER_WIKIMEDIA_CONTACT", "")).strip()
+    updates: dict[str, str | None] = {"RETRIEVER_SEARXNG_URL": searx or None, "RETRIEVER_WIKIMEDIA_CONTACT": contact or None}
     if brave:
         updates["RETRIEVER_BRAVE_API_KEY"] = brave
     return updates
 
 
-def _depth_step(current: dict[str, str]) -> dict[str, str | None]:
-    console.print("\n[bold cyan]3/3 Default depth[/bold cyan]")
-    console.print("quick: a few pages, no follow-ups · standard: balanced · thorough: more pages and follow-up rounds")
-    depth = Prompt.ask("Depth", choices=["quick", "standard", "thorough"], default=current.get("RETRIEVER_DEPTH", "standard"))
-    return {"RETRIEVER_DEPTH": None if depth == "standard" else depth}
+def _budget_step(current: dict[str, str]) -> dict[str, str | None]:
+    console.print("\n[bold cyan]3/3 Default model budget[/bold cyan]")
+    console.print("small: fewest model calls, no follow-ups · standard: balanced · large: more calls and follow-up rounds")
+    console.print("(search reads the same pages at any budget)")
+    budget = Prompt.ask("Budget", choices=["small", "standard", "large"], default=current.get("RETRIEVER_BUDGET", "standard"))
+    return {"RETRIEVER_BUDGET": None if budget == "standard" else budget, "RETRIEVER_DEPTH": None}
 
 
 def _browser_step() -> None:
@@ -125,7 +130,7 @@ def run_setup() -> None:
     updates: dict[str, str | None] = {}
     updates.update(asyncio.run(_model_step()))
     updates.update(_search_step(current))
-    updates.update(_depth_step(current))
+    updates.update(_budget_step(current))
     write_config(path, updates)
     console.print(f"\n[green]Saved {path}[/green]")
     _browser_step()

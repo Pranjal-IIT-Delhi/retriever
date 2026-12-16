@@ -86,7 +86,7 @@ def test_trace_names_the_last_stage_that_held_the_answer(tl):
 
 
 def test_baseline_losses_have_the_causes_recorded_in_the_roadmap(tl):
-    """The 2026-12-13 SimpleQA baseline (ROADMAP, Phase 6, step 1): of the 7 wrong answers, 2 had
+    """The 2026-12-13 SimpleQA baseline (docs/history.md, working notes, Phase 6, step 1): of the 7 wrong answers, 2 had
     the answer in the quick search results only (2324, 841), 3 never had it at any logged stage
     (2904, 1715, 2596), and 2 had it among the verified facts (411, 1721)."""
     results = json.loads((BASELINE / "simpleqa.json").read_text(encoding="utf-8"))

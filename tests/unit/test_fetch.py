@@ -100,9 +100,34 @@ async def test_wikipedia_pages_are_asked_for_under_retrievers_own_name(settings)
         assert await fetch_document(ctx, "https://en.wikipedia.org/wiki/Bridge") is not None
         assert await fetch_document(ctx, "https://site.org/article") is not None
     agent = wiki.calls[0].request.headers["User-Agent"]
-    assert agent.startswith("retriever/") and "Mozilla" not in agent
-    assert "github.com/Pranjal-IIT-Delhi/retriever" in agent and "me@example.org" in agent
+    from retriever import __version__
+
+    # the policy's format: name/version with "bot", the operator's contact first, the project, library/version
+    assert agent == (f"retriever-bot/{__version__} (me@example.org; https://github.com/Pranjal-IIT-Delhi/retriever) "
+                     f"httpx/{httpx.__version__}")
     assert other.calls[0].request.headers["User-Agent"] == settings.user_agent
+
+
+def test_without_a_contact_the_wikimedia_user_agent_still_names_the_program_and_its_page(settings):
+    from retriever.context import wikimedia_user_agent
+
+    settings.wikimedia_contact = "  "
+    agent = wikimedia_user_agent(settings)
+    assert agent.startswith("retriever-bot/") and "(https://github.com/Pranjal-IIT-Delhi/retriever) httpx/" in agent
+
+
+def test_the_browser_is_never_used_for_wikimedia_pages(settings, monkeypatch):
+    """Wikipedia needs no JavaScript, and Chromium would ask under a browser's name, which Wikimedia's
+    User-Agent policy treats as malicious bot traffic."""
+    from retriever import fetch
+
+    settings.browser_fallback = "auto"
+    monkeypatch.setattr(fetch, "browser_available", lambda: True)
+    ctx = RunContext(settings=settings, question="q")
+    assert fetch._applies(ctx, "browser", "https://site.org/page")
+    for url in ("https://en.wikipedia.org/wiki/Bridge", "https://en.m.wikipedia.org/wiki/Bridge",
+                "https://www.wikidata.org/wiki/Q42"):
+        assert not fetch._applies(ctx, "browser", url)
 
 
 @pytest.mark.asyncio
@@ -131,3 +156,18 @@ async def test_each_page_step_is_timed(settings):
     extract = next(t for t in ctx.stats.timings if t["step"] == "extract")
     assert extract["kind"] == "html" and extract["chars"] > 0
     assert next(t for t in ctx.stats.timings if t["step"] == "download" and t["status"] == 403)["bytes"] >= 0
+
+
+def test_figure_captions_are_kept_as_text():
+    """trafilatura drops a whole <figure> unless asked to keep images; simpleqa-1715's answer is a
+    caption in one (academia.edu, 2026-12-16). Only the caption's text comes through, no address."""
+    from retriever.fetch import html_to_text
+
+    body = " ".join(["The paper compares proximity maps built from corpora and from grammars."] * 8)
+    html = (f"<html><head><title>Figure 5</title></head><body><article><p>{body}</p>"
+            '<figure><img alt="Figure 5" src="https://figures.example.org/figure_005.jpg">'
+            "<figcaption><p>Figure 5: A MDS solution Top: dimensions 1 and 2; bottom: dimensions 1 and 3.</p>"
+            f"</figcaption></figure><p>{body}</p></article></body></html>")
+    text, _ = html_to_text(html, "https://www.academia.edu/figures/15185332/figure-5")
+    assert "Figure 5: A MDS solution Top: dimensions 1 and 2; bottom: dimensions 1 and 3." in text
+    assert "figure_005.jpg" not in text and "https://" not in text

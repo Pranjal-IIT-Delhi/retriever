@@ -54,6 +54,9 @@ def html_page(text: str, title: str = "Page", head: str = "") -> str:
     ("https://example.org/docs/index.html", "https://example.org/docs"),
     ("https://example.org/a?utm_source=x&b=2&a=1&fbclid=z", "https://example.org/a?a=1&b=2"),
     ("https://example.org/a#section", "https://example.org/a"),
+    ("https://en.wikipedia.org/wiki/Deputy_Speaker?action=raw", "https://en.wikipedia.org/wiki/Deputy_Speaker"),
+    ("https://en.wikipedia.org/w/index.php?title=Deputy Speaker&action=raw", "https://en.wikipedia.org/wiki/Deputy_Speaker"),
+    ("https://en.wikipedia.org/w/index.php?title=Bridge&printable=yes", "https://en.wikipedia.org/wiki/Bridge"),
 ])
 def test_one_page_under_two_addresses_has_one_key(a, b):
     """Fixtures (2026-12-15): 4 of 20 SimpleQA and 4 of 28 web30 questions spent 2-3 of their 5
@@ -63,6 +66,10 @@ def test_one_page_under_two_addresses_has_one_key(a, b):
 
 def test_different_pages_keep_different_keys():
     assert url_key("https://example.org/a?id=1") != url_key("https://example.org/a?id=2")
+    assert url_key("https://en.wikipedia.org/w/index.php?title=Bridge&action=history") != url_key(
+        "https://en.wikipedia.org/wiki/Bridge")  # the history is another page
+    assert url_key("https://en.wikipedia.org/w/index.php?title=Bridge&oldid=5") != url_key(
+        "https://en.wikipedia.org/wiki/Bridge")  # an old revision too
     assert url_key("https://example.org/a") != url_key("https://example.com/a")
     assert url_key("https://example.org/seasons") != url_key("https://example.org/seasons/en")
     assert url_key("file:///home/me/Notes/A.md") == "file:///home/me/Notes/A.md"
@@ -91,6 +98,26 @@ def test_the_same_text_has_one_fingerprint():
 def test_walls_are_recognised_by_status_header_or_known_interstitial(status, headers, text, title, why):
     """Fixtures held 233-670-character walls that passed min_document_chars and took slots."""
     assert why in wall_reason(status, headers, text, title)
+
+
+def test_a_202_challenge_and_an_aws_waf_challenge_are_walls():
+    """degruyterbrill.com (2026-12-15): three cards showed "HTTP 202" as failed, so the site was
+    never counted as blocking and was asked again."""
+    assert wall_reason(202, {}, "", "") == "HTTP 202 (challenge)"
+    assert wall_reason(202, {}, "<script>challenge()</script>", "") == "HTTP 202 (challenge)"
+    assert wall_reason(200, {"x-amzn-waf-action": "challenge"}, BODY, "") == "AWS WAF challenge"
+    assert wall_reason(202, {}, BODY * 3, "") == ""  # a long page sent with 202 is not a challenge
+
+
+def test_a_short_page_that_only_asks_for_javascript_is_not_a_page():
+    """scribd.com (2026-12-15): a 286-character notice was kept as a page read ("0k chars")."""
+    from retriever.pages import needs_javascript
+
+    notice = "JavaScript is disabled in your browser. Please enable JavaScript to proceed. " * 3
+    assert len(notice) < 300 and needs_javascript(notice)
+    assert needs_javascript("Loading…", "This app requires JavaScript")
+    assert not needs_javascript("How to enable JavaScript in Firefox. " + BODY * 2)  # a real page about it
+    assert not needs_javascript("A short page about bridges.")
 
 
 def test_real_pages_are_not_walls():
@@ -135,6 +162,44 @@ def test_canonical_and_doi_are_read_from_the_page_and_address():
     assert doi_of("https://doi.org/10.1093/nar/gkab1112") == "10.1093/nar/gkab1112"
     assert doi_of("https://pubs.acs.org/doi/10.1021/jacs.0c01234") == "10.1021/jacs.0c01234"
     assert doi_of("https://example.org/10.1000/not-a-doi-path") == ""
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_once_a_site_has_blocked_enough_pages_its_other_pages_are_not_downloaded(settings):
+    """Pages of one site start together; the blocked count is kept as each page is refused, so the
+    third page of a site that refused two is not downloaded, but can still be read another way."""
+    settings.blocked_site_limit = 2
+    route = respx.get(url__regex=r"https://www\.degruyterbrill\.com/.*").mock(return_value=httpx.Response(202))
+    async with httpx.AsyncClient() as http:
+        ctx = RunContext(settings=settings, question="q", http=http)
+        keep_provider_text(ctx, [[SearchHit(url="https://www.degruyterbrill.com/4", content=BODY, provider="exa")]])
+        for n in (1, 2, 3):
+            assert await fetch_document(ctx, f"https://www.degruyterbrill.com/{n}") is None
+        rescued = await fetch_document(ctx, "https://www.degruyterbrill.com/4")
+    v = ctx.page_verdicts
+    assert [v[f"https://www.degruyterbrill.com/{n}"].state for n in (1, 2, 3)] == ["blocked", "blocked", "skipped"]
+    assert v["https://www.degruyterbrill.com/1"].reason == "HTTP 202 (challenge)"
+    assert v["https://www.degruyterbrill.com/3"].reason == "this site blocked earlier pages"
+    assert route.call_count == 2 and ctx.extras["blocked_sites"]["degruyterbrill.com"] == 2
+    assert rescued is not None and v["https://www.degruyterbrill.com/4"].via == "search provider's copy"
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_a_javascript_notice_is_not_read_but_another_route_can_read_the_page(settings):
+    notice = html_page("JavaScript is disabled in your browser. Please enable JavaScript to proceed. " * 3, "Scribd")
+    respx.get("https://www.scribd.com/doc/1").mock(return_value=httpx.Response(200, html=notice, headers=HTML))
+    respx.get("https://www.scribd.com/doc/2").mock(return_value=httpx.Response(200, html=notice, headers=HTML))
+    async with httpx.AsyncClient() as http:
+        ctx = RunContext(settings=settings, question="q", http=http)
+        assert await fetch_document(ctx, "https://www.scribd.com/doc/1") is None
+        keep_provider_text(ctx, [[SearchHit(url="https://www.scribd.com/doc/2", content=BODY, provider="tavily")]])
+        rescued = await fetch_document(ctx, "https://www.scribd.com/doc/2")
+    v = ctx.page_verdicts["https://www.scribd.com/doc/1"]
+    assert (v.state, v.reason) == ("failed", "needs JavaScript")
+    assert ctx.extras["blocked_sites"]["scribd.com"] == 0  # needing a browser is not blocking
+    assert rescued is not None and rescued.text == BODY
 
 
 @pytest.mark.asyncio
@@ -279,7 +344,6 @@ async def test_blocked_duplicate_and_failed_pages_give_their_slots_to_the_next_r
                               "https://d.org/x": "failed", "https://e.org/x": "read", "https://f.org/x": "not needed"}
     await asyncio.sleep(0)  # the cancelled fetch sees its cancellation on the next turn of the loop
     assert fake.cancelled == ["https://f.org/x"] and ctx.stats.pages_duplicate == 1
-    assert ctx.extras["blocked_sites"]["a.org"] == 1
     assert ctx.extras["fallback_ok"] == {"https://a.org/x", "https://b.org/x"}  # the top `want` only
     last = sent[-1]
     assert last["grid"] == "S1" and last["title"] == "Which bridge?"
@@ -439,6 +503,17 @@ def test_the_offline_replay_skips_walls_refusals_and_copies():
     assert [d.url for d in first_good(order, pages, verdicts, 2)] == ["https://a.org/x", "https://b.org/x"]
 
 
+def test_the_offline_replay_keeps_a_page_read_through_another_route():
+    """simpleqa-3793 (2026-12-15): telegraphindia.com answered 403 and the page was read from the search
+    provider's copy; the replay took the saved 403 for a wall and dropped a page the run had read."""
+    pages = {"https://t.org/x": doc("https://t.org/x"), "https://b.org/x": doc("https://b.org/x", "other text")}
+    verdicts = {"https://t.org/x": {"state": "read", "status": 403, "via": "search provider's copy"},
+                "https://b.org/x": {"state": "read", "status": 403}}  # no other route: still a wall
+    assert [d.url for d in first_good(hits("https://t.org/x", "https://b.org/x"), pages, verdicts, 2)] == ["https://t.org/x"]
+    walled = {"https://t.org/x": Document(url="https://t.org/x", title="Just a moment...", text="Checking your browser")}
+    assert first_good(hits("https://t.org/x"), walled, verdicts, 1) == []  # a copy that is a wall is still one
+
+
 # --- search ------------------------------------------------------------------------------------------
 
 
@@ -447,6 +522,20 @@ def test_wikipedia_is_searched_with_the_questions_keywords():
     assert keyword_query("What day, month, and year did DisneyFest open in Singapore?") == "DisneyFest open Singapore"
     assert keyword_query("Who is the author of 'Dune'?") == "author 'Dune'"
     assert keyword_query("what is it") == "what is it"  # nothing left: the query as it was
+
+
+def test_keyword_query_drops_a_framing_word_with_a_contraction_and_keeps_a_token_whole():
+    """2026-12-15: the code-made query kept "What's" (simpleqa-1715) and turned "HTTP/2" into
+    "HTTP 2" (cmp-http3)."""
+    assert keyword_query("What's the caption of Figure 5 of the paper?") == "caption Figure 5 paper"
+    assert keyword_query("What’s the capital?") == "capital"  # a typographic apostrophe too
+    assert keyword_query("Who'd won, and where're they now?") == "won now"
+    assert keyword_query("What are the main differences between HTTP/2 and HTTP/3?") == "main differences between HTTP/2 HTTP/3"
+    assert keyword_query("Is the half-life 5,730 years (or 5,700)?") == "half-life 5,730 years 5,700"
+    # a name's possessive and a negation carry meaning: kept
+    assert keyword_query("Who was Raúl Alfonsín's first Minister of Defense?") == "Raúl Alfonsín's first Minister Defense"
+    assert keyword_query("Why didn't the bill pass?") == "didn't bill pass"
+    assert keyword_query("Washington, D.C.'s Gay Pride") == "Washington D.C.'s Gay Pride"
 
 
 def test_merging_counts_one_page_under_two_addresses_once(settings):
@@ -536,6 +625,18 @@ def grid_event(states: list[str]) -> str:
     return json.dumps({"grid": "S1", "title": "Which bridge?", "cards": cards})
 
 
+def test_cards_show_a_tiny_page_in_characters_and_the_route_that_read_it():
+    from retriever.cli import page_grid
+
+    grid = json.loads(grid_event(["read", "read"]))
+    grid["cards"][0]["chars"], grid["cards"][1]["via"] = 286, "search provider's copy"
+    out = io.StringIO()
+    Console(file=out, width=200, legacy_windows=False).print(page_grid(grid))
+    shown = out.getvalue()
+    assert "286 chars" in shown and "0k chars" not in shown
+    assert "4k chars · search provider's copy" in shown
+
+
 def test_piped_output_says_once_what_became_of_a_sub_questions_pages():
     from retriever.cli import Progress
 
@@ -552,7 +653,8 @@ def test_a_terminal_shows_the_cards_while_reading_and_one_line_after():
     from retriever.cli import Progress
 
     out = io.StringIO()
-    progress = Progress(Console(file=out, force_terminal=True, width=150))
+    # legacy_windows off: on Windows, rich's default draws a Live into a StringIO only when it stops
+    progress = Progress(Console(file=out, force_terminal=True, legacy_windows=False, width=150))
     progress.on_event("pages", grid_event(["read", "blocked", "downloading", "waiting", "fallback", "waiting"]))
     assert progress.live is not None
     shown = out.getvalue()

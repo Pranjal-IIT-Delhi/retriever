@@ -52,6 +52,13 @@ def _where(claim: VerifiedClaim | SourceRef) -> str:
     return claim.domain
 
 
+AGENT_CLAIM_MD = "agent's claim, not confirmed by the cited source"
+
+
+def _score(score: float | None) -> str:
+    return "" if score is None else f"; HHEM {score:.2f}"
+
+
 def _esc_cell(text: str) -> str:
     return " ".join(text.replace("|", "\\|").split())
 
@@ -85,6 +92,32 @@ class _Citations:
     def single_source(self, ids: list[str]) -> bool:
         return len({d for c in ids for d in self.claims[c].domains}) == 1
 
+    def cited(self, item) -> str:
+        """An answer statement's citation marks, then, when the answer check marked it so, that it
+        is the agent's claim: its quotes were found but HHEM scored it below the threshold."""
+        marks = self.marks(item.claims)
+        return marks + self.agent_claim(item.support_score) if marks and item.support == "agent_claim" else marks
+
+    def agent_claim(self, score: float | None) -> str:
+        return f" _({AGENT_CLAIM_MD}{_score(score)})_"
+
+
+CACHE_ASSUMED = "tokens assume you cache the prompt and schema where you host the model"
+
+
+def _token_note(stats: RunStats) -> str:
+    """Tokens used (total), then the fixed prompt and schema apart, not in that total: the system
+    assumes you cache them where you host the model, and says so first. Input and output apart
+    (output costs more), with the hidden reasoning inside the output."""
+    note = (f"{CACHE_ASSUMED}: {stats.tokens_used:,} used ({stats.input_used:,} input + "
+            f"{stats.completion_tokens:,} output")
+    if stats.reasoning_tokens:
+        note += f", {stats.reasoning_tokens:,} of them reasoning"
+    note += f"); fixed prompt and schema, not in that total: {stats.instruction_tokens:,} input"
+    if stats.cached_tokens:
+        note += f" ({stats.cached_tokens:,} input read from the server's cache)"
+    return note
+
 
 def render_markdown(
     question: str,
@@ -106,7 +139,7 @@ def render_markdown(
     out: list[str] = [f"# {draft.title.strip() or question}", ""]
     for notice in notices:
         out += [f"> **Note:** {notice}", ""]
-    tldr_marks = cite.marks(draft.tldr.claims)
+    tldr_marks = cite.cited(draft.tldr)
     out += [f"> **{draft.tldr.text.strip()}**{tldr_marks}", ""]
 
     for name in draft.sections:
@@ -146,7 +179,7 @@ def _key_points(d: AnswerDraft, cite: _Citations) -> list[str]:
     lines = ["## Key points", ""]
     for kp in d.key_points:
         term = f"**{kp.term.strip()}**: " if kp.term.strip() else ""
-        lines.append(f"- {term}{kp.text.strip()}{cite.marks(kp.claims)}")
+        lines.append(f"- {term}{kp.text.strip()}{cite.cited(kp)}")
     return lines + [""]
 
 
@@ -154,7 +187,7 @@ def _numbers(d: AnswerDraft, cite: _Citations) -> list[str]:
     lines = ["## In numbers", "", "| | Value | As of | Source |", "|---|---|---|---|"]
     for n in d.numbers:
         value = f"**{_esc_cell(n.value)}** {_esc_cell(n.unit)}".strip()
-        lines.append(f"| {_esc_cell(n.label)} | {value} | {_esc_cell(n.as_of) or '—'} |{cite.marks(n.claims)} |")
+        lines.append(f"| {_esc_cell(n.label)} | {value} | {_esc_cell(n.as_of) or '—'} |{cite.cited(n)} |")
     return lines + [""]
 
 
@@ -164,41 +197,41 @@ def _table(d: AnswerDraft, cite: _Citations) -> list[str]:
     lines = [f"## {t.title.strip() or 'Comparison'}", "", "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for row in t.rows:
         cells = [_esc_cell(c) for c in row.cells]
-        lines.append("| " + " | ".join(cells) + f" |{cite.marks(row.claims)} |")
+        lines.append("| " + " | ".join(cells) + f" |{cite.cited(row)} |")
     return lines + [""]
 
 
 def _steps(d: AnswerDraft, cite: _Citations) -> list[str]:
     lines = ["## Steps", ""]
-    lines += [f"{i}. {s.text.strip()}{cite.marks(s.claims)}" for i, s in enumerate(d.steps, 1)]
+    lines += [f"{i}. {s.text.strip()}{cite.cited(s)}" for i, s in enumerate(d.steps, 1)]
     return lines + [""]
 
 
 def _tradeoffs(d: AnswerDraft, cite: _Citations) -> list[str]:
     lines = ["## Trade-offs", ""]
     if d.tradeoffs.pros:
-        lines += ["**For**", ""] + [f"- ✅ {p.text.strip()}{cite.marks(p.claims)}" for p in d.tradeoffs.pros] + [""]
+        lines += ["**For**", ""] + [f"- ✅ {p.text.strip()}{cite.cited(p)}" for p in d.tradeoffs.pros] + [""]
     if d.tradeoffs.cons:
-        lines += ["**Against**", ""] + [f"- ⚠️ {c.text.strip()}{cite.marks(c.claims)}" for c in d.tradeoffs.cons] + [""]
+        lines += ["**Against**", ""] + [f"- ⚠️ {c.text.strip()}{cite.cited(c)}" for c in d.tradeoffs.cons] + [""]
     return lines
 
 
 def _example(d: AnswerDraft, cite: _Citations) -> list[str]:
-    return ["## Example", "", f"{d.example.text.strip()}{cite.marks(d.example.claims)}", ""]
+    return ["## Example", "", f"{d.example.text.strip()}{cite.cited(d.example)}", ""]
 
 
 def _caveats(d: AnswerDraft, cite: _Citations) -> list[str]:
-    return ["## Keep in mind", ""] + [f"- {c.text.strip()}{cite.marks(c.claims)}" for c in d.caveats] + [""]
+    return ["## Keep in mind", ""] + [f"- {c.text.strip()}{cite.cited(c)}" for c in d.caveats] + [""]
 
 
 def _details(d: AnswerDraft, cite: _Citations) -> list[str]:
-    body = [f"- {x.text.strip()}{cite.marks(x.claims)}" for x in d.details]
+    body = [f"- {x.text.strip()}{cite.cited(x)}" for x in d.details]
     return _collapsible("More detail", body, cite.collapsible)
 
 
 def _glossary(d: AnswerDraft, cite: _Citations) -> list[str]:
     body = [
-        f"- **{g.term.strip()}**: {g.definition.strip()}{cite.marks(g.claims) or ' ' + NOT_FROM_SOURCES_MD}"
+        f"- **{g.term.strip()}**: {g.definition.strip()}{cite.cited(g) or ' ' + NOT_FROM_SOURCES_MD}"
         for g in d.glossary
     ]
     return _collapsible("Terms used", body, cite.collapsible)
@@ -230,13 +263,15 @@ def _stats_text(stats: RunStats) -> str:
             f" \u00b7 {stats.statements_checked} answer statements checked ({stats.answer_check}),"
             f" {stats.statements_removed} removed"
         )
+        if stats.statements_agent_claim:
+            checked += f", {stats.statements_agent_claim} shown as the agent's claim"
     if stats.calculations:
         checked += f" \u00b7 {_plural(stats.calculations, 'number')} calculated by code"
     return (
         f"{stats.claims_verified} facts verified against their sources"
         f" ({dropped} of {extracted} extracted claims dropped{merged}){checked} \u00b7 {stats.searches} searches"
         f" \u00b7 {stats.pages_fetched} pages read \u00b7 {stats.llm_calls} model calls"
-        f" \u00b7 {stats.prompt_tokens + stats.completion_tokens:,} tokens \u00b7 {stats.seconds:.0f}s"
+        f" \u00b7 {_token_note(stats)} \u00b7 {stats.seconds:.0f}s"
     )
 
 
@@ -264,6 +299,9 @@ def _render_no_answer(question: str, findings: list[Finding], stats: RunStats, n
 
 
 class _HtmlCitations(_Citations):
+    def agent_claim(self, score: float | None) -> str:
+        return f'<span class="agent-claim">{html.escape(AGENT_CLAIM_MD + _score(score))}</span>'
+
     def marks(self, ids: list[str]) -> str:
         ids = [c for c in ids if c in self.claims]
         if not ids:
@@ -306,20 +344,20 @@ def render_html(
     cite = _HtmlCitations(claims)
     out = [f"<h1>{_e(draft.title or question)}</h1>"]
     out += [f"<p class=notice><strong>Note:</strong> {_e(n)}</p>" for n in notices]
-    tldr_marks = cite.marks(draft.tldr.claims) if draft.tldr.claims else ""
+    tldr_marks = cite.cited(draft.tldr) if draft.tldr.claims else ""
     out.append(f"<p class=tldr><strong>{_e(draft.tldr.text)}</strong>{tldr_marks}</p>")
 
     for name in draft.sections:
         if name == "key_points":
             items = "".join(
-                f"<li>{'<strong>' + _e(k.term) + '</strong>: ' if k.term.strip() else ''}{_e(k.text)}{cite.marks(k.claims)}</li>"
+                f"<li>{'<strong>' + _e(k.term) + '</strong>: ' if k.term.strip() else ''}{_e(k.text)}{cite.cited(k)}</li>"
                 for k in draft.key_points
             )
             out.append(f"<h2>Key points</h2><ul>{items}</ul>")
         elif name == "numbers":
             rows = "".join(
                 f"<tr><td>{_e(n.label)}</td><td><strong>{_e(n.value)}</strong> {_e(n.unit)}</td>"
-                f"<td>{_e(n.as_of) or '&mdash;'}</td><td>{cite.marks(n.claims)}</td></tr>"
+                f"<td>{_e(n.as_of) or '&mdash;'}</td><td>{cite.cited(n)}</td></tr>"
                 for n in draft.numbers
             )
             out.append(f"<h2>In numbers</h2><table><tr><th></th><th>Value</th><th>As of</th><th>Source</th></tr>{rows}</table>")
@@ -327,15 +365,15 @@ def render_html(
             t = draft.table
             head = "".join(f"<th>{_e(c)}</th>" for c in t.columns) + "<th>Source</th>"
             rows = "".join(
-                "<tr>" + "".join(f"<td>{_e(c)}</td>" for c in r.cells) + f"<td>{cite.marks(r.claims)}</td></tr>" for r in t.rows
+                "<tr>" + "".join(f"<td>{_e(c)}</td>" for c in r.cells) + f"<td>{cite.cited(r)}</td></tr>" for r in t.rows
             )
             out.append(f"<h2>{_e(t.title or 'Comparison')}</h2><table><tr>{head}</tr>{rows}</table>")
         elif name == "steps":
-            items = "".join(f"<li>{_e(s.text)}{cite.marks(s.claims)}</li>" for s in draft.steps)
+            items = "".join(f"<li>{_e(s.text)}{cite.cited(s)}</li>" for s in draft.steps)
             out.append(f"<h2>Steps</h2><ol>{items}</ol>")
         elif name == "tradeoffs" and draft.tradeoffs:
-            pros = "".join(f"<li>{_e(p.text)}{cite.marks(p.claims)}</li>" for p in draft.tradeoffs.pros)
-            cons = "".join(f"<li>{_e(c.text)}{cite.marks(c.claims)}</li>" for c in draft.tradeoffs.cons)
+            pros = "".join(f"<li>{_e(p.text)}{cite.cited(p)}</li>" for p in draft.tradeoffs.pros)
+            cons = "".join(f"<li>{_e(c.text)}{cite.cited(c)}</li>" for c in draft.tradeoffs.cons)
             out.append(
                 "<h2>Trade-offs</h2><div class=tradeoffs>"
                 + (f"<div><h3>For</h3><ul class=pros>{pros}</ul></div>" if pros else "")
@@ -343,17 +381,17 @@ def render_html(
                 + "</div>"
             )
         elif name == "example" and draft.example:
-            out.append(f"<h2>Example</h2><p>{_e(draft.example.text)}{cite.marks(draft.example.claims)}</p>")
+            out.append(f"<h2>Example</h2><p>{_e(draft.example.text)}{cite.cited(draft.example)}</p>")
         elif name == "caveats":
-            items = "".join(f"<li>{_e(c.text)}{cite.marks(c.claims)}</li>" for c in draft.caveats)
+            items = "".join(f"<li>{_e(c.text)}{cite.cited(c)}</li>" for c in draft.caveats)
             out.append(f"<h2>Keep in mind</h2><ul>{items}</ul>")
         elif name == "details":
-            items = "".join(f"<li>{_e(d.text)}{cite.marks(d.claims)}</li>" for d in draft.details)
+            items = "".join(f"<li>{_e(d.text)}{cite.cited(d)}</li>" for d in draft.details)
             out.append(f"<details><summary>More detail</summary><ul>{items}</ul></details>")
         elif name == "glossary":
             items = "".join(
                 f"<dt>{_e(g.term)}</dt><dd>{_e(g.definition)}"
-                f"{cite.marks(g.claims) or f' <span class=unchecked>{NOT_FROM_SOURCES}</span>'}</dd>"
+                f"{cite.cited(g) or f' <span class=unchecked>{NOT_FROM_SOURCES}</span>'}</dd>"
                 for g in draft.glossary
             )
             out.append(f"<details><summary>Terms used</summary><dl>{items}</dl></details>")

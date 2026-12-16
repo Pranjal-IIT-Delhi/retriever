@@ -204,7 +204,8 @@ async def _read_and_extract(
     s = ctx.settings
     hit_lists = await asyncio.gather(*(tools.search(ctx, q) for q in queries))
     focus = " ".join([sq.question, *queries])
-    hits = await choose_pages(ctx, focus, list(hit_lists))
+    model_query = sq.question if s.rerank_query == "question" else focus  # what the cross-encoder scores against
+    hits = await choose_pages(ctx, model_query, list(hit_lists))
     if not hits:
         finding.status, finding.note = "no_pages", f"no matching {what}" if what == "files" else "search returned nothing"
         return []
@@ -221,7 +222,7 @@ async def _read_and_extract(
 
     exclude = read_for_similar_question(ctx, sq.question) if follow_up else None
     with ctx.timed("passages", pages=len(docs)) as t:
-        passages = await select_passages(focus, list(docs.values()), s, exclude=exclude)
+        passages = await select_passages(focus, list(docs.values()), s, exclude=exclude, rerank_query=model_query)
         t["passages"] = len(passages)
     if not passages:
         finding.status = "no_evidence"

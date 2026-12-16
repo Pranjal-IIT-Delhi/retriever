@@ -141,7 +141,8 @@ async def _read(ctx: RunContext, tools: Tools, question: str, queries: list[str]
     from .pages import read_pages
 
     hit_lists = await asyncio.gather(*(tools.search(ctx, q) for q in queries))
-    hits = await choose_pages(ctx, _join(question, *queries), list(hit_lists))
+    hits = await choose_pages(ctx, question if ctx.settings.rerank_query == "question" else _join(question, *queries),
+                              list(hit_lists))
     reading = await read_pages(ctx, tools, hits, grid=grid or question, title=question)
     return {d.url: d for d in reading.docs}
 
@@ -160,7 +161,8 @@ async def fill_by_reader(ctx: RunContext, reader: Reader, slot: Slot, tools: Too
         docs = await _read(ctx, source, slot.question, queries, grid=slot.id)
         if docs:
             ctx.checklist.update(slot.id, state="reading")
-        passages = await select_passages(_join(slot.question, *queries), list(docs.values()), s)
+        passages = await select_passages(_join(slot.question, *queries), list(docs.values()), s,
+                                         rerank_query=slot.question if s.rerank_query == "question" else "")
         if not passages:
             continue
         spans = await asyncio.to_thread(reader.read, slot.question, [p.text for p in passages], s.reader_min_score)

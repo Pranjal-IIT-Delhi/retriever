@@ -90,3 +90,17 @@ def test_html_no_answer_page():
     f = Finding(subquestion_id="S1", question="<What>", queries=["q1"], status="no_pages")
     page = render_html("<What>", None, {}, [f], RunStats())
     assert "No verified answer" in page and "&lt;What&gt;" in page and "q1" in page
+
+
+def test_the_footer_says_first_that_it_assumes_caching_then_the_tokens_used_and_the_fixed_part_apart():
+    from retriever.render import _stats_line
+
+    stats = RunStats(prompt_tokens=4500, instruction_tokens=2000, completion_tokens=900, reasoning_tokens=600,
+                     cached_tokens=1800, llm_calls=1)
+    line = _stats_line(stats)
+    note = ("tokens assume you cache the prompt and schema where you host the model: 3,400 used (2,500 input + 900 "
+            "output, 600 of them reasoning); fixed prompt and schema, not in that total: 2,000 input (1,800 input "
+            "read from the server's cache)")
+    assert note in line
+    plain = _stats_line(RunStats(prompt_tokens=2500, completion_tokens=900, instruction_tokens=1000))
+    assert "1,500 input + 900 output); fixed prompt and schema, not in that total: 1,000 input ·" in plain

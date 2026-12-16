@@ -1,5 +1,5 @@
 """Discovery fixtures: search results and page texts saved once, then passage recall measured
-offline in seconds (ROADMAP, Phase 6, step 2).
+offline in seconds (docs/history.md, working notes, Phase 6, step 2).
 
 Save the fixtures (network only, no model; run once per question set):
 
@@ -19,7 +19,12 @@ Measure (offline, no network):
     uv run python evals/discovery_fixtures.py recall evals/fixtures/simpleqa
     uv run python evals/discovery_fixtures.py recall evals/fixtures/simpleqa --providers exa tavily wikipedia
 
-For each way of choosing queries (the planner's logged queries; the question as written; both),
+Add the searches a query set needs to saved fixtures, without touching what they hold (network, no model):
+
+    uv run python evals/discovery_fixtures.py capture --add-queries question+keywords --out evals/fixtures/simpleqa
+
+For each way of choosing queries (the planner's logged queries; the question as written; both;
+the question and the keyword query code makes from it, retriever.search.code_queries),
 it repeats what the pipeline does with the saved results (merge, try page_candidates of them best
 first, keep the first pages_per_subquestion good and distinct ones: a bot wall, a duplicate or an
 unreadable page gives its slot to the next, as retriever/pages.py does; pick passages) and counts
@@ -51,6 +56,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import logging
 import re
 import sys
 import time
@@ -59,9 +65,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+logger = logging.getLogger("evals.discovery_fixtures")
+
 from answer_match import states
 
-QUERY_SETS = ("logged", "question", "both")
+# logged: the planner's queries; question: the question as written; both; question+keywords: the
+# question and the queries code makes from it (retriever.search.code_queries), discovery without a planner
+QUERY_SETS = ("logged", "question", "both", "question+keywords")
 STEPS = ("search", "pages", "passages")
 # "Oct. 30" and "Robert H. Dicke" stay one sentence: no break after a lone capital and its full stop
 _SENTENCE_BREAK = re.compile(r"(?<=[.!?])(?<!\b[A-Z]\.)\s+(?=[A-Z\"“(])|\n+")
@@ -92,21 +102,48 @@ def queries_for(fixture: dict, which: str) -> list[str]:
         return logged
     if which == "question":
         return [fixture["question"]]
+    if which == "question+keywords":
+        from retriever.search import code_queries
+
+        return list(dict.fromkeys([fixture["question"], *code_queries(fixture["question"])]))
     return [*logged, fixture["question"]]
 
 
-async def measure(
-    fixtures: list[dict], settings, providers: list[str] | None = None, lost: dict[str, list[str]] | None = None
-) -> dict[str, dict[str, int]]:
-    """Per query set: the number of questions whose answer is present after each step (only the
-    results of `providers`, when given). `lost`, when given, collects per query set the ids of the
-    questions whose answer was on a page read but in no passage sent."""
-    from retriever.evidence import select_passages
+def unsearched(fixture: dict, queries: list[str]) -> list[str]:
+    """The queries the fixture holds no search for (not searched at capture, not a search that found nothing)."""
+    return [q for q in queries if q not in fixture["searches"]]
+
+
+async def read_pages(fixture: dict, queries: list[str], settings, providers: list[str] | None = None) -> tuple:
+    """What discovery reads for one question and query set, as a run would: (focus, the query the
+    cross-encoder scores against, the pages picked, the pages read). The one replay `measure` and
+    evals/why_lost.py share, so a diagnosis sees what the count saw."""
     from retriever.models import Document, SearchHit
     from retriever.pages import first_good
     from retriever.search import pick_pages
 
-    counts = {which: dict.fromkeys(STEPS, 0) | {"questions": 0} for which in QUERY_SETS}
+    lists = [[SearchHit(**h) for h in fixture["searches"].get(q, [])
+              if providers is None or h.get("provider") in providers] for q in queries]
+    focus = " ".join([fixture["question"], *queries])
+    model_query = fixture["question"] if settings.rerank_query == "question" else focus
+    hits = await pick_pages(model_query, lists, settings, max(settings.page_candidates, settings.pages_per_subquestion))
+    pages = {u: Document(**p) for u, p in fixture["pages"].items()}
+    docs = first_good(hits, pages, fixture.get("verdicts") or {}, settings.pages_per_subquestion)
+    return focus, model_query, hits, docs
+
+
+async def measure(
+    fixtures: list[dict], settings, providers: list[str] | None = None, lost: dict[str, list[str]] | None = None,
+    words: dict[str, int] | None = None,
+) -> dict[str, dict[str, int]]:
+    """Per query set: the number of questions whose answer is present after each step (only the
+    results of `providers`, when given). `lost`, when given, collects per query set the ids of the
+    questions whose answer was on a page read but in no passage sent; `words`, the words of the
+    passages sent, summed per query set. "unsearched" counts the questions with a query the fixture
+    holds no search for: their numbers are a floor (`capture --add-queries` fills them in)."""
+    from retriever.evidence import select_passages
+
+    counts = {which: dict.fromkeys(STEPS, 0) | {"questions": 0, "unsearched": 0} for which in QUERY_SETS}
     for f in fixtures:
         expected, aliases = f["expected"], f.get("aliases")
         for which in QUERY_SETS:
@@ -114,17 +151,15 @@ async def measure(
             if not queries:
                 continue
             counts[which]["questions"] += 1
-            lists = [[SearchHit(**h) for h in f["searches"].get(q, [])
-                      if providers is None or h.get("provider") in providers] for q in queries]
-            focus = " ".join([f["question"], *queries])
-            hits = await pick_pages(focus, lists, settings, max(settings.page_candidates, settings.pages_per_subquestion))
+            counts[which]["unsearched"] += bool(unsearched(f, queries))
+            focus, model_query, hits, docs = await read_pages(f, queries, settings, providers)
             if any(states(f"{h.title}: {h.snippet}", expected, aliases) for h in hits):
                 counts[which]["search"] += 1
-            pages = {u: Document(**p) for u, p in f["pages"].items()}
-            docs = first_good(hits, pages, f.get("verdicts") or {}, settings.pages_per_subquestion)
             on_pages = any(states(d.text, expected, aliases) for d in docs)
             counts[which]["pages"] += on_pages
-            passages = await select_passages(focus, docs, settings) if docs else []
+            passages = await select_passages(focus, docs, settings, rerank_query=model_query) if docs else []
+            if words is not None:
+                words[which] = words.get(which, 0) + sum(len(p.text.replace("|", " ").split()) for p in passages)
             if any(states(p.text, expected, aliases) for p in passages):
                 counts[which]["passages"] += 1
             elif lost is not None:
@@ -156,7 +191,7 @@ def audit(folder: Path) -> dict:
     from collections import Counter
 
     from retriever.models import Document
-    from retriever.pages import fingerprint, url_key, wall_reason
+    from retriever.pages import fingerprint, needs_javascript, url_key, wall_reason
 
     verdicts, routes = Counter(), Counter()
     walls_kept, dup_questions, dup_slots = [], [], 0
@@ -176,7 +211,8 @@ def audit(folder: Path) -> dict:
                 verdicts["not read (no verdict saved)"] += 1
         # walls that older captures kept as pages
         for u, p in f["pages"].items():
-            why = wall_reason(200, None, p["text"], p.get("title", ""))
+            why = wall_reason(200, None, p["text"], p.get("title", "")) or (
+                "needs JavaScript" if needs_javascript(p["text"], p.get("title", "")) else "")
             if why:
                 walls_kept.append(f"{f['id']}: {u} ({len(p['text'])} chars, {why})")
         # one page under several addresses among the pages read
@@ -210,11 +246,13 @@ def audit(folder: Path) -> dict:
 
 
 def table(counts: dict[str, dict[str, int]]) -> str:
-    lines = ["| Queries | Questions | Answer in search results | In pages read | In passages to the extractor |",
-             "|---|---|---|---|---|"]
+    header = ("| Queries | Questions | Answer in search results | In pages read | In passages to the extractor | "
+              "Questions with a query not in the fixture |")
+    lines = [header, "|---|---|---|---|---|---|"]
     for which, c in counts.items():
         if c["questions"]:
-            lines.append(f"| {which} | {c['questions']} | {c['search']} | {c['pages']} | {c['passages']} |")
+            lines.append(f"| {which} | {c['questions']} | {c['search']} | {c['pages']} | {c['passages']} | "
+                         f"{c.get('unsearched', 0)} |")
     return "\n".join(lines)
 
 
@@ -271,13 +309,106 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
                   f"{fixture['seconds']}s")
 
 
+async def search_every_provider(ctx, query: str, tries: int = 4, wait: float = 30.0) -> tuple[list, list[str]]:
+    """One search as `search.web_search` makes it (every primary provider, fused by
+    `merge_results`), for a fixture: a provider that fails is asked again, after `wait`, then twice
+    as long, up to `tries` times (Wikipedia answers HTTP 429 to a burst of searches). Returns the
+    fused hits and the providers that failed every try: a search with one is incomplete."""
+    from retriever.search import PROVIDERS, keep_provider_text, merge_results, primary_providers
+
+    limit = ctx.settings.search_results_per_query
+    lists, down = [], []
+    for name in primary_providers(ctx):
+        found: list = []
+        for attempt in range(tries):
+            try:
+                found = await PROVIDERS[name](ctx, query, limit)
+                break
+            except Exception as exc:
+                logger.warning("capture: %s failed for %r (try %d of %d): %s", name, query, attempt + 1, tries, exc)
+                if attempt + 1 == tries:
+                    down.append(name)
+                else:
+                    await asyncio.sleep(wait * 2**attempt)
+        lists.append(found)
+    keep_provider_text(ctx, lists)
+    return merge_results(lists, ctx.settings, limit), down
+
+
+async def capture_missing(folder: Path, which: str, settings, tries: int = 4, wait: float = 30.0) -> list[str]:
+    """Search the queries of `which` that the saved fixtures hold no search for, read only the pages
+    never tried before (not saved, and no verdict: a page that failed or was refused at capture is not
+    tried again, so the other query sets replay as before), and add both to the fixtures (network, no
+    model). Nothing saved is overwritten. A search on which a provider failed every try is not saved
+    (it would replay as that provider finding nothing): it is listed under "failed_searches" and
+    searched again by the next run. Returns one line per question changed."""
+    import gzip
+    from dataclasses import asdict
+
+    import httpx
+
+    from retriever.context import RunContext
+    from retriever.fetch import fetch_document
+    settings = settings.model_copy(update={"ddgs_primary": "always"})  # as capture: every provider's results
+    report = []
+    async with httpx.AsyncClient(headers={"User-Agent": settings.user_agent}, follow_redirects=True) as http:
+        for path in sorted(folder.glob("*.json")):
+            f = json.loads(path.read_text(encoding="utf-8"))
+            todo = unsearched(f, queries_for(f, which))
+            if not todo:
+                continue
+            ctx = RunContext(settings=settings, question=f["question"])
+            ctx.http = http
+            ctx.extras["raw_pages"] = {}
+            failed = f.setdefault("failed_searches", {})
+            for q in list(todo):
+                hits, down = await search_every_provider(ctx, q, tries, wait)
+                if down:  # an incomplete search is not saved: it stays missing, to try again later
+                    failed[q] = down
+                    todo.remove(q)
+                    continue
+                failed.pop(q, None)
+                f["searches"][q] = [h.model_dump() for h in hits]
+            if not failed:
+                f.pop("failed_searches")
+            tried = set(f["pages"]) | set(f.get("verdicts") or {})
+            new = list(dict.fromkeys(h["url"] for q in todo for h in f["searches"][q] if h["url"] not in tried))
+            docs = await asyncio.gather(*(fetch_document(ctx, u) for u in new))
+            for d in docs:
+                if d is not None and d.url not in f["pages"]:
+                    f["pages"][d.url] = d.model_dump()
+                    f.setdefault("answer_sentences", {})[d.url] = answer_sentences(d.text, f["expected"], f.get("aliases"))
+            verdicts, headers = f.setdefault("verdicts", {}), f.setdefault("raw_headers", {})
+            for u, v in ctx.page_verdicts.items():
+                verdicts.setdefault(u, asdict(v))
+            for u, r in ctx.extras["raw_pages"].items():
+                headers.setdefault(u, {k: r[k] for k in ("status", "final_url", "headers")})
+            f.setdefault("added_queries", []).extend(todo)  # what was searched later than the rest
+            path.write_text(json.dumps(f, ensure_ascii=False, indent=1), encoding="utf-8")
+            raw_path = folder / f"{f['id']}.raw.json.gz"
+            raw = {}
+            if raw_path.exists():
+                with gzip.open(raw_path, "rt", encoding="utf-8") as fh:
+                    raw = json.load(fh)
+            for u, r in ctx.extras["raw_pages"].items():
+                if r.get("html"):
+                    raw.setdefault(u, r["html"])
+            with gzip.open(raw_path, "wt", encoding="utf-8") as fh:
+                json.dump(raw, fh, ensure_ascii=False)
+            note = f"; not saved, a provider failed: {failed}" if failed else ""
+            report.append(f"{f['id']}: searched {len(todo)}, read {sum(d is not None for d in docs)} of {len(new)} new pages{note}")
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
     cap = sub.add_parser("capture", help="search and read once, save fixtures (network, no model)")
-    cap.add_argument("--questions", type=Path, required=True)
+    cap.add_argument("--questions", type=Path, help="questions to capture afresh")
     cap.add_argument("--log", type=Path, help="a baseline model-call log, for the planner's queries")
     cap.add_argument("--out", type=Path, required=True)
+    cap.add_argument("--add-queries", choices=QUERY_SETS,
+                     help="instead: search only this set's queries the fixtures in --out lack, and read only new pages")
     rec = sub.add_parser("recall", help="measure passage recall on saved fixtures (offline)")
     rec.add_argument("folder", type=Path)
     rec.add_argument("--json", action="store_true")
@@ -293,6 +424,11 @@ def main() -> None:
 
     settings = load_settings()
     if args.command == "capture":
+        if args.add_queries:
+            print("\n".join(asyncio.run(capture_missing(args.out, args.add_queries, settings))) or "nothing missing")
+            return
+        if not args.questions:
+            parser.error("capture needs --questions (or --add-queries)")
         from trace_losses import read_jsonl
 
         logged = planner_queries(args.log) if args.log else {}

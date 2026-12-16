@@ -74,11 +74,41 @@ def test_diversify_limits_per_source_and_drops_near_duplicates():
     a = [Passage(url="https://a.org", text=f"Growers note that {t}.", start=i) for i, t in enumerate(topics)]
     dup = Passage(url="https://b.org", text=a[0].text, start=0)
     other = Passage(url="https://c.org", text="A completely different statement about rivers and boats.", start=0)
-    chosen = diversify(a + [dup, other], limit=10, per_source=2)
+    chosen = diversify(a + [dup, other], limit=3, per_source=2)
     urls = [p.url for p in chosen]
-    assert urls.count("https://a.org") == 2
+    assert urls.count("https://a.org") == 2  # the cap first gives the other page its slot
     assert "https://b.org" not in urls
     assert "https://c.org" in urls
+
+
+def test_diversify_leaves_slots_empty_rather_than_go_past_the_per_page_cap():
+    """The refill past the cap (2026-12-15) gained no answer on the fixtures and added words; it
+    was removed (2026-12-16). Passages stay in rank order."""
+    topics = ["apples ripen in autumn orchards", "bees pollinate spring blossoms", "frost damages young buds",
+              "pruning happens during winter dormancy", "cider presses run in October"]
+    a = [Passage(url="https://a.org", text=f"Growers note that {t}.", start=i) for i, t in enumerate(topics)]
+    dup = Passage(url="https://b.org", text=a[0].text, start=0)
+    other = Passage(url="https://c.org", text="A completely different statement about rivers and boats.", start=0)
+    chosen = diversify(a[:2] + [dup, other] + a[2:], limit=8, per_source=2)
+    assert [p.text for p in chosen] == [p.text for p in [*a[:2], other]]  # 3 of 8 slots: the cap holds
+    copies = [Passage(url=f"https://d{i}.org", text="The same sentence about kites.", start=0) for i in range(5)]
+    assert len(diversify(copies, limit=8, per_source=2)) == 1  # near copies never fill a slot
+
+
+def test_a_passage_is_a_copy_only_when_it_adds_no_word():
+    """simpleqa-1715 on the PC (2026-12-16): academia.edu's figure page gave the caption glued to the
+    paper's abstract; the old test (token_set_ratio >= 92) dropped it as a copy of the abstract on
+    another site (95), and the answer with it. A passage whose words are all in a chosen one, in
+    any order or case, is still a copy."""
+    abstract = ("The present paper discusses connectivity and proximity maps of causative constructions and "
+                "combines them with different types of typological data from corpora and grammars.")
+    chosen_first = Passage(url="https://mpi.nl/item", text=abstract, start=0)
+    caption = Passage(url="https://academia.edu/fig5", start=0,
+                      text="Figure 5: A MDS solution Top: dimensions 1 and 2; bottom: dimensions 1 and 3. " + abstract)
+    shorter = Passage(url="https://other.org", text="Proximity MAPS of causative constructions, and typological data.",
+                      start=0)
+    chosen = diversify([chosen_first, caption, shorter], limit=8, per_source=2)
+    assert [p.url for p in chosen] == ["https://mpi.nl/item", "https://academia.edu/fig5"]
 
 
 @pytest.mark.asyncio
@@ -129,3 +159,202 @@ def test_the_extractor_label_shows_the_context():
 
     assert source_label(Passage(url="u", title="CM", text="t", start=0)) == "(from CM)"
     assert source_label(Passage(url="u", title="CM", text="t", start=0, context="H; | a | b |")) == "(from CM; H; | a | b |)"
+
+
+# --- tables and small pages as whole passages (simpleqa-2904, 2026-12-15) ---------------------------
+
+NAMES = ["Muhammad Hashim Gazdar", "Ghulam Mustafa", "Tamizuddin Khan", "Abdul Wahab Khan", "Sardar Bahadur",
+         "Ali Bakhsh Talpur", "Abdul Jabbar Khan", "Fazal Ilahi", "Ashraf Khatoon Abbasi", "Syed Sharifuddin",
+         "Mir Abdul Rehman", "Hamid Nasir Chattha", "Mohammad Nawaz Khokhar", "Zafar Ali Shah", "Rasheed Akbar",
+         "Sardar Muhammad Yaqoob", "Faisal Karim Kundi", "Murtaza Javed Abbasi", "Qasim Suri", "Zahid Akram Durrani"]
+ROWS = "\n".join(f"| {i + 1} | {name} | {1947 + 3 * i}–{1950 + 3 * i} | Party {i % 4} |" for i, name in enumerate(NAMES))
+DEPUTY = Document(url="https://en.wikipedia.org/wiki/Deputy_Speaker", title="Deputy Speaker", text=(
+    "The Deputy Speaker of the National Assembly of Pakistan is the second-highest officer of the house. "
+    "Currently, the position is held by Ghulam Mustafa Shah, elected by the members after a general election. " * 2
+    + "\n\nRole and responsibilities\n"
+    + "The Deputy Speaker presides over the house when the Speaker is absent and keeps order in debates. " * 4
+    + "\n\nList of Deputy Speakers [edit]\n"
+    + "| Deputy Speakers of the National Assembly |  |  |  |\n|---|---|---|---|\n"
+    + "| Order | Deputy Speaker | Time Duration | Party |\n" + ROWS
+    + "\n\nSee also\nSpeaker of the National Assembly of Pakistan."))
+
+
+def test_a_table_is_one_passage_of_its_own_with_every_row():
+    """2904: the table was cut after row 9, and the passage holding row 13 ranked 8th of the page."""
+    passages = split_passages(DEPUTY, target_words=120, table_words=400)
+    tables = [p for p in passages if "| 13 | Mohammad Nawaz Khokhar" in p.text]
+    assert len(tables) == 1
+    table = tables[0]
+    # its heading starts it: alone, the heading was a passage of its own that outranked the table
+    assert table.text.startswith("List of Deputy Speakers [edit]\n| Deputy Speakers of the National Assembly")
+    assert "| 20 | Zahid Akram Durrani" in table.text
+    assert "Role and responsibilities" not in table.text and "See also" not in table.text  # no prose merged in
+    for p in passages:
+        assert DEPUTY.text[p.start : p.start + len(p.text)] == p.text
+
+
+def test_a_big_table_comes_in_windows_of_whole_rows_each_with_the_real_header():
+    passages = split_passages(DEPUTY, target_words=120, table_words=60)
+    windows = [p for p in passages if "\n|" in p.text or p.text.startswith("|")]
+    assert len(windows) > 2
+    assert windows[0].text.startswith("List of Deputy Speakers [edit]\n")  # the heading starts the first window
+    rows_seen = []
+    for w in windows:
+        rows = [line for line in w.text.splitlines() if line != "List of Deputy Speakers [edit]"]
+        assert all(line.startswith("|") and line.endswith("|") for line in rows)  # never cut in a row
+        rows_seen += rows
+    for i, name in enumerate(NAMES):
+        assert any(f"| {i + 1} | {name} |" in r for r in rows_seen)
+    first_rows = [w.text.splitlines()[0] for w in windows[1:]]
+    assert all(any(r == f for r in windows[k].text.splitlines()) for k, f in enumerate(first_rows))  # one row shared
+    # the header is the real one, not the one-cell title row above it
+    assert windows[1].context == ("List of Deputy Speakers [edit]; Deputy Speakers of the National Assembly; "
+                                  "| Order | Deputy Speaker | Time Duration | Party |")
+    assert windows[0].context == ""  # the first window shows the header itself
+
+
+def test_with_table_passages_off_a_table_is_split_like_prose():
+    passages = split_passages(DEPUTY, target_words=60, table_words=0)
+    assert not any("| 1 | Muhammad Hashim Gazdar" in p.text and "| 20 | Zahid Akram Durrani" in p.text for p in passages)
+
+
+def test_a_small_page_is_one_passage_and_a_long_one_is_split():
+    small = Document(url="https://a.org", title="A", text="\n".join(PARAS))
+    assert len(split_passages(small, target_words=30, whole_page_words=400)) == 1
+    assert split_passages(small, target_words=30, whole_page_words=400)[0].text == small.text.strip()
+    long = Document(url="https://a.org", title="A", text="\n".join(PARAS * 20))
+    assert len(split_passages(long, target_words=30, whole_page_words=400)) > 1
+    assert len(split_passages(small, target_words=30, whole_page_words=0)) > 1
+
+
+async def test_the_cross_encoder_can_score_against_the_question_alone(settings, monkeypatch):
+    from retriever import evidence
+
+    class Model:
+        def __init__(self):
+            self.queries = []
+
+        def score(self, pairs):
+            self.queries += [q for q, _ in pairs]
+            return [0.0] * len(pairs)
+
+    model = Model()
+    monkeypatch.setattr(evidence, "load_cross_encoder", lambda *a: model)
+    settings.rerank, settings.embedding_model, settings.whole_page_words = "onnx", "", 0
+    doc = Document(url="https://a.org", title="A", text="\n".join(PARAS * 3))
+    await select_passages("cats sleep hours domestic cats", [doc], settings, rerank_query="How long do cats sleep?")
+    assert model.queries and set(model.queries) == {"How long do cats sleep?"}
+
+
+@pytest.mark.parametrize("whole_page_words", [400, 0])
+async def test_row_13_reaches_the_extractor_with_the_table_whole(settings, whole_page_words):
+    """2904 with today's defaults: the table, header and row 13 included, is among the passages
+    sent, whether the small page is kept whole or split around the table."""
+    settings.whole_page_words, settings.embedding_model = whole_page_words, ""
+    settings.passages_per_subquestion, settings.max_passages_per_source = 3, 3
+    question = "Who was the 13th Deputy Speaker of the National Assembly of Pakistan?"
+    chosen = await select_passages(question, [DEPUTY], settings)
+    holder = [p for p in chosen if "| 13 | Mohammad Nawaz Khokhar" in p.text]
+    assert holder and "| Order | Deputy Speaker | Time Duration | Party |" in holder[0].text
+
+
+# --- headings with their tables, ordinals as numbers (simpleqa-2904, 2026-12-15) -----------------
+
+
+def test_a_short_heading_starts_the_table_below_it_and_is_never_a_passage_alone():
+    """2904: the pending text above a table was flushed on its own, so a heading of a few words
+    became a passage and took the top ranks above the table it named."""
+    prose = "The assembly elects its officers at the first sitting after a general election is held. " * 3
+    table = "| Order | Name |\n|---|---|\n" + "".join(f"| {i} | Officer {i} |\n" for i in range(1, 6))
+    text = f"{prose}\nDeputy Speakers\n{table}Former officers\n{table}Notes\nThe list ends here after five officers."
+    doc = Document(url="https://a.org", title="A", text=text)
+    passages = split_passages(doc, target_words=40, table_words=400)
+    assert all(len(p.text.replace("|", " ").split()) >= 8 for p in passages)  # no heading alone
+    starts = [p.text.splitlines()[0] for p in passages if "| Order | Name |" in p.text]
+    assert starts == ["Deputy Speakers", "Former officers"]
+    assert passages[0].text.startswith("The assembly") and "Deputy Speakers" not in passages[0].text
+    for p in passages:
+        assert text[p.start : p.start + len(p.text)] == p.text
+    # a page that opens with its heading and table: the heading still goes with the table
+    top = split_passages(Document(url="u", text=f"Deputy Speakers\n{table}"), target_words=40, table_words=400)
+    assert len(top) == 1 and top[0].text.startswith("Deputy Speakers\n| Order")
+
+
+def test_a_long_line_above_a_table_stays_with_the_prose():
+    sentence = "This long introduction explains in many words how the officers below were chosen by vote."
+    table = "| Order | Name |\n|---|---|\n" + "".join(f"| {i} | Officer {i} |\n" for i in range(1, 6))
+    text = f"{sentence} {sentence}\n{table}"
+    passages = split_passages(Document(url="u", text=text), target_words=40, table_words=400)
+    assert passages[0].text == f"{sentence} {sentence}" and passages[1].text.startswith("| Order")
+
+
+def test_bm25_text_gives_ordinals_their_number():
+    from retriever.evidence import bm25_text
+
+    assert bm25_text("the 13th Deputy Speaker") == "the 13th 13 Deputy Speaker"
+    assert bm25_text("1st, 2nd and 3rd") == "1st 1, 2nd 2 and 3rd 3"
+    assert bm25_text("First and Twentieth") == "First 1 and Twentieth 20"
+    assert bm25_text("firstly 13thx 2024") == "firstly 13thx 2024"  # whole words only
+
+
+def test_bm25_matches_an_ordinal_in_the_query_to_a_number_in_a_table_row():
+    """2904: "13th" in the question did not match "| 13 |" in the table."""
+    rows = [Passage(url="u", text=f"| {i} | Someone named {i} | 19{70 + i} |", start=i * 40) for i in range(1, 21)]
+    assert bm25_rank("Who was the 13th Deputy Speaker?", rows, k=1)[0].text.startswith("| 13 |")
+    assert bm25_rank("Who was the first Deputy Speaker?", rows, k=1)[0].text.startswith("| 1 |")  # one digit
+    prose = [Passage(url="u", text="The 1st prize went to a kite.", start=0),
+             Passage(url="u", text="The second prize went to a glider.", start=40)]
+    assert bm25_rank("who won first prize", prose, k=1)[0].start == 0
+    assert bm25_rank("who won the 2nd prize", prose, k=1)[0].start == 40
+
+
+# --- table rows as sentences for the meaning checks (simpleqa-2904, 2026-12-15) ---------------------
+
+
+def test_a_table_row_becomes_a_sentence_of_its_cells_named_by_the_header():
+    from retriever.evidence import table_sentence
+
+    text = DEPUTY.text
+    row = text.index("| 13 |")
+    end = text.index("\n", row)
+    assert table_sentence(text, row, end) == (
+        "List of Deputy Speakers [edit]; Deputy Speakers of the National Assembly. Order: 13; "
+        "Deputy Speaker: Mohammad Nawaz Khokhar; Time Duration: 1983–1986; Party: Party 0.")
+    # only the cells the quote covers are said
+    part = text.index("13 | Mohammad")
+    assert table_sentence(text, part, text.index("Khokhar") + len("Khokhar")).endswith(
+        "Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar.")
+    # two rows: two sentences
+    two = table_sentence(text, row, text.index("\n", end + 1))
+    assert two.endswith("Party: Party 0. Order: 14; Deputy Speaker: Zafar Ali Shah; Time Duration: 1986–1989; Party: Party 1.")
+    assert table_sentence(text, 0, 40) == ""  # prose is left as it is
+    assert table_sentence(text, text.index("Role and"), row) == ""  # prose and rows together: as it is
+
+
+def test_a_row_sentence_skips_an_empty_row_and_an_edit_link_as_heading_and_works_without_a_header():
+    from retriever.evidence import table_sentence
+
+    for text in ("Deputy Speakers\n|  |  |\n\n| S/No | Name |\n|---|---|\n| 13 | Haji M. Nawaz Khokhar |\n",
+                 "Deputy Speakers\n[edit]\n| S/No | Name |\n|---|---|\n| 13 | Haji M. Nawaz Khokhar |\n"):
+        row = text.index("| 13")
+        assert table_sentence(text, row, len(text) - 1) == "Deputy Speakers. S/No: 13; Name: Haji M. Nawaz Khokhar."
+    bare = "Former officers of the house\n| 11. | Haji Muhammad Nawaz Khokhar | 04-11-1990 |\n"
+    row = bare.index("| 11")
+    assert table_sentence(bare, row, len(bare) - 1) == (
+        "Former officers of the house. 11.; Haji Muhammad Nawaz Khokhar; 04-11-1990.")
+
+
+async def test_select_passages_keeps_the_per_page_cap_when_few_pages_were_read(settings):
+    """Two pages, 3 passages each at most: 6 of 8 slots. The refill past the cap was removed
+    (2026-12-16): on the fixtures it gained no answer and added words."""
+    settings.embedding_model, settings.whole_page_words = "", 0
+    settings.passages_per_subquestion, settings.max_passages_per_source, settings.passage_words = 8, 3, 12
+    things = ["harbour", "orchard", "glacier", "library", "stadium", "meadow", "canyon", "bakery", "lighthouse",
+              "vineyard", "observatory", "marketplace", "quarry", "monastery", "greenhouse", "railway"]
+    colours = ["amber", "crimson", "violet", "silver", "olive", "scarlet", "teal", "golden"]
+    docs = [Document(url=f"https://{s}.org", title=s, text="\n\n".join(
+        f"Festival judges near the {t} counted {colours[(i + k) % 8]} kites flying above {things[(i + 5) % 16]} lanes."
+        for i, t in enumerate(things[k * 8 : k * 8 + 8]))) for k, s in enumerate(("a", "b"))]
+    assert all(len(split_passages(d, 12)) == 8 for d in docs)
+    chosen = await select_passages("how many kites were counted at the festival", docs, settings)
+    assert len(chosen) == 6 and [p.url for p in chosen].count("https://a.org") == 3

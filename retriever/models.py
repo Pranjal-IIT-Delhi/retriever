@@ -14,6 +14,7 @@ from __future__ import annotations
 from typing import Any, Literal, get_origin
 
 from pydantic import BaseModel, Field, model_validator
+from pydantic.json_schema import SkipJsonSchema
 
 # ---------------------------------------------------------------------------
 # Model-facing schemas
@@ -143,20 +144,33 @@ CALC_HELP = (
 )
 
 
-class Cited(ModelReply):
+# Set by the answer check (grounding.py) on every statement that cites a fact, never by the writer:
+# both fields are left out of the schema the writer is given, and the check overwrites them.
+# "source": its quotes were found and HHEM (or a copy, or code) backs it; "agent_claim": its quotes
+# were found but HHEM scored it below the threshold, so it is shown as the agent's claim (kept,
+# never removed); "not_checked": the meaning check did not run.
+Support = Literal["", "source", "agent_claim", "not_checked"]
+
+
+class Marked(ModelReply):
+    support: SkipJsonSchema[Support] = ""
+    support_score: SkipJsonSchema[float | None] = None
+
+
+class Cited(Marked):
     text: str
     claims: list[str] = Field(default_factory=list, description="Ids of the verified facts used, e.g. C1")
     calc: str = Field(default="", description=CALC_HELP)
 
 
-class KeyPoint(ModelReply):
+class KeyPoint(Marked):
     term: str = Field(description="The 1-4 word idea this point is about (shown in bold)")
     text: str
     claims: list[str] = Field(default_factory=list)
     calc: str = Field(default="", description=CALC_HELP)
 
 
-class NumberFact(ModelReply):
+class NumberFact(Marked):
     label: str
     value: str
     unit: str = ""
@@ -165,7 +179,7 @@ class NumberFact(ModelReply):
     calc: str = Field(default="", description=CALC_HELP)
 
 
-class TableRow(ModelReply):
+class TableRow(Marked):
     cells: list[str]
     claims: list[str] = Field(default_factory=list)
 
@@ -181,7 +195,7 @@ class Tradeoffs(ModelReply):
     cons: list[Cited] = Field(default_factory=list)
 
 
-class Term(ModelReply):
+class Term(Marked):
     term: str
     definition: str
     claims: list[str] = Field(
@@ -213,6 +227,29 @@ class AnswerDraft(ModelReply):
     caveats: list[Cited] = Field(default_factory=list)
     details: list[Cited] = Field(default_factory=list)
     glossary: list[Term] = Field(default_factory=list)
+
+
+class RoundFact(ModelReply):
+    id: str = Field(description="A new id for this fact: F1, F2, ...")
+    passage_id: str = Field(description="The passage the quote is copied from: P1, P2, ...")
+    quote: str = Field(description="The exact words of that passage that state the fact, 6 to 40 words, copied "
+                       "character for character")
+
+
+class RoundReply(ModelReply):
+    """Rounds mode: everything the model does in one round, in one reply (rounds.py)."""
+
+    facts: list[RoundFact] = Field(default_factory=list, description="The quotes the answer relies on")
+    answer: AnswerDraft = Field(description="The whole answer so far; each item cites fact ids (F1, or C1 from "
+                                "earlier rounds) in `claims`")
+    assumption: str = Field(
+        default="",
+        description="If the question takes for granted something unusual that may be false (that a thing exists, "
+        "that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; "
+        "otherwise empty",
+    )
+    follow_ups: list[str] = Field(
+        default_factory=list, description="Standalone questions for what is still missing; empty when nothing is")
 
 
 # ---------------------------------------------------------------------------
@@ -260,6 +297,7 @@ class SourceRef(BaseModel):
     domain: str = ""
     page: int | None = None
     line: int | None = None
+    row_sentence: str = ""
 
 
 class VerifiedClaim(BaseModel):
@@ -275,6 +313,12 @@ class VerifiedClaim(BaseModel):
     subquestion_id: str = ""
     quote_score: float = 100.0
     support_score: float | None = None
+    row_sentence: str = Field(
+        default="", description="A quote from table rows as a sentence for the meaning checks: each cell named by its "
+        "column ('Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar'); empty for other quotes")
+    passage: str = Field(
+        default="", exclude=True, repr=False,
+        description="The text of the passage the quote was found in, for the answer check's quote check; not saved")
     also: list[SourceRef] = Field(default_factory=list, description="Other sources that state the same fact")
 
     @property
@@ -314,24 +358,42 @@ class StageTokens(BaseModel):
     """Model use of one stage of a run (plan, extract, write, ...)."""
 
     calls: int = 0
-    prompt_tokens: int = 0
-    completion_tokens: int = 0
+    prompt_tokens: int = Field(default=0, description="Input tokens")
+    completion_tokens: int = Field(default=0, description="Output tokens, hidden reasoning included")
+    reasoning_tokens: int = Field(default=0, description="The part of completion_tokens that is hidden reasoning")
     instruction_tokens: int = Field(
         default=0,
-        description="Estimated share of prompt_tokens that is the fixed system prompt (and the schema when it is "
-        "in the prompt), by character count: servers report only totals",
+        description="The part of prompt_tokens that is the fixed system prompt and schema, the same on every call "
+        "of the stage (estimated: servers report only totals; see llm.fixed_share)",
     )
+    cached_tokens: int = Field(default=0, description="The part of prompt_tokens the server read from its cache")
 
     @property
     def total(self) -> int:
         return self.prompt_tokens + self.completion_tokens
 
+    @property
+    def used(self) -> int:
+        """Tokens used, without the fixed system prompt and schema (assumed cached where you host)."""
+        return self.prompt_tokens - self.instruction_tokens + self.completion_tokens
+
 
 class RunStats(BaseModel):
     stages: dict[str, StageTokens] = Field(default_factory=dict, description="Model use per stage")
     llm_calls: int = 0
-    prompt_tokens: int = 0
-    completion_tokens: int = 0
+    prompt_tokens: int = Field(default=0, description="Input tokens of every model call")
+    completion_tokens: int = Field(
+        default=0, description="Output tokens of every model call, hidden reasoning included; kept apart from input "
+        "because output costs more")
+    reasoning_tokens: int = Field(default=0, description="The part of completion_tokens that is hidden reasoning")
+    reasoning_estimated_calls: int = Field(
+        default=0, description="Calls whose reasoning tokens were estimated from the reasoning text's share of the "
+        "output (the server returned the text but no count)")
+    instruction_tokens: int = Field(
+        default=0, description="The part of prompt_tokens that is the fixed system prompts and schemas, sent again "
+        "on every call and assumed cached where you host the model (estimated; see llm.fixed_share)")
+    cached_tokens: int = Field(
+        default=0, description="The part of prompt_tokens the server says it read from its prompt cache")
     searches: int = 0
     pages_fetched: int = 0
     pages_failed: int = 0
@@ -348,7 +410,10 @@ class RunStats(BaseModel):
     )
     review_rounds: int = 0
     statements_checked: int = Field(default=0, description="Answer statements checked against their cited quotes")
-    statements_removed: int = Field(default=0, description="Answer statements removed: not supported by their quotes")
+    statements_removed: int = Field(
+        default=0, description="Answer statements removed: a cited quote not found in its passage, or a failed calculation")
+    statements_agent_claim: int = Field(
+        default=0, description="Answer statements kept but marked as the agent's claim: HHEM scored them below the threshold")
     answer_check: str = Field(default="", description="Which answer checks ran, e.g. 'hhem on 3, 1 copied from quotes'")
     answer_check_seconds: float = Field(default=0.0, description="Time the answer check took")
     answer_check_tokens: int = Field(default=0, description="Tokens the answer check used (0 when no model was asked)")
@@ -364,6 +429,17 @@ class RunStats(BaseModel):
         description="One entry per timed step (search per provider, page download, text extraction, browser, "
         "reader service, passage choice, model call): step, start (seconds after the run began), seconds, outcome",
     )
+
+    @property
+    def input_used(self) -> int:
+        """Input tokens without the fixed system prompts and schemas: the question's own material."""
+        return self.prompt_tokens - self.instruction_tokens
+
+    @property
+    def tokens_used(self) -> int:
+        """Tokens used (total): input without the fixed system prompts and schemas, plus all output.
+        The fixed part is reported apart (instruction_tokens), assumed cached where you host."""
+        return self.input_used + self.completion_tokens
 
 
 class Report(BaseModel):

@@ -9,6 +9,11 @@ Models only propose here; code and lookups decide.
   and the answer starts with a fixed sentence saying so. Meaning models cannot do this check:
   HHEM and an NLI model both scored "Zorbium boils at 4409 °C" as supported by a zirconium quote
   (0.95 and 0.99), because a made-up name means nothing to them (docs/history.md, 2026-12-13).
+  A subject that is not a name but a description built around one ("13th Deputy Speaker of the
+  National Assembly of Pakistan": a role, not an entity) is not in Wikidata as written, which
+  says nothing about whether it exists. When a run of two or more of its words at its start or
+  end is a Wikidata name ("National Assembly of Pakistan"), it is taken as a description of that
+  entity: no "not found" sentence, and its existence is left to the assumption check.
 * Assumption: the planner writes what the question takes for granted ("A human has walked on
   Mars."). It is researched first; HHEM judges it against each quote found, and it counts as
   confirmed only when enough independent sites support it. Otherwise the question is not
@@ -164,17 +169,47 @@ def corrected_subject(asked: str, corrections: dict[str, str]) -> str:
     return ""
 
 
+FUNCTION_WORDS = frozenset(["a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"])
+MIN_PART_WORDS = 2  # one word inside a description is too often a common noun with its own item ("corporation")
+MAX_PART_LOOKUPS = 6
+
+
+def name_parts(name: str) -> list[str]:
+    """The word runs at the start or end of `name`, shorter than it, that could be names in their
+    own right, longest first: two or more words, not starting or ending with a function word
+    ("of", "the"). "13th Deputy Speaker of the National Assembly of Pakistan" gives "Deputy Speaker
+    of the National Assembly of Pakistan", ..., "National Assembly of Pakistan", "13th Deputy
+    Speaker", .... Structure only: word positions and a closed list of function words."""
+    words = [w.strip(".,;:!?\"'“”‘’()") for w in name.split()]
+    words = [w[:-2] if w.endswith(("'s", "’s")) else w for w in words]
+    words = [w for w in words if w]
+    seen = {_name_key(name)}
+    out = []
+    for size in range(len(words) - 1, MIN_PART_WORDS - 1, -1):
+        for part in (words[len(words) - size :], words[:size]):
+            if part[0].casefold() in FUNCTION_WORDS or part[-1].casefold() in FUNCTION_WORDS:
+                continue
+            key = _name_key(" ".join(part))
+            if key not in seen:
+                seen.add(key)
+                out.append(" ".join(part))
+    return out
+
+
 @dataclass
 class SubjectCheck:
     asked: str
     exists: bool | None  # None: the lookup could not be made
     assumed: str = ""
     confirmed_by_user: bool = False
+    described: str = ""  # a description, not a name: the Wikidata name it is built around
 
     @property
     def status(self) -> str:
         if self.exists is None:
             return "not checked (lookup failed)"
+        if self.described:
+            return f"a description, not a name: built around {self.described} (found)"
         if self.exists:
             return "found"
         if self.confirmed_by_user:
@@ -192,6 +227,12 @@ async def check_subject(ctx: RunContext, kb: KnowledgeBase, plan: Plan) -> Subje
         return SubjectCheck(asked, None)
     if found:
         return SubjectCheck(asked, True)
+    # a description around a known name ("13th Deputy Speaker of the National Assembly of
+    # Pakistan"), not a name: Wikidata cannot say whether it exists; the assumption check can
+    for part in name_parts(asked)[:MAX_PART_LOOKUPS]:
+        inner = await kb.find(ctx, part)
+        if inner:
+            return SubjectCheck(asked, True, described=inner[0].label)
     check = SubjectCheck(asked, False)
     for name in (corrected_subject(asked, ctx.extras.get("search_corrections", {})), plan.researched_subject.strip()):
         if name and not same_name(name, asked):
@@ -277,6 +318,43 @@ def answer_sites(ctx: RunContext, claim_ids: list[str]) -> list[str] | None:
     return independent_sites(items)
 
 
+async def cite_other_sites(ctx: RunContext, draft) -> list[str]:
+    """When the direct answer cites one site, the verified quotes from other sites that the answer
+    cites elsewhere are scored by HHEM against it, each alone (with the question, as the answer
+    check reads a quote); those at or above `hhem_threshold` are added to its citations, so the
+    note, the citation marks and the reader see every site behind it. simpleqa-2904: the
+    reference.org table row that also names the answer was cited by another statement, and the
+    answer said "Only one source says this". Returns the claim ids added; none without HHEM, and
+    none when the direct answer holds a calculation (HHEM would judge a number no quote states)."""
+    from .grounding import PLACEHOLDER, _source_text, statements
+    from .hhem import load_hhem
+
+    s, tldr = ctx.settings, draft.tldr
+    sites = answer_sites(ctx, tldr.claims)
+    if s.answer_check == "off" or sites is None or len(sites) != 1 or tldr.calc or PLACEHOLDER in tldr.text:
+        return []
+    cited = [c for st in statements(draft) for c in st.claims]
+    others = [ctx.claims[c] for c in dict.fromkeys(cited)
+              if c in ctx.claims and c not in tldr.claims and site_of(ctx.claims[c].domain) not in sites]
+    if not others:
+        return []
+    model = await asyncio.to_thread(load_hhem, s.hhem_model, s.hhem_file, s.hhem_tokenizer)
+    if model is None:
+        return []
+    question = f"Question: {ctx.question}\n\n" if ctx.question.strip() else ""
+    scores = await asyncio.to_thread(model.score, [(question + _source_text(c), tldr.text) for c in others])
+    added = [c.id for c, score in zip(others, scores, strict=True) if score >= s.hhem_threshold]
+    for c, score in zip(others, scores, strict=True):
+        logger.debug("other site %.3f %s", score, c.url)
+    if added:
+        tldr.claims = [*tldr.claims, *added]
+        best = max(float(score) for score in scores if score >= s.hhem_threshold)
+        if tldr.support == "agent_claim":  # a cited quote now supports it
+            tldr.support, tldr.support_score = "source", round(best, 3)
+            ctx.stats.statements_agent_claim -= 1
+    return added
+
+
 def single_source_prefix(sites: list[str] | None) -> str:
     if sites is None or len(sites) != 1:
         return ""
@@ -311,17 +389,20 @@ async def check_assumption(ctx: RunContext, statement: str, claims: list[Verifie
 
     s = ctx.settings
     check = AssumptionCheck(statement=statement, needed=s.assumption_sources)
-    refs = [(c.url, c.quote) for c in claims] + [(r.url, r.quote) for c in claims for r in c.also]
+    # (url, quote, what HHEM reads: a table row as a sentence with its column names)
+    refs = [(c.url, c.quote, c.row_sentence or c.quote) for c in claims]
+    refs += [(r.url, r.quote, r.row_sentence or r.quote) for c in claims for r in c.also]
     if not refs:
         return check
     model = await asyncio.to_thread(load_hhem, s.hhem_model, s.hhem_file, s.hhem_tokenizer)
     if model is None:
         check.checked = False
         return check
-    scores = await asyncio.to_thread(model.score, [(quote, statement) for _, quote in refs])
-    for (url, _), score in zip(refs, scores, strict=True):
+    scores = await asyncio.to_thread(model.score, [(premise, statement) for _, _, premise in refs])
+    for (url, _, _), score in zip(refs, scores, strict=True):
         logger.debug("assumption %.3f %s", score, url)
-    check.sites = independent_sites([ref for ref, score in zip(refs, scores, strict=True) if score >= s.hhem_threshold])
+    check.sites = independent_sites([(url, quote) for (url, quote, _), score in zip(refs, scores, strict=True)
+                                     if score >= s.hhem_threshold])
     return check
 
 

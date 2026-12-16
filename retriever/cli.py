@@ -50,6 +50,11 @@ CARD_ICONS = {"waiting": "○", "downloading": "↓", "reading": "◑", "fallbac
 GRID_COLUMNS = 5
 
 
+def chars_label(chars: int) -> str:
+    """60k chars, but 286 chars: a tiny page must not look like a real one rounded down to 0k."""
+    return f"{chars // 1000}k chars" if chars >= 1000 else f"{chars} chars"
+
+
 def page_grid(grid: dict) -> Table:
     """The page cards of one sub-question as a 5-column table: site, then state (and why)."""
     table = Table.grid(padding=(0, 2))
@@ -58,8 +63,8 @@ def page_grid(grid: dict) -> Table:
     cells = []
     for c in grid["cards"]:
         style = CARD_STYLES.get(c["state"], "")
-        detail = c["note"] if c["state"] in ("blocked", "duplicate", "short", "failed", "fallback") else (
-            f"{c['chars'] // 1000}k chars" if c["chars"] else c["state"])
+        detail = c["note"] if c["state"] in ("blocked", "duplicate", "short", "failed", "fallback", "skipped") else (
+            (chars_label(c["chars"]) + (f" · {c['via']}" if c["via"] else "")) if c["chars"] else c["state"])
         cells.append(Text.assemble((f"{CARD_ICONS.get(c['state'], '')} {c['site']}", style), "\n", (detail, "dim")))
     for start in range(0, len(cells), GRID_COLUMNS):
         row = cells[start:start + GRID_COLUMNS]
@@ -186,7 +191,8 @@ def _ask(argv: list[str]) -> None:
         "`retriever setup`, `retriever doctor`.",
     )
     parser.add_argument("question", nargs="*", help="Question to research (omit for interactive mode)")
-    parser.add_argument("-d", "--depth", choices=["quick", "standard", "thorough"], help="How much research to do")
+    parser.add_argument("-b", "--budget", choices=["small", "standard", "large"],
+                        help="How much the model may do: calls, tokens, sub-questions, rounds (search reads the same)")
     parser.add_argument("-o", "--output", help="Also save the Markdown answer to this file")
     parser.add_argument("--json", action="store_true", help="Print the full report as JSON")
     parser.add_argument(
@@ -203,7 +209,7 @@ def _ask(argv: list[str]) -> None:
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.ERROR, format="%(levelname)s %(name)s: %(message)s")
-    settings = load_settings(depth=args.depth, sources=args.sources)
+    settings = load_settings(budget=args.budget, sources=args.sources)
     for folder in args.folder:
         if not Path(folder).expanduser().is_dir():
             console.print(f"[red]Not a folder: {folder}[/red]")

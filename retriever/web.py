@@ -45,6 +45,7 @@ ul,ol{padding-left:22px}li{margin:6px 0}table{border-collapse:collapse;width:100
 .cites{white-space:nowrap}.cite{display:inline-block;min-width:20px;margin-left:3px;padding:0 5px;font-size:12px;line-height:18px;text-align:center;border-radius:9px;background:var(--tag);color:var(--accent);text-decoration:none;vertical-align:1px}
 .cite:hover{background:var(--accent);color:#fff}.single{margin-left:6px;font-size:12px;color:var(--muted)}
 .unchecked{margin-left:6px;font-size:12px;font-style:italic;color:#b45309}
+.agent-claim{margin-left:6px;font-size:12px;font-style:italic;color:#b45309}
 .tradeoffs{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:600px){.tradeoffs{grid-template-columns:1fr}}
 details{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card)}summary{cursor:pointer;font-weight:600}
 .evidence q{font-style:italic}.muted,.stats{color:var(--muted)}.stats{font-size:13px;margin-top:24px}
@@ -63,7 +64,7 @@ details{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:8p
 </style></head><body><main>
 <div class="brand">retriever <span>&middot; answers backed by verified quotes</span></div>
 <form id="f"><input type="text" id="q" placeholder="Ask a question" autofocus required>
-<select id="depth" title="How much research to do"><option value="quick">Quick</option><option value="standard" selected>Standard</option><option value="thorough">Thorough</option></select>
+<select id="budget" title="How much the model may do"><option value="small">Small</option><option value="standard" selected>Standard</option><option value="large">Large</option></select>
 <button id="go">Ask</button></form>
 <div id="plan"></div><div id="pages"></div><div id="progress"></div><div id="answer"></div>
 <div class="tools" id="tools" hidden><button id="copy">Copy Markdown</button><button id="save">Save .md</button></div>
@@ -104,7 +105,7 @@ function card(c) {
   const site = document.createElement('div'); site.className = 'site'; site.textContent = c.rank + '. ' + c.site;
   const ttl = document.createElement('div'); ttl.className = 'ttl'; ttl.textContent = c.title;
   const st = document.createElement('div'); st.className = 'st';
-  st.textContent = (STATE_LABELS[c.state] || c.state) + (c.chars ? ' · ' + Math.round(c.chars / 100) / 10 + 'k chars' : '') + (c.via ? ' · ' + c.via : '');
+  st.textContent = (STATE_LABELS[c.state] || c.state) + (c.chars ? ' · ' + (c.chars < 1000 ? c.chars + ' chars' : Math.round(c.chars / 100) / 10 + 'k chars') : '') + (c.via ? ' · ' + c.via : '');
   const pv = document.createElement('div'); pv.className = 'pv'; pv.textContent = c.preview || c.note || '';
   d.append(site, ttl, st, pv); return d;
 }
@@ -134,7 +135,7 @@ f.addEventListener('submit', (e) => {
   const question = q.value.trim(); if (!question) return;
   go.disabled = true; answer.innerHTML = ''; tools.hidden = true; plan.replaceChildren(); progress.textContent = 'Starting...';
   grids = {}; pagesBox.replaceChildren();
-  const params = new URLSearchParams({q: question, depth: document.getElementById('depth').value, token: TOKEN});
+  const params = new URLSearchParams({q: question, budget: document.getElementById('budget').value, token: TOKEN});
   const es = new EventSource('/api/ask?' + params);
   es.addEventListener('progress', (ev) => {
     const data = JSON.parse(ev.data);
@@ -199,11 +200,11 @@ class _Handler(BaseHTTPRequestHandler):
                 self._send(403, "forbidden")
                 return
             question = params.get("q", "").strip()[:2000]
-            depth = params.get("depth", "")
-            if not question or depth not in ("", "quick", "standard", "thorough"):
+            budget = params.get("budget", "")
+            if not question or budget not in ("", "small", "standard", "large"):
                 self._send(400, "bad request")
                 return
-            self._stream_answer(question, depth or None)
+            self._stream_answer(question, budget or None)
         else:
             self._send(404, "not found")
 
@@ -211,7 +212,7 @@ class _Handler(BaseHTTPRequestHandler):
         self.wfile.write(f"event: {name}\ndata: {json.dumps(payload)}\n\n".encode())
         self.wfile.flush()
 
-    def _stream_answer(self, question: str, depth: str | None) -> None:
+    def _stream_answer(self, question: str, budget: str | None) -> None:
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Cache-Control", "no-cache")
@@ -224,7 +225,7 @@ class _Handler(BaseHTTPRequestHandler):
                 pass  # the browser tab was closed; finish quietly
 
         try:
-            settings = self.server.settings_factory(depth)
+            settings = self.server.settings_factory(budget)
             report = asyncio.run(ResearchPipeline(settings, on_event=on_event).run(question))
             body = render_html(report.question, report.draft, {c.id: c for c in report.claims}, report.findings,
                                report.stats, report.notices)
@@ -245,7 +246,7 @@ class ResearchServer(ThreadingHTTPServer):
     def __init__(self, port: int, settings_factory=None):
         super().__init__(("127.0.0.1", port), _Handler)
         self.token = secrets.token_urlsafe(24)
-        self.settings_factory = settings_factory or (lambda depth: load_settings(depth=depth))
+        self.settings_factory = settings_factory or (lambda budget: load_settings(budget=budget))
 
 
 def serve(port: int = 8765, open_browser: bool = True) -> None:

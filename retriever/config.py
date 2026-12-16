@@ -2,13 +2,15 @@
 
 Settings are read, in increasing priority, from: the user config file written by
 `retriever setup`, a `.env` file in the current folder, environment variables prefixed
-`RETRIEVER_`, and finally explicit arguments (such as `--depth`).
+`RETRIEVER_`, and finally explicit arguments (such as `--budget`).
 
 Everything here is a connection setting or a *budget*. None of these values decide what
 kind of question was asked or how to answer it: the model decides that.
 
 Most people need none of this: the model server and model are detected automatically,
-and `RETRIEVER_DEPTH` (quick / standard / thorough) sets all budgets at once.
+and `RETRIEVER_BUDGET` (small / standard / large) sets all the model's budgets at once.
+Discovery (search, pages, passages) is code and always reads the same amount: its settings
+below are fixed values, not tied to a budget.
 """
 
 from __future__ import annotations
@@ -26,7 +28,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # holds the export script. Pinned: a change to the repository needs a release of retriever.
 # jina-reranker-v1-turbo-en (Apache-2.0), int8: 38 MB. On the saved SimpleQA fixtures it brought 19 of 20
 # answers to the extractor at standard depth and 18 at quick (17 and 16 without it); MS MARCO MiniLM-L6
-# gained none and lost two others (2026-12-15: ROADMAP.md, Phase 6, step 3)
+# gained none and lost two others (2026-12-15: docs/history.md, working notes, Phase 6, step 3)
 RERANK_ONNX_MODEL = "jinaai/jina-reranker-v1-turbo-en"
 RERANK_ONNX_FILE = "onnx/model_int8.onnx"
 HHEM_MODEL = "pranjal278/hhem-2.1-open-onnx@04e4b5f7de1d6275c0535a5852eacc671eb2b8d4"
@@ -91,37 +93,20 @@ DEFAULT_UNRELIABLE_SOURCES = [
     "nationalreport.net",
 ]
 
-Depth = Literal["quick", "standard", "thorough"]
+Budget = Literal["small", "standard", "large"]
 
-# Each depth is a set of budgets. Settings given explicitly always win over the preset.
-DEPTH_PRESETS: dict[str, dict[str, int]] = {
-    "quick": {
-        "max_llm_calls": 20,
-        "max_run_tokens": 40_000,
-        "max_subquestions": 2,
-        "max_review_rounds": 0,
-        "pages_per_subquestion": 3,
-        "page_candidates": 10,
-        "passages_per_subquestion": 6,
-    },
-    "standard": {
-        "max_llm_calls": 50,
-        "max_run_tokens": 120_000,
-        "max_subquestions": 4,
-        "max_review_rounds": 1,
-        "pages_per_subquestion": 5,
-        "page_candidates": 15,
-        "passages_per_subquestion": 8,
-    },
-    "thorough": {
-        "max_llm_calls": 120,
-        "max_run_tokens": 300_000,
-        "max_subquestions": 8,
-        "max_review_rounds": 3,
-        "pages_per_subquestion": 8,
-        "page_candidates": 20,
-        "passages_per_subquestion": 10,
-    },
+# Each budget is a set of limits on the model: calls, tokens, sub-questions, rounds. Settings given
+# explicitly always win over the preset. Discovery is not in it: it reads the same pages and
+# passages at any budget (pages_per_subquestion 5, page_candidates 15, passages_per_subquestion 8).
+# On the saved fixtures the smaller "quick" values lost answers and saved little (docs/history.md,
+# working notes, Phase 6).
+BUDGET_PRESETS: dict[str, dict[str, int]] = {
+    "small": {"max_llm_calls": 20, "max_run_tokens": 40_000, "max_subquestions": 2, "max_review_rounds": 0,
+              "max_rounds": 1},
+    "standard": {"max_llm_calls": 50, "max_run_tokens": 120_000, "max_subquestions": 4, "max_review_rounds": 1,
+                 "max_rounds": 2},
+    "large": {"max_llm_calls": 120, "max_run_tokens": 300_000, "max_subquestions": 8, "max_review_rounds": 3,
+              "max_rounds": 4},
 }
 
 
@@ -145,8 +130,8 @@ def config_file() -> Path:
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="RETRIEVER_", env_file_encoding="utf-8", extra="ignore")
 
-    # --- How much research to do: sets all budgets below at once ---
-    depth: Depth = "standard"
+    # --- How much the model may do: sets the model budgets below at once (not discovery) ---
+    budget: Budget = "standard"
 
     # --- Language model (any OpenAI-compatible server: Ollama, LM Studio, vLLM, llama.cpp, OpenRouter, OpenAI) ---
     llm_base_url: str = Field(default="", description="Empty: detect a local server automatically")
@@ -158,11 +143,14 @@ class Settings(BaseSettings):
         default=300.0, ge=0, description="Longest total wait (seconds) on the provider's rate limits for one call"
     )
     structured_output: Literal["auto", "json_schema", "json_object"] = "auto"
-    mode: Literal["plan", "framework"] = Field(
+    mode: Literal["plan", "framework", "rounds"] = Field(
         default="plan",
         description="plan: the model plans the research and extracts facts (the default); framework "
         "(experimental): the question is matched to a fixed template whose slots code searches for and a small "
-        "reader fills, with the model only classifying and writing",
+        "reader fills, with the model only classifying and writing; rounds (experimental, being validated): code "
+        "finds the passages, and one model call a round copies the quotes it relies on, writes or extends the "
+        "answer, states what the question assumes and asks follow-up questions, which code researches for the "
+        "next round",
     )
     reader_model: str = Field(
         default="onnx-community/roberta-base-squad2-ONNX",
@@ -175,6 +163,11 @@ class Settings(BaseSettings):
     reader_min_score: float = Field(
         default=0.0, description="Framework mode: how far a span must score above the reader's 'no answer' to count"
     )
+    prompt_cache: Literal["auto", "off"] = Field(
+        default="auto",
+        description="auto: send a cache hint to servers known to take one (OpenAI: prompt_cache_key; a detected "
+        "llama.cpp: cache_prompt), and count the cached input tokens the server reports; off: send no hint",
+    )
     llm_reasoning: Literal["auto", "default"] = Field(
         default="auto",
         description="auto: ask the server to skip hidden reasoning on mechanical steps (extraction, checks); "
@@ -182,7 +175,7 @@ class Settings(BaseSettings):
     )
     llm_log_file: str = Field(default="", description="Optional JSONL file recording every model call")
 
-    # --- Budgets (safety limits, not decisions); defaults are the "standard" depth ---
+    # --- Model budgets (safety limits, not decisions); defaults are the "standard" budget ---
     max_llm_calls: int = Field(default=50, ge=5, le=2000)
     max_run_tokens: int = Field(
         default=120_000, ge=0, le=10_000_000,
@@ -191,6 +184,9 @@ class Settings(BaseSettings):
     )
     max_subquestions: int = Field(default=4, ge=1, le=50)
     max_review_rounds: int = Field(default=1, ge=0, le=10)
+    max_rounds: int = Field(
+        default=2, ge=1, le=10, description="Rounds mode: model calls (rounds) at most; each later round researches "
+        "the previous round's follow-up questions")
     max_followups_per_round: int = Field(default=3, ge=0, le=20)
 
     # --- Search ---
@@ -328,10 +324,24 @@ class Settings(BaseSettings):
         default="", description="Where its tokenizer.json is; empty: the same repository or folder as the model"
     )
     rerank_candidates: int = Field(
-        default=0, ge=0, le=500,
+        default=20, ge=0, le=500,
         description="How many of the BM25 and meaning candidates (up to 2 x bm25_candidates) the cross-encoder "
         "scores, best first; 0: all. Fewer is faster (the time grows with the count) but can drop an answer "
         "that BM25 and meaning ranked low",
+    )
+    table_passage_words: int = Field(
+        default=400, ge=0, le=5000,
+        description="A table is a passage of its own: whole up to this many words, else windows of whole rows "
+        "of about this size, each with the table's header row as context. 0: tables are split like prose",
+    )
+    whole_page_words: int = Field(
+        default=400, ge=0, le=5000,
+        description="A page of at most this many words is one passage, not split. 0: off",
+    )
+    rerank_query: Literal["joined", "question"] = Field(
+        default="joined",
+        description="What the cross-encoder scores pages and passages against: joined, the sub-question and its "
+        "search queries together; question, the sub-question alone (BM25 and meaning still use them all)",
     )
     table_headers: bool = Field(
         default=True,
@@ -361,9 +371,10 @@ class Settings(BaseSettings):
     support_threshold: float = Field(default=0.5, ge=0, le=1)
     answer_check: Literal["hhem", "off"] = Field(
         default="hhem",
-        description="Check each answer statement against its cited quotes without a model call: hhem (a small "
-        "local model, HHEM-2.1-Open) judges meaning; copies of a quote skip it and code checks "
-        "calculated numbers. If the checker cannot run, the answer is shown as not checked",
+        description="Check each answer statement against its cited quotes without a model call. A statement is kept "
+        "only when its cited quotes are found in their passages; hhem (a small local model, HHEM-2.1-Open) then marks "
+        "it as sourced or, below hhem_threshold, as the agent's claim, and never removes it; copies of a quote skip it "
+        "and code checks calculated numbers. off: the quote check only",
     )
     hhem_model: str = Field(
         default=HHEM_MODEL,
@@ -377,7 +388,8 @@ class Settings(BaseSettings):
         description="The FLAN-T5-base tokenizer HHEM uses: a Hugging Face repository, a folder or a tokenizer.json",
     )
     hhem_threshold: float = Field(
-        default=0.5, ge=0, le=1, description="A statement HHEM scores below this is removed (0.5: HHEM's own default)"
+        default=0.5, ge=0, le=1,
+        description="A statement HHEM scores below this is kept but shown as the agent's claim (0.5: HHEM's own default)"
     )
 
     # --- Is the answer about what was asked, and is it trusted? (trust.py) ---
@@ -399,8 +411,8 @@ class Settings(BaseSettings):
     )
 
     @model_validator(mode="after")
-    def _apply_depth(self) -> Settings:
-        for name, value in DEPTH_PRESETS[self.depth].items():
+    def _apply_budget(self) -> Settings:
+        for name, value in BUDGET_PRESETS[self.budget].items():
             if name not in self.model_fields_set:
                 setattr(self, name, value)
         return self

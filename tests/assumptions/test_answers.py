@@ -43,8 +43,10 @@ def test_quotes_hold_up(facts):
 
 
 def quick_only(facts) -> None:
+    """These limits were measured at the old quick depth (3 pages, 6 passages a sub-question). Discovery
+    now always reads the standard amount (5 pages, 8 passages), so they hold only for those results."""
     if facts.summary.get("depth") != "quick":
-        pytest.skip(f"{facts} is not at quick depth; these limits are for quick")
+        pytest.skip(f"{facts} is not at the old quick depth; these limits are for it")
 
 
 def test_a_quick_answer_costs_under_6800_tokens(facts):

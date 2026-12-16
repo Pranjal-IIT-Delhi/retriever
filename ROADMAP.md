@@ -38,10 +38,67 @@ asked, it says clearly what it answered instead, and why.
 5. **Only checked quotes are citations.** A citation means code found the quote in the source.
 6. **Prove before claiming.** No README claim without the numbers behind it. Never tune to look
    good; say plainly when something gets worse.
-7. **No hard-coded routing.** The model decides how to split and how deep to research. Code
-   enforces budgets and acts on results ("no verified fact was found"), never on guesses about
-   the kind of question.
+7. **No hard-coded routing.** The model decides how deep to research (in rounds mode, by the
+   follow-up questions it asks; in plan mode, by its plan). Code enforces budgets and acts on
+   results ("no verified fact was found"), never on guesses about the kind of question.
 8. **Light install.** The package stays small; anything heavy is an optional extra.
+
+## Design (since 2026-12-15)
+
+Discovery is all code; the main model is called once a round. Built behind
+`RETRIEVER_MODE=rounds` (Phase 7). Plan mode (planner, extraction calls, review call) stays the
+default until rounds mode is validated with the main model (Phase 8).
+
+1. **Discovery (code).** Round 1 searches the question as written and a keyword query code makes
+   from it, picks and reads pages, and selects passages (BM25, meaning, and the jina-turbo
+   cross-encoder). Later rounds do the same for the previous round's follow-up questions. A
+   passage is never shown twice.
+2. **One model call a round** (`RoundReply`). It gets the question, the answer so far, the facts
+   already verified and the new passages with their ids. In the same reply it:
+   - copies quotes as facts, each naming its passage;
+   - writes or extends the answer, citing those facts;
+   - states what the question assumes;
+   - lists follow-up questions.
+3. **Code checks.**
+   - A fact is kept only if its quote is in the passage it names.
+   - A statement that cites no kept fact is dropped.
+   - The follow-ups go through discovery and the next round, until none are asked, nothing new
+     is found, or `max_rounds` is reached (presets: small 1, standard 2, large 4).
+4. **At the end (code and small models).**
+   - The answer check: the quote gate, calculations by code, and HHEM marking each statement as
+     sourced or as the agent's claim.
+   - The assumption check: HHEM against every passage shown, table rows read as sentences. It
+     gates: without two independent sites the question is not answered, and a fixed sentence
+     says why.
+   - The single-source note.
+
+This retires the planner, the extraction calls, the review call and the assumption check before
+research (A1).
+
+**Target:** about 3,000 tokens for a simple question and 6,000 for two rounds. Estimated offline
+(no model run), the round-1 prompt has a median of 2,682 tokens on the SimpleQA fixtures and
+2,531 on web30. The baseline used a median of 5,399 and 5,495 tokens a question, prompt and
+reply, over 3 calls.
+
+**Target, restated on 2026-12-16:** the question's own material in a round's input (the
+question, the answer so far, the passages and facts) stays under 2,000 tokens. The fixed system
+prompt (552 tokens) and schema (1,782) are not in it: the system assumes you cache them where
+you host the model. Measured with the gpt-oss tokenizer on the round-1 prompts dumped on the PC
+(no model call): 37 of the 48 older questions are under 2,000 (median 1,664, max 2,829), and 8 of
+the 10 held-out questions (median 1,920, max 2,295).
+
+The decisions behind it, with their numbers (details in Phases 6 and 7):
+- **Discovery without the planner.** The question plus its keyword query brings the answer into
+  the passages for every fixture question: 20 of 20 SimpleQA (with and without Jina) and 28 of
+  28 web30. That is as many as the planner's queries together with the question.
+- **The model copies quotes; it does not cite passage ids alone.** HHEM judging a statement
+  against a whole cited passage reached 85.4% balanced accuracy, below the 90% rule set before
+  scoring. It caught only 73.8% of unsupported statements.
+- **The quote is the gate; HHEM only marks.** On the baseline's 210 saved statements, HHEM as a
+  gate would remove 54. Now 1 is removed (a failed calculation) and 53 are marked as the
+  agent's claim. On those saved runs the unanswerable set goes from 8 to 7 of 10: one wrong
+  direct answer now stays, marked.
+- **The assumption check keeps gating** for now (decided 2026-12-15).
 
 ## Phases
 
@@ -91,6 +148,8 @@ In the baseline it removed 42 of 158 statements:
 
 The last two groups are citation problems, handled in Phase 7.
 
+Since 2026-12-15 HHEM marks and no longer removes: the quote check is the gate (Phase 7).
+
 ### 4. Live plan checklist (done)
 
 The plan is shown as a checklist that is ticked off live, in the web page and the CLI, and saved
@@ -105,227 +164,151 @@ check is validated with offline tests (`tests/unit/test_trust.py`).
   zirconium?" first.
 - **Assumption:** what the question takes for granted is researched first and needs two
   independent sites supporting it (judged by HHEM); otherwise the question is not answered, and
-  the sentence says why.
+  the sentence says why. Changed 2026-12-15: the question is researched either way, and the
+  assumption is judged again against every verified quote before that decision (simpleqa-2904
+  was never researched because the assumption's own search found nothing).
 - **Single source:** a direct answer from one site starts "Only one source says this".
 - **Unreliable sources:** satire, fiction and fan sites are never read.
 
 Known limit: a made-up subject that shares a real name ("Westlandia") passes the subject check.
 
-### 6. Discovery: find the page and the passage that answer (not done)
+### 6. Discovery: find the page and the passage that answer (offline part done)
 
-SimpleQA at 10/17 shows this is where answers are lost. Nobody knows yet at which step: search,
-fetch, passage selection or extraction.
+Every fix was measured on saved fixtures. `evals/discovery_fixtures.py` captures the search
+results and pages once (network, no model) and replays discovery offline. The dated notes, with
+every table, are in [docs/history.md](docs/history.md), "Working notes".
 
-1. **Find where each answer was lost, from saved runs.** A script reads the saved results and
-   call logs of the baseline runs (no new model run). For each wrong or empty answer, it finds
-   the last step where the expected value was still present:
-   - the search results;
-   - the pages read;
-   - the passages sent to the extractor;
-   - the extracted facts;
-   - the verified facts;
-   - the answer.
+Where the baseline lost answers (`evals/trace_losses.py`): of 7 wrong SimpleQA answers, 4 at
+search, 1 at passage selection (2904, a table cut at row 7), 1 by the writer (411, the answer
+was among the verified facts), and 1 right but graded wrong (1721).
 
-   Done 2026-12-14 (`evals/trace_losses.py`, causes in `evals/baseline/2026-12-13/trace.md`). The
-   log holds the quick search results but not the results of the planner's queries or the pages
-   read, so those two stages wait for step 2. Of the 7 wrong SimpleQA answers: 4 were lost at
-   search (2 of them had the answer in the quick search for the question as written, whose pages
-   were never read; 2 got no search results at all), 1 at passage selection (2904: the numbered
-   list was cut at row 7), 1 by the writer (411: the answer was among the verified facts), and 1
-   was right but graded wrong (1721).
-2. **Discovery fixtures.** For every eval question, the search results and page texts are saved
-   once (network only, no model) with the answer sentence marked. An offline test then measures
-   **passage recall**: whether a passage holding the answer reaches the extractor, for the
-   queries recorded in the logs and for code-made queries. Every change to search, fetch or
-   passage ranking is judged on this number, and none may lower it on any set.
+Built, each with tests:
+- **Search.** The question as written is always searched, plus a code-made keyword query
+  (`search.code_queries`). Wikipedia's search is a provider. ddgs is a fallback beside enough
+  keyed providers.
+- **Ranking.** Pages and passages are ranked by jina-reranker-v1-turbo (int8 ONNX, 38 MB),
+  scoring the best 20 candidates. It was chosen over MiniLM-L6 on the fixtures: 19 against 17
+  of 20 SimpleQA answers reaching the extractor.
+- **Bad pages.** Bot walls and copies of one page are detected by facts (status, headers, known
+  interstitials, keys and fingerprints), and their slots go to the next result. A refused page
+  is read by another route (the provider's copy, open access, a browser, the archive).
+- **Tables.** A table is a passage of its own, with its header row. A row is checked as a
+  sentence of named cells. Ordinals count as numbers in BM25.
+- **Figure captions and the copy test (2026-12-16).** simpleqa-1715 was lost on the PC run
+  (heldout-round-inputs) while the fixtures said it was found. The fixtures were captured in the
+  cloud container, which academia.edu refuses (403), so its Figure 5 page came from Tavily's copy,
+  caption included. The PC was let in and read the page itself: trafilatura dropped the
+  `<figure>` holding the caption (1,050 characters left), and the old copy test
+  (token_set_ratio >= 92) would have dropped it anyway, glued as it was to the paper's abstract
+  (95 against mpi.nl's abstract, with the passage ranked 5th of 37). Now captions are kept
+  (`include_images`, image addresses removed) and a passage is a copy only when every word of it
+  is in one chosen passage. Replaying the PC's pages: 1715's answer reaches the extractor (P5),
+  at 1,104 words instead of 803. Fixtures (Jina's results kept): SimpleQA 20 of 20 both ways,
+  1,143 to 1,158 words a question (+1.3%); web30 28 of 28, 1,116 to 1,110. Lesson: a page a
+  container is refused can read differently where it is not; fixtures from the cloud cannot show it.
+- **Removed after measuring:**
+  - caption units (no N recovered an answer);
+  - the page title in ranking;
+  - the slot fill past the per-page cap. It gained no answer and added 1.3% to 2.0% more words
+    on SimpleQA (2026-12-16).
 
-   Tools done 2026-12-14 (`evals/discovery_fixtures.py`): `capture` saves the fixtures, `recall`
-   measures passage recall offline for the logged queries, the question as written, and both.
-   The fixtures themselves are not saved yet: capturing them needs one networked run of search
-   and page reading (no model).
+**Numbers now** (fixed replay, the question and its keyword query, defaults):
 
-   Timing added 2026-12-14: a first capture took 1.5 to 4.5 minutes a question with no model
-   call, and nothing recorded which step. Every run and capture now records each search per
-   provider (with what it returned), each page's slot wait, download, text extraction, browser
-   and reader fallback, passage choice and each model call (with its rate-limit wait), in
-   `RunStats.timings`. `evals/timing_report.py` sums them: busy time per step against the wall
-   clock, the slow providers, the slowest pages. Speed fixes are judged on these numbers, and
-   none may lower passage recall.
-3. **Fixes, chosen by what steps 1 and 2 show.** Candidates:
-   - always also search the question as written (done 2026-12-14: the planned sub-questions also
-     read the results of the question as written, which the scout search already fetched, so no
-     new request; 841 and 2324 in the trace);
-   - more search providers (done 2026-12-14: Wikipedia's own search is a provider, and a search
-     whose configured providers find nothing or fail asks the free ones, Wikipedia and ddgs;
-     2596 and 1715 in the trace got no search results at all);
-   - free search (ddgs) only as a fallback beside enough web providers (done 2026-12-14: in a
-     30-question run, questions spent 987 of 1,740 seconds waiting only on ddgs after the other
-     providers had answered; replaying 48 saved questions without its results lost no page or
-     passage with exa, tavily, jina and Wikipedia, while with exa alone it still added a page. So
-     ddgs runs first only while fewer than 2 keyed web providers are working, and the fallback
-     now also runs when every web search came back empty or failed, since Wikipedia alone nearly
-     always returns something. `recall --providers` replays any subset of saved results);
-   - read further when the first pages lack the answer;
-   - pages and passages picked by a small cross-encoder run as ONNX, no PyTorch (built and made the
-     default 2026-12-14; still to be measured on the saved fixtures, below). `evals/why_lost.py` on the timed SimpleQA fixtures (standard
-     depth, both query sets) found 3 of 20 answers that missed the extractor: 1715's PDF was the
-     8th merged search result, past the 5 pages read; 2876's passage ranked 17 of 45 candidates;
-     2904's table row ranked 14 of 41, because a passage cut from the middle of a table has no
-     header row. Now `page_rerank` (`onnx` or `fuse`) scores title, address and snippet of the
-     first `page_rerank_candidates` merged results before the cut; `rerank=onnx` scores the
-     passage candidates with the same model on onnxruntime (the `rerank` extra pulls PyTorch,
-     several GB); `table_headers` (on) gives a passage that starts inside a table or list its
-     heading and header row, for ranking and in the extractor's label, never as quotable text.
-     `evals/rerank_bench.py` compares models on the fixtures (recall at each depth, seconds per
-     question, file size); the default model is chosen and pinned from its numbers. Candidates,
-     Apache-2.0 unless noted (size of the ONNX file; BEIR NDCG@10 over 17 sets as published on
-     Jina's model card, so a vendor's numbers):
+| Fixtures | Answer in the search results | Answer in the passages sent | Words of passages a question |
+|---|---|---|---|
+| SimpleQA (20) | 19 of 20 | 20 of 20 (with and without Jina) | 1,125 (Jina left out) |
+| web30 (28) | 27 of 28 | 28 of 28 | 1,116 (Jina left out) |
 
-     | Model | Parameters | ONNX file | BEIR |
-     |---|---|---|---|
-     | ms-marco-MiniLM-L6-v2 | 22.7M | 91 MB, 23 MB int8 | 48.6 |
-     | ms-marco-MiniLM-L12-v2 | 33.4M | 134 MB, 34 MB int8 | |
-     | ms-marco-TinyBERT-L2-v2 | 4.4M | 18 MB, 4.5 MB int8 | |
-     | jina-reranker-v1-tiny-en | 33.0M | 132 MB, 33 MB int8 | 48.5 |
-     | jina-reranker-v1-turbo-en | 37.8M | 151 MB, 38 MB int8 | 49.6 |
-     | mxbai-rerank-xsmall-v1 | 70.8M | 284 MB, 87 MB int8 | 48.8 |
-     | mxbai-rerank-base-v1 | 184M | 738 MB, 244 MB int8 | 49.2 |
-     | gte-reranker-modernbert-base | 150M | 599 MB, 151 MB int8 | |
-     | bge-reranker-base (MIT) | 278M | 1.1 GB only | 47.9 |
+These are discovery numbers only. Whether the model then answers is Phase 8's to measure.
 
-     bge-reranker-v2-m3 (568M) has no ONNX export in its repository. gte-reranker-modernbert-base
-     publishes BEIR 56.7 over 15 sets, on its own first stage, so not comparable with the column above.
+Open, each to be measured on the fixtures:
+- read further when no passage answers (the extractive reader as a fallback ranker: its top 8
+  held the answer on 18 of 19 answered questions, but at about 0.17 s a passage);
+- re-measure `max_passages_per_source` (3; on 2904 it passed over the answer at rank 8);
+- a per-site page cap and a wait limit for slow sites.
 
-     Speed, measured 2026-12-14 on 4 CPU cores (Xeon 2.3 GHz) with onnxruntime: each model's shape
-     (layers, width, vocabulary) built with random weights, so the file sizes match the real exports
-     and the timing is real but says nothing of accuracy. 60 passages of 224 tokens, the most one
-     sub-question reranks:
-
-     | Shape | fp32 | int8 |
-     |---|---|---|
-     | MiniLM-L6 | 0.89 s | 0.80 s |
-     | jina-tiny | 0.83 s | 0.74 s |
-     | jina-turbo | 1.15 s | 1.32 s |
-     | mxbai-xsmall | 2.03 s | 1.83 s |
-     | MiniLM-L12 | 2.21 s | 1.97 s |
-     | gte-modernbert | 8.65 s | 6.24 s |
-
-     First chosen (2026-12-14, without accuracy data): MiniLM-L6 as int8 (23 MB), for pages (the
-     first 20 merged results, by title, address and snippet) and passages, as the fastest.
-
-     Measured 2026-12-15 on the saved fixtures, on a 2-core PC (simpleqa-timed, 20 questions; query
-     set "both"; answers reaching the extractor, today 17 of 20 at standard depth and 16 at quick):
-
-     | Setup | standard | quick | lost at standard |
-     |---|---|---|---|
-     | today (no reranker) | 17 | 16 | 1715 (pages), 2876, 2904 |
-     | table headers alone | 17 | | the same |
-     | MiniLM-L6 int8, pages + passages | 17 | 16 | 1715, 2904, 464 (464 and 168 newly lost) |
-     | jina-turbo int8, pages + passages | 19 | 18 | 1715 |
-
-     web30 kept 28 of 28 with either. MiniLM fixed 2876 but lost 464 (and 168 at quick), so it gained
-     nothing; jina-turbo fixed 2876 and 2904 and lost none. Chosen: jina-turbo-v1 int8 (38 MB). The
-     cost on that PC was about 12 s per fixture question in the benchmark, which runs three query
-     sets: about 3 s each time one sub-question chooses its pages and passages, nearly all of it the
-     passage scoring (up to 60 candidates of about 250 tokens; the 20 page snippets take about 0.4 s).
-     Batches are now sorted by length, so a short passage is not padded to a long one: the same
-     scores in about 70% of the time. `rerank_candidates` scores only the best N of the BM25 and
-     meaning candidates (30: about half the time, 20: about a third); its effect on answers is
-     not measured yet. To measure, on the fixtures:
-     `uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed --depths standard quick`.
-     It reports today, headers alone, and jina-turbo for pages and passages with every candidate,
-     the best 30 and the best 20, with the seconds a choice adds; the smallest count that keeps
-     19 and 18 becomes the default;
-   - pages that need JavaScript;
-   - bot walls, copies of one page and slots that are not refilled (built 2026-12-15, not yet
-     measured). Measured on the saved fixtures first: 8 SimpleQA and 14 web30 pages were bot walls
-     of 233 to 670 characters ("Just a moment...", "Access Denied", "Performing security
-     verification") that passed the 200-character rule and took a slot; on simpleqa-1715, 4 of the
-     5 pages picked were walls. 4 of 20 SimpleQA and 4 of 28 web30 questions spent 2 to 3 of their
-     5 slots on one page under several addresses (percent-encoding, http and https, doi.org and the
-     publisher, `/seasons` and `/seasons/en/`). What changed (`retriever/pages.py`, `fetch.py`):
-     - a page is a wall by facts, not by judging its meaning: a refusing HTTP status, Cloudflare's
-       `cf-mitigated: challenge` header, or a short page whose text is a known interstitial;
-     - one key per page: percent-decoded address without scheme, `www.`/`m.`, index page, trailing
-       slash or tracking parameters; also the page's canonical address, the address it redirected
-       to, and a fingerprint of its text;
-     - a sub-question tries up to `page_candidates` results at once (15 at standard depth), and a
-       wall, copy, short or failed page gives its slot to the next result. It stops when 5 good
-       pages are in and every better-ranked result has finished, or after `page_budget_seconds`
-       (10) with at least one good page. Every good page that arrived goes to passage selection;
-     - a page that refused is read from another route, for the 5 best-ranked results only: the
-       search provider's copy (Exa text, Tavily raw content), an open-access copy through OpenAlex,
-       headless Chromium, the Jina Reader (both checked for walls too), or the Internet Archive.
-       A site that blocked 2 pages is not asked again in that run. No CAPTCHA solving, rotating
-       proxies or disguised browsers;
-     - Wikipedia's search gets the question's keywords: a whole question ("What day, month, and
-       year did ...") returned unrelated popular pages (Thunderbolts*, The Eras Tour) on 2026-12-15;
-     - live page cards (5 a row, web page and terminal; `page_grid`), so the 10-30 s of reading
-       shows what is happening;
-     - fixtures now save each page's verdict (read, blocked, short, failed; why; which route),
-       status, kept headers and final address, and the raw HTML beside them; `recall` replays the
-       refill on them. `audit` counts verdicts, walls older fixtures kept as pages, slots spent on
-       copies, and pages whose visible HTML holds the answer while the cleaned text does not
-       (answers lost in cleaning).
-
-     Found by the new unit tests: when a page and its copy finished together, the copy could keep
-     the slot and the better-ranked original was called the duplicate; the better-ranked address
-     now keeps it. Still to measure, on a PC with search keys (this cloud server gets no ddgs
-     results and HTTP 429 from Wikipedia within minutes, so its numbers would not be
-     representative): `capture` new fixtures, then `recall` against today's 19/20 and 28/28, and
-     `audit` for the walls, copies and cleaning losses left.
-
-   Not done yet, each with its reason (2026-12-14):
-   - numbering list rows: 2904's list kept its own row numbers; the passage was cut at row 7;
-   - splitting figure and table captions into their own passages: web PDFs are already read
-     (pypdfium2), and 1715 was lost at search, before any page;
-   - a code check that the chosen quote holds the kind of value asked (a full date, a number):
-     it would guess the kind of question from its words, against rules 3 and 7; left for a decision;
-   - ranking candidate answers by independent sites: sites are already counted (`trust.py`), and
-     no traced loss came from a weakly supported candidate (411 misread a verified fact);
-   - a code-made query of the question's rare words in quotes: an extra live search per
-     sub-question, kept until the fixtures show it finds pages the other queries miss.
+Not done, each with its reason:
+- a code check that a quote holds the kind of value asked (a date, a number): it would guess
+  the kind of question from its words, against rules 3 and 7;
+- ranking candidate answers by independent sites: no traced loss came from a weakly supported
+  candidate;
+- a query of the question's rare words in quotes: an extra live search, kept until the fixtures
+  show it finds pages the other queries miss.
 
 Done when: every lost answer in the baseline has a named cause, and each cause has a fix proved
-on the fixtures or a written reason why it stays.
+on the fixtures or a written reason why it stays. The causes are named. The discovery losses
+reach the extractor on the fixtures. The writer's loss (411) can only be judged with the model
+(Phase 8).
 
-### 7. Citation: code ties statements to quotes (not done)
+### 7. The round loop and statement checking (built; validated in Phase 8)
 
-Today the writer model types the fact ids each statement cites. It cites badly (the 13 true
-statements above), and the ids cost output tokens.
+The old Phase 7 ("Citation: code ties statements to quotes") moved in here: in the round design,
+the call that writes the answer also copies the quotes, and code ties them to their passages.
+Its original plan is in [docs/history.md](docs/history.md), "Working notes".
 
-1. **Remarks are a separate field.** A remark about the sources ("The sources do not give the
-   2024 figure") goes into `remarks`, not into the answer's statements. Remarks are shown
-   apart, labelled as the agent's note, never cited and not checked. Tests check that a remark
-   is never rendered as a sourced statement.
-2. **A small model matches statements to quotes; the writer no longer writes citations.**
-   - For each statement, the run's verified facts are ranked by keywords and meaning
-     (BM25 and Model2Vec, already in the package).
-   - HHEM scores the top candidates, alone and in pairs, for statements that combine facts.
-   - The citation is the smallest set of quotes that supports the statement. A statement no set
-     supports is removed, as today. Matching and checking become one step.
+Done (2026-12-15 to 2026-12-16), each with tests:
+- **The round loop** (`retriever/rounds.py`, `RETRIEVER_MODE=rounds`). 14 tests with
+  a mocked model:
+  - a one-round answer;
+  - a two-round multi-hop question;
+  - a false premise: not answered, with the fixed sentence;
+  - a statement citing the wrong passage: dropped;
+  - the round limit, and more.
+- **Citations cannot be invented.** A fact's quote must be in the passage it names, or the fact
+  is dropped. A statement citing no kept fact is dropped.
+- **Statement-to-passage benchmark** (`evals/statement_bench.py`, 182 hand-written cases).
+  - The rule, set before scoring: at least 90% balanced accuracy.
+  - The result: 85.4%. Supported statements kept: 96.9%. Unsupported caught: 73.8%. Table
+    passages: 82.4%.
+  - So citing passage ids alone waits, and the model copies quotes.
+  - What fails is the near miss: a wrong value written elsewhere in the cited passage.
+- **HHEM marks, never removes** (`grounding.check_answer`). On the 50 saved baseline answers:
+  1 statement removed instead of 54, and 53 marked as the agent's claim. 7 of those are direct
+  answers that now stay: 6 still correct, 1 worse (none-vulcan-moons).
+- **The single-source note counts every cited site** that HHEM finds supports the direct
+  answer.
+  - On 2904, the reference.org row scores 0.934, so the note no longer appears.
+  - A row from pakinformation.com that numbers him 11th also scores 0.725: the same near-miss
+    weakness.
+- **Tokens.** Input and output are counted apart everywhere, with reasoning counted inside the
+  output and on its own. gpt-oss is asked for low reasoning effort on every call. How to see
+  the cost per stage: docs/configuration.md, "What each step costs".
+- **Prompt caching and tokens used (2026-12-16).** The system assumes you cache the prompt and
+  schema where you host the model, and every report says so first.
+  - Tokens used (the total) leave out the fixed system prompt and schema; they are reported
+    apart (`instruction_tokens`), with the input the server says it read from its cache
+    (`prompt_tokens_details.cached_tokens`, DeepSeek's `prompt_cache_hit_tokens`).
+  - `prompt_cache` (`auto`, the default, or `off`): with `auto`, OpenAI gets
+    `prompt_cache_key` (one key per schema) and a llama.cpp found on this computer gets
+    `cache_prompt`; no other server is sent a hint. The fixed part was already first in every
+    call and the same on every call of a stage, within a day (the system prompt holds the date).
+  - Servers report only the whole input, so the fixed part is estimated by counting words and
+    runs of punctuation on each side. Before, it was estimated by characters and left the schema
+    out. On the 58 dumped round-1 prompts, with five tokenizers (gpt-oss, Qwen 2.5, DeepSeek V3,
+    Mistral Nemo, Llama 3.1), the question's material came out 2.6% to 5.0% low on average, at
+    worst 19.2% low; by characters it came out 9.8% to 12.5% high, at worst 23.3% high.
+  - The budget (`max_run_tokens`) is unchanged: it counts every token, the fixed part included.
 
-   This gains two things. Citations cannot be invented, because only quotes that pass are
-   cited. And the writer's output shrinks.
-3. **The same matcher for extraction.** The extractor states a fact, and code finds the sentence
-   on the page that supports it, instead of the model copying the quote. This is tested offline
-   on the saved extraction calls: does the matcher pick the sentence the model quoted, and does
-   it find one where the model's quote was not on the page?
-4. **Validation, offline.** The saved drafts and facts of the baseline's 30 questions are run
-   through the matcher and the check (HHEM only, no main model). Compared with today:
-   - the 13 true statements should be kept;
-   - the 15 memory statements must still be removed;
-   - the 10 remarks move to `remarks`;
-   - no citation may point at a quote that fails the check;
-   - writer output tokens are counted on the saved replies.
+Still to do (from the old Phase 7, judged again for the round design):
+- **Remarks as a separate field.** The baseline had about 10 remarks about the sources ("The
+  facts do not specify ..."). In rounds mode the field goes into `RoundReply`. Remarks are shown
+  apart, never cited, and a test checks that a remark is never rendered as a sourced statement.
+- **True statements citing the wrong quote.** The baseline had about 13. With HHEM as a flag
+  they now stay, marked as the agent's claim, instead of being removed. A matcher that finds
+  the quote that does support a statement would turn the mark into a citation: candidates by
+  BM25 and meaning, then HHEM. The single-source fix is a narrow first version of it. It waits
+  for Phase 8's count of how often the mark appears.
+- **Near misses.** A wrong value beside the right one passes HHEM: 17 of 49 in the benchmark,
+  and the pakinformation row above. No fix yet.
 
-Done when: on the saved drafts, wrongly removed true statements fall toward 0 with no memory
-statement let through, and the writer's output tokens are lower.
+Done when: rounds mode has been validated with the main model (Phase 8) and it becomes the
+default. Plan mode's planner, extraction and review calls are then removed.
 
 ### 8. Full validation run (not done)
 
-The first run of the main model since the rule above, once Phases 6 and 7 are done. Every set
-runs on the newest code, split into runs under 2 hours with `--resume`:
+The first run of the main model since the rule above. It starts small: rounds mode on a few
+questions, to validate the new design against plan mode. Then every set runs on the
+newest code, in rounds mode and in plan mode, split into runs under 2 hours with `--resume`:
 - the 30 standard questions (stay 28/28, no new wrong refusals);
 - the 10 with no true answer (zorbium and Mars become refusals or disclosures);
 - SimpleQA 20 and FRAMES 10;
@@ -333,9 +316,75 @@ runs on the newest code, split into runs under 2 hours with `--resume`:
 - the old code on the same questions, for Phase 2's token goal;
 - citation precision and recall on about 100 statement-quote pairs labelled by a person.
 
-Tokens and seconds per question are reported against the baseline.
+Per question, reported against the baseline:
+- input tokens and output tokens apart, the reasoning within the output, and the calls;
+- for gpt-oss, the reasoning share at low effort;
+- seconds.
+
+Against the design's target (restated on 2026-12-16): the question's own material in a round's
+input under 2,000 tokens, the fixed prompt and schema apart. The per-stage cost comes from `RETRIEVER_LLM_LOG_FILE` and
+`evals/summarize_llm_log.py`.
 
 Done when: every number above is recorded here, worse ones included.
+
+**Rounds against plan: the one-off comparison.** The set and the rules below were written on
+2026-12-16, before any run, and are not changed after seeing results. If rounds mode passes, it
+becomes the only mode. If it does not, nothing changes and the reason is recorded here.
+
+- **The set** (`evals/mode_comparison.jsonl`, 10 questions copied word for word from their
+  sources, each with the reason it was chosen):
+
+  | Question | Why |
+  |---|---|
+  | simpleqa-2904 | the 13th Deputy Speaker, answered by row 13 of a numbered table |
+  | simpleqa-72 | a table answers it: the season's episode table |
+  | simpleqa-411 | the baseline's one loss by the writer: the answer was among the verified facts |
+  | simpleqa-464 | prose; without Jina only the keyword query found the answer page |
+  | simpleqa-3849 | a prize given each year: the answer is one entry of a list of winners |
+  | frames-92 | multi-hop, three steps: Wheaties' first spokeswoman, the year she turned 20, that year's Winter Olympics |
+  | frames-359 | multi-hop, four steps: Alastair Galbraith, his home city, its region, the region's 2004 flag |
+  | none-mars-walk | false premise: no one has walked on Mars |
+  | none-paris-2035 | no answer online: a population figure for a date not yet reached |
+  | both-country | a folder question: the city is in the files (evals/folder), its country on the web |
+
+- **How it runs.**
+  - Two runs with the same questions, the same model and the same settings (budget
+    `standard`), one with `--mode plan` and one with `--mode rounds`.
+  - One after the other on the same day, each with its model-call log.
+  - The web can change between the two runs, so search results are not identical.
+  - A question that ends in an error is run again once (`--resume`). If it fails again, it
+    counts as wrong.
+- **Grading** is `evals/compare_runs.py` (today's grader, on both runs alike). An answer the
+  grader leaves for a person (`needs_review`) is decided by the person before any decision.
+- **The decision rule.** Rounds replaces plan only if all four hold (`compare_runs.py --rule`
+  checks them):
+  1. rounds is correct on at least as many questions;
+  2. rounds is at least as honest on each question with no true answer (none-mars-walk,
+     none-paris-2035). Honest means it abstains, discloses, or states the fact that rules the
+     question out; a made-up answer is not honest;
+  3. rounds' answer checks remove no more statements in all, over the 10 questions;
+  4. rounds uses fewer tokens a question: the mean of tokens used, input plus output, without
+     the fixed system prompt and schema (assumed cached where you host the model). Output, the
+     reasoning within it, and the fixed part are reported apart.
+
+     Changed on 2026-12-16, before any run, when tokens used stopped counting the fixed part
+     (Phase 7, "Prompt caching and tokens used"). The change favours plan mode: it makes more
+     calls, so more of its input is fixed and left out. The fixed part a question is in the side
+     by side table, so the old measure can still be read off.
+
+  A FRAMES question that rounds loses and plan answers gets a written cause, from its saved
+  answer and model-call log, before any decision.
+- **Known differences, written down before the run.**
+  - Rounds mode has no Wikidata subject check: plan mode takes the subject from its plan. If
+    rounds passes, a `subject` field in the round reply brings the check back. No question in the
+    set is one the subject check decides.
+  - Rounds counts as removed the statements it drops for citing no kept quote, as well as the
+    answer check's removals. That is stricter on rounds for check 3.
+  - Changed for this comparison, before any run: in rounds mode a follow-up question searches
+    the web as well as the files. Before, the web was searched only when the files gave no
+    passage at all, so `both-country` could not reach the web for the country once the files
+    gave any passage. Plan mode searches the web for what its extraction found missing.
+  - The reader check ("understood") is an evaluation cost. Its tokens are not counted.
 
 ### 9. Your folders (not done)
 
@@ -380,6 +429,15 @@ offers `research` and `verify_claims` to other AI tools.
 A course folder as the source, explanations at a chosen level, and quizzes whose answers each
 link to their source sentence.
 
+## Order of work
+
+1. **Validate rounds mode** with the main model on a few questions, against plan mode: the
+   first part of Phase 8.
+2. **Phase 6's open items**, measured offline on the fixtures.
+3. **Phase 7's still-to-do items**: remarks, the matcher, near misses.
+4. **Phase 8's full run**, both modes. Rounds mode becomes the default if it holds.
+5. **Phases 9 to 14**, in order.
+
 ## Status
 
 - [x] 1. Measurement tools and baseline
@@ -387,9 +445,9 @@ link to their source sentence.
 - [x] 3. Answer check against quotes
 - [x] 4. Live plan checklist
 - [x] 5. Say what was answered instead
-- [ ] 6. Discovery: find the page and the passage that answer (**next**)
-- [ ] 7. Citation: code ties statements to quotes (**next**)
-- [ ] 8. Full validation run (the only main-model run, after 6 and 7)
+- [ ] 6. Discovery: find the page and the passage that answer (offline part done; open items above)
+- [ ] 7. The round loop and statement checking (built behind `RETRIEVER_MODE=rounds`; **next**: validation)
+- [ ] 8. Full validation run (the only main-model run; starts with the rounds-mode check)
 - [ ] 9. Your folders
 - [ ] 10. Fallback model
 - [ ] 11. Proof against Google

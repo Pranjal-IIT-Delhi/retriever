@@ -49,7 +49,7 @@ question
   └─ Render     code drops anything uncited and renders Markdown with highlight links
 ```
 
-There are no keyword rules deciding whether a question is "simple" or "deep". A plan with one sub-question *is* the fast path. Budgets (set by `--depth`) only stop runaway runs.
+There are no keyword rules deciding whether a question is "simple" or "deep". A plan with one sub-question *is* the fast path. Budgets (set by `--budget`) only stop runaway runs; search always reads the same amount.
 
 Pages are read in full **by code**, not by the model: only the best ~1,000 words of passages per sub-question are sent to the model, which keeps token use low enough for a 7B model.
 
@@ -91,7 +91,7 @@ retriever                                              # interactive mode
 | `retriever add ~/notes` | Search this folder before the web (see below) |
 | `--folder PATH` | Also search a folder for this question only |
 | `--sources local` / `--sources web` | Only your folders / only the web (default: folders first, then the web) |
-| `retriever setup` | Pick a hosted model, add a search key, set a default depth |
+| `retriever setup` | Pick a hosted model, add a search key, set a default model budget |
 | `retriever doctor` | Check the model, search and page reading, and say how to fix what fails |
 
 ## Your own files
@@ -120,7 +120,7 @@ Most people need none. The three that matter, as environment variables or via `r
 | `RETRIEVER_LLM_MODEL` | the first chat model offered | `qwen/qwen-2.5-72b-instruct` |
 | `RETRIEVER_LLM_API_KEY` | none | your provider's key |
 
-`RETRIEVER_DEPTH` (`quick`, `standard`, `thorough`) sets every research budget at once. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
+`RETRIEVER_BUDGET` (`small`, `standard`, `large`) sets every model budget at once; search reads the same amount at any budget. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
 
 ## Optional upgrades
 
@@ -157,26 +157,26 @@ for claim in report.claims:
 - answer length, readability, tokens, model calls and time
 
 ```bash
-uv run --extra evals python evals/run_evals.py --depth standard
+uv run --extra evals python evals/run_evals.py --budget standard
 ```
 
 Results are saved after every question; `--resume <results file>` continues an interrupted run. On a provider with a small rate limit (such as a free tier with 8,000 tokens per minute), start small and run one model call at a time:
 
 ```bash
-uv run --extra evals python evals/run_evals.py --limit 5 --depth quick --llm-concurrency 1
+uv run --extra evals python evals/run_evals.py --limit 5 --budget small --llm-concurrency 1
 ```
 
 For your-files search, `evals/folder` holds the notes of a made-up company and `evals/folder_questions.jsonl` asks 10 questions about them: 4 answered by the files, 2 by the web only, and 4 that need both. Besides correctness, it reports **sources ok**: whether the facts came from where each question needs.
 
 ```bash
-uv run --extra evals python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder --depth quick --llm-concurrency 1
+uv run --extra evals python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder --budget small --llm-concurrency 1
 ```
 
 ## Project layout
 
 ```
 retriever/
-  config.py     settings, depth presets, user config file
+  config.py     settings, model budget presets, user config file
   endpoint.py   finds the model server and model
   context.py    per-run state: budget, caches, verified claims
   llm.py        async OpenAI-compatible client with validated JSON output and repair

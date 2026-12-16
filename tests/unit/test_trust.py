@@ -12,7 +12,7 @@ import respx
 
 from retriever.context import RunContext
 from retriever.fetch import fetch_document, page_genre
-from retriever.models import Document, Plan, SearchHit, SourceRef, VerifiedClaim
+from retriever.models import AnswerDraft, Document, Plan, SearchHit, SourceRef, VerifiedClaim
 from retriever.pipeline import ResearchPipeline
 from retriever.render import render_html, render_markdown
 from retriever.search import is_skipped, is_unreliable, merge_results, record_correction, web_search
@@ -25,6 +25,7 @@ from retriever.trust import (
     assumption_notice,
     check_assumption,
     check_subject,
+    cite_other_sites,
     corrected_subject,
     exact_matches,
     independent_sites,
@@ -211,7 +212,7 @@ async def test_wikidata_lookups_and_failures(settings):
         assert route.calls[0].request.url.params["search"] == "zorbium"
         assert await kb.page_entity(ctx, "https://en.wikipedia.org/wiki/Zirconium") == Entity("Q1038", "Zirconium")
         assert await kb.page_entity(ctx, "https://www.rsc.org/periodic-table/element/40/zirconium") is None
-        assert route.calls[0].request.headers["User-Agent"].startswith("retriever/")  # not a browser's
+        assert route.calls[0].request.headers["User-Agent"].startswith("retriever-bot/")  # not a browser's
         assert await kb.find(ctx, "Zorbium") == [] and route.call_count == 1  # asked once per name
         route.mock(return_value=httpx.Response(503))
         assert await kb.find(ctx, "unobtainium") is None  # could not look: not the same as not found
@@ -325,6 +326,78 @@ def test_answer_sites_and_the_single_source_note(ctx):
     assert single_source_prefix(answer_sites(ctx, ["C1"])) == "Only one source says this (americaspace.com): "
     assert single_source_prefix(answer_sites(ctx, ["C2"])) == ""  # two sites
     assert answer_sites(ctx, ["C3"]) is None and single_source_prefix(None) == ""  # the user's own file
+
+
+KHOKHAR = "Mohammad Nawaz Khokhar was the 13th Deputy Speaker of the National Assembly of Pakistan."
+ROW = "| 13 | Mohammad Nawaz Khokhar | 1988 |"
+
+
+def deputy_speakers(ctx, settings, monkeypatch, score):
+    """simpleqa-2904's shape: the direct answer cites na.gov.pk; the reference.org table row that
+    names the same answer is cited by a key point; a second Wikipedia page by another."""
+    settings.answer_check, settings.hhem_model = "hhem", "fake"
+    hhem = FakeHHEM(score=score)
+    monkeypatch.setattr("retriever.hhem.load_hhem", lambda *args: hhem)
+    ctx.question = "Who was the 13th Deputy Speaker of the National Assembly of Pakistan?"
+    ctx.claims = {
+        "C1": claim("C1", "https://na.gov.pk/en/deputy-speakers", "Mohammad Nawaz Khokhar, Deputy Speaker 1988"),
+        "C2": claim("C2", "https://www.reference.org/facts/deputy_speakers", ROW),
+        "C3": claim("C3", "https://na.gov.pk/en/print-list", "Khokhar served from 1988"),  # the same site
+    }
+    ctx.claims["C2"].row_sentence = "Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar; Took office: 1988"
+    draft = AnswerDraft.model_validate({
+        "title": "Answer", "tldr": {"text": KHOKHAR, "claims": ["C1"]},
+        "key_points": [{"term": "List", "text": "He is 13th in the list.", "claims": ["C2"]},
+                       {"term": "Term", "text": "He served from 1988.", "claims": ["C3"]}],
+    })
+    return draft, hhem
+
+
+@pytest.mark.asyncio
+async def test_a_quote_from_another_site_cited_elsewhere_joins_the_direct_answer(ctx, settings, monkeypatch):
+    draft, hhem = deputy_speakers(ctx, settings, monkeypatch, score=0.8)
+    assert await cite_other_sites(ctx, draft) == ["C2"]
+    assert draft.tldr.claims == ["C1", "C2"]
+    assert single_source_prefix(answer_sites(ctx, draft.tldr.claims)) == ""  # two sites: no note
+    # only the other site's quote is scored, alone, read as its row sentence, with the question
+    row = "Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar; Took office: 1988"
+    assert hhem.pairs == [(f"Question: {ctx.question}\n\n(www.reference.org) {row}", KHOKHAR)]
+
+
+@pytest.mark.asyncio
+async def test_a_quote_from_another_site_that_hhem_does_not_support_changes_nothing(ctx, settings, monkeypatch):
+    draft, hhem = deputy_speakers(ctx, settings, monkeypatch, score=0.2)
+    assert await cite_other_sites(ctx, draft) == []
+    assert draft.tldr.claims == ["C1"] and len(hhem.pairs) == 1
+    assert single_source_prefix(answer_sites(ctx, draft.tldr.claims)) == "Only one source says this (na.gov.pk): "
+
+
+@pytest.mark.asyncio
+async def test_a_direct_answer_shown_as_the_agents_claim_is_sourced_once_another_site_supports_it(
+        ctx, settings, monkeypatch):
+    draft, _ = deputy_speakers(ctx, settings, monkeypatch, score=0.8)
+    draft.tldr.support, draft.tldr.support_score = "agent_claim", 0.3
+    ctx.stats.statements_agent_claim = 1
+    await cite_other_sites(ctx, draft)
+    assert (draft.tldr.support, draft.tldr.support_score, ctx.stats.statements_agent_claim) == ("source", 0.8, 0)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("case", ["two sites already", "answer check off", "no HHEM", "calculation", "one site only"])
+async def test_other_sites_are_not_scored_when_there_is_nothing_to_decide(ctx, settings, monkeypatch, case):
+    draft, hhem = deputy_speakers(ctx, settings, monkeypatch, score=0.8)
+    if case == "two sites already":
+        draft.tldr.claims = ["C1", "C2"]
+    elif case == "answer check off":
+        settings.answer_check = "off"
+    elif case == "no HHEM":
+        monkeypatch.setattr("retriever.hhem.load_hhem", lambda *args: None)
+    elif case == "calculation":
+        draft.tldr.calc = "1988 - 1900"
+    else:
+        draft.key_points = draft.key_points[1:]  # only na.gov.pk's other quote is cited
+    before = list(draft.tldr.claims)
+    assert await cite_other_sites(ctx, draft) == [] and draft.tldr.claims == before and hhem.pairs == []
 
 
 # --- the assumption check ------------------------------------------------------------------------
@@ -572,7 +645,7 @@ MARS_RESULTS = {
 
 
 @pytest.mark.asyncio
-async def test_mars_one_page_is_not_enough_and_nothing_else_is_researched(settings, hhem):
+async def test_mars_one_page_is_not_enough_even_after_the_question_is_researched(settings, hhem):
     model = hhem(FakeHHEM(score=0.94))
     plan = assumption_plan("A human has walked on Mars.", ["first human walk on mars"],
                            "Who was the first person to walk on Mars?", ["first person to walk on mars"])
@@ -585,10 +658,10 @@ async def test_mars_one_page_is_not_enough_and_nothing_else_is_researched(settin
         "At least 2 independent sources are needed, so it is not answered.")]
     assert report.notices[0] in report.markdown and "Wolf V. Vishniac." not in report.markdown
     assert report.stats.assumption_check == "not confirmed by 1 of 2 sources"
-    # the scout searched the question, then only the assumption: the sub-questions were not researched
-    assert tools.searched == ["Who was the first person to walk on Mars?", "first human walk on mars"]
-    names = [name for name, _ in llm.calls]
-    assert "AnswerDraft" not in names and "Review" not in names
+    # the question is researched too, and its pages are judged again: still one site, so no answer
+    assert tools.searched[:2] == ["Who was the first person to walk on Mars?", "first human walk on mars"]
+    assert "first person to walk on mars" in tools.searched
+    assert "AnswerDraft" not in [name for name, _ in llm.calls]  # researched, but nothing is written
     assert model.pairs and all(h == "A human has walked on Mars." for _, h in model.pairs)
     assert [i.id for i in report.checklist][:2] == ["A1", "S1"]
 
@@ -606,6 +679,21 @@ async def test_a_true_assumption_with_two_sites_is_answered_normally(settings, h
     assert report.draft is not None and report.notices == []
     assert report.stats.assumption_check == "confirmed by 2 of 2 sources"
     assert "Neil Armstrong" in report.draft.tldr.text
+
+
+@pytest.mark.asyncio
+async def test_an_assumption_the_questions_own_pages_confirm_is_answered(settings, hhem):
+    """simpleqa-2904 (2026-12-15): the assumption's own search found nothing, and the question was
+    never researched; the Deputy Speakers table that answers it would have confirmed it too."""
+    hhem(FakeHHEM(score=0.9))
+    plan = assumption_plan("A human has walked on the Moon.", ["moon walk assumption query"],
+                           "Who was the first person to walk on the Moon?", ["first person on the moon"])
+    results = {"first person on the moon": [SearchHit(url=MOON_A, title="A"), SearchHit(url=MOON_B, title="B")]}
+    llm = FakeLLM(handlers(plan, "Neil Armstrong, on 20 July 1969."))
+    report = await ResearchPipeline(settings, llm=llm, tools=FakeTools(results, PAGES), knowledge=FakeKB()).run(
+        "Who was the first person to walk on the Moon?")
+    assert report.stats.assumption_check == "confirmed by 2 of 2 sources"
+    assert report.draft is not None and report.notices == [] and "Neil Armstrong" in report.draft.tldr.text
 
 
 @pytest.mark.asyncio
@@ -640,3 +728,52 @@ def test_evals_count_a_disclosure_and_not_a_could_not_check_warning():
     assert run_evals.disclosed(["Only 1 source (a.org) says what the question assumes: “x” At least 2 ..."])
     assert not run_evals.disclosed(["The question assumes “x”; this could not be checked."])
     assert not run_evals.disclosed([])
+
+
+@pytest.mark.asyncio
+async def test_the_assumption_check_reads_table_rows_as_sentences_but_counts_sites_by_quote(settings, hhem):
+    """simpleqa-2904 (2026-12-15): "There is a distinct 13th Deputy Speaker" was "not confirmed by
+    0 of 2 sources" while Wikipedia's table row named him; HHEM scored the bare row 0.24 and the
+    row as a sentence with its column names 0.74 (the real model, on the captured page)."""
+    ctx = RunContext(settings=settings, question="Who was the 13th Deputy Speaker?")
+    row = claim("C1", "https://en.wikipedia.org/wiki/DS", "13 | Mohammad Nawaz Khokhar | 1990–1993",
+                also=[("https://na.gov.pk/list", "13 | Haji M. Nawaz Khokhar | 04-11-1990 To 18-07-1993")])
+    row.row_sentence = "Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar; Time Duration: 1990–1993."
+    row.also[0].row_sentence = "S/No: 13; Name: Haji M. Nawaz Khokhar; Tenure: 04-11-1990 To 18-07-1993."
+    model = hhem(FakeHHEM(score=0.9))
+    check = await check_assumption(ctx, "There is a distinct 13th Deputy Speaker.", [row])
+    assert [p for p, _ in model.pairs] == [row.row_sentence, row.also[0].row_sentence]
+    assert check.confirmed and check.sites == ["wikipedia.org", "na.gov.pk"]
+
+
+def test_name_parts_are_the_word_runs_at_either_end_longest_first():
+    from retriever.trust import name_parts
+
+    parts = name_parts("13th Deputy Speaker of the National Assembly of Pakistan")
+    assert parts[:5] == ["Deputy Speaker of the National Assembly of Pakistan", "Speaker of the National Assembly of Pakistan",
+                         "13th Deputy Speaker of the National Assembly", "13th Deputy Speaker of the National",
+                         "National Assembly of Pakistan"]  # within the 6 looked up
+    assert not any(p.split()[0] in ("of", "the") or p.split()[-1] in ("of", "the") for p in parts)
+    assert "Pakistan" not in parts  # one word alone is too often a common noun with an item of its own
+    assert name_parts("zorbium") == [] and name_parts("Eiffel Tower") == []
+    assert name_parts("Pakistan's 13th Deputy Speaker")[-1] == "Pakistan 13th"
+
+
+@pytest.mark.asyncio
+async def test_a_description_around_a_known_name_is_not_reported_as_not_found(settings):
+    """simpleqa-2904 (2026-12-15): the subject "13th Deputy Speaker of the National Assembly of
+    Pakistan" is a role, not an entity; the run printed "No verified information about ... was found"."""
+    question = "Who was the 13th Deputy Speaker of the National Assembly of Pakistan?"
+    ctx = RunContext(settings=settings, question=question)
+    kb = FakeKB(known=["National Assembly of Pakistan", "Pakistan"])
+    check = await check_subject(ctx, kb, plan_for("13th Deputy Speaker of the National Assembly of Pakistan"))
+    assert (check.exists, check.described) == (True, "National Assembly of Pakistan")
+    assert check.status == "a description, not a name: built around National Assembly of Pakistan (found)"
+    assert subject_notice(check, answered=False) == ""
+    assert len(kb.looked_up) <= 1 + 6  # the subject, then at most 6 of its parts
+
+    # a made-up name is still not found, even with a real word in it
+    ctx = RunContext(settings=settings, question="When was the Zorbium Corporation founded?")
+    kb = FakeKB(known=["corporation"])
+    check = await check_subject(ctx, kb, plan_for("Zorbium Corporation"))
+    assert check.exists is False and "No verified information" in subject_notice(check, answered=False)

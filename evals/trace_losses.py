@@ -1,5 +1,5 @@
 """Where was each answer lost? Reads saved eval results and their model-call log; no model run,
-no network (ROADMAP, Phase 6, step 1).
+no network (docs/history.md, working notes, Phase 6, step 1).
 
     uv run python evals/trace_losses.py evals/baseline/2026-12-13/simpleqa.json \\
         evals/baseline/2026-12-13/simpleqa.llm.jsonl.gz --questions evals/simpleqa_sample.jsonl

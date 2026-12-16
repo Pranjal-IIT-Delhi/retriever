@@ -107,7 +107,7 @@ async def pick_pages(
     if s.page_rerank == "off":
         return merge_results(result_lists, s, limit)
     hits = merge_results(result_lists, s, max(limit, s.page_rerank_candidates))
-    if len(hits) <= limit:
+    if len(hits) <= 1:  # fewer results than `limit` still need ordering: pages are read best first
         return hits
     model = await asyncio.to_thread(load_cross_encoder, s.rerank_onnx_model, s.rerank_onnx_file, s.rerank_onnx_tokenizer)
     if model is None:
@@ -296,11 +296,35 @@ QUESTION_WORDS = frozenset((
 ))
 
 
+# The endings a word takes in a contraction ("what's", "they're", "who'd"); "n't" is not one of
+# them: a negation is kept.
+_CLITICS = frozenset(("s", "re", "ve", "ll", "d", "m"))
+_EDGE_RE = re.compile(r"^[^\w’'\-.]+|[^\w’'\-.]+$")
+
+
+def _framing(word: str) -> bool:
+    """A word the question is framed with, or such a word with a contraction ("What's", "who'd")."""
+    low = word.lower().replace("’", "'").strip(".'")
+    base, mark, ending = low.rpartition("'")
+    return low in QUESTION_WORDS or bool(mark and ending in _CLITICS and base in QUESTION_WORDS)
+
+
 def keyword_query(query: str) -> str:
-    """The query without the words it is framed with; the query itself if nothing would be left."""
-    words = re.findall(r"[\w’'\-.]+", query)
-    kept = [w.strip(".") for w in words if w.lower().strip(".’'") not in QUESTION_WORDS and w.strip(".")]
+    """The query without the words it is framed with; the query itself if nothing would be left.
+    Words are split at spaces, so a token such as "HTTP/2" or "5,730" stays whole; only the
+    punctuation around a word goes. Word removal and token normalisation, never a judgement of
+    what the question means."""
+    words = [_EDGE_RE.sub("", w) for w in query.split()]
+    kept = [w.strip(".") for w in words if w.strip(".") and not _framing(w)]
     return " ".join(kept) if kept else query
+
+
+def code_queries(question: str) -> list[str]:
+    """Search queries made by code from the question as written, for discovery without a planner:
+    the question without the words it is framed with (keyword_query), when that differs. Word
+    removal only, never a judgement of what the question means."""
+    keywords = keyword_query(question)
+    return [keywords] if keywords.casefold() != question.casefold() else []
 
 
 async def _wikipedia(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:

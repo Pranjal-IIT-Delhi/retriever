@@ -1,6 +1,6 @@
 """Download pages and turn them into plain text.
 
-* HTML is extracted with trafilatura (main content only, tables kept).
+* HTML is extracted with trafilatura (main content only, tables and figure captions kept).
 * PDFs are extracted page by page with pypdfium2, so quotes can link to `#page=N`.
 * Plain text is used as is.
 
@@ -23,14 +23,15 @@ import json
 import logging
 import re
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from urllib.parse import quote
 
 import httpx
 
-from .context import RunContext, is_wikimedia, wikimedia_user_agent
+from .context import RunContext, domain_of, is_wikimedia, wikimedia_user_agent
 from .models import Document
-from .pages import PageVerdict, preview, url_key, wall_reason
+from .pages import PageVerdict, needs_javascript, preview, url_key, wall_reason
 from .search import is_skipped
 
 logger = logging.getLogger("retriever.fetch")
@@ -40,12 +41,20 @@ def _clean(text: str) -> str:
     return text.replace("\r\n", "\n").replace("\r", "\n").replace("\x00", "").strip()
 
 
+_IMAGE = re.compile(r"!\[[^\]\n]*\]\([^)\s]*\)")  # trafilatura's markdown for an image
+
+
 def html_to_text(html: str, url: str) -> tuple[str, str]:
     import trafilatura
 
+    # include_images keeps <figure> captions: without it trafilatura drops the whole figure, and
+    # simpleqa-1715's answer, a figure caption on academia.edu, with it (2026-12-16). It also writes
+    # each image as ![alt](address), which is markup: removed, so images stay out as before.
     text = trafilatura.extract(
-        html, url=url, include_tables=True, include_comments=False, include_links=False, output_format="txt"
+        html, url=url, include_tables=True, include_comments=False, include_links=False, output_format="txt",
+        include_images=True,
     ) or ""
+    text = _IMAGE.sub("", text)
     title = ""
     try:
         meta = trafilatura.extract_metadata(html, default_url=url)
@@ -221,6 +230,8 @@ async def _local_fetch(ctx: RunContext, url: str, title_hint: str, *, source: st
         why = wall_reason(dl.status, dl.headers, text, html_title(html))
         if why:
             return Fetched(None, f"blocked: {why}", dl.status, dl.final_url, blocked=True)
+        if needs_javascript(text, html_title(html)):
+            return Fetched(None, NEEDS_JS, dl.status, dl.final_url)
         doc = Document(url=url, title=title or title_hint, text=text, kind="html", canonical=canonical_of(html))
         return Fetched(doc, "", dl.status, dl.final_url)
     if dl.content_type.startswith("text/"):
@@ -359,6 +370,9 @@ async def _browser_fetch(ctx: RunContext, url: str, title_hint: str) -> Document
     return Document(url=url, title=title or title_hint, text=text, kind="html")
 
 
+NEEDS_JS = "needs JavaScript"
+SITE_BLOCKED = "this site blocked earlier pages"
+
 FALLBACK_LABELS = {"provider": "search provider's copy", "doi": "open-access copy", "browser": "headless browser",
                    "reader": "Jina Reader", "archive": "Internet Archive copy"}
 
@@ -371,7 +385,10 @@ def _applies(ctx: RunContext, name: str, url: str) -> bool:
     if name == "doi":
         return bool(doi_of(url))
     if name == "browser":
-        return s.browser_fallback == "auto" and browser_available() and ctx.extras.get("browser", False) is not None
+        # never for Wikimedia: its pages need no JavaScript, and Chromium would ask under a browser's
+        # name, which its User-Agent policy treats as malicious bot traffic
+        return (s.browser_fallback == "auto" and browser_available() and ctx.extras.get("browser", False) is not None
+                and not is_wikimedia(url))
     if name == "reader":
         return s.reader_fallback == "jina"
     return name == "archive" and url.startswith(("http://", "https://")) and "web.archive.org" not in url
@@ -390,7 +407,7 @@ async def _fallback(ctx: RunContext, name: str, url: str, title_hint: str) -> Fe
     if name == "doi":
         return await _doi_fetch(ctx, url, title_hint)
     if name == "browser":
-        if s.browser_fallback != "auto" or not browser_available():
+        if s.browser_fallback != "auto" or not browser_available() or is_wikimedia(url):
             return None
         doc = await _browser_fetch(ctx, url, title_hint)
     elif name == "reader":
@@ -404,7 +421,9 @@ async def _fallback(ctx: RunContext, name: str, url: str, title_hint: str) -> Fe
     if doc is None:
         return None
     why = wall_reason(200, None, doc.text, doc.title)  # a browser or reader can be shown the wall too
-    return Fetched(None, f"blocked: {why}", blocked=True) if why else Fetched(doc)
+    if why:
+        return Fetched(None, f"blocked: {why}", blocked=True)
+    return Fetched(None, NEEDS_JS) if needs_javascript(doc.text, doc.title) else Fetched(doc)
 
 
 async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Document | None:
@@ -418,9 +437,16 @@ async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Doc
     async with ctx.fetch_slots, ctx.host_slot(url):
         ctx.record("fetch_wait", time.monotonic() - queued, started=queued, url=url)
         page_started = time.monotonic()
-        ctx.pages.update(url, state="downloading")
+        blocked_sites: Counter = ctx.extras.setdefault("blocked_sites", Counter())
+        site = domain_of(url)
         try:
-            got = await _local_fetch(ctx, url, title_hint)
+            if blocked_sites[site] >= s.blocked_site_limit:
+                # pages of one site start together; once it has blocked enough of them, the rest
+                # wait for their slot only to be refused: go straight to the other routes
+                got = Fetched(None, SITE_BLOCKED)
+            else:
+                ctx.pages.update(url, state="downloading")
+                got = await _local_fetch(ctx, url, title_hint)
         except (httpx.HTTPError, ValueError, OSError) as exc:
             logger.info("local fetch failed for %s: %s", url, exc)
             got = Fetched(None, type(exc).__name__)
@@ -453,8 +479,11 @@ async def fetch_document(ctx: RunContext, url: str, title_hint: str = "") -> Doc
     doc = got.doc if _good(ctx, got.doc) else None
     if doc is not None:
         state, reason = "read", ""
+    elif first.reason == SITE_BLOCKED:
+        state, reason = "skipped", SITE_BLOCKED
     elif first.blocked:
         state, reason = "blocked", first.reason.removeprefix("blocked: ")
+        blocked_sites[site] += 1
     elif first.doc is not None or first.reason.startswith("too short"):
         state, reason = "short", first.reason
     else:

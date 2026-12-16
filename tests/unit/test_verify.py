@@ -66,6 +66,23 @@ def test_check_quotes_keeps_real_and_drops_fabricated(ctx):
     assert ctx.stats.claims_quote_not_found == 2
 
 
+
+def test_a_verified_claim_keeps_the_passage_its_quote_was_found_in_for_the_answer_check(ctx):
+    from retriever.grounding import quote_found
+
+    doc, passages = _doc_and_passages()
+    spanning = TEXT.split("\n")[0][-20:] + " " + TEXT.split("\n")[1][:20]  # runs over both passages
+    extracted = [
+        ExtractedClaim(claim="It is 330 m tall.", quote="It is 330 metres tall", passage_id="P2"),
+        ExtractedClaim(claim="Both.", quote=spanning, passage_id="P1"),
+    ]
+    tall, both = (c for c, _ in check_quotes(ctx, extracted, passages, {doc.url: doc}, "S1"))
+    assert tall.passage == passages[1].text
+    assert both.passage == TEXT[: TEXT.index("tall") + 4]  # from the cited passage's start to the quote's end (whole words)
+    assert quote_found(tall.quote, tall.passage) and quote_found(both.quote, both.passage)
+    assert "passage" not in tall.model_dump()
+
+
 def test_pdf_page_numbers():
     doc = Document(url="u", text="page one\n\npage two\n\npage three", kind="pdf", page_offsets=[0, 10, 20])
     assert page_for_offset(doc, 0) == 1
@@ -92,3 +109,35 @@ async def test_llm_support_check_drops_unsupported(ctx):
     assert kept == [a]
     assert ctx.stats.claims_unsupported == 1
     assert b.support_score == 0.0
+
+
+ROW_PAGE = ("List\n| Deputy Speakers of the National Assembly |  |  |\n|---|---|---|\n"
+            "| Order | Deputy Speaker | Time Duration |\n"
+            "| 12 | Hamid Nasir Chattha | 1990–1990 |\n| 13 | Mohammad Nawaz Khokhar | 1990–1993 |\n")
+
+
+@pytest.mark.parametrize("quote", ["13 Mohammad Nawaz Khokhar 1990–1993", "| 13 | Mohammad Nawaz Khokhar | 1990–1993 |",
+                                   "13|Mohammad Nawaz Khokhar|1990–1993", "13 |  Mohammad   Nawaz Khokhar"])
+def test_a_quote_of_a_table_row_is_found_with_or_without_the_pipes(quote):
+    """simpleqa-2904 (2026-12-15): the extracted row was "0 of 1 claims verified"."""
+    hit = locate_quote(quote, ROW_PAGE, 90)
+    assert hit is not None and hit[2] == 100.0
+    assert ROW_PAGE[hit[0] : hit[1]].startswith("13 | Mohammad Nawaz Khokhar")
+
+
+def test_a_verified_table_row_carries_its_sentence_and_prose_carries_none(ctx):
+    doc = Document(url="https://en.wikipedia.org/wiki/DS", title="Deputy Speaker", text=ROW_PAGE)
+    passage = Passage(id="P1", url=doc.url, title=doc.title, text=ROW_PAGE.strip(), start=0)
+    extracted = [ExtractedClaim(claim="The 13th was Khokhar.", quote="13 Mohammad Nawaz Khokhar 1990–1993", passage_id="P1")]
+    (claim, _), = check_quotes(ctx, extracted, [passage], {doc.url: doc}, "S1")
+    assert claim.quote == "13 | Mohammad Nawaz Khokhar | 1990–1993"  # the page's own text, as shown to the reader
+    assert claim.row_sentence == ("List; Deputy Speakers of the National Assembly. Order: 13; "
+                                  "Deputy Speaker: Mohammad Nawaz Khokhar; Time Duration: 1990–1993.")
+    # a second site stating the same fact keeps its own row sentence
+    ctx.add_claim(claim)
+    other = claim.model_copy(update={"url": "https://na.gov.pk/list", "row_sentence": "S/No: 13; Name: Haji M. Nawaz Khokhar."})
+    ctx.add_claim(other)
+    assert claim.also[0].row_sentence == "S/No: 13; Name: Haji M. Nawaz Khokhar."
+    doc2, passages = _doc_and_passages()
+    prose = [ExtractedClaim(claim="Done in 1889.", quote="was completed in March 1889", passage_id="P1")]
+    assert check_quotes(ctx, prose, passages, {doc2.url: doc2}, "S1")[0][0].row_sentence == ""

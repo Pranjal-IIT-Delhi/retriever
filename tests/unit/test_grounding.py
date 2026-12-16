@@ -11,6 +11,12 @@ from retriever.verify import check_support
 from retriever.writer import NO_DIRECT_ANSWER, sanitize
 
 
+def fact(**fields) -> VerifiedClaim:
+    """A verified fact as verify.py makes it: its passage holds its quote (the quote check passes)."""
+    fields.setdefault("passage", f"Earlier text. {fields['quote']} Later text.")
+    return VerifiedClaim(**fields)
+
+
 class FakeHHEM:
     """Stands in for HHEM-2.1-Open: scores 0.1 (unsupported) when the hypothesis holds any of
     `failing`, else 0.9, and records every (premise, hypothesis) it was given."""
@@ -44,8 +50,8 @@ def claims_ctx(ctx):
     ctx.question = "When was the Eiffel Tower completed?"
     ctx.settings.answer_check = "hhem"
     ctx.settings.hhem_model = "fake"
-    ctx.add_claim(VerifiedClaim(claim="It was completed in 1889.", quote="The tower was completed in March 1889", url="https://a.org"))
-    ctx.add_claim(VerifiedClaim(claim="It is 330 m tall.", quote="The tower is 330 metres tall", url="https://b.org"))
+    ctx.add_claim(fact(claim="It was completed in 1889.", quote="The tower was completed in March 1889", url="https://a.org"))
+    ctx.add_claim(fact(claim="It is 330 m tall.", quote="The tower is 330 metres tall", url="https://b.org"))
     return ctx
 
 
@@ -84,9 +90,71 @@ async def test_every_statement_that_is_not_a_copy_is_judged_by_hhem(ctx, hhem):
     draft = await check_answer(ctx, draft)
     judged = [hyp for _, hyp in model.pairs]
     assert judged == ["Height: It is about 1,083 feet tall.", "Cost: It cost 7.8 million francs."]  # the copy is skipped
-    assert [k.term for k in draft.key_points] == ["Height"]  # the made-up cost goes
     assert ctx.stats.answer_check == "hhem on 2, 1 copied from quotes"
-    assert (ctx.stats.statements_checked, ctx.stats.statements_removed) == (3, 1)
+    assert (ctx.stats.statements_checked, ctx.stats.statements_removed, ctx.stats.statements_agent_claim) == (3, 0, 1)
+
+
+@pytest.mark.asyncio
+async def test_a_low_hhem_score_keeps_the_statement_marked_as_the_agents_claim_with_its_score(ctx, hhem):
+    """HHEM is a flag, never a gate (2026-12-15): it caught 74% of unsupported statements against
+    whole passages, too few to undo a statement whose quotes were found."""
+    claims_ctx(ctx)
+    hhem(FakeHHEM("7.8 million"))
+    draft = await check_answer(ctx, answer())
+    cost = draft.key_points[1]
+    assert [k.term for k in draft.key_points] == ["Height", "Cost"]  # kept, with its citation
+    assert (cost.support, cost.support_score, cost.claims) == ("agent_claim", 0.1, ["C1"])
+    assert ctx.stats.statements_removed == 0 and ctx.stats.statements_agent_claim == 1
+
+
+@pytest.mark.asyncio
+async def test_a_high_hhem_score_marks_the_statement_as_sourced(ctx, hhem):
+    claims_ctx(ctx)
+    hhem(FakeHHEM())
+    draft = await check_answer(ctx, answer())
+    assert [(s.support, s.support_score) for s in (draft.tldr, *draft.key_points)] == [("source", 0.9)] * 3
+    assert ctx.stats.statements_agent_claim == 0
+
+
+@pytest.mark.asyncio
+async def test_a_copy_and_a_code_checked_calculation_are_sourced_without_a_score(ctx, hhem):
+    claims_ctx(ctx)
+    hhem(FakeHHEM(score=0.0))
+    draft = await check_answer(ctx, answer(tldr={"text": "The tower was completed in March 1889.", "claims": ["C1"]}))
+    assert (draft.tldr.support, draft.tldr.support_score) == ("source", None)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("score", [0.99, 0.1])
+async def test_a_quote_not_found_in_its_passage_fails_the_citation_whatever_hhem_says(ctx, hhem, score):
+    claims_ctx(ctx)
+    ctx.claims["C2"].passage = "The tower is 300 metres tall, the guide says."  # not the quote
+    model = hhem(FakeHHEM(score=score))
+    draft = await check_answer(ctx, answer())
+    assert [k.term for k in draft.key_points] == ["Cost"]  # Height cites C2: removed
+    assert all("1,083" not in hyp for _, hyp in model.pairs)  # and never judged
+    assert ctx.stats.statements_removed == 1
+    assert ctx.stats.answer_check.endswith("1 with a quote not found")
+
+
+@pytest.mark.parametrize(
+    ("quote", "passage", "found"),
+    [
+        ("The tower is 330 metres tall", "Intro. The tower is 330\n metres   tall. More.", True),  # whitespace
+        ("the \u201cIron Lady\u201d was built", 'the "Iron Lady" was built in 1889', True),  # quote marks
+        ("13 Mohammad Nawaz Khokhar 1990", "| 13 | **Mohammad Nawaz Khokhar** | 1990 |", True),  # layout markers
+        ("Built in Paris", "## Built\n- in Paris", True),  # heading and list marks
+        # a verified quote has its line breaks collapsed, so its list marks sit mid-line (web30 how-compound)
+        ("Where: - A = future value - P = principal", "Where:\n- A = future value\n- P = principal", True),
+        ("Where: A = future value", "Where:\n\u2022 A = future value", True),
+        ("the tower is 330 metres tall", "The tower is 330 metres tall", False),  # case is not normalised
+        ("The tower is 330 metres tall", "The tower is 330 meters tall", False),  # nor spelling
+        ("The tower is 330 metres tall", "", False),  # no passage held: not found
+        ("", "The tower is 330 metres tall", False),
+    ],
+)
+def test_the_quote_check_normalises_whitespace_quote_marks_and_layout_markers_only(quote, passage, found):
+    assert grounding.quote_found(quote, passage) is found
 
 
 @pytest.mark.asyncio
@@ -112,11 +180,11 @@ def test_a_statement_citing_two_facts_gets_both_quotes(ctx):
 async def test_the_threshold_is_a_setting(ctx, hhem):
     claims_ctx(ctx)
     hhem(FakeHHEM(score=0.55))
-    kept = await check_answer(ctx, answer())
-    assert ctx.stats.statements_removed == 0 and len(kept.key_points) == 2
+    draft = await check_answer(ctx, answer())
+    assert ctx.stats.statements_agent_claim == 0 and draft.tldr.support == "source"
     ctx.settings.hhem_threshold = 0.6
-    await check_answer(ctx, answer())
-    assert ctx.stats.statements_removed == 3
+    draft = await check_answer(ctx, answer())
+    assert ctx.stats.statements_agent_claim == 3 and ctx.stats.statements_removed == 0 and len(draft.key_points) == 2
 
 
 def test_a_quote_with_no_title_or_site_gets_no_empty_label(ctx):
@@ -127,18 +195,30 @@ def test_a_quote_with_no_title_or_site_gets_no_empty_label(ctx):
 
 
 @pytest.mark.asyncio
-async def test_a_failed_direct_answer_is_replaced_by_a_statement_that_passed(ctx, hhem):
+async def test_a_removed_direct_answer_is_replaced_by_a_statement_that_passed(ctx, hhem):
+    claims_ctx(ctx)
+    ctx.add_claim(fact(claim="Opened 31 March 1889.", quote="It opened on 31 March 1889", url="https://c.org",
+                       passage="It opened in May 1889"))  # C3: its quote is not in its passage
+    hhem(FakeHHEM("1,083"))
+    draft = await check_answer(ctx, answer(tldr={"text": "It was completed on 31 March 1889.", "claims": ["C3"]}))
+    assert draft.tldr.text == "Height: It is about 1,083 feet tall."
+    assert (draft.tldr.support, draft.tldr.support_score) == ("agent_claim", 0.1)  # its mark comes with it
+    assert [k.term for k in draft.key_points] == ["Height", "Cost"]
+
+
+@pytest.mark.asyncio
+async def test_a_direct_answer_hhem_scores_low_stays_the_direct_answer(ctx, hhem):
     claims_ctx(ctx)
     hhem(FakeHHEM("31 March", "7.8 million"))
     draft = await check_answer(ctx, answer())
-    assert draft.tldr.text == "Height: It is about 1,083 feet tall."
-    assert [k.term for k in draft.key_points] == ["Height"]
+    assert draft.tldr.text == "It was completed on 31 March 1889." and draft.tldr.support == "agent_claim"
 
 
 @pytest.mark.asyncio
 async def test_nothing_supported_gives_a_fixed_sentence_not_model_text(ctx, hhem):
     claims_ctx(ctx)
-    hhem(FakeHHEM("31 March"))
+    ctx.claims["C1"].passage = "Nothing about the tower here."
+    hhem(FakeHHEM())
     draft = await check_answer(ctx, answer(key_points=[]))
     assert draft.tldr.text == NO_DIRECT_ANSWER and draft.tldr.claims == []
     markdown = render_markdown(ctx.question, draft, ctx.claims, [], ctx.stats)
@@ -161,6 +241,7 @@ async def test_without_the_model_the_answer_is_shown_not_checked(ctx, hhem, brok
     draft = await check_answer(ctx, answer())
     assert [k.term for k in draft.key_points] == ["Height", "Cost"]
     assert ctx.stats.answer_check == "not checked" and ctx.stats.statements_removed == 0
+    assert {k.support for k in draft.key_points} == {"not_checked"} and ctx.stats.statements_agent_claim == 0
     assert "warning" in events
     assert "answer not checked against its sources" in render_markdown(ctx.question, draft, ctx.claims, [], ctx.stats)
 
@@ -195,7 +276,7 @@ def test_the_minicheck_answer_check_is_gone():
 @pytest.mark.asyncio
 async def test_claims_are_not_dropped_for_numbers_their_quote_states_another_way(ctx):
     """The removed number rule dropped a height in metres whose quote gave feet (2026-12-12)."""
-    feet = VerifiedClaim(claim="It is 5,895 m tall.", quote="At 19,340 feet, it is the tallest mountain in Africa.", url="u")
+    feet = fact(claim="It is 5,895 m tall.", quote="At 19,340 feet, it is the tallest mountain in Africa.", url="u")
     assert await check_support(ctx, None, [(feet, "")]) == [feet]
     assert ctx.stats.claims_unsupported == 0
 
@@ -204,8 +285,8 @@ def years_ctx(ctx):
     ctx.question = "How many years after the first Moon landing was the company founded?"
     ctx.settings.answer_check = "hhem"
     ctx.settings.hhem_model = "fake"
-    ctx.add_claim(VerifiedClaim(claim="Founded in 2011.", quote="The company was founded in Bergen in 2011", url="file:///h"))
-    ctx.add_claim(VerifiedClaim(claim="Landed in 1969.", quote="Apollo 11 landed on the moon in 1969.", url="https://n"))
+    ctx.add_claim(fact(claim="Founded in 2011.", quote="The company was founded in Bergen in 2011", url="file:///h"))
+    ctx.add_claim(fact(claim="Landed in 1969.", quote="Apollo 11 landed on the moon in 1969.", url="https://n"))
     return ctx
 
 
@@ -235,7 +316,7 @@ async def test_the_wingspan_conversion_is_judged_without_the_converted_value(ctx
     """local-wingspan-feet (2026-12-12): the 4B judge removed a correct 3.2 m = 10.5 ft answer."""
     ctx.question = "What is the wingspan of the Halvorsen Falcon kite in feet?"
     ctx.settings.answer_check, ctx.settings.hhem_model = "hhem", "fake"
-    ctx.add_claim(VerifiedClaim(claim="Wingspan 3.2 m.", quote="The Falcon kite has a wingspan of 3.2 metres and weighs 640 grams.",
+    ctx.add_claim(fact(claim="Wingspan 3.2 m.", quote="The Falcon kite has a wingspan of 3.2 metres and weighs 640 grams.",
                                 url="file:///kites/falcon-kite.md", title="Falcon kite"))
     model = hhem(FakeHHEM("10.5", "calculated"))
     draft = sanitize(AnswerDraft.model_validate({
@@ -257,7 +338,7 @@ async def test_a_written_out_result_that_code_confirms_is_kept_out_of_the_model(
     the correct direct answer (score 0.116). The number is what code computed, so code checks it."""
     ctx.question = "What is the wingspan of the Halvorsen Falcon kite in feet?"
     ctx.settings.answer_check, ctx.settings.hhem_model = "hhem", "fake"
-    ctx.add_claim(VerifiedClaim(claim="Wingspan 3.2 m.", quote="The Falcon kite has a wingspan of 3.2 metres and weighs 640 grams.",
+    ctx.add_claim(fact(claim="Wingspan 3.2 m.", quote="The Falcon kite has a wingspan of 3.2 metres and weighs 640 grams.",
                                 url="file:///kites/falcon-kite.md", title="Falcon kite"))
     model = hhem(FakeHHEM("10.5"))
     draft = sanitize(AnswerDraft.model_validate({
@@ -276,7 +357,7 @@ async def test_a_written_out_result_that_code_confirms_is_kept_out_of_the_model(
 @pytest.mark.asyncio
 async def test_a_written_out_number_that_differs_from_the_calculation_is_still_judged(ctx, hhem):
     ctx.settings.answer_check, ctx.settings.hhem_model = "hhem", "fake"
-    ctx.add_claim(VerifiedClaim(claim="Wingspan 3.2 m.", quote="The Falcon kite has a wingspan of 3.2 metres.",
+    ctx.add_claim(fact(claim="Wingspan 3.2 m.", quote="The Falcon kite has a wingspan of 3.2 metres.",
                                 url="file:///kites/falcon-kite.md", title="Falcon kite"))
     model = hhem(FakeHHEM("11"))
     draft = sanitize(AnswerDraft.model_validate({
@@ -285,7 +366,7 @@ async def test_a_written_out_number_that_differs_from_the_calculation_is_still_j
     }), {"C1"})
     draft = await check_answer(ctx, draft)
     assert [hypothesis for _, hypothesis in model.pairs] == ["The wingspan of the Falcon kite is 11 feet."]
-    assert ctx.stats.statements_removed == 1
+    assert ctx.stats.statements_removed == 0 and draft.tldr.support == "agent_claim"
 
 
 @pytest.mark.parametrize(
@@ -378,3 +459,20 @@ def test_statements_cover_every_block():
     )
     keys = [s.key for s in grounding.statements(draft)]
     assert keys == ["tldr", "numbers.0", "table.0", "steps.0", "pros.0", "cons.0", "example", "glossary.0"]
+
+
+@pytest.mark.asyncio
+async def test_a_table_row_is_judged_as_a_sentence_with_its_column_names(ctx, hhem):
+    """simpleqa-2904 (2026-12-15): a bare row ("| 13 | Mohammad Nawaz Khokhar | 1990 |") says
+    nothing of what 13 is. The reader still sees the row; HHEM reads it with the header's names."""
+    ctx.question = "Who was the 13th Deputy Speaker?"
+    ctx.settings.answer_check, ctx.settings.hhem_model = "hhem", "fake"
+    ctx.add_claim(fact(claim="Khokhar was 13th.", quote="| 13 | Mohammad Nawaz Khokhar | 1990–1993 |",
+                                url="https://en.wikipedia.org/wiki/DS", title="Deputy Speaker",
+                                row_sentence="Order: 13; Deputy Speaker: Mohammad Nawaz Khokhar; Time Duration: 1990–1993."))
+    model = hhem(FakeHHEM())
+    draft = sanitize(AnswerDraft.model_validate({"title": "DS", "tldr": {
+        "text": "The 13th Deputy Speaker was Mohammad Nawaz Khokhar.", "claims": ["C1"]}}), {"C1"})
+    await check_answer(ctx, draft)
+    assert model.pairs[0][0] == ("Question: Who was the 13th Deputy Speaker?\n\n(Deputy Speaker) Order: 13; "
+                                 "Deputy Speaker: Mohammad Nawaz Khokhar; Time Duration: 1990–1993.")

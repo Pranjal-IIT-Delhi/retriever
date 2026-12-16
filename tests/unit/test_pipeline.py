@@ -227,3 +227,48 @@ async def test_follow_ups_do_not_repeat_the_question_as_written(settings):
     await ResearchPipeline(settings, llm=llm, tools=tools).run("Which came first, Alpha or Beta engine?")
     i = tools.searched.index("more")
     assert "Which came first, Alpha or Beta engine?" not in tools.searched[i:]
+
+
+class FixedHHEM:
+    """A fake HHEM that gives every statement the same score."""
+
+    def __init__(self, score: float):
+        self.value = score
+
+    def score(self, pairs):
+        return [self.value for _ in pairs]
+
+
+@pytest.mark.asyncio
+async def test_a_low_hhem_score_starts_no_new_search_read_or_round_and_the_mark_reaches_the_answer(settings, monkeypatch):
+    """HHEM is a flag, never a gate (2026-12-15): a statement it scores low was already backed by
+    a quote found in its passage, so it is kept and marked; nothing is searched, read or written
+    again because of it."""
+    import json
+
+    settings.answer_check, settings.hhem_model = "hhem", "fake"
+    runs = {}
+    for value in (0.9, 0.1):
+        model = FixedHHEM(value)
+        monkeypatch.setattr("retriever.hhem.load_hhem", lambda *args, model=model: model)
+        llm, tools = FakeLLM(handlers()), FakeTools(RESULTS, PAGES)
+        report = await ResearchPipeline(settings, llm=llm, tools=tools).run("Which came first, Alpha or Beta engine?")
+        runs[value] = (report, [name for name, _ in llm.calls], tools.searched, tools.fetched)
+    (high, *high_work), (low, *low_work) = runs[0.9], runs[0.1]
+    assert low_work == high_work  # the same model calls, searches and page reads
+    assert low_work[0].count("AnswerDraft") == 1 and low.stats.review_rounds == high.stats.review_rounds
+    s = low.stats
+    assert s.statements_checked == 4 and s.statements_removed == 0 and s.statements_agent_claim == 4
+    assert high.stats.statements_agent_claim == 0
+    # the final answer shows it: Markdown, HTML and the JSON report
+    assert low.markdown.count("agent's claim, not confirmed by the cited source; HHEM 0.10") == 4
+    assert "agent's claim" not in high.markdown
+    assert "4 shown as the agent's claim" in low.markdown
+    from retriever.render import render_html
+
+    html = render_html(low.question, low.draft, {c.id: c for c in low.claims}, low.findings, low.stats)
+    assert html.count('class="agent-claim"') == 4
+    data = json.loads(low.model_dump_json())
+    assert (data["draft"]["tldr"]["support"], data["draft"]["tldr"]["support_score"]) == ("agent_claim", 0.1)
+    assert json.loads(high.model_dump_json())["draft"]["tldr"]["support"] == "source"
+    assert "passage" not in data["claims"][0]  # the passage text is for the check only, not saved

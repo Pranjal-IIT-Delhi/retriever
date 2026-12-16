@@ -39,8 +39,8 @@ def test_recall_counts_the_answer_at_each_step_for_each_query_set(settings):
     import asyncio
 
     counts = asyncio.run(load().measure([FIXTURE], settings))
-    assert counts["logged"] == {"search": 0, "pages": 0, "passages": 0, "questions": 1}
-    assert counts["question"] == {"search": 1, "pages": 1, "passages": 1, "questions": 1}
+    assert counts["logged"] == {"search": 0, "pages": 0, "passages": 0, "questions": 1, "unsearched": 0}
+    assert counts["question"] == {"search": 1, "pages": 1, "passages": 1, "questions": 1, "unsearched": 0}
     assert counts["both"]["passages"] == 1
 
 
@@ -96,10 +96,20 @@ def test_rerank_bench_rows_and_model_names():
     assert bench.parse_model("minilm-l6-int8")[2] == "onnx/model_quint8_avx2.onnx"
     assert bench.parse_model("mine=me/reranker:onnx/model.onnx") == ("mine", "me/reranker", "onnx/model.onnx")
     rows = bench.configs([bench.parse_model("minilm-l6")])
-    assert [label for label, _ in rows] == ["today", "headers", "minilm-l6: pages + passages",
-                                            "minilm-l6: pages + passages, best 30", "minilm-l6: pages + passages, best 20"]
-    assert rows[0][1] == {"rerank": "off", "page_rerank": "off", "table_headers": False}
-    assert rows[-1][1]["rerank_candidates"] == 20 and rows[-1][1]["rerank_onnx_model"] == "cross-encoder/ms-marco-MiniLM-L6-v2"
+    assert [label for label, _ in rows] == [
+        "today", "headers", "minilm-l6: pages + passages",
+        "minilm-l6: pages + passages, best 30", "minilm-l6: pages + passages, best 20",
+        "minilm-l6, best 20: tables and pages split as before", "minilm-l6, best 20: tables whole, pages split",
+        "minilm-l6, best 20: pages up to 800 words whole", "minilm-l6, best 20: tables whole up to 150 words",
+        "minilm-l6, best 20: tables whole up to 400 words",
+        "minilm-l6, best 20: the sub-question alone to the cross-encoder"]
+    assert rows[0][1] == {"rerank": "off", "page_rerank": "off", "table_headers": False,
+                          "table_passage_words": 0, "whole_page_words": 0}
+    assert rows[4][1]["rerank_candidates"] == 20 and rows[4][1]["rerank_onnx_model"] == "cross-encoder/ms-marco-MiniLM-L6-v2"
+    assert rows[5][1]["table_passage_words"] == 0 and rows[6][1]["whole_page_words"] == 0
+    assert rows[7][1]["whole_page_words"] == 800 and rows[10][1]["rerank_query"] == "question"
+    assert (rows[8][1]["table_passage_words"], rows[9][1]["table_passage_words"]) == (150, 400)
+    assert len(bench.configs([bench.parse_model("minilm-l6"), bench.parse_model("tinybert-l2")])) == 14  # first model only
     assert bench.DEFAULT_MODELS == ["jina-turbo-int8"]
 
 
@@ -120,8 +130,9 @@ def test_rerank_bench_runs_offline_with_a_stand_in_model(settings, monkeypatch):
     spec.loader.exec_module(bench)
     monkeypatch.setattr(bench, "warm_up", lambda s: (23.2, 0.1))
     results = asyncio.run(bench.bench([FIXTURE], settings, bench.configs([("fake", "me/fake", "m.onnx")])))
-    assert len(results) == 5 and all(r["counts"]["both"]["passages"] == 1 for r in results)
-    assert "| fake: pages + passages | 0 / 0 of 1 | 1 / 1 of 1 |" in bench.table(results)
+    assert len(results) == 11 and all(r["counts"]["both"]["passages"] == 1 for r in results)
+    assert "| fake: pages + passages | 0 / 0 of 1 | 1 / 1 of 1 | " in bench.table(results)
+    assert all(r["words_per_choice"] > 0 for r in results)
     for r in results:
         r["seconds_per_choice"] = 0.5
     results[0]["seconds_per_choice"] = 0.1
@@ -131,3 +142,168 @@ def test_rerank_bench_runs_offline_with_a_stand_in_model(settings, monkeypatch):
     results[3]["counts"]["both"]["passages"] = 2  # more answers win, whatever the time
     assert bench.best(results).startswith("best: fake: pages + passages, best 30 (2 of 1")
     assert bench.best(results).endswith("0.30 s a choice, 0.20 s more than the fastest row)")
+
+
+def test_the_keyword_query_set_is_the_question_and_the_query_code_makes():
+    df = load()
+    assert df.queries_for(FIXTURE, "question+keywords") == [
+        QUESTION, "city parade first person color grand marshal"]
+    from retriever.search import code_queries
+
+    assert code_queries("Bloom filters") == []  # nothing to take away: no second query
+
+
+def test_a_query_the_fixture_never_searched_is_counted_not_hidden(settings):
+    import asyncio
+
+    df = load()
+    assert df.unsearched(FIXTURE, df.queries_for(FIXTURE, "question+keywords")) == [
+        "city parade first person color grand marshal"]
+    counts = asyncio.run(df.measure([FIXTURE], settings))
+    assert counts["question+keywords"]["unsearched"] == 1 and counts["both"]["unsearched"] == 0
+    assert counts["question+keywords"]["passages"] == 1  # the question's own results still count
+    assert "| question+keywords | 1 | 1 | 1 | 1 | 1 |" in df.table(counts)
+
+
+def every(fake_search):
+    """A stand-in for search_every_provider: the fake search, and no provider failed."""
+
+    async def run(ctx, query, tries=4, wait=30.0):
+        return await fake_search(ctx, query), []
+
+    return run
+
+
+def test_add_queries_searches_only_what_is_missing_and_keeps_what_was_saved(tmp_path, settings, monkeypatch):
+    import asyncio
+    import gzip
+    import json
+
+    from retriever import fetch
+    from retriever.models import Document, SearchHit
+
+    df = load()
+    (tmp_path / "q1.json").write_text(json.dumps(FIXTURE))
+    with gzip.open(tmp_path / "q1.raw.json.gz", "wt", encoding="utf-8") as fh:
+        json.dump({"https://example.org/parade": "<p>old</p>"}, fh)
+    searched, fetched = [], []
+
+    async def fake_search(ctx, query):
+        searched.append(query)
+        return [SearchHit(title="Marshals", url="https://example.org/marshals", snippet="s", provider="exa"),
+                SearchHit(title="Parade history", url="https://example.org/parade", snippet="s", provider="exa")]
+
+    async def fake_fetch(ctx, url):
+        fetched.append(url)
+        return Document(url=url, title="Marshals", text="The first grand marshal of color led the parade in 1983.")
+
+    monkeypatch.setattr(df, "search_every_provider", every(fake_search))
+    monkeypatch.setattr(fetch, "fetch_document", fake_fetch)
+    report = asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings))
+    assert searched == ["city parade first person color grand marshal"]
+    assert fetched == ["https://example.org/marshals"]  # the saved page is not read again
+    saved = json.loads((tmp_path / "q1.json").read_text())
+    assert saved["pages"]["https://example.org/parade"] == FIXTURE["pages"]["https://example.org/parade"]
+    assert set(saved["searches"]) == {*FIXTURE["searches"], "city parade first person color grand marshal"}
+    assert saved["added_queries"] == ["city parade first person color grand marshal"]
+    assert saved["answer_sentences"]["https://example.org/marshals"]
+    with gzip.open(tmp_path / "q1.raw.json.gz", "rt", encoding="utf-8") as fh:
+        assert json.load(fh) == {"https://example.org/parade": "<p>old</p>"}  # kept
+    assert report == ["q1: searched 1, read 1 of 1 new pages"]
+    assert asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings)) == []  # nothing left
+
+
+def test_add_queries_does_not_try_again_a_page_that_failed_at_capture(tmp_path, settings, monkeypatch):
+    """A page refused at capture keeps its verdict: reading it now would change what the other query
+    sets replay (2026-12-15: the first add-queries run re-read such pages and was stopped)."""
+    import asyncio
+    import json
+
+    from retriever import fetch
+    from retriever.models import Document, SearchHit
+
+    df = load()
+    fixture = json.loads(json.dumps(FIXTURE))
+    fixture["verdicts"] = {"https://example.org/refused": {"state": "blocked", "status": 403}}
+    (tmp_path / "q1.json").write_text(json.dumps(fixture))
+    fetched = []
+
+    async def fake_search(ctx, query):
+        return [SearchHit(title="t", url="https://example.org/refused", snippet="s", provider="exa"),
+                SearchHit(title="t", url="https://example.org/new", snippet="s", provider="exa")]
+
+    async def fake_fetch(ctx, url):
+        fetched.append(url)
+        return Document(url=url, title="t", text="In 1983 the parade named its first grand marshal of color.")
+
+    monkeypatch.setattr(df, "search_every_provider", every(fake_search))
+    monkeypatch.setattr(fetch, "fetch_document", fake_fetch)
+    asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings))
+    saved = json.loads((tmp_path / "q1.json").read_text())
+    assert fetched == ["https://example.org/new"]
+    assert saved["verdicts"]["https://example.org/refused"] == {"state": "blocked", "status": 403}
+    assert "https://example.org/refused" not in saved["pages"]
+
+
+def test_search_every_provider_asks_a_failing_provider_again_and_fuses_as_a_run_does(settings, monkeypatch):
+    """Wikipedia answered HTTP 429 to the keyword searches (2026-12-15): saved as is, they would
+    replay as Wikipedia finding nothing."""
+    import asyncio
+
+    from retriever import search
+    from retriever.context import RunContext
+    from retriever.models import SearchHit
+
+    df = load()
+    calls = {"wikipedia": 0, "ddgs": 0}
+
+    async def wiki(ctx, query, limit):
+        calls["wikipedia"] += 1
+        if calls["wikipedia"] < 3:
+            raise RuntimeError("429 Too Many Requests")
+        return [SearchHit(url="https://en.wikipedia.org/wiki/KORUS", title="KORUS", provider="wikipedia")]
+
+    async def ddgs(ctx, query, limit):
+        calls["ddgs"] += 1
+        raise RuntimeError("RequestError")
+
+    monkeypatch.setitem(search.PROVIDERS, "wikipedia", wiki)
+    monkeypatch.setitem(search.PROVIDERS, "ddgs", ddgs)
+    s = settings.model_copy(update={"search_providers": ["wikipedia", "ddgs"], "ddgs_primary": "always"})
+    hits, down = asyncio.run(df.search_every_provider(RunContext(settings=s, question="q"), "q", tries=3, wait=0))
+    assert [h.url for h in hits] == ["https://en.wikipedia.org/wiki/KORUS"]
+    assert calls == {"wikipedia": 3, "ddgs": 3}
+    assert down == ["ddgs"]
+
+
+def test_add_queries_does_not_save_a_search_a_provider_failed(tmp_path, settings, monkeypatch):
+    import asyncio
+    import json
+
+    from retriever import fetch
+    from retriever.models import Document, SearchHit
+
+    df = load()
+    (tmp_path / "q1.json").write_text(json.dumps(FIXTURE))
+    down = ["wikipedia"]
+
+    async def fake_every(ctx, query, tries=4, wait=30.0):
+        return [SearchHit(title="t", url="https://example.org/new", snippet="s", provider="exa")], list(down)
+
+    async def fake_fetch(ctx, url):
+        return Document(url=url, title="t", text="In 1983 the parade named its first grand marshal of color.")
+
+    monkeypatch.setattr(df, "search_every_provider", fake_every)
+    monkeypatch.setattr(fetch, "fetch_document", fake_fetch)
+    report = asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings))
+    saved = json.loads((tmp_path / "q1.json").read_text())
+    query = "city parade first person color grand marshal"
+    assert query not in saved["searches"]
+    assert saved["failed_searches"] == {query: ["wikipedia"]}
+    assert "added_queries" not in saved or query not in saved["added_queries"]
+    assert report == ["q1: searched 0, read 0 of 0 new pages; not saved, a provider failed: " + str({query: ["wikipedia"]})]
+    down.clear()  # the provider answers again: the next run saves the search
+    asyncio.run(df.capture_missing(tmp_path, "question+keywords", settings))
+    saved = json.loads((tmp_path / "q1.json").read_text())
+    assert query in saved["searches"]
+    assert "failed_searches" not in saved

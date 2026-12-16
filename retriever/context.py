@@ -42,12 +42,16 @@ def is_wikimedia(url: str) -> bool:
 
 
 def wikimedia_user_agent(settings: Settings) -> str:
-    """`retriever/0.2.0 (https://github.com/...; you@example.org) httpx/0.28.1`: the format the
-    Wikimedia User-Agent policy asks for (name/version, contact details, library/version)."""
+    """`retriever-bot/0.2.0 (you@example.org; https://github.com/...) httpx/0.28.1`: the format the
+    Wikimedia User-Agent policy asks for (https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy):
+    name/version with "bot" in it, a way to reach whoever runs it (`wikimedia_contact`, first), the
+    program's page, library/version. Wikimedia rate-limits by tier (https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits):
+    10 API requests a minute without identification, 200 with a compliant User-Agent. The project's
+    page is shared by everyone who runs retriever, so the operator's own contact is what identifies a run."""
     from . import __version__
 
-    contact = "; ".join(c for c in (PROJECT_URL, settings.wikimedia_contact.strip()) if c)
-    return f"retriever/{__version__} ({contact}) httpx/{httpx.__version__}"
+    contact = "; ".join(c for c in (settings.wikimedia_contact.strip(), PROJECT_URL) if c)
+    return f"retriever-bot/{__version__} ({contact}) httpx/{httpx.__version__}"
 
 
 class BudgetExceeded(RuntimeError):
@@ -210,7 +214,7 @@ class RunContext:
                     existing.also.append(
                         SourceRef(
                             quote=claim.quote, url=claim.url, title=claim.title, domain=claim.domain,
-                            page=claim.page, line=claim.line,
+                            page=claim.page, line=claim.line, row_sentence=claim.row_sentence,
                         )
                     )
                 self.stats.claims_merged += 1
