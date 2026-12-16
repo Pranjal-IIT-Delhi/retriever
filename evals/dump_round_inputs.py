@@ -21,6 +21,9 @@ with the token minimum, median and maximum.
         --exclude open-rag open-monolith --out evals/round_inputs/old
     uv run python evals/dump_round_inputs.py --summary-only --out evals/round_inputs/heldout
 
+--pause SECONDS runs one question at a time and waits that long between questions, for search
+providers with a rate limit (Wikipedia answers 429 when calls come back to back).
+
 Tokens are counted with the tokenizer of the configured model (RETRIEVER_LLM_MODEL, or --model),
 loaded from Hugging Face, over the system and user texts (no chat template). The JSON schema the
 request carries in response_format is counted apart. If no tokenizer loads, tokens are
@@ -373,6 +376,35 @@ def round_settings(**overrides):
     return load_settings(mode="rounds", budget="standard", **overrides)
 
 
+async def dump_all(items: list[dict], out: Path, model: str, counter: TokenCounter, *, concurrency: int = 2,
+                   pause: float = 0.0, dump=None, sleep=asyncio.sleep) -> None:
+    """Dump each question into `out`. With a pause, questions run one at a time and the script waits
+    `pause` seconds after each one before the next starts, so search providers with a rate limit
+    (Wikipedia) are not sent the next question's calls back to back."""
+    dump = dump or dump_question
+
+    async def one(item: dict) -> None:
+        record = await dump(item, round_settings(), model, counter)
+        write_record(record, out)
+        print(f"{record['id']}: {record['input_tokens']} tokens, {len(record['search_calls'])} search calls, "
+              f"{len(record['passages'])} passages, {len(record['errors'])} errors, {record['seconds']}s",
+              flush=True)
+
+    if pause > 0:
+        for i, item in enumerate(items):
+            if i:
+                await sleep(pause)
+            await one(item)
+        return
+    slots = asyncio.Semaphore(max(1, concurrency))
+
+    async def held(item: dict) -> None:
+        async with slots:
+            await one(item)
+
+    await asyncio.gather(*(held(q) for q in items))
+
+
 async def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--questions", nargs="*", type=Path, default=[])
@@ -381,6 +413,8 @@ async def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--exclude", nargs="*", default=[])
     ap.add_argument("--skip-existing", action="store_true", help="leave questions already dumped in --out")
     ap.add_argument("--concurrency", type=int, default=2)
+    ap.add_argument("--pause", type=float, default=0.0,
+                    help="seconds to wait between questions; with a pause, questions run one at a time")
     ap.add_argument("--model", default="", help="the model whose tokenizer counts (default: RETRIEVER_LLM_MODEL)")
     ap.add_argument("--summary-only", action="store_true")
     args = ap.parse_args(argv)
@@ -395,17 +429,7 @@ async def main(argv: list[str] | None = None) -> int:
         items = load_questions(args.questions, set(args.exclude), set(args.ids) if args.ids else None)
         if args.skip_existing:
             items = [q for q in items if not (args.out / f"{q['id']}.json").exists()]
-        slots = asyncio.Semaphore(max(1, args.concurrency))
-
-        async def one(item: dict) -> None:
-            async with slots:
-                record = await dump_question(item, round_settings(), model, counter)
-                write_record(record, args.out)
-                print(f"{record['id']}: {record['input_tokens']} tokens, {len(record['search_calls'])} search calls, "
-                      f"{len(record['passages'])} passages, {len(record['errors'])} errors, {record['seconds']}s",
-                      flush=True)
-
-        await asyncio.gather(*(one(q) for q in items))
+        await dump_all(items, args.out, model, counter, concurrency=args.concurrency, pause=args.pause)
     print(write_summary(args.out))
     return 0
 

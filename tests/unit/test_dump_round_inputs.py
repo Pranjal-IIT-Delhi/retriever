@@ -1,6 +1,7 @@
 """The round 1 input dump (evals/dump_round_inputs.py), offline: fake search and pages, and the real
 model client with a transport that records and refuses, so no model is called."""
 
+import asyncio
 import importlib.util
 import json
 import sys
@@ -195,3 +196,41 @@ def test_round_settings_are_rounds_mode_at_the_standard_budget(monkeypatch):
     monkeypatch.setenv("RETRIEVER_BUDGET", "large")
     s = dump.round_settings()
     assert s.mode == "rounds" and s.budget == "standard" and s.max_rounds == 2
+
+
+def _fake_run(log):
+    async def fake_dump(item, settings, model, counter):
+        log.append(("start", item["id"]))
+        await asyncio.sleep(0)
+        log.append(("end", item["id"]))
+        return _record(item["id"], 100)
+
+    async def fake_sleep(seconds):
+        log.append(("pause", seconds))
+
+    return fake_dump, fake_sleep
+
+
+@pytest.mark.asyncio
+async def test_a_pause_runs_one_question_at_a_time_and_waits_between_them(tmp_path, monkeypatch):
+    dump = load()
+    monkeypatch.setattr(dump, "write_record", lambda r, out: (out / f"{r['id']}.json").write_text("{}"))
+    log: list = []
+    fake_dump, fake_sleep = _fake_run(log)
+    items = [{"id": f"q{i}", "question": "?"} for i in range(3)]
+    await dump.dump_all(items, tmp_path, "m", None, concurrency=4, pause=20, dump=fake_dump, sleep=fake_sleep)
+    assert log == [("start", "q0"), ("end", "q0"), ("pause", 20), ("start", "q1"), ("end", "q1"), ("pause", 20),
+                   ("start", "q2"), ("end", "q2")]
+    assert sorted(p.name for p in tmp_path.glob("*.json")) == ["q0.json", "q1.json", "q2.json"]
+
+
+@pytest.mark.asyncio
+async def test_no_pause_keeps_questions_running_side_by_side(tmp_path, monkeypatch):
+    dump = load()
+    monkeypatch.setattr(dump, "write_record", lambda r, out: None)
+    log: list = []
+    fake_dump, fake_sleep = _fake_run(log)
+    items = [{"id": f"q{i}", "question": "?"} for i in range(2)]
+    await dump.dump_all(items, tmp_path, "m", None, concurrency=2, dump=fake_dump, sleep=fake_sleep)
+    assert log[:2] == [("start", "q0"), ("start", "q1")]
+    assert not any(e[0] == "pause" for e in log)
