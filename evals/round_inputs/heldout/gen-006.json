@@ -1,0 +1,750 @@
+{
+ "id": "gen-006",
+ "question": "Why does the bell tower of Pisa Cathedral lean?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why does the bell tower of Pisa Cathedral lean?",
+  "bell tower Pisa Cathedral lean"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "bell tower Pisa Cathedral lean",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.265,
+   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=bell+tower+Pisa+Cathedral+lean&srlimit=6&format=json&utf8=1'\nFor more information che"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why does the bell tower of Pisa Cathedral lean?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.286,
+   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=bell+tower+Pisa+Cathedral+lean&srlimit=6&format=json&utf8=1'\nFor more information che"
+  },
+  {
+   "provider": "jina",
+   "query": "bell tower Pisa Cathedral lean",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.41,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=bell+tower+Pisa+Cathedral+lean'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402"
+  },
+  {
+   "provider": "jina",
+   "query": "Why does the bell tower of Pisa Cathedral lean?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.434,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Why+does+the+bell+tower+of+Pisa+Cathedral+lean%3F'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Statu"
+  },
+  {
+   "provider": "exa",
+   "query": "Why does the bell tower of Pisa Cathedral lean?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.674,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why does the bell tower of Pisa Cathedral lean?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.7,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "bell tower Pisa Cathedral lean",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.79,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "bell tower Pisa Cathedral lean",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.012,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "jina": 2,
+  "exa": 2,
+  "tavily": 2
+ },
+ "search_retries": 0,
+ "search_results": {
+  "Why does the bell tower of Pisa Cathedral lean?": [
+   {
+    "rank": 1,
+    "url": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/stabilising-the-leaning-tower-of-pisa",
+    "title": "Why Is The Tower Of Pisa Leaning? | Institution of Civil Engineers (ICE)",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.geotech.hr/en/why-the-tower-of-pisa-commence-to-lean/",
+    "title": "Why the Tower of Pisa commence to lean? | Geotech d.o.o.",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://leaningtowerofpisa-guide.com/what-to-see/facts",
+    "title": "10 Fascinating Facts About the Leaning Tower of Pisa (2026)",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://ingenia.org.uk/articles/the-stabilisation-of-the-leaning-tower-of-pisa/",
+    "title": "The stabilisation of the Leaning Tower of Pisa | Ingenia",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.turismo.pisa.it/en/culture/detail/Piazza-del-Duomo-La-torre-pendente",
+    "title": "Piazza del Duomo - La torre pendente | Comune di Pisa - Turismo",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "title": "Leaning Tower of Pisa",
+    "provider": "exa"
+   }
+  ],
+  "bell tower Pisa Cathedral lean": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "title": "Leaning Tower of Pisa",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.turismo.pisa.it/en/place/tower-of-pisa",
+    "title": "Tower of Pisa | Comune di Pisa - Turismo",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://artsandculture.google.com/entity/leaning-tower-of-pisa/m0cn46?hl=en",
+    "title": "Leaning Tower of Pisa — Google Arts & Culture",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.cdmsmith.com/en-150/projects/leaning-tower-of-pisa",
+    "title": "Leaning Tower of Pisa | CDM Smith",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://asmr.education/faq/italy/leaning-tower-pisa-history-tilt",
+    "title": "Leaning Tower of Pisa: History, Tilt & Stabilization · asmr.education",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.turismo.pisa.it/en/culture/detail/Piazza-del-Duomo-La-torre-pendente",
+    "title": "Piazza del Duomo - La torre pendente | Comune di Pisa - Turismo",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.geotech.hr/en/why-the-tower-of-pisa-commence-to-lean/",
+   "site": "geotech.hr",
+   "title": "Why the Tower of Pisa commence to lean? | Geotech d.o.o.",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3487
+  },
+  {
+   "rank": 2,
+   "url": "https://leaningtowerofpisa-guide.com/what-to-see/facts",
+   "site": "leaningtowerofpisa-guide.com",
+   "title": "10 Fascinating Facts About the Leaning Tower of Pisa (2026)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11062
+  },
+  {
+   "rank": 3,
+   "url": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/stabilising-the-leaning-tower-of-pisa",
+   "site": "ice.org.uk",
+   "title": "Why Is The Tower Of Pisa Leaning? | Institution of Civil Engineers (ICE)",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 4486
+  },
+  {
+   "rank": 4,
+   "url": "https://artsandculture.google.com/entity/leaning-tower-of-pisa/m0cn46?hl=en",
+   "site": "artsandculture.google.com",
+   "title": "Leaning Tower of Pisa — Google Arts & Culture",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1052
+  },
+  {
+   "rank": 5,
+   "url": "https://asmr.education/faq/italy/leaning-tower-pisa-history-tilt",
+   "site": "asmr.education",
+   "title": "Leaning Tower of Pisa: History, Tilt & Stabilization · asmr.education",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10594
+  },
+  {
+   "rank": 6,
+   "url": "https://www.turismo.pisa.it/en/place/tower-of-pisa",
+   "site": "turismo.pisa.it",
+   "title": "Tower of Pisa | Comune di Pisa - Turismo",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://ingenia.org.uk/articles/the-stabilisation-of-the-leaning-tower-of-pisa/",
+   "site": "ingenia.org.uk",
+   "title": "The stabilisation of the Leaning Tower of Pisa | Ingenia",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.cdmsmith.com/en-150/projects/leaning-tower-of-pisa",
+   "site": "cdmsmith.com",
+   "title": "Leaning Tower of Pisa | CDM Smith",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.turismo.pisa.it/en/culture/detail/Piazza-del-Duomo-La-torre-pendente",
+   "site": "turismo.pisa.it",
+   "title": "Piazza del Duomo - La torre pendente | Comune di Pisa - Turismo",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
+   "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+   "site": "en.wikipedia.org",
+   "title": "Leaning Tower of Pisa",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 22120
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.geotech.hr/en/why-the-tower-of-pisa-commence-to-lean/",
+   "title": "Why the Tower of Pisa commence to lean? | Geotech d.o.o.",
+   "start": 0,
+   "context": "",
+   "words": 166,
+   "text": "Why the Tower of Pisa commence to lean? And how the inclination was stabilised?\nThe Tower of Pisa is the bell tower of the Cathedral and it is one of the monuments within the medieval Piazza dei Miracoli. Its construction began in 1173 and it was continued (with two long interruptions) for about two hundred years until 1370. The construction process can be seen in the illustration below.\nAs you can see from the illustration above, the leaning of the tower southwards began during the second construction stage. Thereafter its inclination continued to increase. The image below shows the cross-section through the Tower in the plane of maximum tilt as it was in 1993 before the stabilization work commenced.\nThe cause of the lean is the underlying soft estuarine deposits in horizon A (shown in the illustration below) on which the tower is built on. The horizon A is more compressible on the south side because of the fluctuating ground-water level due to seasonal heavy rainstorms."
+  },
+  {
+   "id": "P2",
+   "url": "https://artsandculture.google.com/entity/leaning-tower-of-pisa/m0cn46?hl=en",
+   "title": "Leaning Tower of Pisa - Google Arts & Culture",
+   "start": 0,
+   "context": "",
+   "words": 184,
+   "text": "The Leaning Tower of Pisa, or simply the Tower of Pisa, is the campanile, or freestanding bell tower, of the cathedral of the Italian city of Pisa, known worldwide for its nearly four-degree lean, the result of an unstable foundation. The tower is situated behind the Pisa Cathedral and is the third-oldest structure in the city's Cathedral Square, after the cathedral and the Pisa Baptistry.\nThe height of the tower is 55.86 metres from the ground on the low side and 56.67 m on the high side. The width of the walls at the base is 2.44 m. Its weight is estimated at 14,500 tonnes. The tower has 296 or 294 steps; the seventh floor has two fewer steps on the north-facing staircase.\nThe tower began to lean during construction in the 12th century, due to soft ground which could not properly support the structure's weight, and it worsened through the completion of construction in the 14th century. By 1990, the tilt had reached 5.5 degrees. The structure was stabilized by remedial work between 1993 and 2001, which reduced the tilt to 3.97 degrees."
+  },
+  {
+   "id": "P3",
+   "url": "https://leaningtowerofpisa-guide.com/what-to-see/facts",
+   "title": "10 Fascinating Facts About the Leaning Tower of Pisa (2026)",
+   "start": 8508,
+   "context": "",
+   "words": 133,
+   "text": "Fact 10: It Is Not the Only Leaning Tower in Pisa\nPisa has other leaning towers — several medieval bell towers in the city centre lean noticeably due to the same soft alluvial soil that tilts the famous one. The bell tower of San Nicola (also attributed to Diotisalvi, the likely original architect of the famous Tower) and the bell tower of San Michele degli Scalzi both lean visibly. The Baptistery in Piazza dei Miracoli leans approximately 0.6 degrees toward the Cathedral. The lean that made the famous Tower a global icon is simply an extreme expression of a condition that affects medieval buildings throughout Pisa. The city itself — its name possibly derived from the ancient Greek word for “marshy land” — was built on ground that has always been, literally, unstable."
+  },
+  {
+   "id": "P4",
+   "url": "https://asmr.education/faq/italy/leaning-tower-pisa-history-tilt",
+   "title": "Leaning Tower of Pisa: History, Tilt & Stabilization",
+   "start": 1026,
+   "context": "",
+   "words": 178,
+   "text": "A Cathedral's Bell Tower with an Unplanned Identity\nThe Leaning Tower of Pisa, known in Italian as the Torre Pendente di Pisa, was never intended to lean. It was designed as the freestanding campanile for the Cathedral of Santa Maria Assunta, the centerpiece of the Piazza dei Miracoli (Square of Miracles). Construction began on August 9, 1173, during a period when the Republic of Pisa was a powerful maritime force eager to display its wealth and devotion through grand civic and religious architecture. The original architect is still debated by historians, though Bonanno Pisano is frequently credited with the initial design.\nThe tower was planned as a perfectly vertical cylinder of white and grey marble, standing eight stories tall with open galleries wrapped in elegant Romanesque colonnades. It was meant to complement the cathedral, baptistery, and cemetery that together formed one of medieval Europe's most impressive religious complexes. Nobody anticipated that the soft clay and fine sand beneath the southern side of the foundation would compress unevenly, setting the stage for the most famous architectural accident in history."
+  },
+  {
+   "id": "P5",
+   "url": "https://leaningtowerofpisa-guide.com/what-to-see/facts",
+   "title": "10 Fascinating Facts About the Leaning Tower of Pisa (2026)",
+   "start": 2590,
+   "context": "",
+   "words": 109,
+   "text": "Because the lean was already significant when construction resumed in 1272, the architect Giovanni di Simone attempted to compensate by building the upper floors with one side slightly taller than the other — essentially tilting the new construction back against the lean. This strategy did not correct the overall tilt, but it did introduce a subtle banana-shaped curvature into the tower’s profile. The Tower is not a simple tilting cylinder; examined carefully from certain angles, the upper floors curve slightly in the opposite direction from the lean. This curvature is one of the Tower’s lesser-known structural features.\nFact 4: It Is the Bell Tower of the Cathedral Next Door"
+  },
+  {
+   "id": "P6",
+   "url": "https://leaningtowerofpisa-guide.com/what-to-see/facts",
+   "title": "10 Fascinating Facts About the Leaning Tower of Pisa (2026)",
+   "start": 897,
+   "context": "",
+   "words": 107,
+   "text": "Fact 1: It Was Never Meant to Lean\nThe Leaning Tower of Pisa was designed to be a perfectly straight, vertical bell tower — the campanile of the adjacent Cathedral of Santa Maria Assunta. The lean was entirely unintentional, caused by the soft alluvial soil beneath the south side of the foundation settling faster than the north side as the tower’s weight increased during construction. By the time builders reached the third floor in 1178, just five years after construction began, the tilt was already visible and measurable. What is now the Tower’s defining characteristic began as an engineering failure.\nFact 2: Medieval Wars Accidentally Saved It"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+   "title": "Leaning Tower of Pisa - Wikipedia",
+   "start": 676,
+   "context": "",
+   "words": 175,
+   "text": "The Leaning Tower of Pisa (Italian: torre pendente di Pisa [ˈtorre penˈdɛnte di ˈpiːza, - ˈpiːsa][1]), or simply the Tower of Pisa (torre di Pisa), is the campanile, or freestanding bell tower, of Pisa Cathedral. It is known for its nearly four-degree lean, the result of an unstable foundation. The tower is one of three structures in Pisa's Cathedral Square (Piazza del Duomo), which includes the cathedral and Pisa Baptistry. Over time, the flawed tower has become one of the most visited tourist attractions in the world as well as an architectural icon of Italy, receiving over 5 million visitors each year.[2]\nThe height of the tower is 55.86 metres (183 feet 3 inches) from the ground on the low side and 56.67 m (185 ft 11 in) on the high side. The width of the walls at the base is 2.44 m (8 ft 0 in). Its weight is estimated at 14,500 tonnes (16,000 short tons).[3] The tower has 296 or 294 steps; the seventh floor has two fewer steps on the north-facing staircase."
+  },
+  {
+   "id": "P8",
+   "url": "https://asmr.education/faq/italy/leaning-tower-pisa-history-tilt",
+   "title": "Leaning Tower of Pisa: History, Tilt & Stabilization",
+   "start": 9045,
+   "context": "",
+   "words": 157,
+   "text": "Key takeaways\n- The famous leaning tower in Pisa is the Torre Pendente di Pisa, a freestanding bell tower for the city's cathedral, with construction beginning in 1173.\n- The lean was caused by soft, unstable soil beneath the south side of the foundation and became visible during the earliest stages of construction.\n- A major stabilization project between 1990 and 2001 reduced the tilt from about 5.5 degrees to roughly 3.97 degrees, ensuring the tower's safety for at least 200 more years.\n- Beyond its famous tilt, the tower is a masterpiece of Romanesque architecture, a UNESCO World Heritage Site, and one of the most visited landmarks in Italy.\nMachine-Generated Content Disclaimer\nThis page contains content generated using automated language models and is provided for general informational purposes only. Such content may contain errors, omissions, outdated information, or unsupported claims and should not be relied upon as authoritative, professional, medical, legal, financial, or other specialized advice."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy does the bell tower of Pisa Cathedral lean?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Why the Tower of Pisa commence to lean? | Geotech d.o.o.)\nWhy the Tower of Pisa commence to lean? And how the inclination was stabilised?\nThe Tower of Pisa is the bell tower of the Cathedral and it is one of the monuments within the medieval Piazza dei Miracoli. Its construction began in 1173 and it was continued (with two long interruptions) for about two hundred years until 1370. The construction process can be seen in the illustration below.\nAs you can see from the illustration above, the leaning of the tower southwards began during the second construction stage. Thereafter its inclination continued to increase. The image below shows the cross-section through the Tower in the plane of maximum tilt as it was in 1993 before the stabilization work commenced.\nThe cause of the lean is the underlying soft estuarine deposits in horizon A (shown in the illustration below) on which the tower is built on. The horizon A is more compressible on the south side because of the fluctuating ground-water level due to seasonal heavy rainstorms.\n\n[P2] (from Leaning Tower of Pisa - Google Arts & Culture)\nThe Leaning Tower of Pisa, or simply the Tower of Pisa, is the campanile, or freestanding bell tower, of the cathedral of the Italian city of Pisa, known worldwide for its nearly four-degree lean, the result of an unstable foundation. The tower is situated behind the Pisa Cathedral and is the third-oldest structure in the city's Cathedral Square, after the cathedral and the Pisa Baptistry.\nThe height of the tower is 55.86 metres from the ground on the low side and 56.67 m on the high side. The width of the walls at the base is 2.44 m. Its weight is estimated at 14,500 tonnes. The tower has 296 or 294 steps; the seventh floor has two fewer steps on the north-facing staircase.\nThe tower began to lean during construction in the 12th century, due to soft ground which could not properly support the structure's weight, and it worsened through the completion of construction in the 14th century. By 1990, the tilt had reached 5.5 degrees. The structure was stabilized by remedial work between 1993 and 2001, which reduced the tilt to 3.97 degrees.\n\n[P3] (from 10 Fascinating Facts About the Leaning Tower of Pisa (2026))\nFact 10: It Is Not the Only Leaning Tower in Pisa\nPisa has other leaning towers — several medieval bell towers in the city centre lean noticeably due to the same soft alluvial soil that tilts the famous one. The bell tower of San Nicola (also attributed to Diotisalvi, the likely original architect of the famous Tower) and the bell tower of San Michele degli Scalzi both lean visibly. The Baptistery in Piazza dei Miracoli leans approximately 0.6 degrees toward the Cathedral. The lean that made the famous Tower a global icon is simply an extreme expression of a condition that affects medieval buildings throughout Pisa. The city itself — its name possibly derived from the ancient Greek word for “marshy land” — was built on ground that has always been, literally, unstable.\n\n[P4] (from Leaning Tower of Pisa: History, Tilt & Stabilization)\nA Cathedral's Bell Tower with an Unplanned Identity\nThe Leaning Tower of Pisa, known in Italian as the Torre Pendente di Pisa, was never intended to lean. It was designed as the freestanding campanile for the Cathedral of Santa Maria Assunta, the centerpiece of the Piazza dei Miracoli (Square of Miracles). Construction began on August 9, 1173, during a period when the Republic of Pisa was a powerful maritime force eager to display its wealth and devotion through grand civic and religious architecture. The original architect is still debated by historians, though Bonanno Pisano is frequently credited with the initial design.\nThe tower was planned as a perfectly vertical cylinder of white and grey marble, standing eight stories tall with open galleries wrapped in elegant Romanesque colonnades. It was meant to complement the cathedral, baptistery, and cemetery that together formed one of medieval Europe's most impressive religious complexes. Nobody anticipated that the soft clay and fine sand beneath the southern side of the foundation would compress unevenly, setting the stage for the most famous architectural accident in history.\n\n[P5] (from 10 Fascinating Facts About the Leaning Tower of Pisa (2026))\nBecause the lean was already significant when construction resumed in 1272, the architect Giovanni di Simone attempted to compensate by building the upper floors with one side slightly taller than the other — essentially tilting the new construction back against the lean. This strategy did not correct the overall tilt, but it did introduce a subtle banana-shaped curvature into the tower’s profile. The Tower is not a simple tilting cylinder; examined carefully from certain angles, the upper floors curve slightly in the opposite direction from the lean. This curvature is one of the Tower’s lesser-known structural features.\nFact 4: It Is the Bell Tower of the Cathedral Next Door\n\n[P6] (from 10 Fascinating Facts About the Leaning Tower of Pisa (2026))\nFact 1: It Was Never Meant to Lean\nThe Leaning Tower of Pisa was designed to be a perfectly straight, vertical bell tower — the campanile of the adjacent Cathedral of Santa Maria Assunta. The lean was entirely unintentional, caused by the soft alluvial soil beneath the south side of the foundation settling faster than the north side as the tower’s weight increased during construction. By the time builders reached the third floor in 1178, just five years after construction began, the tilt was already visible and measurable. What is now the Tower’s defining characteristic began as an engineering failure.\nFact 2: Medieval Wars Accidentally Saved It\n\n[P7] (from Leaning Tower of Pisa - Wikipedia)\nThe Leaning Tower of Pisa (Italian: torre pendente di Pisa [ˈtorre penˈdɛnte di ˈpiːza, - ˈpiːsa][1]), or simply the Tower of Pisa (torre di Pisa), is the campanile, or freestanding bell tower, of Pisa Cathedral. It is known for its nearly four-degree lean, the result of an unstable foundation. The tower is one of three structures in Pisa's Cathedral Square (Piazza del Duomo), which includes the cathedral and Pisa Baptistry. Over time, the flawed tower has become one of the most visited tourist attractions in the world as well as an architectural icon of Italy, receiving over 5 million visitors each year.[2]\nThe height of the tower is 55.86 metres (183 feet 3 inches) from the ground on the low side and 56.67 m (185 ft 11 in) on the high side. The width of the walls at the base is 2.44 m (8 ft 0 in). Its weight is estimated at 14,500 tonnes (16,000 short tons).[3] The tower has 296 or 294 steps; the seventh floor has two fewer steps on the north-facing staircase.\n\n[P8] (from Leaning Tower of Pisa: History, Tilt & Stabilization)\nKey takeaways\n- The famous leaning tower in Pisa is the Torre Pendente di Pisa, a freestanding bell tower for the city's cathedral, with construction beginning in 1173.\n- The lean was caused by soft, unstable soil beneath the south side of the foundation and became visible during the earliest stages of construction.\n- A major stabilization project between 1990 and 2001 reduced the tilt from about 5.5 degrees to roughly 3.97 degrees, ensuring the tower's safety for at least 200 more years.\n- Beyond its famous tilt, the tower is a masterpiece of Romanesque architecture, a UNESCO World Heritage Site, and one of the most visited landmarks in Italy.\nMachine-Generated Content Disclaimer\nThis page contains content generated using automated language models and is provided for general informational purposes only. Such content may contain errors, omissions, outdated information, or unsupported claims and should not be relied upon as authoritative, professional, medical, legal, financial, or other specialized advice.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2290,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1738,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search wikipedia (bell tower Pisa Cathedral lean): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=bell+tower+Pisa+Cathedral+lean&srlimit=6&format=json&utf8=1'\nFor more information che",
+  "search wikipedia (Why does the bell tower of Pisa Cathedral lean?): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=bell+tower+Pisa+Cathedral+lean&srlimit=6&format=json&utf8=1'\nFor more information che",
+  "search jina (bell tower Pisa Cathedral lean): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=bell+tower+Pisa+Cathedral+lean'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402",
+  "search jina (Why does the bell tower of Pisa Cathedral lean?): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Why+does+the+bell+tower+of+Pisa+Cathedral+lean%3F'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Statu"
+ ],
+ "seconds": 3.2
+}
