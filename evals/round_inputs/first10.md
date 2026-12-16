@@ -2,7 +2,7 @@
 
 Run on 2026-12-16 from `heldout-round-inputs` at 4663372 (code under `retriever/` the same as `discovery-fixes` f3547d7), with this command:
 `uv run python evals/dump_round_inputs.py --questions evals/heldout_questions.jsonl --out evals/round_inputs/heldout --ids gen-001 gen-004 gen-005 gen-006 gen-007 gen-008 gen-009 gen-013 gen-014 gen-020`.
-The keys were placeholder variables; the proxy added the real ones. No model was called (`model_called` is false in every dump).
+The keys were placeholder variables; the proxy added the real ones. No model was called: each dump's `model_called` is 1, the one round 1 request that the script's in-process stand-in transport recorded and refused (HTTP 418), so the request never left the process.
 
 **Why the run stopped before steps 5 and 6:** one provider, Jina, failed on every question.
 
