@@ -27,6 +27,21 @@ otherwise, when the reply carries its reasoning text (`reasoning_content`, `reas
 `<think>` block), its share of the output tokens is estimated by characters, and the call is
 counted as estimated. A server that hides its reasoning and does not count it shows none.
 
+Prompt caching: the system assumes you cache the prompt and schema wherever you host the
+model. Every call sends its fixed part first (the system prompt, then the schema) and the
+question's material (the question, the answer so far, passages, facts) after it, so a server
+with prefix caching reuses the fixed part. With `prompt_cache` at `auto`, servers known to take
+a cache hint get one: OpenAI `prompt_cache_key` (one key per schema), a detected llama.cpp
+`cache_prompt`. No hint goes to any other server, so none can reject one it does not know; many
+cache a repeated prefix on their own (DeepSeek, vLLM, Ollama). Cached input tokens are
+counted as the server reports them (`prompt_tokens_details.cached_tokens`; DeepSeek's
+`prompt_cache_hit_tokens`).
+
+Tokens used (total) leave the fixed part out: it is reported apart (`instruction_tokens`).
+Servers report only a call's total input, so the fixed part's share of it is estimated by
+counting words and runs of punctuation in the fixed text and in the question's material
+(`fixed_share`).
+
 Rate limits: when the provider answers 429, every call to that server waits the time the
 provider asks for (`retry-after`, or the token-limit reset time), so parallel calls do not
 keep hitting the limit. A wait longer than `RETRIEVER_LLM_RATE_LIMIT_WAIT` gives up with a
@@ -43,6 +58,7 @@ import re
 import time
 from dataclasses import dataclass
 from typing import Protocol, TypeVar
+from urllib.parse import urlsplit
 
 import openai
 from openai import AsyncOpenAI
@@ -104,6 +120,8 @@ class TokenCount:
     reasoning: int | None = None
     estimated: bool = False  # reasoning estimated from its share of the output's characters
     reported: bool = False  # the server reported usage at all
+    cached: int = 0  # input tokens the server read from its prompt cache
+    instructions: int = 0  # input tokens that are the fixed system prompt and schema (estimated)
 
 
 def _field(obj, name: str):
@@ -128,7 +146,7 @@ def token_count(usage, thinking: str = "", content: str = "") -> TokenCount:
     if not usage:
         return TokenCount()
     count = TokenCount(input=_field(usage, "prompt_tokens") or 0, output=_field(usage, "completion_tokens") or 0,
-                       reported=True)
+                       reported=True, cached=cached_tokens(usage))
     details = _field(usage, "completion_tokens_details")
     reported = _field(details, "reasoning_tokens") if details is not None else None
     if isinstance(reported, int) and (reported > 0 or not thinking):
@@ -140,6 +158,44 @@ def token_count(usage, thinking: str = "", content: str = "") -> TokenCount:
         count.reasoning = round(count.output * len(thinking) / max(1, len(thinking) + len(answer)))
         count.estimated = True
     return count
+
+
+def cached_tokens(usage) -> int:
+    """Input tokens the server read from its prompt cache: `prompt_tokens_details.cached_tokens`
+    (OpenAI's field, which other OpenAI-compatible servers copy) or `prompt_cache_hit_tokens`
+    (DeepSeek); 0 when the server says nothing."""
+    details = _field(usage, "prompt_tokens_details")
+    cached = _field(details, "cached_tokens") if details is not None else None
+    if not isinstance(cached, int):
+        cached = _field(usage, "prompt_cache_hit_tokens")
+    return cached if isinstance(cached, int) and cached > 0 else 0
+
+
+_PIECE = re.compile(r"\w+|[^\w\s]+")
+
+
+def fixed_share(fixed: str, material: str) -> float:
+    """The fixed part's share of a prompt's tokens. Servers report only the total, so it is
+    estimated by counting words and runs of punctuation on each side, which tokenizers split
+    alike for prose and for JSON schemas; counting characters would not, since a schema has
+    fewer characters a token than prose. On the 58 round-1 prompts dumped on 2026-12-15, with
+    five tokenizers (gpt-oss, Qwen 2.5, DeepSeek V3, Mistral Nemo, Llama 3.1), the question's
+    material came out 2.6% to 5.0% low on average (at worst 19.2% low); by characters it came out
+    9.8% to 12.5% high (at worst 23.3% high)."""
+    f, m = len(_PIECE.findall(fixed)), len(_PIECE.findall(material))
+    return f / max(1, f + m)
+
+
+def cache_hints(base_url: str, server_name: str, schema_name: str) -> dict:
+    """The cache hint for a server known to take one, else nothing (no server is sent a field it
+    may not know). OpenAI: `prompt_cache_key`, one key per schema, so calls with the same fixed
+    part go to the same cache. llama.cpp (detected on this computer): `cache_prompt`."""
+    host = (urlsplit(base_url).hostname or "").lower()
+    if host == "api.openai.com":
+        return {"prompt_cache_key": f"retriever-{schema_name}"}
+    if "llama.cpp" in server_name:
+        return {"cache_prompt": True}
+    return {}
 
 
 class RateLimited(RuntimeError):
@@ -216,8 +272,13 @@ class OpenAICompatibleLLM:
         base_url: str | None = None,
         model: str | None = None,
         api_key: str | None = None,
+        server_name: str = "",
     ):
+        """`server_name` is how the server was found (endpoint.Endpoint.source, e.g. "detected
+        llama.cpp"), for the cache hint."""
         self.settings = settings
+        self.server_name = server_name
+        self.cache_hint = settings.prompt_cache == "auto"  # turned off if the server rejects the hint
         self.model = model or settings.llm_model
         self.client = client or AsyncOpenAI(
             base_url=base_url or settings.llm_base_url,
@@ -304,6 +365,10 @@ class OpenAICompatibleLLM:
                     max_tokens *= 2
                     continue
                 message = str(exc).lower()
+                if self.cache_hint and ("prompt_cache_key" in message or "cache_prompt" in message):
+                    self.cache_hint = False
+                    logger.info("server rejected the prompt cache hint (%s); sending none", exc)
+                    continue
                 sent = (light or self.low_effort) and self.reasoning_hints
                 if sent and (any(w in message for w in _REASONING_WORDS) or self.mode != "json_schema"):
                     self._drop_reasoning_hint()
@@ -350,6 +415,12 @@ class OpenAICompatibleLLM:
                 f"{system}\n\nReply with one JSON object that matches this JSON Schema:\n{json.dumps(schema_json)}"
             )
         extra = self.reasoning_settings(light)
+        hint = cache_hints(self.server, self.server_name, schema.__name__) if self.cache_hint else {}
+        if hint:
+            extra["extra_body"] = {**extra.get("extra_body", {}), **hint}
+        # The fixed part, first in every call: the system prompt, and the schema (in the system
+        # prompt in the JSON modes, beside the messages in json_schema mode).
+        fixed = system_prompt + ("\n" + json.dumps(schema_json) if self.mode == "json_schema" else "")
 
         started = time.monotonic()
         waited = 0.0
@@ -401,11 +472,14 @@ class OpenAICompatibleLLM:
             ctx.stats.completion_tokens += count.output
             ctx.stats.reasoning_tokens += count.reasoning or 0
             ctx.stats.reasoning_estimated_calls += count.estimated
+            count.instructions = round(count.input * fixed_share(fixed, user))
+            ctx.stats.instruction_tokens += count.instructions
+            ctx.stats.cached_tokens += count.cached
             stage.prompt_tokens += count.input
             stage.completion_tokens += count.output
             stage.reasoning_tokens += count.reasoning or 0
-            share = len(system_prompt) / max(1, len(system_prompt) + len(user))
-            stage.instruction_tokens += round(count.input * share)
+            stage.instruction_tokens += count.instructions
+            stage.cached_tokens += count.cached
         seconds = time.monotonic() - started
         ctx.record("model", seconds, started=started, stage=STAGES.get(schema.__name__, schema.__name__),
                    rate_limit_wait=round(slept, 2), prompt_tokens=count.input if count.reported else None,
@@ -422,7 +496,11 @@ class OpenAICompatibleLLM:
                  "prompt_tokens": count.input if count.reported else None,
                  "completion_tokens": count.output if count.reported else None,
                  "reasoning_tokens": count.reasoning, "reasoning_estimated": count.estimated,
+                 "instruction_tokens": count.instructions if count.reported else None,
+                 "cached_tokens": count.cached if count.reported else None,
                  "reasoning_effort": (sent or {}).get("reasoning_effort"),
+                 "cache_hint": (sent or {}).get("extra_body", {}).get("prompt_cache_key")
+                 or (sent or {}).get("extra_body", {}).get("cache_prompt"),
                  "finish": finish, "system": system, "user": user, "output": output, "reasoning": thinking}
         try:
             with open(self.settings.llm_log_file, "a", encoding="utf-8") as fh:

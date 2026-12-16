@@ -92,7 +92,8 @@ class ResearchPipeline:
         if self.llm is None:
             self.endpoint = await resolve_endpoint(self.settings, http)
             ep = self.endpoint
-            self.llm = OpenAICompatibleLLM(self.settings, base_url=ep.base_url, model=ep.model, api_key=ep.api_key)
+            self.llm = OpenAICompatibleLLM(self.settings, base_url=ep.base_url, model=ep.model, api_key=ep.api_key,
+                                           server_name=ep.source)
 
     async def run(self, question: str) -> Report:
         started = time.monotonic()

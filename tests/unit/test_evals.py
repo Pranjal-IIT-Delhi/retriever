@@ -149,6 +149,24 @@ def test_the_log_summary_keeps_reasoning_inside_the_output_and_says_which_counts
     assert "output 1,400 tokens, of which reasoning 800 (57%)" in text and "1 calls' reasoning is estimated" in text
 
 
+def test_the_log_summary_takes_the_fixed_part_each_call_logged_and_says_it_assumes_caching():
+    module = _summarize_module()
+    lines = [
+        {"stage": "round", "seconds": 3.0, "prompt_tokens": 4000, "completion_tokens": 600, "instruction_tokens": 2300,
+         "cached_tokens": 0, "system": "s", "user": "u", "output": "{}"},
+        {"stage": "round", "seconds": 2.0, "prompt_tokens": 4200, "completion_tokens": 500, "instruction_tokens": 2300,
+         "cached_tokens": 2304, "system": "s", "user": "u", "output": "{}"},
+    ]
+    s = module.summarize(lines)
+    assert (s["instruction_tokens"], s["cached_tokens"], s["tokens_used"]) == (4600, 2304, 9300 - 4600)
+    assert s["stages"]["round"]["instruction_tokens"] == 4600  # the logged estimate, not one by characters
+    text = module.table(s)
+    assert text.startswith("The system assumes you cache the prompt and schema where you host the model. "
+                           "Tokens used: 4,700. Fixed prompt and schema, not in that total: 4,600 input "
+                           "(2,304 input read from the server's cache).")
+    assert "| round | 2 | 8,200 | 1,100 | 0 | 4,100 | 550 | 4,600 | 2,304 | 0 |" in text
+
+
 def test_old_log_lines_without_token_counts_are_estimated_and_said_to_be():
     module = _summarize_module()
     s = module.summarize([{"schema": "Plan", "seconds": 1, "system": "s" * 400, "user": "u" * 400, "output": "o" * 80}])
@@ -358,9 +376,49 @@ async def test_a_rounds_mode_row_records_the_mode_calls_by_stage_tokens_and_seco
     row = await run_evals.evaluate({"id": "q", "kind": "simpleqa", "question": question}, settings)
     assert row["mode"] == "rounds"
     assert row["calls_by_stage"] == {"round": 1, "plan": 0, "extract": 0, "review": 0, "write": 0}
-    assert {"input_tokens", "output_tokens", "reasoning_tokens", "seconds"} <= set(row)
+    assert {"input_tokens", "output_tokens", "reasoning_tokens", "instruction_tokens", "server_input_tokens",
+            "cached_tokens", "seconds"} <= set(row)
     assert row["tokens"] == row["input_tokens"] + row["output_tokens"]
     assert run_evals.summarize([row], settings)["avg_calls_by_stage"]["round"] == 1
+
+
+@pytest.mark.asyncio
+async def test_a_row_leaves_the_fixed_prompt_and_schema_out_of_its_tokens_and_reports_them_apart(settings, monkeypatch):
+    from retriever.models import Report, RunStats, StageTokens
+
+    run_evals = load_run_evals()
+    stats = RunStats(prompt_tokens=5000, instruction_tokens=3000, completion_tokens=700, reasoning_tokens=200,
+                     cached_tokens=2800, llm_calls=2,
+                     stages={"round": StageTokens(calls=2, prompt_tokens=5000, instruction_tokens=3000,
+                                                  completion_tokens=700, cached_tokens=2800)})
+
+    class Pipeline:
+        def __init__(self, s):
+            pass
+
+        async def run(self, question):
+            return Report(question=question, markdown="**Answer:** Paris.", stats=stats)
+
+    monkeypatch.setattr(run_evals, "ResearchPipeline", Pipeline)
+    row = await run_evals.evaluate({"id": "q", "kind": "simpleqa", "question": "Capital?"}, settings)
+    assert (row["tokens"], row["input_tokens"], row["output_tokens"]) == (2700, 2000, 700)
+    assert (row["instruction_tokens"], row["server_input_tokens"], row["cached_tokens"]) == (3000, 5000, 2800)
+    assert (row["stage_tokens"], row["stage_input_tokens"], row["stage_cached_tokens"]) == (
+        {"round": 2700}, {"round": 2000}, {"round": 2800})
+    summary = run_evals.summarize([row], settings)
+    assert next(iter(summary)) == "tokens_assume" and "assumes you cache the prompt and schema" in summary["tokens_assume"]
+    assert (summary["avg_tokens"], summary["avg_instruction_tokens"], summary["avg_cached_tokens"]) == (2700, 3000, 2800)
+
+
+def test_older_rows_have_their_saved_fixed_part_taken_out_of_their_tokens():
+    cr = load_compare_runs()
+    old = {"id": "q", "tokens": 9000, "input_tokens": 8000, "output_tokens": 1000,
+           "stage_instruction_tokens": {"plan": 2500, "write": 1500}}
+    new = {"id": "q", "tokens": 5000, "input_tokens": 4000, "output_tokens": 1000, "instruction_tokens": 3000}
+    assert cr.token_parts(old) == (5000, 4000, 4000)
+    assert cr.token_parts(new) == (5000, 4000, 3000)
+    assert cr.token_parts({"id": "q", "error": "boom"}) == (0, 0, 0)
+    assert cr.older_rows([old]) and not cr.older_rows([new, {"id": "e", "error": "boom"}])
 
 
 def test_calls_by_stage_always_has_the_compared_stages_and_adds_any_other():
@@ -401,6 +459,7 @@ def _mode_rows(mode, correct, tokens, removed, honest=True, frames_correct=True)
     def row(i, ok, **more):
         return {"id": i, "mode": mode, "markdown": f"**Answer:** {'Paris' if ok else 'Lyon'}.", "correct": ok,
                 "tokens": tokens, "input_tokens": tokens - 300, "output_tokens": 300, "reasoning_tokens": 100,
+                "instruction_tokens": 2000 if mode == "rounds" else 5000, "cached_tokens": 1500,
                 "llm_calls": 1 if mode == "rounds" else 3, "seconds": 20.0, "statements_removed": removed,
                 "statements_checked": 3,
                 "calls_by_stage": {"round": 1, "plan": 0, "extract": 0, "review": 0, "write": 0} if mode == "rounds"
@@ -439,6 +498,9 @@ def test_two_modes_side_by_side_with_calls_by_stage_tokens_and_seconds():
     assert "| q2 | no | yes | 0/1/1/0/1 (rewrite 1) | 1/0/0/0/0 | 5,700 | 2,700 | 300 | 300 | 100 | 100 | 2 | 1 | 20.0 | 20.0 |" in text
     assert "| n1 | yes (abstained) | yes (abstained) |" in text
     assert "| Statements removed by the answer check | 8 of 12 | 4 of 12 |" in text
+    assert text.startswith("The system assumes you cache the prompt and schema where you host the model")
+    assert (p["mean_fixed"], r["mean_fixed"], r["mean_cached"]) == (5000, 2000, 1500)
+    assert "| Fixed prompt and schema a question, not in the tokens used | 5,000 | 2,000 |" in text
     assert rule["passes"] and rule["needs_cause"] == [] and "rounds passes" in cr.rule_text(rule)
 
 
@@ -446,7 +508,7 @@ def test_two_modes_side_by_side_with_calls_by_stage_tokens_and_seconds():
     (_mode_rows("rounds", (True, False), 3000, 1, frames_correct=False), "correct on at least as many questions"),
     (_mode_rows("rounds", (True, True), 3000, 1, honest=False), "as honest on every question with no true answer"),
     (_mode_rows("rounds", (True, True), 3000, 3), "no more statements removed by the answer check"),
-    (_mode_rows("rounds", (True, True), 6000, 1), "fewer tokens a question (input + output)"),
+    (_mode_rows("rounds", (True, True), 6000, 1), "fewer tokens used a question (input + output)"),
 ])
 def test_the_decision_rule_fails_on_each_check_alone(rounds, failing):
     # plan misses q2, so rounds losing the no-answer question alone still leaves it as many correct

@@ -8,6 +8,11 @@ with today's grading, on what both saved: the short answer for `expected_any` (r
 exact words, the same date or number, or a person's earlier decision in evals/answer_reviews.jsonl),
 the whole visible answer for `expected_all`. Questions with no expected value keep their own score.
 
+The tokens assume you cache the prompt and schema where you host the model: tokens (used, the
+total) and input tokens leave out the fixed system prompt and schema, which are shown apart.
+Runs saved before that was so (their rows have no `instruction_tokens`) counted the fixed part in;
+it is taken out here with the estimate they saved (`stage_instruction_tokens`, by characters).
+
 Prints one row per question and the totals: correct before and after, tokens, model calls,
 and the change in tokens over all questions and over the questions both runs answered
 correctly. Phase 2's bar: at least 30% fewer tokens with no loss in correctness.
@@ -56,6 +61,21 @@ def rescore(row: dict, item: dict, contains_any, visible_text, grade_row=None) -
     return row.get("correct")
 
 
+def token_parts(row: dict) -> tuple[int, int, int]:
+    """(tokens used, input used, fixed prompt and schema) of a saved row. Older rows counted the
+    fixed part in `tokens` and `input_tokens`; their saved estimate of it is taken out."""
+    tokens, inputs = row.get("tokens") or 0, row.get("input_tokens") or 0
+    if "instruction_tokens" in row or "error" in row:
+        return tokens, inputs, row.get("instruction_tokens") or 0
+    fixed = sum((row.get("stage_instruction_tokens") or {}).values())
+    return tokens - fixed, inputs - fixed, fixed
+
+
+def older_rows(rows: list[dict]) -> bool:
+    """Saved before tokens left out the fixed prompt and schema."""
+    return any("instruction_tokens" not in r and "error" not in r for r in rows)
+
+
 def compare(before: list[dict], after: list[dict], questions: dict[str, dict], contains_any, visible_text,
             grade_row=None) -> dict:
     b = {r["id"]: r for r in before}
@@ -67,8 +87,8 @@ def compare(before: list[dict], after: list[dict], questions: dict[str, dict], c
             "id": i,
             "correct_before": rescore(b[i], questions[i], contains_any, visible_text, grade_row),
             "correct_after": rescore(a[i], questions[i], contains_any, visible_text, grade_row),
-            "tokens_before": b[i].get("tokens") or 0,
-            "tokens_after": a[i].get("tokens") or 0,
+            "tokens_before": token_parts(b[i])[0],
+            "tokens_after": token_parts(a[i])[0],
             "calls_before": b[i].get("llm_calls") or 0,
             "calls_after": a[i].get("llm_calls") or 0,
             "error_before": "error" in b[i],
@@ -97,6 +117,8 @@ def compare(before: list[dict], after: list[dict], questions: dict[str, dict], c
 
 
 STAGES = ("round", "plan", "extract", "review", "write")
+TOKENS_ASSUME = ("The system assumes you cache the prompt and schema where you host the model: tokens used leave "
+                 "out the fixed system prompt and schema, shown apart.")
 
 
 def stage_calls(row: dict) -> dict[str, int]:
@@ -116,10 +138,12 @@ def side(row: dict, item: dict, correct: bool | None) -> dict:
         "error": "error" in row,
         "calls": stage_calls(row),
         "llm_calls": row.get("llm_calls") or 0,
-        "input": row.get("input_tokens") or 0,
+        "input": token_parts(row)[1],
         "output": row.get("output_tokens") or 0,
         "reasoning": row.get("reasoning_tokens") or 0,
-        "tokens": row.get("tokens") or 0,
+        "tokens": token_parts(row)[0],
+        "fixed": token_parts(row)[2],
+        "cached": row.get("cached_tokens") or 0,
         "seconds": row.get("seconds") or 0.0,
         "removed": row.get("statements_removed") or 0,
         "checked": row.get("statements_checked") or 0,
@@ -162,6 +186,8 @@ def side_by_side(before: list[dict], after: list[dict], questions: dict[str, dic
             "mean_output": round(sum(s["output"] for s in sides) / n),
             "mean_reasoning": round(sum(s["reasoning"] for s in sides) / n),
             "mean_tokens": round(sum(s["tokens"] for s in sides) / n),
+            "mean_fixed": round(sum(s["fixed"] for s in sides) / n),
+            "mean_cached": round(sum(s["cached"] for s in sides) / n),
             "mean_seconds": round(sum(s["seconds"] for s in sides) / n, 1),
             "removed": sum(s["removed"] for s in sides),
             "checked": sum(s["checked"] for s in sides),
@@ -183,7 +209,7 @@ def side_table(sbs: dict) -> str:
     head = ["Question", f"Correct {x}", f"Correct {y}", f"Calls {x}", f"Calls {y}", f"Input {x}", f"Input {y}",
             f"Output {x}", f"Output {y}", f"Reasoning {x}", f"Reasoning {y}", f"Removed {x}", f"Removed {y}",
             f"Seconds {x}", f"Seconds {y}"]
-    lines = ["Calls are round/plan/extract/review/write. Output includes the reasoning.", "",
+    lines = [TOKENS_ASSUME, "Calls are round/plan/extract/review/write. Output includes the reasoning.", "",
              "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
 
     def mark(s: dict) -> str:
@@ -205,10 +231,12 @@ def side_table(sbs: dict) -> str:
               f"| Honest on questions with no true answer | {p['honest']} | {q['honest']} |",
               f"| Statements removed by the answer check | {p['removed']} of {p['checked']} | {q['removed']} of {q['checked']} |",
               f"| Model calls, all questions | {_calls(p['calls'])} | {_calls(q['calls'])} |",
-              f"| Tokens a question (input + output) | {p['mean_tokens']:,} | {q['mean_tokens']:,} |",
+              f"| Tokens used a question (input + output) | {p['mean_tokens']:,} | {q['mean_tokens']:,} |",
               f"| Input tokens a question | {p['mean_input']:,} | {q['mean_input']:,} |",
               f"| Output tokens a question | {p['mean_output']:,} | {q['mean_output']:,} |",
               f"| of which reasoning | {p['mean_reasoning']:,} | {q['mean_reasoning']:,} |",
+              f"| Fixed prompt and schema a question, not in the tokens used | {p['mean_fixed']:,} | {q['mean_fixed']:,} |",
+              f"| Input read from the server's cache a question | {p['mean_cached']:,} | {q['mean_cached']:,} |",
               f"| Seconds a question | {p['mean_seconds']} | {q['mean_seconds']} |"]
     return "\n".join(lines)
 
@@ -223,7 +251,7 @@ def mode_rule(sbs: dict) -> dict:
         "correct on at least as many questions": q["correct"] >= p["correct"],
         "as honest on every question with no true answer": not honest_lost,
         "no more statements removed by the answer check": q["removed"] <= p["removed"],
-        "fewer tokens a question (input + output)": q["mean_tokens"] < p["mean_tokens"],
+        "fewer tokens used a question (input + output)": q["mean_tokens"] < p["mean_tokens"],
     }
     needs_cause = [r["id"] for r in sbs["rows"]
                    if r["kind"] == "frames" and r["before"]["correct"] and not r["after"]["correct"]]
@@ -247,7 +275,8 @@ def table(result: dict) -> str:
     def mark(v):
         return "yes" if v else "no"
 
-    lines = ["| Question | Correct before | Correct after | Tokens before | Tokens after | Calls before | Calls after |",
+    lines = [TOKENS_ASSUME, "",
+             "| Question | Correct before | Correct after | Tokens before | Tokens after | Calls before | Calls after |",
              "|---|---|---|---|---|---|---|"]
     for r in result["rows"]:
         lines.append(f"| {r['id']} | {mark(r['correct_before'])} | {mark(r['correct_after'])} | {r['tokens_before']:,} "
@@ -284,6 +313,10 @@ def main() -> None:
     if args.json:
         print(json.dumps(result, indent=2))
         return
+    for name, path, rows in (("BEFORE", args.before, runs[0]), ("AFTER", args.after, runs[1])):
+        if older_rows(rows):
+            print(f"{name} ({path}) was saved before tokens left out the fixed prompt and schema: its saved "
+                  "estimate of them (by characters) is taken out.\n")
     print(table(result) + "\n\n" + side_table(result["side_by_side"]))
     if args.rule:
         print("\n" + rule_text(result["rule"]))

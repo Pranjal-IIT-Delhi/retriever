@@ -363,13 +363,19 @@ class StageTokens(BaseModel):
     reasoning_tokens: int = Field(default=0, description="The part of completion_tokens that is hidden reasoning")
     instruction_tokens: int = Field(
         default=0,
-        description="Estimated share of prompt_tokens that is the fixed system prompt (and the schema when it is "
-        "in the prompt), by character count: servers report only totals",
+        description="The part of prompt_tokens that is the fixed system prompt and schema, the same on every call "
+        "of the stage (estimated: servers report only totals; see llm.fixed_share)",
     )
+    cached_tokens: int = Field(default=0, description="The part of prompt_tokens the server read from its cache")
 
     @property
     def total(self) -> int:
         return self.prompt_tokens + self.completion_tokens
+
+    @property
+    def used(self) -> int:
+        """Tokens used, without the fixed system prompt and schema (assumed cached where you host)."""
+        return self.prompt_tokens - self.instruction_tokens + self.completion_tokens
 
 
 class RunStats(BaseModel):
@@ -383,6 +389,11 @@ class RunStats(BaseModel):
     reasoning_estimated_calls: int = Field(
         default=0, description="Calls whose reasoning tokens were estimated from the reasoning text's share of the "
         "output (the server returned the text but no count)")
+    instruction_tokens: int = Field(
+        default=0, description="The part of prompt_tokens that is the fixed system prompts and schemas, sent again "
+        "on every call and assumed cached where you host the model (estimated; see llm.fixed_share)")
+    cached_tokens: int = Field(
+        default=0, description="The part of prompt_tokens the server says it read from its prompt cache")
     searches: int = 0
     pages_fetched: int = 0
     pages_failed: int = 0
@@ -418,6 +429,17 @@ class RunStats(BaseModel):
         description="One entry per timed step (search per provider, page download, text extraction, browser, "
         "reader service, passage choice, model call): step, start (seconds after the run began), seconds, outcome",
     )
+
+    @property
+    def input_used(self) -> int:
+        """Input tokens without the fixed system prompts and schemas: the question's own material."""
+        return self.prompt_tokens - self.instruction_tokens
+
+    @property
+    def tokens_used(self) -> int:
+        """Tokens used (total): input without the fixed system prompts and schemas, plus all output.
+        The fixed part is reported apart (instruction_tokens), assumed cached where you host."""
+        return self.input_used + self.completion_tokens
 
 
 class Report(BaseModel):

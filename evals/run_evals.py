@@ -44,7 +44,12 @@ Metrics per question:
                    (tests whether the answer communicates, not just contains, the fact)
 * words          : length of the visible answer (evidence and collapsed sections excluded)
 * reading_ease   : Flesch reading ease of the visible answer (needs the `evals` extra)
-* tokens, llm_calls, seconds : what retriever itself used to answer
+* tokens, llm_calls, seconds : what retriever itself used to answer. The tokens assume you cache
+                   the prompt and schema where you host the model: `tokens` (tokens used, the
+                   total) and `input_tokens` leave out the fixed system prompt and schema, which are
+                   reported apart in instruction_tokens; server_input_tokens is all the input the
+                   server counted (input_tokens + instruction_tokens); cached_tokens is the part of
+                   it the server says it read from its cache
 * mode           : plan, rounds or framework
 * calls_by_stage : model calls per stage; round, plan, extract, review and write are always present
                    (0 when unused), any other stage the run used is added
@@ -228,18 +233,23 @@ async def evaluate(item: dict, settings) -> dict:
         "calculations": s.calculations,
         "words": len(visible.split()),
         "reading_ease": reading_ease(visible),
-        "tokens": s.prompt_tokens + s.completion_tokens,
-        "input_tokens": s.prompt_tokens,
+        "tokens": s.tokens_used,
+        "input_tokens": s.input_used,
         "output_tokens": s.completion_tokens,
+        "instruction_tokens": s.instruction_tokens,
+        "server_input_tokens": s.prompt_tokens,
+        "cached_tokens": s.cached_tokens,
         "reasoning_tokens": s.reasoning_tokens,
         "reasoning_estimated_calls": s.reasoning_estimated_calls,
         "llm_calls": s.llm_calls,
-        # per stage: tokens (prompt + completion), calls, and the estimated fixed instructions in the prompt
-        "stage_tokens": {name: st.total for name, st in s.stages.items()},
+        # per stage: tokens used (input without the fixed prompt and schema, plus output), calls, and
+        # the fixed prompt and schema apart
+        "stage_tokens": {name: st.used for name, st in s.stages.items()},
         "stage_calls": {name: st.calls for name, st in s.stages.items()},
         "calls_by_stage": calls_by_stage(s.stages),
         "stage_instruction_tokens": {name: st.instruction_tokens for name, st in s.stages.items()},
-        "stage_input_tokens": {name: st.prompt_tokens for name, st in s.stages.items()},
+        "stage_input_tokens": {name: st.prompt_tokens - st.instruction_tokens for name, st in s.stages.items()},
+        "stage_cached_tokens": {name: st.cached_tokens for name, st in s.stages.items()},
         "stage_output_tokens": {name: st.completion_tokens for name, st in s.stages.items()},
         "stage_reasoning_tokens": {name: st.reasoning_tokens for name, st in s.stages.items()},
         "mode": settings.mode,
@@ -327,8 +337,13 @@ def stage_means(rows: list[dict], key: str = "stage_tokens") -> dict[str, float]
     return {name: round(sum(r[key].get(name, 0) for r in with_stages) / len(with_stages)) for name in names}
 
 
+TOKENS_ASSUME = ("The system assumes you cache the prompt and schema where you host the model: tokens and "
+                 "input tokens leave them out; they are reported apart (instruction_tokens)")
+
+
 def summarize(rows: list[dict], settings) -> dict:
     return {
+        "tokens_assume": TOKENS_ASSUME,
         "model": settings.llm_model,
         "mode": settings.mode,
         "budget": settings.budget,
@@ -352,6 +367,8 @@ def summarize(rows: list[dict], settings) -> dict:
         "avg_input_tokens": mean([r.get("input_tokens") for r in rows]),
         "avg_output_tokens": mean([r.get("output_tokens") for r in rows]),
         "avg_reasoning_tokens": mean([r.get("reasoning_tokens") for r in rows]),
+        "avg_instruction_tokens": mean([r.get("instruction_tokens") for r in rows]),
+        "avg_cached_tokens": mean([r.get("cached_tokens") for r in rows]),
         "avg_answer_check_tokens": mean([r.get("answer_check_tokens") for r in rows]),
         "avg_answer_check_seconds": mean([r.get("answer_check_seconds") for r in rows]),
         "avg_llm_calls": mean([r.get("llm_calls") for r in rows]),
@@ -436,6 +453,7 @@ async def main() -> None:
         f"Model: {endpoint.model} ({endpoint.source}), mode: {settings.mode}, budget: {settings.budget}, "
         f"{len(todo)} to run, {len(done)} already done. Saving to {out_file}"
     )
+    console.print(TOKENS_ASSUME + ".")
 
     for item in todo:
         console.print(f"[cyan]{item['id']}[/cyan] {item['question']}")

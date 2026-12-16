@@ -163,6 +163,11 @@ class Settings(BaseSettings):
     reader_min_score: float = Field(
         default=0.0, description="Framework mode: how far a span must score above the reader's 'no answer' to count"
     )
+    prompt_cache: Literal["auto", "off"] = Field(
+        default="auto",
+        description="auto: send a cache hint to servers known to take one (OpenAI: prompt_cache_key; a detected "
+        "llama.cpp: cache_prompt), and count the cached input tokens the server reports; off: send no hint",
+    )
     llm_reasoning: Literal["auto", "default"] = Field(
         default="auto",
         description="auto: ask the server to skip hidden reasoning on mechanical steps (extraction, checks); "

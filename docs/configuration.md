@@ -33,7 +33,7 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 
 `max_rounds` applies to rounds mode only (below): the number of model calls, each a round; plan mode uses `max_subquestions` and `max_review_rounds` instead.
 
-`max_run_tokens` counts input and output tokens as the model server reports them (hidden reasoning is part of the output); research stops at 75% of it so the answer can still be written and checked (0: no limit). Budgets are limits, not decisions: the model still decides how many sub-questions (plan mode) or follow-up questions (rounds mode) a question needs, and a one-item plan or a one-round answer stays fast at any budget. "What each step costs" (under Language model) shows where the tokens go.
+`max_run_tokens` counts input and output tokens as the model server reports them (hidden reasoning is part of the output, and the fixed prompt and schema are part of the input, although tokens used leave them out); research stops at 75% of it so the answer can still be written and checked (0: no limit). Budgets are limits, not decisions: the model still decides how many sub-questions (plan mode) or follow-up questions (rounds mode) a question needs, and a one-item plan or a one-round answer stays fast at any budget. "What each step costs" (under Language model) shows where the tokens go.
 
 The budget does not change discovery (search, pages, passages), which is code and reads the same amount for every question. `RETRIEVER_DEPTH` and `--depth` (`quick`, `standard`, `thorough`), which used to set both, are gone; an old `RETRIEVER_DEPTH` line in a config file is ignored (`retriever setup` removes it).
 
@@ -61,21 +61,45 @@ A sub-question here is, in plan mode, each item of the plan; in rounds mode, the
 | `reader_model` | `onnx-community/roberta-base-squad2-ONNX` | Framework mode: the extractive reader (SQuAD 2.0, ONNX); downloads once. Empty: the model extracts instead |
 | `reader_file` | `onnx/model_fp16.onnx` | The file in that repository (248 MB) |
 | `reader_min_score` | 0 | How far a span must score above the reader's "no answer" to fill a slot |
+| `prompt_cache` | `auto` | The system assumes you cache the prompt and schema wherever you host the model. Every call sends its fixed part first (the system prompt, then the schema) and the question's material after it, so a server with prefix caching reuses the fixed part. `auto`: servers known to take a cache hint get one: OpenAI `prompt_cache_key` (one key per schema), a llama.cpp found on this computer `cache_prompt`; no other server is sent a hint, so none can reject a field it does not know (many cache a repeated prefix on their own: DeepSeek, vLLM, Ollama). A server that rejects the hint gets none after that. Either way the cached input tokens the server reports are counted (`prompt_tokens_details.cached_tokens`; DeepSeek's `prompt_cache_hit_tokens`). `off`: send no hint |
 | `llm_reasoning` | `auto` | `auto`: ask the server to skip hidden reasoning on mechanical steps (extraction, query rewriting, checks), which saves many tokens with "thinking" models. It tries `reasoning_effort: "none"` first, then `"low"` (gpt-oss accepts only low, medium or high), then nothing; each rejection happens once. gpt-oss (a model name holding "gpt-oss") reasons at "medium" by default on every call, so it is sent `reasoning_effort: "low"` on every call, light or not, until the server rejects it. `default`: never send reasoning settings |
 | `llm_log_file` | empty | Write every model call to this JSONL file: prompt, reply, reasoning text, input, output and reasoning tokens, the reasoning effort sent, seconds and why the reply ended. See "What each step costs" below |
 | `max_followups_per_round` | 3 | Rounds mode: follow-up questions one round may ask; plan mode: the reviewer may add per round |
 
 ### What each step costs
 
+**The system assumes you cache the prompt and schema wherever you host the model.** Tokens used
+(the total) therefore leave out the fixed system prompt and schema that every call sends again;
+they are reported apart, never added in. What is counted is the question's own material: the
+question, the answer so far, the passages and facts shown, and everything the model writes.
+
 Input (prompt) and output tokens are counted apart everywhere, because output tokens cost more.
 Hidden reasoning is output: it is counted inside the output tokens and also on its own.
 
-- The answer's footer says "2,500 input + 900 output tokens (600 of them reasoning)".
-- The JSON report has `prompt_tokens` (input), `completion_tokens` (output) and
-  `reasoning_tokens` in `stats`, and the same per stage in `stats.stages`.
-- The eval results have `input_tokens`, `output_tokens` and `reasoning_tokens` per question,
-  `stage_input_tokens`, `stage_output_tokens` and `stage_reasoning_tokens` per stage, and their
-  averages in the summary.
+Servers report only a call's whole input, so the fixed part's share of it is estimated: words
+and runs of punctuation are counted in the fixed text and in the question's material, which
+tokenizers split alike for prose and for JSON schemas. On the 58 round-1 prompts dumped on
+2026-12-15, with the tokenizers of gpt-oss, Qwen 2.5, DeepSeek V3, Mistral Nemo and Llama 3.1, the
+question's material came out 2.6% to 5.0% low on average (at worst 19.2% low). A server that turns
+the schema into a grammar instead of reading it (llama.cpp in `json_schema` mode) sends fewer fixed
+tokens than estimated. The budget (`max_run_tokens`) still counts every token the server counts,
+the fixed part included, as a safety limit.
+
+- The answer's footer says "tokens assume you cache the prompt and schema where you host the
+  model: 3,400 used (2,500 input + 900 output, 600 of them reasoning); fixed prompt and schema,
+  not in that total: 2,000 input (1,800 input read from the server's cache)". The part in
+  brackets shows only when the server reports cached tokens.
+- The JSON report has in `stats`: `prompt_tokens` (all the input the server counted),
+  `instruction_tokens` (the fixed prompt and schema within it), `cached_tokens` (the input the
+  server read from its cache), `completion_tokens` (output) and `reasoning_tokens`; the same per
+  stage in `stats.stages`.
+- The eval results have per question `tokens` (tokens used: input without the fixed part, plus
+  output), `input_tokens` (without the fixed part), `output_tokens`, `reasoning_tokens`, and apart
+  `instruction_tokens`, `server_input_tokens` (all input) and `cached_tokens`; the same per stage
+  (`stage_tokens`, `stage_input_tokens`, `stage_cached_tokens`, ...), and their averages in the
+  summary, whose first line states the caching assumption. `evals/compare_runs.py` compares
+  tokens used; for results saved before this (no `instruction_tokens`), it takes their saved
+  estimate of the fixed part out and says so.
 
 For one call at a time, write the model-call log and summarise it per stage:
 
@@ -88,8 +112,9 @@ uv run python evals/summarize_llm_log.py calls.jsonl
 ```
 
 The table has one row per stage (plan, extract, write, round, ...): calls, input, output, the
-reasoning within the output, input and output per call, the fixed instruction text within the
-input, replies cut off by the token limit, and seconds. `--json` prints the same as JSON. The
+reasoning within the output, input and output per call, the fixed prompt and schema within the
+input and the input read from the server's cache, replies cut off by the token limit, and
+seconds. Its first line states the caching assumption and gives the tokens used. `--json` prints the same as JSON. The
 log appends, so delete it between runs you want to compare.
 
 Where the reasoning count comes from:
