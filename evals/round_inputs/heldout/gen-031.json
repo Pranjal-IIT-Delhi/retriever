@@ -1,0 +1,140 @@
+{
+ "id": "gen-031",
+ "question": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 0,
+ "queries": [
+  "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+  "dimensions millimetres B5 sheet paper under ISO 216 standard"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "tavily",
+   "query": "dimensions millimetres B5 sheet paper under ISO 216 standard",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "dimensions millimetres B5 sheet paper under ISO 216 standard",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "dimensions millimetres B5 sheet paper under ISO 216 standard",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "dimensions millimetres B5 sheet paper under ISO 216 standard",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.032,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "ddgs",
+   "query": "dimensions millimetres B5 sheet paper under ISO 216 standard",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 0.031,
+   "error": "DNSError: DNSError('error sending request for url (https://html.duckduckgo.com/html/) > error resolving DNS > no connections available')"
+  },
+  {
+   "provider": "ddgs",
+   "query": "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 0.031,
+   "error": "DNSError: DNSError('error sending request for url (https://www.startpage.com/) > error resolving DNS > no connections available')"
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "exa": 2,
+  "wikipedia": 2,
+  "jina": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "dimensions millimetres B5 sheet paper under ISO 216 standard": [],
+  "What are the dimensions in millimetres of a B5 sheet of paper under the ISO 216 standard?": []
+ },
+ "pages": [],
+ "not_picked": [],
+ "passages": [],
+ "finding": {
+  "status": "no_pages",
+  "note": "search returned nothing"
+ },
+ "prompt": {
+  "system": "",
+  "user": ""
+ },
+ "request": {},
+ "input_tokens": 0,
+ "input_tokens_system": 0,
+ "input_tokens_user": 0,
+ "schema_tokens": 0,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search tavily (What are the dimensions in millimetres of a B5 sheet of pape): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (What are the dimensions in millimetres of a B5 sheet of pape): ConnectError [Errno 11001] getaddrinfo failed",
+  "search wikipedia (What are the dimensions in millimetres of a B5 sheet of pape): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (What are the dimensions in millimetres of a B5 sheet of pape): ConnectError [Errno 11001] getaddrinfo failed",
+  "search tavily (dimensions millimetres B5 sheet paper under ISO 216 standard): ConnectError [Errno 11001] getaddrinfo failed",
+  "search wikipedia (dimensions millimetres B5 sheet paper under ISO 216 standard): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (dimensions millimetres B5 sheet paper under ISO 216 standard): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (dimensions millimetres B5 sheet paper under ISO 216 standard): ConnectError [Errno 11001] getaddrinfo failed",
+  "search ddgs (dimensions millimetres B5 sheet paper under ISO 216 standard): DDGSException DNSError: DNSError('error sending request for url (https://html.duckduckgo.com/html/) > error resolving DNS > no connections available')",
+  "search ddgs (What are the dimensions in millimetres of a B5 sheet of pape): DDGSException DNSError: DNSError('error sending request for url (https://www.startpage.com/) > error resolving DNS > no connections available')"
+ ],
+ "seconds": 0.1
+}

@@ -1,0 +1,726 @@
+{
+ "id": "gen-106",
+ "question": "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?",
+  "Under Article 21 Paris Agreement least many Parties Convention ratify before enter force"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 0.718,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Under Article 21 Paris Agreement least many Parties Convention ratify before enter force",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.937,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 21 Paris Agreement least many Parties Convention ratify before enter force",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 1.015,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.562,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Under Article 21 Paris Agreement least many Parties Convention ratify before enter force",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.843,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Under Article 21 Paris Agreement least many Parties Convention ratify before enter force",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.968,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.671,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.75,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Under Article 21 Paris Agreement least many Parties Convention ratify before enter force": [
+   {
+    "rank": 1,
+    "url": "https://unfccc.int/files/paris_agreement/application/pdf/entry_into_force_of_pa.pdf",
+    "title": "Information Note on Entry into force of the Paris Agreement",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://unfccc.int/process/the-paris-agreement/status-of-ratification",
+    "title": "Paris Agreement - Status of Ratification | UNFCCC",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.lewik.org/term/11991/agreements-enter-into-force-article-21-paris-agreement-climatic-change/",
+    "title": "Agreement's enter into force (Article 21, Paris Agreement, Climatic Change)",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://unfccc.int/news/bringing-the-paris-agreement-into-force",
+    "title": "Bringing the Paris Agreement into Force | UNFCCC",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.iied.org/qa-steps-enforcing-paris-agreement",
+    "title": "Q&A: Steps to enforcing the Paris Agreement | International Institute for Environment and Development",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://treaties.un.org/pages/ViewDetails.aspx?chapter=27&clang=_en&mtdsg_no=XXVII-7-d&src=treaty",
+    "title": "7. d Paris Agreement",
+    "provider": "jina"
+   }
+  ],
+  "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?": [
+   {
+    "rank": 1,
+    "url": "https://unfccc.int/files/paris_agreement/application/pdf/entry_into_force_of_pa.pdf",
+    "title": "Information Note on Entry into force of the Paris Agreement",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://unfccc.int/process/the-paris-agreement/status-of-ratification",
+    "title": "Paris Agreement - Status of Ratification | UNFCCC",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://unfccc.int/files/paris_agreement/application/pdf/qa_paris_agreement_entry_into_force.pdf",
+    "title": "Q: What are the most significant aspects of the Paris Agreement?",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.lewik.org/term/11991/agreements-enter-into-force-article-21-paris-agreement-climatic-change",
+    "title": "Agreement's enter into force (Article 21, Paris Agreement, Climatic Change) | Lewik",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.iied.org/qa-steps-enforcing-paris-agreement",
+    "title": "Q&A: Steps to enforcing the Paris Agreement | International Institute for Environment and Development",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://treaties.un.org/pages/ViewDetails.aspx?chapter=27&clang=_en&mtdsg_no=XXVII-7-d&src=treaty",
+    "title": "7. d Paris Agreement",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.lewik.org/term/11991/agreements-enter-into-force-article-21-paris-agreement-climatic-change/",
+   "site": "lewik.org",
+   "title": "Agreement's enter into force (Article 21, Paris Agreement, Climatic Change)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1220
+  },
+  {
+   "rank": 2,
+   "url": "https://unfccc.int/process/the-paris-agreement/status-of-ratification",
+   "site": "unfccc.int",
+   "title": "Paris Agreement - Status of Ratification | UNFCCC",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 1549
+  },
+  {
+   "rank": 3,
+   "url": "https://treaties.un.org/pages/ViewDetails.aspx?chapter=27&clang=_en&mtdsg_no=XXVII-7-d&src=treaty",
+   "site": "treaties.un.org",
+   "title": "7. d Paris Agreement",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 23729
+  },
+  {
+   "rank": 4,
+   "url": "https://www.iied.org/qa-steps-enforcing-paris-agreement",
+   "site": "iied.org",
+   "title": "Q&A: Steps to enforcing the Paris Agreement | International Institute for Environment and Development",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15293
+  },
+  {
+   "rank": 5,
+   "url": "https://unfccc.int/files/paris_agreement/application/pdf/entry_into_force_of_pa.pdf",
+   "site": "unfccc.int",
+   "title": "Information Note on Entry into force of the Paris Agreement",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 19999
+  },
+  {
+   "rank": 6,
+   "url": "https://unfccc.int/files/paris_agreement/application/pdf/qa_paris_agreement_entry_into_force.pdf",
+   "site": "unfccc.int",
+   "title": "Q: What are the most significant aspects of the Paris Agreement?",
+   "verdict": "failed",
+   "note": "OSError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://unfccc.int/news/bringing-the-paris-agreement-into-force",
+   "site": "unfccc.int",
+   "title": "Bringing the Paris Agreement into Force | UNFCCC",
+   "verdict": "short",
+   "note": "too short (0 characters)",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [
+  {
+   "rank": 4,
+   "url": "https://www.lewik.org/term/11991/agreements-enter-into-force-article-21-paris-agreement-climatic-change",
+   "title": "Agreement's enter into force (Article 21, Paris Agreement, Climatic Change) | Lewik",
+   "provider": "tavily",
+   "query": "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?",
+   "verdict": "not picked"
+  }
+ ],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://unfccc.int/files/paris_agreement/application/pdf/entry_into_force_of_pa.pdf",
+   "title": "Information Note on Entry into force of the Paris Agreement",
+   "start": 1913,
+   "context": "",
+   "words": 146,
+   "text": "3. The Paris Agreement enters into force, and becomes legally binding for those Parties to the Convention that have ratified it, on the thirtieth day after the two conditions specified in Article 21, paragraph 1, have been fulfilled: 1\n\na. At least 55 Parties to the Convention have deposited their instruments of ratification, \nacceptance, approval or accession with the Depositary; and \nb. These Parties account in total for at least 55 per cent of the total global greenhouse \ngas emissions. \n\n4. The first condition requires at least 55 Parties to the Convention to deposit their instruments of ratification with the Depositary. Two steps are required for a Party to the Convention to express its consent to be bound by the Agreement: first, completion at the national level of the requisite constitutional and/or legislative procedures for the approval of its ratification (in the case of a regional"
+  },
+  {
+   "id": "P2",
+   "url": "https://unfccc.int/files/paris_agreement/application/pdf/entry_into_force_of_pa.pdf",
+   "title": "Information Note on Entry into force of the Paris Agreement",
+   "start": 1026,
+   "context": "",
+   "words": 135,
+   "text": "2. It is now established practice for international agreements to specify the procedures, conditions and timing relating to their entry into force. Thus, Article 21, paragraph 1, of the Paris Agreement states that: “This Agreement shall enter into force on the thirtieth day after the date on which at least 55 Parties to the Convention accounting in total for at least an estimated 55 per cent of the total global greenhouse gas emissions have deposited their instruments of ratification, acceptance, approval or accession.” Accordingly, only a Party to the United Nations Framework Convention on Climate Change (hereinafter referred to as “the Convention”) may deposit an instrument of ratification, acceptance, approval or accession to the Paris Agreement with the Depositary, the Secretary-General of the United Nations, thereby expressing its consent to be bound by the Agreement."
+  },
+  {
+   "id": "P3",
+   "url": "https://unfccc.int/files/paris_agreement/application/pdf/entry_into_force_of_pa.pdf",
+   "title": "Information Note on Entry into force of the Paris Agreement",
+   "start": 5837,
+   "context": "",
+   "words": 172,
+   "text": "10. While it is not possible to predict when the two conditions for the entry into force of the Paris Agreement will be met, it is conceivable that the Agreement may enter into force before 2020. In the event that at least 55 Parties to the Convention that account in total for at least 55 per cent of total global greenhouse gas emissions have deposited their instruments of ratification at the latest by 6 October 2017, the Agreement would enter into force on 5 November 2017. If, on the other hand, such instruments are deposited at the latest by 5 October 2018, the Agreement would enter into force on 4 November 2018.\n\n11. The early entry into force of the Paris Agreement would have a catalytic effect, spurring strong and decisive action by Parties and stakeholders. The early entry into force of the Agreement would also serve as a strong incentive for all Parties to the Convention to ratify the Agreement as soon as possible to ensure universal participation in its implementation."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.iied.org/qa-steps-enforcing-paris-agreement",
+   "title": "Q&A: Steps to enforcing the Paris Agreement",
+   "start": 3144,
+   "context": "",
+   "words": 143,
+   "text": "AA: According to Article 21 of the agreement, it will enter into force and be implemented 30 days after at least 55 parties accounting for at least 55 per cent of total greenhouse gas emissions ratify (or accept, approve, or accede to) the agreement. This is called the 'two trigger' approach of entry into force.\nWhat happens when the two triggers are met?\nAA: Thirty days after the two triggers are met, the agreement will enter into force. Once it does so, it will be legally binding on the countries that have signed and ratified it.\nWhat is the current status of ratification?\nAA: As of 21 September 2016, the agreement had 180 signatories. Of these countries, 60 have ratified it, accounting for 47.07 per cent of total global greenhouse gas emissions. The UNFCCC Paris Agreement ratification page has the most up-to-date information."
+  },
+  {
+   "id": "P5",
+   "url": "https://unfccc.int/process/the-paris-agreement/status-of-ratification",
+   "title": "Paris Agreement - Status of Ratification | UNFCCC",
+   "start": 0,
+   "context": "",
+   "words": 231,
+   "text": "Paris Agreement - Status of Ratification | UNFCCC\n\nArabic\n\nChinese\n\nFirst nationally determined contribution\n\nBy decision 1/CP.21, paragraph 22, the Conference of the Parties (COP) invited Parties to communicate their first nationally determined contribution (NDC) no later than when the Party submits its respective instrument of ratification, acceptance, approval or accession. If a Party has communicated an intended nationally determined contribution (INDC) prior to joining the Agreement, that Party shall be considered to have satisfied this provision unless that Party decides otherwise. Further information can be found here. \n\n194 Parties out of 198 Parties to the Convention are Parties to the Paris Agreement.\n\nOn 5 October 2016, the threshold for the entry into force of the Paris Agreement was achieved.\n\nThe Paris Agreement entered into force on 4 November 2016, thirty days after the date on which at least 55 Parties to the Convention accounting in total for at least an estimated 55 % of the total global greenhouse gas emissions have deposited their instruments of ratification, acceptance, approval or accession with the Depositary.\n\nAuthoritative information on the status of the Paris Agreement, including information on signatories to the Agreement, ratification and entry into force, is provided by the Depositary, through the United Nations Treaty Collection website, which can be accessed here, and the Depositary Notifications which are available here.\n\nFurther information related to the Paris Agreement can be found here."
+  },
+  {
+   "id": "P6",
+   "url": "https://treaties.un.org/pages/ViewDetails.aspx?chapter=27&clang=_en&mtdsg_no=XXVII-7-d&src=treaty",
+   "title": "United Nations Treaty Collection",
+   "start": 1206,
+   "context": "",
+   "words": 58,
+   "text": "4 November 2016, in accordance with article 21(1) : \"The Agreement enters into force on the thirtieth day after the date on which at least 55 Parties to the Convention accounting in total for at least an estimated 55 per cent of the total global greenhouse gas emissions have deposited their instruments of ratification, acceptance, approval or accession\".."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.iied.org/qa-steps-enforcing-paris-agreement",
+   "title": "Q&A: Steps to enforcing the Paris Agreement",
+   "start": 6747,
+   "context": "",
+   "words": 173,
+   "text": "What happens after the Paris Agreement enters into force?\nAA: Thirty days after the two triggers are met, the provisions of the agreement become operational and implementation would begin.\nThe governing body of the agreement, called the Conference of the Parties serving as the Meeting of the Parties to the Paris Agreement (CMA), would legally come into being. It would then convene its first session (CMA1) in conjunction with the first session of the Conference of the Parties (COP) that takes place after the agreement enters into force. For example, if the agreement enters into force on 6 November, the CMA would convene its first session as early as November this year, coinciding with COP22 in Marrakesh.\nAccording to the provisions of the agreement, CMA1 will adopt various MPGs on a number of crucial areas such as a five-yearly global stocktake, facilitating implementation and compliance, and the next round of nationally determined contributions (NDCs) among others. These MPGs are widely considered the 'rule book' for the agreement, providing detail to the basic structure."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.iied.org/qa-steps-enforcing-paris-agreement",
+   "title": "Q&A: Steps to enforcing the Paris Agreement",
+   "start": 2357,
+   "context": "",
+   "words": 120,
+   "text": "It is possible for countries to become parties to the Paris Agreement after it has come into force. The process of gaining domestic approval and depositing a formal instrument with the UN depository is essentially the same but is instead called 'accession'. In any case, ratification, approval, acceptance or accession have the same legal implications.\n\nThe Paris Agreement invited parties to submit their nationally determined contributions (NDCs) by the time they join the agreement. The Ad Hoc Working Group on the Paris Agreement (APA) was established to prepare for the entry into force – this includes much preparatory work on modalities, procedures and guidelines (MPGs) to operationalise the agreement's provisions.\nWhat are the provisions for bringing the agreement into force?"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nUnder Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Information Note on Entry into force of the Paris Agreement)\n3. The Paris Agreement enters into force, and becomes legally binding for those Parties to the Convention that have ratified it, on the thirtieth day after the two conditions specified in Article 21, paragraph 1, have been fulfilled: 1\n\na. At least 55 Parties to the Convention have deposited their instruments of ratification, \nacceptance, approval or accession with the Depositary; and \nb. These Parties account in total for at least 55 per cent of the total global greenhouse \ngas emissions. \n\n4. The first condition requires at least 55 Parties to the Convention to deposit their instruments of ratification with the Depositary. Two steps are required for a Party to the Convention to express its consent to be bound by the Agreement: first, completion at the national level of the requisite constitutional and/or legislative procedures for the approval of its ratification (in the case of a regional\n\n[P2] (from Information Note on Entry into force of the Paris Agreement)\n2. It is now established practice for international agreements to specify the procedures, conditions and timing relating to their entry into force. Thus, Article 21, paragraph 1, of the Paris Agreement states that: “This Agreement shall enter into force on the thirtieth day after the date on which at least 55 Parties to the Convention accounting in total for at least an estimated 55 per cent of the total global greenhouse gas emissions have deposited their instruments of ratification, acceptance, approval or accession.” Accordingly, only a Party to the United Nations Framework Convention on Climate Change (hereinafter referred to as “the Convention”) may deposit an instrument of ratification, acceptance, approval or accession to the Paris Agreement with the Depositary, the Secretary-General of the United Nations, thereby expressing its consent to be bound by the Agreement.\n\n[P3] (from Information Note on Entry into force of the Paris Agreement)\n10. While it is not possible to predict when the two conditions for the entry into force of the Paris Agreement will be met, it is conceivable that the Agreement may enter into force before 2020. In the event that at least 55 Parties to the Convention that account in total for at least 55 per cent of total global greenhouse gas emissions have deposited their instruments of ratification at the latest by 6 October 2017, the Agreement would enter into force on 5 November 2017. If, on the other hand, such instruments are deposited at the latest by 5 October 2018, the Agreement would enter into force on 4 November 2018.\n\n11. The early entry into force of the Paris Agreement would have a catalytic effect, spurring strong and decisive action by Parties and stakeholders. The early entry into force of the Agreement would also serve as a strong incentive for all Parties to the Convention to ratify the Agreement as soon as possible to ensure universal participation in its implementation.\n\n[P4] (from Q&A: Steps to enforcing the Paris Agreement)\nAA: According to Article 21 of the agreement, it will enter into force and be implemented 30 days after at least 55 parties accounting for at least 55 per cent of total greenhouse gas emissions ratify (or accept, approve, or accede to) the agreement. This is called the 'two trigger' approach of entry into force.\nWhat happens when the two triggers are met?\nAA: Thirty days after the two triggers are met, the agreement will enter into force. Once it does so, it will be legally binding on the countries that have signed and ratified it.\nWhat is the current status of ratification?\nAA: As of 21 September 2016, the agreement had 180 signatories. Of these countries, 60 have ratified it, accounting for 47.07 per cent of total global greenhouse gas emissions. The UNFCCC Paris Agreement ratification page has the most up-to-date information.\n\n[P5] (from Paris Agreement - Status of Ratification | UNFCCC)\nParis Agreement - Status of Ratification | UNFCCC\n\nArabic\n\nChinese\n\nFirst nationally determined contribution\n\nBy decision 1/CP.21, paragraph 22, the Conference of the Parties (COP) invited Parties to communicate their first nationally determined contribution (NDC) no later than when the Party submits its respective instrument of ratification, acceptance, approval or accession. If a Party has communicated an intended nationally determined contribution (INDC) prior to joining the Agreement, that Party shall be considered to have satisfied this provision unless that Party decides otherwise. Further information can be found here. \n\n194 Parties out of 198 Parties to the Convention are Parties to the Paris Agreement.\n\nOn 5 October 2016, the threshold for the entry into force of the Paris Agreement was achieved.\n\nThe Paris Agreement entered into force on 4 November 2016, thirty days after the date on which at least 55 Parties to the Convention accounting in total for at least an estimated 55 % of the total global greenhouse gas emissions have deposited their instruments of ratification, acceptance, approval or accession with the Depositary.\n\nAuthoritative information on the status of the Paris Agreement, including information on signatories to the Agreement, ratification and entry into force, is provided by the Depositary, through the United Nations Treaty Collection website, which can be accessed here, and the Depositary Notifications which are available here.\n\nFurther information related to the Paris Agreement can be found here.\n\n[P6] (from United Nations Treaty Collection)\n4 November 2016, in accordance with article 21(1) : \"The Agreement enters into force on the thirtieth day after the date on which at least 55 Parties to the Convention accounting in total for at least an estimated 55 per cent of the total global greenhouse gas emissions have deposited their instruments of ratification, acceptance, approval or accession\"..\n\n[P7] (from Q&A: Steps to enforcing the Paris Agreement)\nWhat happens after the Paris Agreement enters into force?\nAA: Thirty days after the two triggers are met, the provisions of the agreement become operational and implementation would begin.\nThe governing body of the agreement, called the Conference of the Parties serving as the Meeting of the Parties to the Paris Agreement (CMA), would legally come into being. It would then convene its first session (CMA1) in conjunction with the first session of the Conference of the Parties (COP) that takes place after the agreement enters into force. For example, if the agreement enters into force on 6 November, the CMA would convene its first session as early as November this year, coinciding with COP22 in Marrakesh.\nAccording to the provisions of the agreement, CMA1 will adopt various MPGs on a number of crucial areas such as a five-yearly global stocktake, facilitating implementation and compliance, and the next round of nationally determined contributions (NDCs) among others. These MPGs are widely considered the 'rule book' for the agreement, providing detail to the basic structure.\n\n[P8] (from Q&A: Steps to enforcing the Paris Agreement)\nIt is possible for countries to become parties to the Paris Agreement after it has come into force. The process of gaining domestic approval and depositing a formal instrument with the UN depository is essentially the same but is instead called 'accession'. In any case, ratification, approval, acceptance or accession have the same legal implications.\n\nThe Paris Agreement invited parties to submit their nationally determined contributions (NDCs) by the time they join the agreement. The Ad Hoc Working Group on the Paris Agreement (APA) was established to prepare for the entry into force – this includes much preparatory work on modalities, procedures and guidelines (MPGs) to operationalise the agreement's provisions.\nWhat are the provisions for bringing the agreement into force?\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2202,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1650,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.3
+}

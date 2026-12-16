@@ -1,0 +1,140 @@
+{
+ "id": "gen-033",
+ "question": "What is the International Morse code for the letter Q?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 0,
+ "queries": [
+  "What is the International Morse code for the letter Q?",
+  "International Morse code letter Q"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What is the International Morse code for the letter Q?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "tavily",
+   "query": "What is the International Morse code for the letter Q?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "International Morse code letter Q",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "tavily",
+   "query": "International Morse code letter Q",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "What is the International Morse code for the letter Q?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "What is the International Morse code for the letter Q?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "International Morse code letter Q",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "International Morse code letter Q",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "ddgs",
+   "query": "What is the International Morse code for the letter Q?",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 0.031,
+   "error": "DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=What+is+the+International+Morse+code+for+the+letter+Q%3F) > error resolving DNS > no connections available')"
+  },
+  {
+   "provider": "ddgs",
+   "query": "International Morse code letter Q",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 0.031,
+   "error": "DNSError: DNSError('error sending request for url (https://www.startpage.com/) > error resolving DNS > no connections available')"
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "What is the International Morse code for the letter Q?": [],
+  "International Morse code letter Q": []
+ },
+ "pages": [],
+ "not_picked": [],
+ "passages": [],
+ "finding": {
+  "status": "no_pages",
+  "note": "search returned nothing"
+ },
+ "prompt": {
+  "system": "",
+  "user": ""
+ },
+ "request": {},
+ "input_tokens": 0,
+ "input_tokens_system": 0,
+ "input_tokens_user": 0,
+ "schema_tokens": 0,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search wikipedia (What is the International Morse code for the letter Q?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search tavily (What is the International Morse code for the letter Q?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (International Morse code letter Q): ConnectError [Errno 11001] getaddrinfo failed",
+  "search tavily (International Morse code letter Q): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (What is the International Morse code for the letter Q?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (What is the International Morse code for the letter Q?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (International Morse code letter Q): ConnectError [Errno 11001] getaddrinfo failed",
+  "search wikipedia (International Morse code letter Q): ConnectError [Errno 11001] getaddrinfo failed",
+  "search ddgs (What is the International Morse code for the letter Q?): DDGSException DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=What+is+the+International+Morse+code+for+the+letter+Q%3F) > error resolving DNS > no connections available')",
+  "search ddgs (International Morse code letter Q): DDGSException DNSError: DNSError('error sending request for url (https://www.startpage.com/) > error resolving DNS > no connections available')"
+ ],
+ "seconds": 0.1
+}

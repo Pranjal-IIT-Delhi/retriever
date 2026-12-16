@@ -1,0 +1,737 @@
+{
+ "id": "gen-040",
+ "question": "Why is the Dead Sea so much saltier than the ocean?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why is the Dead Sea so much saltier than the ocean?",
+  "Dead Sea so much saltier ocean"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Why is the Dead Sea so much saltier than the ocean?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.032,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Dead Sea so much saltier ocean",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 1.328,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Why is the Dead Sea so much saltier than the ocean?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.391,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Dead Sea so much saltier ocean",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.407,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Dead Sea so much saltier ocean",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.766,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why is the Dead Sea so much saltier than the ocean?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.141,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why is the Dead Sea so much saltier than the ocean?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.407,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Dead Sea so much saltier ocean",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.266,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Why is the Dead Sea so much saltier than the ocean?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+    "title": "Dead Sea",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.iflscience.com/why-is-the-dead-sea-so-salty-73680",
+    "title": "Why Is The Dead Sea So Salty? | IFLScience",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.livescience.com/56047-why-is-dead-sea-so-salty.html",
+    "title": "Why Is the Dead Sea So Salty? | Live Science",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://sciquest.org/why-is-the-dead-sea-so-salty",
+    "title": "Why Is The Dead Sea So Salty? - SciQuest",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.noaa.gov/jetstream/dead-max",
+    "title": "JetStream Max: \"A Funny Bath\" - The Dead Sea | National Oceanic and Atmospheric Administration",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.reddit.com/r/explainlikeimfive/comments/w05vn8/eli5_why_is_the_dead_sea_so_much_saltier_than_the/",
+    "title": "ELI5: Why is the dead sea so much saltier than the ocean?",
+    "provider": "jina"
+   }
+  ],
+  "Dead Sea so much saltier ocean": [
+   {
+    "rank": 1,
+    "url": "https://www.noaa.gov/jetstream/ocean/ll-taste",
+    "title": "Learning Lesson: A Funny Taste | National Oceanic and Atmospheric ...",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.iflscience.com/why-is-the-dead-sea-so-salty-73680",
+    "title": "Why Is The Dead Sea So Salty? | IFLScience",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.livescience.com/56047-why-is-dead-sea-so-salty.html",
+    "title": "Why Is the Dead Sea So Salty? | Live Science",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://deadsea-cosmetic.com/blog/salt-levels-in-the-dead-sea-a-deep-dive-into-its-unique-composition",
+    "title": "How Salty Is the Dead Sea? Salinity and Composition",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.reddit.com/r/explainlikeimfive/comments/w05vn8/eli5_why_is_the_dead_sea_so_much_saltier_than_the/",
+    "title": "ELI5: Why is the dead sea so much saltier than the ocean?",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://science.nasa.gov/earth/earth-observatory/getting-saltier-145373/",
+    "title": "Getting Saltier - NASA Science",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.reddit.com/r/explainlikeimfive/comments/w05vn8/eli5_why_is_the_dead_sea_so_much_saltier_than_the/",
+   "site": "reddit.com",
+   "title": "ELI5: Why is the dead sea so much saltier than the ocean?",
+   "verdict": "not needed",
+   "note": "trying the Jina Reader",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.iflscience.com/why-is-the-dead-sea-so-salty-73680",
+   "site": "iflscience.com",
+   "title": "Why Is The Dead Sea So Salty? | IFLScience",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 4687
+  },
+  {
+   "rank": 3,
+   "url": "https://sciquest.org/why-is-the-dead-sea-so-salty",
+   "site": "sciquest.org",
+   "title": "Why Is The Dead Sea So Salty? - SciQuest",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 8483
+  },
+  {
+   "rank": 4,
+   "url": "https://deadsea-cosmetic.com/blog/salt-levels-in-the-dead-sea-a-deep-dive-into-its-unique-composition",
+   "site": "deadsea-cosmetic.com",
+   "title": "How Salty Is the Dead Sea? Salinity and Composition",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8372
+  },
+  {
+   "rank": 5,
+   "url": "https://www.livescience.com/56047-why-is-dead-sea-so-salty.html",
+   "site": "livescience.com",
+   "title": "Why Is the Dead Sea So Salty? | Live Science",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5390
+  },
+  {
+   "rank": 6,
+   "url": "https://science.nasa.gov/earth/earth-observatory/getting-saltier-145373/",
+   "site": "science.nasa.gov",
+   "title": "Getting Saltier - NASA Science",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4158
+  },
+  {
+   "rank": 7,
+   "url": "https://www.noaa.gov/jetstream/ocean/ll-taste",
+   "site": "noaa.gov",
+   "title": "Learning Lesson: A Funny Taste | National Oceanic and Atmospheric ...",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3884
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+   "site": "en.wikipedia.org",
+   "title": "Dead Sea",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 61835
+  },
+  {
+   "rank": 9,
+   "url": "https://www.noaa.gov/jetstream/dead-max",
+   "site": "noaa.gov",
+   "title": "JetStream Max: \"A Funny Bath\" - The Dead Sea | National Oceanic and Atmospheric Administration",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4053
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.iflscience.com/why-is-the-dead-sea-so-salty-73680",
+   "title": "Why Is The Dead Sea So Salty? | IFLScience",
+   "start": 800,
+   "context": "",
+   "words": 159,
+   "text": "Editor & Writer\n\nMaddy has a degree in biochemistry from the University of York and specializes in reporting on health, medicine, and genetics.\n\nThe Dead Sea is the second saltiest lake on Earth, but it still boasts some life. Image credit: AlevtinaGorskaya / Shutterstock.com\n\nThe Dead Sea is one of the planet’s saltiest bodies of water. Technically a land-locked lake, rather than a sea, it’s nestled between Jordan, Israel, and Palestine, and as its total lack of fish, bird, or plant life is a testament to, it really is quite dead.\n\n## Why is the Dead Sea so salty?\n\nThe Dead Sea is so salty because it’s fed by the Jordan River but has no outlet, meaning water can only exit by evaporating and leaving its minerals – and salts – behind. This means the Dead Sea has become increasingly briny over time as the salts accumulated, and it’s now estimated to be 9.7 times saltier than the ocean."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.livescience.com/56047-why-is-dead-sea-so-salty.html",
+   "title": "Why Is the Dead Sea So Salty?",
+   "start": 860,
+   "context": "",
+   "words": 152,
+   "text": "But what is it that makes the Dead Sea so excessively salty — nearly 10 times saltier than normal seawater?\nSalt of the Earth\nFamed author Mark Twain visited the Dead Sea in 1867, describing the unusual experience in his travel book, \"The Innocents Abroad, or The New Pilgrims' Progress\" (American Publishing Company, 1869) as \"a funny bath\" that left him with \"a splendid brand-new smell.\"\n\"Some of us bathed for more than an hour, and then came out coated with salt till we shone like icicles,\" Twain wrote.\nMost ocean water is typically about 3.5 percent dissolved salts, according to the National Oceanographic and Atmospheric Administration (NOAA). This salt originates in rocks on land; acids in rainwater dissolve the rocks and create ions — charged atomic particles — that runoff carries into the ocean. The most common of these ions are sodium and chloride, which accumulate in the ocean as salt."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.livescience.com/56047-why-is-dead-sea-so-salty.html",
+   "title": "Why Is the Dead Sea So Salty?",
+   "start": 0,
+   "context": "",
+   "words": 150,
+   "text": "Why Is the Dead Sea So Salty?\n \n \nBordered by Jordan to the east and by Israel and Palestine to the west, the Dead Sea is a landlocked lake rather than a true sea, and is recognized as one of the saltiest bodies of water on Earth.\nIts name is well earned — no fish, birds or plants can survive in its high-saline environment. Along the shores, salt buildup collects in rocky ridges, peaks and towers, and visitors find that the Dead Sea's extra-salty water is so buoyant that they can practically sit on its surface.\nRecently, an artist used the Dead Sea to transform an ordinary dress into a brittle, glittering, salty sculpture. After spending two months immersed in the \"sea,\" the dress emerged thickly coated in brilliant white crystals, a gleaming testament to the quantity of salt in the water. [Crystal Bride Gown Transformed by Dead Sea Salt (Photos)]"
+  },
+  {
+   "id": "P4",
+   "url": "https://deadsea-cosmetic.com/blog/salt-levels-in-the-dead-sea-a-deep-dive-into-its-unique-composition",
+   "title": "How Salty Is the Dead Sea? Salinity and Composition",
+   "start": 0,
+   "context": "",
+   "words": 135,
+   "text": "The Dead Sea holds about 340 to 350 grams of dissolved salts in every liter of water. One study measured 347 g/L (Ionescu et al., 2012). Ordinary seawater holds about 35 grams of salt per kilogram (USGS), so the Dead Sea is roughly ten times saltier than the ocean. That is where the familiar figure of “34% salinity” comes from.\nIt is so salty for one main reason: water flows in, but the only way out is evaporation. Over thousands of years, evaporation in one of the hottest and driest basins on Earth has concentrated the salts the rivers and springs brought in. Below, we look at what “34%” really means, what the salt is made of, why it is so different from sea salt, and how the falling water level is changing the lake."
+  },
+  {
+   "id": "P5",
+   "url": "https://deadsea-cosmetic.com/blog/salt-levels-in-the-dead-sea-a-deep-dive-into-its-unique-composition",
+   "title": "How Salty Is the Dead Sea? Salinity and Composition",
+   "start": 1505,
+   "context": "Why is the Dead Sea so salty?",
+   "words": 158,
+   "text": "- Evaporation is intense. The surface is more than 440 meters below sea level, in a hot desert with very little rain. Water evaporates and the salts stay behind.\n- The basin sits on ancient salt. The rift contains thick layers of salt left by earlier, larger lakes, and salty springs feed the lake from below.\n- Inflow has collapsed. Most of the water that once reached the Dead Sea from the Jordan is now used upstream for drinking and farming, and the mineral industry pumps brine into evaporation ponds. Israel’s State Comptroller names both as causes of the falling level (State Comptroller, June 2026).\nIs the Dead Sea the saltiest water on Earth?\nNo. It is one of the saltiest large lakes, but a few smaller hypersaline lakes are saltier, including Lake Assal in Djibouti and Don Juan Pond in Antarctica. The Dead Sea is unusual less for how much salt it holds than for which salts."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.iflscience.com/why-is-the-dead-sea-so-salty-73680",
+   "title": "Why Is The Dead Sea So Salty? | IFLScience",
+   "start": 1698,
+   "context": "",
+   "words": 164,
+   "text": "The saltiness has been intensified by human activity as less water reaches the Dead Sea from the Jordan River due to things like damns and diversion for agriculture. As we’ve either redirected or prevented the flow of water, less fresh stuff is reaching the Dead Sea, meaning there’s less available to dilute the salty lake. Add to that the region’s heat and mineral-rich springs sprouting along the Dead Sea’s shores due to tectonic activity, and you have yourself one salty body of water.\n\nThe Dead Sea is so salty you can float with ease.\n\nImage credit: Ido Meirovich / Shutterstock.com\n\n## How salty is the Dead Sea?\n\nThe Dead Sea is the second saltiest lake on the planet, topped in brininess by Gaet'ale Pond, located in Danakil Depression, Ethiopia. That pond is a staggering 43.3 percent salt compared to the Dead Sea’s 34 percent, but given the ocean is on average 3.5 percent, you get an idea how of incredibly salty that still is."
+  },
+  {
+   "id": "P7",
+   "url": "https://sciquest.org/why-is-the-dead-sea-so-salty",
+   "title": "Why Is The Dead Sea So Salty? - SciQuest",
+   "start": 0,
+   "context": "",
+   "words": 174,
+   "text": "The Dead Sea is a landlocked salt lake bordered by Jordan to the east and Israel and Palestine to the west. It is a remarkable body of water known for its extraordinary salinity. It’s one of the world’s saltiest bodies of water. The Dead Sea is super salty because it doesn’t have a way for the [water to escape](https://sciquest.org/will-hot-water-freeze-faster-than-cold-water/), so the minerals and salts it gets from rivers and underground springs just keep piling up. Hence, it’s in a hot, dry area, so much water evaporates, leaving even more salt behind. That’s why it’s one of the saltiest places on Earth.\n\n## Why is the Dead Sea so salty?\n\n![Dead Sea salty](https://i0.wp.com/sciquest.org/wp-content/uploads/2024/11/Dead-Sea-salty.jpg?resize=1280%2C720&ssl=1)\n\nThe Dead Sea’s high salt content is primarily due to its [endorheic nature,](https://geosciences.univ-rennes.fr/en/what-endorheic-basin-and-why-are-they-so-important#:~:text=An%20endorheic%20basin%20is%20defined,20%25%20of%20the%20continental%20surfaces.) meaning it has no outlet streams. Water flows into the Dead Sea from rivers and streams, particularly the [Jordan River,](https://holyjordan.myjordanjourney.com/blog/the-importance-of-the-jordan-river) but can only exit by evaporation. As the water evaporates, it leaves behind salts and minerals. This has happened for thousands of years, making the Dead Sea very salty."
+  },
+  {
+   "id": "P8",
+   "url": "https://science.nasa.gov/earth/earth-observatory/getting-saltier-145373/",
+   "title": "Getting Saltier - NASA Science",
+   "start": 0,
+   "context": "",
+   "words": 175,
+   "text": "To say the Dead Sea is merely a salt lake is like calling the Great Wall of China a pile of bricks—it does not quite capture how unique it is.\nThe Dead Sea is the second-saltiest lake in the world. Its surface and shores stand at the lowest elevation (around 435 meters or 1,430 feet) of any land mass not under water or ice. With a salt concentration above 30 percent, the lake water is nearly ten times saltier than the oceans. Feeling like olive oil mixed with sand, the water is so dense that humans float without effort. The salinity makes it difficult for any plant or animal to survive—hence its name.\nThe top image shows the Dead Sea and the Jordan Rift Valley on July 21 2019, as observed by the Operational Land Imager on the Landsat 8 satellite. The green rectangles on the south end of the lake are salt evaporation ponds, which are used to extract sodium chloride and potassium salts for the manufacturing of polyvinyl chloride (PVC) and other chemicals."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy is the Dead Sea so much saltier than the ocean?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Why Is The Dead Sea So Salty? | IFLScience)\nEditor & Writer\n\nMaddy has a degree in biochemistry from the University of York and specializes in reporting on health, medicine, and genetics.\n\nThe Dead Sea is the second saltiest lake on Earth, but it still boasts some life. Image credit: AlevtinaGorskaya / Shutterstock.com\n\nThe Dead Sea is one of the planet’s saltiest bodies of water. Technically a land-locked lake, rather than a sea, it’s nestled between Jordan, Israel, and Palestine, and as its total lack of fish, bird, or plant life is a testament to, it really is quite dead.\n\n## Why is the Dead Sea so salty?\n\nThe Dead Sea is so salty because it’s fed by the Jordan River but has no outlet, meaning water can only exit by evaporating and leaving its minerals – and salts – behind. This means the Dead Sea has become increasingly briny over time as the salts accumulated, and it’s now estimated to be 9.7 times saltier than the ocean.\n\n[P2] (from Why Is the Dead Sea So Salty?)\nBut what is it that makes the Dead Sea so excessively salty — nearly 10 times saltier than normal seawater?\nSalt of the Earth\nFamed author Mark Twain visited the Dead Sea in 1867, describing the unusual experience in his travel book, \"The Innocents Abroad, or The New Pilgrims' Progress\" (American Publishing Company, 1869) as \"a funny bath\" that left him with \"a splendid brand-new smell.\"\n\"Some of us bathed for more than an hour, and then came out coated with salt till we shone like icicles,\" Twain wrote.\nMost ocean water is typically about 3.5 percent dissolved salts, according to the National Oceanographic and Atmospheric Administration (NOAA). This salt originates in rocks on land; acids in rainwater dissolve the rocks and create ions — charged atomic particles — that runoff carries into the ocean. The most common of these ions are sodium and chloride, which accumulate in the ocean as salt.\n\n[P3] (from Why Is the Dead Sea So Salty?)\nWhy Is the Dead Sea So Salty?\n \n \nBordered by Jordan to the east and by Israel and Palestine to the west, the Dead Sea is a landlocked lake rather than a true sea, and is recognized as one of the saltiest bodies of water on Earth.\nIts name is well earned — no fish, birds or plants can survive in its high-saline environment. Along the shores, salt buildup collects in rocky ridges, peaks and towers, and visitors find that the Dead Sea's extra-salty water is so buoyant that they can practically sit on its surface.\nRecently, an artist used the Dead Sea to transform an ordinary dress into a brittle, glittering, salty sculpture. After spending two months immersed in the \"sea,\" the dress emerged thickly coated in brilliant white crystals, a gleaming testament to the quantity of salt in the water. [Crystal Bride Gown Transformed by Dead Sea Salt (Photos)]\n\n[P4] (from How Salty Is the Dead Sea? Salinity and Composition)\nThe Dead Sea holds about 340 to 350 grams of dissolved salts in every liter of water. One study measured 347 g/L (Ionescu et al., 2012). Ordinary seawater holds about 35 grams of salt per kilogram (USGS), so the Dead Sea is roughly ten times saltier than the ocean. That is where the familiar figure of “34% salinity” comes from.\nIt is so salty for one main reason: water flows in, but the only way out is evaporation. Over thousands of years, evaporation in one of the hottest and driest basins on Earth has concentrated the salts the rivers and springs brought in. Below, we look at what “34%” really means, what the salt is made of, why it is so different from sea salt, and how the falling water level is changing the lake.\n\n[P5] (from How Salty Is the Dead Sea? Salinity and Composition; Why is the Dead Sea so salty?)\n- Evaporation is intense. The surface is more than 440 meters below sea level, in a hot desert with very little rain. Water evaporates and the salts stay behind.\n- The basin sits on ancient salt. The rift contains thick layers of salt left by earlier, larger lakes, and salty springs feed the lake from below.\n- Inflow has collapsed. Most of the water that once reached the Dead Sea from the Jordan is now used upstream for drinking and farming, and the mineral industry pumps brine into evaporation ponds. Israel’s State Comptroller names both as causes of the falling level (State Comptroller, June 2026).\nIs the Dead Sea the saltiest water on Earth?\nNo. It is one of the saltiest large lakes, but a few smaller hypersaline lakes are saltier, including Lake Assal in Djibouti and Don Juan Pond in Antarctica. The Dead Sea is unusual less for how much salt it holds than for which salts.\n\n[P6] (from Why Is The Dead Sea So Salty? | IFLScience)\nThe saltiness has been intensified by human activity as less water reaches the Dead Sea from the Jordan River due to things like damns and diversion for agriculture. As we’ve either redirected or prevented the flow of water, less fresh stuff is reaching the Dead Sea, meaning there’s less available to dilute the salty lake. Add to that the region’s heat and mineral-rich springs sprouting along the Dead Sea’s shores due to tectonic activity, and you have yourself one salty body of water.\n\nThe Dead Sea is so salty you can float with ease.\n\nImage credit: Ido Meirovich / Shutterstock.com\n\n## How salty is the Dead Sea?\n\nThe Dead Sea is the second saltiest lake on the planet, topped in brininess by Gaet'ale Pond, located in Danakil Depression, Ethiopia. That pond is a staggering 43.3 percent salt compared to the Dead Sea’s 34 percent, but given the ocean is on average 3.5 percent, you get an idea how of incredibly salty that still is.\n\n[P7] (from Why Is The Dead Sea So Salty? - SciQuest)\nThe Dead Sea is a landlocked salt lake bordered by Jordan to the east and Israel and Palestine to the west. It is a remarkable body of water known for its extraordinary salinity. It’s one of the world’s saltiest bodies of water. The Dead Sea is super salty because it doesn’t have a way for the [water to escape](https://sciquest.org/will-hot-water-freeze-faster-than-cold-water/), so the minerals and salts it gets from rivers and underground springs just keep piling up. Hence, it’s in a hot, dry area, so much water evaporates, leaving even more salt behind. That’s why it’s one of the saltiest places on Earth.\n\n## Why is the Dead Sea so salty?\n\n![Dead Sea salty](https://i0.wp.com/sciquest.org/wp-content/uploads/2024/11/Dead-Sea-salty.jpg?resize=1280%2C720&ssl=1)\n\nThe Dead Sea’s high salt content is primarily due to its [endorheic nature,](https://geosciences.univ-rennes.fr/en/what-endorheic-basin-and-why-are-they-so-important#:~:text=An%20endorheic%20basin%20is%20defined,20%25%20of%20the%20continental%20surfaces.) meaning it has no outlet streams. Water flows into the Dead Sea from rivers and streams, particularly the [Jordan River,](https://holyjordan.myjordanjourney.com/blog/the-importance-of-the-jordan-river) but can only exit by evaporation. As the water evaporates, it leaves behind salts and minerals. This has happened for thousands of years, making the Dead Sea very salty.\n\n[P8] (from Getting Saltier - NASA Science)\nTo say the Dead Sea is merely a salt lake is like calling the Great Wall of China a pile of bricks—it does not quite capture how unique it is.\nThe Dead Sea is the second-saltiest lake in the world. Its surface and shores stand at the lowest elevation (around 435 meters or 1,430 feet) of any land mass not under water or ice. With a salt concentration above 30 percent, the lake water is nearly ten times saltier than the oceans. Feeling like olive oil mixed with sand, the water is so dense that humans float without effort. The salinity makes it difficult for any plant or animal to survive—hence its name.\nThe top image shows the Dead Sea and the Jordan Rift Valley on July 21 2019, as observed by the Operational Land Imager on the Landsat 8 satellite. The green rectangles on the south end of the lake are salt evaporation ponds, which are used to extract sodium chloride and potassium salts for the manufacturing of polyvinyl chloride (PVC) and other chemicals.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2490,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1938,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 16.2
+}

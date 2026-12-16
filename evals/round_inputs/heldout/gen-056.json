@@ -1,0 +1,727 @@
+{
+ "id": "gen-056",
+ "question": "On what date was the foundation stone of Hamburg's Elbphilharmonie concert hall laid?",
+ "category": "non_english_source",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date was the foundation stone of Hamburg's Elbphilharmonie concert hall laid?",
+  "foundation stone Hamburg's Elbphilharmonie concert hall laid"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "On what date was the foundation stone of Hamburg's Elbphilharmonie concert hall laid?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.891,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "foundation stone Hamburg's Elbphilharmonie concert hall laid",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date was the foundation stone of Hamburg's Elbphilharmonie concert hall laid?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "foundation stone Hamburg's Elbphilharmonie concert hall laid",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 1.5,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On what date was the foundation stone of Hamburg's Elbphilharmonie concert hall laid?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.86,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "foundation stone Hamburg's Elbphilharmonie concert hall laid",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.75,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On what date was the foundation stone of Hamburg's Elbphilharmonie concert hall laid?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.063,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "foundation stone Hamburg's Elbphilharmonie concert hall laid",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.172,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "wikipedia": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "On what date was the foundation stone of Hamburg's Elbphilharmonie concert hall laid?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Elbphilharmonie",
+    "title": "Elbphilharmonie",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.elbphilharmonie.de/en/the-halls",
+    "title": "Elbphilharmonie",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.elbphilharmonie.de/media/filer_public/43/86/4386f78b-fd9a-4137-b929-334ad1bf857e/broschuere_elbphilharmonie_hamburg_eng.pdf",
+    "title": "Elbphilharmonie Hamburg",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://germanhistorydocs.org/a-new-germany-1990-2023/the-opening-of-hamburgs-elbphilharmonie-january-11-2017",
+    "title": "The Opening of Hamburg’s Elbphilharmonie (January 11, 2017) | German History in Documents and Images",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.sika.com/dms/getdocument.get/c5a9df31-5e94-4e49-874a-f299a769854d/glo-elbphilharmonie-hamburg-saw.pdf",
+    "title": "Elbphilharmonie Concert Hall in Hamburg, Germany",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/2020_in_classical_music",
+    "title": "2020 in classical music",
+    "provider": "wikipedia"
+   }
+  ],
+  "foundation stone Hamburg's Elbphilharmonie concert hall laid": [
+   {
+    "rank": 1,
+    "url": "https://www.elbphilharmonie.de/en/the-halls",
+    "title": "Elbphilharmonie",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Elbphilharmonie",
+    "title": "Elbphilharmonie",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.elbphilharmonie.de/media/filer_public/43/86/4386f78b-fd9a-4137-b929-334ad1bf857e/broschuere_elbphilharmonie_hamburg_eng.pdf",
+    "title": "Elbphilharmonie Hamburg",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.sika.com/dms/getdocument.get/c5a9df31-5e94-4e49-874a-f299a769854d/glo-elbphilharmonie-hamburg-saw.pdf",
+    "title": "Elbphilharmonie Concert Hall in Hamburg, Germany",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_presidential_trips_made_by_Donald_Trump_%282017%29",
+    "title": "List of presidential trips made by Donald Trump (2017)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.spiegel.de/kultur/gesellschaft/hamburg-grundstein-fuer-elbphilharmonie-gelegt-a-475237.html",
+    "title": "Hamburg: Grundstein für Elbphilharmonie gelegt - DER SPIEGEL",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://germanhistorydocs.org/a-new-germany-1990-2023/the-opening-of-hamburgs-elbphilharmonie-january-11-2017",
+   "site": "germanhistorydocs.org",
+   "title": "The Opening of Hamburg’s Elbphilharmonie (January 11, 2017) | German History in Documents and Images",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4035
+  },
+  {
+   "rank": 2,
+   "url": "https://www.sika.com/dms/getdocument.get/c5a9df31-5e94-4e49-874a-f299a769854d/glo-elbphilharmonie-hamburg-saw.pdf",
+   "site": "sika.com",
+   "title": "Elbphilharmonie Concert Hall in Hamburg, Germany",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 12150
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/2020_in_classical_music",
+   "site": "en.wikipedia.org",
+   "title": "2020 in classical music",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 172962
+  },
+  {
+   "rank": 4,
+   "url": "https://www.elbphilharmonie.de/media/filer_public/43/86/4386f78b-fd9a-4137-b929-334ad1bf857e/broschuere_elbphilharmonie_hamburg_eng.pdf",
+   "site": "elbphilharmonie.de",
+   "title": "Elbphilharmonie Hamburg",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 20000
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Elbphilharmonie",
+   "site": "en.wikipedia.org",
+   "title": "Elbphilharmonie",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12457
+  },
+  {
+   "rank": 6,
+   "url": "https://www.elbphilharmonie.de/en/the-halls",
+   "site": "elbphilharmonie.de",
+   "title": "Elbphilharmonie",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11999
+  },
+  {
+   "rank": 7,
+   "url": "https://www.spiegel.de/kultur/gesellschaft/hamburg-grundstein-fuer-elbphilharmonie-gelegt-a-475237.html",
+   "site": "spiegel.de",
+   "title": "Hamburg: Grundstein für Elbphilharmonie gelegt - DER SPIEGEL",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1852
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/List_of_presidential_trips_made_by_Donald_Trump_%282017%29",
+   "site": "en.wikipedia.org",
+   "title": "List of presidential trips made by Donald Trump (2017)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 130218
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Elbphilharmonie",
+   "title": "Elbphilharmonie - Wikipedia",
+   "start": 1625,
+   "context": "",
+   "words": 158,
+   "text": "The Elbphilharmonie was officially inaugurated with concerts of the NDR Elbphilharmonie Orchestra and a light show on 11 January 2017.[8][9][10]\nHistory\n[edit]\nOn 2 April 2007, the foundation stone was laid in the Kaispeicher A warehouse, in the presence of then First Mayor of Hamburg Ole von Beust, Hochtief Construction AG CEO Henner Mahlstedt, the project coordinator for the City of Hamburg Hartmut Wegener (dismissed in 2008 for mismanagement of the project[11]), Hamburg Minister of Culture Karin von Welck and architect Pierre de Meuron.\nIn 2007, the construction was scheduled to be finished by 2010 with an estimated cost of €241 million.[12][13] In November 2008, after the original contract was amended, the costs for the project were estimated at €450 million.[14] In August 2012, the costs were re-estimated to be over €500 million, which should also cover the increased cost for a strengthened roof. Construction work officially ended on 31 October 2016 at a cost of €866 million.[15]"
+  },
+  {
+   "id": "P2",
+   "url": "https://germanhistorydocs.org/a-new-germany-1990-2023/the-opening-of-hamburgs-elbphilharmonie-january-11-2017",
+   "title": "The Opening of Hamburg’s Elbphilharmonie (January 11, 2017)",
+   "start": 3364,
+   "context": "",
+   "words": 96,
+   "text": "The foundation stone for the Elbphilharmonie was laid on April 2, 2007, with the opening originally planned for 2010. Construction delays and cost increases made the building a political issue. The costs to taxpayers rose from 77 to 789 million euros. By now, 500,000 people have visited the 37-meter high public plaza, which opened November 5. The first concert season, which ends in early July, is nearly sold out. The NDR Elbphilharmonie Orchestra will perform around 30 percent of all concerts in the grand hall.\nSource: “Elbphilharmonie: Sie ist eröffnet!“ ZEIT ONLINE, January 11, 2017. https://www.zeit.de/kultur/musik/2017-01/elbphilharmonie-eroeffnung-livestream"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.elbphilharmonie.de/en/the-halls",
+   "title": "The Halls",
+   "start": 10293,
+   "context": "",
+   "words": 148,
+   "text": "The City of Hamburg takes the decision to blow up the ruins of the badly damaged Kaiserspeicher. A new warehouse is erected on the site. Like its predecessor, the new Kaispeicher A is geared to storing goods such as cocoa, tobacco and tea.\nThe warehouse has been standing empty since the 1990s. In 2003, Hamburg project developer Alexander Gérard commissions architects Herzog & de Meuron to design a new concert hall on top of the old Kaispeicher. On 2 April 2007, the foundation stone is laid.\nThe preparations for gutting the Kaispeicher A begin. The 1,111 existing piles anchor the Kaispeicher A in the river Elbe. The foundation of the Elbphilharmonie is cast.\nOut of the gutted Kaispeicher A, the Elbphilharmonie grows a further 17 floors. In 2010, the last level is added: the 25th floor. The installation of the innovative glass facade begins on the ninth floor."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Elbphilharmonie",
+   "title": "Elbphilharmonie - Wikipedia",
+   "start": 578,
+   "context": "",
+   "words": 162,
+   "text": "The Elbphilharmonie (German pronunciation: [ˈɛlpfɪlhaʁmoˌniː] ⓘ; \"Elbe Philharmonic Hall\"), popularly nicknamed Elphi,[3][4] is a concert hall in the HafenCity quarter of Hamburg, Germany, on the Grasbrook peninsula of the Elbe River.\nThe new construction resembles a hoisted sail, water wave, iceberg or quartz crystal resting on top of an old brick warehouse (Kaispeicher A, built in 1963) near the historical Speicherstadt. The project is the result of a private initiative by the architect and real estate developer Alexander Gérard and his wife Jana Marko,[5] an art historian, who commissioned the original design by the Swiss architecture firm Herzog & de Meuron,[6][7][2] who developed and promoted the project (since 2003 in cooperation with the Hamburg-based real estate developer and investor Dieter Becken) for 3.5 years until the City of Hamburg decided to develop the project by itself. It is the key project of the new Hafencity development and the tallest inhabited building in Hamburg, with a final height of 108 metres (354 ft)."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.elbphilharmonie.de/en/the-halls",
+   "title": "The Halls",
+   "start": 11164,
+   "context": "",
+   "words": 137,
+   "text": "In 2013, after months of building freeze, the Elbphilharmonie partners sign a reassignment agreement. From this point on, the internal construction makes advances: the first panels of the »white skin« are installed in the Grand Hall.\nOn 31 January 2014, five fitters attach the last of the 1,100 glass elements to the edge of the rolling rooftop. This concludes the construction of the facade, and the exterior of the Elbphilharmonie is now complete.\nThe Plaza opens to the public on 4 November 2016, two months ahead of the Grand Opening of the concert hall. The Plaza’s extensive deck creates a new public space for Hamburg.\nThe inauguration of the Elbphilharmonie is celebrated on 11 January 2017. This momentous event is attended by German Chancellor Angela Merkel and numerous other guests from the worlds of culture and politics."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.sika.com/dms/getdocument.get/c5a9df31-5e94-4e49-874a-f299a769854d/glo-elbphilharmonie-hamburg-saw.pdf",
+   "title": "Elbphilharmonie Concert Hall in Hamburg, Germany",
+   "start": 1453,
+   "context": "",
+   "words": 114,
+   "text": "The spectacular design for the “Hamburg Philharmonic” was crafted by Swiss architects Jacques Herzog and Pierre de Meuron. The visionary idea of a wavy outline sitting atop the quayside warehouse quickly sparked enthusiasm. The boldly curvilinear roof, as the Elbphilharmonie’s signature feature, has now added an enchanting and unmistakable silhouette to Hamburg’s harbor skyline. The foundation-stone-laying ceremony in April 2007 marked the start of an elaborate work program that lasted almost ten years. An important contri- bution to the success of Hamburg’s new showpiece building was made by the many construction chemical products and system solutions of Sika Germany that were specified by construction group HOCHTIEF.\n\n##### STRIP-OUT AND REFURBISHMENT\n\n##### OF EXISTING WAREHOUSE"
+  },
+  {
+   "id": "P7",
+   "url": "https://germanhistorydocs.org/a-new-germany-1990-2023/the-opening-of-hamburgs-elbphilharmonie-january-11-2017",
+   "title": "The Opening of Hamburg’s Elbphilharmonie (January 11, 2017)",
+   "start": 2528,
+   "context": "",
+   "words": 137,
+   "text": "At the same time as the concert, the music was translated into visual form and projected onto the façade of the Elbphilharmonie as a light installation. The concert will be repeated on January 12.\nEven before it opened, the so-called Glass Wave on the old Kaispeicher warehouse at the tip of Hamburg’s HafenCity was celebrated as an architectural marvel and the kind of building that comes but once in a century. Like Berlin’s Philharmonie, the hall, which seats 2,100, is constructed on the vineyard principle, with a stage in the middle surrounded by terrace-like seating. Thanks to the acoustic concept of the Japanese designer Yasuhisa Toyota, visitors should be able to hear equally well from all seats. Apart from the grand concert hall, the building houses a smaller concert hall, a 244-room hotel and 44 condominium apartments."
+  },
+  {
+   "id": "P8",
+   "url": "https://germanhistorydocs.org/a-new-germany-1990-2023/the-opening-of-hamburgs-elbphilharmonie-january-11-2017",
+   "title": "The Opening of Hamburg’s Elbphilharmonie (January 11, 2017)",
+   "start": 0,
+   "context": "",
+   "words": 155,
+   "text": "Source\nThe Elbphilharmonie Has Opened!\nHamburg and 2,100 guests celebrated the opening of the Elbphilharmonie. The program offered music from many epochs and the premiere of a work by Wolfgang Rihm.\nIt’s done: After ten years of construction, the Elbphilharmonie in Hamburg finally opened its doors with a ceremony and a concert. While the building has been partially open to the public since November, its heart, the grand hall resting on springs, has now been put to the test for the first time. It remained to be seen whether the expenditure of nearly 800 million euro and the precise attention to detail by acousticians and architects could actually produce a musical experience unique in the world.\nAt the opening ceremony just before the concert, President Joachim Gauck said that the Elbphilharmonie had the chance to become what many Hamburgers wish for: “The emblem of a cosmopolitan, diverse metropolis—and a jewel of the German cultural nation.“"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date was the foundation stone of Hamburg's Elbphilharmonie concert hall laid?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Elbphilharmonie - Wikipedia)\nThe Elbphilharmonie was officially inaugurated with concerts of the NDR Elbphilharmonie Orchestra and a light show on 11 January 2017.[8][9][10]\nHistory\n[edit]\nOn 2 April 2007, the foundation stone was laid in the Kaispeicher A warehouse, in the presence of then First Mayor of Hamburg Ole von Beust, Hochtief Construction AG CEO Henner Mahlstedt, the project coordinator for the City of Hamburg Hartmut Wegener (dismissed in 2008 for mismanagement of the project[11]), Hamburg Minister of Culture Karin von Welck and architect Pierre de Meuron.\nIn 2007, the construction was scheduled to be finished by 2010 with an estimated cost of €241 million.[12][13] In November 2008, after the original contract was amended, the costs for the project were estimated at €450 million.[14] In August 2012, the costs were re-estimated to be over €500 million, which should also cover the increased cost for a strengthened roof. Construction work officially ended on 31 October 2016 at a cost of €866 million.[15]\n\n[P2] (from The Opening of Hamburg’s Elbphilharmonie (January 11, 2017))\nThe foundation stone for the Elbphilharmonie was laid on April 2, 2007, with the opening originally planned for 2010. Construction delays and cost increases made the building a political issue. The costs to taxpayers rose from 77 to 789 million euros. By now, 500,000 people have visited the 37-meter high public plaza, which opened November 5. The first concert season, which ends in early July, is nearly sold out. The NDR Elbphilharmonie Orchestra will perform around 30 percent of all concerts in the grand hall.\nSource: “Elbphilharmonie: Sie ist eröffnet!“ ZEIT ONLINE, January 11, 2017. https://www.zeit.de/kultur/musik/2017-01/elbphilharmonie-eroeffnung-livestream\n\n[P3] (from The Halls)\nThe City of Hamburg takes the decision to blow up the ruins of the badly damaged Kaiserspeicher. A new warehouse is erected on the site. Like its predecessor, the new Kaispeicher A is geared to storing goods such as cocoa, tobacco and tea.\nThe warehouse has been standing empty since the 1990s. In 2003, Hamburg project developer Alexander Gérard commissions architects Herzog & de Meuron to design a new concert hall on top of the old Kaispeicher. On 2 April 2007, the foundation stone is laid.\nThe preparations for gutting the Kaispeicher A begin. The 1,111 existing piles anchor the Kaispeicher A in the river Elbe. The foundation of the Elbphilharmonie is cast.\nOut of the gutted Kaispeicher A, the Elbphilharmonie grows a further 17 floors. In 2010, the last level is added: the 25th floor. The installation of the innovative glass facade begins on the ninth floor.\n\n[P4] (from Elbphilharmonie - Wikipedia)\nThe Elbphilharmonie (German pronunciation: [ˈɛlpfɪlhaʁmoˌniː] ⓘ; \"Elbe Philharmonic Hall\"), popularly nicknamed Elphi,[3][4] is a concert hall in the HafenCity quarter of Hamburg, Germany, on the Grasbrook peninsula of the Elbe River.\nThe new construction resembles a hoisted sail, water wave, iceberg or quartz crystal resting on top of an old brick warehouse (Kaispeicher A, built in 1963) near the historical Speicherstadt. The project is the result of a private initiative by the architect and real estate developer Alexander Gérard and his wife Jana Marko,[5] an art historian, who commissioned the original design by the Swiss architecture firm Herzog & de Meuron,[6][7][2] who developed and promoted the project (since 2003 in cooperation with the Hamburg-based real estate developer and investor Dieter Becken) for 3.5 years until the City of Hamburg decided to develop the project by itself. It is the key project of the new Hafencity development and the tallest inhabited building in Hamburg, with a final height of 108 metres (354 ft).\n\n[P5] (from The Halls)\nIn 2013, after months of building freeze, the Elbphilharmonie partners sign a reassignment agreement. From this point on, the internal construction makes advances: the first panels of the »white skin« are installed in the Grand Hall.\nOn 31 January 2014, five fitters attach the last of the 1,100 glass elements to the edge of the rolling rooftop. This concludes the construction of the facade, and the exterior of the Elbphilharmonie is now complete.\nThe Plaza opens to the public on 4 November 2016, two months ahead of the Grand Opening of the concert hall. The Plaza’s extensive deck creates a new public space for Hamburg.\nThe inauguration of the Elbphilharmonie is celebrated on 11 January 2017. This momentous event is attended by German Chancellor Angela Merkel and numerous other guests from the worlds of culture and politics.\n\n[P6] (from Elbphilharmonie Concert Hall in Hamburg, Germany)\nThe spectacular design for the “Hamburg Philharmonic” was crafted by Swiss architects Jacques Herzog and Pierre de Meuron. The visionary idea of a wavy outline sitting atop the quayside warehouse quickly sparked enthusiasm. The boldly curvilinear roof, as the Elbphilharmonie’s signature feature, has now added an enchanting and unmistakable silhouette to Hamburg’s harbor skyline. The foundation-stone-laying ceremony in April 2007 marked the start of an elaborate work program that lasted almost ten years. An important contri- bution to the success of Hamburg’s new showpiece building was made by the many construction chemical products and system solutions of Sika Germany that were specified by construction group HOCHTIEF.\n\n##### STRIP-OUT AND REFURBISHMENT\n\n##### OF EXISTING WAREHOUSE\n\n[P7] (from The Opening of Hamburg’s Elbphilharmonie (January 11, 2017))\nAt the same time as the concert, the music was translated into visual form and projected onto the façade of the Elbphilharmonie as a light installation. The concert will be repeated on January 12.\nEven before it opened, the so-called Glass Wave on the old Kaispeicher warehouse at the tip of Hamburg’s HafenCity was celebrated as an architectural marvel and the kind of building that comes but once in a century. Like Berlin’s Philharmonie, the hall, which seats 2,100, is constructed on the vineyard principle, with a stage in the middle surrounded by terrace-like seating. Thanks to the acoustic concept of the Japanese designer Yasuhisa Toyota, visitors should be able to hear equally well from all seats. Apart from the grand concert hall, the building houses a smaller concert hall, a 244-room hotel and 44 condominium apartments.\n\n[P8] (from The Opening of Hamburg’s Elbphilharmonie (January 11, 2017))\nSource\nThe Elbphilharmonie Has Opened!\nHamburg and 2,100 guests celebrated the opening of the Elbphilharmonie. The program offered music from many epochs and the premiere of a work by Wolfgang Rihm.\nIt’s done: After ten years of construction, the Elbphilharmonie in Hamburg finally opened its doors with a ceremony and a concert. While the building has been partially open to the public since November, its heart, the grand hall resting on springs, has now been put to the test for the first time. It remained to be seen whether the expenditure of nearly 800 million euro and the precise attention to detail by acousticians and architects could actually produce a musical experience unique in the world.\nAt the opening ceremony just before the concert, President Joachim Gauck said that the Elbphilharmonie had the chance to become what many Hamburgers wish for: “The emblem of a cosmopolitan, diverse metropolis—and a jewel of the German cultural nation.“\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2349,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1797,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 15.9
+}

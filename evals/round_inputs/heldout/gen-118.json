@@ -1,0 +1,737 @@
+{
+ "id": "gen-118",
+ "question": "What exactly caused the death of Alexander the Great?",
+ "category": "unanswerable",
+ "as_of": "2026-12-15",
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What exactly caused the death of Alexander the Great?",
+  "caused death Alexander Great"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What exactly caused the death of Alexander the Great?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.953,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "caused death Alexander Great",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.188,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "caused death Alexander Great",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.281,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What exactly caused the death of Alexander the Great?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.313,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "caused death Alexander Great",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.719,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What exactly caused the death of Alexander the Great?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.891,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What exactly caused the death of Alexander the Great?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.109,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "caused death Alexander Great",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.188,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "What exactly caused the death of Alexander the Great?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Death_of_Alexander_the_Great",
+    "title": "Death of Alexander the Great",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.history.com/articles/alexander-the-great-death-cause-discovery",
+    "title": "Why Did Alexander the Great Die So Young?",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.getgreece.com/greek-history/death-of-alexander-the-great",
+    "title": "Death of Alexander the Great (323 BC) – What Really Happened",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15081504/",
+    "title": "The death of Alexander the Great: malaria or typhoid fever? - PubMed",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.worldatlas.com/ancient-world/what-killed-alexander-the-great.html",
+    "title": "What Killed Alexander the Great?",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3034319/",
+    "title": "Alexander the Great and West Nile Virus Encephalitis - PMC - NIH",
+    "provider": "jina"
+   }
+  ],
+  "caused death Alexander Great": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Death_of_Alexander_the_Great",
+    "title": "Death of Alexander the Great",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.history.com/articles/alexander-the-great-death-cause-discovery",
+    "title": "Why Did Alexander the Great Die So Young?",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.kidpid.com/alexander-the-great-was-buried-alive-accidentally",
+    "title": "Alexander the Great was buried alive… accidentally - Kidpid",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.nejm.org/doi/full/10.1056/NEJM199806113382411",
+    "title": "A Mysterious Death | New England Journal of Medicine",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.greecehighdefinition.com/blog/2019/9/20/how-did-alexander-the-great-die-one-of-historys-great-unsolved-mysteries-death-of-alexander-the-great",
+    "title": "How Did Alexander The Great Die: One of History’s Great Unsolved Mysteries, Death of Alexander the Great",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3034319/",
+    "title": "Alexander the Great and West Nile Virus Encephalitis - PMC - NIH",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.kidpid.com/alexander-the-great-was-buried-alive-accidentally",
+   "site": "kidpid.com",
+   "title": "Alexander the Great was buried alive… accidentally - Kidpid",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3986
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Death_of_Alexander_the_Great",
+   "site": "en.wikipedia.org",
+   "title": "Death of Alexander the Great",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 18170
+  },
+  {
+   "rank": 3,
+   "url": "https://www.greecehighdefinition.com/blog/2019/9/20/how-did-alexander-the-great-die-one-of-historys-great-unsolved-mysteries-death-of-alexander-the-great",
+   "site": "greecehighdefinition.com",
+   "title": "How Did Alexander The Great Die: One of History’s Great Unsolved Mysteries, Death of Alexander the Great",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9994
+  },
+  {
+   "rank": 4,
+   "url": "https://www.worldatlas.com/ancient-world/what-killed-alexander-the-great.html",
+   "site": "worldatlas.com",
+   "title": "What Killed Alexander the Great?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6018
+  },
+  {
+   "rank": 5,
+   "url": "https://www.getgreece.com/greek-history/death-of-alexander-the-great",
+   "site": "getgreece.com",
+   "title": "Death of Alexander the Great (323 BC) – What Really Happened",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2871
+  },
+  {
+   "rank": 6,
+   "url": "https://www.history.com/articles/alexander-the-great-death-cause-discovery",
+   "site": "history.com",
+   "title": "Why Did Alexander the Great Die So Young?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3497
+  },
+  {
+   "rank": 7,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15081504/",
+   "site": "pubmed.ncbi.nlm.nih.gov",
+   "title": "The death of Alexander the Great: malaria or typhoid fever? - PubMed",
+   "verdict": "failed",
+   "note": "HTTP 203",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3034319/",
+   "site": "pmc.ncbi.nlm.nih.gov",
+   "title": "Alexander the Great and West Nile Virus Encephalitis - PMC - NIH",
+   "verdict": "blocked",
+   "note": "bot wall (“checking your browser”)",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.nejm.org/doi/full/10.1056/NEJM199806113382411",
+   "site": "nejm.org",
+   "title": "A Mysterious Death | New England Journal of Medicine",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.greecehighdefinition.com/blog/2019/9/20/how-did-alexander-the-great-die-one-of-historys-great-unsolved-mysteries-death-of-alexander-the-great",
+   "title": "How Did Alexander The Great Die: One of History’s Great Unsolved Mysteries, Death of Alexander the Great",
+   "start": 2974,
+   "context": "",
+   "words": 137,
+   "text": "Causes\nProposed causes of Alexander's death included alcoholic liver disease, fever, and strychnine poisoning, but little data support those versions. According to the University of Maryland School of Medicine report of 1998, Alexander probably died of typhoid fever (which, along with malaria, was common in ancient Babylon). In the week before Alexander's death, historical accounts mention chills, sweats, exhaustion and high fever, typical symptoms of infectious diseases, including typhoid fever.According to David W. Oldach from the University of Maryland Medical Center, Alexander also had \"severe abdominal pain, causing him to cry out in agony\". The associated account, however, comes from the unreliable Alexander romance. According to Andrew N. Williams and Robert Arnott, in Alexander the Great's last days he became mute. He became mute because of a previous injury to his neck from the Siege of Cyropolis."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.kidpid.com/alexander-the-great-was-buried-alive-accidentally",
+   "title": "Alexander the Great was buried alive… accidentally - Kidpid",
+   "start": 686,
+   "context": "",
+   "words": 160,
+   "text": "Alexander’s Death and the debated causes\nAlexander, the Grea,t died in Babylon in 323 BC at the age of 32, due to a mysterious illness. What surprised everyone was that his body was in pristine condition ( no signs of decay or any foul smell) for almost 6 days.\nThis caused an uproar in the public. The majority of people always thought that Alexander was no ordinary man but a god and so did Alexander himself. After this incident people were forced to believe that, what they thought about Alexander all these years was actually true. He was really a God.\nHe suffered for straight 12 days with this mysterious illness and finally passed away. Since his cause of death was unknown, it was debated by many historians in an attempt to determine what exactly caused his death. Some said it was malaria, some said it was typhoid and some even argued that his rivals assassinated him by alcohol poisoning."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.kidpid.com/alexander-the-great-was-buried-alive-accidentally",
+   "title": "Alexander the Great was buried alive… accidentally - Kidpid",
+   "start": 1588,
+   "context": "",
+   "words": 139,
+   "text": "The actual cause of Alexander’s death\nNow, you will be surprised to know that all those six days when Alexander’s people thought that he was dead, he was actually not and you will be relieved to hear that experts have found out the real cause of his death.\nDoctor Katherine Hall, a senior lecturer at the Dunedin School of medicine at the University of Otago, New Zealand and a practising clinician, suggests that Alexander may have passed away because of a neurological disorder called Guillain-Barré Syndrome (GBS).\nGBS is a rare but serious autoimmune disorder that attacks the healthy cells in the nervous system. It is caused by a bacterium called Campylobacter pylori, which was very common at that time. Alexander had probably been infected by the variant of GBS that attacks a person, paralyzing them without losing consciousness."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Death_of_Alexander_the_Great",
+   "title": "Death of Alexander the Great - Wikipedia",
+   "start": 2937,
+   "context": "",
+   "words": 111,
+   "text": "Causes\n[edit]\n\nAlexander suffered 12–14 days of what is described as a feverish type of illness, possibly an infectious disease, dying on June 10, 323 BCE at the age of 32. Some accounts propose causes of Alexander's death such as alcoholic liver disease, and poisoning by strychnine, but there is little data to support those versions.[14] According to Andrew N. Williams and Robert Arnott, in his last days Alexander was unable to speak, which was due to a previous injury to his neck during the Siege of Cyropolis.[15] Other retrodiagnoses include noninfectious diseases as well.[16] According to historical accounts, Alexander's body began to decompose six days after his death.\nMalaria\n[edit]"
+  },
+  {
+   "id": "P5",
+   "url": "https://www.history.com/articles/alexander-the-great-death-cause-discovery",
+   "title": "Alexander the Great Died Mysteriously at 32. Now We May Know Why | HISTORY",
+   "start": 0,
+   "context": "",
+   "words": 142,
+   "text": "By: Sarah Pruitt\nWhy Did Alexander the Great Die So Young?\nAlexander the Great died mysteriously at 32. Now we may know why.\nWhen Alexander the Great died in Babylon in 323 B.C., his body didn’t begin to show signs of decomposition for a full six days, according to historical accounts.\nTo the ancient Greeks, this confirmed what they all thought about the young Macedonian king, and what Alexander believed about himself—that he was not an ordinary man, but a god.\nJust 32 years old, he had conquered an empire stretching from the Balkans to modern Pakistan and was poised on the edge of another invasion when he fell ill and died after 12 days of excruciating suffering. Since then, historians have debated his cause of death, proposing everything from malaria, typhoid and alcohol poisoning to assassination by one of his rivals."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Death_of_Alexander_the_Great",
+   "title": "Death of Alexander the Great - Wikipedia",
+   "start": 199,
+   "context": "",
+   "words": 116,
+   "text": "According to a Babylonian astronomical diary, Alexander the Great died in the palace of Nebuchadnezzar II in Babylon between the evening of 10 June and the evening of 11 June 323 BCE,[1] at the age of 32. The death of Alexander the Great and subsequent related events have been the subjects of debates for millennia.\nMacedonians and local residents wept at the news of the death, while Achaemenid subjects were forced to shave their heads.[2] The mother of Darius III, Sisygambis, having learned of Alexander's death, became depressed and killed herself later.[3] Historians vary in their assessments of primary sources about Alexander's death, which has resulted in different views about its cause and circumstances.\nBackground\n[edit]"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.kidpid.com/alexander-the-great-was-buried-alive-accidentally",
+   "title": "Alexander the Great was buried alive… accidentally - Kidpid",
+   "start": 3211,
+   "context": "",
+   "words": 135,
+   "text": "Summary\nAlexander The Great passed away at age of 32 in Babylon in 323 BC due to a mysterious illness. The cause of his death was unknown and many historians said it might have been malaria or typhoid while some said that he was killed due to alcohol poisoning by his rivals. Dr Katherine Hall argues that Alexander died due to GBS, an autoimmune disease that causes severe paralysis, making his breath almost imperceptible to doctors of that time.\nHe was falsely declared dead by the physician while he was actually alive and everyone failed to recognise this because the physicians at that time relied solely on breathing to detect whether a person is alive or dead. He was not buried immediately but mummified alive and after two years he was finally buried in Alexandria."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.getgreece.com/greek-history/death-of-alexander-the-great",
+   "title": "Death of Alexander the Great (323 BC) – What Really Happened",
+   "start": 473,
+   "context": "",
+   "words": 173,
+   "text": "In June 323 BC, Alexander the Great died in Babylon, in the palace of the former Babylonian king Nebuchadnezzar, at just 32 years old. He had returned from India and was planning new campaigns, including an invasion of Arabia. After a night of heavy drinking at a banquet, he fell ill with a fever that grew steadily worse over about twelve days until he could no longer speak. The cause of his death has been debated ever since. Ancient rumors claimed he was poisoned, possibly by the family of his general Antipater. Modern suggestions include malaria, typhoid fever, liver failure from alcohol, or complications from his many wounds. According to one famous story, when asked on his deathbed to whom he left his empire, Alexander replied, to the strongest. He left no adult heir. His wife Roxana was pregnant, and his half-brother Philip Arrhidaeus was considered unfit to rule. His death plunged his vast empire into decades of conflict among his generals and marked the beginning of what historians call the Hellenistic Age."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat exactly caused the death of Alexander the Great?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from How Did Alexander The Great Die: One of History’s Great Unsolved Mysteries, Death of Alexander the Great)\nCauses\nProposed causes of Alexander's death included alcoholic liver disease, fever, and strychnine poisoning, but little data support those versions. According to the University of Maryland School of Medicine report of 1998, Alexander probably died of typhoid fever (which, along with malaria, was common in ancient Babylon). In the week before Alexander's death, historical accounts mention chills, sweats, exhaustion and high fever, typical symptoms of infectious diseases, including typhoid fever.According to David W. Oldach from the University of Maryland Medical Center, Alexander also had \"severe abdominal pain, causing him to cry out in agony\". The associated account, however, comes from the unreliable Alexander romance. According to Andrew N. Williams and Robert Arnott, in Alexander the Great's last days he became mute. He became mute because of a previous injury to his neck from the Siege of Cyropolis.\n\n[P2] (from Alexander the Great was buried alive… accidentally - Kidpid)\nAlexander’s Death and the debated causes\nAlexander, the Grea,t died in Babylon in 323 BC at the age of 32, due to a mysterious illness. What surprised everyone was that his body was in pristine condition ( no signs of decay or any foul smell) for almost 6 days.\nThis caused an uproar in the public. The majority of people always thought that Alexander was no ordinary man but a god and so did Alexander himself. After this incident people were forced to believe that, what they thought about Alexander all these years was actually true. He was really a God.\nHe suffered for straight 12 days with this mysterious illness and finally passed away. Since his cause of death was unknown, it was debated by many historians in an attempt to determine what exactly caused his death. Some said it was malaria, some said it was typhoid and some even argued that his rivals assassinated him by alcohol poisoning.\n\n[P3] (from Alexander the Great was buried alive… accidentally - Kidpid)\nThe actual cause of Alexander’s death\nNow, you will be surprised to know that all those six days when Alexander’s people thought that he was dead, he was actually not and you will be relieved to hear that experts have found out the real cause of his death.\nDoctor Katherine Hall, a senior lecturer at the Dunedin School of medicine at the University of Otago, New Zealand and a practising clinician, suggests that Alexander may have passed away because of a neurological disorder called Guillain-Barré Syndrome (GBS).\nGBS is a rare but serious autoimmune disorder that attacks the healthy cells in the nervous system. It is caused by a bacterium called Campylobacter pylori, which was very common at that time. Alexander had probably been infected by the variant of GBS that attacks a person, paralyzing them without losing consciousness.\n\n[P4] (from Death of Alexander the Great - Wikipedia)\nCauses\n[edit]\n\nAlexander suffered 12–14 days of what is described as a feverish type of illness, possibly an infectious disease, dying on June 10, 323 BCE at the age of 32. Some accounts propose causes of Alexander's death such as alcoholic liver disease, and poisoning by strychnine, but there is little data to support those versions.[14] According to Andrew N. Williams and Robert Arnott, in his last days Alexander was unable to speak, which was due to a previous injury to his neck during the Siege of Cyropolis.[15] Other retrodiagnoses include noninfectious diseases as well.[16] According to historical accounts, Alexander's body began to decompose six days after his death.\nMalaria\n[edit]\n\n[P5] (from Alexander the Great Died Mysteriously at 32. Now We May Know Why | HISTORY)\nBy: Sarah Pruitt\nWhy Did Alexander the Great Die So Young?\nAlexander the Great died mysteriously at 32. Now we may know why.\nWhen Alexander the Great died in Babylon in 323 B.C., his body didn’t begin to show signs of decomposition for a full six days, according to historical accounts.\nTo the ancient Greeks, this confirmed what they all thought about the young Macedonian king, and what Alexander believed about himself—that he was not an ordinary man, but a god.\nJust 32 years old, he had conquered an empire stretching from the Balkans to modern Pakistan and was poised on the edge of another invasion when he fell ill and died after 12 days of excruciating suffering. Since then, historians have debated his cause of death, proposing everything from malaria, typhoid and alcohol poisoning to assassination by one of his rivals.\n\n[P6] (from Death of Alexander the Great - Wikipedia)\nAccording to a Babylonian astronomical diary, Alexander the Great died in the palace of Nebuchadnezzar II in Babylon between the evening of 10 June and the evening of 11 June 323 BCE,[1] at the age of 32. The death of Alexander the Great and subsequent related events have been the subjects of debates for millennia.\nMacedonians and local residents wept at the news of the death, while Achaemenid subjects were forced to shave their heads.[2] The mother of Darius III, Sisygambis, having learned of Alexander's death, became depressed and killed herself later.[3] Historians vary in their assessments of primary sources about Alexander's death, which has resulted in different views about its cause and circumstances.\nBackground\n[edit]\n\n[P7] (from Alexander the Great was buried alive… accidentally - Kidpid)\nSummary\nAlexander The Great passed away at age of 32 in Babylon in 323 BC due to a mysterious illness. The cause of his death was unknown and many historians said it might have been malaria or typhoid while some said that he was killed due to alcohol poisoning by his rivals. Dr Katherine Hall argues that Alexander died due to GBS, an autoimmune disease that causes severe paralysis, making his breath almost imperceptible to doctors of that time.\nHe was falsely declared dead by the physician while he was actually alive and everyone failed to recognise this because the physicians at that time relied solely on breathing to detect whether a person is alive or dead. He was not buried immediately but mummified alive and after two years he was finally buried in Alexandria.\n\n[P8] (from Death of Alexander the Great (323 BC) – What Really Happened)\nIn June 323 BC, Alexander the Great died in Babylon, in the palace of the former Babylonian king Nebuchadnezzar, at just 32 years old. He had returned from India and was planning new campaigns, including an invasion of Arabia. After a night of heavy drinking at a banquet, he fell ill with a fever that grew steadily worse over about twelve days until he could no longer speak. The cause of his death has been debated ever since. Ancient rumors claimed he was poisoned, possibly by the family of his general Antipater. Modern suggestions include malaria, typhoid fever, liver failure from alcohol, or complications from his many wounds. According to one famous story, when asked on his deathbed to whom he left his empire, Alexander replied, to the strongest. He left no adult heir. His wife Roxana was pregnant, and his half-brother Philip Arrhidaeus was considered unfit to rule. His death plunged his vast empire into decades of conflict among his generals and marked the beginning of what historians call the Hellenistic Age.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2144,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1592,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 9.9
+}

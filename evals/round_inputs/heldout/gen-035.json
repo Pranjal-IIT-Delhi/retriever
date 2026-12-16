@@ -1,0 +1,140 @@
+{
+ "id": "gen-035",
+ "question": "On what date was Annapurna I first climbed to the summit?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 0,
+ "queries": [
+  "On what date was Annapurna I first climbed to the summit?",
+  "Annapurna first climbed summit"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "On what date was Annapurna I first climbed to the summit?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "tavily",
+   "query": "Annapurna first climbed summit",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date was Annapurna I first climbed to the summit?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "On what date was Annapurna I first climbed to the summit?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "Annapurna first climbed summit",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Annapurna first climbed summit",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "Annapurna first climbed summit",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "On what date was Annapurna I first climbed to the summit?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.031,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "ddgs",
+   "query": "Annapurna first climbed summit",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 0.063,
+   "error": "DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=Annapurna+first+climbed+summit) > error resolving DNS > no connections available')"
+  },
+  {
+   "provider": "ddgs",
+   "query": "On what date was Annapurna I first climbed to the summit?",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 0.063,
+   "error": "DNSError: DNSError('error sending request for url (https://search.brave.com/search?q=On+what+date+was+Annapurna+I+first+climbed+to+the+summit%3F&source=web) > error resolving DNS > no connections avai"
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "wikipedia": 2,
+  "jina": 2,
+  "exa": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Annapurna first climbed summit": [],
+  "On what date was Annapurna I first climbed to the summit?": []
+ },
+ "pages": [],
+ "not_picked": [],
+ "passages": [],
+ "finding": {
+  "status": "no_pages",
+  "note": "search returned nothing"
+ },
+ "prompt": {
+  "system": "",
+  "user": ""
+ },
+ "request": {},
+ "input_tokens": 0,
+ "input_tokens_system": 0,
+ "input_tokens_user": 0,
+ "schema_tokens": 0,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search tavily (On what date was Annapurna I first climbed to the summit?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search tavily (Annapurna first climbed summit): ConnectError [Errno 11001] getaddrinfo failed",
+  "search wikipedia (On what date was Annapurna I first climbed to the summit?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (On what date was Annapurna I first climbed to the summit?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (Annapurna first climbed summit): ConnectError [Errno 11001] getaddrinfo failed",
+  "search wikipedia (Annapurna first climbed summit): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (Annapurna first climbed summit): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (On what date was Annapurna I first climbed to the summit?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search ddgs (Annapurna first climbed summit): DDGSException DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=Annapurna+first+climbed+summit) > error resolving DNS > no connections available')",
+  "search ddgs (On what date was Annapurna I first climbed to the summit?): DDGSException DNSError: DNSError('error sending request for url (https://search.brave.com/search?q=On+what+date+was+Annapurna+I+first+climbed+to+the+summit%3F&source=web) > error resolving DNS > no connections avai"
+ ],
+ "seconds": 0.1
+}

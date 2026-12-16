@@ -1,0 +1,140 @@
+{
+ "id": "gen-030",
+ "question": "Which novel won the 2025 Booker Prize?",
+ "category": "recent",
+ "as_of": "2026-12-15",
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 0,
+ "queries": [
+  "Which novel won the 2025 Booker Prize?",
+  "novel won 2025 Booker Prize"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "Which novel won the 2025 Booker Prize?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "tavily",
+   "query": "novel won 2025 Booker Prize",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "novel won 2025 Booker Prize",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which novel won the 2025 Booker Prize?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "novel won 2025 Booker Prize",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "Which novel won the 2025 Booker Prize?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.015,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "Which novel won the 2025 Booker Prize?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.015,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "novel won 2025 Booker Prize",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.015,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "ddgs",
+   "query": "Which novel won the 2025 Booker Prize?",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 0.031,
+   "error": "DNSError: DNSError('error sending request for url (https://www.startpage.com/) > error resolving DNS > no connections available')"
+  },
+  {
+   "provider": "ddgs",
+   "query": "novel won 2025 Booker Prize",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 0.031,
+   "error": "DNSError: DNSError('error sending request for url (https://html.duckduckgo.com/html/) > error resolving DNS > no connections available')"
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2,
+  "exa": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Which novel won the 2025 Booker Prize?": [],
+  "novel won 2025 Booker Prize": []
+ },
+ "pages": [],
+ "not_picked": [],
+ "passages": [],
+ "finding": {
+  "status": "no_pages",
+  "note": "search returned nothing"
+ },
+ "prompt": {
+  "system": "",
+  "user": ""
+ },
+ "request": {},
+ "input_tokens": 0,
+ "input_tokens_system": 0,
+ "input_tokens_user": 0,
+ "schema_tokens": 0,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search tavily (Which novel won the 2025 Booker Prize?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search tavily (novel won 2025 Booker Prize): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (novel won 2025 Booker Prize): ConnectError [Errno 11001] getaddrinfo failed",
+  "search wikipedia (Which novel won the 2025 Booker Prize?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (novel won 2025 Booker Prize): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (Which novel won the 2025 Booker Prize?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (Which novel won the 2025 Booker Prize?): ConnectError [Errno 11001] getaddrinfo failed",
+  "search wikipedia (novel won 2025 Booker Prize): ConnectError [Errno 11001] getaddrinfo failed",
+  "search ddgs (Which novel won the 2025 Booker Prize?): DDGSException DNSError: DNSError('error sending request for url (https://www.startpage.com/) > error resolving DNS > no connections available')",
+  "search ddgs (novel won 2025 Booker Prize): DDGSException DNSError: DNSError('error sending request for url (https://html.duckduckgo.com/html/) > error resolving DNS > no connections available')"
+ ],
+ "seconds": 0.1
+}

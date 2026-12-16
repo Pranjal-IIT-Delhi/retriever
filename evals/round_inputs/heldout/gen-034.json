@@ -1,0 +1,140 @@
+{
+ "id": "gen-034",
+ "question": "In what year did New Delhi's Lotus Temple, the Bahá'í House of Worship, open to the public?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 0,
+ "queries": [
+  "In what year did New Delhi's Lotus Temple, the Bahá'í House of Worship, open to the public?",
+  "New Delhi's Lotus Temple Bahá'í House Worship open public"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "New Delhi's Lotus Temple Bahá'í House Worship open public",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "In what year did New Delhi's Lotus Temple, the Bahá'í House of Worship, open to the public?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "In what year did New Delhi's Lotus Temple, the Bahá'í House of Worship, open to the public?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "New Delhi's Lotus Temple Bahá'í House Worship open public",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year did New Delhi's Lotus Temple, the Bahá'í House of Worship, open to the public?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "New Delhi's Lotus Temple Bahá'í House Worship open public",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "New Delhi's Lotus Temple Bahá'í House Worship open public",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year did New Delhi's Lotus Temple, the Bahá'í House of Worship, open to the public?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.016,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "ddgs",
+   "query": "In what year did New Delhi's Lotus Temple, the Bahá'í House of Worship, open to the public?",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 0.031,
+   "error": "DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=In+what+year+did+New+Delhi%27s+Lotus+Temple%2C+the+Bah%C3%A1%27%C3%AD+House+of+Worship%2C+open+to+the+public%3F) > er"
+  },
+  {
+   "provider": "ddgs",
+   "query": "New Delhi's Lotus Temple Bahá'í House Worship open public",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 0.047,
+   "error": "DNSError: DNSError('error sending request for url (https://search.brave.com/search?q=New+Delhi%27s+Lotus+Temple+Bah%C3%A1%27%C3%AD+House+Worship+open+public&source=web) > error resolving DNS > no conn"
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "jina": 2,
+  "exa": 2,
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "In what year did New Delhi's Lotus Temple, the Bahá'í House of Worship, open to the public?": [],
+  "New Delhi's Lotus Temple Bahá'í House Worship open public": []
+ },
+ "pages": [],
+ "not_picked": [],
+ "passages": [],
+ "finding": {
+  "status": "no_pages",
+  "note": "search returned nothing"
+ },
+ "prompt": {
+  "system": "",
+  "user": ""
+ },
+ "request": {},
+ "input_tokens": 0,
+ "input_tokens_system": 0,
+ "input_tokens_user": 0,
+ "schema_tokens": 0,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search tavily (New Delhi's Lotus Temple Bahá'í House Worship open public): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (In what year did New Delhi's Lotus Temple, the Bahá'í House ): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (In what year did New Delhi's Lotus Temple, the Bahá'í House ): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (New Delhi's Lotus Temple Bahá'í House Worship open public): ConnectError [Errno 11001] getaddrinfo failed",
+  "search wikipedia (In what year did New Delhi's Lotus Temple, the Bahá'í House ): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (New Delhi's Lotus Temple Bahá'í House Worship open public): ConnectError [Errno 11001] getaddrinfo failed",
+  "search wikipedia (New Delhi's Lotus Temple Bahá'í House Worship open public): ConnectError [Errno 11001] getaddrinfo failed",
+  "search tavily (In what year did New Delhi's Lotus Temple, the Bahá'í House ): ConnectError [Errno 11001] getaddrinfo failed",
+  "search ddgs (In what year did New Delhi's Lotus Temple, the Bahá'í House ): DDGSException DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=In+what+year+did+New+Delhi%27s+Lotus+Temple%2C+the+Bah%C3%A1%27%C3%AD+House+of+Worship%2C+open+to+the+public%3F) > er",
+  "search ddgs (New Delhi's Lotus Temple Bahá'í House Worship open public): DDGSException DNSError: DNSError('error sending request for url (https://search.brave.com/search?q=New+Delhi%27s+Lotus+Temple+Bah%C3%A1%27%C3%AD+House+Worship+open+public&source=web) > error resolving DNS > no conn"
+ ],
+ "seconds": 0.1
+}

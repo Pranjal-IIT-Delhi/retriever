@@ -1,0 +1,717 @@
+{
+ "id": "gen-053",
+ "question": "Which port number is registered for IMAP over TLS (IMAPS)?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which port number is registered for IMAP over TLS (IMAPS)?",
+  "port number registered IMAP over TLS IMAPS"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "port number registered IMAP over TLS IMAPS",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.891,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "port number registered IMAP over TLS IMAPS",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.891,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Which port number is registered for IMAP over TLS (IMAPS)?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.032,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which port number is registered for IMAP over TLS (IMAPS)?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.188,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which port number is registered for IMAP over TLS (IMAPS)?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.36,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "port number registered IMAP over TLS IMAPS",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.032,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which port number is registered for IMAP over TLS (IMAPS)?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.25,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "port number registered IMAP over TLS IMAPS",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.375,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Which port number is registered for IMAP over TLS (IMAPS)?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Internet_Message_Access_Protocol",
+    "title": "Internet Message Access Protocol - Wikipedia",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.auditmypc.com/tcp-port-993.asp",
+    "title": "TCP Port 993 - IMAPS (IMAP over TLS) | AuditMyPC",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.iana.org/assignments/service-names-port-numbers?search=imap",
+    "title": "Service Name and Transport Protocol Port Number Registry",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://sparkmailapp.com/glossary/imap",
+    "title": "What is IMAP? Email Protocol Definition & How It Works",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://serverfault.com/questions/1019523/imaps-ssl-or-tls",
+    "title": "IMAPS, SSL or TLS - Server Fault",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Domain_Name_System",
+    "title": "Domain Name System",
+    "provider": "wikipedia"
+   }
+  ],
+  "port number registered IMAP over TLS IMAPS": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Internet_Message_Access_Protocol",
+    "title": "Internet Message Access Protocol - Wikipedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.iana.org/assignments/service-names-port-numbers?search=imap",
+    "title": "Service Name and Transport Protocol Port Number Registry",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://sparkmailapp.com/glossary/imap",
+    "title": "What is IMAP? Email Protocol Definition & How It Works",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://serverfault.com/questions/1019523/imaps-ssl-or-tls",
+    "title": "IMAPS, SSL or TLS",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Domain_Name_System",
+    "title": "Domain Name System",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.rfc-editor.org/info/rfc8314/",
+    "title": "RFC 8314: Cleartext Considered Obsolete: Use of Transport Layer Security (TLS) for Email Submission and Access | RFC Editor",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Internet_Message_Access_Protocol",
+   "site": "en.wikipedia.org",
+   "title": "Internet Message Access Protocol - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17957
+  },
+  {
+   "rank": 2,
+   "url": "https://www.auditmypc.com/tcp-port-993.asp",
+   "site": "auditmypc.com",
+   "title": "TCP Port 993 - IMAPS (IMAP over TLS) | AuditMyPC",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4911
+  },
+  {
+   "rank": 3,
+   "url": "https://sparkmailapp.com/glossary/imap",
+   "site": "sparkmailapp.com",
+   "title": "What is IMAP? Email Protocol Definition & How It Works",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6059
+  },
+  {
+   "rank": 4,
+   "url": "https://serverfault.com/questions/1019523/imaps-ssl-or-tls",
+   "site": "serverfault.com",
+   "title": "IMAPS, SSL or TLS",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.iana.org/assignments/service-names-port-numbers?search=imap",
+   "site": "iana.org",
+   "title": "Service Name and Transport Protocol Port Number Registry",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3000
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Domain_Name_System",
+   "site": "en.wikipedia.org",
+   "title": "Domain Name System",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 66523
+  },
+  {
+   "rank": 7,
+   "url": "https://www.rfc-editor.org/info/rfc8314/",
+   "site": "rfc-editor.org",
+   "title": "RFC 8314: Cleartext Considered Obsolete: Use of Transport Layer Security (TLS) for Email Submission and Access | RFC Editor",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 62363
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Internet_Message_Access_Protocol",
+   "title": "Internet Message Access Protocol - Wikipedia",
+   "start": 398,
+   "context": "",
+   "words": 129,
+   "text": "In computing, the Internet Message Access Protocol (IMAP) is an Internet standard protocol used by email clients to retrieve email messages from a mail server over a TCP/IP connection.[1] IMAP is defined by RFC 9051.\nIMAP was designed with the goal of permitting complete management of an email box by multiple email clients; therefore, clients generally leave messages on the server until the user explicitly deletes them. An IMAP server typically listens on port number 143. IMAP over SSL/TLS (IMAPS) is assigned the port number 993.[2][3]\nVirtually all modern e-mail clients and servers support IMAP, which along with the earlier POP3 (Post Office Protocol) are the two most prevalent standard protocols for email retrieval.[4] Many webmail service providers such as Gmail and Outlook.com also support both IMAP and POP3."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.auditmypc.com/tcp-port-993.asp",
+   "title": "TCP Port 993 - IMAPS (IMAP over TLS)",
+   "start": 1048,
+   "context": "",
+   "words": 121,
+   "text": "Two paths to encrypted IMAP exist in practice. Port 993 uses implicit TLS, where the encrypted session begins immediately on connection. Port 143 with STARTTLS uses explicit TLS, where the connection starts in plaintext and upgrades to TLS after a STARTTLS command. Both produce an encrypted session in the end; implicit TLS on 993 is more straightforward, harder to misconfigure, and is the path most modern documentation recommends.\nPort 993 is also defined for UDP in the IANA registry, but only as “Reserved” with no service name assigned. UDP/993 is not used in practice.\nAbout TCP Port 993\nPort 993 is registered with the Internet Assigned Numbers Authority (IANA) for imaps. The IANA description reads: ‘IMAP over TLS protocol’.\nSecurity Considerations"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.rfc-editor.org/info/rfc8314/",
+   "title": "RFC 8314: Cleartext Considered Obsolete: Use of Transport Layer Security (TLS) for Email Submission and Access | RFC Editor",
+   "start": 43463,
+   "context": "",
+   "words": 130,
+   "text": "RFC 8314         Use of TLS for Email Submission/Access     January 2018\n7.2.  IMAPS Port Registration Update\n   IANA has updated the registration of the TCP well-known port 993\n   using the following template [RFC6335]:\n     Service Name: imaps\n     Transport Protocol: TCP\n     Assignee: IESG <iesg@ietf.org>\n     Contact: IETF Chair <chair@ietf.org>\n     Description: IMAP over TLS protocol\n     Reference: RFC 8314\n     Port Number: 993\n   No changes to existing UDP port assignments for pop3s or imaps are\n   being requested.\n7.3.  Submissions Port Registration\n   IANA has assigned an alternate usage of TCP port 465 in addition to\n   the current assignment using the following template [RFC6335]:\n     Service Name: submissions\n     Transport Protocol: TCP\n     Assignee: IESG <iesg@ietf.org>\n     Contact: IETF Chair <chair@ietf.org>\n     Description: Message Submission over TLS protocol\n     Reference: RFC 8314\n     Port Number: 465\n   This is a one-time procedural exception to the rules in [RFC6335]."
+  },
+  {
+   "id": "P4",
+   "url": "https://sparkmailapp.com/glossary/imap",
+   "title": "What is IMAP? Email Protocol Definition & How It Works",
+   "start": 979,
+   "context": "",
+   "words": 152,
+   "text": "IMAP was created by Mark Crispin in 1986 as an alternative to Post Office Protocol (POP), which was used to download messages from the email server to the local device.\nThe big difference is where your emails live. Unlike POP, IMAP stores your messages and folder structure on the mail server, working similarly to cloud email.Virtually all modern email clients and servers support IMAP, which along with the earlier POP3 are the two most prevalent standard protocols for email retrievalGmail, Outlook, Yahoo Mail all use IMAP. It's the default these days.\nIMAP runs on a client-server model. Your email app (the client) talks to the mail server using specific commands.\nAn IMAP server typically listens on port number 143, while IMAP over SSL/TLS (IMAPS) is assigned the port number 993.Port 143 is unencrypted and shouldn't be exposed to the internet. Port 993 adds TLS encryption, which is what you should actually use."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.auditmypc.com/tcp-port-993.asp",
+   "title": "TCP Port 993 - IMAPS (IMAP over TLS)",
+   "start": 0,
+   "context": "",
+   "words": 162,
+   "text": "Port 993 is the standard port for IMAPS, the encrypted version of the Internet Message Access Protocol. When an email client retrieves messages from a mail server using IMAPS, it connects to TCP port 993 and negotiates a TLS encrypted session before sending any credentials or message contents. Once the session is established, the client and server exchange ordinary IMAP commands inside the encrypted tunnel, hidden from anyone observing the network in between. The port is currently specified in RFC 8314 (2018), which formalized implicit TLS for mail submission and retrieval, alongside the IMAP4rev2 specification in RFC 9051 (2021).\nIMAPS on port 993 is the modern default for retrieving mail. Almost every consumer mail provider (Gmail, Outlook.com, Yahoo Mail, Apple iCloud Mail) accepts IMAPS connections on port 993, and almost every modern mail client uses it by default for any account configured with IMAP retrieval. The unencrypted variant, IMAP on port 143, still exists but is increasingly disabled on internet-facing mail servers."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.iana.org/assignments/service-names-port-numbers?search=imap",
+   "title": "Service Name and Transport Protocol Port Number Registry",
+   "start": 1974,
+   "context": "",
+   "words": 165,
+   "text": "Available Formats\n| Service Name | Port Number | Transport Protocol | Description | Assignee | Contact | Registration Date | Modification Date | Reference | Service Code | Unauthorized Use Reported | Assignment Notes | \n|---|---|---|---|---|---|---|---|---|---|---|---|\n| imap | 143 | tcp | Internet Message Access Protocol | IESG | IETF Chair |  | 2021-02-22 | RFC 3501; RFC 9051 |  |  |  | \n| imap3 | 220 | tcp | Interactive Mail Access Protocol v3 | James Rice | James Rice |  |  |  |  |  |  | \n| imap3 | 220 | udp | Interactive Mail Access Protocol v3 | James Rice | James Rice |  |  |  |  |  |  | \n| imaps | 993 | tcp | IMAP over TLS protocol | IESG | IETF Chair |  | 2021-02-22 | RFC 3501; RFC 8314; RFC 9051 |  |  |  | \n| imap2 |  |  | Interim Mail Access Protocol version 2 |  |  |  |  |  |  |  |  |"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.rfc-editor.org/info/rfc8314/",
+   "title": "RFC 8314: Cleartext Considered Obsolete: Use of Transport Layer Security (TLS) for Email Submission and Access | RFC Editor",
+   "start": 11744,
+   "context": "",
+   "words": 127,
+   "text": "port 995), a TLS handshake begins immediately.  Clients MUST\n   implement the certificate validation mechanism described in\n   [RFC7817].  Once the TLS session is established, POP3 [RFC1939]\n   protocol messages are exchanged as TLS application data for the\n   remainder of the TCP connection.  After the server sends an +OK\n   greeting, the server and client MUST enter the AUTHORIZATION state,\n   even if a client certificate was supplied during the TLS handshake.\n   See Sections 5.5 and 4.2 for additional information on client\n   certificate authentication.  See Section 7.1 for port registration\n   information.\n3.2.  Implicit TLS for IMAP\n   When a TCP connection is established for the \"imaps\" service (default\n   port 993), a TLS handshake begins immediately.  Clients MUST\n   implement the certificate validation mechanism described in\n   [RFC7817].  Once the TLS session is established, IMAP [RFC3501]"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.auditmypc.com/tcp-port-993.asp",
+   "title": "TCP Port 993 - IMAPS (IMAP over TLS)",
+   "start": 1808,
+   "context": "",
+   "words": 176,
+   "text": "Port 993 is the recommended encrypted alternative to port 143 for retrieving mail, and the protocol itself is well-defended at the transport layer. Direct attacks against modern IMAPS servers are uncommon in our data. The 32 IDS rules referencing port 993 reflect this: every single rule in the dataset targets one specific historical vulnerability rather than ongoing attack patterns against the IMAP protocol.\nThat vulnerability is Heartbleed (CVE-2014-0160), the OpenSSL flaw disclosed in April 2014 that allowed attackers to read arbitrary memory contents from a vulnerable TLS endpoint. Heartbleed affected any service running OpenSSL with a vulnerable version of the heartbeat extension, which made every TLS-bearing port a potential target, including IMAPS on 993, HTTPS on 443, and many others. The IDS rules in our dataset detect both the malformed heartbeat read overrun attempts and the suspiciously large heartbeat responses that indicate a successful exploit. The flaw was patched within days of disclosure, and modern OpenSSL builds have not been vulnerable for over a decade. The rules remain useful for detecting attacks against unpatched legacy systems."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich port number is registered for IMAP over TLS (IMAPS)?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Internet Message Access Protocol - Wikipedia)\nIn computing, the Internet Message Access Protocol (IMAP) is an Internet standard protocol used by email clients to retrieve email messages from a mail server over a TCP/IP connection.[1] IMAP is defined by RFC 9051.\nIMAP was designed with the goal of permitting complete management of an email box by multiple email clients; therefore, clients generally leave messages on the server until the user explicitly deletes them. An IMAP server typically listens on port number 143. IMAP over SSL/TLS (IMAPS) is assigned the port number 993.[2][3]\nVirtually all modern e-mail clients and servers support IMAP, which along with the earlier POP3 (Post Office Protocol) are the two most prevalent standard protocols for email retrieval.[4] Many webmail service providers such as Gmail and Outlook.com also support both IMAP and POP3.\n\n[P2] (from TCP Port 993 - IMAPS (IMAP over TLS))\nTwo paths to encrypted IMAP exist in practice. Port 993 uses implicit TLS, where the encrypted session begins immediately on connection. Port 143 with STARTTLS uses explicit TLS, where the connection starts in plaintext and upgrades to TLS after a STARTTLS command. Both produce an encrypted session in the end; implicit TLS on 993 is more straightforward, harder to misconfigure, and is the path most modern documentation recommends.\nPort 993 is also defined for UDP in the IANA registry, but only as “Reserved” with no service name assigned. UDP/993 is not used in practice.\nAbout TCP Port 993\nPort 993 is registered with the Internet Assigned Numbers Authority (IANA) for imaps. The IANA description reads: ‘IMAP over TLS protocol’.\nSecurity Considerations\n\n[P3] (from RFC 8314: Cleartext Considered Obsolete: Use of Transport Layer Security (TLS) for Email Submission and Access | RFC Editor)\nRFC 8314         Use of TLS for Email Submission/Access     January 2018\n7.2.  IMAPS Port Registration Update\n   IANA has updated the registration of the TCP well-known port 993\n   using the following template [RFC6335]:\n     Service Name: imaps\n     Transport Protocol: TCP\n     Assignee: IESG <iesg@ietf.org>\n     Contact: IETF Chair <chair@ietf.org>\n     Description: IMAP over TLS protocol\n     Reference: RFC 8314\n     Port Number: 993\n   No changes to existing UDP port assignments for pop3s or imaps are\n   being requested.\n7.3.  Submissions Port Registration\n   IANA has assigned an alternate usage of TCP port 465 in addition to\n   the current assignment using the following template [RFC6335]:\n     Service Name: submissions\n     Transport Protocol: TCP\n     Assignee: IESG <iesg@ietf.org>\n     Contact: IETF Chair <chair@ietf.org>\n     Description: Message Submission over TLS protocol\n     Reference: RFC 8314\n     Port Number: 465\n   This is a one-time procedural exception to the rules in [RFC6335].\n\n[P4] (from What is IMAP? Email Protocol Definition & How It Works)\nIMAP was created by Mark Crispin in 1986 as an alternative to Post Office Protocol (POP), which was used to download messages from the email server to the local device.\nThe big difference is where your emails live. Unlike POP, IMAP stores your messages and folder structure on the mail server, working similarly to cloud email.Virtually all modern email clients and servers support IMAP, which along with the earlier POP3 are the two most prevalent standard protocols for email retrievalGmail, Outlook, Yahoo Mail all use IMAP. It's the default these days.\nIMAP runs on a client-server model. Your email app (the client) talks to the mail server using specific commands.\nAn IMAP server typically listens on port number 143, while IMAP over SSL/TLS (IMAPS) is assigned the port number 993.Port 143 is unencrypted and shouldn't be exposed to the internet. Port 993 adds TLS encryption, which is what you should actually use.\n\n[P5] (from TCP Port 993 - IMAPS (IMAP over TLS))\nPort 993 is the standard port for IMAPS, the encrypted version of the Internet Message Access Protocol. When an email client retrieves messages from a mail server using IMAPS, it connects to TCP port 993 and negotiates a TLS encrypted session before sending any credentials or message contents. Once the session is established, the client and server exchange ordinary IMAP commands inside the encrypted tunnel, hidden from anyone observing the network in between. The port is currently specified in RFC 8314 (2018), which formalized implicit TLS for mail submission and retrieval, alongside the IMAP4rev2 specification in RFC 9051 (2021).\nIMAPS on port 993 is the modern default for retrieving mail. Almost every consumer mail provider (Gmail, Outlook.com, Yahoo Mail, Apple iCloud Mail) accepts IMAPS connections on port 993, and almost every modern mail client uses it by default for any account configured with IMAP retrieval. The unencrypted variant, IMAP on port 143, still exists but is increasingly disabled on internet-facing mail servers.\n\n[P6] (from Service Name and Transport Protocol Port Number Registry)\nAvailable Formats\n| Service Name | Port Number | Transport Protocol | Description | Assignee | Contact | Registration Date | Modification Date | Reference | Service Code | Unauthorized Use Reported | Assignment Notes | \n|---|---|---|---|---|---|---|---|---|---|---|---|\n| imap | 143 | tcp | Internet Message Access Protocol | IESG | IETF Chair |  | 2021-02-22 | RFC 3501; RFC 9051 |  |  |  | \n| imap3 | 220 | tcp | Interactive Mail Access Protocol v3 | James Rice | James Rice |  |  |  |  |  |  | \n| imap3 | 220 | udp | Interactive Mail Access Protocol v3 | James Rice | James Rice |  |  |  |  |  |  | \n| imaps | 993 | tcp | IMAP over TLS protocol | IESG | IETF Chair |  | 2021-02-22 | RFC 3501; RFC 8314; RFC 9051 |  |  |  | \n| imap2 |  |  | Interim Mail Access Protocol version 2 |  |  |  |  |  |  |  |  |\n\n[P7] (from RFC 8314: Cleartext Considered Obsolete: Use of Transport Layer Security (TLS) for Email Submission and Access | RFC Editor)\nport 995), a TLS handshake begins immediately.  Clients MUST\n   implement the certificate validation mechanism described in\n   [RFC7817].  Once the TLS session is established, POP3 [RFC1939]\n   protocol messages are exchanged as TLS application data for the\n   remainder of the TCP connection.  After the server sends an +OK\n   greeting, the server and client MUST enter the AUTHORIZATION state,\n   even if a client certificate was supplied during the TLS handshake.\n   See Sections 5.5 and 4.2 for additional information on client\n   certificate authentication.  See Section 7.1 for port registration\n   information.\n3.2.  Implicit TLS for IMAP\n   When a TCP connection is established for the \"imaps\" service (default\n   port 993), a TLS handshake begins immediately.  Clients MUST\n   implement the certificate validation mechanism described in\n   [RFC7817].  Once the TLS session is established, IMAP [RFC3501]\n\n[P8] (from TCP Port 993 - IMAPS (IMAP over TLS))\nPort 993 is the recommended encrypted alternative to port 143 for retrieving mail, and the protocol itself is well-defended at the transport layer. Direct attacks against modern IMAPS servers are uncommon in our data. The 32 IDS rules referencing port 993 reflect this: every single rule in the dataset targets one specific historical vulnerability rather than ongoing attack patterns against the IMAP protocol.\nThat vulnerability is Heartbleed (CVE-2014-0160), the OpenSSL flaw disclosed in April 2014 that allowed attackers to read arbitrary memory contents from a vulnerable TLS endpoint. Heartbleed affected any service running OpenSSL with a vulnerable version of the heartbeat extension, which made every TLS-bearing port a potential target, including IMAPS on 993, HTTPS on 443, and many others. The IDS rules in our dataset detect both the malformed heartbeat read overrun attempts and the suspiciously large heartbeat responses that indicate a successful exploit. The flaw was patched within days of disclosure, and modern OpenSSL builds have not been vulnerable for over a decade. The rules remain useful for detecting attacks against unpatched legacy systems.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2470,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1918,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 13.7
+}

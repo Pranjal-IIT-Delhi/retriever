@@ -1,0 +1,727 @@
+{
+ "id": "gen-126",
+ "question": "In which city was the architect who designed the Sydney Opera House born?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which city was the architect who designed the Sydney Opera House born?",
+  "city architect designed Sydney Opera House born"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "city architect designed Sydney Opera House born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In which city was the architect who designed the Sydney Opera House born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "city architect designed Sydney Opera House born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.156,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In which city was the architect who designed the Sydney Opera House born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.515,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In which city was the architect who designed the Sydney Opera House born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.359,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In which city was the architect who designed the Sydney Opera House born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.688,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "city architect designed Sydney Opera House born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.781,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "city architect designed Sydney Opera House born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.875,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "In which city was the architect who designed the Sydney Opera House born?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/J%C3%B8rn_Utzon",
+    "title": "Jørn Utzon",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.britannica.com/biography/Jorn-Utzon",
+    "title": "Jorn Utzon | Biography, Sydney Opera House, Buildings, Architecture, & Facts | Britannica",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://utzoncenter.dk/en/about-jorn-utzon-94",
+    "title": "About Jørn Utzon | Utzon Center",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.ebsco.com/research-starters/architecture/sydney-opera-house",
+    "title": "Sydney Opera House | Architecture | Research Starters | EBSCOhost",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.sydneyoperahouse.com/our-story/jorn-utzon",
+    "title": "Jørn Utzon AC",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Sydney",
+    "title": "Sydney",
+    "provider": "wikipedia"
+   }
+  ],
+  "city architect designed Sydney Opera House born": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/J%C3%B8rn_Utzon",
+    "title": "Jørn Utzon",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+    "title": "Sydney Opera House",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://utzoncenter.dk/en/about-jorn-utzon-94",
+    "title": "About Jørn Utzon | Utzon Center",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.sydneyoperahouse.com/our-story/jorn-utzon",
+    "title": "Jørn Utzon AC",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Sydney",
+    "title": "Sydney",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://kids.britannica.com/scholars/article/J%C3%B8rn-Utzon/74577",
+    "title": "Jørn Utzon\n                    \n                \n                - Scholars | Britannica Kids | Encyclopedia",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.ebsco.com/research-starters/architecture/sydney-opera-house",
+   "site": "ebsco.com",
+   "title": "Sydney Opera House | Architecture | Research Starters | EBSCOhost",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 20183
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+   "site": "en.wikipedia.org",
+   "title": "Sydney Opera House",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 65477
+  },
+  {
+   "rank": 3,
+   "url": "https://www.sydneyoperahouse.com/our-story/jorn-utzon",
+   "site": "sydneyoperahouse.com",
+   "title": "Jørn Utzon AC",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11238
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/J%C3%B8rn_Utzon",
+   "site": "en.wikipedia.org",
+   "title": "Jørn Utzon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 31063
+  },
+  {
+   "rank": 5,
+   "url": "https://www.britannica.com/biography/Jorn-Utzon",
+   "site": "britannica.com",
+   "title": "Jorn Utzon | Biography, Sydney Opera House, Buildings, Architecture, & Facts | Britannica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2200
+  },
+  {
+   "rank": 6,
+   "url": "https://kids.britannica.com/scholars/article/J%C3%B8rn-Utzon/74577",
+   "site": "kids.britannica.com",
+   "title": "Jørn Utzon\n                    \n                \n                - Scholars | Britannica Kids | Encyclopedia",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Sydney",
+   "site": "en.wikipedia.org",
+   "title": "Sydney",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://utzoncenter.dk/en/about-jorn-utzon-94",
+   "site": "utzoncenter.dk",
+   "title": "About Jørn Utzon | Utzon Center",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+   "title": "Sydney Opera House - Wikipedia",
+   "start": 1637,
+   "context": "",
+   "words": 134,
+   "text": "The Sydney Opera House is a multi-venue performing arts centre in Sydney, New South Wales, Australia. Located on the foreshore of Sydney Harbour, it is widely regarded as one of the world's most famous and distinctive buildings, and a masterpiece of 20th-century architecture.[3][4]\nDesigned by Danish architect Jørn Utzon and completed by an Australian architectural team headed by Peter Hall, the building was formally opened by Queen Elizabeth II on 20 October 1973,[5] 16 years after Utzon's 1957 selection as winner of an international design competition. The Government of New South Wales, led by the premier, Joseph Cahill, authorised work to begin in 1958 with Utzon directing construction. The government's decision to build Utzon's design is often overshadowed by circumstances that followed, including cost and scheduling overruns as well as the architect's ultimate resignation.[6]"
+  },
+  {
+   "id": "P2",
+   "url": "https://www.ebsco.com/research-starters/architecture/sydney-opera-house",
+   "title": "Sydney Opera House | Architecture | Research Starters | EBSCOhost",
+   "start": 11078,
+   "context": "",
+   "words": 147,
+   "text": "Designed by Danish architect Jørn Utzon, the Sydney Opera House was engineered by Ove Arup and Partners. The building contractors were the Australian firm M. R. Hornibrook. Australian architect Peter Hall worked on the design of the project during its later stages. Architects David Littlemore and Lionel Todd managed construction and contracts, respectively.\nThe Sydney Opera House’s distinctive exterior has made it one of the most recognizable buildings in the world. Its construction required cutting-edge technology and engineering. Its interior is just as distinctive, with performing spaces designed for both superior acoustics and sensory experiences. Utzon envisioned those experiences starting before visitors entered the building. He set the building on a high platform accessible by a large stairway, the Monumental Steps, so that as visitors ascended the steps, they gradually separated from the physical space they had left behind and prepared to enter the Opera House’s space."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.ebsco.com/research-starters/architecture/sydney-opera-house",
+   "title": "Sydney Opera House | Architecture | Research Starters | EBSCOhost",
+   "start": 0,
+   "context": "",
+   "words": 155,
+   "text": "RESEARCH STARTER\nSydney Opera House\nThe Sydney Opera House is a renowned performing arts and cultural center situated on Bennelong Point in Sydney, New South Wales, Australia. Its iconic design features sail-like roofs made of tiles that reflect sunlight, set atop a red granite platform, providing stunning views of Sydney Harbour. Designed by Danish architect Jørn Utzon, the Opera House has become a symbol of Australia, celebrated for its innovative architectural techniques and distinctive aesthetic.\nConstruction began in 1959, following an international design competition announced in 1954, and the building eventually opened in 1973, after overcoming significant financial and design challenges. The Opera House is home to various performance spaces, including the Concert Hall and the Joan Sutherland Theatre, and hosts a diverse array of events, from concerts to community gatherings. Recognized as a UNESCO World Heritage Site in 2007, it is regarded as a masterpiece of 20th-century architecture and has influenced many architects worldwide."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/J%C3%B8rn_Utzon",
+   "title": "Jørn Utzon - Wikipedia",
+   "start": 377,
+   "context": "",
+   "words": 123,
+   "text": "Jørn Oberg Utzon (Danish: [ˈjɶɐ̯ˀn ˈut.sʌn]; 9 April 1918 – 29 November 2008)[1] was a Danish architect. In 1957, he won an international design competition for his design of the Sydney Opera House in Australia. Utzon's revised design, which he completed in 1961, was the basis for the landmark, although it was not completed until 1973.[2]\nWhen the Sydney Opera House was declared a World Heritage Site on 28 June 2007, Utzon became only the second person to have received such recognition for one of his works during his lifetime, after Oscar Niemeyer.[3] Other noteworthy works include Bagsværd Church near Copenhagen and the National Assembly Building in Kuwait. He also made important contributions to housing design, especially with his Kingo Houses near Helsingør.[4]"
+  },
+  {
+   "id": "P5",
+   "url": "https://www.ebsco.com/research-starters/architecture/sydney-opera-house",
+   "title": "Sydney Opera House | Architecture | Research Starters | EBSCOhost",
+   "start": 1055,
+   "context": "",
+   "words": 170,
+   "text": "In recent years, the Sydney Opera House has also committed to sustainability initiatives, reflecting its ongoing relevance and importance in contemporary society.\nAuthored by: Lightner, Barb 1 of 3\nPublished in: 2020 2 of 3\nFull article\nSite Information\nOfficial Name: Sydney Opera House\nLocation: Sydney, New South Wales, Australia\nType: Building\nThe Sydney Opera House is a world-class performing arts and cultural centre located on Bennelong Point, a peninsula that juts into Sydney Harbour. A sculptural building set atop a pinkish-red granite platform, it is visible from all sides. Its billowing white sail-like roofs are made of tiles that reflect the sunlight; floor-to-ceiling windows made of custom glass provide panoramic views of Sydney and the harbor.\nDesigned by Danish architect Jørn Utzon, the Sydney Opera House was engineered by Ove Arup and Partners. The building contractors were the Australian firm M. R. Hornibrook. Australian architect Peter Hall worked on the design of the project during its later stages. Architects David Littlemore and Lionel Todd managed construction and contracts, respectively."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.britannica.com/biography/Jorn-Utzon",
+   "title": "Jorn Utzon | Biography, Sydney Opera House, Buildings, Architecture, & Facts | Britannica",
+   "start": 0,
+   "context": "",
+   "words": 353,
+   "text": "Quick Facts\n- Born:\n- April 9, 1918, Copenhagen, Denmark\n- Died:\n- November 29, 2008, Copenhagen (aged 90)\n- Awards And Honors:\n- Pritzker Prize (2003)\n- Notable Works:\n- Sydney Opera House\nSee all related content\n \nJørn Utzon\nJørn Utzon (born April 9, 1918, Copenhagen, Denmark—died November 29, 2008, Copenhagen) was a Danish architect best known for his dynamic, imaginative, but problematic design for the Sydney Opera House in Australia.\nUtzon studied at the Copenhagen School of Architecture (1937–42) and then spent three years in Stockholm, where he came under the influence of the Swedish architect Gunnar Asplund. He also studied in the United States, and, for a six-month period in 1946, he worked in the office of the Finnish architect and designer Alvar Aalto. Among his important early works were two houses in Denmark, his own at Hellebæk (1952) and another at Holte (1952–53).\n\nIn 1957 Utzon won the design competition for a new opera house at Sydney with a dramatic design that brought him international fame. Construction, however, posed a variety of problems, many resulting from the innovative nature of the design, a series of sail-like shells. He resigned from the project in 1966, but construction continued until September 1973. The completed Opera House is now Sydney’s best-known landmark. In 1999 Utzon agreed to return as the building’s architect, overseeing an improvement project. He redesigned the reception hall—the only interior space that had been true to his plans—and it opened in 2004 as the Utzon Room. Two years later a new colonnade was completed, marking the first alteration to the Opera House’s exterior since 1973. In 2007 the Opera House was designated a UNESCO World Heritage site.\n \nUtzon was also noted for two housing estates, one near Helsingør (1956) and another in Fredensborg in northern Sjælland (1957–60). Both made effective use of the surrounding terrain. His Bagsůaerd Church (1976) in suburban Copenhagen has the appearance of clustered farm buildings. He was given numerous awards for his works, including a gold medal by the Royal Institute of British Architects in 1978. In 2003 Utzon received the prestigious Pritzker Architecture Prize."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/J%C3%B8rn_Utzon",
+   "title": "Jørn Utzon - Wikipedia",
+   "start": 27059,
+   "context": "References",
+   "words": 125,
+   "text": "- ↑ \"Jan Gehl awarded key to the City of Sydney\". ArchitectureAu. Architecture AU. 9 February 2017. Retrieved 9 April 2017.\n- ↑ \"Jan Utzon on the Past and Future of the Sydney Opera House\". Architect Magazine. 11 October 2013. Retrieved 9 April 2017.\n- ↑ \"University honorary-award holders: Mr Joern Utzon\" (PDF). University of Sydney. 28 March 2003. Retrieved 20 October 2023.\n- ↑ \"Sydney Opera House's designer dies\". The New York Times. 30 November 2008. Retrieved 9 April 2017.\n- ↑ London, Paola Totaro in (30 November 2008). \"Joern Utzon dead\". The Sydney Morning Herald. Archived from the original on 3 October 2018.\n- ↑ \"Jørn Utzon Biography\" Archived 7 September 2011 at the Wayback Machine, Sydney Opera House. Retrieved 23 September 2011."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.sydneyoperahouse.com/our-story/jorn-utzon",
+   "title": "Jørn Utzon AC",
+   "start": 5616,
+   "context": "",
+   "words": 147,
+   "text": "The architecture\nBy the mid-1950s, modernism and the International Style of architecture had been in the ascendancy for 30 years. Rejecting the decorative motifs and ornamentalism of pre-WWI architecture, modernist architects preferred to reveal a building’s structure, emphasising function over form. Such modernist buildings typically resembled glass boxes, as did many of the entrants to the Sydney Opera House competition.\nIn contrast, Utzon’s design was more sculptural and embraced expressionism. Among the competition entries, it was singular in making full use of Bennelong Point’s harbour-side setting, which would allow the building to be viewed from every angle. In the same year that Utzon’s designs were selected in Sydney, Mies van Rohe’s Seagram building was under construction in New York. The Seagram building, completed in 1958, stands as both a highpoint of modernist architecture, and a testament to how far Utzon’s Opera House was ahead of its time."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which city was the architect who designed the Sydney Opera House born?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Sydney Opera House - Wikipedia)\nThe Sydney Opera House is a multi-venue performing arts centre in Sydney, New South Wales, Australia. Located on the foreshore of Sydney Harbour, it is widely regarded as one of the world's most famous and distinctive buildings, and a masterpiece of 20th-century architecture.[3][4]\nDesigned by Danish architect Jørn Utzon and completed by an Australian architectural team headed by Peter Hall, the building was formally opened by Queen Elizabeth II on 20 October 1973,[5] 16 years after Utzon's 1957 selection as winner of an international design competition. The Government of New South Wales, led by the premier, Joseph Cahill, authorised work to begin in 1958 with Utzon directing construction. The government's decision to build Utzon's design is often overshadowed by circumstances that followed, including cost and scheduling overruns as well as the architect's ultimate resignation.[6]\n\n[P2] (from Sydney Opera House | Architecture | Research Starters | EBSCOhost)\nDesigned by Danish architect Jørn Utzon, the Sydney Opera House was engineered by Ove Arup and Partners. The building contractors were the Australian firm M. R. Hornibrook. Australian architect Peter Hall worked on the design of the project during its later stages. Architects David Littlemore and Lionel Todd managed construction and contracts, respectively.\nThe Sydney Opera House’s distinctive exterior has made it one of the most recognizable buildings in the world. Its construction required cutting-edge technology and engineering. Its interior is just as distinctive, with performing spaces designed for both superior acoustics and sensory experiences. Utzon envisioned those experiences starting before visitors entered the building. He set the building on a high platform accessible by a large stairway, the Monumental Steps, so that as visitors ascended the steps, they gradually separated from the physical space they had left behind and prepared to enter the Opera House’s space.\n\n[P3] (from Sydney Opera House | Architecture | Research Starters | EBSCOhost)\nRESEARCH STARTER\nSydney Opera House\nThe Sydney Opera House is a renowned performing arts and cultural center situated on Bennelong Point in Sydney, New South Wales, Australia. Its iconic design features sail-like roofs made of tiles that reflect sunlight, set atop a red granite platform, providing stunning views of Sydney Harbour. Designed by Danish architect Jørn Utzon, the Opera House has become a symbol of Australia, celebrated for its innovative architectural techniques and distinctive aesthetic.\nConstruction began in 1959, following an international design competition announced in 1954, and the building eventually opened in 1973, after overcoming significant financial and design challenges. The Opera House is home to various performance spaces, including the Concert Hall and the Joan Sutherland Theatre, and hosts a diverse array of events, from concerts to community gatherings. Recognized as a UNESCO World Heritage Site in 2007, it is regarded as a masterpiece of 20th-century architecture and has influenced many architects worldwide.\n\n[P4] (from Jørn Utzon - Wikipedia)\nJørn Oberg Utzon (Danish: [ˈjɶɐ̯ˀn ˈut.sʌn]; 9 April 1918 – 29 November 2008)[1] was a Danish architect. In 1957, he won an international design competition for his design of the Sydney Opera House in Australia. Utzon's revised design, which he completed in 1961, was the basis for the landmark, although it was not completed until 1973.[2]\nWhen the Sydney Opera House was declared a World Heritage Site on 28 June 2007, Utzon became only the second person to have received such recognition for one of his works during his lifetime, after Oscar Niemeyer.[3] Other noteworthy works include Bagsværd Church near Copenhagen and the National Assembly Building in Kuwait. He also made important contributions to housing design, especially with his Kingo Houses near Helsingør.[4]\n\n[P5] (from Sydney Opera House | Architecture | Research Starters | EBSCOhost)\nIn recent years, the Sydney Opera House has also committed to sustainability initiatives, reflecting its ongoing relevance and importance in contemporary society.\nAuthored by: Lightner, Barb 1 of 3\nPublished in: 2020 2 of 3\nFull article\nSite Information\nOfficial Name: Sydney Opera House\nLocation: Sydney, New South Wales, Australia\nType: Building\nThe Sydney Opera House is a world-class performing arts and cultural centre located on Bennelong Point, a peninsula that juts into Sydney Harbour. A sculptural building set atop a pinkish-red granite platform, it is visible from all sides. Its billowing white sail-like roofs are made of tiles that reflect the sunlight; floor-to-ceiling windows made of custom glass provide panoramic views of Sydney and the harbor.\nDesigned by Danish architect Jørn Utzon, the Sydney Opera House was engineered by Ove Arup and Partners. The building contractors were the Australian firm M. R. Hornibrook. Australian architect Peter Hall worked on the design of the project during its later stages. Architects David Littlemore and Lionel Todd managed construction and contracts, respectively.\n\n[P6] (from Jorn Utzon | Biography, Sydney Opera House, Buildings, Architecture, & Facts | Britannica)\nQuick Facts\n- Born:\n- April 9, 1918, Copenhagen, Denmark\n- Died:\n- November 29, 2008, Copenhagen (aged 90)\n- Awards And Honors:\n- Pritzker Prize (2003)\n- Notable Works:\n- Sydney Opera House\nSee all related content\n \nJørn Utzon\nJørn Utzon (born April 9, 1918, Copenhagen, Denmark—died November 29, 2008, Copenhagen) was a Danish architect best known for his dynamic, imaginative, but problematic design for the Sydney Opera House in Australia.\nUtzon studied at the Copenhagen School of Architecture (1937–42) and then spent three years in Stockholm, where he came under the influence of the Swedish architect Gunnar Asplund. He also studied in the United States, and, for a six-month period in 1946, he worked in the office of the Finnish architect and designer Alvar Aalto. Among his important early works were two houses in Denmark, his own at Hellebæk (1952) and another at Holte (1952–53).\n\nIn 1957 Utzon won the design competition for a new opera house at Sydney with a dramatic design that brought him international fame. Construction, however, posed a variety of problems, many resulting from the innovative nature of the design, a series of sail-like shells. He resigned from the project in 1966, but construction continued until September 1973. The completed Opera House is now Sydney’s best-known landmark. In 1999 Utzon agreed to return as the building’s architect, overseeing an improvement project. He redesigned the reception hall—the only interior space that had been true to his plans—and it opened in 2004 as the Utzon Room. Two years later a new colonnade was completed, marking the first alteration to the Opera House’s exterior since 1973. In 2007 the Opera House was designated a UNESCO World Heritage site.\n \nUtzon was also noted for two housing estates, one near Helsingør (1956) and another in Fredensborg in northern Sjælland (1957–60). Both made effective use of the surrounding terrain. His Bagsůaerd Church (1976) in suburban Copenhagen has the appearance of clustered farm buildings. He was given numerous awards for his works, including a gold medal by the Royal Institute of British Architects in 1978. In 2003 Utzon received the prestigious Pritzker Architecture Prize.\n\n[P7] (from Jørn Utzon - Wikipedia; References)\n- ↑ \"Jan Gehl awarded key to the City of Sydney\". ArchitectureAu. Architecture AU. 9 February 2017. Retrieved 9 April 2017.\n- ↑ \"Jan Utzon on the Past and Future of the Sydney Opera House\". Architect Magazine. 11 October 2013. Retrieved 9 April 2017.\n- ↑ \"University honorary-award holders: Mr Joern Utzon\" (PDF). University of Sydney. 28 March 2003. Retrieved 20 October 2023.\n- ↑ \"Sydney Opera House's designer dies\". The New York Times. 30 November 2008. Retrieved 9 April 2017.\n- ↑ London, Paola Totaro in (30 November 2008). \"Joern Utzon dead\". The Sydney Morning Herald. Archived from the original on 3 October 2018.\n- ↑ \"Jørn Utzon Biography\" Archived 7 September 2011 at the Wayback Machine, Sydney Opera House. Retrieved 23 September 2011.\n\n[P8] (from Jørn Utzon AC)\nThe architecture\nBy the mid-1950s, modernism and the International Style of architecture had been in the ascendancy for 30 years. Rejecting the decorative motifs and ornamentalism of pre-WWI architecture, modernist architects preferred to reveal a building’s structure, emphasising function over form. Such modernist buildings typically resembled glass boxes, as did many of the entrants to the Sydney Opera House competition.\nIn contrast, Utzon’s design was more sculptural and embraced expressionism. Among the competition entries, it was singular in making full use of Bennelong Point’s harbour-side setting, which would allow the building to be viewed from every angle. In the same year that Utzon’s designs were selected in Sydney, Mies van Rohe’s Seagram building was under construction in New York. The Seagram building, completed in 1958, stands as both a highpoint of modernist architecture, and a testament to how far Utzon’s Opera House was ahead of its time.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2628,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2076,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 7.8
+}

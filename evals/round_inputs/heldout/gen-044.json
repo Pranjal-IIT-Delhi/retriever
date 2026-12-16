@@ -1,0 +1,754 @@
+{
+ "id": "gen-044",
+ "question": "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?",
+  "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.063,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.313,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.657,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.875,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.141,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.407,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.5,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.36,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900": [
+   {
+    "rank": 1,
+    "url": "https://www.congress.gov/crs-product/R47082",
+    "title": "Intergovernmental Panel on Climate Change: Sixth Assessment Report | Congress.gov | Library of Congress",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC%5FAR6%5FWGI%5FSPM.pdf",
+    "title": "Summary for Policymakers",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.slideshare.net/slideshow/nick-golledge-ipcc-sixth-assessment-report-presentation/250034780",
+    "title": "Nick Golledge - IPCC Sixth Assessment Report Presentation | PDF",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.ipcc.ch/2021/08/09/ar6-wg1-20210809-pr/",
+    "title": "Climate change widespread, rapid, and intensifying",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+    "title": "IPCC Sixth Assessment Report",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC%5FAR6%5FWGI%5FSPM%5FStand%5FAlone.pdf",
+    "title": "Summary for Policymakers (stand-alone version)",
+    "provider": "exa"
+   }
+  ],
+  "According to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?": [
+   {
+    "rank": 1,
+    "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-temperature",
+    "title": "Climate change: global temperature | NOAA Climate.gov",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf",
+    "title": "Summary for Policymakers",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM_final.pdf",
+    "title": "Climate Change 2021 - IPCC",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+    "title": "IPCC Sixth Assessment Report",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM_Stand_Alone.pdf",
+    "title": "Summary for Policymakers (stand-alone version)",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/IPCC_AR6_Climate_Change_2021:_The_Physical_Science_Basis",
+    "title": "IPCC Sixth Assessment Report - Wikipedia",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+   "site": "en.wikipedia.org",
+   "title": "IPCC Sixth Assessment Report",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 42271
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/IPCC_AR6_Climate_Change_2021:_The_Physical_Science_Basis",
+   "site": "en.wikipedia.org",
+   "title": "IPCC Sixth Assessment Report - Wikipedia",
+   "verdict": "duplicate",
+   "note": "same page as https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+   "via": "",
+   "chars": 42271
+  },
+  {
+   "rank": 3,
+   "url": "https://www.slideshare.net/slideshow/nick-golledge-ipcc-sixth-assessment-report-presentation/250034780",
+   "site": "slideshare.net",
+   "title": "Nick Golledge - IPCC Sixth Assessment Report Presentation | PDF",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10018
+  },
+  {
+   "rank": 4,
+   "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-temperature",
+   "site": "climate.gov",
+   "title": "Climate change: global temperature | NOAA Climate.gov",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10425
+  },
+  {
+   "rank": 5,
+   "url": "https://www.ipcc.ch/2021/08/09/ar6-wg1-20210809-pr/",
+   "site": "ipcc.ch",
+   "title": "Climate change widespread, rapid, and intensifying",
+   "verdict": "not needed",
+   "note": "trying the Jina Reader",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM_final.pdf",
+   "site": "ipcc.ch",
+   "title": "Climate Change 2021 - IPCC",
+   "verdict": "failed",
+   "note": "OSError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM_Stand_Alone.pdf",
+   "site": "ipcc.ch",
+   "title": "Summary for Policymakers (stand-alone version)",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.congress.gov/crs-product/R47082",
+   "site": "congress.gov",
+   "title": "Intergovernmental Panel on Climate Change: Sixth Assessment Report | Congress.gov | Library of Congress",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf",
+   "site": "ipcc.ch",
+   "title": "Summary for Policymakers",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [
+  {
+   "rank": 2,
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC%5FAR6%5FWGI%5FSPM.pdf",
+   "title": "Summary for Policymakers",
+   "provider": "exa",
+   "query": "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900",
+   "verdict": "not picked"
+  },
+  {
+   "rank": 6,
+   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC%5FAR6%5FWGI%5FSPM%5FStand%5FAlone.pdf",
+   "title": "Summary for Policymakers (stand-alone version)",
+   "provider": "exa",
+   "query": "According IPCC Sixth Assessment Report Working Group much warmer global surface temperature 2011–2020 1850–1900",
+   "verdict": "not picked"
+  }
+ ],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+   "title": "IPCC Sixth Assessment Report - Wikipedia",
+   "start": 88,
+   "context": "",
+   "words": 125,
+   "text": "The Sixth Assessment Report (AR6) of the United Nations (UN) Intergovernmental Panel on Climate Change (IPCC) is the sixth in a series of reports which assess the available scientific information on climate change. Three Working Groups (WGI, II, and III) covered the following topics: The Physical Science Basis (WGI); Impacts, Adaptation and Vulnerability (WGII); Mitigation of Climate Change (WGIII). Of these, the first study was published in 2021, the second report February 2022, and the third in April 2022. The final synthesis report was finished in March 2023. It served as the scientific foundation for the first Global Stocktake at the 2023 United Nations Climate Change Conference (COP28) and remains the primary baseline for international climate policy and the 2025–2026 revision of nationally determined contributions.[1]"
+  },
+  {
+   "id": "P2",
+   "url": "https://www.slideshare.net/slideshow/nick-golledge-ipcc-sixth-assessment-report-presentation/250034780",
+   "title": "Nick Golledge - IPCC Sixth Assessment Report Presentation | PDF",
+   "start": 1572,
+   "context": "",
+   "words": 96,
+   "text": "” A.1.2 “Global surface temperature was 1.09 \\[0.95 to 1.20\\] ◦ C higher in 2011–2020 than 1850–1900, with larger increases over land (1.59 \\[1.34 to 1.83\\] ◦ C) than over the ocean (0.88 \\[0.68 to 1.01\\] ◦ C).”  ](https://image.slidesharecdn.com/attachment1ar6headlineshighlightspresentation-210823214537/85/Nick-Golledge-IPCC-Sixth-Assessment-Report-Presentation-7-320.jpg)![A.1 “It is unequivocal that human influence has warmed the atmosphere, ocean and land.” A.2.2 “Global surface temperature has increased faster since 1970 than in any other 50-year period over at least the last 2000 years (high confidence).” A.1.2 “Each of the last four decades has been successively warmer than any decade that preceded it since 1850.” A."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.slideshare.net/slideshow/nick-golledge-ipcc-sixth-assessment-report-presentation/250034780",
+   "title": "Nick Golledge - IPCC Sixth Assessment Report Presentation | PDF",
+   "start": 2304,
+   "context": "",
+   "words": 100,
+   "text": "1.2 “Global surface temperature was 1.09 \\[0.95 to 1.20\\] ◦ C higher in 2011–2020 than 1850–1900, with larger increases over land (1.59 \\[1.34 to 1.83\\] ◦ C) than over the ocean (0.88 \\[0.68 to 1.01\\] ◦ C).”  ](https://image.slidesharecdn.com/attachment1ar6headlineshighlightspresentation-210823214537/85/Nick-Golledge-IPCC-Sixth-Assessment-Report-Presentation-8-320.jpg)![A.1 “It is unequivocal that human influence has warmed the atmosphere, ocean and land.” A.2.2 “Global surface temperature has increased faster since 1970 than in any other 50-year period over at least the last 2000 years (high confidence).” A.1.2 “Each of the last four decades has been successively warmer than any decade that preceded it since 1850.” A.1.2 “Global surface temperature was 1."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.slideshare.net/slideshow/nick-golledge-ipcc-sixth-assessment-report-presentation/250034780",
+   "title": "Nick Golledge - IPCC Sixth Assessment Report Presentation | PDF",
+   "start": 3070,
+   "context": "",
+   "words": 96,
+   "text": "09 \\[0.95 to 1.20\\] ◦ C higher in 2011–2020 than 1850–1900, with larger increases over land (1.59 \\[1.34 to 1.83\\] ◦ C) than over the ocean (0.88 \\[0.68 to 1.01\\] ◦ C).”  ](https://image.slidesharecdn.com/attachment1ar6headlineshighlightspresentation-210823214537/85/Nick-Golledge-IPCC-Sixth-Assessment-Report-Presentation-9-320.jpg)![A.1 “It is unequivocal that human influence has warmed the atmosphere, ocean and land.” A.2.2 “Global surface temperature has increased faster since 1970 than in any other 50-year period over at least the last 2000 years (high confidence).” A.1.2 “Each of the last four decades has been successively warmer than any decade that preceded it since 1850.” A.1.2 “Global surface temperature was 1.09 \\[0."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-temperature",
+   "title": "Climate change: global temperature",
+   "start": 6018,
+   "context": "",
+   "words": 155,
+   "text": "According to the latest Synthesis Report (pdf) from the Intergovernmental Panel on Climate Change, there is no debate about the cause of this warming trend:\nHuman activities, principally through emissions of greenhouse gases, have unequivocally caused global warming, with global surface temperature reaching 1.1°C above 1850-1900 in 2011-2020.\nIn the IPCC's Sixth Assessment Report on the Physical Basis of Climate Change, experts summarized the relative influence of all things known to affect Earth's average surface temperature:\nThe likely range of total human-caused global surface temperature increase from 1850–1900 to 2010–2019 is 0.8°C to 1.3°C, with a best estimate of 1.07°C [2.01 ˚F]. Over this period, it is likely that well-mixed greenhouse gases (GHGs) contributed a warming of 1.0°C to 2.0°C, and other human drivers (principally aerosols) contributed a cooling of 0.0°C to 0.8°C, natural (solar and volcanic) drivers changed global surface temperature by –0.1°C to +0.1°C, and internal variability changed it by –0.2°C to +0.2°C."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+   "title": "IPCC Sixth Assessment Report - Wikipedia",
+   "start": 32522,
+   "context": "References",
+   "words": 122,
+   "text": "- ↑ \"Dataset Collection Record: Summary for Policymakers of the Working Group I Contribution to the IPCC Sixth Assessment Report\". catalogue.ceda.ac.uk. Archived from the original on 2021-08-26. Retrieved 2021-08-22.\n- ↑ \"Sixth Assessment Report\". www.ipcc.ch. Archived from the original on 2021-08-09. Retrieved 2021-08-16.\n- 1 2 3 4 5 6 \"Key takeaways from the new IPCC report » Yale Climate Connections\". Yale Climate Connections. 2021-08-09. Archived from the original on 2021-08-10. Retrieved 2021-08-09.\n- 1 2 3 4 Summary for Policymakers. In: Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change (PDF). Cambridge University Press. In Press. 2021. Archived (PDF) from the original on 2021-08-11. Retrieved 2021-08-20."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/IPCC_Sixth_Assessment_Report",
+   "title": "IPCC Sixth Assessment Report - Wikipedia",
+   "start": 36120,
+   "context": "References",
+   "words": 134,
+   "text": "- ↑ Chapter 2: Terrestrial and Freshwater Ecosystems and their Services, in: IPCC WGII Sixth Assessment Report (PDF). IPCC. pp. 40–42. Archived from the original (PDF) on 2022-02-28. Retrieved 2022-03-06.\n- ↑ Ye, Yuan (2022-03-03). \"IPCC Warns China Will Be Hit Hard by Climate Change\". Sixth tone. Archived from the original on 2022-03-06. Retrieved 2022-03-06.\n- 1 2 3 4 5 6 7 Working group II contribution to the Sixth Assessment report of the Intergovernmental Panel on Climate Change, Summary for Policymakers (PDF). Intergovernmental panel on Climate Change, United Nations Environmental Programme, World Meteorological Organization. 2022-02-27. Archived from the original (PDF) on 2022-02-28. Retrieved 2022-03-02.\n- ↑ \"New time of the IPCC Working Group III press conference, 3 p.m. GMT on 4 April 2022 — IPCC\". Archived from the original on 2022-04-04. Retrieved 2022-04-04."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-temperature",
+   "title": "Climate change: global temperature",
+   "start": 9815,
+   "context": "",
+   "words": 85,
+   "text": "IPCC, 2023: Summary for Policymakers. In: Climate Change 2023: Synthesis Report. Contribution of Working Groups I, II and III to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change [Core Writing Team, H. Lee and J. Romero (eds.)]. IPCC, Geneva, Switzerland, pp. 1-34, doi: 10.59327/IPCC/AR6-9789291691647.001\nUSGCRP, 2017: Climate Science Special Report: Fourth National Climate Assessment, Volume I [Wuebbles, D.J., D.W. Fahey, K.A. Hibbard, D.J. Dokken, B.C. Stewart, and T.K. Maycock (eds.)]. U.S. Global Change Research Program, Washington, DC, USA, 470 pp., doi: 10.7930/J0J964J6."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nAccording to the IPCC Sixth Assessment Report (Working Group I), how much warmer was global surface temperature in 2011–2020 than in 1850–1900?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from IPCC Sixth Assessment Report - Wikipedia)\nThe Sixth Assessment Report (AR6) of the United Nations (UN) Intergovernmental Panel on Climate Change (IPCC) is the sixth in a series of reports which assess the available scientific information on climate change. Three Working Groups (WGI, II, and III) covered the following topics: The Physical Science Basis (WGI); Impacts, Adaptation and Vulnerability (WGII); Mitigation of Climate Change (WGIII). Of these, the first study was published in 2021, the second report February 2022, and the third in April 2022. The final synthesis report was finished in March 2023. It served as the scientific foundation for the first Global Stocktake at the 2023 United Nations Climate Change Conference (COP28) and remains the primary baseline for international climate policy and the 2025–2026 revision of nationally determined contributions.[1]\n\n[P2] (from Nick Golledge - IPCC Sixth Assessment Report Presentation | PDF)\n” A.1.2 “Global surface temperature was 1.09 \\[0.95 to 1.20\\] ◦ C higher in 2011–2020 than 1850–1900, with larger increases over land (1.59 \\[1.34 to 1.83\\] ◦ C) than over the ocean (0.88 \\[0.68 to 1.01\\] ◦ C).”  ](https://image.slidesharecdn.com/attachment1ar6headlineshighlightspresentation-210823214537/85/Nick-Golledge-IPCC-Sixth-Assessment-Report-Presentation-7-320.jpg)![A.1 “It is unequivocal that human influence has warmed the atmosphere, ocean and land.” A.2.2 “Global surface temperature has increased faster since 1970 than in any other 50-year period over at least the last 2000 years (high confidence).” A.1.2 “Each of the last four decades has been successively warmer than any decade that preceded it since 1850.” A.\n\n[P3] (from Nick Golledge - IPCC Sixth Assessment Report Presentation | PDF)\n1.2 “Global surface temperature was 1.09 \\[0.95 to 1.20\\] ◦ C higher in 2011–2020 than 1850–1900, with larger increases over land (1.59 \\[1.34 to 1.83\\] ◦ C) than over the ocean (0.88 \\[0.68 to 1.01\\] ◦ C).”  ](https://image.slidesharecdn.com/attachment1ar6headlineshighlightspresentation-210823214537/85/Nick-Golledge-IPCC-Sixth-Assessment-Report-Presentation-8-320.jpg)![A.1 “It is unequivocal that human influence has warmed the atmosphere, ocean and land.” A.2.2 “Global surface temperature has increased faster since 1970 than in any other 50-year period over at least the last 2000 years (high confidence).” A.1.2 “Each of the last four decades has been successively warmer than any decade that preceded it since 1850.” A.1.2 “Global surface temperature was 1.\n\n[P4] (from Nick Golledge - IPCC Sixth Assessment Report Presentation | PDF)\n09 \\[0.95 to 1.20\\] ◦ C higher in 2011–2020 than 1850–1900, with larger increases over land (1.59 \\[1.34 to 1.83\\] ◦ C) than over the ocean (0.88 \\[0.68 to 1.01\\] ◦ C).”  ](https://image.slidesharecdn.com/attachment1ar6headlineshighlightspresentation-210823214537/85/Nick-Golledge-IPCC-Sixth-Assessment-Report-Presentation-9-320.jpg)![A.1 “It is unequivocal that human influence has warmed the atmosphere, ocean and land.” A.2.2 “Global surface temperature has increased faster since 1970 than in any other 50-year period over at least the last 2000 years (high confidence).” A.1.2 “Each of the last four decades has been successively warmer than any decade that preceded it since 1850.” A.1.2 “Global surface temperature was 1.09 \\[0.\n\n[P5] (from Climate change: global temperature)\nAccording to the latest Synthesis Report (pdf) from the Intergovernmental Panel on Climate Change, there is no debate about the cause of this warming trend:\nHuman activities, principally through emissions of greenhouse gases, have unequivocally caused global warming, with global surface temperature reaching 1.1°C above 1850-1900 in 2011-2020.\nIn the IPCC's Sixth Assessment Report on the Physical Basis of Climate Change, experts summarized the relative influence of all things known to affect Earth's average surface temperature:\nThe likely range of total human-caused global surface temperature increase from 1850–1900 to 2010–2019 is 0.8°C to 1.3°C, with a best estimate of 1.07°C [2.01 ˚F]. Over this period, it is likely that well-mixed greenhouse gases (GHGs) contributed a warming of 1.0°C to 2.0°C, and other human drivers (principally aerosols) contributed a cooling of 0.0°C to 0.8°C, natural (solar and volcanic) drivers changed global surface temperature by –0.1°C to +0.1°C, and internal variability changed it by –0.2°C to +0.2°C.\n\n[P6] (from IPCC Sixth Assessment Report - Wikipedia; References)\n- ↑ \"Dataset Collection Record: Summary for Policymakers of the Working Group I Contribution to the IPCC Sixth Assessment Report\". catalogue.ceda.ac.uk. Archived from the original on 2021-08-26. Retrieved 2021-08-22.\n- ↑ \"Sixth Assessment Report\". www.ipcc.ch. Archived from the original on 2021-08-09. Retrieved 2021-08-16.\n- 1 2 3 4 5 6 \"Key takeaways from the new IPCC report » Yale Climate Connections\". Yale Climate Connections. 2021-08-09. Archived from the original on 2021-08-10. Retrieved 2021-08-09.\n- 1 2 3 4 Summary for Policymakers. In: Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change (PDF). Cambridge University Press. In Press. 2021. Archived (PDF) from the original on 2021-08-11. Retrieved 2021-08-20.\n\n[P7] (from IPCC Sixth Assessment Report - Wikipedia; References)\n- ↑ Chapter 2: Terrestrial and Freshwater Ecosystems and their Services, in: IPCC WGII Sixth Assessment Report (PDF). IPCC. pp. 40–42. Archived from the original (PDF) on 2022-02-28. Retrieved 2022-03-06.\n- ↑ Ye, Yuan (2022-03-03). \"IPCC Warns China Will Be Hit Hard by Climate Change\". Sixth tone. Archived from the original on 2022-03-06. Retrieved 2022-03-06.\n- 1 2 3 4 5 6 7 Working group II contribution to the Sixth Assessment report of the Intergovernmental Panel on Climate Change, Summary for Policymakers (PDF). Intergovernmental panel on Climate Change, United Nations Environmental Programme, World Meteorological Organization. 2022-02-27. Archived from the original (PDF) on 2022-02-28. Retrieved 2022-03-02.\n- ↑ \"New time of the IPCC Working Group III press conference, 3 p.m. GMT on 4 April 2022 — IPCC\". Archived from the original on 2022-04-04. Retrieved 2022-04-04.\n\n[P8] (from Climate change: global temperature)\nIPCC, 2023: Summary for Policymakers. In: Climate Change 2023: Synthesis Report. Contribution of Working Groups I, II and III to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change [Core Writing Team, H. Lee and J. Romero (eds.)]. IPCC, Geneva, Switzerland, pp. 1-34, doi: 10.59327/IPCC/AR6-9789291691647.001\nUSGCRP, 2017: Climate Science Special Report: Fourth National Climate Assessment, Volume I [Wuebbles, D.J., D.W. Fahey, K.A. Hibbard, D.J. Dokken, B.C. Stewart, and T.K. Maycock (eds.)]. U.S. Global Change Research Program, Washington, DC, USA, 470 pp., doi: 10.7930/J0J964J6.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2588,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2036,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 17.9
+}

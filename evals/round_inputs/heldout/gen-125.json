@@ -1,0 +1,726 @@
+{
+ "id": "gen-125",
+ "question": "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+  "college University Oxford Tim Berners-Lee attend undergraduate"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "college University Oxford Tim Berners-Lee attend undergraduate",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.953,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.266,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.281,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.485,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "college University Oxford Tim Berners-Lee attend undergraduate",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.688,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "college University Oxford Tim Berners-Lee attend undergraduate",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.766,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "college University Oxford Tim Berners-Lee attend undergraduate",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.063,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.531,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "college University Oxford Tim Berners-Lee attend undergraduate": [
+   {
+    "rank": 1,
+    "url": "https://amturing.acm.org/award_winners/berners-lee_8087960.cfm",
+    "title": "Sir Tim Berners-Lee - A.M. Turing Award Laureate",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.internethalloffame.org/official-biography-tim-berners-lee",
+    "title": "Official Biography: Tim Berners-Lee - Internet Hall of Fame",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.w3.org/People/Berners%2DLee/Longer.html",
+    "title": "Longer Bio for Tim Berners-Lee",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Oxford",
+    "title": "Christ Church, Oxford",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://blogs.bodleian.ox.ac.uk/archivesandmanuscripts/2014/01/07/scientists-of-the-future-tim-berners-lee/",
+    "title": "Scientists of the Future: Tim Berners-Lee | Archives and Manuscripts at the Bodleian Library",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+    "title": "Tim Berners-Lee",
+    "provider": "jina"
+   }
+  ],
+  "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?": [
+   {
+    "rank": 1,
+    "url": "https://amturing.acm.org/award_winners/berners-lee_8087960.cfm",
+    "title": "Sir Tim Berners-Lee - A.M. Turing Award Laureate",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.w3.org/People/Berners-Lee/Longer.html",
+    "title": "Longer Bio for Tim Berners-Lee",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://blogs.bodleian.ox.ac.uk/archivesandmanuscripts/2014/01/07/scientists-of-the-future-tim-berners-lee/",
+    "title": "Scientists of the Future: Tim Berners-Lee | Archives and Manuscripts at the Bodleian Library",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+    "title": "Tim Berners-Lee",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Oxford",
+    "title": "Christ Church, Oxford",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://trivialbiographies.blogspot.com/2011/02/tim-berners-lee.html",
+    "title": "Trivial Biographies: Tim Berners-Lee",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+   "site": "en.wikipedia.org",
+   "title": "Tim Berners-Lee",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 30823
+  },
+  {
+   "rank": 2,
+   "url": "https://www.w3.org/People/Berners-Lee/Longer.html",
+   "site": "w3.org",
+   "title": "Longer Bio for Tim Berners-Lee",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 13726
+  },
+  {
+   "rank": 3,
+   "url": "https://trivialbiographies.blogspot.com/2011/02/tim-berners-lee.html",
+   "site": "trivialbiographies.blogspot.com",
+   "title": "Trivial Biographies: Tim Berners-Lee",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7422
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Oxford",
+   "site": "en.wikipedia.org",
+   "title": "Christ Church, Oxford",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 33410
+  },
+  {
+   "rank": 5,
+   "url": "https://amturing.acm.org/award_winners/berners-lee_8087960.cfm",
+   "site": "amturing.acm.org",
+   "title": "Sir Tim Berners-Lee - A.M. Turing Award Laureate",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15855
+  },
+  {
+   "rank": 6,
+   "url": "https://www.internethalloffame.org/official-biography-tim-berners-lee",
+   "site": "internethalloffame.org",
+   "title": "Official Biography: Tim Berners-Lee - Internet Hall of Fame",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10287
+  },
+  {
+   "rank": 7,
+   "url": "https://blogs.bodleian.ox.ac.uk/archivesandmanuscripts/2014/01/07/scientists-of-the-future-tim-berners-lee/",
+   "site": "blogs.bodleian.ox.ac.uk",
+   "title": "Scientists of the Future: Tim Berners-Lee | Archives and Manuscripts at the Bodleian Library",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [
+  {
+   "rank": 3,
+   "url": "https://www.w3.org/People/Berners%2DLee/Longer.html",
+   "title": "Longer Bio for Tim Berners-Lee",
+   "provider": "exa",
+   "query": "college University Oxford Tim Berners-Lee attend undergraduate",
+   "verdict": "not picked"
+  }
+ ],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.internethalloffame.org/official-biography-tim-berners-lee",
+   "title": "Official Biography: Tim Berners-Lee - Internet Hall of Fame",
+   "start": 938,
+   "context": "",
+   "words": 150,
+   "text": "Tim Berners-Lee graduated from the Queen’s College at Oxford University, England, 1976. While there, he built his first computer with a soldering iron, TTL gates, an M6800 processor and an old television.\nHe spent two years with Plessey Telecommunications Ltd (Poole, Dorset, UK), a major UK Telecom equipment manufacturer, working on distributed transaction systems, message relays, and bar code technology.\nIn 1978 Tim left Plessey to join D.G Nash Ltd (Ferndown, Dorset, UK), where he wrote among other things typesetting software for intelligent printers, and a multitasking operating system.\nA year and a half spent as an independent consultant included a six-month stint (Jun-Dec 1980) as consultant software engineer at CERN. While there, he wrote for his own private use his first program for storing information including using random associations. Named “Enquire” and never published, this program formed the conceptual basis for the future development of the World Wide Web."
+  },
+  {
+   "id": "P2",
+   "url": "https://trivialbiographies.blogspot.com/2011/02/tim-berners-lee.html",
+   "title": "Tim Berners-Lee",
+   "start": 795,
+   "context": "",
+   "words": 132,
+   "text": "Berners-Lee studied physics at Queen's College, Oxford University, where he graduated with a bachelor's degree in 1976. He continued his education at The Queen's College, completing a master's degree in physics in 1978.\nCAREER RECORD After completing his education, Berners-Lee worked as a software engineer at Plessey Telecommunications, where he wrote typesetting software. He then moved toHere's his resume.\nCERN (European Organization for Nuclear Research) (1980-1993): Worked as a software engineer at CERN in Switzerland. Here, the need to share information efficiently among researchers from various countries led him to conceive the World Wide Web in 1989.\nWorld Wide Web Consortium (W3C) (1994-Present): Founded the W3C at MIT, a consortium dedicated to maintaining and extending web standards to ensure an open and interoperable Web for all. He currently serves as its Director."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.w3.org/People/Berners-Lee/Longer.html",
+   "title": "Longer Bio for Tim Berners-Lee",
+   "start": 886,
+   "context": "",
+   "words": 129,
+   "text": "Through 1991 and 1993, Tim continued working on the design of the Web, coordinating feedback from users across the Internet. His initial specifications of URIs, HTTP and HTML were refined and discussed in larger circles as the Web technology spread.\n\nTim Berners-Lee graduated from the Queen's College at Oxford University, England, 1976. Whilst there he built his first computer with a soldering iron, TTL gates, an M6800 processor and an old television.\n\nHe spent two years with Plessey Telecommunications Ltd (Poole, Dorset, UK) a major UK Telecom equipment manufacturer, working on distributed transaction systems, message relays, and bar code technology.\n\nIn 1978 Tim left Plessey to join D.G Nash Ltd (Ferndown, Dorset, UK), where he wrote among other things typesetting software for intelligent printers, and a multitasking operating system."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+   "title": "Tim Berners-Lee - Wikipedia",
+   "start": 25043,
+   "context": "References",
+   "words": 127,
+   "text": "- ↑ \"Sir Tim Berners-Lee joins Oxford's Department of Computer Science\". UK: University of Oxford. 27 October 2016.\n- ↑ \"Sir Tim Berners-Lee joins Oxford's Department of Computer Science and Christ Church\". UK: Christ Church, Oxford. 27 October 2016. Archived from the original on 25 June 2022. Retrieved 14 November 2016.\n- 1 2 3 4 5 McCarthy, Kieren (6 March 2017). \"Sir Tim Berners-Lee refuses to be King Canute, approves DRM as Web standard\". The Register. Situation Publishing. Archived from the original on 5 October 2018. Retrieved 30 May 2019.\n- 1 2 Cardoza, Christina (7 July 2017). \"DRM concerns arise as W3C's Tim Berners-Lee approves the EME specification\". SD Times. BZ Media LLC. Archived from the original on 30 May 2019. Retrieved 12 March 2019."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+   "title": "Tim Berners-Lee - Wikipedia",
+   "start": 17351,
+   "context": "",
+   "words": 147,
+   "text": "References\n- 1 2 3 Anon (2015). \"Berners-Lee, Sir Timothy (John)\". Who's Who (online Oxford University Press ed.). A & C Black. doi:10.1093/ww/9780199540884.013.U12699. (Subscription or UK public library membership required.)\n- ↑ \"Tim Berners-Lee\". Department of Computer Science. Retrieved 27 May 2020.\n- ↑ \"Sir Tim Berners-Lee joins Oxford's Department of Computer Science\". ox.ac.uk. University of Oxford. 27 October 2016. Retrieved 18 September 2018.\n- ↑ \"Tim Berners-Lee | MIT CSAIL\". www.csail.mit.edu. Retrieved 19 September 2021.\n- ↑ Foundation, Web (12 March 2019). \"30 years on, what's next #ForTheWeb?\". World Wide Web Foundation.\n- ↑ \"info.cern.ch – Tim Berners-Lee's proposal\". cern.ch. Info.cern.ch. Retrieved 21 December 2011.\n- ↑ Tim Berners Lee's own reference. The exact date is unknown.\n- ↑ Berners-Lee, Tim; Mark Fischetti (1999). Weaving the Web: The Original Design and Ultimate Destiny of the World Wide Web by its inventor. Britain: Orion Business. ISBN 978-0-7528-2090-3."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+   "title": "Tim Berners-Lee - Wikipedia",
+   "start": 30726,
+   "context": "",
+   "words": 18,
+   "text": "External links\n- Tim Berners-Lee on the W3C site\n- Tim Berners-Lee at TED\n- Appearances on C-SPAN"
+  },
+  {
+   "id": "P7",
+   "url": "https://trivialbiographies.blogspot.com/2011/02/tim-berners-lee.html",
+   "title": "Tim Berners-Lee",
+   "start": 2175,
+   "context": "",
+   "words": 7,
+   "text": "|  | \n| Tim Berners-Lee 2005 |"
+  },
+  {
+   "id": "P8",
+   "url": "https://amturing.acm.org/award_winners/berners-lee_8087960.cfm",
+   "title": "Sir Tim Berners-Lee",
+   "start": 1237,
+   "context": "",
+   "words": 121,
+   "text": "For inventing the World Wide Web, the first web browser, and the fundamental protocols and algorithms allowing the Web to scale.\nTim Berners-Lee grew up in London. Both of his parents (Mary Lee Woods and Conway Berners-Lee) were mathematicians, who had worked on the Ferranti Mark 1, a pioneering effort to commercialize the early Manchester computer. He inherited their interests, playing with electronics as a boy, but choosing physics for his university studies. After earning a degree from Queen’s College, Oxford in 1976 he worked on programming problems at several companies, before joining the European physics lab CERN in 1984. His initial job was in the data acquisition and control group, working to capture and process experimental data.\nInventing the Web"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Official Biography: Tim Berners-Lee - Internet Hall of Fame)\nTim Berners-Lee graduated from the Queen’s College at Oxford University, England, 1976. While there, he built his first computer with a soldering iron, TTL gates, an M6800 processor and an old television.\nHe spent two years with Plessey Telecommunications Ltd (Poole, Dorset, UK), a major UK Telecom equipment manufacturer, working on distributed transaction systems, message relays, and bar code technology.\nIn 1978 Tim left Plessey to join D.G Nash Ltd (Ferndown, Dorset, UK), where he wrote among other things typesetting software for intelligent printers, and a multitasking operating system.\nA year and a half spent as an independent consultant included a six-month stint (Jun-Dec 1980) as consultant software engineer at CERN. While there, he wrote for his own private use his first program for storing information including using random associations. Named “Enquire” and never published, this program formed the conceptual basis for the future development of the World Wide Web.\n\n[P2] (from Tim Berners-Lee)\nBerners-Lee studied physics at Queen's College, Oxford University, where he graduated with a bachelor's degree in 1976. He continued his education at The Queen's College, completing a master's degree in physics in 1978.\nCAREER RECORD After completing his education, Berners-Lee worked as a software engineer at Plessey Telecommunications, where he wrote typesetting software. He then moved toHere's his resume.\nCERN (European Organization for Nuclear Research) (1980-1993): Worked as a software engineer at CERN in Switzerland. Here, the need to share information efficiently among researchers from various countries led him to conceive the World Wide Web in 1989.\nWorld Wide Web Consortium (W3C) (1994-Present): Founded the W3C at MIT, a consortium dedicated to maintaining and extending web standards to ensure an open and interoperable Web for all. He currently serves as its Director.\n\n[P3] (from Longer Bio for Tim Berners-Lee)\nThrough 1991 and 1993, Tim continued working on the design of the Web, coordinating feedback from users across the Internet. His initial specifications of URIs, HTTP and HTML were refined and discussed in larger circles as the Web technology spread.\n\nTim Berners-Lee graduated from the Queen's College at Oxford University, England, 1976. Whilst there he built his first computer with a soldering iron, TTL gates, an M6800 processor and an old television.\n\nHe spent two years with Plessey Telecommunications Ltd (Poole, Dorset, UK) a major UK Telecom equipment manufacturer, working on distributed transaction systems, message relays, and bar code technology.\n\nIn 1978 Tim left Plessey to join D.G Nash Ltd (Ferndown, Dorset, UK), where he wrote among other things typesetting software for intelligent printers, and a multitasking operating system.\n\n[P4] (from Tim Berners-Lee - Wikipedia; References)\n- ↑ \"Sir Tim Berners-Lee joins Oxford's Department of Computer Science\". UK: University of Oxford. 27 October 2016.\n- ↑ \"Sir Tim Berners-Lee joins Oxford's Department of Computer Science and Christ Church\". UK: Christ Church, Oxford. 27 October 2016. Archived from the original on 25 June 2022. Retrieved 14 November 2016.\n- 1 2 3 4 5 McCarthy, Kieren (6 March 2017). \"Sir Tim Berners-Lee refuses to be King Canute, approves DRM as Web standard\". The Register. Situation Publishing. Archived from the original on 5 October 2018. Retrieved 30 May 2019.\n- 1 2 Cardoza, Christina (7 July 2017). \"DRM concerns arise as W3C's Tim Berners-Lee approves the EME specification\". SD Times. BZ Media LLC. Archived from the original on 30 May 2019. Retrieved 12 March 2019.\n\n[P5] (from Tim Berners-Lee - Wikipedia)\nReferences\n- 1 2 3 Anon (2015). \"Berners-Lee, Sir Timothy (John)\". Who's Who (online Oxford University Press ed.). A & C Black. doi:10.1093/ww/9780199540884.013.U12699. (Subscription or UK public library membership required.)\n- ↑ \"Tim Berners-Lee\". Department of Computer Science. Retrieved 27 May 2020.\n- ↑ \"Sir Tim Berners-Lee joins Oxford's Department of Computer Science\". ox.ac.uk. University of Oxford. 27 October 2016. Retrieved 18 September 2018.\n- ↑ \"Tim Berners-Lee | MIT CSAIL\". www.csail.mit.edu. Retrieved 19 September 2021.\n- ↑ Foundation, Web (12 March 2019). \"30 years on, what's next #ForTheWeb?\". World Wide Web Foundation.\n- ↑ \"info.cern.ch – Tim Berners-Lee's proposal\". cern.ch. Info.cern.ch. Retrieved 21 December 2011.\n- ↑ Tim Berners Lee's own reference. The exact date is unknown.\n- ↑ Berners-Lee, Tim; Mark Fischetti (1999). Weaving the Web: The Original Design and Ultimate Destiny of the World Wide Web by its inventor. Britain: Orion Business. ISBN 978-0-7528-2090-3.\n\n[P6] (from Tim Berners-Lee - Wikipedia)\nExternal links\n- Tim Berners-Lee on the W3C site\n- Tim Berners-Lee at TED\n- Appearances on C-SPAN\n\n[P7] (from Tim Berners-Lee)\n|  | \n| Tim Berners-Lee 2005 |\n\n[P8] (from Sir Tim Berners-Lee)\nFor inventing the World Wide Web, the first web browser, and the fundamental protocols and algorithms allowing the Web to scale.\nTim Berners-Lee grew up in London. Both of his parents (Mary Lee Woods and Conway Berners-Lee) were mathematicians, who had worked on the Ferranti Mark 1, a pioneering effort to commercialize the early Manchester computer. He inherited their interests, playing with electronics as a boy, but choosing physics for his university studies. After earning a degree from Queen’s College, Oxford in 1976 he worked on programming problems at several companies, before joining the European physics lab CERN in 1984. His initial job was in the data acquisition and control group, working to capture and process experimental data.\nInventing the Web\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1994,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1442,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.1
+}

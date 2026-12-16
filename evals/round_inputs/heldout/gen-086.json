@@ -1,0 +1,737 @@
+{
+ "id": "gen-086",
+ "question": "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+  "Switzerland's ISO 3166-1 alpha-3 country code"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Switzerland's ISO 3166-1 alpha-3 country code",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.859,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.282,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.328,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Switzerland's ISO 3166-1 alpha-3 country code",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.359,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.453,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.719,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Switzerland's ISO 3166-1 alpha-3 country code",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.141,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Switzerland's ISO 3166-1 alpha-3 country code",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.656,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "What is Switzerland's ISO 3166-1 alpha-3 country code?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3",
+    "title": "ISO 3166-1 alpha-3",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://ref-science.ird.fr/unesco-ird-country-groupings/en/page/756",
+    "title": "Référentiels scientifiques de l'IRD: unesco-ird-country-groupings: Switzerland",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://swissobserver.com/why-is-switzerland-ch",
+    "title": "Why is Switzerland “CH”? Behind the Swiss Country Code",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.iban.com/country-codes",
+    "title": "List of country codes by alpha-2, alpha-3 code (ISO 3166)",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://dataportal.ssb.no/classifications/552/correspondences/928",
+    "title": "Classification of country codes (alpha-3) - SSB Dataportal",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://codes-pays-iso3166.aliasdmc.fr/codes-pays/suisse.html",
+    "title": "Code pays Suisse 🇨🇭 - CH - CHE - 756, Codes pays ISO 3166-1 Suisse - Codes pays INSEE Suisse | Zone Codes pays",
+    "provider": "tavily"
+   }
+  ],
+  "Switzerland's ISO 3166-1 alpha-3 country code": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3",
+    "title": "ISO 3166-1 alpha-3",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://ref-science.ird.fr/unesco-ird-country-groupings/en/page/756",
+    "title": "Référentiels scientifiques de l'IRD: unesco-ird-country-groupings: Switzerland",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://geratools.com/iso3166-alpha3-lookup",
+    "title": "ISO 3166 Alpha-3 Country Code Lookup — Gera Tools",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://unctadstat.unctad.org/EN/Classifications/DimCountries_Transcode_Iso3166-1_UnctadStat.pdf",
+    "title": "Correspondence table ISO 3166-1/UNCTADstat (EN) 1 / 8",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://boostlingo.com/resources/iso-3166-1-country-code-list",
+    "title": "ISO 3166-1 Country Code List | Boostlingo",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.iban.com/country-codes",
+    "title": "List of country codes by alpha-2, alpha-3 code (ISO 3166)",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://geratools.com/iso3166-alpha3-lookup",
+   "site": "geratools.com",
+   "title": "ISO 3166 Alpha-3 Country Code Lookup — Gera Tools",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3630
+  },
+  {
+   "rank": 2,
+   "url": "https://www.iban.com/country-codes",
+   "site": "iban.com",
+   "title": "List of country codes by alpha-2, alpha-3 code (ISO 3166)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9312
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3",
+   "site": "en.wikipedia.org",
+   "title": "ISO 3166-1 alpha-3",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 16526
+  },
+  {
+   "rank": 4,
+   "url": "https://swissobserver.com/why-is-switzerland-ch",
+   "site": "swissobserver.com",
+   "title": "Why is Switzerland “CH”? Behind the Swiss Country Code",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9068
+  },
+  {
+   "rank": 5,
+   "url": "https://boostlingo.com/resources/iso-3166-1-country-code-list",
+   "site": "boostlingo.com",
+   "title": "ISO 3166-1 Country Code List | Boostlingo",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21318
+  },
+  {
+   "rank": 6,
+   "url": "https://codes-pays-iso3166.aliasdmc.fr/codes-pays/suisse.html",
+   "site": "codes-pays-iso3166.aliasdmc.fr",
+   "title": "Code pays Suisse 🇨🇭 - CH - CHE - 756, Codes pays ISO 3166-1 Suisse - Codes pays INSEE Suisse | Zone Codes pays",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://ref-science.ird.fr/unesco-ird-country-groupings/en/page/756",
+   "site": "ref-science.ird.fr",
+   "title": "Référentiels scientifiques de l'IRD: unesco-ird-country-groupings: Switzerland",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 888
+  },
+  {
+   "rank": 8,
+   "url": "https://dataportal.ssb.no/classifications/552/correspondences/928",
+   "site": "dataportal.ssb.no",
+   "title": "Classification of country codes (alpha-3) - SSB Dataportal",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12371
+  },
+  {
+   "rank": 9,
+   "url": "https://unctadstat.unctad.org/EN/Classifications/DimCountries_Transcode_Iso3166-1_UnctadStat.pdf",
+   "site": "unctadstat.unctad.org",
+   "title": "Correspondence table ISO 3166-1/UNCTADstat (EN) 1 / 8",
+   "verdict": "failed",
+   "note": "OSError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://geratools.com/iso3166-alpha3-lookup",
+   "title": "ISO 3166 Alpha-3 Country Code Lookup — Gera Tools",
+   "start": 0,
+   "context": "",
+   "words": 125,
+   "text": "The ISO 3166-1 alpha-3 standard assigns every country a readable three-letter\ncode, such as GBR or USA. These are the codes printed in machine-readable\npassports and used across banking, international sport, and large datasets. This\ntool finds the alpha-3 code for any country and shows the related alpha-2 and\nnumeric forms.\nHow it works\nISO 3166-1 defines three codes per country. The alpha-3 code is favoured where\nhuman readability matters because three letters carry more meaning than two:\nFRA clearly reads as France, and DEU reflects Germany’s local name,\nDeutschland. A few are non-obvious, like CHE for Switzerland, derived from the\nLatin Confoederatio Helvetica, which is exactly why a lookup helps. The tool\nmatches your text against both the alpha-3 code and the country name."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3",
+   "title": "ISO 3166-1 alpha-3 - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 141,
+   "text": "ISO 3166-1 alpha-3\nISO 3166-1 alpha-3 codes are three-letter country codes defined in ISO 3166-1, part of the ISO 3166 standard published by the International Organization for Standardization (ISO), to represent countries, dependent territories, and special areas of geographical interest. They allow a better visual association between the codes and the country names than the two-letter alpha-2 codes (the third set of codes is numeric and hence offers no visual association).[1] They were first included as part of the ISO 3166 standard in its first edition in 1974.\nUses and applications\n[edit]\nThe ISO 3166-1 alpha-3 codes are used most prominently in ISO/IEC 7501-1 for machine-readable passports, as standardized by the International Civil Aviation Organization, with a number of additional codes for special passports; some of these codes are currently reserved and not used at the present stage in ISO 3166-1.[2]"
+  },
+  {
+   "id": "P3",
+   "url": "https://boostlingo.com/resources/iso-3166-1-country-code-list",
+   "title": "ISO 3166-1 Country Code List | Boostlingo",
+   "start": 9688,
+   "context": "ISO 3166-1 Country Code Table; | wdt_ID | ISO 3166-1 Code | Alpha-2 | Alpha-3 | Numeric |",
+   "words": 500,
+   "text": "| 5565 | Spain | ES | ESP | 724 | \n| 5566 | Sri Lanka | LK | LKA | 144 | \n| 5567 | Sudan | SD | SDN | 729 | \n| 5568 | Suriname | SR | SUR | 740 | \n| 5569 | Svalbard and Jan Mayen | SJ | SJM | 744 | \n| 5570 | Sweden | SE | SWE | 752 | \n| 5571 | Switzerland | CH | CHE | 756 | \n| 5572 | Syrian Arab Republic | SY | SYR | 760 | \n| 5573 | Taiwan, Province of China | TW | TWN | 158 | \n| 5574 | Tajikistan | TJ | TJK | 762 | \n| 5575 | Tanzania, United Republic of | TZ | TZA | 834 | \n| 5576 | Thailand | TH | THA | 764 | \n| 5577 | Timor-Leste | TL | TLS | 626 | \n| 5578 | Togo | TG | TGO | 768 | \n| 5579 | Tokelau | TK | TKL | 772 | \n| 5580 | Tonga | TO | TON | 776 | \n| 5581 | Trinidad and Tobago | TT | TTO | 780 | \n| 5582 | Tunisia | TN | TUN | 788 | \n| 5583 | Turkmenistan | TM | TKM | 795 | \n| 5584 | Turks and Caicos Islands | TC | TCA | 796 | \n| 5585 | Tuvalu | TV | TUV | 798 | \n| 5586 | Türkiye | TR | TUR | 792 | \n| 5587 | Uganda | UG | UGA | 800 | \n| 5588 | Ukraine | UA | UKR | 804 | \n| 5589 | United Arab Emirates | AE | ARE | 784 | \n| 5590 | United Kingdom | GB | GBR | 826 | \n| 5591 | United States | US | USA | 840 | \n| 5592 | United States Minor Outlying Islands | UM | UMI | 581 | \n| 5593 | Uruguay | UY | URY | 858 | \n| 5594 | Uzbekistan | UZ | UZB | 860 | \n| 5595 | Vanuatu | VU | VUT | 548 | \n| 5596 | Venezuela, Bolivarian Republic of | VE | VEN | 862 | \n| 5597 | Viet Nam | VN | VNM | 704 | \n| 5598 | Virgin Islands, British | VG | VGB | 092 | \n| 5599 | Virgin Islands, U.S. | VI | VIR | 850 | \n| 5600 | Wallis and Futuna | WF | WLF | 876 | \n| 5601 | Western Sahara | EH | ESH | 732 | \n| 5602 | Yemen | YE | YEM | 887 | \n| 5603 | Zambia | ZM | ZMB | 894 | \n| 5604 | Zimbabwe | ZW | ZWE | 716 | \n| 5605 | Åland Islands | AX | ALA | 248 | \n|  | ISO 3166-1 Code | Alpha-2 | Alpha-3 | Numeric |"
+  },
+  {
+   "id": "P4",
+   "url": "https://boostlingo.com/resources/iso-3166-1-country-code-list",
+   "title": "ISO 3166-1 Country Code List | Boostlingo",
+   "start": 0,
+   "context": "",
+   "words": 136,
+   "text": "ISO 3166-1 Country Code List\nWhat Are ISO 3166-1 Country Codes?\nISO 3166-1 country codes are standardized codes used to identify countries, dependencies, and other areas of particular geopolitical interest. The standard assigns each entry three different codes: a two-letter alpha-2 code such as US for the United States, a three-letter alpha-3 code such as USA, and a three-digit numeric code such as 840.\nThese codes are used in international databases, software, APIs, and localization systems that need a consistent way to identify countries and regions. In localization, ISO 3166-1 codes are often used alongside language codes to distinguish regional language variants. For example, en-US identifies English for the United States, while en-GB identifies English for the United Kingdom. That regional distinction can affect spelling, terminology, date and number formats, currencies, units, and other locale-specific content."
+  },
+  {
+   "id": "P5",
+   "url": "https://ref-science.ird.fr/unesco-ird-country-groupings/en/page/756",
+   "title": "Référentiels scientifiques de l'IRD: unesco-ird-country-groupings: Switzerland",
+   "start": 0,
+   "context": "",
+   "words": 79,
+   "text": "Concept information\nPreferred term\nSwitzerland\n                         \n        \nBroader concept\nBelongs to group\nISO 3166-1 alpha2\n- CH\nISO 3166-1 alpha3\n- CHE\nISO 3166-1 num\n- 756\nOfficial long Name\n- Swiss Confederation\nOfficial short Name\n- Switzerland\nIn other languages\n- French\nURI\n                    https://uri.ird.fr/so/kos/unesco-ird-country-groupings/756\n                    \n                \n{{label}}\n            {{#each values }} {{! loop through ConceptPropertyValue objects }}\n            {{#if prefLabel }}\n            \n                \n                    {{#if notation }}{{ notation }} {{/if}}{{ prefLabel }}\n                    {{#ifDifferentLabelLang lang }} ({{ lang }}){{/ifDifferentLabelLang}}\n                \n                {{#if vocabName }}\n                    {{ vocabName }}\n                {{/if}}\n            \n            {{/if}}\n            {{/each}}"
+  },
+  {
+   "id": "P6",
+   "url": "https://swissobserver.com/why-is-switzerland-ch",
+   "title": "Why Is Switzerland CH? Confoederatio Helvetica Explained",
+   "start": 8616,
+   "context": "",
+   "words": 74,
+   "text": "Why does Switzerland use SUI at the Olympics instead of CH?\nThe International Olympic Committee in Lausanne sets three-letter codes separately from ISO 3166 and chose SUI from French Suisse. FIFA, UEFA, and most sports bodies follow SUI.\nWhat is the telephone country code for Switzerland?\nDial +41 to reach a Swiss phone number from abroad. CH applies to ISO country codes, .ch web domains, postal prefixes, and car stickers rather than phone dialing."
+  },
+  {
+   "id": "P7",
+   "url": "https://boostlingo.com/resources/iso-3166-1-country-code-list",
+   "title": "ISO 3166-1 Country Code List | Boostlingo",
+   "start": 16062,
+   "context": "",
+   "words": 131,
+   "text": "How ISO 3166 Is Organized\nISO 3166 is divided into three parts:\n- ISO 3166-1 covers codes for current countries, dependencies, and other areas of particular geopolitical interest.\n- ISO 3166-2 covers subdivisions such as states, provinces, regions, and similar administrative areas.\n- ISO 3166-3 covers codes for country names that have been removed from ISO 3166-1.\nThe table on this page covers ISO 3166-1. The current published edition is ISO 3166-1:2020, which ISO reviewed and confirmed in 2025.\nHow Many ISO 3166-1 Country Codes Are There?\nThere are 249 currently assigned ISO 3166-1 entries. That number is higher than the number of sovereign states because ISO 3166-1 also assigns codes to certain dependencies and other areas of particular geopolitical interest. Examples include Puerto Rico, Guam, Greenland, Hong Kong, and Antarctica."
+  },
+  {
+   "id": "P8",
+   "url": "https://geratools.com/iso3166-alpha3-lookup",
+   "title": "ISO 3166 Alpha-3 Country Code Lookup — Gera Tools",
+   "start": 2986,
+   "context": "",
+   "words": 105,
+   "text": "Databases and APIs. Many open government datasets key country rows on alpha-3. The World Bank, IMF, and WHO all publish data with alpha-3 country keys. When joining datasets from different sources, verifying that both use the same code format prevents silent mismatches.\nTips and examples\nTo find a code, type the country name — searching Switzerland returns the non-obvious CHE. To verify a code you already have, type it, such as KOR, to confirm it is South Korea and not North Korea (PRK). The numeric code shown alongside is useful for cross-referencing with UN statistical databases or any system that predates two- and three-letter codes."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is Switzerland's ISO 3166-1 alpha-3 country code?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from ISO 3166 Alpha-3 Country Code Lookup — Gera Tools)\nThe ISO 3166-1 alpha-3 standard assigns every country a readable three-letter\ncode, such as GBR or USA. These are the codes printed in machine-readable\npassports and used across banking, international sport, and large datasets. This\ntool finds the alpha-3 code for any country and shows the related alpha-2 and\nnumeric forms.\nHow it works\nISO 3166-1 defines three codes per country. The alpha-3 code is favoured where\nhuman readability matters because three letters carry more meaning than two:\nFRA clearly reads as France, and DEU reflects Germany’s local name,\nDeutschland. A few are non-obvious, like CHE for Switzerland, derived from the\nLatin Confoederatio Helvetica, which is exactly why a lookup helps. The tool\nmatches your text against both the alpha-3 code and the country name.\n\n[P2] (from ISO 3166-1 alpha-3 - Wikipedia)\nISO 3166-1 alpha-3\nISO 3166-1 alpha-3 codes are three-letter country codes defined in ISO 3166-1, part of the ISO 3166 standard published by the International Organization for Standardization (ISO), to represent countries, dependent territories, and special areas of geographical interest. They allow a better visual association between the codes and the country names than the two-letter alpha-2 codes (the third set of codes is numeric and hence offers no visual association).[1] They were first included as part of the ISO 3166 standard in its first edition in 1974.\nUses and applications\n[edit]\nThe ISO 3166-1 alpha-3 codes are used most prominently in ISO/IEC 7501-1 for machine-readable passports, as standardized by the International Civil Aviation Organization, with a number of additional codes for special passports; some of these codes are currently reserved and not used at the present stage in ISO 3166-1.[2]\n\n[P3] (from ISO 3166-1 Country Code List | Boostlingo; ISO 3166-1 Country Code Table; | wdt_ID | ISO 3166-1 Code | Alpha-2 | Alpha-3 | Numeric |)\n| 5565 | Spain | ES | ESP | 724 | \n| 5566 | Sri Lanka | LK | LKA | 144 | \n| 5567 | Sudan | SD | SDN | 729 | \n| 5568 | Suriname | SR | SUR | 740 | \n| 5569 | Svalbard and Jan Mayen | SJ | SJM | 744 | \n| 5570 | Sweden | SE | SWE | 752 | \n| 5571 | Switzerland | CH | CHE | 756 | \n| 5572 | Syrian Arab Republic | SY | SYR | 760 | \n| 5573 | Taiwan, Province of China | TW | TWN | 158 | \n| 5574 | Tajikistan | TJ | TJK | 762 | \n| 5575 | Tanzania, United Republic of | TZ | TZA | 834 | \n| 5576 | Thailand | TH | THA | 764 | \n| 5577 | Timor-Leste | TL | TLS | 626 | \n| 5578 | Togo | TG | TGO | 768 | \n| 5579 | Tokelau | TK | TKL | 772 | \n| 5580 | Tonga | TO | TON | 776 | \n| 5581 | Trinidad and Tobago | TT | TTO | 780 | \n| 5582 | Tunisia | TN | TUN | 788 | \n| 5583 | Turkmenistan | TM | TKM | 795 | \n| 5584 | Turks and Caicos Islands | TC | TCA | 796 | \n| 5585 | Tuvalu | TV | TUV | 798 | \n| 5586 | Türkiye | TR | TUR | 792 | \n| 5587 | Uganda | UG | UGA | 800 | \n| 5588 | Ukraine | UA | UKR | 804 | \n| 5589 | United Arab Emirates | AE | ARE | 784 | \n| 5590 | United Kingdom | GB | GBR | 826 | \n| 5591 | United States | US | USA | 840 | \n| 5592 | United States Minor Outlying Islands | UM | UMI | 581 | \n| 5593 | Uruguay | UY | URY | 858 | \n| 5594 | Uzbekistan | UZ | UZB | 860 | \n| 5595 | Vanuatu | VU | VUT | 548 | \n| 5596 | Venezuela, Bolivarian Republic of | VE | VEN | 862 | \n| 5597 | Viet Nam | VN | VNM | 704 | \n| 5598 | Virgin Islands, British | VG | VGB | 092 | \n| 5599 | Virgin Islands, U.S. | VI | VIR | 850 | \n| 5600 | Wallis and Futuna | WF | WLF | 876 | \n| 5601 | Western Sahara | EH | ESH | 732 | \n| 5602 | Yemen | YE | YEM | 887 | \n| 5603 | Zambia | ZM | ZMB | 894 | \n| 5604 | Zimbabwe | ZW | ZWE | 716 | \n| 5605 | Åland Islands | AX | ALA | 248 | \n|  | ISO 3166-1 Code | Alpha-2 | Alpha-3 | Numeric |\n\n[P4] (from ISO 3166-1 Country Code List | Boostlingo)\nISO 3166-1 Country Code List\nWhat Are ISO 3166-1 Country Codes?\nISO 3166-1 country codes are standardized codes used to identify countries, dependencies, and other areas of particular geopolitical interest. The standard assigns each entry three different codes: a two-letter alpha-2 code such as US for the United States, a three-letter alpha-3 code such as USA, and a three-digit numeric code such as 840.\nThese codes are used in international databases, software, APIs, and localization systems that need a consistent way to identify countries and regions. In localization, ISO 3166-1 codes are often used alongside language codes to distinguish regional language variants. For example, en-US identifies English for the United States, while en-GB identifies English for the United Kingdom. That regional distinction can affect spelling, terminology, date and number formats, currencies, units, and other locale-specific content.\n\n[P5] (from Référentiels scientifiques de l'IRD: unesco-ird-country-groupings: Switzerland)\nConcept information\nPreferred term\nSwitzerland\n                         \n        \nBroader concept\nBelongs to group\nISO 3166-1 alpha2\n- CH\nISO 3166-1 alpha3\n- CHE\nISO 3166-1 num\n- 756\nOfficial long Name\n- Swiss Confederation\nOfficial short Name\n- Switzerland\nIn other languages\n- French\nURI\n                    https://uri.ird.fr/so/kos/unesco-ird-country-groupings/756\n                    \n                \n{{label}}\n            {{#each values }} {{! loop through ConceptPropertyValue objects }}\n            {{#if prefLabel }}\n            \n                \n                    {{#if notation }}{{ notation }} {{/if}}{{ prefLabel }}\n                    {{#ifDifferentLabelLang lang }} ({{ lang }}){{/ifDifferentLabelLang}}\n                \n                {{#if vocabName }}\n                    {{ vocabName }}\n                {{/if}}\n            \n            {{/if}}\n            {{/each}}\n\n[P6] (from Why Is Switzerland CH? Confoederatio Helvetica Explained)\nWhy does Switzerland use SUI at the Olympics instead of CH?\nThe International Olympic Committee in Lausanne sets three-letter codes separately from ISO 3166 and chose SUI from French Suisse. FIFA, UEFA, and most sports bodies follow SUI.\nWhat is the telephone country code for Switzerland?\nDial +41 to reach a Swiss phone number from abroad. CH applies to ISO country codes, .ch web domains, postal prefixes, and car stickers rather than phone dialing.\n\n[P7] (from ISO 3166-1 Country Code List | Boostlingo)\nHow ISO 3166 Is Organized\nISO 3166 is divided into three parts:\n- ISO 3166-1 covers codes for current countries, dependencies, and other areas of particular geopolitical interest.\n- ISO 3166-2 covers subdivisions such as states, provinces, regions, and similar administrative areas.\n- ISO 3166-3 covers codes for country names that have been removed from ISO 3166-1.\nThe table on this page covers ISO 3166-1. The current published edition is ISO 3166-1:2020, which ISO reviewed and confirmed in 2025.\nHow Many ISO 3166-1 Country Codes Are There?\nThere are 249 currently assigned ISO 3166-1 entries. That number is higher than the number of sovereign states because ISO 3166-1 also assigns codes to certain dependencies and other areas of particular geopolitical interest. Examples include Puerto Rico, Guam, Greenland, Hong Kong, and Antarctica.\n\n[P8] (from ISO 3166 Alpha-3 Country Code Lookup — Gera Tools)\nDatabases and APIs. Many open government datasets key country rows on alpha-3. The World Bank, IMF, and WHO all publish data with alpha-3 country keys. When joining datasets from different sources, verifying that both use the same code format prevents silent mismatches.\nTips and examples\nTo find a code, type the country name — searching Switzerland returns the non-obvious CHE. To verify a code you already have, type it, such as KOR, to confirm it is South Korea and not North Korea (PRK). The numeric code shown alongside is useful for cross-referencing with UN statistical databases or any system that predates two- and three-letter codes.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2717,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2165,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.3
+}

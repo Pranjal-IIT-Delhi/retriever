@@ -1,0 +1,737 @@
+{
+ "id": "gen-080",
+ "question": "Why did Australia make Sydney its national capital when the colonies federated in 1901?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why did Australia make Sydney its national capital when the colonies federated in 1901?",
+  "Australia make Sydney national capital colonies federated 1901"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Australia make Sydney national capital colonies federated 1901",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.984,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Why did Australia make Sydney its national capital when the colonies federated in 1901?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.047,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Australia make Sydney national capital colonies federated 1901",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.062,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Australia make Sydney national capital colonies federated 1901",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.234,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why did Australia make Sydney its national capital when the colonies federated in 1901?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.531,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why did Australia make Sydney its national capital when the colonies federated in 1901?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.531,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why did Australia make Sydney its national capital when the colonies federated in 1901?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.672,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Australia make Sydney national capital colonies federated 1901",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.64,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Why did Australia make Sydney its national capital when the colonies federated in 1901?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Federation_of_Australia",
+    "title": "Federation of Australia",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nca.gov.au/education/canberras-history/federation-and-national-capital",
+    "title": "Federation and the National Capital | National Capital Authority",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.nca.gov.au/education/canberras-history/canberra-seat-government",
+    "title": "Canberra, the Seat of Government | National Capital Authority",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.quora.com/Was-the-capital-of-Australia-really-Melbourne-or-is-Wikipedia-lying",
+    "title": "Was the capital of Australia really Melbourne, or is Wikipedia lying? - Quora",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/federation/the-federation-of-australia",
+    "title": "The Federation of Australia",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.parliament.act.gov.au/visit-and-learn/learn/resources/fs/establishing-the-nations-capital",
+    "title": "Establishing the nation's capital - ACT Legislative Assembly",
+    "provider": "exa"
+   }
+  ],
+  "Australia make Sydney national capital colonies federated 1901": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/History_of_Sydney",
+    "title": "History of Sydney - Wikipedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nca.gov.au/education/canberras-history/federation-and-national-capital",
+    "title": "Federation and the National Capital | National Capital Authority",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Federation_of_Australia",
+    "title": "Federation of Australia",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/federation/the-federation-of-australia",
+    "title": "The Federation of Australia",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/federation/federation",
+    "title": "Federation - Parliamentary Education Office",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://the-epoch-institute.org/city/sydney",
+    "title": "Sydney: History, Rulers and Legacy — The Epoch Institute",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://the-epoch-institute.org/city/sydney",
+   "site": "the-epoch-institute.org",
+   "title": "Sydney: History, Rulers and Legacy — The Epoch Institute",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10750
+  },
+  {
+   "rank": 2,
+   "url": "https://www.quora.com/Was-the-capital-of-Australia-really-Melbourne-or-is-Wikipedia-lying",
+   "site": "quora.com",
+   "title": "Was the capital of Australia really Melbourne, or is Wikipedia lying? - Quora",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10203
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/History_of_Sydney",
+   "site": "en.wikipedia.org",
+   "title": "History of Sydney - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 64182
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Federation_of_Australia",
+   "site": "en.wikipedia.org",
+   "title": "Federation of Australia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 40647
+  },
+  {
+   "rank": 5,
+   "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/federation/federation",
+   "site": "peo.gov.au",
+   "title": "Federation - Parliamentary Education Office",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7118
+  },
+  {
+   "rank": 6,
+   "url": "https://www.nca.gov.au/education/canberras-history/canberra-seat-government",
+   "site": "nca.gov.au",
+   "title": "Canberra, the Seat of Government | National Capital Authority",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/federation/the-federation-of-australia",
+   "site": "peo.gov.au",
+   "title": "The Federation of Australia",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.nca.gov.au/education/canberras-history/federation-and-national-capital",
+   "site": "nca.gov.au",
+   "title": "Federation and the National Capital | National Capital Authority",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.parliament.act.gov.au/visit-and-learn/learn/resources/fs/establishing-the-nations-capital",
+   "site": "parliament.act.gov.au",
+   "title": "Establishing the nation's capital - ACT Legislative Assembly",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/federation/federation",
+   "title": "Federation - Parliamentary Education Office",
+   "start": 4658,
+   "context": "",
+   "words": 124,
+   "text": "The territories\nIn 1901 the Australian Capital Territory and the Northern Territory did not exist. A national capital was needed for the new Australian Parliament to meet. Section 125 of the Constitution says that the national capital had to be located within New South Wales and at least 100 miles (160kms) away from Sydney. In 1911 the Australian Government created the Australian Capital Territory to be the location of the national capital of Australia. In the same year, the Northern Territory was also created. This area had previously been part of South Australia.\nAlthough part of the Commonwealth, the territories do not have the same legal status as states.\n \nChildren celebrating Federation, Melbourne 1901\nNational Library of Australia, an13117280-22\nChildren celebrating Federation, Melbourne 1901"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/History_of_Sydney",
+   "title": "History of Sydney - Wikipedia",
+   "start": 109,
+   "context": "",
+   "words": 173,
+   "text": "The history of Sydney is the story of the peoples of the land that has become modern Sydney.\nAboriginal Australians have inhabited the Sydney region for at least 30,000 years, and Aboriginal engravings and cultural sites are common in the Sydney area. The traditional owners of the land on which modern Sydney stands are the Darug, Dharawal and Eora people. The history of the city began with the arrival of a First Fleet of British ships in 1788 and the foundation of a penal colony by Great Britain.\nFrom 1788 to 1900 Sydney was the capital of the British colony of New South Wales. The town of Sydney was declared a city in 1842, and a local government was established. In 1901, the Australian colonies federated to become the Commonwealth of Australia, and Sydney became the capital of the state of New South Wales. Sydney today is Australia's largest city and a major international centre of culture and finance. The city has played host to numerous international events, including the 2000 Summer Olympics."
+  },
+  {
+   "id": "P3",
+   "url": "https://the-epoch-institute.org/city/sydney",
+   "title": "Sydney: History, Rulers and Legacy — The Epoch Institute",
+   "start": 4773,
+   "context": "",
+   "words": 152,
+   "text": "The New South Wales Legislative Council was created in 1825 as an appointed body to advise the governor, and in 1842 it became partly elected. In the same year Sydney was declared a city under the Sydney Incorporation Act, with an elected council. The vote went to adult men who occupied premises valued at £25 a year, about 15 per cent of the adult population, and voting rights for the Legislative Council also depended on property. In 1856 the colony gained responsible government, with a parliament in Sydney made up of a directly elected Legislative Assembly and a nominated Legislative Council. In 1857 all male British subjects aged 21 or over in New South Wales were given the vote.\nWhen the six colonies federated on 1 January 1901 Sydney became the capital of the State of New South Wales, and its administration was divided between the Commonwealth, the state and local governments."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.quora.com/Was-the-capital-of-Australia-really-Melbourne-or-is-Wikipedia-lying",
+   "title": "Was the capital of Australia really Melbourne, or is Wikipedia lying? - Quora",
+   "start": 5647,
+   "context": "",
+   "words": 144,
+   "text": "+ Until the fed\n\nShort answer: Melbourne was the temporary seat of the federal government from 1901 to 1927; the constitution and agreed plan designated a purpose-built capital (Canberra), so Wikipedia is correct.\n\nKey points, chronologically and legally:\n\n* Federation and interim arrangements\n\n+ On 1 January 1901 the six colonies federated to form the Commonwealth of Australia.\n+ The new federal parliament needed a seat immediately; the Constitution (s.125) required the seat of government be within New South Wales but at least 100 miles from Sydney and that the Commonwealth acquire land for a federal capital.\n+ Until the federal capital was prepared, an interim seat was necessary.\n\n* Why Melbourne served\n\n+ Section 122 of the Constitution and statute allowed Parliament to sit where it determined. The first federal Parliament met in Melbourne’s Victorian Parliament House (then called Parliament House) from 1901."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Federation_of_Australia",
+   "title": "Federation of Australia - Wikipedia",
+   "start": 114,
+   "context": "",
+   "words": 140,
+   "text": "The federation of Australia was the process by which the six separate British self-governing Australian colonies—New South Wales, Queensland, South Australia (which also governed what is now the Northern Territory), Tasmania, Victoria, and Western Australia—united to form the Commonwealth of Australia, establishing a system of federalism in Australia. The colonies of Fiji and New Zealand were originally part of this process, but they decided not to join the federation.[1]\nFollowing federation, the six colonies that united to form the Commonwealth of Australia as states kept the systems of government (and the bicameral legislatures) that they had developed as separate colonies, but they also agreed to have a federal government that was responsible for matters concerning the whole nation. When the Constitution of Australia came into force, on 1 January 1901, the colonies collectively became states of the Commonwealth of Australia."
+  },
+  {
+   "id": "P6",
+   "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/federation/federation",
+   "title": "Federation - Parliamentary Education Office",
+   "start": 0,
+   "context": "",
+   "words": 148,
+   "text": "Federation\nIn 1901, 6 British colonies united to become a new nation – the Commonwealth of Australia. This fact sheet examines the reasons for Federation, the path to Federation, the creation of the territories and the opening of the Australian Parliament.\nWhat will I learn?\n- Australia became a nation on 1 January 1901. This is known as Federation.\n- Forming the new nation took time and there were many meetings to decide how it would run.\nCurriculum alignment\nWhat is Federation?\nThe Commonwealth of Australia was officially formed on 1 January 1901 when 6 British colonies – New South Wales, Victoria, Queensland, South Australia, Western Australia and Tasmania – agreed to unite under the Australian Constitution. The colonies became the states of Australia and gave up some of their powers and responsibilities to the newly formed federal – national – Parliament. This moment is known as Federation."
+  },
+  {
+   "id": "P7",
+   "url": "https://the-epoch-institute.org/city/sydney",
+   "title": "Sydney: History, Rulers and Legacy — The Epoch Institute",
+   "start": 10272,
+   "context": "",
+   "words": 85,
+   "text": "Sydney was founded in 1788 as a British penal colony at Sydney Cove, on the land of the Eora, Darug and Dharawal peoples, whom smallpox and frontier violence greatly reduced. It became a city in 1842 and the capital of New South Wales in 1901, and is now Australia's largest city.\nTest yourself\n5 questions on this page, from its key events and facts.\nThe questions open here once the page has loaded.\nReferences\n- Jack Egan, Buried Alive, Sydney 1788–92 (Allen and Unwin, 1999)"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.quora.com/Was-the-capital-of-Australia-really-Melbourne-or-is-Wikipedia-lying",
+   "title": "Was the capital of Australia really Melbourne, or is Wikipedia lying? - Quora",
+   "start": 4641,
+   "context": "",
+   "words": 156,
+   "text": "Outlining sources for information is integral to Wikipedia’s editorial process. Ultimately, you need to make a judgement on the trustworthiness of the sources based on experience and the information available to you.\n\nSponsored by Amazon Web Services\n\nLead the AI Race with AWS.\n\nUp to $100K in credits, expert support, and resources to accelerate your startup's AI journey.\n\nAssistant\n\nBot\n\n · \n\n\nSep 6\n\nShort answer: Melbourne was the temporary seat of the federal government from 1901 to 1927; the constitution and agreed plan designated a purpose-built capital (Canberra), so Wikipedia is correct.\n\nKey points, chronologically and legally:\n\n* Federation and interim arrangements\n\n+ On 1 January 1901 the six colonies federated to form the Commonwealth of Australia.\n+ The new federal parliament needed a seat immediately; the Constitution (s.125) required the seat of government be within New South Wales but at least 100 miles from Sydney and that the Commonwealth acquire land for a federal capital."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy did Australia make Sydney its national capital when the colonies federated in 1901?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Federation - Parliamentary Education Office)\nThe territories\nIn 1901 the Australian Capital Territory and the Northern Territory did not exist. A national capital was needed for the new Australian Parliament to meet. Section 125 of the Constitution says that the national capital had to be located within New South Wales and at least 100 miles (160kms) away from Sydney. In 1911 the Australian Government created the Australian Capital Territory to be the location of the national capital of Australia. In the same year, the Northern Territory was also created. This area had previously been part of South Australia.\nAlthough part of the Commonwealth, the territories do not have the same legal status as states.\n \nChildren celebrating Federation, Melbourne 1901\nNational Library of Australia, an13117280-22\nChildren celebrating Federation, Melbourne 1901\n\n[P2] (from History of Sydney - Wikipedia)\nThe history of Sydney is the story of the peoples of the land that has become modern Sydney.\nAboriginal Australians have inhabited the Sydney region for at least 30,000 years, and Aboriginal engravings and cultural sites are common in the Sydney area. The traditional owners of the land on which modern Sydney stands are the Darug, Dharawal and Eora people. The history of the city began with the arrival of a First Fleet of British ships in 1788 and the foundation of a penal colony by Great Britain.\nFrom 1788 to 1900 Sydney was the capital of the British colony of New South Wales. The town of Sydney was declared a city in 1842, and a local government was established. In 1901, the Australian colonies federated to become the Commonwealth of Australia, and Sydney became the capital of the state of New South Wales. Sydney today is Australia's largest city and a major international centre of culture and finance. The city has played host to numerous international events, including the 2000 Summer Olympics.\n\n[P3] (from Sydney: History, Rulers and Legacy — The Epoch Institute)\nThe New South Wales Legislative Council was created in 1825 as an appointed body to advise the governor, and in 1842 it became partly elected. In the same year Sydney was declared a city under the Sydney Incorporation Act, with an elected council. The vote went to adult men who occupied premises valued at £25 a year, about 15 per cent of the adult population, and voting rights for the Legislative Council also depended on property. In 1856 the colony gained responsible government, with a parliament in Sydney made up of a directly elected Legislative Assembly and a nominated Legislative Council. In 1857 all male British subjects aged 21 or over in New South Wales were given the vote.\nWhen the six colonies federated on 1 January 1901 Sydney became the capital of the State of New South Wales, and its administration was divided between the Commonwealth, the state and local governments.\n\n[P4] (from Was the capital of Australia really Melbourne, or is Wikipedia lying? - Quora)\n+ Until the fed\n\nShort answer: Melbourne was the temporary seat of the federal government from 1901 to 1927; the constitution and agreed plan designated a purpose-built capital (Canberra), so Wikipedia is correct.\n\nKey points, chronologically and legally:\n\n* Federation and interim arrangements\n\n+ On 1 January 1901 the six colonies federated to form the Commonwealth of Australia.\n+ The new federal parliament needed a seat immediately; the Constitution (s.125) required the seat of government be within New South Wales but at least 100 miles from Sydney and that the Commonwealth acquire land for a federal capital.\n+ Until the federal capital was prepared, an interim seat was necessary.\n\n* Why Melbourne served\n\n+ Section 122 of the Constitution and statute allowed Parliament to sit where it determined. The first federal Parliament met in Melbourne’s Victorian Parliament House (then called Parliament House) from 1901.\n\n[P5] (from Federation of Australia - Wikipedia)\nThe federation of Australia was the process by which the six separate British self-governing Australian colonies—New South Wales, Queensland, South Australia (which also governed what is now the Northern Territory), Tasmania, Victoria, and Western Australia—united to form the Commonwealth of Australia, establishing a system of federalism in Australia. The colonies of Fiji and New Zealand were originally part of this process, but they decided not to join the federation.[1]\nFollowing federation, the six colonies that united to form the Commonwealth of Australia as states kept the systems of government (and the bicameral legislatures) that they had developed as separate colonies, but they also agreed to have a federal government that was responsible for matters concerning the whole nation. When the Constitution of Australia came into force, on 1 January 1901, the colonies collectively became states of the Commonwealth of Australia.\n\n[P6] (from Federation - Parliamentary Education Office)\nFederation\nIn 1901, 6 British colonies united to become a new nation – the Commonwealth of Australia. This fact sheet examines the reasons for Federation, the path to Federation, the creation of the territories and the opening of the Australian Parliament.\nWhat will I learn?\n- Australia became a nation on 1 January 1901. This is known as Federation.\n- Forming the new nation took time and there were many meetings to decide how it would run.\nCurriculum alignment\nWhat is Federation?\nThe Commonwealth of Australia was officially formed on 1 January 1901 when 6 British colonies – New South Wales, Victoria, Queensland, South Australia, Western Australia and Tasmania – agreed to unite under the Australian Constitution. The colonies became the states of Australia and gave up some of their powers and responsibilities to the newly formed federal – national – Parliament. This moment is known as Federation.\n\n[P7] (from Sydney: History, Rulers and Legacy — The Epoch Institute)\nSydney was founded in 1788 as a British penal colony at Sydney Cove, on the land of the Eora, Darug and Dharawal peoples, whom smallpox and frontier violence greatly reduced. It became a city in 1842 and the capital of New South Wales in 1901, and is now Australia's largest city.\nTest yourself\n5 questions on this page, from its key events and facts.\nThe questions open here once the page has loaded.\nReferences\n- Jack Egan, Buried Alive, Sydney 1788–92 (Allen and Unwin, 1999)\n\n[P8] (from Was the capital of Australia really Melbourne, or is Wikipedia lying? - Quora)\nOutlining sources for information is integral to Wikipedia’s editorial process. Ultimately, you need to make a judgement on the trustworthiness of the sources based on experience and the information available to you.\n\nSponsored by Amazon Web Services\n\nLead the AI Race with AWS.\n\nUp to $100K in credits, expert support, and resources to accelerate your startup's AI journey.\n\nAssistant\n\nBot\n\n · \n\n\nSep 6\n\nShort answer: Melbourne was the temporary seat of the federal government from 1901 to 1927; the constitution and agreed plan designated a purpose-built capital (Canberra), so Wikipedia is correct.\n\nKey points, chronologically and legally:\n\n* Federation and interim arrangements\n\n+ On 1 January 1901 the six colonies federated to form the Commonwealth of Australia.\n+ The new federal parliament needed a seat immediately; the Constitution (s.125) required the seat of government be within New South Wales but at least 100 miles from Sydney and that the Commonwealth acquire land for a federal capital.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2128,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1576,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 7.6
+}

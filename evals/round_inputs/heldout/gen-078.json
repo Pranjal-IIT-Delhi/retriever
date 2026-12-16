@@ -1,0 +1,747 @@
+{
+ "id": "gen-078",
+ "question": "In which year did the Bauhaus school move from Weimar to Dessau?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which year did the Bauhaus school move from Weimar to Dessau?",
+  "Bauhaus school move Weimar Dessau"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "In which year did the Bauhaus school move from Weimar to Dessau?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.984,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Bauhaus school move Weimar Dessau",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.109,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In which year did the Bauhaus school move from Weimar to Dessau?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.296,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Bauhaus school move Weimar Dessau",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.375,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Bauhaus school move Weimar Dessau",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.484,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In which year did the Bauhaus school move from Weimar to Dessau?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.656,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In which year did the Bauhaus school move from Weimar to Dessau?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.75,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Bauhaus school move Weimar Dessau",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.921,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "In which year did the Bauhaus school move from Weimar to Dessau?": [
+   {
+    "rank": 1,
+    "url": "https://www.metmuseum.org/essays/the-bauhaus-1919-1933",
+    "title": "The Bauhaus, 1919–1933 - The Metropolitan Museum of Art",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Bauhaus",
+    "title": "Bauhaus",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/history/",
+    "title": "History of the Bauhaus",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.bauhaus-experience.com/bauhaus-move-weimar-to-dessau",
+    "title": "Why Did the Bauhaus Move from Weimar to Dessau? (1925) - Bauhaus Experience – Visit · Tickets · Events · Journey",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Bauhaus_Dessau",
+    "title": "Bauhaus Dessau",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.bauhaus.de/en/discover/article/bauhaus-knowledge-in-a-nutshell/",
+    "title": "Bauhaus Knowledge in a Nutshell: FAQs About the Bauhaus | Das Bauhaus-Archiv / Museum für Gestaltung",
+    "provider": "exa"
+   }
+  ],
+  "Bauhaus school move Weimar Dessau": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Bauhaus",
+    "title": "Bauhaus",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.bauhaus.de/en/discover/article/14-years-of-bauhaus/",
+    "title": "14 Years of Bauhaus: A Chronology From Its Founding in 1919 to Its Closure in 1933 | Das Bauhaus-Archiv / Museum für Gestaltung",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.metmuseum.org/essays/the-bauhaus-1919-1933",
+    "title": "The Bauhaus, 1919–1933",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://bauhaus-dessau.de/en/institution/chronology/",
+    "title": "Chronology - Institution - Stiftung Bauhaus Dessau",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://culturalheritageonline.com/magazine/unesco-world-heritage-sites-near-bauhaus-dessau-weimar",
+    "title": "UNESCO Heritage Sites Near Bauhaus in Dessau and Weimar",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.tate.org.uk/art/art-terms/b/bauhaus",
+    "title": "Bauhaus - Tate",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.bauhaus-experience.com/bauhaus-move-weimar-to-dessau",
+   "site": "bauhaus-experience.com",
+   "title": "Why Did the Bauhaus Move from Weimar to Dessau? (1925) - Bauhaus Experience – Visit · Tickets · Events · Journey",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 1814
+  },
+  {
+   "rank": 2,
+   "url": "https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/history/",
+   "site": "getty.edu",
+   "title": "History of the Bauhaus",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5567
+  },
+  {
+   "rank": 3,
+   "url": "https://culturalheritageonline.com/magazine/unesco-world-heritage-sites-near-bauhaus-dessau-weimar",
+   "site": "culturalheritageonline.com",
+   "title": "UNESCO Heritage Sites Near Bauhaus in Dessau and Weimar",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13127
+  },
+  {
+   "rank": 4,
+   "url": "https://www.tate.org.uk/art/art-terms/b/bauhaus",
+   "site": "tate.org.uk",
+   "title": "Bauhaus - Tate",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 939
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Bauhaus",
+   "site": "en.wikipedia.org",
+   "title": "Bauhaus",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 48201
+  },
+  {
+   "rank": 6,
+   "url": "https://www.bauhaus.de/en/discover/article/14-years-of-bauhaus/",
+   "site": "bauhaus.de",
+   "title": "14 Years of Bauhaus: A Chronology From Its Founding in 1919 to Its Closure in 1933 | Das Bauhaus-Archiv / Museum für Gestaltung",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 20169
+  },
+  {
+   "rank": 7,
+   "url": "https://bauhaus-dessau.de/en/institution/chronology/",
+   "site": "bauhaus-dessau.de",
+   "title": "Chronology - Institution - Stiftung Bauhaus Dessau",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13153
+  },
+  {
+   "rank": 8,
+   "url": "https://www.metmuseum.org/essays/the-bauhaus-1919-1933",
+   "site": "metmuseum.org",
+   "title": "The Bauhaus, 1919–1933 - The Metropolitan Museum of Art",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7083
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Bauhaus_Dessau",
+   "site": "en.wikipedia.org",
+   "title": "Bauhaus Dessau",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 30234
+  },
+  {
+   "rank": 10,
+   "url": "https://www.bauhaus.de/en/discover/article/bauhaus-knowledge-in-a-nutshell/",
+   "site": "bauhaus.de",
+   "title": "Bauhaus Knowledge in a Nutshell: FAQs About the Bauhaus | Das Bauhaus-Archiv / Museum für Gestaltung",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6340
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.bauhaus-experience.com/bauhaus-move-weimar-to-dessau",
+   "title": "Why Did the Bauhaus Move from Weimar to Dessau? (1925) - Bauhaus Experience – Visit · Tickets · Events · Journey",
+   "start": 0,
+   "context": "",
+   "words": 270,
+   "text": "# Why did the Bauhaus move from Weimar to Dessau?\n\nThe Bauhaus began in Weimar in 1919, but the school’s position there became increasingly fragile. The move to Dessau (1925) is best understood as a combination of political pressure in Weimar and a concrete invitation with better conditions in Dessau.\n\n**The Bauhaus moved from Weimar to Dessau in 1925 mainly because political hostility and funding cuts in Thuringia made continuing in Weimar difficult.** Dessau’s city leadership offered support and a new institutional base—enabling the school to expand and later realize its most iconic architectural statement in Dessau (opened in 1926).\n\n## What pushed the Bauhaus out of Weimar?\n\n- **Political pressure**: The climate in Weimar/Thuringia turned against the avant-garde school, and the Bauhaus became a target in cultural debates.\n- **Financial pressure**: Funding was reduced and the school’s operating security weakened, making long-term planning nearly impossible.\n- **Institutional instability**: When a public institution loses political backing, it can’t reliably maintain staff, workshops, and programmes.\n\n## Why Dessau was the practical solution\n\nDessau offered a more supportive environment and the chance to restart with clearer municipal backing. This shift wasn’t just a change of address: in Dessau the Bauhaus could reorganize, scale workshops and teaching, and translate its “art and technology” ambitions into a functioning system.\n\n## What changed after the move\n\n- **Clearer runway** for teaching and workshops under more stable local support.\n- **Stronger link to industry**, matching the Bauhaus focus on prototypes, serial thinking and modern production.\n- **Iconic architecture**: the move led directly into the Dessau phase where the Bauhaus building became the emblem of the school."
+  },
+  {
+   "id": "P2",
+   "url": "https://culturalheritageonline.com/magazine/unesco-world-heritage-sites-near-bauhaus-dessau-weimar",
+   "title": "UNESCO Heritage Sites Near Bauhaus in Dessau and Weimar",
+   "start": 8295,
+   "context": "",
+   "words": 214,
+   "text": "The Bauhaus’s departure from Weimar in 1925 was driven by sustained political opposition from conservative Thuringian state authorities who objected to the school’s radical aesthetics, its international faculty, and its perceived left-wing associations. The Thuringian government cut the school’s funding in 1924, making continuation impossible. The city of Dessau, capital of the small state of Anhalt governed by a Social Democratic administration, offered better terms: land for a purpose-built campus, municipal commissions for housing and public buildings, and a more politically sympathetic environment. The Dessau period (1925 to 1932) was the school’s most productive, generating the iconic building, the Masters’ Houses, the Prellerhaus student residence, and a series of Dessau city housing projects. In 1932, a newly elected Nazi-dominated municipal council in Dessau voted to close the school. The Bauhaus relocated to Berlin as a private institution under Ludwig Mies van der Rohe’s direction, but the Nazi seizure of power in January 1933 made its continuation impossible. The school voted to dissolve itself in July 1933. Many faculty emigrated — Gropius and Marcel Breuer to England and then the United States, Mies van der Rohe to the United States, Moholy-Nagy to Chicago where he founded the New Bauhaus — and the school’s influence spread globally through its diaspora rather than through direct institutional continuity."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus_Dessau",
+   "title": "Bauhaus Dessau - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 148,
+   "text": "Bauhaus Dessau\n\n\n\n\n\nBauhaus Dessau, also Bauhaus-Building Dessau, is a building-complex in Dessau-Roßlau. It is considered the pinnacle of pre-war modern design in Europe and originated out of the dissolution of the Weimar School and the move by local politicians to reconcile the city's industrial character with its cultural past.[1]\nThe building was constructed between 1925 and 1926 according to plans by Walter Gropius as a school building for the Bauhaus School of Art, Design and Architecture.[2] The building itself and the Masters' Houses that were built in the immediate vicinity established the reputation of the Bauhaus as an \"icon of modernism\".[not verified in body]\nWar-damaged and structurally altered sections were largely reconstructed from 1965 onwards in the spirit of the original. The building was restored and partially modernized in 1976. Between 1996 and 2006, the building was restored and repaired in accordance with the principles of historical preservation."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus",
+   "title": "Bauhaus - Wikipedia",
+   "start": 13693,
+   "context": "",
+   "words": 193,
+   "text": "Weimar was in the German state of Thuringia, and the Bauhaus school received state support from the Social Democrat-controlled Thuringian state government. The school in Weimar experienced political pressure from conservative circles in Thuringian politics, increasingly so after 1923 as political tension rose. One condition placed on the Bauhaus in this new political environment was the exhibition of work undertaken at the school. This condition was met in 1923 with the Bauhaus' exhibition of the experimental Haus am Horn.[23] The Social Democrats lost their majority in the 1924 state election, and the new conservative Ministry of Education placed the staff on six-month contracts and cut the school's funding in half. The Bauhaus issued a press release on 26 December 1924, setting the closure of the school for the end of March 1925.[24][25] At this point it had already been looking for alternative sources of funding. After the Bauhaus moved to Dessau, a school of industrial design with teachers and staff less antagonistic to the conservative political regime remained in Weimar. This school was eventually known as the Technical University of Architecture and Civil Engineering, and in 1996 changed its name to Bauhaus-University Weimar."
+  },
+  {
+   "id": "P5",
+   "url": "https://culturalheritageonline.com/magazine/unesco-world-heritage-sites-near-bauhaus-dessau-weimar",
+   "title": "UNESCO Heritage Sites Near Bauhaus in Dessau and Weimar",
+   "start": 0,
+   "context": "",
+   "words": 126,
+   "text": "The UNESCO World Heritage inscription “Bauhaus and its Sites in Weimar, Dessau and Bernau,” awarded in 1996, covers a series of buildings directly connected to the Bauhaus school that Walter Gropius founded in Weimar in 1919. The school relocated to Dessau in 1925, producing its most iconic building there — the Bauhaus Dessau, whose glass curtain wall workshop wing remains one of the most reproduced architectural images of the 20th century — before closing under Nazi pressure in 1933. The buildings in the inscription span three cities and three phases of the school’s history, and together document the most consequential revolution in design education of the modern era.\nThe Dessau Bauhaus building: the glass wall that defined a century Dessau, Saxony-Anhalt, 130 km southwest of Berlin"
+  },
+  {
+   "id": "P6",
+   "url": "https://bauhaus-dessau.de/en/institution/chronology/",
+   "title": "Chronology - Institution - Stiftung Bauhaus Dessau",
+   "start": 1206,
+   "context": "",
+   "words": 135,
+   "text": "1925–1932: Bauhaus Dessau. Hochschule für Gestaltung (University of Design)\nDirectors: Walter Gropius (until 1928), Hannes Meyer (1928 – 1930), Ludwig Mies van der Rohe (from 1930)\nResponsible body: City of Dessau\nWhen the end of the Weimar school was in sight, the Bauhaus received offers from several cities interested in giving the school a new home. It was decided that the new school would be hosted by Dessau – an aspiring industrial town governed by social democrats. One of the most important local companies was Junkers. With the change in direction towards “art and technology – a new unity”, which Gropius had already announced in Weimar, the Bauhaus now underwent a change in strategy. Its orientation shifted away from arts and crafts and began to concentrate on the development of prototypes for industrial serial production."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.bauhaus.de/en/discover/article/bauhaus-knowledge-in-a-nutshell/",
+   "title": "Bauhaus Knowledge in a Nutshell: FAQs About the Bauhaus | Das Bauhaus-Archiv / Museum für Gestaltung",
+   "start": 647,
+   "context": "",
+   "words": 174,
+   "text": "The Bauhaus in Berlin – at that point, a privately run school – was sealed off on 11 April 1933 after being searched by the Nazis. In the early summer, Director Ludwig Mies van der Rohe received permission to reopen the school on the condition that he dismiss Jewish and politically undesirable members of the teaching staff. The remaining staff would be required to join the Nazi Party. At almost the same time, their salaries, which had previously been paid by the city of Dessau, were terminated. Due to these financial and political difficulties, Mies van der Rohe closed the school on 19 July 1933.\nWhere was the Bauhaus located?\nThe Bauhaus was founded in Weimar in April 1919 by Walter Gropius. After the Thuringian government drastically cut funding in 1925, the Bauhaus moved to Dessau in April 1925. In September 1932, the school was forced to close there, as well, when the Nazis took control of the local council. The Bauhaus then moved to Berlin, where it was permanently disbanded in July 1933."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus",
+   "title": "Bauhaus - Wikipedia",
+   "start": 14947,
+   "context": "",
+   "words": 113,
+   "text": "Dessau\n[edit]\nThe Bauhaus moved to Dessau in 1925 and new facilities there were inaugurated in late 1926. Gropius's design for the Dessau facilities was a return to the futuristic Gropius of 1914 that had more in common with the International style lines of the Fagus Factory than the stripped down Neo-classical of the Werkbund pavilion or the Völkisch Sommerfeld House.[26] During the Dessau years, there was a remarkable change in direction for the school. According to Elaine Hoffman, Gropius had approached the Dutch architect Mart Stam to run the newly founded architecture program, and when Stam declined the position, Gropius turned to Stam's friend and colleague in the ABC group, Hannes Meyer."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which year did the Bauhaus school move from Weimar to Dessau?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Why Did the Bauhaus Move from Weimar to Dessau? (1925) - Bauhaus Experience – Visit · Tickets · Events · Journey)\n# Why did the Bauhaus move from Weimar to Dessau?\n\nThe Bauhaus began in Weimar in 1919, but the school’s position there became increasingly fragile. The move to Dessau (1925) is best understood as a combination of political pressure in Weimar and a concrete invitation with better conditions in Dessau.\n\n**The Bauhaus moved from Weimar to Dessau in 1925 mainly because political hostility and funding cuts in Thuringia made continuing in Weimar difficult.** Dessau’s city leadership offered support and a new institutional base—enabling the school to expand and later realize its most iconic architectural statement in Dessau (opened in 1926).\n\n## What pushed the Bauhaus out of Weimar?\n\n- **Political pressure**: The climate in Weimar/Thuringia turned against the avant-garde school, and the Bauhaus became a target in cultural debates.\n- **Financial pressure**: Funding was reduced and the school’s operating security weakened, making long-term planning nearly impossible.\n- **Institutional instability**: When a public institution loses political backing, it can’t reliably maintain staff, workshops, and programmes.\n\n## Why Dessau was the practical solution\n\nDessau offered a more supportive environment and the chance to restart with clearer municipal backing. This shift wasn’t just a change of address: in Dessau the Bauhaus could reorganize, scale workshops and teaching, and translate its “art and technology” ambitions into a functioning system.\n\n## What changed after the move\n\n- **Clearer runway** for teaching and workshops under more stable local support.\n- **Stronger link to industry**, matching the Bauhaus focus on prototypes, serial thinking and modern production.\n- **Iconic architecture**: the move led directly into the Dessau phase where the Bauhaus building became the emblem of the school.\n\n[P2] (from UNESCO Heritage Sites Near Bauhaus in Dessau and Weimar)\nThe Bauhaus’s departure from Weimar in 1925 was driven by sustained political opposition from conservative Thuringian state authorities who objected to the school’s radical aesthetics, its international faculty, and its perceived left-wing associations. The Thuringian government cut the school’s funding in 1924, making continuation impossible. The city of Dessau, capital of the small state of Anhalt governed by a Social Democratic administration, offered better terms: land for a purpose-built campus, municipal commissions for housing and public buildings, and a more politically sympathetic environment. The Dessau period (1925 to 1932) was the school’s most productive, generating the iconic building, the Masters’ Houses, the Prellerhaus student residence, and a series of Dessau city housing projects. In 1932, a newly elected Nazi-dominated municipal council in Dessau voted to close the school. The Bauhaus relocated to Berlin as a private institution under Ludwig Mies van der Rohe’s direction, but the Nazi seizure of power in January 1933 made its continuation impossible. The school voted to dissolve itself in July 1933. Many faculty emigrated — Gropius and Marcel Breuer to England and then the United States, Mies van der Rohe to the United States, Moholy-Nagy to Chicago where he founded the New Bauhaus — and the school’s influence spread globally through its diaspora rather than through direct institutional continuity.\n\n[P3] (from Bauhaus Dessau - Wikipedia)\nBauhaus Dessau\n\n\n\n\n\nBauhaus Dessau, also Bauhaus-Building Dessau, is a building-complex in Dessau-Roßlau. It is considered the pinnacle of pre-war modern design in Europe and originated out of the dissolution of the Weimar School and the move by local politicians to reconcile the city's industrial character with its cultural past.[1]\nThe building was constructed between 1925 and 1926 according to plans by Walter Gropius as a school building for the Bauhaus School of Art, Design and Architecture.[2] The building itself and the Masters' Houses that were built in the immediate vicinity established the reputation of the Bauhaus as an \"icon of modernism\".[not verified in body]\nWar-damaged and structurally altered sections were largely reconstructed from 1965 onwards in the spirit of the original. The building was restored and partially modernized in 1976. Between 1996 and 2006, the building was restored and repaired in accordance with the principles of historical preservation.\n\n[P4] (from Bauhaus - Wikipedia)\nWeimar was in the German state of Thuringia, and the Bauhaus school received state support from the Social Democrat-controlled Thuringian state government. The school in Weimar experienced political pressure from conservative circles in Thuringian politics, increasingly so after 1923 as political tension rose. One condition placed on the Bauhaus in this new political environment was the exhibition of work undertaken at the school. This condition was met in 1923 with the Bauhaus' exhibition of the experimental Haus am Horn.[23] The Social Democrats lost their majority in the 1924 state election, and the new conservative Ministry of Education placed the staff on six-month contracts and cut the school's funding in half. The Bauhaus issued a press release on 26 December 1924, setting the closure of the school for the end of March 1925.[24][25] At this point it had already been looking for alternative sources of funding. After the Bauhaus moved to Dessau, a school of industrial design with teachers and staff less antagonistic to the conservative political regime remained in Weimar. This school was eventually known as the Technical University of Architecture and Civil Engineering, and in 1996 changed its name to Bauhaus-University Weimar.\n\n[P5] (from UNESCO Heritage Sites Near Bauhaus in Dessau and Weimar)\nThe UNESCO World Heritage inscription “Bauhaus and its Sites in Weimar, Dessau and Bernau,” awarded in 1996, covers a series of buildings directly connected to the Bauhaus school that Walter Gropius founded in Weimar in 1919. The school relocated to Dessau in 1925, producing its most iconic building there — the Bauhaus Dessau, whose glass curtain wall workshop wing remains one of the most reproduced architectural images of the 20th century — before closing under Nazi pressure in 1933. The buildings in the inscription span three cities and three phases of the school’s history, and together document the most consequential revolution in design education of the modern era.\nThe Dessau Bauhaus building: the glass wall that defined a century Dessau, Saxony-Anhalt, 130 km southwest of Berlin\n\n[P6] (from Chronology - Institution - Stiftung Bauhaus Dessau)\n1925–1932: Bauhaus Dessau. Hochschule für Gestaltung (University of Design)\nDirectors: Walter Gropius (until 1928), Hannes Meyer (1928 – 1930), Ludwig Mies van der Rohe (from 1930)\nResponsible body: City of Dessau\nWhen the end of the Weimar school was in sight, the Bauhaus received offers from several cities interested in giving the school a new home. It was decided that the new school would be hosted by Dessau – an aspiring industrial town governed by social democrats. One of the most important local companies was Junkers. With the change in direction towards “art and technology – a new unity”, which Gropius had already announced in Weimar, the Bauhaus now underwent a change in strategy. Its orientation shifted away from arts and crafts and began to concentrate on the development of prototypes for industrial serial production.\n\n[P7] (from Bauhaus Knowledge in a Nutshell: FAQs About the Bauhaus | Das Bauhaus-Archiv / Museum für Gestaltung)\nThe Bauhaus in Berlin – at that point, a privately run school – was sealed off on 11 April 1933 after being searched by the Nazis. In the early summer, Director Ludwig Mies van der Rohe received permission to reopen the school on the condition that he dismiss Jewish and politically undesirable members of the teaching staff. The remaining staff would be required to join the Nazi Party. At almost the same time, their salaries, which had previously been paid by the city of Dessau, were terminated. Due to these financial and political difficulties, Mies van der Rohe closed the school on 19 July 1933.\nWhere was the Bauhaus located?\nThe Bauhaus was founded in Weimar in April 1919 by Walter Gropius. After the Thuringian government drastically cut funding in 1925, the Bauhaus moved to Dessau in April 1925. In September 1932, the school was forced to close there, as well, when the Nazis took control of the local council. The Bauhaus then moved to Berlin, where it was permanently disbanded in July 1933.\n\n[P8] (from Bauhaus - Wikipedia)\nDessau\n[edit]\nThe Bauhaus moved to Dessau in 1925 and new facilities there were inaugurated in late 1926. Gropius's design for the Dessau facilities was a return to the futuristic Gropius of 1914 that had more in common with the International style lines of the Fagus Factory than the stripped down Neo-classical of the Werkbund pavilion or the Völkisch Sommerfeld House.[26] During the Dessau years, there was a remarkable change in direction for the school. According to Elaine Hoffman, Gropius had approached the Dutch architect Mart Stam to run the newly founded architecture program, and when Stam declined the position, Gropius turned to Stam's friend and colleague in the ABC group, Hannes Meyer.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2603,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2051,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 9.5
+}

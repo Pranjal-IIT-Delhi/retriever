@@ -1,0 +1,140 @@
+{
+ "id": "gen-029",
+ "question": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 0,
+ "queries": [
+  "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+  "Apollo astronaut first see Great Wall China naked eye Moon"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.0,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "tavily",
+   "query": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.015,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.015,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "tavily",
+   "query": "Apollo astronaut first see Great Wall China naked eye Moon",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.015,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.015,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "exa",
+   "query": "Apollo astronaut first see Great Wall China naked eye Moon",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.015,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "jina",
+   "query": "Apollo astronaut first see Great Wall China naked eye Moon",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.015,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Apollo astronaut first see Great Wall China naked eye Moon",
+   "outcome": "ConnectError",
+   "results": null,
+   "seconds": 0.015,
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "provider": "ddgs",
+   "query": "Apollo astronaut first see Great Wall China naked eye Moon",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 1.141,
+   "error": "DNSError: DNSError('error sending request for url (https://html.duckduckgo.com/html/) > error resolving DNS > no connections available')"
+  },
+  {
+   "provider": "ddgs",
+   "query": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+   "outcome": "DDGSException",
+   "results": null,
+   "seconds": 1.219,
+   "error": "DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=Which+Apollo+astronaut+was+the+first+to+see+the+Great+Wall+of+China+with+the+naked+eye+from+the+Moon%3F) > error reso"
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Apollo astronaut first see Great Wall China naked eye Moon": [],
+  "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?": []
+ },
+ "pages": [],
+ "not_picked": [],
+ "passages": [],
+ "finding": {
+  "status": "no_pages",
+  "note": "search returned nothing"
+ },
+ "prompt": {
+  "system": "",
+  "user": ""
+ },
+ "request": {},
+ "input_tokens": 0,
+ "input_tokens_system": 0,
+ "input_tokens_user": 0,
+ "schema_tokens": 0,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search wikipedia (Which Apollo astronaut was the first to see the Great Wall o): ConnectError [Errno 11001] getaddrinfo failed",
+  "search tavily (Which Apollo astronaut was the first to see the Great Wall o): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (Which Apollo astronaut was the first to see the Great Wall o): ConnectError [Errno 11001] getaddrinfo failed",
+  "search tavily (Apollo astronaut first see Great Wall China naked eye Moon): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (Which Apollo astronaut was the first to see the Great Wall o): ConnectError [Errno 11001] getaddrinfo failed",
+  "search exa (Apollo astronaut first see Great Wall China naked eye Moon): ConnectError [Errno 11001] getaddrinfo failed",
+  "search jina (Apollo astronaut first see Great Wall China naked eye Moon): ConnectError [Errno 11001] getaddrinfo failed",
+  "search wikipedia (Apollo astronaut first see Great Wall China naked eye Moon): ConnectError [Errno 11001] getaddrinfo failed",
+  "search ddgs (Apollo astronaut first see Great Wall China naked eye Moon): DDGSException DNSError: DNSError('error sending request for url (https://html.duckduckgo.com/html/) > error resolving DNS > no connections available')",
+  "search ddgs (Which Apollo astronaut was the first to see the Great Wall o): DDGSException DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=Which+Apollo+astronaut+was+the+first+to+see+the+Great+Wall+of+China+with+the+naked+eye+from+the+Moon%3F) > error reso"
+ ],
+ "seconds": 1.3
+}

@@ -1,0 +1,707 @@
+{
+ "id": "gen-042",
+ "question": "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?",
+  "London art museum set converted power station designed same architects Beijing's Olympic 'Bird's Nest' stadium"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 0.984,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "London art museum set converted power station designed same architects Beijing's Olympic 'Bird's Nest' stadium",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.375,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.516,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "London art museum set converted power station designed same architects Beijing's Olympic 'Bird's Nest' stadium",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.531,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "London art museum set converted power station designed same architects Beijing's Olympic 'Bird's Nest' stadium",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 1.562,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "London art museum set converted power station designed same architects Beijing's Olympic 'Bird's Nest' stadium",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.75,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.891,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.078,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "London art museum set converted power station designed same architects Beijing's Olympic 'Bird's Nest' stadium": [
+   {
+    "rank": 1,
+    "url": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/tate-modern",
+    "title": "Tate Modern: Art and Structural Engineering | Institution of Civil Engineers (ICE)",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://factsanddetails.com/china/cat15/sub94/item426.html",
+    "title": "MODERN ARCHITECTURE IN BEIJING | Facts and Details",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
+    "title": "Beijing National Stadium",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Beijing",
+    "title": "Beijing",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.swissinfo.ch/eng/culture/star-architects_herzog-de-meuron-revisit-the-tate-modern/42235032",
+    "title": "Herzog & de Meuron revisit the Tate Modern - SWI swissinfo.ch",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.britannica.com/biography/Jacques-Herzog-and-Pierre-de-Meuron/0",
+    "title": "Jacques Herzog and Pierre de Meuron | Biography, Architecture, Buildings, Philosophy, & Facts | Britannica",
+    "provider": "tavily"
+   }
+  ],
+  "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?": [
+   {
+    "rank": 1,
+    "url": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/tate-modern",
+    "title": "Tate Modern: Art and Structural Engineering | Institution of Civil Engineers (ICE)",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://factsanddetails.com/china/cat15/sub94/item426.html",
+    "title": "MODERN ARCHITECTURE IN BEIJING | Facts and Details",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
+    "title": "Beijing National Stadium",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Beijing",
+    "title": "Beijing",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.swissinfo.ch/eng/culture/star-architects_herzog-de-meuron-revisit-the-tate-modern/42235032",
+    "title": "Herzog & de Meuron revisit the Tate Modern - SWI swissinfo.ch",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.britannica.com/biography/Jacques-Herzog-and-Pierre-de-Meuron/0",
+    "title": "Jacques Herzog and Pierre de Meuron | Biography, Architecture, Buildings, Philosophy, & Facts | Britannica",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://factsanddetails.com/china/cat15/sub94/item426.html",
+   "site": "factsanddetails.com",
+   "title": "MODERN ARCHITECTURE IN BEIJING | Facts and Details",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 44654
+  },
+  {
+   "rank": 2,
+   "url": "https://www.britannica.com/biography/Jacques-Herzog-and-Pierre-de-Meuron/0",
+   "site": "britannica.com",
+   "title": "Jacques Herzog and Pierre de Meuron | Biography, Architecture, Buildings, Philosophy, & Facts | Britannica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8195
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
+   "site": "en.wikipedia.org",
+   "title": "Beijing National Stadium",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 29744
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Beijing",
+   "site": "en.wikipedia.org",
+   "title": "Beijing",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 160481
+  },
+  {
+   "rank": 5,
+   "url": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/tate-modern",
+   "site": "ice.org.uk",
+   "title": "Tate Modern: Art and Structural Engineering | Institution of Civil Engineers (ICE)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3729
+  },
+  {
+   "rank": 6,
+   "url": "https://www.swissinfo.ch/eng/culture/star-architects_herzog-de-meuron-revisit-the-tate-modern/42235032",
+   "site": "swissinfo.ch",
+   "title": "Herzog & de Meuron revisit the Tate Modern - SWI swissinfo.ch",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.britannica.com/biography/Jacques-Herzog-and-Pierre-de-Meuron/0",
+   "title": "Jacques Herzog and Pierre de Meuron | Biography, Architecture, Buildings, Philosophy, & Facts | Britannica",
+   "start": 2677,
+   "context": "",
+   "words": 88,
+   "text": "*   Tate Modern in London, a conversion of a former power plant into a modern art museum\n*   Beijing National Stadium, also known as the \"Bird’s Nest,\" which served as the main venue for the 2008 Summer Olympics\n*   Allianz Arena, a doughnut-shaped football stadium in Munich\n*   Dominus Winery in Napa Valley, California, featuring gabion walls\n*   Elbphilharmonie Hamburg, a mixed-use building with a concert hall, hotel, and condominiums\n3 Britannica SourcesCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles.\n-"
+  },
+  {
+   "id": "P2",
+   "url": "https://factsanddetails.com/china/cat15/sub94/item426.html",
+   "title": "MODERN ARCHITECTURE IN BEIJING",
+   "start": 1646,
+   "context": "",
+   "words": 144,
+   "text": "Web Sites: Gluckman.com ; New York Times\nBird’s Nest Stadium\n \nBird’s Nest Stadium (Olympics Area, Subway Line 8 to Olympic Sports Center Station, Exit B2) is the nickname of the National Stadium, which hosted the opening and closing ceremonies, the track and field events and important soccer games at the 2008 Olympics. One of the world's most famous new structures, is was designed by the Pritzer-Prize-winning Swiss architects Jacques Herzog and Piere de Meuron, who became famous when they converted London’s dour Bankside Power Station into London’s Tate Modern museum.\nThe Bird’s Nest name was given by the Chinese public to the stadium as it being built because it resembled a nest. The name was considered a compliment because bird’s nest soup is a highly-valued delicacy associated with special occasions. The architects originally likened the design to the finely cracked glazing on Chinese pottery."
+  },
+  {
+   "id": "P3",
+   "url": "https://factsanddetails.com/china/cat15/sub94/item426.html",
+   "title": "MODERN ARCHITECTURE IN BEIJING",
+   "start": 3327,
+   "context": "",
+   "words": 164,
+   "text": "Design and Architecture of the Bird’s Nest Stadium\nDescribed by the Times of London as “the world’s most iconic building in this decade of iconic buildings,” the National Stadium won the inaugural Design of the Year for Architecture Award from the Design Museum. Ai Weiwei, an artist and consultant for the project, said, “We didn’t design it to be Chinese. It’s an object for the world.” Herzog and de Meuron’s design beat out 13 other finalists. De Meuron told the Times of London, “We wanted to do something hierarchal, to make not a big gesture you’d expect in a political system like that but something for 100,000 people on a human side without being oppressive. Its about disorder and order. It seems random, chaotic, but there’s a very clear structural rationale.” Herzog said, “The Chinese like to hang out in public spaces. The main idea was to offer them a playground.\" During the Olympics small models of the Bird’s Nest stadium were hot sellers."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.britannica.com/biography/Jacques-Herzog-and-Pierre-de-Meuron/0",
+   "title": "Jacques Herzog and Pierre de Meuron | Biography, Architecture, Buildings, Philosophy, & Facts | Britannica",
+   "start": 3263,
+   "context": "",
+   "words": 126,
+   "text": "What style or features are common in their architecture? Herzog & de Meuron, founded in 1978 by Jacques Herzog and Pierre de Meuron, are Swiss architects known for reappropriating traditional architectural elements and using natural and artificial materials inventively. Their notable projects include the Tate Modern in London, a conversion of a former power plant incorporating traditional elements with Art Deco and modernism. Other works include the gabion-walled Dominus Winery, the nearly transparent Ricola Marketing Building, the copper-sheathed railroad utility building, the Allianz Arena, and the \"Bird's Nest\" National Stadium. The Ricola Marketing Building marks a departure from the \"decorated box,\" emphasizing fluent internal spaces and a \"de-materialized\" facade. 3 Britannica SourcesCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.britannica.com/biography/Jacques-Herzog-and-Pierre-de-Meuron/0",
+   "title": "Jacques Herzog and Pierre de Meuron | Biography, Architecture, Buildings, Philosophy, & Facts | Britannica",
+   "start": 4166,
+   "context": "",
+   "words": 168,
+   "text": "- \n                    How have Herzog and de Meuron influenced modern architecture? Jacques Herzog and Pierre de Meuron, who founded their firm in 1978, are celebrated for their innovative use of natural and artificial materials and reappropriation of traditional architectural elements. Their notable works include the Tate Modern in London, a revitalization of a former power plant. They also designed the Ricola Marketing Building, known for its de-materialized facade. Herzog and de Meuron's designs often blur the lines between interior and exterior spaces. The Bird’s Nest stadium, built for the 2008 Olympic Games in Beijing, also stands as one of their iconic designs. 3 Britannica SourcesCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles.\nJacques Herzog and Pierre de Meuron are Swiss architects who, as founders (1978) of the firm Herzog & de Meuron, are known for their reappropriation of traditional architectural elements and their inventive use of both natural and artificial materials. The pair was jointly awarded the Pritzker Architecture Prize in 2001."
+  },
+  {
+   "id": "P6",
+   "url": "https://factsanddetails.com/china/cat15/sub94/item426.html",
+   "title": "MODERN ARCHITECTURE IN BEIJING",
+   "start": 6179,
+   "context": "",
+   "words": 107,
+   "text": "Inside the stadium many of the seats and the sections all look the same. There is no view outside the stadium, Perhaps A 50-foot-high wrap-around HD scoreboard encircle the entire top of the stadium The area around the Bird’s Nest is covered by pavement and has few shady areas.\nBuilding the Bird’s Nest Stadium\nThe Bird’s Nest Stadium stadium was built with almost a third of the $1.65 billion earmarked for all new facilities at the Beijing Olympics. Ground was broken in April 2004. It opened in April 2008. Forty-eight percent of the money to build it came from a the CITIC group, a government-owned investment company."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/tate-modern",
+   "title": "Tate Modern: Art and Structural Engineering",
+   "start": 1585,
+   "context": "",
+   "words": 141,
+   "text": "Did you know …\n- The Tate Modern is one of a network of 4 museums around the UK. The others are the original Tate Britain in London, Tate Liverpool and Tate St Ives in Cornwall.\n- Tate Modern and the other Tate museums are named after 19th century sugar merchant Henry Tate. The businessman donated his collection of contemporary paintings to the nation, along with £80,000. Tate also introduced sugar cubes to the UK.\n- The Tate Modern conversion was designed by Swiss architects Jacques Herzog and Pierre de Meuron. The duo is famous for building the Beijing national stadium, also known as the 'Bird's Nest.'\nDifference the project has made\nTate Modern is one of the world's leading art galleries. It's a major tourist attraction that draws millions of art lovers to the building every year since it opened."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
+   "title": "Beijing National Stadium - Wikipedia",
+   "start": 2393,
+   "context": "",
+   "words": 144,
+   "text": "Located at the Olympic Green in Beijing, the stadium cost US$428 million. The design was awarded to a submission from the Swiss architecture firm Herzog & de Meuron in April 2003 after a bidding process that included 13 final submissions. The design, which originated from the study of Chinese ceramics, implemented steel beams in order to hide supports for the retractable roof; giving the stadium the appearance of a bird's nest. Leading Chinese artist Ai Weiwei was the artistic consultant on the project.[7] The retractable roof was later removed from the design after inspiring the stadium's most recognizable aspect. Ground was broken on 24 December 2003 and the stadium officially opened on 28 June 2008. A shopping mall and a hotel are planned to be constructed to increase use of the stadium, which has had trouble attracting events, football and otherwise, after the Olympics.[8]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Jacques Herzog and Pierre de Meuron | Biography, Architecture, Buildings, Philosophy, & Facts | Britannica)\n*   Tate Modern in London, a conversion of a former power plant into a modern art museum\n*   Beijing National Stadium, also known as the \"Bird’s Nest,\" which served as the main venue for the 2008 Summer Olympics\n*   Allianz Arena, a doughnut-shaped football stadium in Munich\n*   Dominus Winery in Napa Valley, California, featuring gabion walls\n*   Elbphilharmonie Hamburg, a mixed-use building with a concert hall, hotel, and condominiums\n3 Britannica SourcesCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles.\n-\n\n[P2] (from MODERN ARCHITECTURE IN BEIJING)\nWeb Sites: Gluckman.com ; New York Times\nBird’s Nest Stadium\n \nBird’s Nest Stadium (Olympics Area, Subway Line 8 to Olympic Sports Center Station, Exit B2) is the nickname of the National Stadium, which hosted the opening and closing ceremonies, the track and field events and important soccer games at the 2008 Olympics. One of the world's most famous new structures, is was designed by the Pritzer-Prize-winning Swiss architects Jacques Herzog and Piere de Meuron, who became famous when they converted London’s dour Bankside Power Station into London’s Tate Modern museum.\nThe Bird’s Nest name was given by the Chinese public to the stadium as it being built because it resembled a nest. The name was considered a compliment because bird’s nest soup is a highly-valued delicacy associated with special occasions. The architects originally likened the design to the finely cracked glazing on Chinese pottery.\n\n[P3] (from MODERN ARCHITECTURE IN BEIJING)\nDesign and Architecture of the Bird’s Nest Stadium\nDescribed by the Times of London as “the world’s most iconic building in this decade of iconic buildings,” the National Stadium won the inaugural Design of the Year for Architecture Award from the Design Museum. Ai Weiwei, an artist and consultant for the project, said, “We didn’t design it to be Chinese. It’s an object for the world.” Herzog and de Meuron’s design beat out 13 other finalists. De Meuron told the Times of London, “We wanted to do something hierarchal, to make not a big gesture you’d expect in a political system like that but something for 100,000 people on a human side without being oppressive. Its about disorder and order. It seems random, chaotic, but there’s a very clear structural rationale.” Herzog said, “The Chinese like to hang out in public spaces. The main idea was to offer them a playground.\" During the Olympics small models of the Bird’s Nest stadium were hot sellers.\n\n[P4] (from Jacques Herzog and Pierre de Meuron | Biography, Architecture, Buildings, Philosophy, & Facts | Britannica)\nWhat style or features are common in their architecture? Herzog & de Meuron, founded in 1978 by Jacques Herzog and Pierre de Meuron, are Swiss architects known for reappropriating traditional architectural elements and using natural and artificial materials inventively. Their notable projects include the Tate Modern in London, a conversion of a former power plant incorporating traditional elements with Art Deco and modernism. Other works include the gabion-walled Dominus Winery, the nearly transparent Ricola Marketing Building, the copper-sheathed railroad utility building, the Allianz Arena, and the \"Bird's Nest\" National Stadium. The Ricola Marketing Building marks a departure from the \"decorated box,\" emphasizing fluent internal spaces and a \"de-materialized\" facade. 3 Britannica SourcesCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles.\n\n[P5] (from Jacques Herzog and Pierre de Meuron | Biography, Architecture, Buildings, Philosophy, & Facts | Britannica)\n- \n                    How have Herzog and de Meuron influenced modern architecture? Jacques Herzog and Pierre de Meuron, who founded their firm in 1978, are celebrated for their innovative use of natural and artificial materials and reappropriation of traditional architectural elements. Their notable works include the Tate Modern in London, a revitalization of a former power plant. They also designed the Ricola Marketing Building, known for its de-materialized facade. Herzog and de Meuron's designs often blur the lines between interior and exterior spaces. The Bird’s Nest stadium, built for the 2008 Olympic Games in Beijing, also stands as one of their iconic designs. 3 Britannica SourcesCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles.\nJacques Herzog and Pierre de Meuron are Swiss architects who, as founders (1978) of the firm Herzog & de Meuron, are known for their reappropriation of traditional architectural elements and their inventive use of both natural and artificial materials. The pair was jointly awarded the Pritzker Architecture Prize in 2001.\n\n[P6] (from MODERN ARCHITECTURE IN BEIJING)\nInside the stadium many of the seats and the sections all look the same. There is no view outside the stadium, Perhaps A 50-foot-high wrap-around HD scoreboard encircle the entire top of the stadium The area around the Bird’s Nest is covered by pavement and has few shady areas.\nBuilding the Bird’s Nest Stadium\nThe Bird’s Nest Stadium stadium was built with almost a third of the $1.65 billion earmarked for all new facilities at the Beijing Olympics. Ground was broken in April 2004. It opened in April 2008. Forty-eight percent of the money to build it came from a the CITIC group, a government-owned investment company.\n\n[P7] (from Tate Modern: Art and Structural Engineering)\nDid you know …\n- The Tate Modern is one of a network of 4 museums around the UK. The others are the original Tate Britain in London, Tate Liverpool and Tate St Ives in Cornwall.\n- Tate Modern and the other Tate museums are named after 19th century sugar merchant Henry Tate. The businessman donated his collection of contemporary paintings to the nation, along with £80,000. Tate also introduced sugar cubes to the UK.\n- The Tate Modern conversion was designed by Swiss architects Jacques Herzog and Pierre de Meuron. The duo is famous for building the Beijing national stadium, also known as the 'Bird's Nest.'\nDifference the project has made\nTate Modern is one of the world's leading art galleries. It's a major tourist attraction that draws millions of art lovers to the building every year since it opened.\n\n[P8] (from Beijing National Stadium - Wikipedia)\nLocated at the Olympic Green in Beijing, the stadium cost US$428 million. The design was awarded to a submission from the Swiss architecture firm Herzog & de Meuron in April 2003 after a bidding process that included 13 final submissions. The design, which originated from the study of Chinese ceramics, implemented steel beams in order to hide supports for the retractable roof; giving the stadium the appearance of a bird's nest. Leading Chinese artist Ai Weiwei was the artistic consultant on the project.[7] The retractable roof was later removed from the design after inspiring the stadium's most recognizable aspect. Ground was broken on 24 December 2003 and the stadium officially opened on 28 June 2008. A shopping mall and a hotel are planned to be constructed to increase use of the stadium, which has had trouble attracting events, football and otherwise, after the Olympics.[8]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2141,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1589,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 9.8
+}

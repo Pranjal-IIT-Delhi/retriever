@@ -1,0 +1,717 @@
+{
+ "id": "gen-143",
+ "question": "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+  "city physicist after SI unit electrical resistance born"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "city physicist after SI unit electrical resistance born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "city physicist after SI unit electrical resistance born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "city physicist after SI unit electrical resistance born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.219,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.25,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.469,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.781,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In which city was the physicist after whom the SI unit of electrical resistance is named born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.578,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "city physicist after SI unit electrical resistance born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.719,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "wikipedia": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "In which city was the physicist after whom the SI unit of electrical resistance is named born?": [
+   {
+    "rank": 1,
+    "url": "https://kids.britannica.com/students/article/Georg-Simon-Ohm/331874",
+    "title": "Georg Simon Ohm\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+    "title": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.iec.ch/history-si",
+    "title": "History of the SI",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Heinrich_Hertz",
+    "title": "Heinrich Hertz",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/georg-ohm/",
+    "title": "Georg Ohm - Magnet Academy",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+    "title": "Nikola Tesla",
+    "provider": "wikipedia"
+   }
+  ],
+  "city physicist after SI unit electrical resistance born": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Georg_Ohm",
+    "title": "Georg Ohm",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://kids.britannica.com/students/article/Georg-Simon-Ohm/331874",
+    "title": "Georg Simon Ohm\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+    "title": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Heinrich_Hertz",
+    "title": "Heinrich Hertz",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/georg-ohm/",
+    "title": "Georg Ohm - Magnet Academy",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+    "title": "Nikola Tesla",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "site": "kocos.com",
+   "title": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 6770
+  },
+  {
+   "rank": 2,
+   "url": "https://www.iec.ch/history-si",
+   "site": "iec.ch",
+   "title": "History of the SI",
+   "verdict": "read",
+   "note": "",
+   "via": "Jina Reader",
+   "chars": 13960
+  },
+  {
+   "rank": 3,
+   "url": "https://kids.britannica.com/students/article/Georg-Simon-Ohm/331874",
+   "site": "kids.britannica.com",
+   "title": "Georg Simon Ohm\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 1000
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+   "site": "en.wikipedia.org",
+   "title": "Nikola Tesla",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 86139
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Georg_Ohm",
+   "site": "en.wikipedia.org",
+   "title": "Georg Ohm",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13808
+  },
+  {
+   "rank": 6,
+   "url": "https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/georg-ohm/",
+   "site": "nationalmaglab.org",
+   "title": "Georg Ohm - Magnet Academy",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3922
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Heinrich_Hertz",
+   "site": "en.wikipedia.org",
+   "title": "Heinrich Hertz",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27328
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "title": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "start": 3104,
+   "context": "",
+   "words": 139,
+   "text": "2) is suitable for measuring very small resistance values, where the influence of the supply cable resistances and the contact transitions is suppressed. The voltage drop at RX is compared with the reference resistance RN. The measuring range goes down to 10-6 Ω. Fig. 2: Thompson bridge Micro-ohm meter / Milli-ohm meter Ohm meters for the determination of low electrical resistances from the micro-ohm to milli-ohm range. High-precision ohm meter PROMET SMO Ohm, Georg Simon Georg Simon Ohm, born on 16 March 1789 in Erlangen, died on 6 July 1854 in Munich, was a German physicist. Ohm Unit symbol Ω. SI unit of electrical resistance named after the German physicist G. S. Ohm. 1 Ω is the resistance between two points on a metallic conductor through which a current of 1 A flows at a voltage of 1 V."
+  },
+  {
+   "id": "P2",
+   "url": "https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/georg-ohm/",
+   "title": "Georg Ohm - Magnet Academy",
+   "start": 3610,
+   "context": "",
+   "words": 54,
+   "text": "In modern times, Ohm’s name is so familiar it is hard to believe the difficulties he faced during his lifetime. In addition to Ohm’s law, his name is associated with the international unit of electrical resistance. One ohm of resistance is present in a circuit when a single volt generates one ampere of current."
+  },
+  {
+   "id": "P3",
+   "url": "https://kids.britannica.com/students/article/Georg-Simon-Ohm/331874",
+   "title": "Georg Simon Ohm\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+   "start": 0,
+   "context": "",
+   "words": 154,
+   "text": "Georg Simon Ohm - Students | Britannica Kids | Homework Help \n\n# Georg Simon Ohm\n\nHistoria-Photo\n\n(1789–1854). German physicist Georg Simon Ohm discovered the law, named after him, which states that the current flow through a conductor is directly proportional to the potential difference (voltage) and inversely proportional to the resistance.\n\nOhm was born on March 16, 1789, in Erlangen, Bavaria (Germany). He became professor of mathematics at the Jesuits’ College at Cologne in 1817. The most important aspect of Ohm’s law is summarized in his pamphlet Die galvanische Kette, mathematisch bearbeitet (1827; The Galvanic Circuit Investigated Mathematically). While his work greatly influenced the theory and applications of current electricity, it was so coldly received that Ohm resigned his post at Cologne, Germany. He accepted a position at the Polytechnic School of Nürnberg (Nuremberg), Germany, in 1833. Finally his work began to be recognized; in 1841 he was awarded the Copley Medal of t"
+  },
+  {
+   "id": "P4",
+   "url": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "title": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "start": 6141,
+   "context": "",
+   "words": 95,
+   "text": "Thomson, William William Thomson (Lord Kelvin), born on 26 June 1824 in Belfast, Northern Ireland, died on 17 December 1907 in Netherhall near Largs, Scotland, was a British physicist. Two-wire measurement method The two-wire measuring method is used for high resistances. However, with this measurement method, the resistance of the measuring leads influences the resistance result and this can lead to a large measuring error when measuring low resistances. Two-wire measurement method Wheatstone, Charles Sir Charles Wheatstone, born on 6 February 1802 in Gloucester, died on 19 October 1875 in Paris, was a British physicist."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "title": "https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf",
+   "start": 1674,
+   "context": "",
+   "words": 116,
+   "text": "Kelvin Unit symbol K. SI base unit of temperature named after the English physicist W. Thomson, who later became Lord Kelvin. The Kelvin is the 273.16th part of the thermodynamic temperature of the triple point of water. Kelvin measurement clamps In order to fulfil the conditions of the four-wire method and to simplify the connection of four wires, two test contacts, insulated from one another, are provided in one set of Kelvin measurement clamps. One set of contacts is used for power supply, the other as potential tap. Kelvin measurement clamps Glossary KoCoS Messtechnik AG Südring 42 · 34497 Korbach, Germany · Phone +49 5631 9596-0 · info@kocos.com · www.kocos.com · Doc. 7217010 - Rev. 1."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Georg_Ohm",
+   "title": "Georg Ohm - Wikipedia",
+   "start": 7323,
+   "context": "",
+   "words": 173,
+   "text": "His first paper in 1825 examined the decrease in the electromagnetic force produced by a wire as the length of the wire increased. In 1826, he gave a description of conduction in circuits modelled on Fourier's study of heat conduction. This paper continued Ohm's deduction of results from experimental evidence and, particularly in the second, he was able to propose laws which went a long way to explaining results of others working on galvanic electricity.[16] The most important was his pamphlet published in Berlin in 1827, with the title Die galvanische Kette mathematisch bearbeitet. This work, the germ of which had appeared during the two preceding years in the journals of Schweigger and Poggendorff, has exerted an important influence on the development of the theory and applications of electric current. Ohm's name has been incorporated in the terminology of electrical science in Ohm's Law (which he first published in Die galvanische Kette...),[5] the proportionality of current and voltage in a resistor, and adopted as the SI unit of resistance, the ohm (symbol Ω)."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.iec.ch/history-si",
+   "title": "History of the SI",
+   "start": 1296,
+   "context": "",
+   "words": 128,
+   "text": "Giovanni Giorgi\nItalian scientist and engineer\n\nGiovanni Giorgi bio \n\nThe birth of the SI is inseparably linked to Professor Giovanni Giorgi. This visionary Italian anticipated future needs and provided as early as 1901 not only suggestions for a coherent system of units, but also a full-fledged solution. His story also shows that being ahead of one’s time can draw more criticism than being behind one’s time. But fortunately, Giovanni Giorgi had the satisfaction of witnessing how, after many years of seemingly endless debate, his original proposals were accepted without major changes.\n\n\nGiovanni Giorgi’s legacy is exceptional. Far from being challenged by any better system, the SI keeps proving its worth and is used day in and day out in science, technology, medicine, trade, and the society at large."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.iec.ch/history-si",
+   "title": "History of the SI",
+   "start": 3227,
+   "context": "",
+   "words": 122,
+   "text": "One of its first achievements, in 1863, was the adoption of the system based on three base units: metre, gram and second. When in 1874 the centimetre replaced the metre, the new system was named the absolute CGS (centimetre, gram, second) system. Its use was universal until the introduction at the beginning of the 20th century of the International System of Units (SI) also called MKSA (metre, kilogram, second, ampere).\n\nC.F.Gauss\n\nAfter adopting the CGS system, the same commission also decided, in 1874, to adopt the ohm as the unit for resistance and the volt for electromotive force (e.m.f.). These so-called \"practical units\" had come into use because of the inconvenient size of some of the electric units in the CGS system."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which city was the physicist after whom the SI unit of electrical resistance is named born?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf)\n2) is suitable for measuring very small resistance values, where the influence of the supply cable resistances and the contact transitions is suppressed. The voltage drop at RX is compared with the reference resistance RN. The measuring range goes down to 10-6 Ω. Fig. 2: Thompson bridge Micro-ohm meter / Milli-ohm meter Ohm meters for the determination of low electrical resistances from the micro-ohm to milli-ohm range. High-precision ohm meter PROMET SMO Ohm, Georg Simon Georg Simon Ohm, born on 16 March 1789 in Erlangen, died on 6 July 1854 in Munich, was a German physicist. Ohm Unit symbol Ω. SI unit of electrical resistance named after the German physicist G. S. Ohm. 1 Ω is the resistance between two points on a metallic conductor through which a current of 1 A flows at a voltage of 1 V.\n\n[P2] (from Georg Ohm - Magnet Academy)\nIn modern times, Ohm’s name is so familiar it is hard to believe the difficulties he faced during his lifetime. In addition to Ohm’s law, his name is associated with the international unit of electrical resistance. One ohm of resistance is present in a circuit when a single volt generates one ampere of current.\n\n[P3] (from Georg Simon Ohm\n                    \n                \n                - Students | Britannica Kids | Homework Help)\nGeorg Simon Ohm - Students | Britannica Kids | Homework Help \n\n# Georg Simon Ohm\n\nHistoria-Photo\n\n(1789–1854). German physicist Georg Simon Ohm discovered the law, named after him, which states that the current flow through a conductor is directly proportional to the potential difference (voltage) and inversely proportional to the resistance.\n\nOhm was born on March 16, 1789, in Erlangen, Bavaria (Germany). He became professor of mathematics at the Jesuits’ College at Cologne in 1817. The most important aspect of Ohm’s law is summarized in his pamphlet Die galvanische Kette, mathematisch bearbeitet (1827; The Galvanic Circuit Investigated Mathematically). While his work greatly influenced the theory and applications of current electricity, it was so coldly received that Ohm resigned his post at Cologne, Germany. He accepted a position at the Polytechnic School of Nürnberg (Nuremberg), Germany, in 1833. Finally his work began to be recognized; in 1841 he was awarded the Copley Medal of t\n\n[P4] (from https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf)\nThomson, William William Thomson (Lord Kelvin), born on 26 June 1824 in Belfast, Northern Ireland, died on 17 December 1907 in Netherhall near Largs, Scotland, was a British physicist. Two-wire measurement method The two-wire measuring method is used for high resistances. However, with this measurement method, the resistance of the measuring leads influences the resistance result and this can lead to a large measuring error when measuring low resistances. Two-wire measurement method Wheatstone, Charles Sir Charles Wheatstone, born on 6 February 1802 in Gloucester, died on 19 October 1875 in Paris, was a British physicist.\n\n[P5] (from https://www.kocos.com/fileadmin/download/PROMET/Brochure/ENG/AR_PROMET_201709_ENG_Glossary.pdf)\nKelvin Unit symbol K. SI base unit of temperature named after the English physicist W. Thomson, who later became Lord Kelvin. The Kelvin is the 273.16th part of the thermodynamic temperature of the triple point of water. Kelvin measurement clamps In order to fulfil the conditions of the four-wire method and to simplify the connection of four wires, two test contacts, insulated from one another, are provided in one set of Kelvin measurement clamps. One set of contacts is used for power supply, the other as potential tap. Kelvin measurement clamps Glossary KoCoS Messtechnik AG Südring 42 · 34497 Korbach, Germany · Phone +49 5631 9596-0 · info@kocos.com · www.kocos.com · Doc. 7217010 - Rev. 1.\n\n[P6] (from Georg Ohm - Wikipedia)\nHis first paper in 1825 examined the decrease in the electromagnetic force produced by a wire as the length of the wire increased. In 1826, he gave a description of conduction in circuits modelled on Fourier's study of heat conduction. This paper continued Ohm's deduction of results from experimental evidence and, particularly in the second, he was able to propose laws which went a long way to explaining results of others working on galvanic electricity.[16] The most important was his pamphlet published in Berlin in 1827, with the title Die galvanische Kette mathematisch bearbeitet. This work, the germ of which had appeared during the two preceding years in the journals of Schweigger and Poggendorff, has exerted an important influence on the development of the theory and applications of electric current. Ohm's name has been incorporated in the terminology of electrical science in Ohm's Law (which he first published in Die galvanische Kette...),[5] the proportionality of current and voltage in a resistor, and adopted as the SI unit of resistance, the ohm (symbol Ω).\n\n[P7] (from History of the SI)\nGiovanni Giorgi\nItalian scientist and engineer\n\nGiovanni Giorgi bio \n\nThe birth of the SI is inseparably linked to Professor Giovanni Giorgi. This visionary Italian anticipated future needs and provided as early as 1901 not only suggestions for a coherent system of units, but also a full-fledged solution. His story also shows that being ahead of one’s time can draw more criticism than being behind one’s time. But fortunately, Giovanni Giorgi had the satisfaction of witnessing how, after many years of seemingly endless debate, his original proposals were accepted without major changes.\n\n\nGiovanni Giorgi’s legacy is exceptional. Far from being challenged by any better system, the SI keeps proving its worth and is used day in and day out in science, technology, medicine, trade, and the society at large.\n\n[P8] (from History of the SI)\nOne of its first achievements, in 1863, was the adoption of the system based on three base units: metre, gram and second. When in 1874 the centimetre replaced the metre, the new system was named the absolute CGS (centimetre, gram, second) system. Its use was universal until the introduction at the beginning of the 20th century of the International System of Units (SI) also called MKSA (metre, kilogram, second, ampere).\n\nC.F.Gauss\n\nAfter adopting the CGS system, the same commission also decided, in 1874, to adopt the ohm as the unit for resistance and the volt for electromotive force (e.m.f.). These so-called \"practical units\" had come into use because of the inconvenient size of some of the electric units in the CGS system.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2125,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1573,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 12.0
+}

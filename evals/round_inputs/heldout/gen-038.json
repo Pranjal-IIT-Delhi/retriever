@@ -1,0 +1,727 @@
+{
+ "id": "gen-038",
+ "question": "What language is the text of the Voynich manuscript written in?",
+ "category": "unanswerable",
+ "as_of": "2026-12-15",
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What language is the text of the Voynich manuscript written in?",
+  "language text Voynich manuscript written"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "language text Voynich manuscript written",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.937,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What language is the text of the Voynich manuscript written in?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.422,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "language text Voynich manuscript written",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.484,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What language is the text of the Voynich manuscript written in?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.969,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What language is the text of the Voynich manuscript written in?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.234,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "language text Voynich manuscript written",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.391,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What language is the text of the Voynich manuscript written in?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.531,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "language text Voynich manuscript written",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.875,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "What language is the text of the Voynich manuscript written in?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Voynich_manuscript",
+    "title": "Voynich manuscript",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-linguistics-011619-030613",
+    "title": "The Linguistics of the Voynich Manuscript | Annual Reviews",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://wordscr.com/what-language-is-the-voynich-manuscript-written-in",
+    "title": "What Language Is The Voynich Manuscript Written In? - Unravel The Mystery | WordSCR",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.reddit.com/r/voynich/comments/1dzts9p/the_voynich_manuscript_language/",
+    "title": "The Voynich Manuscript Language",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Wilfrid_Voynich",
+    "title": "Wilfrid Voynich",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://alumniacademy.yale.edu/sites/default/files/2021-07/The%20Linguistics%20of%20the%20Voynich%20Manuscript.pdf",
+    "title": "The Linguistics of the Voynich Manuscript",
+    "provider": "exa"
+   }
+  ],
+  "language text Voynich manuscript written": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Voynich_manuscript",
+    "title": "Voynich manuscript",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://alumniacademy.yale.edu/sites/default/files/2021-07/The%20Linguistics%20of%20the%20Voynich%20Manuscript.pdf",
+    "title": "The Linguistics of the Voynich Manuscript",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.sci.news/othersciences/linguistics/voynich-manuscript-07190.html",
+    "title": "Has Voynich Manuscript Been Decoded? Mysterious Book May Be Written in Proto-Romance Language | Linguistics | Sci-News.com",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-linguistics-011619-030613",
+    "title": "The Linguistics of the Voynich Manuscript | Annual Reviews",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://wordscr.com/what-language-is-the-voynich-manuscript-written-in",
+    "title": "What Language Is The Voynich Manuscript Written In? - Unravel The Mystery | WordSCR",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.reddit.com/r/medieval/comments/1k72fo2/headcanon_the_voynich_manuscript_actually_doesnt/",
+    "title": "Headcanon: The Voynich Manuscript actually doesn't contain any ...",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://wordscr.com/what-language-is-the-voynich-manuscript-written-in",
+   "site": "wordscr.com",
+   "title": "What Language Is The Voynich Manuscript Written In? - Unravel The Mystery | WordSCR",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10170
+  },
+  {
+   "rank": 2,
+   "url": "https://www.reddit.com/r/voynich/comments/1dzts9p/the_voynich_manuscript_language/",
+   "site": "reddit.com",
+   "title": "The Voynich Manuscript Language",
+   "verdict": "not needed",
+   "note": "trying the Jina Reader",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Voynich_manuscript",
+   "site": "en.wikipedia.org",
+   "title": "Voynich manuscript",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 101455
+  },
+  {
+   "rank": 4,
+   "url": "https://www.sci.news/othersciences/linguistics/voynich-manuscript-07190.html",
+   "site": "sci.news",
+   "title": "Has Voynich Manuscript Been Decoded? Mysterious Book May Be Written in Proto-Romance Language | Linguistics | Sci-News.com",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8547
+  },
+  {
+   "rank": 5,
+   "url": "https://alumniacademy.yale.edu/sites/default/files/2021-07/The%20Linguistics%20of%20the%20Voynich%20Manuscript.pdf",
+   "site": "alumniacademy.yale.edu",
+   "title": "The Linguistics of the Voynich Manuscript",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 20000
+  },
+  {
+   "rank": 6,
+   "url": "https://www.reddit.com/r/medieval/comments/1k72fo2/headcanon_the_voynich_manuscript_actually_doesnt/",
+   "site": "reddit.com",
+   "title": "Headcanon: The Voynich Manuscript actually doesn't contain any ...",
+   "verdict": "short",
+   "note": "too short (0 characters)",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-linguistics-011619-030613",
+   "site": "annualreviews.org",
+   "title": "The Linguistics of the Voynich Manuscript | Annual Reviews",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8124
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Wilfrid_Voynich",
+   "site": "en.wikipedia.org",
+   "title": "Wilfrid Voynich",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6145
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://wordscr.com/what-language-is-the-voynich-manuscript-written-in",
+   "title": "What Language Is The Voynich Manuscript Written In? - Unravel The Mystery | WordSCR",
+   "start": 810,
+   "context": "",
+   "words": 139,
+   "text": "![What Language Is the Voynich Manuscript Written in? - Unravel the Mystery](https://wordscr.com/post-images/what-language-is-the-voynich-manuscript-written-in-inline.jpg)\n\nBy exploring the language of the Voynich Manuscript, readers will gain a deeper understanding of the manuscript’s history, the evolution of written languages, and the art of cryptography, as well as the opportunity to join the ongoing quest to crack the code of this intriguing document, and potentially uncover new knowledge and perspectives that have been hidden in plain sight for centuries.\n\nIn this blog post, we will delve into the mystery of the Voynich Manuscript’s language, discussing the various theories and attempts to decipher its text, from the earliest efforts to the latest advancements in cryptographic analysis and artificial intelligence, providing a comprehensive overview of the current state of research and the most promising leads in the pursuit of uncovering the secrets of this captivating manuscript."
+  },
+  {
+   "id": "P2",
+   "url": "https://wordscr.com/what-language-is-the-voynich-manuscript-written-in",
+   "title": "What Language Is The Voynich Manuscript Written In? - Unravel The Mystery | WordSCR",
+   "start": 5397,
+   "context": "",
+   "words": 121,
+   "text": "The Voynich Manuscript contains approximately 240 pages of handwritten text, accompanied by intricate illustrations of plants, astronomical charts, and human figures. The written language is the most enigmatic aspect of the manuscript, as it does not resemble any known language from the time period. The text is composed of a unique combination of symbols, letters, and logograms, which have been the subject of intense study and analysis.\n\n#### Characteristics of the Voynich Manuscript’s Language\n\nThe Voynich Manuscript’s language has several distinct characteristics that set it apart from known languages. Some of the notable features include:\n\n- Use of unique symbols and logograms\n- Lack of discernible grammar and syntax\n- Distinctive letterforms and handwriting styles\n- Presence of illustrations and diagrams"
+  },
+  {
+   "id": "P3",
+   "url": "https://wordscr.com/what-language-is-the-voynich-manuscript-written-in",
+   "title": "What Language Is The Voynich Manuscript Written In? - Unravel The Mystery | WordSCR",
+   "start": 8827,
+   "context": "",
+   "words": 136,
+   "text": "The Voynich Manuscript, named after the book dealer who purchased it in 1912, Wilfrid Voynich, is a mysterious handwritten book composed of about 240 pages of illustrations and text written in an unknown script. The manuscript’s origins are shrouded in mystery, with estimates placing its creation anywhere from the 13th to the 15th century. Despite numerous attempts to decipher its language, the Voynich Manuscript remains one of the most enigmatic documents in the world.\n\n### The Language Enigma\n\nThe Voynich Manuscript’s language has been the subject of intense scrutiny, with scholars and cryptographers attempting to crack its code for centuries. The text appears to be written in a unique script, with characters that are unlike any known language. The language’s structure and grammar are also unlike anything seen before, making it a challenging puzzle to solve."
+  },
+  {
+   "id": "P4",
+   "url": "https://alumniacademy.yale.edu/sites/default/files/2021-07/The%20Linguistics%20of%20the%20Voynich%20Manuscript.pdf",
+   "title": "The Linguistics of the Voynich Manuscript",
+   "start": 897,
+   "context": "",
+   "words": 167,
+   "text": "## 1 THE VOYNICH MANUSCRIPT\n\n1\n\n## 1.1 Introduction\n\nManuscript 408 in Yale University’s Beinecke Library2 — otherwise known as the Voynich Manuscript — is a curious five-part codex written in an unknown language and unknown script. It has captured the imagination of cryptographers and linguists and is the subject of numerous claims about its content (Kennedy and Churchill, 2004). While some argue that the work is a hoax (modern or medieval) or gibberish, others have advanced claims for what language the text is written in, or the type of cipher that may have been used to encode the text. There is at present no consensus on the language underlying the manuscript.\n\nIn this review, we survey linguistic aspects of the Voynich manuscript and summarize issues around decipherment. That is, we concentrate on features of the text: “phonology”, morphology, and syntax, to shed light on the question of gibberish versus natural language (on the one hand), and encoded known language versus otherwise unattested language on the other."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.sci.news/othersciences/linguistics/voynich-manuscript-07190.html",
+   "title": "Has Voynich Manuscript Been Decoded? Mysterious Book May Be Written in Proto-Romance Language | Linguistics | Sci-News.com",
+   "start": 0,
+   "context": "",
+   "words": 138,
+   "text": "The Voynich manuscript, sometimes described as the ‘world’s most mysterious text,’ may be written in proto-Romance, a language that arose from a blend of spoken Latin (Vulgar Latin) and other languages across the Mediterranean during the early Medieval period following the collapse of the Roman Empire and subsequently evolved into the many Romance languages. The manuscript originates from Castello Aragonese, an island castle and citadel off Ischia, Italy, and was compiled by a Dominican nun as a source of reference for Maria of Castile, Queen of Aragon, according to research by University of Bristol’s Dr. Gerard Cheshire.\n\nThe Voynich manuscript, folio 67r. Image credit: Beinecke Library, Yale University.\nThe Voynich manuscript, named after the Polish-American antiquarian book dealer Wilfrid M. Voynich, who acquired it in 1912, is a small book 23.5 x 16.2 cm of about 240 pages."
+  },
+  {
+   "id": "P6",
+   "url": "https://alumniacademy.yale.edu/sites/default/files/2021-07/The%20Linguistics%20of%20the%20Voynich%20Manuscript.pdf",
+   "title": "The Linguistics of the Voynich Manuscript",
+   "start": 7556,
+   "context": "",
+   "words": 177,
+   "text": "The first question about the manuscript for an article like this is whether the “language” of the Voynich manuscript is natural language at all. That is, it could be gibberish of some type, a hoax made to look like a cipher. Proponents of the gibberish hypothesis point out the abnormal regularity and high degree of similarity in some adjacent words, which make it look rather unlike many other types of text (cf. Barlow, 1986). The linguistic status of the Voynich Manuscript has been the subject of controversy. At the same time as authors such as Reddy and Knight (2011) and Hauer and Kondrak (2016) work from principles of decipherment, others have claimed to show that the Voynich “language” is not language at all. Rugg (2004); Rugg and Taylor (2016) suggests that the language could be generated 4We recognize, however, that the circumstances of composition are very relevant to the language. For example, if MS 408 is a 15th century copy of a possibly much earlier work, that changes the languages which may likely underlie the manuscript text."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Voynich_manuscript",
+   "title": "Voynich manuscript - Wikipedia",
+   "start": 37122,
+   "context": "",
+   "words": 148,
+   "text": "In his 2006 book, Nick Pelling proposed that the Voynich manuscript was written by 15th-century Florentine architect Antonio Averlino (also known as Filarete), a theory broadly consistent with the radiocarbon dating.[9] Jules Janick and Arthur O. Tucker, based on plant and animal identification, and the kabbalah map of central Mexico (folio 86v), argued that it was composed in Mexico between 1562 and 1572.[78]\nLanguage hypotheses\n[edit]\n\nMany hypotheses have been developed about the Voynich manuscript's \"language\", called Voynichese.\nCiphers\n[edit]\nAccording to the \"letter-based cipher\" theory, the Voynich manuscript contains a meaningful text in some European language that was intentionally rendered obscure by mapping it to the Voynich manuscript \"alphabet\" through a cipher of some sort—an algorithm that operated on individual letters. This was the working hypothesis for most 20th-century deciphering attempts, including an informal team of NSA cryptographers led by William F. Friedman in the early 1950s.[40]"
+  },
+  {
+   "id": "P8",
+   "url": "https://alumniacademy.yale.edu/sites/default/files/2021-07/The%20Linguistics%20of%20the%20Voynich%20Manuscript.pdf",
+   "title": "The Linguistics of the Voynich Manuscript",
+   "start": 5365,
+   "context": "",
+   "words": 79,
+   "text": "In §1 we give some brief information about the manuscript and summarize arguments over whether the text is linguistic material – that is, whether the Voynich manuscript is gibberish, a constructed language, or natural language. In §2 we give an overview of the script and phonology. In §3 we discuss the morphology (word-internal structure), and §4 discusses syntax and discourse structure of the Voynich manuscript. §5 discusses some of the current theories as to the language underlying the manuscript."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat language is the text of the Voynich manuscript written in?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from What Language Is The Voynich Manuscript Written In? - Unravel The Mystery | WordSCR)\n![What Language Is the Voynich Manuscript Written in? - Unravel the Mystery](https://wordscr.com/post-images/what-language-is-the-voynich-manuscript-written-in-inline.jpg)\n\nBy exploring the language of the Voynich Manuscript, readers will gain a deeper understanding of the manuscript’s history, the evolution of written languages, and the art of cryptography, as well as the opportunity to join the ongoing quest to crack the code of this intriguing document, and potentially uncover new knowledge and perspectives that have been hidden in plain sight for centuries.\n\nIn this blog post, we will delve into the mystery of the Voynich Manuscript’s language, discussing the various theories and attempts to decipher its text, from the earliest efforts to the latest advancements in cryptographic analysis and artificial intelligence, providing a comprehensive overview of the current state of research and the most promising leads in the pursuit of uncovering the secrets of this captivating manuscript.\n\n[P2] (from What Language Is The Voynich Manuscript Written In? - Unravel The Mystery | WordSCR)\nThe Voynich Manuscript contains approximately 240 pages of handwritten text, accompanied by intricate illustrations of plants, astronomical charts, and human figures. The written language is the most enigmatic aspect of the manuscript, as it does not resemble any known language from the time period. The text is composed of a unique combination of symbols, letters, and logograms, which have been the subject of intense study and analysis.\n\n#### Characteristics of the Voynich Manuscript’s Language\n\nThe Voynich Manuscript’s language has several distinct characteristics that set it apart from known languages. Some of the notable features include:\n\n- Use of unique symbols and logograms\n- Lack of discernible grammar and syntax\n- Distinctive letterforms and handwriting styles\n- Presence of illustrations and diagrams\n\n[P3] (from What Language Is The Voynich Manuscript Written In? - Unravel The Mystery | WordSCR)\nThe Voynich Manuscript, named after the book dealer who purchased it in 1912, Wilfrid Voynich, is a mysterious handwritten book composed of about 240 pages of illustrations and text written in an unknown script. The manuscript’s origins are shrouded in mystery, with estimates placing its creation anywhere from the 13th to the 15th century. Despite numerous attempts to decipher its language, the Voynich Manuscript remains one of the most enigmatic documents in the world.\n\n### The Language Enigma\n\nThe Voynich Manuscript’s language has been the subject of intense scrutiny, with scholars and cryptographers attempting to crack its code for centuries. The text appears to be written in a unique script, with characters that are unlike any known language. The language’s structure and grammar are also unlike anything seen before, making it a challenging puzzle to solve.\n\n[P4] (from The Linguistics of the Voynich Manuscript)\n## 1 THE VOYNICH MANUSCRIPT\n\n1\n\n## 1.1 Introduction\n\nManuscript 408 in Yale University’s Beinecke Library2 — otherwise known as the Voynich Manuscript — is a curious five-part codex written in an unknown language and unknown script. It has captured the imagination of cryptographers and linguists and is the subject of numerous claims about its content (Kennedy and Churchill, 2004). While some argue that the work is a hoax (modern or medieval) or gibberish, others have advanced claims for what language the text is written in, or the type of cipher that may have been used to encode the text. There is at present no consensus on the language underlying the manuscript.\n\nIn this review, we survey linguistic aspects of the Voynich manuscript and summarize issues around decipherment. That is, we concentrate on features of the text: “phonology”, morphology, and syntax, to shed light on the question of gibberish versus natural language (on the one hand), and encoded known language versus otherwise unattested language on the other.\n\n[P5] (from Has Voynich Manuscript Been Decoded? Mysterious Book May Be Written in Proto-Romance Language | Linguistics | Sci-News.com)\nThe Voynich manuscript, sometimes described as the ‘world’s most mysterious text,’ may be written in proto-Romance, a language that arose from a blend of spoken Latin (Vulgar Latin) and other languages across the Mediterranean during the early Medieval period following the collapse of the Roman Empire and subsequently evolved into the many Romance languages. The manuscript originates from Castello Aragonese, an island castle and citadel off Ischia, Italy, and was compiled by a Dominican nun as a source of reference for Maria of Castile, Queen of Aragon, according to research by University of Bristol’s Dr. Gerard Cheshire.\n\nThe Voynich manuscript, folio 67r. Image credit: Beinecke Library, Yale University.\nThe Voynich manuscript, named after the Polish-American antiquarian book dealer Wilfrid M. Voynich, who acquired it in 1912, is a small book 23.5 x 16.2 cm of about 240 pages.\n\n[P6] (from The Linguistics of the Voynich Manuscript)\nThe first question about the manuscript for an article like this is whether the “language” of the Voynich manuscript is natural language at all. That is, it could be gibberish of some type, a hoax made to look like a cipher. Proponents of the gibberish hypothesis point out the abnormal regularity and high degree of similarity in some adjacent words, which make it look rather unlike many other types of text (cf. Barlow, 1986). The linguistic status of the Voynich Manuscript has been the subject of controversy. At the same time as authors such as Reddy and Knight (2011) and Hauer and Kondrak (2016) work from principles of decipherment, others have claimed to show that the Voynich “language” is not language at all. Rugg (2004); Rugg and Taylor (2016) suggests that the language could be generated 4We recognize, however, that the circumstances of composition are very relevant to the language. For example, if MS 408 is a 15th century copy of a possibly much earlier work, that changes the languages which may likely underlie the manuscript text.\n\n[P7] (from Voynich manuscript - Wikipedia)\nIn his 2006 book, Nick Pelling proposed that the Voynich manuscript was written by 15th-century Florentine architect Antonio Averlino (also known as Filarete), a theory broadly consistent with the radiocarbon dating.[9] Jules Janick and Arthur O. Tucker, based on plant and animal identification, and the kabbalah map of central Mexico (folio 86v), argued that it was composed in Mexico between 1562 and 1572.[78]\nLanguage hypotheses\n[edit]\n\nMany hypotheses have been developed about the Voynich manuscript's \"language\", called Voynichese.\nCiphers\n[edit]\nAccording to the \"letter-based cipher\" theory, the Voynich manuscript contains a meaningful text in some European language that was intentionally rendered obscure by mapping it to the Voynich manuscript \"alphabet\" through a cipher of some sort—an algorithm that operated on individual letters. This was the working hypothesis for most 20th-century deciphering attempts, including an informal team of NSA cryptographers led by William F. Friedman in the early 1950s.[40]\n\n[P8] (from The Linguistics of the Voynich Manuscript)\nIn §1 we give some brief information about the manuscript and summarize arguments over whether the text is linguistic material – that is, whether the Voynich manuscript is gibberish, a constructed language, or natural language. In §2 we give an overview of the script and phonology. In §3 we discuss the morphology (word-internal structure), and §4 discusses syntax and discourse structure of the Voynich manuscript. §5 discusses some of the current theories as to the language underlying the manuscript.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2253,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1701,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 16.2
+}
