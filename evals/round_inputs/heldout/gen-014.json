@@ -15,41 +15,33 @@
   {
    "provider": "tavily",
    "query": "Who was awarded the 2025 Nobel Prize in Literature?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.143,
-   "error": ""
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.469,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
   },
   {
    "provider": "tavily",
    "query": "awarded 2025 Nobel Prize Literature",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.369,
-   "error": ""
-  },
-  {
-   "provider": "wikipedia",
-   "query": "awarded 2025 Nobel Prize Literature",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.612,
-   "error": ""
-  },
-  {
-   "provider": "wikipedia",
-   "query": "Who was awarded the 2025 Nobel Prize in Literature?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.665,
-   "error": ""
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.469,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
   },
   {
    "provider": "exa",
    "query": "Who was awarded the 2025 Nobel Prize in Literature?",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.74,
+   "seconds": 0.907,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Who was awarded the 2025 Nobel Prize in Literature?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.0,
    "error": ""
   },
   {
@@ -57,15 +49,15 @@
    "query": "awarded 2025 Nobel Prize Literature",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.038,
+   "seconds": 1.391,
    "error": ""
   },
   {
-   "provider": "jina",
+   "provider": "wikipedia",
    "query": "awarded 2025 Nobel Prize Literature",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.243,
+   "seconds": 1.516,
    "error": ""
   },
   {
@@ -73,24 +65,72 @@
    "query": "Who was awarded the 2025 Nobel Prize in Literature?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.544,
+   "seconds": 1.891,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "awarded 2025 Nobel Prize Literature",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.391,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
   "tavily": 2,
-  "wikipedia": 2,
   "exa": 2,
+  "wikipedia": 2,
   "jina": 2
  },
  "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
  "search_results": {
+  "Who was awarded the 2025 Nobel Prize in Literature?": [
+   {
+    "rank": 1,
+    "url": "https://www.nobelprize.org/prizes/literature/2025/summary/",
+    "title": "Nobel Prize in Literature 2025",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prize_in_Literature",
+    "title": "2025 Nobel Prize in Literature",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.nobelprize.org/the-2025-literature-prize-laszlo-krasznahorkai/",
+    "title": "The 2025 literature prize – László Krasznahorkai - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.nobelprize.org/prizes/literature/2025/press-release/",
+    "title": "Nobel Prize in Literature 2025 - Press release - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.svenskaakademien.se/en/the-nobel-prize-in-literature/2025",
+    "title": "The Nobel Prize in Literature 2025",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+    "title": "All Nobel Prizes in Literature",
+    "provider": "jina"
+   }
+  ],
   "awarded 2025 Nobel Prize Literature": [
    {
     "rank": 1,
     "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prize_in_Literature",
     "title": "2025 Nobel Prize in Literature",
-    "provider": "tavily"
+    "provider": "wikipedia"
    },
    {
     "rank": 2,
@@ -112,47 +152,9 @@
    },
    {
     "rank": 5,
-    "url": "https://www.edgechat.ai/2025-nobel-prize-in-literature",
-    "title": "2025 Nobel Prize in Literature — Edgepedia",
-    "provider": "tavily"
-   },
-   {
-    "rank": 6,
     "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prizes",
     "title": "2025 Nobel Prizes",
     "provider": "wikipedia"
-   }
-  ],
-  "Who was awarded the 2025 Nobel Prize in Literature?": [
-   {
-    "rank": 1,
-    "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prize_in_Literature",
-    "title": "2025 Nobel Prize in Literature",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 2,
-    "url": "https://www.nobelprize.org/prizes/literature/2025/summary/",
-    "title": "Nobel Prize in Literature 2025",
-    "provider": "jina"
-   },
-   {
-    "rank": 3,
-    "url": "https://www.nobelprize.org/the-2025-literature-prize-laszlo-krasznahorkai/",
-    "title": "The 2025 literature prize – László Krasznahorkai - NobelPrize.org",
-    "provider": "exa"
-   },
-   {
-    "rank": 4,
-    "url": "https://www.nobelprize.org/prizes/literature/2025/press-release/",
-    "title": "Nobel Prize in Literature 2025 - Press release - NobelPrize.org",
-    "provider": "exa"
-   },
-   {
-    "rank": 5,
-    "url": "https://www.pw.live/upsc/exams/nobel-prize-in-literature-2025-winners",
-    "title": "Nobel Prize in Literature 2025 Awarded to Laszlo Krasznahorkai",
-    "provider": "tavily"
    },
    {
     "rank": 6,
@@ -165,26 +167,6 @@
  "pages": [
   {
    "rank": 1,
-   "url": "https://www.pw.live/upsc/exams/nobel-prize-in-literature-2025-winners",
-   "site": "pw.live",
-   "title": "Nobel Prize in Literature 2025 Awarded to Laszlo Krasznahorkai",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 3992
-  },
-  {
-   "rank": 2,
-   "url": "https://www.edgechat.ai/2025-nobel-prize-in-literature",
-   "site": "edgechat.ai",
-   "title": "2025 Nobel Prize in Literature — Edgepedia",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 6946
-  },
-  {
-   "rank": 3,
    "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prize_in_Literature",
    "site": "en.wikipedia.org",
    "title": "2025 Nobel Prize in Literature",
@@ -194,17 +176,7 @@
    "chars": 5016
   },
   {
-   "rank": 4,
-   "url": "https://www.nobelprize.org/prizes/literature/2025/summary/",
-   "site": "nobelprize.org",
-   "title": "Nobel Prize in Literature 2025",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 1431
-  },
-  {
-   "rank": 5,
+   "rank": 2,
    "url": "https://www.svenskaakademien.se/en/the-nobel-prize-in-literature/2025",
    "site": "svenskaakademien.se",
    "title": "The Nobel Prize in Literature 2025",
@@ -214,7 +186,17 @@
    "chars": 461
   },
   {
-   "rank": 6,
+   "rank": 3,
+   "url": "https://www.nobelprize.org/prizes/literature/2025/summary/",
+   "site": "nobelprize.org",
+   "title": "Nobel Prize in Literature 2025",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1431
+  },
+  {
+   "rank": 4,
    "url": "https://www.nobelprize.org/the-2025-literature-prize-laszlo-krasznahorkai/",
    "site": "nobelprize.org",
    "title": "The 2025 literature prize – László Krasznahorkai - NobelPrize.org",
@@ -224,17 +206,17 @@
    "chars": 4290
   },
   {
-   "rank": 7,
+   "rank": 5,
    "url": "https://www.nobelprize.org/prizes/literature/2025/press-release/",
    "site": "nobelprize.org",
    "title": "Nobel Prize in Literature 2025 - Press release - NobelPrize.org",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 881
   },
   {
-   "rank": 8,
+   "rank": 6,
    "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prizes",
    "site": "en.wikipedia.org",
    "title": "2025 Nobel Prizes",
@@ -242,30 +224,22 @@
    "note": "",
    "via": "",
    "chars": 1957
+  },
+  {
+   "rank": 7,
+   "url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "site": "nobelprize.org",
+   "title": "All Nobel Prizes in Literature",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1330
   }
  ],
  "not_picked": [],
  "passages": [
   {
    "id": "P1",
-   "url": "https://www.edgechat.ai/2025-nobel-prize-in-literature",
-   "title": "2025 Nobel Prize in Literature",
-   "start": 0,
-   "context": "",
-   "words": 70,
-   "text": "2025 Nobel Prize in Literature\nThe 2025 Nobel Prize in Literature was awarded by the Swedish Academy to the Hungarian author László Krasznahorkai \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art\"1. The announcement was made at the Academy's premises in Stockholm on Thursday 9 October 2025 at 1 p.m.2 Krasznahorkai received the prize alone, with a prize share of 1/11."
-  },
-  {
-   "id": "P2",
-   "url": "https://www.pw.live/upsc/exams/nobel-prize-in-literature-2025-winners",
-   "title": "Nobel Prize in Literature 2025 Awarded to Laszlo Krasznahorkai",
-   "start": 0,
-   "context": "",
-   "words": 158,
-   "text": "Nobel Prize in Literature 2025: The Nobel Prize in Literature 2025 has been awarded to Hungarian author Laszlo Krasznahorkai. Recognised as one of the leading voices in contemporary European literature, Krasznahorkai’s work blends the absurd and the profound, exploring humanity’s endurance through chaos and contemplation. The announcement, made by the Swedish Academy in Stockholm on October 9, 2025, reaffirms the global prestige of the Nobel Prize as literature’s highest honor.\nThe prize, historically one of the six original Nobels, honors a writer who has produced \"the best work in the best direction.\" It is one of the most prestigious that literary scribes can bestow, sometimes transforming an author's global reputation. The Swedish Academy selects the laureate annually from the candidates proposed by February. Laureates receive a gold medal, a diploma, and an 11 million Swedish kronor prize amount (around Rs 8.5 crore).The prize recognizes not just literary merit but linguistic and multicultural diversity, the focus of recent times."
-  },
-  {
-   "id": "P3",
    "url": "https://www.svenskaakademien.se/en/the-nobel-prize-in-literature/2025",
    "title": "The Nobel Prize in Literature 2025 – Svenska Akademien",
    "start": 0,
@@ -274,7 +248,7 @@
    "text": "The Nobel Prize in Literature 2025\nThe Nobel Prize in Literature for 2025 is awarded to the Hungarian author László Krasznahorkai\nLászló Krasznahorkai's Nobel Lecture, December 7 »\nHere is a conversation from October 9, 2025, between the two Academy members Ellen Mattson and Steve Sem-Sandberg and Carin Klaesson from The Nobel Prize Museum. Reciter: Sofia Rönnegård. Please click on the gearwheel to obtain English subtitles.\nFurther reading at nobelprize.org"
   },
   {
-   "id": "P4",
+   "id": "P2",
    "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prize_in_Literature",
    "title": "2025 Nobel Prize in Literature - Wikipedia",
    "start": 262,
@@ -283,7 +257,7 @@
    "text": "The 2025 Nobel Prize in Literature was awarded to the Hungarian novelist László Krasznahorkai (born 1954) \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art.\" He is the second Hungarian Nobel laureate in Literature after Imre Kertész in 2002.\nLaureate\n[edit]\nA Hungarian novelist and screenwriter known for his dense, philosophical prose and apocalyptic vision of modern life, Krasznahorkai gained international recognition with his debut novel Satantango (1985), a haunting portrayal of decay and despair in a collapsing village, later adapted into a film by Béla Tarr. His writing often explores chaos, isolation, and the search for meaning in an unstable world.\nAmong his works are The Melancholy of Resistance (1989), War and War (1999), and Seiobo There Below (2008), which won the Best Translated Book Award. His collaborations with Béla Tarr, particularly Werckmeister Harmonies, introduce his work to global audiences. Krasznahorkai’s style is characterized by long, winding sentences and profound reflection—has been noted by critics for its distinctive approach."
   },
   {
-   "id": "P5",
+   "id": "P3",
    "url": "https://www.nobelprize.org/the-2025-literature-prize-laszlo-krasznahorkai/",
    "title": "The 2025 literature prize – László Krasznahorkai",
    "start": 0,
@@ -292,7 +266,7 @@
    "text": "The 2025 Nobel Prize in Literature is awarded to László Krasznahorkai “for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art”.\nOne of the most important writers in Hungary\nLászló Krasznahorkai was born in 1954 in the town of Gyula in southeastern Hungary. As a young man, he often moved to avoid the compulsory military service and instead tried working in different kinds of jobs.\nA job on a farm led to Krasznahorkai becoming a writer. When he was forced to hold piglets in place to be castrated, he found that he deeply sympathised with them. This mood and these feelings made him want to write about the world on a deeper level."
   },
   {
-   "id": "P6",
+   "id": "P4",
    "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prizes",
    "title": "2025 Nobel Prizes - Wikipedia",
    "start": 0,
@@ -301,22 +275,40 @@
    "text": "2025 Nobel Prizes\nAppearance\nThe 2025 Nobel Prizes were awarded by the Nobel Foundation, based in Sweden, and the Norwegian Nobel Institute, based in Oslo, to 14 individuals.\nSix categories were awarded: Physics, Chemistry, Physiology or Medicine, Literature, Peace, and Economic Sciences.\nPrizes\n[edit]\n| Physics | John M. Martinis | \"for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit\"[1] | \n|  | Michel Devoret |  | \n|  | John Clarke |  | \n| Chemistry | Omar M. Yaghi | \"for the development of metal–organic frameworks\"[2] | \n|  | Susumu Kitagawa |  | \n|  | Richard Robson |  | \n| Physiology or Medicine | Mary E. Brunkow | \"for their discoveries concerning peripheral immune tolerance\"[3] | \n|  | Fred Ramsdell |  | \n|  | Shimon Sakaguchi |  | \n| Literature | László Krasznahorkai | \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art\"[4] | \n| Peace | María Corina Machado | \"for her tireless work promoting democratic rights for the people of Venezuela and for her struggle to achieve a just and peaceful transition from dictatorship to democracy\"[5] | \n| Economic Sciences | Joel Mokyr | \"for having identified the prerequisites for sustained growth through technological progress\"[6] | \n|  | Philippe Aghion | \"for the theory of sustained growth through creative destruction\"[6] (Aghion–Howitt model) | \n|  | Peter Howitt |  | \nReferences\n[edit]\n- ↑ \"Nobel Prize in Physics 2025\". NobelPrize.org. Retrieved 2025-10-07.\n- ↑ \"Nobel Prize in Chemistry 2025\". NobelPrize.org. Retrieved 2025-10-08.\n- ↑ \"Nobel Prize in Physiology or Medicine 2025\". NobelPrize.org. Retrieved 2025-10-07.\n- ↑ \"Nobel Prize in Literature 2025\". NobelPrize.org. Retrieved 2025-10-09.\n- ↑ \"2025 - Nobel Peace Prize\". www.nobelpeaceprize.org. 2025-10-10. Retrieved 2025-10-10.\n- 1 2 \"Nobel Prize in Economic Sciences 2025\". NobelPrize.org. Retrieved 2025-10-13."
   },
   {
-   "id": "P7",
-   "url": "https://www.edgechat.ai/2025-nobel-prize-in-literature",
-   "title": "2025 Nobel Prize in Literature",
-   "start": 6093,
+   "id": "P5",
+   "url": "https://www.nobelprize.org/prizes/literature/2025/press-release/",
+   "title": "Nobel Prize in Literature 2025",
+   "start": 0,
    "context": "",
-   "words": 136,
-   "text": "Institutional record. Through 2025 the literature prize had been awarded 118 times to 122 laureates, of whom 18 were women11. The 2018 prize had been canceled after a scandal involving sexual assault allegations and resignations at the Swedish Academy, with two prizes awarded in 2019 as the institution reformed its regulations12. Kjell Espmark, whose study The Nobel Prize in Literature: A Study of the Criteria behind the Choices (1986; English 1991) traces the Academy's shifting interpretations, characterized the prize's history as \"a series of attempts to interpret an imprecisely worded will\"10.\nReferences\nInitially written Sep 17, 2026 · Reviewed: Oct 25, 2026 · Edited: Oct 11, 2026; Oct 12, 2026; Oct 15, 2026; Oct 25, 2026\nYour notes\n© 2026 Biostate AI. Free to use with credit under the Edgepedia Community License. Embed a reference card."
+   "words": 134,
+   "text": "Press release\nEnglish\nEnglish [pdf]\nSwedish\nSwedish [pdf]\nThe Permanent Secretary\nPress Release\n9 October 2025\nThe Nobel Prize in Literature 2025\nLászló Krasznahorkai\nThe Nobel Prize in Literature for 2025 is awarded to the Hungarian author László Krasznahorkai,\n“for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art”.\nLearn more\nExplore the free, readily available lesson on the Nobel Prize in Literature 2025 including videos, slideshows and more.\nSix prizes were awarded for achievements that have conferred the greatest benefit to humankind. The 10 laureates' work and discoveries range from optogenetics to efforts to promote peace and international law.\nSee them all presented here.\nExplore prizes and laureates\n\t\t\t\tLook for popular awards and laureates in different fields, and discover the history of the Nobel Prize."
   },
   {
-   "id": "P8",
+   "id": "P6",
    "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prize_in_Literature",
    "title": "2025 Nobel Prize in Literature - Wikipedia",
    "start": 3890,
    "context": "",
    "words": 129,
    "text": "References\n[edit]\n- 1 2 Loffhagen, Emma (8 October 2025). \"Can Xue and László Krasznahorkai are joint favourites to win 2025 Nobel prize in literature\". The Guardian.\n- ↑ Scheéle, Johan (9 October 2025). \"Nobelpriset i litteratur 2025 – listan på favoriter\" (in Swedish). SVT Nyheter.\n- ↑ Marinescu, Aura (7 October 2025). \"Favoriţi la premiul Nobel pentru Literatură 2025 - Christian Kracht, Alexis Wright, Laszlo Krasznahorkai, Peter Nadas şi Mircea Cărtărescu\" (in Romanian). news.ro.\n- ↑ Hunter, Walt (9 October 2025). \"Why the Latest Nobel Prize Winner Makes Perfect Sense\". The Atlantic.\n- ↑ Loffhagen, Emma (9 October 2025). \"László Krasznahorkai wins the Nobel prize in literature 2025\". The Guardian.\n- ↑ \"Award ceremony speech\". nobelprize.org.\n- ↑ The Nobel Committee 2025 – Nobel Prize in Literature svenskaakademien.se"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes-in-literature/",
+   "title": "All Nobel Prizes in Literature",
+   "start": 0,
+   "context": "",
+   "words": 207,
+   "text": "The Nobel Prize in Literature has been awarded 119 times to 123 Nobel Prize laureates between 1901 and 2026. Click on the links to get more information.\nFind all prizes in | physics | chemistry | physiology or medicine | literature | peace | economic sciences | all categories\nNobel Prize in Literature 2026\n\t\t“for her bold and inventive oeuvre that, in playful dialogue with the classical tradition, has created new forms for contemporary literature”\t\nNobel Prize in Literature 2025\n\t\t“for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art”\t\nNobel Prize in Literature 2024\n\t\t“for her intense poetic prose that confronts historical traumas and exposes the fragility of human life”\t\nNobel Prize in Literature 2023\n\t\t“for his innovative plays and prose which give voice to the unsayable”\t\nNobel Prize in Literature 2022\n\t\t“for the courage and clinical acuity with which she uncovers the roots, estrangements and  collective restraints of personal memory”\t\nNobel Prize in Literature 2021\n\t\t“for his uncompromising and compassionate penetration of the effects of colonialism and the fate of the refugee in the gulf between cultures and continents”\t\nNobel Prize in Literature 2020\n\t\t“for her unmistakable poetic voice that with austere beauty makes individual existence universal”"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prize_in_Literature",
+   "title": "2025 Nobel Prize in Literature - Wikipedia",
+   "start": 1394,
+   "context": "",
+   "words": 122,
+   "text": "Pre-announcement speculations\n[edit]\nLászló Krasznahorkai was one of the favourites to win the 2025 Nobel Prize in Literature along with Chinese author Can Xue, Canadian Margaret Atwood, Japanese Haruki Murakami and Salman Rushdie.[1] Other possible candidates speculated about in the media and appearing on betting lists included Australian Gerald Murnane, Hungarian Péter Nádas, American Thomas Pynchon, Canadian Anne Carson, Spanish Enrique Vila-Matas, French Michel Houellebecq, Romanian Mircea Cărtărescu, Indian Amitav Ghosh, Argentinian César Aira, Australian Alexis Wright, Mexican Cristina Rivera Garza, Swiss Christian Kracht, Chilean Raul Zurita, and the Antigua born Jamaica Kincaid.[1][2][3]\nReactions\n[edit]\nWriting for The Atlantic, Walt Hunter said: \"László Krasznahorkai is unusually experimental for a Nobel Prize winner, but in an unstable world, his selection feels perfectly timely.\"[4]"
   }
  ],
  "finding": {
@@ -325,7 +317,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWho was awarded the 2025 Nobel Prize in Literature?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from 2025 Nobel Prize in Literature)\n2025 Nobel Prize in Literature\nThe 2025 Nobel Prize in Literature was awarded by the Swedish Academy to the Hungarian author László Krasznahorkai \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art\"1. The announcement was made at the Academy's premises in Stockholm on Thursday 9 October 2025 at 1 p.m.2 Krasznahorkai received the prize alone, with a prize share of 1/11.\n\n[P2] (from Nobel Prize in Literature 2025 Awarded to Laszlo Krasznahorkai)\nNobel Prize in Literature 2025: The Nobel Prize in Literature 2025 has been awarded to Hungarian author Laszlo Krasznahorkai. Recognised as one of the leading voices in contemporary European literature, Krasznahorkai’s work blends the absurd and the profound, exploring humanity’s endurance through chaos and contemplation. The announcement, made by the Swedish Academy in Stockholm on October 9, 2025, reaffirms the global prestige of the Nobel Prize as literature’s highest honor.\nThe prize, historically one of the six original Nobels, honors a writer who has produced \"the best work in the best direction.\" It is one of the most prestigious that literary scribes can bestow, sometimes transforming an author's global reputation. The Swedish Academy selects the laureate annually from the candidates proposed by February. Laureates receive a gold medal, a diploma, and an 11 million Swedish kronor prize amount (around Rs 8.5 crore).The prize recognizes not just literary merit but linguistic and multicultural diversity, the focus of recent times.\n\n[P3] (from The Nobel Prize in Literature 2025 – Svenska Akademien)\nThe Nobel Prize in Literature 2025\nThe Nobel Prize in Literature for 2025 is awarded to the Hungarian author László Krasznahorkai\nLászló Krasznahorkai's Nobel Lecture, December 7 »\nHere is a conversation from October 9, 2025, between the two Academy members Ellen Mattson and Steve Sem-Sandberg and Carin Klaesson from The Nobel Prize Museum. Reciter: Sofia Rönnegård. Please click on the gearwheel to obtain English subtitles.\nFurther reading at nobelprize.org\n\n[P4] (from 2025 Nobel Prize in Literature - Wikipedia)\nThe 2025 Nobel Prize in Literature was awarded to the Hungarian novelist László Krasznahorkai (born 1954) \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art.\" He is the second Hungarian Nobel laureate in Literature after Imre Kertész in 2002.\nLaureate\n[edit]\nA Hungarian novelist and screenwriter known for his dense, philosophical prose and apocalyptic vision of modern life, Krasznahorkai gained international recognition with his debut novel Satantango (1985), a haunting portrayal of decay and despair in a collapsing village, later adapted into a film by Béla Tarr. His writing often explores chaos, isolation, and the search for meaning in an unstable world.\nAmong his works are The Melancholy of Resistance (1989), War and War (1999), and Seiobo There Below (2008), which won the Best Translated Book Award. His collaborations with Béla Tarr, particularly Werckmeister Harmonies, introduce his work to global audiences. Krasznahorkai’s style is characterized by long, winding sentences and profound reflection—has been noted by critics for its distinctive approach.\n\n[P5] (from The 2025 literature prize – László Krasznahorkai)\nThe 2025 Nobel Prize in Literature is awarded to László Krasznahorkai “for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art”.\nOne of the most important writers in Hungary\nLászló Krasznahorkai was born in 1954 in the town of Gyula in southeastern Hungary. As a young man, he often moved to avoid the compulsory military service and instead tried working in different kinds of jobs.\nA job on a farm led to Krasznahorkai becoming a writer. When he was forced to hold piglets in place to be castrated, he found that he deeply sympathised with them. This mood and these feelings made him want to write about the world on a deeper level.\n\n[P6] (from 2025 Nobel Prizes - Wikipedia)\n2025 Nobel Prizes\nAppearance\nThe 2025 Nobel Prizes were awarded by the Nobel Foundation, based in Sweden, and the Norwegian Nobel Institute, based in Oslo, to 14 individuals.\nSix categories were awarded: Physics, Chemistry, Physiology or Medicine, Literature, Peace, and Economic Sciences.\nPrizes\n[edit]\n| Physics | John M. Martinis | \"for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit\"[1] | \n|  | Michel Devoret |  | \n|  | John Clarke |  | \n| Chemistry | Omar M. Yaghi | \"for the development of metal–organic frameworks\"[2] | \n|  | Susumu Kitagawa |  | \n|  | Richard Robson |  | \n| Physiology or Medicine | Mary E. Brunkow | \"for their discoveries concerning peripheral immune tolerance\"[3] | \n|  | Fred Ramsdell |  | \n|  | Shimon Sakaguchi |  | \n| Literature | László Krasznahorkai | \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art\"[4] | \n| Peace | María Corina Machado | \"for her tireless work promoting democratic rights for the people of Venezuela and for her struggle to achieve a just and peaceful transition from dictatorship to democracy\"[5] | \n| Economic Sciences | Joel Mokyr | \"for having identified the prerequisites for sustained growth through technological progress\"[6] | \n|  | Philippe Aghion | \"for the theory of sustained growth through creative destruction\"[6] (Aghion–Howitt model) | \n|  | Peter Howitt |  | \nReferences\n[edit]\n- ↑ \"Nobel Prize in Physics 2025\". NobelPrize.org. Retrieved 2025-10-07.\n- ↑ \"Nobel Prize in Chemistry 2025\". NobelPrize.org. Retrieved 2025-10-08.\n- ↑ \"Nobel Prize in Physiology or Medicine 2025\". NobelPrize.org. Retrieved 2025-10-07.\n- ↑ \"Nobel Prize in Literature 2025\". NobelPrize.org. Retrieved 2025-10-09.\n- ↑ \"2025 - Nobel Peace Prize\". www.nobelpeaceprize.org. 2025-10-10. Retrieved 2025-10-10.\n- 1 2 \"Nobel Prize in Economic Sciences 2025\". NobelPrize.org. Retrieved 2025-10-13.\n\n[P7] (from 2025 Nobel Prize in Literature)\nInstitutional record. Through 2025 the literature prize had been awarded 118 times to 122 laureates, of whom 18 were women11. The 2018 prize had been canceled after a scandal involving sexual assault allegations and resignations at the Swedish Academy, with two prizes awarded in 2019 as the institution reformed its regulations12. Kjell Espmark, whose study The Nobel Prize in Literature: A Study of the Criteria behind the Choices (1986; English 1991) traces the Academy's shifting interpretations, characterized the prize's history as \"a series of attempts to interpret an imprecisely worded will\"10.\nReferences\nInitially written Sep 17, 2026 · Reviewed: Oct 25, 2026 · Edited: Oct 11, 2026; Oct 12, 2026; Oct 15, 2026; Oct 25, 2026\nYour notes\n© 2026 Biostate AI. Free to use with credit under the Edgepedia Community License. Embed a reference card.\n\n[P8] (from 2025 Nobel Prize in Literature - Wikipedia)\nReferences\n[edit]\n- 1 2 Loffhagen, Emma (8 October 2025). \"Can Xue and László Krasznahorkai are joint favourites to win 2025 Nobel prize in literature\". The Guardian.\n- ↑ Scheéle, Johan (9 October 2025). \"Nobelpriset i litteratur 2025 – listan på favoriter\" (in Swedish). SVT Nyheter.\n- ↑ Marinescu, Aura (7 October 2025). \"Favoriţi la premiul Nobel pentru Literatură 2025 - Christian Kracht, Alexis Wright, Laszlo Krasznahorkai, Peter Nadas şi Mircea Cărtărescu\" (in Romanian). news.ro.\n- ↑ Hunter, Walt (9 October 2025). \"Why the Latest Nobel Prize Winner Makes Perfect Sense\". The Atlantic.\n- ↑ Loffhagen, Emma (9 October 2025). \"László Krasznahorkai wins the Nobel prize in literature 2025\". The Guardian.\n- ↑ \"Award ceremony speech\". nobelprize.org.\n- ↑ The Nobel Committee 2025 – Nobel Prize in Literature svenskaakademien.se\n"
+  "user": "QUESTION:\nWho was awarded the 2025 Nobel Prize in Literature?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from The Nobel Prize in Literature 2025 – Svenska Akademien)\nThe Nobel Prize in Literature 2025\nThe Nobel Prize in Literature for 2025 is awarded to the Hungarian author László Krasznahorkai\nLászló Krasznahorkai's Nobel Lecture, December 7 »\nHere is a conversation from October 9, 2025, between the two Academy members Ellen Mattson and Steve Sem-Sandberg and Carin Klaesson from The Nobel Prize Museum. Reciter: Sofia Rönnegård. Please click on the gearwheel to obtain English subtitles.\nFurther reading at nobelprize.org\n\n[P2] (from 2025 Nobel Prize in Literature - Wikipedia)\nThe 2025 Nobel Prize in Literature was awarded to the Hungarian novelist László Krasznahorkai (born 1954) \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art.\" He is the second Hungarian Nobel laureate in Literature after Imre Kertész in 2002.\nLaureate\n[edit]\nA Hungarian novelist and screenwriter known for his dense, philosophical prose and apocalyptic vision of modern life, Krasznahorkai gained international recognition with his debut novel Satantango (1985), a haunting portrayal of decay and despair in a collapsing village, later adapted into a film by Béla Tarr. His writing often explores chaos, isolation, and the search for meaning in an unstable world.\nAmong his works are The Melancholy of Resistance (1989), War and War (1999), and Seiobo There Below (2008), which won the Best Translated Book Award. His collaborations with Béla Tarr, particularly Werckmeister Harmonies, introduce his work to global audiences. Krasznahorkai’s style is characterized by long, winding sentences and profound reflection—has been noted by critics for its distinctive approach.\n\n[P3] (from The 2025 literature prize – László Krasznahorkai)\nThe 2025 Nobel Prize in Literature is awarded to László Krasznahorkai “for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art”.\nOne of the most important writers in Hungary\nLászló Krasznahorkai was born in 1954 in the town of Gyula in southeastern Hungary. As a young man, he often moved to avoid the compulsory military service and instead tried working in different kinds of jobs.\nA job on a farm led to Krasznahorkai becoming a writer. When he was forced to hold piglets in place to be castrated, he found that he deeply sympathised with them. This mood and these feelings made him want to write about the world on a deeper level.\n\n[P4] (from 2025 Nobel Prizes - Wikipedia)\n2025 Nobel Prizes\nAppearance\nThe 2025 Nobel Prizes were awarded by the Nobel Foundation, based in Sweden, and the Norwegian Nobel Institute, based in Oslo, to 14 individuals.\nSix categories were awarded: Physics, Chemistry, Physiology or Medicine, Literature, Peace, and Economic Sciences.\nPrizes\n[edit]\n| Physics | John M. Martinis | \"for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit\"[1] | \n|  | Michel Devoret |  | \n|  | John Clarke |  | \n| Chemistry | Omar M. Yaghi | \"for the development of metal–organic frameworks\"[2] | \n|  | Susumu Kitagawa |  | \n|  | Richard Robson |  | \n| Physiology or Medicine | Mary E. Brunkow | \"for their discoveries concerning peripheral immune tolerance\"[3] | \n|  | Fred Ramsdell |  | \n|  | Shimon Sakaguchi |  | \n| Literature | László Krasznahorkai | \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art\"[4] | \n| Peace | María Corina Machado | \"for her tireless work promoting democratic rights for the people of Venezuela and for her struggle to achieve a just and peaceful transition from dictatorship to democracy\"[5] | \n| Economic Sciences | Joel Mokyr | \"for having identified the prerequisites for sustained growth through technological progress\"[6] | \n|  | Philippe Aghion | \"for the theory of sustained growth through creative destruction\"[6] (Aghion–Howitt model) | \n|  | Peter Howitt |  | \nReferences\n[edit]\n- ↑ \"Nobel Prize in Physics 2025\". NobelPrize.org. Retrieved 2025-10-07.\n- ↑ \"Nobel Prize in Chemistry 2025\". NobelPrize.org. Retrieved 2025-10-08.\n- ↑ \"Nobel Prize in Physiology or Medicine 2025\". NobelPrize.org. Retrieved 2025-10-07.\n- ↑ \"Nobel Prize in Literature 2025\". NobelPrize.org. Retrieved 2025-10-09.\n- ↑ \"2025 - Nobel Peace Prize\". www.nobelpeaceprize.org. 2025-10-10. Retrieved 2025-10-10.\n- 1 2 \"Nobel Prize in Economic Sciences 2025\". NobelPrize.org. Retrieved 2025-10-13.\n\n[P5] (from Nobel Prize in Literature 2025)\nPress release\nEnglish\nEnglish [pdf]\nSwedish\nSwedish [pdf]\nThe Permanent Secretary\nPress Release\n9 October 2025\nThe Nobel Prize in Literature 2025\nLászló Krasznahorkai\nThe Nobel Prize in Literature for 2025 is awarded to the Hungarian author László Krasznahorkai,\n“for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art”.\nLearn more\nExplore the free, readily available lesson on the Nobel Prize in Literature 2025 including videos, slideshows and more.\nSix prizes were awarded for achievements that have conferred the greatest benefit to humankind. The 10 laureates' work and discoveries range from optogenetics to efforts to promote peace and international law.\nSee them all presented here.\nExplore prizes and laureates\n\t\t\t\tLook for popular awards and laureates in different fields, and discover the history of the Nobel Prize.\n\n[P6] (from 2025 Nobel Prize in Literature - Wikipedia)\nReferences\n[edit]\n- 1 2 Loffhagen, Emma (8 October 2025). \"Can Xue and László Krasznahorkai are joint favourites to win 2025 Nobel prize in literature\". The Guardian.\n- ↑ Scheéle, Johan (9 October 2025). \"Nobelpriset i litteratur 2025 – listan på favoriter\" (in Swedish). SVT Nyheter.\n- ↑ Marinescu, Aura (7 October 2025). \"Favoriţi la premiul Nobel pentru Literatură 2025 - Christian Kracht, Alexis Wright, Laszlo Krasznahorkai, Peter Nadas şi Mircea Cărtărescu\" (in Romanian). news.ro.\n- ↑ Hunter, Walt (9 October 2025). \"Why the Latest Nobel Prize Winner Makes Perfect Sense\". The Atlantic.\n- ↑ Loffhagen, Emma (9 October 2025). \"László Krasznahorkai wins the Nobel prize in literature 2025\". The Guardian.\n- ↑ \"Award ceremony speech\". nobelprize.org.\n- ↑ The Nobel Committee 2025 – Nobel Prize in Literature svenskaakademien.se\n\n[P7] (from All Nobel Prizes in Literature)\nThe Nobel Prize in Literature has been awarded 119 times to 123 Nobel Prize laureates between 1901 and 2026. Click on the links to get more information.\nFind all prizes in | physics | chemistry | physiology or medicine | literature | peace | economic sciences | all categories\nNobel Prize in Literature 2026\n\t\t“for her bold and inventive oeuvre that, in playful dialogue with the classical tradition, has created new forms for contemporary literature”\t\nNobel Prize in Literature 2025\n\t\t“for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art”\t\nNobel Prize in Literature 2024\n\t\t“for her intense poetic prose that confronts historical traumas and exposes the fragility of human life”\t\nNobel Prize in Literature 2023\n\t\t“for his innovative plays and prose which give voice to the unsayable”\t\nNobel Prize in Literature 2022\n\t\t“for the courage and clinical acuity with which she uncovers the roots, estrangements and  collective restraints of personal memory”\t\nNobel Prize in Literature 2021\n\t\t“for his uncompromising and compassionate penetration of the effects of colonialism and the fate of the refugee in the gulf between cultures and continents”\t\nNobel Prize in Literature 2020\n\t\t“for her unmistakable poetic voice that with austere beauty makes individual existence universal”\n\n[P8] (from 2025 Nobel Prize in Literature - Wikipedia)\nPre-announcement speculations\n[edit]\nLászló Krasznahorkai was one of the favourites to win the 2025 Nobel Prize in Literature along with Chinese author Can Xue, Canadian Margaret Atwood, Japanese Haruki Murakami and Salman Rushdie.[1] Other possible candidates speculated about in the media and appearing on betting lists included Australian Gerald Murnane, Hungarian Péter Nádas, American Thomas Pynchon, Canadian Anne Carson, Spanish Enrique Vila-Matas, French Michel Houellebecq, Romanian Mircea Cărtărescu, Indian Amitav Ghosh, Argentinian César Aira, Australian Alexis Wright, Mexican Cristina Rivera Garza, Swiss Christian Kracht, Chilean Raul Zurita, and the Antigua born Jamaica Kincaid.[1][2][3]\nReactions\n[edit]\nWriting for The Atlantic, Walt Hunter said: \"László Krasznahorkai is unusually experimental for a Nobel Prize winner, but in an unstable world, his selection feels perfectly timely.\"[4]\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -715,11 +707,14 @@
   },
   "temperature": 0
  },
- "input_tokens": 2582,
+ "input_tokens": 2754,
  "input_tokens_system": 552,
- "input_tokens_user": 2030,
+ "input_tokens_user": 2202,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
- "errors": [],
- "seconds": 6.1
+ "errors": [
+  "search tavily (Who was awarded the 2025 Nobel Prize in Literature?): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432",
+  "search tavily (awarded 2025 Nobel Prize Literature): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
+ ],
+ "seconds": 9.3
 }

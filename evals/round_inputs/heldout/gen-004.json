@@ -13,43 +13,35 @@
  ],
  "search_calls": [
   {
-   "provider": "wikipedia",
-   "query": "Which novel won the Booker Prize in 1991, and who wrote it?",
-   "outcome": "HTTPStatusError",
-   "results": null,
-   "seconds": 0.374,
-   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=novel+won+Booker+Prize+1991+wrote&srlimit=6&format=json&utf8=1'\nFor more information "
-  },
-  {
-   "provider": "wikipedia",
-   "query": "novel won Booker Prize 1991 wrote",
-   "outcome": "HTTPStatusError",
-   "results": null,
-   "seconds": 0.374,
-   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=novel+won+Booker+Prize+1991+wrote&srlimit=6&format=json&utf8=1'\nFor more information "
-  },
-  {
    "provider": "tavily",
    "query": "Which novel won the Booker Prize in 1991, and who wrote it?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.431,
-   "error": ""
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.454,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
   },
   {
    "provider": "tavily",
    "query": "novel won Booker Prize 1991 wrote",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.485,
-   "error": ""
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.469,
+   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
   },
   {
-   "provider": "exa",
+   "provider": "wikipedia",
    "query": "novel won Booker Prize 1991 wrote",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.844,
+   "seconds": 0.907,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which novel won the Booker Prize in 1991, and who wrote it?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.938,
    "error": ""
   },
   {
@@ -57,7 +49,15 @@
    "query": "Which novel won the Booker Prize in 1991, and who wrote it?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.147,
+   "seconds": 1.188,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "novel won Booker Prize 1991 wrote",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.266,
    "error": ""
   },
   {
@@ -65,7 +65,7 @@
    "query": "novel won Booker Prize 1991 wrote",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.151,
+   "seconds": 1.672,
    "error": ""
   },
   {
@@ -73,17 +73,19 @@
    "query": "Which novel won the Booker Prize in 1991, and who wrote it?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.29,
+   "seconds": 2.672,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "wikipedia": 2,
   "tavily": 2,
+  "wikipedia": 2,
   "exa": 2,
   "jina": 2
  },
  "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
  "search_results": {
   "novel won Booker Prize 1991 wrote": [
    {
@@ -94,71 +96,71 @@
    },
    {
     "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+    "title": "Booker Prize",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
     "url": "https://thebookerprizes.com/the-booker-library/features/ben-okri-how-i-wrote-the-famished-road",
     "title": "Ben Okri: How I wrote The Famished Road | The Booker Prizes",
     "provider": "exa"
    },
    {
-    "rank": 3,
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/The_Famished_Road",
+    "title": "The Famished Road",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
     "url": "https://thebookerprizes.com/the-booker-library/prize-years/1991",
     "title": "The Booker Prize 1991",
     "provider": "jina"
    },
    {
-    "rank": 4,
-    "url": "https://www.britannica.com/art/Booker-Prize",
-    "title": "Booker Prize | International Booker Prize 2026, Taiwan Travelogue, Yáng Shuāng-zǐ, Lin King, Winners, List, History, & Fiction | Britannica",
-    "provider": "tavily"
-   },
-   {
-    "rank": 5,
-    "url": "https://www.ontheprize.co.uk/blog/the-famished-road-ben-okri-1991-booker-prize-winner",
-    "title": "The Famished Road (1991) by Ben Okri - All the Booker Prize Winners Ranked — Eyes on the Prize",
-    "provider": "tavily"
-   },
-   {
     "rank": 6,
-    "url": "https://thebookerprizes.com/the-booker-library/authors/ben-okri",
-    "title": "Ben Okri | The Booker Prizes",
-    "provider": "exa"
+    "url": "https://en.wikipedia.org/wiki/Pulitzer_Prize_for_Fiction",
+    "title": "Pulitzer Prize for Fiction",
+    "provider": "wikipedia"
    }
   ],
   "Which novel won the Booker Prize in 1991, and who wrote it?": [
    {
     "rank": 1,
-    "url": "https://thebookerprizes.com/the-booker-library/prize-years/1991",
-    "title": "The Booker Prize 1991 | The Booker Prizes",
-    "provider": "tavily"
+    "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+    "title": "Booker Prize",
+    "provider": "wikipedia"
    },
    {
     "rank": 2,
+    "url": "https://thebookerprizes.com/the-booker-library/prize-years/1991",
+    "title": "The Booker Prize 1991 | The Booker Prizes",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
     "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
     "title": "The Famished Road | The Booker Prizes",
     "provider": "exa"
    },
    {
-    "rank": 3,
+    "rank": 4,
+    "url": "https://thebookerprizes.com/the-booker-library/features/full-list-of-booker-prize-winners-shortlisted-and-longlisted-authors",
+    "title": "Full list of Booker Prize winners, shortlisted and longlisted authors ...",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
     "url": "https://thebookerprizes.com/the-booker-library/authors/ben-okri",
     "title": "Ben Okri | The Booker Prizes",
     "provider": "exa"
    },
    {
-    "rank": 4,
-    "url": "https://www.ontheprize.co.uk/blog/the-famished-road-ben-okri-1991-booker-prize-winner",
-    "title": "The Famished Road (1991) by Ben Okri - All the Booker Prize Winners ...",
-    "provider": "jina"
-   },
-   {
-    "rank": 5,
-    "url": "http://themanbookerprize.com/the-booker-library/prize-years/1991",
-    "title": "The Booker Prize 1991 | The Booker Prizes",
-    "provider": "tavily"
-   },
-   {
     "rank": 6,
-    "url": "https://www.nytimes.com/1991/10/23/books/nigerian-wins-british-fiction-award.html",
-    "title": "Nigerian Wins British Fiction Award",
-    "provider": "exa"
+    "url": "https://en.wikipedia.org/wiki/Pulitzer_Prize_for_Fiction",
+    "title": "Pulitzer Prize for Fiction",
+    "provider": "wikipedia"
    }
   ]
  },
@@ -170,153 +172,153 @@
    "title": "The Booker Prize 1991 | The Booker Prizes",
    "verdict": "read",
    "note": "",
-   "via": "search provider's copy",
-   "chars": 7090
+   "via": "",
+   "chars": 1924
   },
   {
    "rank": 2,
-   "url": "http://themanbookerprize.com/the-booker-library/prize-years/1991",
-   "site": "themanbookerprize.com",
-   "title": "The Booker Prize 1991 | The Booker Prizes",
-   "verdict": "duplicate",
-   "note": "same page as https://thebookerprizes.com/the-booker-library/prize-years/1991",
-   "via": "",
-   "chars": 7090
-  },
-  {
-   "rank": 3,
    "url": "https://thebookerprizes.com/the-booker-library/authors/ben-okri",
    "site": "thebookerprizes.com",
    "title": "Ben Okri | The Booker Prizes",
    "verdict": "read",
    "note": "",
-   "via": "search provider's copy",
-   "chars": 8068
-  },
-  {
-   "rank": 4,
-   "url": "https://www.ontheprize.co.uk/blog/the-famished-road-ben-okri-1991-booker-prize-winner",
-   "site": "ontheprize.co.uk",
-   "title": "The Famished Road (1991) by Ben Okri - All the Booker Prize Winners ...",
-   "verdict": "read",
-   "note": "",
    "via": "",
-   "chars": 10791
+   "chars": 2971
   },
   {
-   "rank": 5,
+   "rank": 3,
    "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
    "site": "thebookerprizes.com",
    "title": "The Famished Road | The Booker Prizes",
    "verdict": "read",
    "note": "",
-   "via": "search provider's copy",
-   "chars": 8767
+   "via": "",
+   "chars": 3691
   },
   {
-   "rank": 6,
+   "rank": 4,
    "url": "https://thebookerprizes.com/the-booker-library/features/ben-okri-how-i-wrote-the-famished-road",
    "site": "thebookerprizes.com",
    "title": "Ben Okri: How I wrote The Famished Road | The Booker Prizes",
-   "verdict": "blocked",
-   "note": "HTTP 403",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9850
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/The_Famished_Road",
+   "site": "en.wikipedia.org",
+   "title": "The Famished Road",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8674
+  },
+  {
+   "rank": 6,
+   "url": "https://thebookerprizes.com/the-booker-library/features/full-list-of-booker-prize-winners-shortlisted-and-longlisted-authors",
+   "site": "thebookerprizes.com",
+   "title": "Full list of Booker Prize winners, shortlisted and longlisted authors ...",
+   "verdict": "not needed",
+   "note": "",
    "via": "",
    "chars": 0
   },
   {
    "rank": 7,
-   "url": "https://www.britannica.com/art/Booker-Prize",
-   "site": "britannica.com",
-   "title": "Booker Prize | International Booker Prize 2026, Taiwan Travelogue, Yáng Shuāng-zǐ, Lin King, Winners, List, History, & Fiction | Britannica",
-   "verdict": "blocked",
-   "note": "HTTP 403",
+   "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+   "site": "en.wikipedia.org",
+   "title": "Booker Prize",
+   "verdict": "read",
+   "note": "",
    "via": "",
-   "chars": 0
+   "chars": 39653
   },
   {
    "rank": 8,
-   "url": "https://www.nytimes.com/1991/10/23/books/nigerian-wins-british-fiction-award.html",
-   "site": "nytimes.com",
-   "title": "Nigerian Wins British Fiction Award",
-   "verdict": "blocked",
-   "note": "HTTP 403",
+   "url": "https://en.wikipedia.org/wiki/Pulitzer_Prize_for_Fiction",
+   "site": "en.wikipedia.org",
+   "title": "Pulitzer Prize for Fiction",
+   "verdict": "read",
+   "note": "",
    "via": "",
-   "chars": 0
+   "chars": 40810
   }
  ],
  "not_picked": [],
  "passages": [
   {
    "id": "P1",
-   "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
-   "title": "The Famished Road | The Booker Prizes",
-   "start": 7170,
+   "url": "https://thebookerprizes.com/the-booker-library/prize-years/1991",
+   "title": "The Booker Prize 1991 | The Booker Prizes",
+   "start": 0,
    "context": "",
-   "words": 123,
-   "text": "© Monitor Photography/Courtesy of Oxford Brookes Archives\n\n## Watch the 1991 ceremony\n\n### Booker Prize ceremony 1991\n\nWatch the 1991 Booker Prize ceremony, originally broadcast by the BBC as a *Late Show* special, in which Martin Amis makes his first appearance as a shortlisted writer, and Ben Okri wins for *The Famished Road*.\n\n### Ben Okri wins the 1991 Booker Prize\n\nChair of the 1991 judging panel Jeremy Treglown welcomes Ben Okri to the stage to collect the Booker Prize for *The Famished Road*.\n\n## Features\n\n![Diverse hands holding books. ]()\n\n* Book recommendations\n\n[### 70 classic Booker Prize-nominated novels, recommended by our readers](/the-booker-library/features/the-best-classic-booker-prize-nominated-novels)\n\n![Ben Okri]()\n\n* Long read\n* First person\n* Video\n\n[### Ben Okri: How I wrote The Famished Road](/the-booker-library/features/ben-okri-how-i-wrote-the-famished-road)"
+   "words": 326,
+   "text": "By Martin Amis\nThe Booker Prize 1991\nThe Booker Prize 1991\nThe then youngest winner in Ben Okri for The Famished Road and another episode of judging pique when Nicholas Mosley walked out in protest at the non-shortlisting of a favoured book.\nMosley, who had been on the first ever Booker Prize shortlist, was adamant that Allan Massie’s The Sins of the Fathers deserved a tilt at the prize. When his fellow judges refused to budge he promptly resigned, ‘partly in a huff,’ he said, ‘but also… to strike a blow for ideas’.\nThe stripling Okri, then 32, went on to triumph with a lush tale full of mysticism and spirits set in post-colonial Nigeria. Okri later said gnomically that: ‘The novel was written to give myself reasons to live.’\nWatch the 1991 ceremony\nThe Famished Road\nWinner of The Booker Prize 1991\n- By\n- Ben Okri\n- Published by\n- Jonathan Cape\n Ben Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\nThe shortlist\n Martin Amis’ inventive investigation of a war criminal, which reverses time as one man’s life races backward towards an appalling past\n The hilarious third novel of Roddy Doyle’s Barrytown Trilogy focuses on the senior Jimmy Rabbitte and his hugely unsuccessful business venture\nBy Roddy Doyle\n Rohinton Mistry’s first novel is set in Bombay against the backdrop of war in the Indian subcontinent and the birth of Bangladesh\n Adolph Ng, an effete, Canadian-educated hotel owner of Chinese origin, leads a placid existence on Danu, the eastern half of an island to the north of Australia\nBy Timothy Mo\n Ben Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\nBy Ben Okri\n An Irish country girl marries in haste, but finds an escape from her loveless marriage in William Trevor’s haunting and evocative tale"
   },
   {
    "id": "P2",
-   "url": "https://thebookerprizes.com/the-booker-library/authors/ben-okri",
-   "title": "Ben Okri | The Booker Prizes",
-   "start": 5869,
+   "url": "https://en.wikipedia.org/wiki/The_Famished_Road",
+   "title": "The Famished Road - Wikipedia",
+   "start": 1255,
    "context": "",
-   "words": 122,
-   "text": "Ben Okri wrote a poem for the Booker Prize to celebrate the generosity of its years funded by the Man Group and the transition to a partnership with Crankstart\n\n## Watch the 1991 ceremony\n\n### Booker Prize ceremony 1991\n\nWatch the 1991 Booker Prize ceremony, originally broadcast by the BBC as a *Late Show* special, in which Martin Amis makes his first appearance as a shortlisted writer, and Ben Okri wins for *The Famished Road*.\n\n### Ben Okri wins the 1991 Booker Prize\n\nChair of the 1991 judging panel Jeremy Treglown welcomes Ben Okri to the stage to collect the Booker Prize for *The Famished Road*.\n\n[The Famished Road \n\n![The Famished Road]()](/the-booker-library/books/the-famished-road)\n\n[## The Famished Road](/the-booker-library/books/the-famished-road)\n\nWinner of  [The Booker Prize 1991](/the-booker-library/prize-years/1991)"
+   "words": 129,
+   "text": "The Famished Road was awarded the Booker Prize for Fiction for 1991,[2] making Okri the youngest ever winner of the prize at the age of 32.[3]\nBackground\n[edit]\nOkri has spoken of writing the novel during the time from 1988, when he lived in a Notting Hill flat that he rented from publisher friend Margaret Busby:[4][5] \"I brought the first draft of The Famished Road with me and that flat was where I began rewriting it.... Something about my writing changed round about that time. I acquired a kind of tranquillity. I had been striving for something in my tone of voice as a writer—it was there that it finally came together.... That flat is also where I wrote the short stories that became Stars of the New Curfew.\"[6]"
   },
   {
    "id": "P3",
-   "url": "https://thebookerprizes.com/the-booker-library/prize-years/1991",
-   "title": "The Booker Prize 1991 | The Booker Prizes",
-   "start": 3641,
+   "url": "https://thebookerprizes.com/the-booker-library/features/ben-okri-how-i-wrote-the-famished-road",
+   "title": "Ben Okri: How I wrote The Famished Road | The Booker Prizes",
+   "start": 0,
    "context": "",
-   "words": 120,
-   "text": "The stripling Okri, then 32, went on to triumph with a lush tale full of mysticism and spirits set in post-colonial Nigeria. Okri later said gnomically that: ‘The novel was written to give myself reasons to live.’\n\n## Watch the 1991 ceremony\n\n### Booker Prize ceremony 1991\n\nWatch the 1991 Booker Prize ceremony, originally broadcast by the BBC as a *Late Show* special, in which Martin Amis makes his first appearance as a shortlisted writer, and Ben Okri wins for *The Famished Road*.\n\n### Ben Okri wins the 1991 Booker Prize\n\nChair of the 1991 judging panel Jeremy Treglown welcomes Ben Okri to the stage to collect the Booker Prize for *The Famished Road*.\n\n[The Famished Road \n\n![The Famished Road]()](/the-booker-library/books/the-famished-road)"
+   "words": 148,
+   "text": "- Book recommendations\nBen Okri: How I wrote The Famished Road\nBen Okri: How I wrote The Famished Road\n- Written by\n- Ben Okri\n- Published\nIn 1991 Ben Okri became the first Black writer to win the Booker Prize and its youngest winner. Here he explains how his novel, The Famished Road, was written on a magic tide of freedom\nBuy the book\nWhile living through my own childhood – listening to stories the elders told, having herbalists treat my glaucoma – I was aware that it would make a magnificent book. I began reading early and always had a sense of life as something that would be read. This does not mean that The Famished Road, my third novel, which won the Booker Prize in 1991, was autobiographical, only that the strange realities of life seemed already to belong to the magical world of reading."
   },
   {
    "id": "P4",
-   "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
-   "title": "The Famished Road | The Booker Prizes",
-   "start": 6491,
+   "url": "https://thebookerprizes.com/the-booker-library/authors/ben-okri",
+   "title": "Ben Okri | The Booker Prizes",
+   "start": 0,
    "context": "",
-   "words": 125,
-   "text": "Accepting his award, Okri referred to the cheque he’d received and said: ‘When my first novel was published I went home and my father rather cunningly got together all the elders of our town and they contributed a certain amount of money impromptu to buy me a pen to carry on writing. I suppose this will buy me quite a lot of pens.’\n\nOkri also read a poem he’d written, saying he did ‘not have any talent for speeches’.\n\nEnding his remarks, he said: ‘I dedicate this prize to all those who struggle and who suffer in silence and in public and who never stop fighting and always keep on dreaming.’\n\n![Ben Okri wins the 1991 Booker Prize]()\n\nBen Okri wins the 1991 Booker Prize."
+   "words": 136,
+   "text": "Ben Okri, the first Black winner of the Booker Prize, explains how he had to create fresh techniques to tell a story rooted in his African childhood\nBen Okri\n- Born\n- Connect\nSir Ben Okri is a poet, playwright and novelist. His novel The Famished Road won the Booker Prize for Fiction in 1991\nHis other novels include Starbook, The Age of Magic, Dangerous Love and Astonishing the Gods, which was selected in 2019 as one of the BBC’s ‘100 novels that shaped our world.’ He has published eleven novels, four books of short stories, two collections of essays, and three volumes of poems. His latest book of poems, A Fire in My Head, was published in January 2021. His illustrated book for adults and children, Every Leaf a Hallelujah, is published in autumn 2021."
   },
   {
    "id": "P5",
-   "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
-   "title": "The Famished Road | The Booker Prizes",
-   "start": 4087,
+   "url": "https://en.wikipedia.org/wiki/Booker_Prize",
+   "title": "Booker Prize - Wikipedia",
+   "start": 357,
    "context": "",
-   "words": 161,
-   "text": "![]()\n\n## How Ben Okri wrote The Famished Road\n\nWhile living through my own childhood – listening to stories the elders told, having herbalists treat my glaucoma – I was aware that it would make a magnificent book. I began reading early and always had a sense of life as something that would be read. This does not mean that The Famished Road, my third novel, which won the Booker Prize in 1991, was autobiographical, only that the strange realities of life seemed already to belong to the magical world of reading.\n\nThe novel was begun before I realised it. At the University of Essex, in 1981, I wrote a long short story set in London. It later grew into a novel. A good friend said there was something unusual about the early passages set in Africa. This comment set me on the path to The Famished Road, a novel about a spirit child in Lagos around the time of independence."
+   "words": 151,
+   "text": "The Booker Prize, formerly the Booker Prize for Fiction (1969–2001) and the Man Booker Prize (2002–2019), is a literary award conferred each year for the best single work of sustained English fiction which was published in the United Kingdom or Ireland. It is regarded as one of the most prestigious literary awards, and the winner receives £50,000, as well as international publicity that usually leads to a significant sales boost.[1] When the prize was created, only novels written by Commonwealth, Irish and South African (and later Zimbabwean) citizens were eligible to receive the prize; in 2014, eligibility was widened to any English-language novel—a change that proved controversial.[2][3]\nA five-person panel of authors, publishers and journalists, as well as politicians, actors, artists and musicians,[4] is appointed by the Booker Prize Foundation each year to choose the winning book.[5][6] Gaby Wood has been the chief executive of the Booker Prize Foundation since 2015.[7][8][9]"
   },
   {
    "id": "P6",
-   "url": "https://thebookerprizes.com/the-booker-library/prize-years/1991",
-   "title": "The Booker Prize 1991 | The Booker Prizes",
-   "start": 4394,
+   "url": "https://thebookerprizes.com/the-booker-library/books/the-famished-road",
+   "title": "The Famished Road | The Booker Prizes",
+   "start": 783,
    "context": "",
-   "words": 135,
-   "text": "[## The Famished Road](/the-booker-library/books/the-famished-road)\n\nWinner of  [The Booker Prize 1991](/the-booker-library/prize-years/1991)\n\nBy\n:   [Ben Okri](/the-booker-library/authors/ben-okri)\n\nPublished by\n:   Jonathan Cape\n\nBen Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\n\n## The shortlist\n\n![Time's Arrow]()\n\n[### Time's Arrow](/the-booker-library/books/times-arrow)\n\nMartin Amis’ inventive investigation of a war criminal, which reverses time as one man’s life races backward towards an appalling past\n\nBy [Martin Amis](/the-booker-library/authors/martin-amis)\n\n![The Van]()\n\n[### The Van](/the-booker-library/books/the-van)\n\nThe hilarious third novel of Roddy Doyle’s Barrytown Trilogy focuses on the senior Jimmy Rabbitte and his hugely unsuccessful business venture\n\nBy [Roddy Doyle](/the-booker-library/authors/roddy-doyle)\n\n![Such a Long Journey]()\n\n[### Such a Long Journey](/the-booker-library/books/such-a-long-journey)\n\nRohinton Mistry’s first novel is set in Bombay against the backdrop of war in the Indian subcontinent and the birth of Bangladesh"
+   "words": 168,
+   "text": "Ben Okri\nWatch our video interview with Ben Okri\nHow Ben Okri wrote The Famished Road\nWhile living through my own childhood – listening to stories the elders told, having herbalists treat my glaucoma – I was aware that it would make a magnificent book. I began reading early and always had a sense of life as something that would be read. This does not mean that The Famished Road, my third novel, which won the Booker Prize in 1991, was autobiographical, only that the strange realities of life seemed already to belong to the magical world of reading.\nThe novel was begun before I realised it. At the University of Essex, in 1981, I wrote a long short story set in London. It later grew into a novel. A good friend said there was something unusual about the early passages set in Africa. This comment set me on the path to The Famished Road, a novel about a spirit child in Lagos around the time of independence."
   },
   {
    "id": "P7",
-   "url": "https://thebookerprizes.com/the-booker-library/prize-years/1991",
-   "title": "The Booker Prize 1991 | The Booker Prizes",
-   "start": 2132,
+   "url": "https://en.wikipedia.org/wiki/The_Famished_Road",
+   "title": "The Famished Road - Wikipedia",
+   "start": 5481,
    "context": "",
-   "words": 156,
-   "text": "+ [Quizzes](/features/quizzes)\n  + [Book extracts](/features/book-extracts)\n  + [Reading guides](/features/reading-guides)\n  + [Where to start with...](https://thebookerprizes.com/features/where-to-start-with-guides)\n  + [Videos](/features/videos)\n  + [Podcast](/features/podcast)\n* [About us](/about-us)\n\n* [Go to our Search page.](/search)\n\n\n\n# The Booker Prize 1991\n\n![Ben Okri wins the 1991 Booker Prize](/sites/default/files/styles/12_6_media_2x_huge/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=kGllF6WU)\n\n# The Booker Prize 1991\n\nWinner\n:   * [The Famished Road](/the-booker-library/books/the-famished-road)\n\nShortlist\n:   * [Time's Arrow](/the-booker-library/books/times-arrow)\n    * [The Van](/the-booker-library/books/the-van)\n    * [Such a Long Journey](/the-booker-library/books/such-a-long-journey)\n    * [The Redundancy of Courage](/the-booker-library/books/the-redundancy-of-courage)\n    * [The Famished Road](/the-booker-library/books/the-famished-road)\n    * [Reading Turgenev](/the-booker-library/books/reading-turgenev)\n\nThe then youngest winner in Ben Okri for The Famished Road and another episode of judging pique when Nicholas Mosley walked out in protest at the non-shortlisting of a favoured book.\n\nMosley, who had been on the first ever Booker Prize shortlist, was adamant that Allan Massie’s *The Sins of the Fathers* deserved a tilt at the prize. When his fellow judges refused to budge he promptly resigned, ‘partly in a huff,’ he said, ‘but also… to strike a blow for ideas’."
+   "words": 181,
+   "text": "In a review of The Famished Road for The New York Times, Henry Louis Gates Jr. wrote: \"It is the redoubtable accomplishment of this book (which won Britain's Booker Prize in 1991) to have forged a narrative that is both engagingly lyrical and intriguingly post-modern. And Mr. Okri has done so not merely, as we might expect, by adapting techniques of the magic realism associated with the great Latin American novelists (especially Gabriel García Márquez), but by returning to the themes and structures of traditional Yoruba mythology and the relatively little-known achievements of the Yoruba novel. ... Ben Okri, by plumbing the depths of Yoruba mythology, has created a political fable about the crisis of democracy in Africa and throughout the modern world. More than that, however, he has ushered the African novel into its own post-modern era through a compelling extension of traditional oral forms that uncover the future in the past. But while The Famished Road may signal a new achievement for the African novel in English, it would be a dazzling achievement for any writer in any language.\"[8]"
   },
   {
    "id": "P8",
-   "url": "https://www.ontheprize.co.uk/blog/the-famished-road-ben-okri-1991-booker-prize-winner",
-   "title": "The Famished Road (1991) by Ben Okri - All the Booker Prize Winners Ranked — Eyes on the Prize",
-   "start": 389,
+   "url": "https://thebookerprizes.com/the-booker-library/authors/ben-okri",
+   "title": "Ben Okri | The Booker Prizes",
+   "start": 2527,
    "context": "",
-   "words": 124,
-   "text": "Something of a prodigy, he was rejected for admission to university at the age of 14 and turned instead to poetry as a calling, publishing poems and short stories in Nigeria, some featuring criticism of the government which he says led to him being placed on a “death list”. He moved back to the UK in 1978 to study comparative literature at Essex University. When his funding fell through he found himself sleeping rough but says this inspired an outpouring of writing. He published his first novel, Flowers and Shadows, aged just 21, and became the youngest winner of the Booker Prize in 1991 for The Famished Road, the writing of which he claimed saved his life. He was awarded an OBE in 2001."
+   "words": 86,
+   "text": "No one knows what I went through writing that book. You would have to have grown up in Nigeria when I did, with all those beliefs, fears and terrors, to understand what it took to push through that spirit material. While I wrote, I saw them - the spirits. They crashed through the doors of my sleep. I just kept on writing.\nWatch the 1991 ceremony\nThe Famished Road\nWinner of The Booker Prize 1991\n- By\n- Ben Okri\n- Published by\n- Jonathan Cape"
   }
  ],
  "finding": {
@@ -325,7 +327,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWhich novel won the Booker Prize in 1991, and who wrote it?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from The Famished Road | The Booker Prizes)\n© Monitor Photography/Courtesy of Oxford Brookes Archives\n\n## Watch the 1991 ceremony\n\n### Booker Prize ceremony 1991\n\nWatch the 1991 Booker Prize ceremony, originally broadcast by the BBC as a *Late Show* special, in which Martin Amis makes his first appearance as a shortlisted writer, and Ben Okri wins for *The Famished Road*.\n\n### Ben Okri wins the 1991 Booker Prize\n\nChair of the 1991 judging panel Jeremy Treglown welcomes Ben Okri to the stage to collect the Booker Prize for *The Famished Road*.\n\n## Features\n\n![Diverse hands holding books. ]()\n\n* Book recommendations\n\n[### 70 classic Booker Prize-nominated novels, recommended by our readers](/the-booker-library/features/the-best-classic-booker-prize-nominated-novels)\n\n![Ben Okri]()\n\n* Long read\n* First person\n* Video\n\n[### Ben Okri: How I wrote The Famished Road](/the-booker-library/features/ben-okri-how-i-wrote-the-famished-road)\n\n[P2] (from Ben Okri | The Booker Prizes)\nBen Okri wrote a poem for the Booker Prize to celebrate the generosity of its years funded by the Man Group and the transition to a partnership with Crankstart\n\n## Watch the 1991 ceremony\n\n### Booker Prize ceremony 1991\n\nWatch the 1991 Booker Prize ceremony, originally broadcast by the BBC as a *Late Show* special, in which Martin Amis makes his first appearance as a shortlisted writer, and Ben Okri wins for *The Famished Road*.\n\n### Ben Okri wins the 1991 Booker Prize\n\nChair of the 1991 judging panel Jeremy Treglown welcomes Ben Okri to the stage to collect the Booker Prize for *The Famished Road*.\n\n[The Famished Road \n\n![The Famished Road]()](/the-booker-library/books/the-famished-road)\n\n[## The Famished Road](/the-booker-library/books/the-famished-road)\n\nWinner of  [The Booker Prize 1991](/the-booker-library/prize-years/1991)\n\n[P3] (from The Booker Prize 1991 | The Booker Prizes)\nThe stripling Okri, then 32, went on to triumph with a lush tale full of mysticism and spirits set in post-colonial Nigeria. Okri later said gnomically that: ‘The novel was written to give myself reasons to live.’\n\n## Watch the 1991 ceremony\n\n### Booker Prize ceremony 1991\n\nWatch the 1991 Booker Prize ceremony, originally broadcast by the BBC as a *Late Show* special, in which Martin Amis makes his first appearance as a shortlisted writer, and Ben Okri wins for *The Famished Road*.\n\n### Ben Okri wins the 1991 Booker Prize\n\nChair of the 1991 judging panel Jeremy Treglown welcomes Ben Okri to the stage to collect the Booker Prize for *The Famished Road*.\n\n[The Famished Road \n\n![The Famished Road]()](/the-booker-library/books/the-famished-road)\n\n[P4] (from The Famished Road | The Booker Prizes)\nAccepting his award, Okri referred to the cheque he’d received and said: ‘When my first novel was published I went home and my father rather cunningly got together all the elders of our town and they contributed a certain amount of money impromptu to buy me a pen to carry on writing. I suppose this will buy me quite a lot of pens.’\n\nOkri also read a poem he’d written, saying he did ‘not have any talent for speeches’.\n\nEnding his remarks, he said: ‘I dedicate this prize to all those who struggle and who suffer in silence and in public and who never stop fighting and always keep on dreaming.’\n\n![Ben Okri wins the 1991 Booker Prize]()\n\nBen Okri wins the 1991 Booker Prize.\n\n[P5] (from The Famished Road | The Booker Prizes)\n![]()\n\n## How Ben Okri wrote The Famished Road\n\nWhile living through my own childhood – listening to stories the elders told, having herbalists treat my glaucoma – I was aware that it would make a magnificent book. I began reading early and always had a sense of life as something that would be read. This does not mean that The Famished Road, my third novel, which won the Booker Prize in 1991, was autobiographical, only that the strange realities of life seemed already to belong to the magical world of reading.\n\nThe novel was begun before I realised it. At the University of Essex, in 1981, I wrote a long short story set in London. It later grew into a novel. A good friend said there was something unusual about the early passages set in Africa. This comment set me on the path to The Famished Road, a novel about a spirit child in Lagos around the time of independence.\n\n[P6] (from The Booker Prize 1991 | The Booker Prizes)\n[## The Famished Road](/the-booker-library/books/the-famished-road)\n\nWinner of  [The Booker Prize 1991](/the-booker-library/prize-years/1991)\n\nBy\n:   [Ben Okri](/the-booker-library/authors/ben-okri)\n\nPublished by\n:   Jonathan Cape\n\nBen Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\n\n## The shortlist\n\n![Time's Arrow]()\n\n[### Time's Arrow](/the-booker-library/books/times-arrow)\n\nMartin Amis’ inventive investigation of a war criminal, which reverses time as one man’s life races backward towards an appalling past\n\nBy [Martin Amis](/the-booker-library/authors/martin-amis)\n\n![The Van]()\n\n[### The Van](/the-booker-library/books/the-van)\n\nThe hilarious third novel of Roddy Doyle’s Barrytown Trilogy focuses on the senior Jimmy Rabbitte and his hugely unsuccessful business venture\n\nBy [Roddy Doyle](/the-booker-library/authors/roddy-doyle)\n\n![Such a Long Journey]()\n\n[### Such a Long Journey](/the-booker-library/books/such-a-long-journey)\n\nRohinton Mistry’s first novel is set in Bombay against the backdrop of war in the Indian subcontinent and the birth of Bangladesh\n\n[P7] (from The Booker Prize 1991 | The Booker Prizes)\n+ [Quizzes](/features/quizzes)\n  + [Book extracts](/features/book-extracts)\n  + [Reading guides](/features/reading-guides)\n  + [Where to start with...](https://thebookerprizes.com/features/where-to-start-with-guides)\n  + [Videos](/features/videos)\n  + [Podcast](/features/podcast)\n* [About us](/about-us)\n\n* [Go to our Search page.](/search)\n\n\n\n# The Booker Prize 1991\n\n![Ben Okri wins the 1991 Booker Prize](/sites/default/files/styles/12_6_media_2x_huge/public/2021-09/OB_1991-3_0.jpg?h=7431cd31&itok=kGllF6WU)\n\n# The Booker Prize 1991\n\nWinner\n:   * [The Famished Road](/the-booker-library/books/the-famished-road)\n\nShortlist\n:   * [Time's Arrow](/the-booker-library/books/times-arrow)\n    * [The Van](/the-booker-library/books/the-van)\n    * [Such a Long Journey](/the-booker-library/books/such-a-long-journey)\n    * [The Redundancy of Courage](/the-booker-library/books/the-redundancy-of-courage)\n    * [The Famished Road](/the-booker-library/books/the-famished-road)\n    * [Reading Turgenev](/the-booker-library/books/reading-turgenev)\n\nThe then youngest winner in Ben Okri for The Famished Road and another episode of judging pique when Nicholas Mosley walked out in protest at the non-shortlisting of a favoured book.\n\nMosley, who had been on the first ever Booker Prize shortlist, was adamant that Allan Massie’s *The Sins of the Fathers* deserved a tilt at the prize. When his fellow judges refused to budge he promptly resigned, ‘partly in a huff,’ he said, ‘but also… to strike a blow for ideas’.\n\n[P8] (from The Famished Road (1991) by Ben Okri - All the Booker Prize Winners Ranked — Eyes on the Prize)\nSomething of a prodigy, he was rejected for admission to university at the age of 14 and turned instead to poetry as a calling, publishing poems and short stories in Nigeria, some featuring criticism of the government which he says led to him being placed on a “death list”. He moved back to the UK in 1978 to study comparative literature at Essex University. When his funding fell through he found himself sleeping rough but says this inspired an outpouring of writing. He published his first novel, Flowers and Shadows, aged just 21, and became the youngest winner of the Booker Prize in 1991 for The Famished Road, the writing of which he claimed saved his life. He was awarded an OBE in 2001.\n"
+  "user": "QUESTION:\nWhich novel won the Booker Prize in 1991, and who wrote it?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from The Booker Prize 1991 | The Booker Prizes)\nBy Martin Amis\nThe Booker Prize 1991\nThe Booker Prize 1991\nThe then youngest winner in Ben Okri for The Famished Road and another episode of judging pique when Nicholas Mosley walked out in protest at the non-shortlisting of a favoured book.\nMosley, who had been on the first ever Booker Prize shortlist, was adamant that Allan Massie’s The Sins of the Fathers deserved a tilt at the prize. When his fellow judges refused to budge he promptly resigned, ‘partly in a huff,’ he said, ‘but also… to strike a blow for ideas’.\nThe stripling Okri, then 32, went on to triumph with a lush tale full of mysticism and spirits set in post-colonial Nigeria. Okri later said gnomically that: ‘The novel was written to give myself reasons to live.’\nWatch the 1991 ceremony\nThe Famished Road\nWinner of The Booker Prize 1991\n- By\n- Ben Okri\n- Published by\n- Jonathan Cape\n Ben Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\nThe shortlist\n Martin Amis’ inventive investigation of a war criminal, which reverses time as one man’s life races backward towards an appalling past\n The hilarious third novel of Roddy Doyle’s Barrytown Trilogy focuses on the senior Jimmy Rabbitte and his hugely unsuccessful business venture\nBy Roddy Doyle\n Rohinton Mistry’s first novel is set in Bombay against the backdrop of war in the Indian subcontinent and the birth of Bangladesh\n Adolph Ng, an effete, Canadian-educated hotel owner of Chinese origin, leads a placid existence on Danu, the eastern half of an island to the north of Australia\nBy Timothy Mo\n Ben Okri’s unique Booker Prize-winning epic, narrated by ‘an unwilling adventurer into chaos and sunlight, into the dreams of the living and the dead’\nBy Ben Okri\n An Irish country girl marries in haste, but finds an escape from her loveless marriage in William Trevor’s haunting and evocative tale\n\n[P2] (from The Famished Road - Wikipedia)\nThe Famished Road was awarded the Booker Prize for Fiction for 1991,[2] making Okri the youngest ever winner of the prize at the age of 32.[3]\nBackground\n[edit]\nOkri has spoken of writing the novel during the time from 1988, when he lived in a Notting Hill flat that he rented from publisher friend Margaret Busby:[4][5] \"I brought the first draft of The Famished Road with me and that flat was where I began rewriting it.... Something about my writing changed round about that time. I acquired a kind of tranquillity. I had been striving for something in my tone of voice as a writer—it was there that it finally came together.... That flat is also where I wrote the short stories that became Stars of the New Curfew.\"[6]\n\n[P3] (from Ben Okri: How I wrote The Famished Road | The Booker Prizes)\n- Book recommendations\nBen Okri: How I wrote The Famished Road\nBen Okri: How I wrote The Famished Road\n- Written by\n- Ben Okri\n- Published\nIn 1991 Ben Okri became the first Black writer to win the Booker Prize and its youngest winner. Here he explains how his novel, The Famished Road, was written on a magic tide of freedom\nBuy the book\nWhile living through my own childhood – listening to stories the elders told, having herbalists treat my glaucoma – I was aware that it would make a magnificent book. I began reading early and always had a sense of life as something that would be read. This does not mean that The Famished Road, my third novel, which won the Booker Prize in 1991, was autobiographical, only that the strange realities of life seemed already to belong to the magical world of reading.\n\n[P4] (from Ben Okri | The Booker Prizes)\nBen Okri, the first Black winner of the Booker Prize, explains how he had to create fresh techniques to tell a story rooted in his African childhood\nBen Okri\n- Born\n- Connect\nSir Ben Okri is a poet, playwright and novelist. His novel The Famished Road won the Booker Prize for Fiction in 1991\nHis other novels include Starbook, The Age of Magic, Dangerous Love and Astonishing the Gods, which was selected in 2019 as one of the BBC’s ‘100 novels that shaped our world.’ He has published eleven novels, four books of short stories, two collections of essays, and three volumes of poems. His latest book of poems, A Fire in My Head, was published in January 2021. His illustrated book for adults and children, Every Leaf a Hallelujah, is published in autumn 2021.\n\n[P5] (from Booker Prize - Wikipedia)\nThe Booker Prize, formerly the Booker Prize for Fiction (1969–2001) and the Man Booker Prize (2002–2019), is a literary award conferred each year for the best single work of sustained English fiction which was published in the United Kingdom or Ireland. It is regarded as one of the most prestigious literary awards, and the winner receives £50,000, as well as international publicity that usually leads to a significant sales boost.[1] When the prize was created, only novels written by Commonwealth, Irish and South African (and later Zimbabwean) citizens were eligible to receive the prize; in 2014, eligibility was widened to any English-language novel—a change that proved controversial.[2][3]\nA five-person panel of authors, publishers and journalists, as well as politicians, actors, artists and musicians,[4] is appointed by the Booker Prize Foundation each year to choose the winning book.[5][6] Gaby Wood has been the chief executive of the Booker Prize Foundation since 2015.[7][8][9]\n\n[P6] (from The Famished Road | The Booker Prizes)\nBen Okri\nWatch our video interview with Ben Okri\nHow Ben Okri wrote The Famished Road\nWhile living through my own childhood – listening to stories the elders told, having herbalists treat my glaucoma – I was aware that it would make a magnificent book. I began reading early and always had a sense of life as something that would be read. This does not mean that The Famished Road, my third novel, which won the Booker Prize in 1991, was autobiographical, only that the strange realities of life seemed already to belong to the magical world of reading.\nThe novel was begun before I realised it. At the University of Essex, in 1981, I wrote a long short story set in London. It later grew into a novel. A good friend said there was something unusual about the early passages set in Africa. This comment set me on the path to The Famished Road, a novel about a spirit child in Lagos around the time of independence.\n\n[P7] (from The Famished Road - Wikipedia)\nIn a review of The Famished Road for The New York Times, Henry Louis Gates Jr. wrote: \"It is the redoubtable accomplishment of this book (which won Britain's Booker Prize in 1991) to have forged a narrative that is both engagingly lyrical and intriguingly post-modern. And Mr. Okri has done so not merely, as we might expect, by adapting techniques of the magic realism associated with the great Latin American novelists (especially Gabriel García Márquez), but by returning to the themes and structures of traditional Yoruba mythology and the relatively little-known achievements of the Yoruba novel. ... Ben Okri, by plumbing the depths of Yoruba mythology, has created a political fable about the crisis of democracy in Africa and throughout the modern world. More than that, however, he has ushered the African novel into its own post-modern era through a compelling extension of traditional oral forms that uncover the future in the past. But while The Famished Road may signal a new achievement for the African novel in English, it would be a dazzling achievement for any writer in any language.\"[8]\n\n[P8] (from Ben Okri | The Booker Prizes)\nNo one knows what I went through writing that book. You would have to have grown up in Nigeria when I did, with all those beliefs, fears and terrors, to understand what it took to push through that spirit material. While I wrote, I saw them - the spirits. They crashed through the doors of my sleep. I just kept on writing.\nWatch the 1991 ceremony\nThe Famished Road\nWinner of The Booker Prize 1991\n- By\n- Ben Okri\n- Published by\n- Jonathan Cape\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -715,14 +717,14 @@
   },
   "temperature": 0
  },
- "input_tokens": 2581,
+ "input_tokens": 2420,
  "input_tokens_system": 552,
- "input_tokens_user": 2029,
+ "input_tokens_user": 1868,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [
-  "search wikipedia (Which novel won the Booker Prize in 1991, and who wrote it?): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=novel+won+Booker+Prize+1991+wrote&srlimit=6&format=json&utf8=1'\nFor more information",
-  "search wikipedia (novel won Booker Prize 1991 wrote): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=novel+won+Booker+Prize+1991+wrote&srlimit=6&format=json&utf8=1'\nFor more information"
+  "search tavily (Which novel won the Booker Prize in 1991, and who wrote it?): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432",
+  "search tavily (novel won Booker Prize 1991 wrote): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
  ],
- "seconds": 8.0
+ "seconds": 7.2
 }
