@@ -24,10 +24,12 @@ with the token minimum, median and maximum.
 --pause SECONDS runs one question at a time and waits that long between questions, for search
 providers with a rate limit (Wikipedia answers 429 when calls come back to back).
 
-Tokens are counted with the tokenizer of the configured model (RETRIEVER_LLM_MODEL, or --model),
-loaded from Hugging Face, over the system and user texts (no chat template). The JSON schema the
-request carries in response_format is counted apart. If no tokenizer loads, tokens are
-"estimated at 4 characters a token".
+The system assumes you cache the prompt and schema where you host the model, so the tokens shown
+are the question's material: the user text (the question and the passages). The fixed system
+prompt and the JSON schema the request carries in response_format are counted and shown apart,
+never added in. Tokens are counted with the tokenizer of the configured model
+(RETRIEVER_LLM_MODEL, or --model), loaded from Hugging Face (no chat template). If no tokenizer
+loads, tokens are "estimated at 4 characters a token".
 """
 
 from __future__ import annotations
@@ -374,11 +376,24 @@ def _cell(text: Any) -> str:
     return " ".join(str(text if text is not None else "").split()).replace("|", "\\|")
 
 
+CACHE_ASSUMED = "The system assumes you cache the prompt and schema where you host the model"
+TARGET = 2000  # the question's material in a round's input stays under this (ROADMAP, Design)
+
+
+def question_tokens(r: dict) -> int:
+    """The question's material: the user text, without the fixed system prompt and schema."""
+    return r.get("input_tokens_user", r["input_tokens"])
+
+
+def fixed_note(r: dict) -> str:
+    return f"system prompt {r.get('input_tokens_system', 0)} + schema {r.get('schema_tokens', 0)}"
+
+
 def to_markdown(r: dict) -> str:
     out = [f"# {r['id']}", "", f"**Question:** {r['question']}", "",
            f"Category: {r['category'] or '-'} · as_of: {r['as_of'] or '-'} · mode {r['mode']}, budget {r['budget']}",
-           (f"Input tokens: {r['input_tokens']} (system {r['input_tokens_system']}, user {r['input_tokens_user']}; "
-            f"{r['tokens_method']}). Schema in the request: {r['schema_tokens']} tokens."),
+           (f"{CACHE_ASSUMED}. Tokens: {question_tokens(r)} of question material; fixed apart, not in that "
+            f"count: {fixed_note(r)} ({r['tokens_method']})."),
            f"Model requests stopped before sending: {r['model_called']}. Seconds: {r['seconds']}.", ""]
     out += ["## Queries", ""] + [f"{i}. {q}" for i, q in enumerate(r["queries"], 1)] + [""]
     out += ["## Search calls", "", "| provider | query | outcome | results | seconds | error |", "|---|---|---|---|---|---|"]
@@ -421,22 +436,28 @@ def spread(values: list[int]) -> tuple[int, float, int] | None:
 def summary(records: list[dict]) -> str:
     records = sorted(records, key=lambda r: r["id"])
     lines = ["# Round 1 inputs: summary", "",
-             ("| id | category | input tokens | pages read | pages tried | passages | search calls | by provider "
+             (f"{CACHE_ASSUMED}: tokens are the question's material; the fixed system prompt and schema are "
+              "shown apart, never added in."), "",
+             ("| id | category | question tokens | pages read | pages tried | passages | search calls | by provider "
               "| errors | seconds |"), "|---|---|---|---|---|---|---|---|---|---|"]
     for r in records:
         read = sum(1 for p in r["pages"] if p["verdict"] == "read")
         by = ", ".join(f"{k} {v}" for k, v in sorted(r["search_calls_by_provider"].items()))
-        tokens = r["input_tokens"] if r["model_called"] else "no call"
+        tokens = question_tokens(r) if r["model_called"] else "no call"
         lines.append(f"| {r['id']} | {r['category']} | {tokens} | {read} | {len(r['pages'])} | {len(r['passages'])} | "
                      f"{len(r['search_calls'])} | {by} | {len(r['errors'])} | {r['seconds']} |")
     called = [r for r in records if r["model_called"]]
-    tokens = spread([r["input_tokens"] for r in called])
+    tokens = spread([question_tokens(r) for r in called])
     calls = spread([len(r["search_calls"]) for r in records])
     methods = sorted({r["tokens_method"] for r in records})
     lines += ["", (f"Questions: {len(records)}; with a round 1 prompt: {len(called)}; "
                    f"with errors or warnings: {sum(1 for r in records if r['errors'])}.")]
     if tokens:
-        lines.append(f"Input tokens: min {tokens[0]}, median {tokens[1]:g}, max {tokens[2]} ({'; '.join(methods)}).")
+        under = sum(1 for r in called if question_tokens(r) < TARGET)
+        fixed = sorted({fixed_note(r) for r in called})
+        lines.append(f"Question tokens: min {tokens[0]}, median {tokens[1]:g}, max {tokens[2]}; under {TARGET:,}: "
+                     f"{under} of {len(called)} ({'; '.join(methods)}). Fixed apart, not in those counts: "
+                     f"{'; '.join(fixed)}.")
     if calls:
         lines.append(f"Search calls a question: min {calls[0]}, median {calls[1]:g}, max {calls[2]}.")
     paced = [r for r in records if "wikimedia_429" in r]  # dumps made before the pacing have no count
@@ -446,7 +467,7 @@ def summary(records: list[dict]) -> str:
                      f"in {len(limited)} of {len(paced)} questions.")
     by_cat: dict[str, list[int]] = {}
     for r in called:
-        by_cat.setdefault(r["category"] or "-", []).append(r["input_tokens"])
+        by_cat.setdefault(r["category"] or "-", []).append(question_tokens(r))
     if by_cat:
         lines += ["", "| category | questions | min | median | max |", "|---|---|---|---|---|"]
         for cat, vals in sorted(by_cat.items()):
@@ -508,7 +529,8 @@ async def dump_all(items: list[dict], out: Path, model: str, counter: TokenCount
             record = await dump(item, round_settings(), model, counter)
         write_record(record, out)
         by_provider = ", ".join(f"{k} {v}" for k, v in sorted(record.get("search_calls_by_provider", {}).items()))
-        print(f"{record['id']}: {record['input_tokens']} tokens, {len(record['search_calls'])} search calls "
+        print(f"{record['id']}: {question_tokens(record)} tokens of question material "
+              f"({fixed_note(record)} apart, assumed cached), {len(record['search_calls'])} search calls "
               f"({by_provider or 'none'}), "
               f"{len(record['passages'])} passages, {len(record['errors'])} errors, "
               f"Wikimedia 429 {record.get('wikimedia_429', 0)} (waited {record.get('wikimedia_wait_seconds', 0)}s), "

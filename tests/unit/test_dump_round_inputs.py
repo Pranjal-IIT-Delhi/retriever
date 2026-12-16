@@ -154,7 +154,9 @@ def test_a_loaded_tokenizer_counts_without_special_tokens():
 
 
 def _record(rid, tokens, calls=2, called=1, category="long_tail"):
-    return {"id": rid, "category": category, "input_tokens": tokens, "model_called": called, "pages": [
+    """`tokens`: the question's material (the user text); the system prompt and schema are fixed."""
+    return {"id": rid, "category": category, "input_tokens": 552 + tokens, "input_tokens_system": 552,
+            "input_tokens_user": tokens, "schema_tokens": 1782, "model_called": called, "pages": [
         {"verdict": "read"}, {"verdict": "blocked"}], "passages": [{}] * 3, "search_calls": [{}] * calls,
         "search_calls_by_provider": {"exa": calls}, "errors": [], "seconds": 1.0, "tokens_method": "m"}
 
@@ -165,11 +167,28 @@ def test_summary_gives_min_median_max_over_the_questions_with_a_prompt(tmp_path)
                 _record("d", 0, called=0)]:
         (tmp_path / f"{rec['id']}.json").write_text(json.dumps(rec), encoding="utf-8")
     text = dump.write_summary(tmp_path)
-    assert "Input tokens: min 1000, median 2000, max 3000" in text
+    assert text.startswith("# Round 1 inputs: summary\n\nThe system assumes you cache the prompt and schema where "
+                           "you host the model: tokens are the question's material")
+    assert ("Question tokens: min 1000, median 2000, max 3000; under 2,000: 1 of 3 (m). Fixed apart, not in those "
+            "counts: system prompt 552 + schema 1782.") in text
+    assert "| a | long_tail | 1000 |" in text  # the user text alone, not 552 + 1000
     assert "Search calls a question: min 2, median 2, max 4" in text
     assert "| d | long_tail | no call |" in text
     assert "| table | 1 | 2000 | 2000 | 2000 |" in text
     assert (tmp_path / "summary.md").read_text(encoding="utf-8") == text
+
+
+def test_a_dump_page_gives_the_question_tokens_and_the_fixed_part_apart():
+    dump = load()
+    rec = {**_record("q", 1632), "question": "?", "as_of": "", "mode": "rounds", "budget": "standard",
+           "search_calls": [], "pages": [], "passages": [], "search_retries": 0,
+           "queries": [], "search_results": {}, "not_picked": [], "finding": None, "prompt": {"system": "", "user": ""},
+           "request": {}, "wikimedia_429": 0}
+    head = dump.to_markdown(rec).split("## Queries")[0]
+    assert ("The system assumes you cache the prompt and schema where you host the model. Tokens: 1632 of question "
+            "material; fixed apart, not in that count: system prompt 552 + schema 1782 (m).") in head
+    old = {k: v for k, v in rec.items() if k != "input_tokens_user"}  # a record without the split
+    assert dump.question_tokens(old) == old["input_tokens"]
 
 
 def test_fences_outlast_backticks_in_the_text():
@@ -350,7 +369,8 @@ async def test_each_question_prints_its_search_calls_by_provider(tmp_path, monke
     log: list = []
     fake_dump, fake_sleep = _fake_run(log)
     await dump.dump_all([{"id": "q0", "question": "?"}], tmp_path, "m", None, dump=fake_dump, sleep=fake_sleep)
-    assert "q0: 100 tokens, 2 search calls (exa 2)," in capsys.readouterr().out
+    assert ("q0: 100 tokens of question material (system prompt 552 + schema 1782 apart, assumed cached), "
+            "2 search calls (exa 2),") in capsys.readouterr().out
 
 
 class _Grid:
