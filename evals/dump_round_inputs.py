@@ -1,0 +1,414 @@
+"""Dump what round 1 of rounds mode hands the model, with no model call (Phase 6, held-out review).
+
+For each question this runs a real rounds-mode research run (RETRIEVER_MODE=rounds, the standard
+budget, your search providers and page reading) up to the first model call, and stops there:
+
+    the code-made queries -> the search calls -> the pages picked and read, each with its verdict
+    -> the passages selected -> the round 1 prompt, as the model client would send it
+
+The model client is the real one (retriever.llm.OpenAICompatibleLLM), so the prompt is built by
+the real prompt builder and sent through the real request code. Its HTTP transport is a local
+stand-in that records the request and refuses it, so nothing reaches a model server. The round
+fails on that refusal as it would on a server error, and the run ends without an answer.
+
+Per question it writes <out>/<id>.md (readable: question, queries, search calls, pages with
+verdicts, passages, then the prompt exactly as sent) and <out>/<id>.json (the same data, the
+request body and the input token count). <out>/summary.md lists every question dumped in <out>,
+with the token minimum, median and maximum.
+
+    uv run python evals/dump_round_inputs.py --questions evals/heldout_questions.jsonl --out evals/round_inputs/heldout
+    uv run python evals/dump_round_inputs.py --questions evals/simpleqa_sample.jsonl evals/questions.jsonl \\
+        --exclude open-rag open-monolith --out evals/round_inputs/old
+    uv run python evals/dump_round_inputs.py --summary-only --out evals/round_inputs/heldout
+
+Tokens are counted with the tokenizer of the configured model (RETRIEVER_LLM_MODEL, or --model),
+loaded from Hugging Face, over the system and user texts (no chat template). The JSON schema the
+request carries in response_format is counted apart. If no tokenizer loads, tokens are
+"estimated at 4 characters a token".
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import contextvars
+import json
+import os
+import statistics
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+DEFAULT_MODEL = "openai/gpt-oss-120b"
+ESTIMATED = "estimated at 4 characters a token"
+STOP_STATUS = 418  # the stand-in transport's refusal: not retried by the client, not a format step-down
+STOP_URL = "http://round-input-dump.invalid/v1"
+
+# The rounds result of the run in progress (one per asyncio task, so questions can run in parallel).
+_captured: contextvars.ContextVar[dict | None] = contextvars.ContextVar("round_dump", default=None)
+
+
+# --- the model client: real request code, a transport that records and refuses ------------------
+
+
+class RecordingTransport(httpx.AsyncBaseTransport):
+    """Records every request body and answers 418, so no request leaves this process."""
+
+    def __init__(self) -> None:
+        self.requests: list[dict] = []
+
+    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+        body = await request.aread()
+        self.requests.append({"url": str(request.url), "body": json.loads(body or b"{}")})
+        return httpx.Response(STOP_STATUS, json={"error": {"message": "round input dump: not sent to a model"}},
+                              request=request)
+
+
+def recording_llm(settings, model: str):
+    """The real model client with the recording transport. Returns (llm, transport)."""
+    from openai import AsyncOpenAI
+
+    from retriever.llm import OpenAICompatibleLLM
+
+    transport = RecordingTransport()
+    client = AsyncOpenAI(base_url=STOP_URL, api_key="not-sent", max_retries=0,
+                         http_client=httpx.AsyncClient(transport=transport))
+    return OpenAICompatibleLLM(settings, client=client, model=model), transport
+
+
+class RecordingTools:
+    """The pipeline's tools, with each search's merged results kept (to list the pages not picked)."""
+
+    def __init__(self, inner) -> None:
+        self.inner = inner
+        self.results: dict[str, list[dict]] = {}
+
+    async def search(self, ctx, query: str, limit: int | None = None):
+        hits = await self.inner.search(ctx, query, limit)
+        self.results[query] = [{"rank": i + 1, "url": h.url, "title": h.title, "provider": h.provider}
+                               for i, h in enumerate(hits)]
+        return hits
+
+    async def fetch(self, ctx, url: str, title_hint: str = ""):
+        return await self.inner.fetch(ctx, url, title_hint)
+
+
+def install_capture() -> None:
+    """Keep what run_rounds returns (the passages shown) for the dump, without changing it."""
+    from retriever import pipeline
+
+    global _captured
+    if getattr(pipeline.run_rounds, "_round_dump", None) is not None:
+        _captured = pipeline.run_rounds._round_dump  # installed by an earlier import of this file
+        return
+    real = pipeline.run_rounds
+
+    async def capturing(ctx, llm, tools, local=None):
+        result = await real(ctx, llm, tools, local=local)
+        holder = _captured.get()
+        if holder is not None:
+            holder["result"] = result
+        return result
+
+    capturing._round_dump = _captured
+    pipeline.run_rounds = capturing
+
+
+# --- tokens --------------------------------------------------------------------------------------
+
+
+class TokenCounter:
+    """The configured model's tokenizer from Hugging Face, or 4 characters a token."""
+
+    def __init__(self, model: str, load: bool = True) -> None:
+        self.model = model
+        self.tokenizer = None
+        self.error = ""
+        if load:
+            try:
+                from tokenizers import Tokenizer
+
+                self.tokenizer = Tokenizer.from_pretrained(model)
+            except Exception as exc:  # no tokenizer for this name, or no network: estimate
+                self.error = f"{type(exc).__name__}: {str(exc)[:160]}"
+
+    @property
+    def method(self) -> str:
+        if self.tokenizer is None:
+            return ESTIMATED
+        return f"tokenizer of {self.model} (system and user texts, no chat template)"
+
+    def count(self, text: str) -> int:
+        if not text:
+            return 0
+        if self.tokenizer is None:
+            return round(len(text) / 4)
+        return len(self.tokenizer.encode(text, add_special_tokens=False).ids)
+
+
+# --- one question --------------------------------------------------------------------------------
+
+
+def _verdict(state: str) -> str:
+    return {"waiting": "not tried", "downloading": "not finished", "reading": "not finished",
+            "fallback": "not finished", "used": "read"}.get(state, state)
+
+
+async def dump_question(item: dict, settings, model: str, counter: TokenCounter, tools=None, knowledge=None) -> dict:
+    """Run round 1 for one question up to the model call; returns the record written to disk."""
+    from retriever.executor import WebTools
+    from retriever.pipeline import ResearchPipeline
+
+    install_capture()
+    holder: dict[str, Any] = {}
+    token = _captured.set(holder)
+    llm, transport = recording_llm(settings, model)
+    recording = RecordingTools(tools if tools is not None else WebTools())
+    events: list[tuple[str, str]] = []
+    started = time.monotonic()
+    try:
+        report = await ResearchPipeline(settings, llm=llm, tools=recording, knowledge=knowledge,
+                                        on_event=lambda k, m: events.append((k, m))).run(item["question"])
+    finally:
+        _captured.reset(token)
+        await llm.client.close()
+    seconds = round(time.monotonic() - started, 1)
+
+    sent = transport.requests
+    body = sent[0]["body"] if sent else {}
+    messages = {m["role"]: m["content"] for m in body.get("messages", [])}
+    system, user = messages.get("system", ""), messages.get("user", "")
+    request = {k: v for k, v in body.items() if k != "messages"}
+
+    finding = next((f for f in report.findings if f.subquestion_id == "R1"), None)
+    queries = list(finding.queries) if finding else []
+    grids = {}
+    for kind, message in events:
+        if kind == "pages":
+            g = json.loads(message)
+            grids[g["grid"]] = g
+    cards = grids.get("R1", {}).get("cards", [])
+    pages = [{"rank": c["rank"], "url": c["url"], "site": c["site"], "title": c["title"],
+              "verdict": _verdict(c["state"]), "note": c["note"], "via": c["via"], "chars": c["chars"]}
+             for c in cards]
+    in_grid = {c["url"] for c in cards}
+    not_picked: dict[str, dict] = {}
+    for query, hits in recording.results.items():
+        for h in hits:
+            if h["url"] not in in_grid and h["url"] not in not_picked:
+                not_picked[h["url"]] = {**h, "query": query, "verdict": "not picked"}
+
+    result = holder.get("result")
+    passages = []
+    if result is not None:
+        for pid, p in result.shown.passages.items():
+            passages.append({"id": pid, "url": p.url, "title": p.title, "start": p.start, "context": p.context,
+                             "words": len(p.text.split()), "text": p.text})
+
+    searches = [t for t in report.stats.timings if t.get("step") == "search"]
+    calls = [{"provider": t.get("provider", ""), "query": t.get("query", ""), "outcome": t.get("outcome", ""),
+              "results": t.get("results"), "seconds": t.get("seconds"), "error": t.get("error", "")}
+             for t in searches]
+    retries = [t for t in report.stats.timings if t.get("step") == "search_backoff"]
+    stop_note = f"round 1 failed: Error code: {STOP_STATUS}"
+    errors = [f"search {c['provider']} ({c['query'][:60]}): {c['outcome']} {c['error']}".strip()
+              for c in calls if c["outcome"] not in ("results", "empty")]
+    errors += [f"{kind}: {message}" for kind, message in events
+               if kind in ("error", "warning") and not message.startswith(stop_note)]
+
+    return {
+        "id": item["id"], "question": item["question"], "category": item.get("category", ""),
+        "as_of": item.get("as_of"),
+        "mode": settings.mode, "budget": settings.budget, "model": model,
+        "model_called": len(sent),  # requests that reached the stand-in transport: 1, or 0 with no passages
+        "queries": queries,
+        "search_calls": calls,
+        "search_calls_by_provider": dict(Counter(c["provider"] for c in calls)),
+        "search_retries": len(retries),
+        "search_results": recording.results,
+        "pages": pages,
+        "not_picked": list(not_picked.values()),
+        "passages": passages,
+        "finding": {"status": finding.status, "note": finding.note} if finding else None,
+        "prompt": {"system": system, "user": user},
+        "request": request,
+        "input_tokens": counter.count(system) + counter.count(user),
+        "input_tokens_system": counter.count(system),
+        "input_tokens_user": counter.count(user),
+        "schema_tokens": counter.count(json.dumps(request.get("response_format"))) if request else 0,
+        "tokens_method": counter.method,
+        "errors": errors,
+        "seconds": seconds,
+    }
+
+
+# --- writing -------------------------------------------------------------------------------------
+
+
+def fence(text: str, lang: str = "text") -> str:
+    """A fenced block whose fence is longer than any run of backticks in the text."""
+    longest = run = 0
+    for ch in text:
+        run = run + 1 if ch == "`" else 0
+        longest = max(longest, run)
+    ticks = "`" * max(4, longest + 1)
+    return f"{ticks}{lang}\n{text}\n{ticks}"
+
+
+def _cell(text: Any) -> str:
+    return " ".join(str(text if text is not None else "").split()).replace("|", "\\|")
+
+
+def to_markdown(r: dict) -> str:
+    out = [f"# {r['id']}", "", f"**Question:** {r['question']}", "",
+           f"Category: {r['category'] or '-'} · as_of: {r['as_of'] or '-'} · mode {r['mode']}, budget {r['budget']}",
+           (f"Input tokens: {r['input_tokens']} (system {r['input_tokens_system']}, user {r['input_tokens_user']}; "
+            f"{r['tokens_method']}). Schema in the request: {r['schema_tokens']} tokens."),
+           f"Model requests stopped before sending: {r['model_called']}. Seconds: {r['seconds']}.", ""]
+    out += ["## Queries", ""] + [f"{i}. {q}" for i, q in enumerate(r["queries"], 1)] + [""]
+    out += ["## Search calls", "", "| provider | query | outcome | results | seconds | error |", "|---|---|---|---|---|---|"]
+    out += [f"| {c['provider']} | {_cell(c['query'])} | {c['outcome']} | {_cell(c['results'])} | {c['seconds']} | "
+            f"{_cell(c['error'])} |" for c in r["search_calls"]]
+    out += ["", f"Retries after rate limits: {r['search_retries']}.", ""]
+    out += ["## Pages picked", "", "| rank | verdict | site | title | note | url |", "|---|---|---|---|---|---|"]
+    out += [f"| {p['rank']} | {p['verdict']} | {p['site']} | {_cell(p['title'])} | {_cell(p['note'])}"
+            f"{' (via ' + p['via'] + ')' if p['via'] else ''} | {p['url']} |" for p in r["pages"]]
+    out += ["", "## Search results not picked", ""]
+    out += [f"- {_cell(h['title'])}: {h['url']}" for h in r["not_picked"]] or ["(none)"]
+    finding = r.get("finding") or {}
+    out += ["", "## Passages selected", "", f"Finding: {finding.get('status', '-')} {finding.get('note', '')}".strip(), ""]
+    for p in r["passages"]:
+        out += [f"### {p['id']}: {_cell(p['title'])} ({p['words']} words)", "", p["url"] + "  "]
+        if p["context"]:
+            out += [f"Context: {_cell(p['context'])}"]
+        out += ["", fence(p["text"]), ""]
+    out += ["## Prompt as sent", ""]
+    if r["model_called"]:
+        out += ["### System", "", fence(r["prompt"]["system"]), "", "### User", "", fence(r["prompt"]["user"]), ""]
+    else:
+        out += ["(No prompt: discovery found no passages, so a real run makes no round call.)", ""]
+    out += ["## Errors and warnings", ""] + ([f"- {e}" for e in r["errors"]] or ["(none)"])
+    return "\n".join(out) + "\n"
+
+
+def write_record(r: dict, out: Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{r['id']}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / f"{r['id']}.md").write_text(to_markdown(r), encoding="utf-8")
+
+
+def spread(values: list[int]) -> tuple[int, float, int] | None:
+    if not values:
+        return None
+    return min(values), statistics.median(values), max(values)
+
+
+def summary(records: list[dict]) -> str:
+    records = sorted(records, key=lambda r: r["id"])
+    lines = ["# Round 1 inputs: summary", "",
+             ("| id | category | input tokens | pages read | pages tried | passages | search calls | by provider "
+              "| errors | seconds |"), "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in records:
+        read = sum(1 for p in r["pages"] if p["verdict"] == "read")
+        by = ", ".join(f"{k} {v}" for k, v in sorted(r["search_calls_by_provider"].items()))
+        tokens = r["input_tokens"] if r["model_called"] else "no call"
+        lines.append(f"| {r['id']} | {r['category']} | {tokens} | {read} | {len(r['pages'])} | {len(r['passages'])} | "
+                     f"{len(r['search_calls'])} | {by} | {len(r['errors'])} | {r['seconds']} |")
+    called = [r for r in records if r["model_called"]]
+    tokens = spread([r["input_tokens"] for r in called])
+    calls = spread([len(r["search_calls"]) for r in records])
+    methods = sorted({r["tokens_method"] for r in records})
+    lines += ["", (f"Questions: {len(records)}; with a round 1 prompt: {len(called)}; "
+                   f"with errors or warnings: {sum(1 for r in records if r['errors'])}.")]
+    if tokens:
+        lines.append(f"Input tokens: min {tokens[0]}, median {tokens[1]:g}, max {tokens[2]} ({'; '.join(methods)}).")
+    if calls:
+        lines.append(f"Search calls a question: min {calls[0]}, median {calls[1]:g}, max {calls[2]}.")
+    by_cat: dict[str, list[int]] = {}
+    for r in called:
+        by_cat.setdefault(r["category"] or "-", []).append(r["input_tokens"])
+    if by_cat:
+        lines += ["", "| category | questions | min | median | max |", "|---|---|---|---|---|"]
+        for cat, vals in sorted(by_cat.items()):
+            lo, mid, hi = spread(vals)
+            lines.append(f"| {cat} | {len(vals)} | {lo} | {mid:g} | {hi} |")
+    return "\n".join(lines) + "\n"
+
+
+def write_summary(out: Path) -> str:
+    records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("*.json"))]
+    text = summary(records)
+    (out / "summary.md").write_text(text, encoding="utf-8")
+    return text
+
+
+# --- questions and the command line --------------------------------------------------------------
+
+
+def load_questions(paths: list[Path], exclude: set[str] = frozenset(), ids: set[str] | None = None) -> list[dict]:
+    """id, question, category (the `kind` of the older files) and as_of; nothing else is read."""
+    out = []
+    for path in paths:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            q = json.loads(line)
+            if q["id"] in exclude or (ids is not None and q["id"] not in ids):
+                continue
+            out.append({"id": q["id"], "question": q["question"], "category": q.get("category") or q.get("kind", ""),
+                        "as_of": q.get("as_of")})
+    return out
+
+
+def round_settings(**overrides):
+    """The settings of a real rounds-mode run at the standard budget."""
+    from retriever.config import load_settings
+
+    return load_settings(mode="rounds", budget="standard", **overrides)
+
+
+async def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--questions", nargs="*", type=Path, default=[])
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--ids", nargs="*", help="only these question ids")
+    ap.add_argument("--exclude", nargs="*", default=[])
+    ap.add_argument("--skip-existing", action="store_true", help="leave questions already dumped in --out")
+    ap.add_argument("--concurrency", type=int, default=2)
+    ap.add_argument("--model", default="", help="the model whose tokenizer counts (default: RETRIEVER_LLM_MODEL)")
+    ap.add_argument("--summary-only", action="store_true")
+    args = ap.parse_args(argv)
+
+    if not args.summary_only:
+        os.environ["RETRIEVER_MODE"] = "rounds"
+        settings = round_settings()
+        model = args.model or settings.llm_model or DEFAULT_MODEL
+        counter = TokenCounter(model)
+        if counter.error:
+            print(f"tokenizer for {model} not loaded ({counter.error}); {ESTIMATED}", file=sys.stderr)
+        items = load_questions(args.questions, set(args.exclude), set(args.ids) if args.ids else None)
+        if args.skip_existing:
+            items = [q for q in items if not (args.out / f"{q['id']}.json").exists()]
+        slots = asyncio.Semaphore(max(1, args.concurrency))
+
+        async def one(item: dict) -> None:
+            async with slots:
+                record = await dump_question(item, round_settings(), model, counter)
+                write_record(record, args.out)
+                print(f"{record['id']}: {record['input_tokens']} tokens, {len(record['search_calls'])} search calls, "
+                      f"{len(record['passages'])} passages, {len(record['errors'])} errors, {record['seconds']}s",
+                      flush=True)
+
+        await asyncio.gather(*(one(q) for q in items))
+    print(write_summary(args.out))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(asyncio.run(main()))
