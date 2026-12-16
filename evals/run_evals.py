@@ -36,6 +36,9 @@ Metrics per question:
 * words          : length of the visible answer (evidence and collapsed sections excluded)
 * reading_ease   : Flesch reading ease of the visible answer (needs the `evals` extra)
 * tokens, llm_calls, seconds : what retriever itself used to answer
+* input_tokens, output_tokens, reasoning_tokens : `tokens` split: input (prompt) and output,
+                   kept apart because output costs more; reasoning is output and is counted in
+                   output_tokens as well as on its own (stage_* the same per stage)
 * statements_removed : answer statements removed (a cited quote not found in its passage, or a
                    failed calculation); statements_agent_claim: kept but shown as the agent's
                    claim (HHEM below its threshold); statement_support: each statement's mark
@@ -191,11 +194,18 @@ async def evaluate(item: dict, settings) -> dict:
         "words": len(visible.split()),
         "reading_ease": reading_ease(visible),
         "tokens": s.prompt_tokens + s.completion_tokens,
+        "input_tokens": s.prompt_tokens,
+        "output_tokens": s.completion_tokens,
+        "reasoning_tokens": s.reasoning_tokens,
+        "reasoning_estimated_calls": s.reasoning_estimated_calls,
         "llm_calls": s.llm_calls,
         # per stage: tokens (prompt + completion), calls, and the estimated fixed instructions in the prompt
         "stage_tokens": {name: st.total for name, st in s.stages.items()},
         "stage_calls": {name: st.calls for name, st in s.stages.items()},
         "stage_instruction_tokens": {name: st.instruction_tokens for name, st in s.stages.items()},
+        "stage_input_tokens": {name: st.prompt_tokens for name, st in s.stages.items()},
+        "stage_output_tokens": {name: st.completion_tokens for name, st in s.stages.items()},
+        "stage_reasoning_tokens": {name: st.reasoning_tokens for name, st in s.stages.items()},
         "mode": settings.mode,
         "frame": s.frame,
         "reader_calls": s.reader_calls,
@@ -303,11 +313,17 @@ def summarize(rows: list[dict], settings) -> dict:
         "avg_words": mean([r.get("words") for r in rows]),
         "avg_reading_ease": mean([r.get("reading_ease") for r in rows]),
         "avg_tokens": mean([r.get("tokens") for r in rows]),
+        "avg_input_tokens": mean([r.get("input_tokens") for r in rows]),
+        "avg_output_tokens": mean([r.get("output_tokens") for r in rows]),
+        "avg_reasoning_tokens": mean([r.get("reasoning_tokens") for r in rows]),
         "avg_answer_check_tokens": mean([r.get("answer_check_tokens") for r in rows]),
         "avg_answer_check_seconds": mean([r.get("answer_check_seconds") for r in rows]),
         "avg_llm_calls": mean([r.get("llm_calls") for r in rows]),
         "avg_stage_tokens": stage_means(rows),
         "avg_stage_instruction_tokens": stage_means(rows, "stage_instruction_tokens"),
+        "avg_stage_input_tokens": stage_means(rows, "stage_input_tokens"),
+        "avg_stage_output_tokens": stage_means(rows, "stage_output_tokens"),
+        "avg_stage_reasoning_tokens": stage_means(rows, "stage_reasoning_tokens"),
         "avg_seconds": mean([r.get("seconds") for r in rows]),
         "eval_reader_tokens": sum(r.get("reader_tokens") or 0 for r in rows),
     }

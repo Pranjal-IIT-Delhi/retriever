@@ -358,8 +358,9 @@ class StageTokens(BaseModel):
     """Model use of one stage of a run (plan, extract, write, ...)."""
 
     calls: int = 0
-    prompt_tokens: int = 0
-    completion_tokens: int = 0
+    prompt_tokens: int = Field(default=0, description="Input tokens")
+    completion_tokens: int = Field(default=0, description="Output tokens, hidden reasoning included")
+    reasoning_tokens: int = Field(default=0, description="The part of completion_tokens that is hidden reasoning")
     instruction_tokens: int = Field(
         default=0,
         description="Estimated share of prompt_tokens that is the fixed system prompt (and the schema when it is "
@@ -374,8 +375,14 @@ class StageTokens(BaseModel):
 class RunStats(BaseModel):
     stages: dict[str, StageTokens] = Field(default_factory=dict, description="Model use per stage")
     llm_calls: int = 0
-    prompt_tokens: int = 0
-    completion_tokens: int = 0
+    prompt_tokens: int = Field(default=0, description="Input tokens of every model call")
+    completion_tokens: int = Field(
+        default=0, description="Output tokens of every model call, hidden reasoning included; kept apart from input "
+        "because output costs more")
+    reasoning_tokens: int = Field(default=0, description="The part of completion_tokens that is hidden reasoning")
+    reasoning_estimated_calls: int = Field(
+        default=0, description="Calls whose reasoning tokens were estimated from the reasoning text's share of the "
+        "output (the server returned the text but no count)")
     searches: int = 0
     pages_fetched: int = 0
     pages_failed: int = 0

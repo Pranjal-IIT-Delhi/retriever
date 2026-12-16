@@ -882,6 +882,28 @@ fetch, passage selection or extraction.
          na.gov.pk 0.548 to 0.749. **Plainly:** pakinformation.com's row, which numbers him 11th,
          also scores 0.725 and would be added if the answer cited it elsewhere. This is the same
          near miss the step 3 benchmark found (a wrong value beside the right one).
+   - Token check (TO DO step 6, 2026-12-16), with tests.
+     - Input and output tokens are kept apart everywhere, because output costs more: the
+       answer's footer, the run stats and each stage, the model-call log, the eval rows and
+       summary, and `evals/summarize_llm_log.py`.
+     - Hidden reasoning is output. It is counted inside the output tokens and also on its own.
+       - The source is the server's count when it gives one.
+       - Otherwise, when the reply carries the reasoning text, its share of the output by
+         characters, counted as estimated.
+       - A server that hides its reasoning and does not count it shows none, and the log
+         summary says how many calls those were.
+       - The log also keeps the reasoning text and the reasoning effort sent.
+     - gpt-oss is sent `reasoning_effort: "low"` on every call, light or not, instead of
+       reasoning at its default "medium" on the plan, write and round calls. Light calls no
+       longer try "none" first, which gpt-oss rejects. The setting is dropped once if the server
+       rejects it, and never sent with `llm_reasoning=default`. Unit tests check the request.
+     - How to see the per-stage cost: docs/configuration.md, "What each step costs".
+     - The baseline log (2026-12-13, Qwen3-4B on llama.cpp, 221 calls) summarised the new way:
+       input 291,261 tokens, output 35,088. Its 221 calls have no reasoning count and no
+       reasoning text, so none is shown; at about 4.6 characters per output token, the output
+       looks like the JSON alone. Per call: extract 1,802 in and 232 out, write 2,040 and 215,
+       plan 1,027 and 138. 59% of input tokens are fixed instructions.
+     - Not measured: gpt-oss's reasoning share and what low effort saves. That needs a model run.
    - LATER, from the TO DO list (1715 dropped: its loss was the replay's):
      - read further when no passage answers: the extractive reader as a fallback ranker. On its
        own merits: its top 8 alone held the answer on 18 of the 19 questions the baseline

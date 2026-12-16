@@ -128,7 +128,25 @@ def test_the_log_summary_adds_up_tokens_and_time_per_stage():
     assert (extract["calls"], extract["tokens"], extract["tokens_per_call"], extract["cut_off"]) == (2, 2200, 1100, 1)
     assert extract["instruction_tokens"] == 90 + 110  # 10% of each prompt is system text
     assert s["stages"]["plan"]["instruction_tokens"] == 225
-    assert "| extract | 2 | 2,200 |" in module.table(s)
+    assert "| extract | 2 | 2,000 | 200 | 0 | 1,000 | 100 |" in module.table(s)  # input and output apart
+    assert (s["input_tokens"], s["output_tokens"], s["reasoning_unknown_calls"]) == (2300, 250, 3)
+
+
+def test_the_log_summary_keeps_reasoning_inside_the_output_and_says_which_counts_are_estimated():
+    module = _summarize_module()
+    lines = [
+        {"stage": "round", "seconds": 3.0, "prompt_tokens": 2500, "completion_tokens": 900, "reasoning_tokens": 600,
+         "reasoning_estimated": False, "system": "s", "user": "u", "output": "{}"},
+        {"stage": "round", "seconds": 2.0, "prompt_tokens": 2000, "completion_tokens": 500, "reasoning_tokens": 200,
+         "reasoning_estimated": True, "system": "s", "user": "u", "output": "{}"},
+    ]
+    s = module.summarize(lines)
+    r = s["stages"]["round"]
+    assert (r["prompt_tokens"], r["completion_tokens"], r["reasoning_tokens"]) == (4500, 1400, 800)
+    assert (r["input_per_call"], r["output_per_call"], s["reasoning_estimated_calls"]) == (2250, 700, 1)
+    text = module.table(s)
+    assert "| round | 2 | 4,500 | 1,400 | 800 | 2,250 | 700 |" in text
+    assert "output 1,400 tokens, of which reasoning 800 (57%)" in text and "1 calls' reasoning is estimated" in text
 
 
 def test_old_log_lines_without_token_counts_are_estimated_and_said_to_be():

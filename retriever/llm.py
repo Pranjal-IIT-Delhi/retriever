@@ -16,6 +16,16 @@ Token savings:
   `reasoning_effort: "none"` (Ollama) with `chat_template_kwargs` (vLLM, llama.cpp); if the
   server rejects that, `reasoning_effort: "low"` (gpt-oss and other models that only accept
   low / medium / high); if that is rejected too, nothing. Each rejection happens once.
+* gpt-oss (any model whose name holds "gpt-oss") reasons at "medium" unless told otherwise,
+  on every call. It is sent `reasoning_effort: "low"` on every call, light or not, unless
+  `llm_reasoning` is `default` or the server rejects the setting.
+
+Token counts: input (prompt) and output tokens are kept apart, because output costs more.
+Hidden reasoning is output: it is counted inside the output tokens and also on its own. The
+server's own count is used when it gives one (`completion_tokens_details.reasoning_tokens`);
+otherwise, when the reply carries its reasoning text (`reasoning_content`, `reasoning`, or a
+`<think>` block), its share of the output tokens is estimated by characters, and the call is
+counted as estimated. A server that hides its reasoning and does not count it shows none.
 
 Rate limits: when the provider answers 429, every call to that server waits the time the
 provider asks for (`retry-after`, or the token-limit reset time), so parallel calls do not
@@ -31,6 +41,7 @@ import logging
 import random
 import re
 import time
+from dataclasses import dataclass
 from typing import Protocol, TypeVar
 
 import openai
@@ -73,6 +84,62 @@ REASONING_HINTS: list[dict] = [
 # every client in this process so parallel calls and later runs all respect it.
 _RESUME_AT: dict[str, float] = {}
 _DURATION_RE = re.compile(r"(\d+(?:\.\d+)?)(ms|h|m|s)")
+
+
+LOW_EFFORT = {"reasoning_effort": "low"}
+
+
+def is_gpt_oss(model: str) -> bool:
+    """gpt-oss by its model name ("openai/gpt-oss-120b", "gpt-oss:20b", ...)."""
+    return "gpt-oss" in (model or "").lower()
+
+
+@dataclass
+class TokenCount:
+    """One call's tokens. `output` includes the reasoning; `reasoning` is None when the server
+    neither counted it nor returned its text."""
+
+    input: int = 0
+    output: int = 0
+    reasoning: int | None = None
+    estimated: bool = False  # reasoning estimated from its share of the output's characters
+    reported: bool = False  # the server reported usage at all
+
+
+def _field(obj, name: str):
+    return obj.get(name) if isinstance(obj, dict) else getattr(obj, name, None)
+
+
+def reasoning_text(message, content: str) -> str:
+    """The reply's reasoning as text, where the server returns it: a separate field
+    (`reasoning_content` from llama.cpp, vLLM and DeepSeek; `reasoning` from Groq and Ollama)
+    or a `<think>` block in the content."""
+    for name in ("reasoning_content", "reasoning"):
+        text = _field(message, name)
+        if isinstance(text, str) and text.strip():
+            return text
+    return "\n".join(m.group(0) for m in _THINK_RE.finditer(content or ""))
+
+
+def token_count(usage, thinking: str = "", content: str = "") -> TokenCount:
+    """Input and output tokens as the server reports them, and the reasoning inside the output.
+    Output tokens include reasoning on OpenAI-compatible servers; a server whose reasoning count
+    is larger than its output count left it out, so it is added."""
+    if not usage:
+        return TokenCount()
+    count = TokenCount(input=_field(usage, "prompt_tokens") or 0, output=_field(usage, "completion_tokens") or 0,
+                       reported=True)
+    details = _field(usage, "completion_tokens_details")
+    reported = _field(details, "reasoning_tokens") if details is not None else None
+    if isinstance(reported, int) and (reported > 0 or not thinking):
+        count.reasoning = reported
+        if reported > count.output:
+            count.output += reported
+    elif thinking:
+        answer = _THINK_RE.sub("", content or "")
+        count.reasoning = round(count.output * len(thinking) / max(1, len(thinking) + len(answer)))
+        count.estimated = True
+    return count
 
 
 class RateLimited(RuntimeError):
@@ -160,6 +227,10 @@ class OpenAICompatibleLLM:
         )
         self.mode = "json_schema" if settings.structured_output in ("auto", "json_schema") else "json_object"
         self.hint_level = 0 if settings.llm_reasoning == "auto" else len(REASONING_HINTS)
+        # gpt-oss: low effort on every call (it rejects "none", so light calls start at "low" too)
+        self.low_effort = settings.llm_reasoning == "auto" and is_gpt_oss(self.model)
+        if self.low_effort:
+            self.hint_level = REASONING_HINTS.index(LOW_EFFORT)
         self.server = str(getattr(self.client, "base_url", "") or base_url or settings.llm_base_url)
 
     @property
@@ -170,6 +241,14 @@ class OpenAICompatibleLLM:
     def _drop_reasoning_hint(self) -> None:
         logger.info("server rejected reasoning settings %s; trying the next option", self.reasoning_hints)
         self.hint_level += 1
+        if self.hint_level >= len(REASONING_HINTS):
+            self.low_effort = False
+
+    def reasoning_settings(self, light: bool) -> dict:
+        """What a call sends about reasoning: the light-call hints, or for gpt-oss low effort on every call."""
+        if light or self.low_effort:
+            return dict(self.reasoning_hints or {})
+        return {}
 
     async def structured(
         self,
@@ -225,12 +304,13 @@ class OpenAICompatibleLLM:
                     max_tokens *= 2
                     continue
                 message = str(exc).lower()
-                if light and self.reasoning_hints and (any(w in message for w in _REASONING_WORDS) or self.mode != "json_schema"):
+                sent = (light or self.low_effort) and self.reasoning_hints
+                if sent and (any(w in message for w in _REASONING_WORDS) or self.mode != "json_schema"):
                     self._drop_reasoning_hint()
                     continue
                 if self._step_down(exc):
                     continue
-                if light and self.reasoning_hints:
+                if sent:
                     self._drop_reasoning_hint()
                     continue
                 raise
@@ -269,7 +349,7 @@ class OpenAICompatibleLLM:
             system_prompt = (
                 f"{system}\n\nReply with one JSON object that matches this JSON Schema:\n{json.dumps(schema_json)}"
             )
-        extra: dict = dict(self.reasoning_hints or {}) if light else {}
+        extra = self.reasoning_settings(light)
 
         started = time.monotonic()
         waited = 0.0
@@ -313,28 +393,37 @@ class OpenAICompatibleLLM:
         ctx.stats.llm_calls += 1
         stage = ctx.stats.stages.setdefault(STAGES.get(schema.__name__, schema.__name__), StageTokens())
         stage.calls += 1
-        if usage:
-            ctx.budget.tokens += (usage.prompt_tokens or 0) + (usage.completion_tokens or 0)
-            ctx.stats.prompt_tokens += usage.prompt_tokens or 0
-            ctx.stats.completion_tokens += usage.completion_tokens or 0
-            stage.prompt_tokens += usage.prompt_tokens or 0
-            stage.completion_tokens += usage.completion_tokens or 0
+        thinking = reasoning_text(choice.message, content)
+        count = token_count(usage, thinking, content)
+        if count.reported:
+            ctx.budget.tokens += count.input + count.output
+            ctx.stats.prompt_tokens += count.input
+            ctx.stats.completion_tokens += count.output
+            ctx.stats.reasoning_tokens += count.reasoning or 0
+            ctx.stats.reasoning_estimated_calls += count.estimated
+            stage.prompt_tokens += count.input
+            stage.completion_tokens += count.output
+            stage.reasoning_tokens += count.reasoning or 0
             share = len(system_prompt) / max(1, len(system_prompt) + len(user))
-            stage.instruction_tokens += round((usage.prompt_tokens or 0) * share)
+            stage.instruction_tokens += round(count.input * share)
         seconds = time.monotonic() - started
         ctx.record("model", seconds, started=started, stage=STAGES.get(schema.__name__, schema.__name__),
-                   rate_limit_wait=round(slept, 2), prompt_tokens=getattr(usage, "prompt_tokens", None),
-                   completion_tokens=getattr(usage, "completion_tokens", None))
-        self._log(schema.__name__, system_prompt, user, content, seconds, usage,
-                  getattr(choice, "finish_reason", None))
+                   rate_limit_wait=round(slept, 2), prompt_tokens=count.input if count.reported else None,
+                   completion_tokens=count.output if count.reported else None, reasoning_tokens=count.reasoning)
+        self._log(schema.__name__, system_prompt, user, content, seconds, count,
+                  getattr(choice, "finish_reason", None), thinking, extra)
         return content, getattr(choice, "finish_reason", None)
 
-    def _log(self, name: str, system: str, user: str, output: str, seconds: float, usage=None, finish=None) -> None:
+    def _log(self, name: str, system: str, user: str, output: str, seconds: float, count: TokenCount,
+             finish=None, thinking: str = "", sent: dict | None = None) -> None:
         if not self.settings.llm_log_file:
             return
         entry = {"ts": time.time(), "schema": name, "stage": STAGES.get(name, name), "seconds": round(seconds, 2),
-                 "prompt_tokens": getattr(usage, "prompt_tokens", None), "completion_tokens": getattr(usage, "completion_tokens", None),
-                 "finish": finish, "system": system, "user": user, "output": output}
+                 "prompt_tokens": count.input if count.reported else None,
+                 "completion_tokens": count.output if count.reported else None,
+                 "reasoning_tokens": count.reasoning, "reasoning_estimated": count.estimated,
+                 "reasoning_effort": (sent or {}).get("reasoning_effort"),
+                 "finish": finish, "system": system, "user": user, "output": output, "reasoning": thinking}
         try:
             with open(self.settings.llm_log_file, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(entry, ensure_ascii=False) + "\n")

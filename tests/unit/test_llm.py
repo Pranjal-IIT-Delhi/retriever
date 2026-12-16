@@ -6,7 +6,14 @@ import pytest
 
 from retriever import llm as llm_module
 from retriever.context import BudgetExceeded
-from retriever.llm import OpenAICompatibleLLM, RateLimited, extract_json, parse_duration
+from retriever.llm import (
+    OpenAICompatibleLLM,
+    RateLimited,
+    extract_json,
+    parse_duration,
+    reasoning_text,
+    token_count,
+)
 from retriever.models import QueryRewrite, Review
 
 
@@ -26,9 +33,11 @@ def no_real_waiting(monkeypatch):
 
 
 class FakeCompletions:
-    def __init__(self, replies):
+    def __init__(self, replies, usage=None, message=None):
         self.replies = list(replies)
         self.requests = []
+        self.usage = usage or {"prompt_tokens": 10, "completion_tokens": 5}
+        self.message = message or {}  # extra reply fields, such as the reasoning text
 
     async def create(self, **kwargs):
         self.requests.append(kwargs)
@@ -37,15 +46,15 @@ class FakeCompletions:
             raise reply
         reply, finish = reply if isinstance(reply, tuple) else (reply, "stop")
         return SimpleNamespace(
-            choices=[SimpleNamespace(message=SimpleNamespace(content=reply), finish_reason=finish)],
-            usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5),
+            choices=[SimpleNamespace(message=SimpleNamespace(content=reply, **self.message), finish_reason=finish)],
+            usage=SimpleNamespace(**self.usage),
         )
 
 
-def make_llm(settings, replies):
-    completions = FakeCompletions(replies)
+def make_llm(settings, replies, model=None, usage=None, message=None):
+    completions = FakeCompletions(replies, usage, message)
     client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
-    return OpenAICompatibleLLM(settings, client=client), completions
+    return OpenAICompatibleLLM(settings, client=client, model=model), completions
 
 
 def bad_request(message="response_format not supported"):
@@ -350,3 +359,90 @@ async def test_each_model_call_is_timed_with_its_stage_and_rate_limit_wait(ctx):
     first, second = [t for t in ctx.stats.timings if t["step"] == "model"]
     assert first["stage"] == "rewrite" and first["rate_limit_wait"] == 0 and first["prompt_tokens"] == 10
     assert 4 < second["rate_limit_wait"] <= 5
+
+
+# --- input, output and reasoning tokens ------------------------------------------------------------
+
+
+def test_token_count_keeps_input_and_output_apart_with_the_reasoning_inside_the_output():
+    usage = SimpleNamespace(prompt_tokens=2000, completion_tokens=700,
+                            completion_tokens_details=SimpleNamespace(reasoning_tokens=500))
+    c = token_count(usage)
+    assert (c.input, c.output, c.reasoning, c.estimated) == (2000, 700, 500, False)
+    # a server whose output count leaves the reasoning out: it is added to the output
+    c = token_count({"prompt_tokens": 100, "completion_tokens": 40, "completion_tokens_details": {"reasoning_tokens": 60}})
+    assert (c.output, c.reasoning) == (100, 60)
+    # no count but the reasoning text: estimated by its share of the output's characters
+    c = token_count(SimpleNamespace(prompt_tokens=100, completion_tokens=300), thinking="t" * 600, content="a" * 300)
+    assert (c.output, c.reasoning, c.estimated) == (300, 200, True)
+    c = token_count(SimpleNamespace(prompt_tokens=100, completion_tokens=300,
+                                    completion_tokens_details=SimpleNamespace(reasoning_tokens=0)),
+                    thinking="t" * 300, content="a" * 300)
+    assert (c.reasoning, c.estimated) == (150, True)  # a 0 count beside reasoning text is not believed
+    # neither: none shown, and None says it is unknown
+    c = token_count(SimpleNamespace(prompt_tokens=100, completion_tokens=30))
+    assert (c.output, c.reasoning, c.estimated) == (30, None, False)
+    assert not token_count(None).reported
+
+
+def test_reasoning_text_is_read_from_the_field_the_server_uses_or_a_think_block():
+    assert reasoning_text(SimpleNamespace(reasoning_content="step 1"), "{}") == "step 1"
+    assert reasoning_text(SimpleNamespace(reasoning="step 2"), "{}") == "step 2"
+    assert reasoning_text(SimpleNamespace(), "<think>step 3</think>{}") == "<think>step 3</think>"
+    assert reasoning_text(SimpleNamespace(), "{}") == ""
+
+
+@pytest.mark.asyncio
+async def test_a_run_counts_input_output_and_reasoning_per_stage_and_in_the_log(ctx, tmp_path):
+    import json
+
+    ctx.settings.llm_log_file = str(tmp_path / "calls.jsonl")
+    usage = {"prompt_tokens": 1000, "completion_tokens": 400, "completion_tokens_details": {"reasoning_tokens": 300}}
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'] * 2, model="openai/gpt-oss-120b", usage=usage,
+                      message={"reasoning": "The user wants..."})
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    s, stage = ctx.stats, ctx.stats.stages["rewrite"]
+    assert (s.prompt_tokens, s.completion_tokens, s.reasoning_tokens, s.reasoning_estimated_calls) == (2000, 800, 600, 0)
+    assert (stage.prompt_tokens, stage.completion_tokens, stage.reasoning_tokens) == (2000, 800, 600)
+    assert ctx.budget.tokens == 2800  # the budget counts input and output (reasoning is already in the output)
+    entry = json.loads((tmp_path / "calls.jsonl").read_text().splitlines()[0])
+    assert (entry["prompt_tokens"], entry["completion_tokens"], entry["reasoning_tokens"]) == (1000, 400, 300)
+    assert (entry["reasoning_estimated"], entry["reasoning"], entry["reasoning_effort"]) == (False, "The user wants...",
+                                                                                             "low")
+
+
+# --- gpt-oss: low reasoning effort on every call -----------------------------------------------------
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("model", ["openai/gpt-oss-120b", "gpt-oss:20b", "GPT-OSS-20B"])
+async def test_gpt_oss_is_asked_for_low_reasoning_effort_on_every_call(ctx, model):
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'] * 2, model=model)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)  # not light: plan, write, round
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    for request in completions.requests:
+        assert request["reasoning_effort"] == "low" and "extra_body" not in request  # never "none": gpt-oss rejects it
+    assert len(completions.requests) == 2  # no rejected request first
+
+
+@pytest.mark.asyncio
+async def test_other_models_get_no_reasoning_setting_on_calls_that_are_not_light(ctx):
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'], model="qwen3-4b")
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert "reasoning_effort" not in completions.requests[0]
+
+
+@pytest.mark.asyncio
+async def test_gpt_oss_low_effort_is_dropped_when_the_server_rejects_it_or_reasoning_settings_are_off(ctx):
+    llm, completions = make_llm(ctx.settings, [bad_request("Unsupported parameter: reasoning_effort"),
+                                               '{"search_queries": []}', '{"search_queries": []}'], model="gpt-oss-20b")
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    assert completions.requests[0]["reasoning_effort"] == "low"
+    assert all("reasoning_effort" not in r for r in completions.requests[1:]) and llm.mode == "json_schema"
+
+    ctx.settings.llm_reasoning = "default"
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'], model="gpt-oss-20b")
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert "reasoning_effort" not in completions.requests[0]

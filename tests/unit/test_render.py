@@ -90,3 +90,11 @@ def test_html_no_answer_page():
     f = Finding(subquestion_id="S1", question="<What>", queries=["q1"], status="no_pages")
     page = render_html("<What>", None, {}, [f], RunStats())
     assert "No verified answer" in page and "&lt;What&gt;" in page and "q1" in page
+
+
+def test_the_footer_gives_input_and_output_tokens_apart_with_the_reasoning_inside_the_output():
+    from retriever.render import _stats_line
+
+    stats = RunStats(prompt_tokens=2500, completion_tokens=900, reasoning_tokens=600, llm_calls=1)
+    assert "2,500 input + 900 output tokens (600 of them reasoning)" in _stats_line(stats)
+    assert "2,500 input + 900 output tokens ·" in _stats_line(RunStats(prompt_tokens=2500, completion_tokens=900))

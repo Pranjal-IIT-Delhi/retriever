@@ -102,6 +102,14 @@ class _Citations:
         return f" _({AGENT_CLAIM_MD}{_score(score)})_"
 
 
+def _token_note(stats: RunStats) -> str:
+    """Input and output tokens apart (output costs more), with the hidden reasoning inside the output."""
+    note = f"{stats.prompt_tokens:,} input + {stats.completion_tokens:,} output tokens"
+    if stats.reasoning_tokens:
+        note += f" ({stats.reasoning_tokens:,} of them reasoning)"
+    return note
+
+
 def render_markdown(
     question: str,
     draft: AnswerDraft | None,
@@ -254,7 +262,7 @@ def _stats_text(stats: RunStats) -> str:
         f"{stats.claims_verified} facts verified against their sources"
         f" ({dropped} of {extracted} extracted claims dropped{merged}){checked} \u00b7 {stats.searches} searches"
         f" \u00b7 {stats.pages_fetched} pages read \u00b7 {stats.llm_calls} model calls"
-        f" \u00b7 {stats.prompt_tokens + stats.completion_tokens:,} tokens \u00b7 {stats.seconds:.0f}s"
+        f" \u00b7 {_token_note(stats)} \u00b7 {stats.seconds:.0f}s"
     )
 
 

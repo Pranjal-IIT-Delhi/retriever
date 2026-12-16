@@ -59,9 +59,46 @@ The budget does not change discovery (search, pages, passages), which is code an
 | `reader_model` | `onnx-community/roberta-base-squad2-ONNX` | Framework mode: the extractive reader (SQuAD 2.0, ONNX); downloads once. Empty: the model extracts instead |
 | `reader_file` | `onnx/model_fp16.onnx` | The file in that repository (248 MB) |
 | `reader_min_score` | 0 | How far a span must score above the reader's "no answer" to fill a slot |
-| `llm_reasoning` | `auto` | `auto`: ask the server to skip hidden reasoning on mechanical steps (extraction, query rewriting, checks), which saves many tokens with "thinking" models. It tries `reasoning_effort: "none"` first, then `"low"` (gpt-oss accepts only low, medium or high), then nothing; each rejection happens once. `default`: never send reasoning settings |
-| `llm_log_file` | empty | Write every model call (prompt and reply) to this JSONL file |
-| `max_followups_per_round` | 3 | Follow-up questions the reviewer may add per round |
+| `llm_reasoning` | `auto` | `auto`: ask the server to skip hidden reasoning on mechanical steps (extraction, query rewriting, checks), which saves many tokens with "thinking" models. It tries `reasoning_effort: "none"` first, then `"low"` (gpt-oss accepts only low, medium or high), then nothing; each rejection happens once. gpt-oss (a model name holding "gpt-oss") reasons at "medium" by default on every call, so it is sent `reasoning_effort: "low"` on every call, light or not, until the server rejects it. `default`: never send reasoning settings |
+| `llm_log_file` | empty | Write every model call to this JSONL file: prompt, reply, reasoning text, input, output and reasoning tokens, the reasoning effort sent, seconds and why the reply ended. See "What each step costs" below |
+| `max_followups_per_round` | 3 | Rounds mode: follow-up questions one round may ask; plan mode: the reviewer may add per round |
+
+### What each step costs
+
+Input (prompt) and output tokens are counted apart everywhere, because output tokens cost more.
+Hidden reasoning is output: it is counted inside the output tokens and also on its own.
+
+- The answer's footer says "2,500 input + 900 output tokens (600 of them reasoning)".
+- The JSON report has `prompt_tokens` (input), `completion_tokens` (output) and
+  `reasoning_tokens` in `stats`, and the same per stage in `stats.stages`.
+- The eval results have `input_tokens`, `output_tokens` and `reasoning_tokens` per question,
+  `stage_input_tokens`, `stage_output_tokens` and `stage_reasoning_tokens` per stage, and their
+  averages in the summary.
+
+For one call at a time, write the model-call log and summarise it per stage:
+
+```bash
+RETRIEVER_LLM_LOG_FILE=calls.jsonl retriever "Who was the 13th Deputy Speaker of the National Assembly of Pakistan?"
+```
+
+```bash
+uv run python evals/summarize_llm_log.py calls.jsonl
+```
+
+The table has one row per stage (plan, extract, write, round, ...): calls, input, output, the
+reasoning within the output, input and output per call, the fixed instruction text within the
+input, replies cut off by the token limit, and seconds. `--json` prints the same as JSON. The
+log appends, so delete it between runs you want to compare.
+
+Where the reasoning count comes from:
+
+- the server's own count (`completion_tokens_details.reasoning_tokens`: OpenAI, Groq, vLLM)
+  when it gives one;
+- otherwise, when the reply carries its reasoning text (`reasoning_content`, `reasoning`, or a
+  `<think>` block), its share of the output tokens, estimated by characters. The table says how
+  many calls were estimated;
+- a server that neither counts its reasoning nor returns it shows none, and the table says how
+  many calls those were.
 
 ## Search
 
