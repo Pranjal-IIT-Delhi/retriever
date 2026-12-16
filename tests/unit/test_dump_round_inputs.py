@@ -2,6 +2,7 @@
 model client with a transport that records and refuses, so no model is called."""
 
 import importlib.util
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -195,3 +196,108 @@ def test_round_settings_are_rounds_mode_at_the_standard_budget(monkeypatch):
     monkeypatch.setenv("RETRIEVER_BUDGET", "large")
     s = dump.round_settings()
     assert s.mode == "rounds" and s.budget == "standard" and s.max_rounds == 2
+
+
+# --- Wikimedia pacing: 10 requests a minute, a 429 waited out ----------------------------------------
+
+
+class FakeTime:
+    """A clock that moves only when the code sleeps."""
+
+    def __init__(self):
+        self.now = 1000.0
+        self.slept = []
+
+    def clock(self):
+        return self.now
+
+    async def sleep(self, seconds):
+        self.slept.append(round(seconds, 3))
+        self.now += seconds
+
+
+async def test_wikimedia_requests_start_at_least_the_gap_apart():
+    dump = load()
+    t = FakeTime()
+    pacer = dump.WikimediaPacer(6.0, clock=t.clock, sleep=t.sleep)
+    starts = []
+    for pause in (0.0, 0.0, 10.0, 2.0):
+        t.now += pause
+        await pacer.turn()
+        starts.append(t.now)
+    assert [b - a for a, b in itertools.pairwise(starts)] == [6.0, 10.0, 6.0]
+    assert t.slept == [6.0, 4.0]
+
+
+def wikimedia_ctx(settings, handler):
+    import httpx
+
+    from retriever.context import RunContext
+
+    ctx = RunContext(settings=settings, question="q")
+    ctx.http = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    return ctx
+
+
+async def test_a_429_is_waited_out_as_retry_after_asks_then_sent_again(settings, monkeypatch):
+    import httpx
+
+    from retriever import search, trust
+
+    dump = load()
+    monkeypatch.setattr(trust, "wikimedia_get", trust.wikimedia_get)  # put back after the test
+    t = FakeTime()
+    dump.install_wikimedia_pacing(dump.WikimediaPacer(6.0, clock=t.clock, sleep=t.sleep))
+    sent = []
+
+    def handler(request):
+        sent.append((t.now, request.headers["user-agent"]))
+        if len(sent) == 1:
+            return httpx.Response(429, headers={"retry-after": "43"}, text="too many")
+        return httpx.Response(200, json={"query": {"search": [{"title": "Taipei 101", "snippet": "a tower"}]}})
+
+    ctx = wikimedia_ctx(settings, handler)
+    holder = {}
+    token = dump._captured.set(holder)
+    try:
+        hits = await search._wikipedia(ctx, "Taipei 101 height", 3)  # retriever's own search, unchanged
+    finally:
+        dump._captured.reset(token)
+        await ctx.http.aclose()
+    assert [h.title for h in hits] == ["Taipei 101"]
+    assert [round(when - sent[0][0], 3) for when, _ in sent] == [0.0, 43.0]  # Retry-After, not the 6 s gap
+    assert sent[0][1].startswith("retriever/")  # retriever's Wikimedia User-Agent
+    assert holder["wikimedia_429"] == 1 and holder["wikimedia_wait_seconds"] == 43.0
+
+
+async def test_wikimedia_gives_up_after_three_429s_and_the_search_error_is_kept(settings, monkeypatch):
+    import httpx
+
+    from retriever import trust
+
+    dump = load()
+    monkeypatch.setattr(trust, "wikimedia_get", trust.wikimedia_get)
+    t = FakeTime()
+    dump.install_wikimedia_pacing(dump.WikimediaPacer(6.0, clock=t.clock, sleep=t.sleep))
+    sent = []
+
+    def handler(request):
+        sent.append(t.now)
+        return httpx.Response(429, text="too many")  # no Retry-After: 5 s, as Wikimedia asks
+
+    ctx = wikimedia_ctx(settings, handler)
+    try:
+        with pytest.raises(httpx.HTTPStatusError):
+            await trust.wikimedia_get(ctx, "https://en.wikipedia.org/w/api.php", {"action": "query"})
+    finally:
+        await ctx.http.aclose()
+    assert [round(s - sent[0], 3) for s in sent] == [0.0, 6.0, 12.0]  # the gap is longer than 5 s
+
+
+def test_the_summary_counts_wikimedia_429s(tmp_path):
+    dump = load()
+    base = {"category": "recent", "pages": [], "passages": [], "search_calls": [], "search_calls_by_provider": {},
+            "errors": [], "seconds": 1.0, "model_called": 1, "input_tokens": 100, "tokens_method": "m"}
+    records = [{**base, "id": "a", "wikimedia_429": 2}, {**base, "id": "b", "wikimedia_429": 0},
+               {**base, "id": "c"}]  # dumped before the pacing
+    assert "Wikimedia HTTP 429 (waited out, then sent again): 2 in 1 of 2 questions." in dump.summary(records)

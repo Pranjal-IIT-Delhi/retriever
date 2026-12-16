@@ -120,6 +120,79 @@ def install_capture() -> None:
     pipeline.run_rounds = capturing
 
 
+# --- Wikimedia pacing ----------------------------------------------------------------------------
+# Wikimedia's API gateway lets a client it does not identify make 10 requests a minute per IP
+# (mediawiki.org, Wikimedia APIs/Rate_limits, 2026), and the IP a run goes out on can be shared. With
+# no pause, 15 of 20 and then 7 of 20 Wikipedia searches of the first 10 held-out questions got
+# HTTP 429 with a Retry-After of 43-52 s, longer than retriever waits (30 s), so they failed.
+# So the dump sends every Wikimedia API request (Wikipedia search, Wikidata) at least
+# WIKIMEDIA_GAP seconds after the one before, across all questions in flight: 10 a minute.
+# A 429 that still comes (other traffic on the IP) is waited out as its Retry-After asks
+# (5 s with none, as the page says), and the request is sent again; each one is counted.
+
+WIKIMEDIA_GAP = 6.0  # seconds: 60 / 10 requests a minute
+WIKIMEDIA_TRIES = 3  # sends of one request, the first included
+WIKIMEDIA_MAX_WAIT = 120.0  # seconds: the longest Retry-After waited out
+WIKIMEDIA_DEFAULT_WAIT = 5.0  # seconds, when a 429 has no Retry-After
+
+
+class WikimediaPacer:
+    """One Wikimedia API request at a time, at least `gap` seconds apart (start to start)."""
+
+    def __init__(self, gap: float = WIKIMEDIA_GAP, clock=time.monotonic, sleep=asyncio.sleep) -> None:
+        self.gap, self.clock, self.sleep = gap, clock, sleep
+        self.next_at = 0.0
+        self.lock = asyncio.Lock()
+
+    async def turn(self) -> float:
+        """Wait for this request's turn; returns the seconds waited."""
+        async with self.lock:
+            delay = self.next_at - self.clock()
+            if delay > 0:
+                await self.sleep(delay)
+            self.next_at = self.clock() + self.gap
+            return max(0.0, delay)
+
+    def hold(self, seconds: float) -> None:
+        """No request before `seconds` from now (Wikimedia asked for a pause)."""
+        self.next_at = max(self.next_at, self.clock() + seconds)
+
+
+def retry_after(resp: httpx.Response) -> float:
+    wait = resp.headers.get("retry-after", "").strip()
+    return min(float(wait), WIKIMEDIA_MAX_WAIT) if wait.isdigit() else WIKIMEDIA_DEFAULT_WAIT
+
+
+def _note_wikimedia(key: str, amount: float) -> None:
+    holder = _captured.get()
+    if holder is not None:
+        holder[key] = holder.get(key, 0) + amount
+
+
+def install_wikimedia_pacing(pacer: WikimediaPacer) -> None:
+    """Send retriever's Wikimedia API requests through `pacer`, without changing retriever: the
+    same request (its User-Agent, its slots, its timeout), paced, with a 429 waited out."""
+    from retriever import trust
+    from retriever.context import wikimedia_user_agent
+
+    async def paced_wikimedia_get(ctx, url: str, params: dict) -> dict:
+        headers = {"User-Agent": wikimedia_user_agent(ctx.settings)}
+        for attempt in range(WIKIMEDIA_TRIES):
+            _note_wikimedia("wikimedia_wait_seconds", await pacer.turn())
+            async with ctx.wikimedia_slots:
+                resp = await ctx.http.get(url, params=params, headers=headers, timeout=ctx.settings.search_timeout)
+            if resp.status_code == 429:
+                _note_wikimedia("wikimedia_429", 1)
+                if attempt + 1 < WIKIMEDIA_TRIES:
+                    pacer.hold(retry_after(resp))  # the next turn waits it out (and counts it)
+                    continue
+            resp.raise_for_status()
+            return resp.json()
+        raise RuntimeError("unreachable")
+
+    trust.wikimedia_get = paced_wikimedia_get  # search.py imports it at call time, Wikidata looks it up in trust
+
+
 # --- tokens --------------------------------------------------------------------------------------
 
 
@@ -231,6 +304,8 @@ async def dump_question(item: dict, settings, model: str, counter: TokenCounter,
         "search_calls": calls,
         "search_calls_by_provider": dict(Counter(c["provider"] for c in calls)),
         "search_retries": len(retries),
+        "wikimedia_429": holder.get("wikimedia_429", 0),  # answers of HTTP 429, each waited out and sent again
+        "wikimedia_wait_seconds": round(holder.get("wikimedia_wait_seconds", 0.0), 1),  # pacing and Retry-After
         "search_results": recording.results,
         "pages": pages,
         "not_picked": list(not_picked.values()),
@@ -330,6 +405,11 @@ def summary(records: list[dict]) -> str:
         lines.append(f"Input tokens: min {tokens[0]}, median {tokens[1]:g}, max {tokens[2]} ({'; '.join(methods)}).")
     if calls:
         lines.append(f"Search calls a question: min {calls[0]}, median {calls[1]:g}, max {calls[2]}.")
+    paced = [r for r in records if "wikimedia_429" in r]  # dumps made before the pacing have no count
+    if paced:
+        limited = [r for r in paced if r["wikimedia_429"]]
+        lines.append(f"Wikimedia HTTP 429 (waited out, then sent again): {sum(r['wikimedia_429'] for r in paced)} "
+                     f"in {len(limited)} of {len(paced)} questions.")
     by_cat: dict[str, list[int]] = {}
     for r in called:
         by_cat.setdefault(r["category"] or "-", []).append(r["input_tokens"])
@@ -381,6 +461,8 @@ async def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--exclude", nargs="*", default=[])
     ap.add_argument("--skip-existing", action="store_true", help="leave questions already dumped in --out")
     ap.add_argument("--concurrency", type=int, default=2)
+    ap.add_argument("--wikimedia-gap", type=float, default=WIKIMEDIA_GAP,
+                    help="seconds between Wikimedia API requests (Wikipedia search, Wikidata); 0: no pause")
     ap.add_argument("--model", default="", help="the model whose tokenizer counts (default: RETRIEVER_LLM_MODEL)")
     ap.add_argument("--summary-only", action="store_true")
     args = ap.parse_args(argv)
@@ -396,13 +478,16 @@ async def main(argv: list[str] | None = None) -> int:
         if args.skip_existing:
             items = [q for q in items if not (args.out / f"{q['id']}.json").exists()]
         slots = asyncio.Semaphore(max(1, args.concurrency))
+        install_wikimedia_pacing(WikimediaPacer(max(0.0, args.wikimedia_gap)))
 
         async def one(item: dict) -> None:
             async with slots:
                 record = await dump_question(item, round_settings(), model, counter)
                 write_record(record, args.out)
                 print(f"{record['id']}: {record['input_tokens']} tokens, {len(record['search_calls'])} search calls, "
-                      f"{len(record['passages'])} passages, {len(record['errors'])} errors, {record['seconds']}s",
+                      f"{len(record['passages'])} passages, {len(record['errors'])} errors, "
+                      f"Wikimedia 429 {record['wikimedia_429']} (waited {record['wikimedia_wait_seconds']}s), "
+                      f"{record['seconds']}s",
                       flush=True)
 
         await asyncio.gather(*(one(q) for q in items))
