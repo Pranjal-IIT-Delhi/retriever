@@ -21,8 +21,6 @@ import logging
 import re
 from functools import lru_cache
 
-from rapidfuzz import fuzz
-
 from .config import Settings
 from .cross_encoder import load_cross_encoder
 from .models import Document, Passage
@@ -494,20 +492,34 @@ async def rerank(query: str, passages: list[Passage], settings: Settings) -> lis
     return sorted(rescored, key=lambda p: p.score, reverse=True) + rest
 
 
+_WORD = re.compile(r"\w+")
+
+
+def _word_set(text: str) -> set[str]:
+    return set(_WORD.findall(text.casefold()))
+
+
 def diversify(passages: list[Passage], limit: int, per_source: int) -> list[Passage]:
-    """Up to `limit` passages, best first, at most `per_source` from one page and no near copies.
+    """Up to `limit` passages, best first, at most `per_source` from one page and no copies: a
+    passage is a copy when every word of it is already in one chosen passage, so it adds nothing.
+    (Until 2026-12-16 a near copy was anything scoring 92 on rapidfuzz's token_set_ratio, which
+    also dropped a passage adding a few words to text already chosen: simpleqa-1715's figure
+    caption, glued to the paper's abstract, scored 95 against the abstract from another site.)
     Slots left empty by the cap stay empty: refilling them past the cap (2026-12-15, for
     simpleqa-1715) gained no answer on the fixtures and added words, so it was removed (2026-12-16)."""
     chosen: list[Passage] = []
+    chosen_words: list[set[str]] = []
     per_url: dict[str, int] = {}
     for p in passages:
         if len(chosen) >= limit:
             break
         if per_url.get(p.url, 0) >= per_source:
             continue
-        if any(fuzz.token_set_ratio(p.text, c.text) >= 92 for c in chosen):
+        words = _word_set(p.text)
+        if any(words <= kept for kept in chosen_words):
             continue
         chosen.append(p)
+        chosen_words.append(words)
         per_url[p.url] = per_url.get(p.url, 0) + 1
     return chosen
 

@@ -1,6 +1,6 @@
 """Download pages and turn them into plain text.
 
-* HTML is extracted with trafilatura (main content only, tables kept).
+* HTML is extracted with trafilatura (main content only, tables and figure captions kept).
 * PDFs are extracted page by page with pypdfium2, so quotes can link to `#page=N`.
 * Plain text is used as is.
 
@@ -41,12 +41,20 @@ def _clean(text: str) -> str:
     return text.replace("\r\n", "\n").replace("\r", "\n").replace("\x00", "").strip()
 
 
+_IMAGE = re.compile(r"!\[[^\]\n]*\]\([^)\s]*\)")  # trafilatura's markdown for an image
+
+
 def html_to_text(html: str, url: str) -> tuple[str, str]:
     import trafilatura
 
+    # include_images keeps <figure> captions: without it trafilatura drops the whole figure, and
+    # simpleqa-1715's answer, a figure caption on academia.edu, with it (2026-12-16). It also writes
+    # each image as ![alt](address), which is markup: removed, so images stay out as before.
     text = trafilatura.extract(
-        html, url=url, include_tables=True, include_comments=False, include_links=False, output_format="txt"
+        html, url=url, include_tables=True, include_comments=False, include_links=False, output_format="txt",
+        include_images=True,
     ) or ""
+    text = _IMAGE.sub("", text)
     title = ""
     try:
         meta = trafilatura.extract_metadata(html, default_url=url)
@@ -377,7 +385,10 @@ def _applies(ctx: RunContext, name: str, url: str) -> bool:
     if name == "doi":
         return bool(doi_of(url))
     if name == "browser":
-        return s.browser_fallback == "auto" and browser_available() and ctx.extras.get("browser", False) is not None
+        # never for Wikimedia: its pages need no JavaScript, and Chromium would ask under a browser's
+        # name, which its User-Agent policy treats as malicious bot traffic
+        return (s.browser_fallback == "auto" and browser_available() and ctx.extras.get("browser", False) is not None
+                and not is_wikimedia(url))
     if name == "reader":
         return s.reader_fallback == "jina"
     return name == "archive" and url.startswith(("http://", "https://")) and "web.archive.org" not in url
@@ -396,7 +407,7 @@ async def _fallback(ctx: RunContext, name: str, url: str, title_hint: str) -> Fe
     if name == "doi":
         return await _doi_fetch(ctx, url, title_hint)
     if name == "browser":
-        if s.browser_fallback != "auto" or not browser_available():
+        if s.browser_fallback != "auto" or not browser_available() or is_wikimedia(url):
             return None
         doc = await _browser_fetch(ctx, url, title_hint)
     elif name == "reader":

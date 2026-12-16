@@ -3,9 +3,14 @@
     RETRIEVER_LLM_LOG_FILE=calls.jsonl retriever "..."
     uv run python evals/summarize_llm_log.py calls.jsonl [--json]
 
+The system assumes you cache the prompt and schema where you host the model: tokens used leave out
+the fixed system prompt and schema, which are shown apart (as llm.py estimated them for each call;
+older logs without that estimate get it by characters), with the input the server read from its
+cache.
+
 One row per stage (plan, extract, write, round, ...): calls, input and output tokens kept apart
-(output costs more), the hidden reasoning inside the output, how much of the input is fixed
-instruction text, replies cut off by the token limit, and seconds. Reasoning is output: it is
+(output costs more), the hidden reasoning inside the output, how much of the input is the fixed
+prompt and schema, replies cut off by the token limit, and seconds. Reasoning is output: it is
 counted in the output tokens and also on its own. Calls whose server gave no reasoning count but
 returned its text are estimated by the text's share of the output (llm.py), and the table says how
 many; calls with neither show no reasoning, and the table says how many of those there are.
@@ -21,6 +26,7 @@ import statistics
 from pathlib import Path
 
 CHARS_PER_TOKEN = 4  # only for old log lines without the server's counts
+TOKENS_ASSUME = "The system assumes you cache the prompt and schema where you host the model."
 
 
 def _stage(entry: dict) -> str:
@@ -47,14 +53,17 @@ def summarize(lines: list[dict]) -> dict:
         reasoning = e.get("reasoning_tokens")
         row = stages.setdefault(_stage(e), {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "reasoning_tokens": 0,
                                             "reasoning_estimated": 0, "reasoning_unknown": 0,
-                                            "instruction_tokens": 0, "cut_off": 0, "seconds": []})
+                                            "instruction_tokens": 0, "cached_tokens": 0, "cut_off": 0,
+                                            "seconds": []})
         row["calls"] += 1
         row["prompt_tokens"] += prompt
         row["completion_tokens"] += reply
         row["reasoning_tokens"] += reasoning or 0
         row["reasoning_estimated"] += bool(e.get("reasoning_estimated"))
         row["reasoning_unknown"] += reasoning is None
-        row["instruction_tokens"] += round(prompt * len(system) / max(1, len(system) + len(user)))
+        fixed = e.get("instruction_tokens")
+        row["instruction_tokens"] += fixed if fixed is not None else round(prompt * len(system) / max(1, len(system) + len(user)))
+        row["cached_tokens"] += e.get("cached_tokens") or 0
         row["cut_off"] += e.get("finish") == "length"
         row["seconds"].append(float(e.get("seconds") or 0))
     out = {}
@@ -70,6 +79,8 @@ def summarize(lines: list[dict]) -> dict:
         return sum(r[key] for r in out.values())
 
     return {"calls": len(lines), "tokens": total("tokens"), "input_tokens": total("prompt_tokens"),
+            "tokens_used": total("tokens") - total("instruction_tokens"),
+            "instruction_tokens": total("instruction_tokens"), "cached_tokens": total("cached_tokens"),
             "output_tokens": total("completion_tokens"), "reasoning_tokens": total("reasoning_tokens"),
             "reasoning_estimated_calls": total("reasoning_estimated"), "reasoning_unknown_calls": total("reasoning_unknown"),
             "instruction_share": round(total("instruction_tokens") / max(1, total("prompt_tokens")), 3),
@@ -78,13 +89,15 @@ def summarize(lines: list[dict]) -> dict:
 
 
 def table(summary: dict) -> str:
-    head = ("| Stage | Calls | Input | Output | of which reasoning | Input per call | Output per call | Instructions "
-            "| Cut off | Seconds | Median s |")
-    rows = [head, "|" + "---|" * 11]
+    head = ("| Stage | Calls | Input | Output | of which reasoning | Input per call | Output per call "
+            "| Fixed prompt and schema | Cached | Cut off | Seconds | Median s |")
+    rows = [TOKENS_ASSUME + f" Tokens used: {summary['tokens_used']:,}. Fixed prompt and schema, not in that "
+            f"total: {summary['instruction_tokens']:,} input ({summary['cached_tokens']:,} input read from the "
+            "server's cache).", "", head, "|" + "---|" * 12]
     for name, r in summary["stages"].items():
         rows.append(f"| {name} | {r['calls']} | {r['prompt_tokens']:,} | {r['completion_tokens']:,} | "
                     f"{r['reasoning_tokens']:,} | {r['input_per_call']:,} | {r['output_per_call']:,} | "
-                    f"{r['instruction_tokens']:,} | {r['cut_off']} | {r['seconds']} | {r['median_seconds']} |")
+                    f"{r['instruction_tokens']:,} | {r['cached_tokens']:,} | {r['cut_off']} | {r['seconds']} | {r['median_seconds']} |")
     out, reasoning = summary["output_tokens"], summary["reasoning_tokens"]
     rows.append(f"\n{summary['calls']} calls, {summary['seconds']} s. Input {summary['input_tokens']:,} tokens; "
                 f"output {out:,} tokens, of which reasoning {reasoning:,} ({100 * reasoning / max(1, out):.0f}%). "

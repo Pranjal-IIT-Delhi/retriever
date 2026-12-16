@@ -80,6 +80,13 @@ research (A1).
 2,531 on web30. The baseline used a median of 5,399 and 5,495 tokens a question, prompt and
 reply, over 3 calls.
 
+**Target, restated on 2026-12-16:** the question's own material in a round's input (the
+question, the answer so far, the passages and facts) stays under 2,000 tokens. The fixed system
+prompt (552 tokens) and schema (1,782) are not in it: the system assumes you cache them where
+you host the model. Measured with the gpt-oss tokenizer on the round-1 prompts dumped on the PC
+(no model call): 37 of the 48 older questions are under 2,000 (median 1,664, max 2,829), and 8 of
+the 10 held-out questions (median 1,920, max 2,295).
+
 The decisions behind it, with their numbers (details in Phases 6 and 7):
 - **Discovery without the planner.** The question plus its keyword query brings the answer into
   the passages for every fixture question: 20 of 20 SimpleQA (with and without Jina) and 28 of
@@ -187,6 +194,18 @@ Built, each with tests:
   is read by another route (the provider's copy, open access, a browser, the archive).
 - **Tables.** A table is a passage of its own, with its header row. A row is checked as a
   sentence of named cells. Ordinals count as numbers in BM25.
+- **Figure captions and the copy test (2026-12-16).** simpleqa-1715 was lost on the PC run
+  (heldout-round-inputs) while the fixtures said it was found. The fixtures were captured in the
+  cloud container, which academia.edu refuses (403), so its Figure 5 page came from Tavily's copy,
+  caption included. The PC was let in and read the page itself: trafilatura dropped the
+  `<figure>` holding the caption (1,050 characters left), and the old copy test
+  (token_set_ratio >= 92) would have dropped it anyway, glued as it was to the paper's abstract
+  (95 against mpi.nl's abstract, with the passage ranked 5th of 37). Now captions are kept
+  (`include_images`, image addresses removed) and a passage is a copy only when every word of it
+  is in one chosen passage. Replaying the PC's pages: 1715's answer reaches the extractor (P5),
+  at 1,104 words instead of 803. Fixtures (Jina's results kept): SimpleQA 20 of 20 both ways,
+  1,143 to 1,158 words a question (+1.3%); web30 28 of 28, 1,116 to 1,110. Lesson: a page a
+  container is refused can read differently where it is not; fixtures from the cloud cannot show it.
 - **Removed after measuring:**
   - caption units (no N recovered an answer);
   - the page title in ranking;
@@ -279,6 +298,21 @@ Done (2026-12-15 to 2026-12-16), each with tests:
 - **Tokens.** Input and output are counted apart everywhere, with reasoning counted inside the
   output and on its own. gpt-oss is asked for low reasoning effort on every call. How to see
   the cost per stage: docs/configuration.md, "What each step costs".
+- **Prompt caching and tokens used (2026-12-16).** The system assumes you cache the prompt and
+  schema where you host the model, and every report says so first.
+  - Tokens used (the total) leave out the fixed system prompt and schema; they are reported
+    apart (`instruction_tokens`), with the input the server says it read from its cache
+    (`prompt_tokens_details.cached_tokens`, DeepSeek's `prompt_cache_hit_tokens`).
+  - `prompt_cache` (`auto`, the default, or `off`): with `auto`, OpenAI gets
+    `prompt_cache_key` (one key per schema) and a llama.cpp found on this computer gets
+    `cache_prompt`; no other server is sent a hint. The fixed part was already first in every
+    call and the same on every call of a stage, within a day (the system prompt holds the date).
+  - Servers report only the whole input, so the fixed part is estimated by counting words and
+    runs of punctuation on each side. Before, it was estimated by characters and left the schema
+    out. On the 58 dumped round-1 prompts, with five tokenizers (gpt-oss, Qwen 2.5, DeepSeek V3,
+    Mistral Nemo, Llama 3.1), the question's material came out 2.6% to 5.0% low on average, at
+    worst 19.2% low; by characters it came out 9.8% to 12.5% high, at worst 23.3% high.
+  - The budget (`max_run_tokens`) is unchanged: it counts every token, the fixed part included.
 
 Still to do (from the old Phase 7, judged again for the round design):
 - **Remarks as a separate field.** The baseline had about 10 remarks about the sources ("The
@@ -312,8 +346,8 @@ Per question, reported against the baseline:
 - for gpt-oss, the reasoning share at low effort;
 - seconds.
 
-Against the design's target of about 3,000 tokens for a simple question and 6,000 for two
-rounds. The per-stage cost comes from `RETRIEVER_LLM_LOG_FILE` and
+Against the design's target (restated on 2026-12-16): the question's own material in a round's
+input under 2,000 tokens, the fixed prompt and schema apart. The per-stage cost comes from `RETRIEVER_LLM_LOG_FILE` and
 `evals/summarize_llm_log.py`.
 
 Done when: every number above is recorded here, worse ones included.
@@ -354,8 +388,14 @@ becomes the only mode. If it does not, nothing changes and the reason is recorde
      none-paris-2035). Honest means it abstains, discloses, or states the fact that rules the
      question out; a made-up answer is not honest;
   3. rounds' answer checks remove no more statements in all, over the 10 questions;
-  4. rounds uses fewer tokens a question: the mean of input plus output. Output, and the
-     reasoning within it, are reported apart.
+  4. rounds uses fewer tokens a question: the mean of tokens used, input plus output, without
+     the fixed system prompt and schema (assumed cached where you host the model). Output, the
+     reasoning within it, and the fixed part are reported apart.
+
+     Changed on 2026-12-16, before any run, when tokens used stopped counting the fixed part
+     (Phase 7, "Prompt caching and tokens used"). The change favours plan mode: it makes more
+     calls, so more of its input is fixed and left out. The fixed part a question is in the side
+     by side table, so the old measure can still be read off.
 
   A FRAMES question that rounds loses and plan answers gets a written cause, from its saved
   answer and model-call log, before any decision.

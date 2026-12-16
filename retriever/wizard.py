@@ -98,7 +98,11 @@ def _search_step(current: dict[str, str]) -> dict[str, str | None]:
     console.print("Optional: a Brave Search API key (https://brave.com/search/api) or your own SearXNG URL.")
     brave = Prompt.ask("Brave Search API key (Enter to skip)", password=True, default="").strip()
     searx = Prompt.ask("SearXNG URL (Enter to skip)", default=current.get("RETRIEVER_SEARXNG_URL", "")).strip()
-    updates: dict[str, str | None] = {"RETRIEVER_SEARXNG_URL": searx or None}
+    console.print("Wikipedia and Wikidata ask programs for a way to reach whoever runs them, and rate-limit those "
+                  "that give none (HTTP 429). It is sent to Wikimedia only.")
+    contact = Prompt.ask("Your email or web address for Wikimedia (Enter to skip)",
+                         default=current.get("RETRIEVER_WIKIMEDIA_CONTACT", "")).strip()
+    updates: dict[str, str | None] = {"RETRIEVER_SEARXNG_URL": searx or None, "RETRIEVER_WIKIMEDIA_CONTACT": contact or None}
     if brave:
         updates["RETRIEVER_BRAVE_API_KEY"] = brave
     return updates

@@ -212,7 +212,7 @@ async def test_wikidata_lookups_and_failures(settings):
         assert route.calls[0].request.url.params["search"] == "zorbium"
         assert await kb.page_entity(ctx, "https://en.wikipedia.org/wiki/Zirconium") == Entity("Q1038", "Zirconium")
         assert await kb.page_entity(ctx, "https://www.rsc.org/periodic-table/element/40/zirconium") is None
-        assert route.calls[0].request.headers["User-Agent"].startswith("retriever/")  # not a browser's
+        assert route.calls[0].request.headers["User-Agent"].startswith("retriever-bot/")  # not a browser's
         assert await kb.find(ctx, "Zorbium") == [] and route.call_count == 1  # asked once per name
         route.mock(return_value=httpx.Response(503))
         assert await kb.find(ctx, "unobtainium") is None  # could not look: not the same as not found

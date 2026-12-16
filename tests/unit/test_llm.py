@@ -1,3 +1,4 @@
+import json
 from types import SimpleNamespace
 
 import httpx
@@ -10,6 +11,7 @@ from retriever.llm import (
     OpenAICompatibleLLM,
     RateLimited,
     extract_json,
+    fixed_share,
     parse_duration,
     reasoning_text,
     token_count,
@@ -78,15 +80,121 @@ async def test_valid_reply_is_parsed_and_counted(ctx):
 
 
 @pytest.mark.asyncio
-async def test_tokens_are_recorded_per_stage_with_the_instruction_share(ctx):
-    llm, _ = make_llm(ctx.settings, ['{"search_queries": "oops"}', '{"search_queries": ["fixed"]}', '{"done": true, "missing": ""}'])
+async def test_tokens_are_recorded_per_stage_with_the_fixed_prompt_and_schema_apart(ctx):
+    usage = {"prompt_tokens": 1000, "completion_tokens": 50}
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": "oops"}', '{"search_queries": ["fixed"]}',
+                                     '{"done": true, "missing": ""}'], usage=usage)
     await llm.structured(ctx, system="s" * 300, user="u" * 100, schema=QueryRewrite)  # a repair is the same stage
-    await llm.structured(ctx, system="s" * 100, user="u" * 300, schema=Review)
+    system, user = "Review the facts. " * 20, "The facts found so far. " * 60
+    await llm.structured(ctx, system=system, user=user, schema=Review)
     rewrite, review = ctx.stats.stages["rewrite"], ctx.stats.stages["review"]
-    assert (rewrite.calls, rewrite.prompt_tokens, rewrite.completion_tokens) == (2, 20, 10)
-    assert (review.calls, review.prompt_tokens, review.total) == (1, 10, 15)
-    assert review.instruction_tokens == round(10 * 100 / 400)  # the system prompt's share of the prompt
-    assert sum(st.calls for st in ctx.stats.stages.values()) == ctx.stats.llm_calls == 3
+    assert (rewrite.calls, rewrite.prompt_tokens, rewrite.completion_tokens) == (2, 2000, 100)
+    assert (review.calls, review.prompt_tokens, review.total) == (1, 1000, 1050)
+    # json_schema mode: the fixed part is the system prompt and the schema sent beside the messages
+    fixed = system + "\n" + json.dumps(Review.model_json_schema())
+    assert review.instruction_tokens == round(1000 * fixed_share(fixed, user))
+    assert review.instruction_tokens > round(1000 * fixed_share(system, user))  # the schema counts too
+    assert review.used == 1050 - review.instruction_tokens
+    s = ctx.stats
+    assert s.instruction_tokens == sum(st.instruction_tokens for st in s.stages.values())
+    assert (s.input_used, s.tokens_used) == (3000 - s.instruction_tokens, 3150 - s.instruction_tokens)
+    assert sum(st.calls for st in s.stages.values()) == s.llm_calls == 3
+
+
+@pytest.mark.asyncio
+async def test_in_json_mode_the_schema_is_counted_once_inside_the_system_prompt(ctx):
+    ctx.settings.structured_output = "json_object"
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'], usage={"prompt_tokens": 1000,
+                                                                                "completion_tokens": 5})
+    await llm.structured(ctx, system="Write queries.", user="the question " * 50, schema=QueryRewrite)
+    sent_system = completions.requests[0]["messages"][0]["content"]
+    assert json.dumps(QueryRewrite.model_json_schema()) in sent_system
+    assert ctx.stats.instruction_tokens == round(1000 * fixed_share(sent_system, "the question " * 50))
+
+
+def test_the_fixed_share_counts_words_and_runs_of_punctuation():
+    assert fixed_share("one two three", "four") == 0.75
+    assert fixed_share('{"a": {"b": 1}}', "x y z") == 8 / 11  # {" a ": {" b ": 1 }}, then x y z
+    assert fixed_share("", "") == 0.0
+    assert fixed_share("the system prompt", "") == 1.0
+
+
+def test_cached_input_tokens_are_read_as_each_server_reports_them():
+    openai_style = {"prompt_tokens": 2000, "completion_tokens": 10, "prompt_tokens_details": {"cached_tokens": 1920}}
+    deepseek = {"prompt_tokens": 2000, "completion_tokens": 10, "prompt_cache_hit_tokens": 1792}
+    assert token_count(openai_style).cached == 1920
+    assert token_count(deepseek).cached == 1792
+    assert token_count({"prompt_tokens": 2000, "completion_tokens": 10}).cached == 0
+    assert token_count({"prompt_tokens": 9, "completion_tokens": 1, "prompt_tokens_details": None}).cached == 0
+    assert token_count({"prompt_tokens": 9, "completion_tokens": 1,
+                        "prompt_tokens_details": {"cached_tokens": None}}).cached == 0
+
+
+@pytest.mark.asyncio
+async def test_cached_input_is_counted_per_run_and_stage_and_logged(ctx, tmp_path):
+    ctx.settings.llm_log_file = str(tmp_path / "calls.jsonl")
+    usage = {"prompt_tokens": 2000, "completion_tokens": 10, "prompt_tokens_details": {"cached_tokens": 1536}}
+    llm, _ = make_llm(ctx.settings, ['{"search_queries": []}'] * 2, usage=usage)
+    for _ in range(2):
+        await llm.structured(ctx, system="Write queries.", user="the question", schema=QueryRewrite)
+    assert ctx.stats.cached_tokens == ctx.stats.stages["rewrite"].cached_tokens == 3072
+    entry = json.loads((tmp_path / "calls.jsonl").read_text().splitlines()[0])
+    assert entry["cached_tokens"] == 1536 and 0 < entry["instruction_tokens"] < 2000
+
+
+def _hint(request: dict):
+    body = request.get("extra_body") or {}
+    return {k: body[k] for k in ("prompt_cache_key", "cache_prompt") if k in body}
+
+
+@pytest.mark.asyncio
+async def test_openai_gets_a_prompt_cache_key_per_schema(ctx):
+    ctx.settings.llm_base_url = "https://api.openai.com/v1"
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}', '{"done": true, "missing": ""}'])
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    await llm.structured(ctx, system="s", user="u", schema=Review)
+    assert [_hint(r) for r in completions.requests] == [{"prompt_cache_key": "retriever-QueryRewrite"},
+                                                        {"prompt_cache_key": "retriever-Review"}]
+
+
+@pytest.mark.asyncio
+async def test_a_detected_llama_cpp_gets_cache_prompt_beside_the_reasoning_settings(ctx):
+    client = SimpleNamespace(chat=SimpleNamespace(completions=FakeCompletions(['{"search_queries": []}'])))
+    llm = OpenAICompatibleLLM(ctx.settings, client=client, server_name="detected llama.cpp")
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite, light=True)
+    body = client.chat.completions.requests[0]["extra_body"]
+    assert body == {"chat_template_kwargs": {"enable_thinking": False}, "cache_prompt": True}
+    assert llm_module.REASONING_HINTS[0]["extra_body"] == {"chat_template_kwargs": {"enable_thinking": False}}
+
+
+@pytest.mark.parametrize("base_url", ["https://api.groq.com/openai/v1", "https://openrouter.ai/api/v1",
+                                      "http://localhost:11434/v1", "https://api.deepseek.com/v1"])
+@pytest.mark.asyncio
+async def test_no_other_server_is_sent_a_cache_hint(ctx, base_url):
+    ctx.settings.llm_base_url = base_url
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'])
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert _hint(completions.requests[0]) == {}
+
+
+@pytest.mark.asyncio
+async def test_prompt_cache_off_sends_no_hint(ctx):
+    ctx.settings.llm_base_url = "https://api.openai.com/v1"
+    ctx.settings.prompt_cache = "off"
+    llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'])
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert _hint(completions.requests[0]) == {}
+
+
+@pytest.mark.asyncio
+async def test_a_rejected_cache_hint_is_dropped_once_and_the_call_goes_on(ctx):
+    ctx.settings.llm_base_url = "https://api.openai.com/v1"
+    llm, completions = make_llm(ctx.settings, [bad_request("Unrecognized request argument: prompt_cache_key"),
+                                               '{"search_queries": ["a"]}', '{"search_queries": ["b"]}'])
+    assert (await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)).search_queries == ["a"]
+    await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
+    assert [_hint(r) for r in completions.requests] == [{"prompt_cache_key": "retriever-QueryRewrite"}, {}, {}]
+    assert llm.mode == "json_schema"  # not taken for a refused output format
 
 
 @pytest.mark.asyncio
@@ -446,3 +554,17 @@ async def test_gpt_oss_low_effort_is_dropped_when_the_server_rejects_it_or_reaso
     llm, completions = make_llm(ctx.settings, ['{"search_queries": []}'], model="gpt-oss-20b")
     await llm.structured(ctx, system="s", user="u", schema=QueryRewrite)
     assert "reasoning_effort" not in completions.requests[0]
+
+
+@pytest.mark.asyncio
+async def test_the_pipeline_tells_the_model_client_how_the_server_was_found(settings, monkeypatch):
+    from retriever import pipeline as pipeline_module
+    from retriever.endpoint import Endpoint
+
+    async def found(s, http):
+        return Endpoint("http://localhost:8080/v1", "qwen", "", "detected llama.cpp")
+
+    monkeypatch.setattr(pipeline_module, "resolve_endpoint", found)
+    research = pipeline_module.ResearchPipeline(settings)
+    await research.ensure_model(None)
+    assert research.llm.server_name == "detected llama.cpp" and research.llm.cache_hint

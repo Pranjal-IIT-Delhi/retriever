@@ -95,6 +95,22 @@ def test_diversify_leaves_slots_empty_rather_than_go_past_the_per_page_cap():
     assert len(diversify(copies, limit=8, per_source=2)) == 1  # near copies never fill a slot
 
 
+def test_a_passage_is_a_copy_only_when_it_adds_no_word():
+    """simpleqa-1715 on the PC (2026-12-16): academia.edu's figure page gave the caption glued to the
+    paper's abstract; the old test (token_set_ratio >= 92) dropped it as a copy of the abstract on
+    another site (95), and the answer with it. A passage whose words are all in a chosen one, in
+    any order or case, is still a copy."""
+    abstract = ("The present paper discusses connectivity and proximity maps of causative constructions and "
+                "combines them with different types of typological data from corpora and grammars.")
+    chosen_first = Passage(url="https://mpi.nl/item", text=abstract, start=0)
+    caption = Passage(url="https://academia.edu/fig5", start=0,
+                      text="Figure 5: A MDS solution Top: dimensions 1 and 2; bottom: dimensions 1 and 3. " + abstract)
+    shorter = Passage(url="https://other.org", text="Proximity MAPS of causative constructions, and typological data.",
+                      start=0)
+    chosen = diversify([chosen_first, caption, shorter], limit=8, per_source=2)
+    assert [p.url for p in chosen] == ["https://mpi.nl/item", "https://academia.edu/fig5"]
+
+
 @pytest.mark.asyncio
 async def test_select_passages_assigns_ids(settings):
     docs = [Document(url=f"https://{i}.org", title=str(i), text="\n".join(PARAS)) for i in range(3)]

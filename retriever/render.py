@@ -102,11 +102,20 @@ class _Citations:
         return f" _({AGENT_CLAIM_MD}{_score(score)})_"
 
 
+CACHE_ASSUMED = "tokens assume you cache the prompt and schema where you host the model"
+
+
 def _token_note(stats: RunStats) -> str:
-    """Input and output tokens apart (output costs more), with the hidden reasoning inside the output."""
-    note = f"{stats.prompt_tokens:,} input + {stats.completion_tokens:,} output tokens"
+    """Tokens used (total), then the fixed prompt and schema apart, not in that total: the system
+    assumes you cache them where you host the model, and says so first. Input and output apart
+    (output costs more), with the hidden reasoning inside the output."""
+    note = (f"{CACHE_ASSUMED}: {stats.tokens_used:,} used ({stats.input_used:,} input + "
+            f"{stats.completion_tokens:,} output")
     if stats.reasoning_tokens:
-        note += f" ({stats.reasoning_tokens:,} of them reasoning)"
+        note += f", {stats.reasoning_tokens:,} of them reasoning"
+    note += f"); fixed prompt and schema, not in that total: {stats.instruction_tokens:,} input"
+    if stats.cached_tokens:
+        note += f" ({stats.cached_tokens:,} input read from the server's cache)"
     return note
 
 

@@ -10,7 +10,7 @@ import httpx
 from pydantic import BaseModel
 
 from .config import Settings, config_file
-from .context import RunContext
+from .context import RunContext, wikimedia_user_agent
 from .endpoint import NoModelServer, resolve_endpoint
 from .fetch import browser_available, fetch_document
 from .llm import OpenAICompatibleLLM
@@ -59,7 +59,8 @@ async def run_checks(settings: Settings) -> list[Check]:
         # 2. Structured output
         if endpoint:
             ctx = RunContext(settings=settings, question="doctor")
-            llm = OpenAICompatibleLLM(settings, base_url=endpoint.base_url, model=endpoint.model, api_key=endpoint.api_key)
+            llm = OpenAICompatibleLLM(settings, base_url=endpoint.base_url, model=endpoint.model, api_key=endpoint.api_key,
+                                      server_name=endpoint.source)
             try:
                 reply = await llm.structured(
                     ctx, system="Reply as instructed.", user='Set ok to true and word to "ready".', schema=_Ping, max_tokens=50
@@ -86,14 +87,22 @@ async def run_checks(settings: Settings) -> list[Check]:
                 fix = "Free search may be rate-limited; wait a few minutes, or add a Brave Search key via `retriever setup`." if name == "ddgs" else "Check the key / URL in `retriever setup`."
                 checks.append(Check(f"Search: {name}", "fail", f"{type(exc).__name__}: {str(exc)[:160]}", fix))
 
-        # 4. Reading a page
+        # 4. Who Wikimedia is told is asking (its User-Agent policy and rate-limit tiers)
+        if settings.wikimedia_contact.strip():
+            checks.append(Check("Wikimedia contact", "ok", wikimedia_user_agent(settings)))
+        else:
+            checks.append(Check(
+                "Wikimedia contact", "warn", "not set: Wikipedia and Wikidata may rate-limit you (HTTP 429)",
+                "Add an email or web address of yours: `retriever setup`, or RETRIEVER_WIKIMEDIA_CONTACT"))
+
+        # 5. Reading a page
         doc = await fetch_document(ctx, TEST_PAGE, "Photosynthesis")
         if doc:
             checks.append(Check("Reading pages", "ok", f"{len(doc.text):,} characters from {TEST_PAGE}"))
         else:
             checks.append(Check("Reading pages", "fail", f"could not read {TEST_PAGE}", "Check your internet connection or proxy."))
 
-    # 5. Your folders
+    # 6. Your folders
     if settings.folders:
         from .local import LocalIndex, index_path, normalize_folder
 
@@ -106,7 +115,7 @@ async def run_checks(settings: Settings) -> list[Check]:
     else:
         checks.append(Check("Your folders", "info", "none", "Optional: `retriever add <folder>` to search your files first"))
 
-    # 6. Optional upgrades
+    # 7. Optional upgrades
     checks.append(Check("Support check (MiniCheck)", "info", "installed" if _installed("minicheck") else "not installed",
                         "" if _installed("minicheck") else "Optional: install with the `verify` extra"))
     checks.append(await _reranker_check(settings))
