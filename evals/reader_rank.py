@@ -2,7 +2,7 @@
 fixtures; no language model runs (ROADMAP, Phase 6).
 
     uv run python evals/reader_rank.py evals/fixtures/simpleqa-cloud
-    # the old "quick" amount of reading, as the ROADMAP's quick-depth numbers were measured:
+    # the old "quick" amount of reading, as the quick-depth numbers in docs/history.md were measured:
     RETRIEVER_PAGES_PER_SUBQUESTION=3 RETRIEVER_PAGE_CANDIDATES=10 RETRIEVER_PASSAGES_PER_SUBQUESTION=6 uv run python evals/reader_rank.py evals/fixtures/simpleqa-cloud
 
 BM25, meaning and the cross-encoder score how like the question a passage is. A SQuAD 2.0 reader
@@ -15,7 +15,7 @@ Per question it prints the best rank of a passage stating the answer by: the rea
 (fused BM25 and meaning) order, and the cross-encoder over all passages (rank 1 is best; "-": no
 passage states it, or not in that list); whether the baseline sends one to the extractor and
 whether the reader's top 8 holds one; the passages read and the reader's seconds. Then the accept
-rule written in ROADMAP Phase 6 before the numbers: (a) every question whose answer the baseline
+rule written in docs/history.md (working notes, Phase 6) before the numbers: (a) every question whose answer the baseline
 sends has it in the reader's top 8 or the baseline's 8; (b) 1715's caption is in the reader's top
 8; (c) the reader's seconds a question, flagged above 2 s.
 """
@@ -88,7 +88,7 @@ def verdict(rows: list[dict]) -> dict:
     caption = next((r for r in rows if r["id"] == CAPTION_QUESTION), None)
     seconds = sum(r["reader_seconds"] for r in rows) / max(1, len(rows))
     return {
-        "a": all(r["baseline_sends"] or r["reader_top"] for r in sends),  # true by construction: see ROADMAP
+        "a": all(r["baseline_sends"] or r["reader_top"] for r in sends),  # true by construction: see docs/history.md
         "reader_top_alone": f"{sum(r['reader_top'] for r in sends)} of {len(sends)}",
         "b": bool(caption and caption["reader"] is not None and caption["reader"] <= TOP),
         "seconds_per_question": seconds, "slow": seconds > SLOW_SECONDS,

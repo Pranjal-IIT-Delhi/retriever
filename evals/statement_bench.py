@@ -1,4 +1,6 @@
-"""Can code check a statement against the whole passage it cites? (ROADMAP Phase 6, TO DO step 3.)
+"""Can code check a statement against the whole passage it cites?
+
+The statement-to-passage benchmark of 2026-12-15 (docs/history.md, working notes, Phase 6).
 
 In the new design the round's one model call cites passage ids, not quotes, so the answer check
 must judge each statement against a whole passage. This scores HHEM-2.1-Open on (statement, cited
@@ -14,7 +16,7 @@ the next ones by hybrid rank that were not sent. Each comes with the premise cod
 The cases (evals/statement_cases.jsonl, one per line: id, kind, statement, the cited passage's url
 and start) were written by hand from that file before any score: S1 supported in close wording, S2
 a supported paraphrase, U1 a near-miss value on the right subject, U2 S1 citing a passage that does
-not support it. The case rules and the accept rule are in ROADMAP.md, Phase 6.
+not support it. The case rules and the accept rule are in docs/history.md, working notes, Phase 6; the result in ROADMAP.md, Phase 7.
 """
 
 from __future__ import annotations

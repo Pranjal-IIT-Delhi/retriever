@@ -1,4 +1,4 @@
-"""Rounds mode: discovery is code, and the model is called once a round (ROADMAP, Phase 6, TO DO step 4).
+"""Rounds mode: discovery is code, and the model is called once a round (ROADMAP, Design and Phase 7).
 
     round 1: code searches the question as written and its keyword query (search.code_queries),
              picks pages, reads them and selects passages

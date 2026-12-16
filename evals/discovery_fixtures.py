@@ -1,5 +1,5 @@
 """Discovery fixtures: search results and page texts saved once, then passage recall measured
-offline in seconds (ROADMAP, Phase 6, step 2).
+offline in seconds (docs/history.md, working notes, Phase 6, step 2).
 
 Save the fixtures (network only, no model; run once per question set):
 

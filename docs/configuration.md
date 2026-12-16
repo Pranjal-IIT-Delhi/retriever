@@ -33,15 +33,17 @@ Every setting is named `RETRIEVER_` plus the name below, in capitals: `max_llm_c
 
 `max_rounds` applies to rounds mode only (below): the number of model calls, each a round; plan mode uses `max_subquestions` and `max_review_rounds` instead.
 
-`max_run_tokens` counts prompt and reply tokens as the model server reports them; research stops at 75% of it so the answer can still be written and checked (0: no limit). Budgets are limits, not decisions: the model still decides how many sub-questions a question needs, and a one-item plan stays fast at any budget.
+`max_run_tokens` counts input and output tokens as the model server reports them (hidden reasoning is part of the output); research stops at 75% of it so the answer can still be written and checked (0: no limit). Budgets are limits, not decisions: the model still decides how many sub-questions (plan mode) or follow-up questions (rounds mode) a question needs, and a one-item plan or a one-round answer stays fast at any budget. "What each step costs" (under Language model) shows where the tokens go.
 
 The budget does not change discovery (search, pages, passages), which is code and reads the same amount for every question. `RETRIEVER_DEPTH` and `--depth` (`quick`, `standard`, `thorough`), which used to set both, are gone; an old `RETRIEVER_DEPTH` line in a config file is ignored (`retriever setup` removes it).
 
 ## Discovery
 
+A sub-question here is, in plan mode, each item of the plan; in rounds mode, the question in round 1 and each follow-up question in later rounds.
+
 | Setting | Default | What it does |
 |---|---|---|
-| `pages_per_subquestion` | 5 | Pages read for each sub-question. The old quick depth read 3: on the saved SimpleQA fixtures it brought one answer fewer to the extractor than 5 (18 of 20 against 19; ROADMAP, Phase 6) |
+| `pages_per_subquestion` | 5 | Pages read for each sub-question. The old quick depth read 3: on the saved SimpleQA fixtures it brought one answer fewer to the extractor than 5 (18 of 20 against 19; docs/history.md, working notes, Phase 6) |
 | `passages_per_subquestion` | 8 | Passages sent to the extractor for each sub-question (quick read 6) |
 
 ## Language model

@@ -1,5 +1,5 @@
 """Compare small ONNX cross-encoders for choosing pages and passages, offline on saved discovery
-fixtures (ROADMAP, Phase 6, step 3). No language model runs; the models download once.
+fixtures (docs/history.md, working notes, Phase 6, step 3). No language model runs; the models download once.
 
     uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed evals/fixtures/web30
     uv run python evals/rerank_bench.py evals/fixtures/simpleqa-timed --models jina-turbo-int8 minilm-l6-int8
@@ -39,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from discovery_fixtures import load_fixtures, measure
 
-# name: (repository, ONNX file). Sizes, licences and published scores: ROADMAP.md, Phase 6, step 3.
+# name: (repository, ONNX file). Sizes, licences and published scores: docs/history.md, working notes, Phase 6, step 3.
 MODELS = {
     "minilm-l6": ("cross-encoder/ms-marco-MiniLM-L6-v2", "onnx/model.onnx"),  # 91 MB
     "minilm-l6-int8": ("cross-encoder/ms-marco-MiniLM-L6-v2", "onnx/model_quint8_avx2.onnx"),  # 23 MB
@@ -124,7 +124,7 @@ async def bench(fixtures: list[dict], base, rows: list[tuple[str, dict]]) -> lis
         seconds = time.monotonic() - started
         choices = sum(c["questions"] for c in counts.values())
         # words a choice over the first three query sets, as measured before question+keywords was added,
-        # so the numbers in the ROADMAP stay comparable; the new set's own words beside them
+        # so the numbers in docs/history.md stay comparable; the new set's own words beside them
         old = [w for w in counts if w in WORDS_SETS]
         out.append({"label": label, "counts": counts, "lost": lost.get("both", []),
                     "lost_keywords": lost.get("question+keywords", []), "size_mb": size,

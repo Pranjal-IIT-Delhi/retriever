@@ -293,7 +293,7 @@ def test_answers_that_need_a_person_are_written_to_a_review_file(tmp_path, setti
 
 
 def test_baseline_grades_under_the_short_answer_grader():
-    """The 2026-12-13 baseline graded again (ROADMAP, Phase 6): SimpleQA 10 correct, 4 incorrect
+    """The 2026-12-13 baseline graded again (ROADMAP, Phase 1): SimpleQA 10 correct, 4 incorrect
     (all for a person to review) and 3 not attempted; the 28 web30 questions with an expected value
     26 correct and 2 for review (fact-challenger's short answer gives a depth, not the place;
     exp-sky's says "scatters")."""

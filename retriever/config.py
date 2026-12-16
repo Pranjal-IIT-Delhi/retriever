@@ -28,7 +28,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # holds the export script. Pinned: a change to the repository needs a release of retriever.
 # jina-reranker-v1-turbo-en (Apache-2.0), int8: 38 MB. On the saved SimpleQA fixtures it brought 19 of 20
 # answers to the extractor at standard depth and 18 at quick (17 and 16 without it); MS MARCO MiniLM-L6
-# gained none and lost two others (2026-12-15: ROADMAP.md, Phase 6, step 3)
+# gained none and lost two others (2026-12-15: docs/history.md, working notes, Phase 6, step 3)
 RERANK_ONNX_MODEL = "jinaai/jina-reranker-v1-turbo-en"
 RERANK_ONNX_FILE = "onnx/model_int8.onnx"
 HHEM_MODEL = "pranjal278/hhem-2.1-open-onnx@04e4b5f7de1d6275c0535a5852eacc671eb2b8d4"
@@ -97,8 +97,9 @@ Budget = Literal["small", "standard", "large"]
 
 # Each budget is a set of limits on the model: calls, tokens, sub-questions, rounds. Settings given
 # explicitly always win over the preset. Discovery is not in it: it reads the same pages and
-# passages at any budget (pages_per_subquestion 5, page_candidates 15, passages_per_subquestion 8;
-# ROADMAP Phase 6: on the saved fixtures the smaller "quick" values lost answers and saved little).
+# passages at any budget (pages_per_subquestion 5, page_candidates 15, passages_per_subquestion 8).
+# On the saved fixtures the smaller "quick" values lost answers and saved little (docs/history.md,
+# working notes, Phase 6).
 BUDGET_PRESETS: dict[str, dict[str, int]] = {
     "small": {"max_llm_calls": 20, "max_run_tokens": 40_000, "max_subquestions": 2, "max_review_rounds": 0,
               "max_rounds": 1},
