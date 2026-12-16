@@ -350,3 +350,77 @@ async def test_each_question_prints_its_search_calls_by_provider(tmp_path, monke
     fake_dump, fake_sleep = _fake_run(log)
     await dump.dump_all([{"id": "q0", "question": "?"}], tmp_path, "m", None, dump=fake_dump, sleep=fake_sleep)
     assert "q0: 100 tokens, 2 search calls (exa 2)," in capsys.readouterr().out
+
+
+class _Grid:
+    def __init__(self, log):
+        self.log = log
+
+    def __call__(self, item):
+        self.log.append(("grid", item["id"]))
+        return self
+
+    def on_event(self, kind, message):
+        self.log.append(("event", kind))
+
+    def stop(self):
+        self.log.append(("grid stopped",))
+
+
+@pytest.mark.asyncio
+async def test_one_at_a_time_each_question_gets_a_live_grid_that_sees_its_events(tmp_path, monkeypatch):
+    dump = load()
+    monkeypatch.setattr(dump, "write_record", lambda r, out: None)
+    log: list = []
+
+    async def fake_dump(item, settings, model, counter, show=None):
+        show("pages", "{}")
+        return _record(item["id"], 100)
+
+    async def fake_sleep(seconds):
+        log.append(("pause",))
+
+    items = [{"id": f"q{i}", "question": "?"} for i in range(2)]
+    await dump.dump_all(items, tmp_path, "m", None, pause=5, dump=fake_dump, sleep=fake_sleep, live=True,
+                        grid=_Grid(log))
+    assert log == [("grid", "q0"), ("event", "pages"), ("grid stopped",), ("pause",),
+                   ("grid", "q1"), ("event", "pages"), ("grid stopped",)]
+
+
+@pytest.mark.asyncio
+async def test_no_live_grid_when_questions_run_side_by_side(tmp_path, monkeypatch):
+    dump = load()
+    monkeypatch.setattr(dump, "write_record", lambda r, out: None)
+    log: list = []
+    fake_dump, fake_sleep = _fake_run(log)
+    await dump.dump_all([{"id": "q0", "question": "?"}], tmp_path, "m", None, concurrency=2, dump=fake_dump,
+                        sleep=fake_sleep, live=True, grid=_Grid(log))
+    assert not any(e[0] == "grid" for e in log)
+
+
+def test_only_the_grid_steps_and_warnings_are_shown_live_and_every_event_is_kept():
+    dump = load()
+    events, shown = [], []
+    for kind in ("pages", "checklist", "warning", "error", "stage"):
+        dump._event(events, lambda k, m: shown.append(k), kind, "x")
+    assert [k for k, _ in events] == ["pages", "checklist", "warning", "error", "stage"]
+    assert shown == ["pages", "checklist", "warning"]
+
+
+@pytest.mark.asyncio
+async def test_the_live_grid_draws_the_cards_and_keeps_them_when_the_question_ends(rounds, no_endpoint):
+    import io
+
+    from rich.console import Console
+
+    dump = load()
+    out = io.StringIO()
+    view = dump.LiveGrid({"id": "q1", "question": QUESTION},
+                         Console(file=out, force_terminal=True, legacy_windows=False, width=160))
+    await dump.dump_question({"id": "q1", "question": QUESTION}, rounds, "m", dump.TokenCounter("m", load=False),
+                             tools=FakeTools(RESULTS, PAGES), show=view.on_event)
+    final = view.progress.live.renderable
+    view.stop()
+    drawn = io.StringIO()
+    Console(file=drawn, width=160, legacy_windows=False).print(final)
+    assert "q1" in out.getvalue() and "a.org" in drawn.getvalue() and "R1 pages:" in drawn.getvalue()

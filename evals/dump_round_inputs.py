@@ -236,8 +236,39 @@ def _verdict(state: str) -> str:
             "fallback": "not finished", "used": "read"}.get(state, state)
 
 
-async def dump_question(item: dict, settings, model: str, counter: TokenCounter, tools=None, knowledge=None) -> dict:
-    """Run round 1 for one question up to the model call; returns the record written to disk."""
+LIVE_KINDS = ("pages", "checklist", "warning")  # shown live: the page grid, the steps, and warnings
+
+
+def _event(events: list, show, kind: str, message: str) -> None:
+    events.append((kind, message))
+    if show is not None and kind in LIVE_KINDS:
+        show(kind, message)
+
+
+class LiveGrid:
+    """The terminal's live view of one question, as `retriever` itself draws it: its steps and its
+    page cards (5 to a row), redrawn as pages are tried, and left on screen when the question ends."""
+
+    def __init__(self, item: dict, console=None) -> None:
+        from rich.console import Console
+
+        from retriever.cli import Progress
+
+        self.console = console or Console()
+        self.console.print(f"\n[bold]{item['id']}[/bold] {item['question']}", highlight=False)
+        self.progress = Progress(self.console)
+
+    def on_event(self, kind: str, message: str) -> None:
+        self.progress.on_event(kind, message)
+
+    def stop(self) -> None:
+        self.progress.stop()
+
+
+async def dump_question(item: dict, settings, model: str, counter: TokenCounter, tools=None, knowledge=None,
+                        show=None) -> dict:
+    """Run round 1 for one question up to the model call; returns the record written to disk.
+    `show`, if given, also gets every event as it happens (the live page grid)."""
     from retriever.executor import WebTools
     from retriever.pipeline import ResearchPipeline
 
@@ -250,7 +281,7 @@ async def dump_question(item: dict, settings, model: str, counter: TokenCounter,
     started = time.monotonic()
     try:
         report = await ResearchPipeline(settings, llm=llm, tools=recording, knowledge=knowledge,
-                                        on_event=lambda k, m: events.append((k, m))).run(item["question"])
+                                        on_event=lambda k, m: _event(events, show, k, m)).run(item["question"])
     finally:
         _captured.reset(token)
         await llm.client.close()
@@ -457,14 +488,24 @@ def round_settings(**overrides):
 
 
 async def dump_all(items: list[dict], out: Path, model: str, counter: TokenCounter, *, concurrency: int = 2,
-                   pause: float = 0.0, dump=None, sleep=asyncio.sleep) -> None:
+                   pause: float = 0.0, dump=None, sleep=asyncio.sleep, live: bool = False, grid=None) -> None:
     """Dump each question into `out`. With a pause, questions run one at a time and the script waits
     `pause` seconds after each one before the next starts, so search providers with a rate limit
-    (Wikipedia) are not sent the next question's calls back to back."""
+    (Wikipedia) are not sent the next question's calls back to back. With `live`, and questions
+    running one at a time, each question's page grid is drawn as it runs and stays on screen."""
     dump = dump or dump_question
+    one_at_a_time = pause > 0 or concurrency <= 1
+    grid = grid or LiveGrid
 
     async def one(item: dict) -> None:
-        record = await dump(item, round_settings(), model, counter)
+        if live and one_at_a_time:
+            view = grid(item)
+            try:
+                record = await dump(item, round_settings(), model, counter, show=view.on_event)
+            finally:
+                view.stop()
+        else:
+            record = await dump(item, round_settings(), model, counter)
         write_record(record, out)
         by_provider = ", ".join(f"{k} {v}" for k, v in sorted(record.get("search_calls_by_provider", {}).items()))
         print(f"{record['id']}: {record['input_tokens']} tokens, {len(record['search_calls'])} search calls "
@@ -500,6 +541,8 @@ async def main(argv: list[str] | None = None) -> int:
                     help="seconds to wait between questions; with a pause, questions run one at a time")
     ap.add_argument("--wikimedia-gap", type=float, default=WIKIMEDIA_GAP,
                     help="seconds between Wikimedia API requests (Wikipedia search, Wikidata); 0: no pause")
+    ap.add_argument("--no-grid", action="store_true",
+                    help="do not draw the live page grid (it is drawn in a terminal when questions run one at a time)")
     ap.add_argument("--model", default="", help="the model whose tokenizer counts (default: RETRIEVER_LLM_MODEL)")
     ap.add_argument("--summary-only", action="store_true")
     args = ap.parse_args(argv)
@@ -515,7 +558,8 @@ async def main(argv: list[str] | None = None) -> int:
         if args.skip_existing:
             items = [q for q in items if not (args.out / f"{q['id']}.json").exists()]
         install_wikimedia_pacing(WikimediaPacer(max(0.0, args.wikimedia_gap)))
-        await dump_all(items, args.out, model, counter, concurrency=args.concurrency, pause=args.pause)
+        await dump_all(items, args.out, model, counter, concurrency=args.concurrency, pause=args.pause,
+                       live=sys.stdout.isatty() and not args.no_grid)
     print(write_summary(args.out))
     return 0
 

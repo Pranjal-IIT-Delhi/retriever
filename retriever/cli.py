@@ -127,11 +127,12 @@ class Progress:
         self._draw()
 
     def _draw(self) -> None:
-        """The checklist, then the cards of sub-questions still reading; finished ones as one line."""
+        """The checklist, then each sub-question's page cards. A finished grid keeps its cards, under a
+        line that sums them up, so what happened to every page stays on screen after the search."""
         parts = [self.table] if self.table is not None else []
         for grid in self.grids.values():
             if all(c["state"] in FINAL_STATES for c in grid["cards"]):
-                parts.append(Text(f"  {grid['grid']} pages: {grid_summary(grid['cards'])}", style="dim"))
+                parts += [Text(f"{grid['grid']} pages: {grid_summary(grid['cards'])}", style="bold"), page_grid(grid)]
             else:
                 parts += [Text(f"{grid['grid']}: reading pages", style="bold"), page_grid(grid)]
         if not parts:
