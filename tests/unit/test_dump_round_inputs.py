@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from retriever.context import wikimedia_user_agent
 from retriever.pipeline import ResearchPipeline
 from tests.conftest import FakeTools
 from tests.unit.test_rounds import PAGES, hits
@@ -267,7 +268,7 @@ async def test_a_429_is_waited_out_as_retry_after_asks_then_sent_again(settings,
         await ctx.http.aclose()
     assert [h.title for h in hits] == ["Taipei 101"]
     assert [round(when - sent[0][0], 3) for when, _ in sent] == [0.0, 43.0]  # Retry-After, not the 6 s gap
-    assert sent[0][1].startswith("retriever/")  # retriever's Wikimedia User-Agent
+    assert sent[0][1] == wikimedia_user_agent(settings)  # retriever's own Wikimedia User-Agent
     assert holder["wikimedia_429"] == 1 and holder["wikimedia_wait_seconds"] == 43.0
 
 
