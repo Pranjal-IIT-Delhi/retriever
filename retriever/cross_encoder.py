@@ -28,7 +28,13 @@ from .hhem import _resolve
 logger = logging.getLogger("retriever.cross_encoder")
 
 MAX_TOKENS = 512  # pairs longer than this lose words from the longer side (passages are ~120 words)
-BATCH = 16
+# One pair a run. The int8 export quantizes its activations dynamically: each DynamicQuantizeLinear
+# sets its scale from the whole input tensor, so in a batch a pair's score depends on the other pairs
+# and their padding (up to 0.18 apart against batches of 16 on the fixtures, and the top 8 passages
+# changed on 6 of 8 questions). Alone, a score depends only on its own pair. On 2 cores, all
+# candidates of a choice take 1.26 s like this, 0.83 s in batches of 4 (12 fixture questions); the
+# unquantized export, which batches without the effect, takes 1.65 s even in batches of 4.
+BATCH = 1
 
 
 class CrossEncoder:
@@ -46,10 +52,12 @@ class CrossEncoder:
     def score(self, pairs: list[tuple[str, str]]) -> list[float]:
         """A relevance score for each (query, text) pair; higher is more relevant.
 
-        Pairs are scored in batches of similar length, so a short pair is not padded to the length of
-        a long one: the scores are the same as in any other order (padding is masked), at about two
-        thirds of the time for passages of mixed length. One batch runs at a time, because
-        sub-questions that score at once would only share the same CPU cores."""
+        Pairs are scored one at a time by default (BATCH: a dynamically quantized model's score
+        would otherwise depend on the other pairs in its batch). With a larger `batch`, pairs of
+        similar length go together, so a short pair is not padded to the length of a long one; for a
+        model without dynamic quantization padding is masked and the scores are the same in any
+        order. One batch runs at a time, because sub-questions that score at once would only share
+        the same CPU cores."""
         if not pairs:
             return []
         encodings = self.tokenizer.encode_batch(pairs)

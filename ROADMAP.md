@@ -206,6 +206,34 @@ Built, each with tests:
   at 1,104 words instead of 803. Fixtures (Jina's results kept): SimpleQA 20 of 20 both ways,
   1,143 to 1,158 words a question (+1.3%); web30 28 of 28, 1,116 to 1,110. Lesson: a page a
   container is refused can read differently where it is not; fixtures from the cloud cannot show it.
+- **Every candidate heard, and a score that depends only on its passage (2026-12-16).** The
+  captions fix cost cmp-lfp-nmc its numbers on the PC run. Search no longer returned bslbatt.com,
+  which held them, but two pages read had them too: battery.mba (both chemistries' cycle counts
+  and Wh/kg) and anernstore (a comparison table with both). Replayed on the three of the PC's six
+  pages this container can read, two causes, both ours:
+  - **The cut of 20.** The fused order puts every passage both rankers list first, so the
+    cross-encoder heard only what BM25 and meaning agreed on (the discovery-gaps note, Q1.1).
+    battery.mba's cycle counts were 24th of 35; its Wh/kg passage, in BM25's list only, went from
+    19th to 27th when the captions added 4 passages to another page. Now the cross-encoder scores
+    every candidate (`rerank_candidates` 0, up to 60), and each page read also sends its best
+    passage by each ranker (`rerank_every_page`).
+  - **Scores that depended on the batch.** The int8 cross-encoder quantizes its activations
+    dynamically, per input tensor, so a pair's score moved with the other pairs in its batch and
+    their padding: up to 0.18 against batches of 16 on the fixtures, and the top 8 changed on 6 of
+    8 questions. Any change to one page re-formed the batches and moved the scores of passages
+    that did not change. Now pairs are scored one at a time. The unquantized export batches
+    without the effect but is slower: 1.65 s a choice in batches of 4, against 1.26 s for int8
+    one at a time (2 cores, 12 fixture questions).
+  - Result on the replay: the prompt holds both chemistries' cycle life and Wh/kg (anernstore's
+    table, P4; battery.mba's cycle counts, P5). Before: cycle counts for neither, and Wh/kg only
+    for lithium-ion as a whole (90–260) and lead-acid. On the PC's own pages this is not yet measured.
+  - Fixtures (question and keyword query): SimpleQA 20 of 20 and web30 28 of 28 before and after;
+    words a question 1,154.7 to 1,166.8 (+1.0%) and 1,116.0 to 1,103.2 (-1.1%). Passage choice
+    on 4 cores: 0.63 to 0.80 s and 0.45 to 0.68 s. On 2 cores, the cross-encoder alone (20 fixture
+    questions): 0.53 s a choice (best 20, batches of 16) to 1.08 s (all, one at a time). The page reranker is faster one at a time:
+    0.42 to 0.29 s a search.
+  - Not built: a seat kept for a table or caption. On the replay the table won a seat on its own
+    score once it was heard; caption units were never chosen on the fixtures.
 - **Removed after measuring:**
   - caption units (no N recovered an answer);
   - the page title in ranking;

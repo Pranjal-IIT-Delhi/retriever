@@ -434,17 +434,41 @@ def meaning_rank(query: str, passages: list[Passage], k: int, embedder) -> list[
 def hybrid_rank(query: str, passages: list[Passage], settings: Settings) -> list[Passage]:
     """BM25 candidates, fused with candidates by meaning when the embedding model is available.
 
-    BM25 alone misses a passage that answers in other words ("span" for "wingspan")."""
+    BM25 alone misses a passage that answers in other words ("span" for "wingspan").
+
+    With `rerank_every_page`, each page also sends its best passage by each ranker, after the
+    fused candidates, so no page read goes unheard by the cross-encoder because other pages filled
+    both top lists."""
     k = settings.bm25_candidates
-    by_words = bm25_rank(query, passages, k)
+    every_page = settings.rerank_every_page
+    words_all = bm25_rank(query, passages, len(passages) if every_page else k)
+    by_words = words_all[:k]
     embedder = load_embedder(settings.embedding_model)
     if embedder is None or len(passages) <= 1:
-        return by_words
-    by_meaning = meaning_rank(query, passages, k, embedder)
-    copies = {passage_key(p): p for p in by_words}  # carry the BM25 score where there is one
+        return _each_page_best(by_words, [words_all]) if every_page else by_words
+    meaning_all = meaning_rank(query, passages, len(passages) if every_page else k, embedder)
+    by_meaning = meaning_all[:k]
+    copies = {passage_key(p): p for p in words_all}  # carry the BM25 score where there is one
     keys = fuse([passage_key(p) for p in by_words], [passage_key(p) for p in by_meaning])  # up to 2k
     originals = {passage_key(p): p for p in passages}
-    return [copies.get(key) or originals[key] for key in keys]
+    fused = [copies.get(key) or originals[key] for key in keys]
+    return _each_page_best(fused, [words_all, meaning_all]) if every_page else fused
+
+
+def _each_page_best(candidates: list[Passage], rankings: list[list[Passage]]) -> list[Passage]:
+    """The candidates, then each page's best passage in each ranking that is not among them."""
+    out = list(candidates)
+    heard = {passage_key(p) for p in out}
+    for ranking in rankings:
+        pages: set[str] = set()
+        for p in ranking:
+            if p.url in pages:
+                continue
+            pages.add(p.url)
+            if passage_key(p) not in heard:
+                heard.add(passage_key(p))
+                out.append(p)
+    return out
 
 
 @lru_cache(maxsize=1)

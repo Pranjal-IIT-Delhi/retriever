@@ -358,3 +358,26 @@ async def test_select_passages_keeps_the_per_page_cap_when_few_pages_were_read(s
     assert all(len(split_passages(d, 12)) == 8 for d in docs)
     chosen = await select_passages("how many kites were counted at the festival", docs, settings)
     assert len(chosen) == 6 and [p.url for p in chosen].count("https://a.org") == 3
+
+
+def _three_pages():
+    """Page a and b hold the query's words; page c only mentions one of them, once."""
+    text = {"a": ["cycle life energy density lfp nmc", "cycle life lfp nmc chemistry"],
+            "b": ["energy density lfp nmc cells", "cycle life energy density compared"],
+            "c": ["a table of chemistries: lfp 4000 cycles", "unrelated words here entirely"]}
+    return [Passage(url=f"https://{site}.org", text=t, start=i * 100) for site, ts in text.items()
+            for i, t in enumerate(ts)]
+
+
+def test_every_page_read_sends_its_best_passage_to_the_cross_encoder(settings):
+    from retriever.evidence import hybrid_rank
+
+    s = settings.model_copy(update={"bm25_candidates": 3, "embedding_model": ""})
+    passages = _three_pages()
+    heard = hybrid_rank("cycle life energy density lfp nmc", passages, s)
+    assert {p.url for p in heard[:3]} <= {"https://a.org", "https://b.org"}  # the BM25 top 3
+    assert "https://c.org" in {p.url for p in heard}
+    assert heard[-1].text == "a table of chemistries: lfp 4000 cycles"  # c's best, after the candidates
+    assert len({(p.url, p.start) for p in heard}) == len(heard)  # each passage once
+    off = hybrid_rank("cycle life energy density lfp nmc", passages, s.model_copy(update={"rerank_every_page": False}))
+    assert "https://c.org" not in {p.url for p in off} and len(off) == 3
