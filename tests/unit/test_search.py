@@ -185,7 +185,7 @@ async def test_wikipedia_search_is_asked_under_retrievers_own_name(settings):
     async with httpx.AsyncClient(headers={"User-Agent": settings.user_agent}) as http:
         await web_search(RunContext(settings=settings, question="q", http=http), "bridge")
     agent = route.calls[0].request.headers["User-Agent"]
-    assert agent.startswith("retriever/") and "Mozilla" not in agent and "github.com" in agent
+    assert agent.startswith("retriever-bot/") and "Mozilla" not in agent and "github.com" in agent
 
 
 @pytest.mark.asyncio

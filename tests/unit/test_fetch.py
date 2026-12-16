@@ -100,9 +100,34 @@ async def test_wikipedia_pages_are_asked_for_under_retrievers_own_name(settings)
         assert await fetch_document(ctx, "https://en.wikipedia.org/wiki/Bridge") is not None
         assert await fetch_document(ctx, "https://site.org/article") is not None
     agent = wiki.calls[0].request.headers["User-Agent"]
-    assert agent.startswith("retriever/") and "Mozilla" not in agent
-    assert "github.com/Pranjal-IIT-Delhi/retriever" in agent and "me@example.org" in agent
+    from retriever import __version__
+
+    # the policy's format: name/version with "bot", the operator's contact first, the project, library/version
+    assert agent == (f"retriever-bot/{__version__} (me@example.org; https://github.com/Pranjal-IIT-Delhi/retriever) "
+                     f"httpx/{httpx.__version__}")
     assert other.calls[0].request.headers["User-Agent"] == settings.user_agent
+
+
+def test_without_a_contact_the_wikimedia_user_agent_still_names_the_program_and_its_page(settings):
+    from retriever.context import wikimedia_user_agent
+
+    settings.wikimedia_contact = "  "
+    agent = wikimedia_user_agent(settings)
+    assert agent.startswith("retriever-bot/") and "(https://github.com/Pranjal-IIT-Delhi/retriever) httpx/" in agent
+
+
+def test_the_browser_is_never_used_for_wikimedia_pages(settings, monkeypatch):
+    """Wikipedia needs no JavaScript, and Chromium would ask under a browser's name, which Wikimedia's
+    User-Agent policy treats as malicious bot traffic."""
+    from retriever import fetch
+
+    settings.browser_fallback = "auto"
+    monkeypatch.setattr(fetch, "browser_available", lambda: True)
+    ctx = RunContext(settings=settings, question="q")
+    assert fetch._applies(ctx, "browser", "https://site.org/page")
+    for url in ("https://en.wikipedia.org/wiki/Bridge", "https://en.m.wikipedia.org/wiki/Bridge",
+                "https://www.wikidata.org/wiki/Q42"):
+        assert not fetch._applies(ctx, "browser", url)
 
 
 @pytest.mark.asyncio

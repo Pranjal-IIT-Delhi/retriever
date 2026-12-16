@@ -27,6 +27,7 @@ async def test_doctor_reports_each_part_with_fixes(settings, monkeypatch, tmp_pa
     assert checks["Search: ddgs"].status == "warn"
     assert checks["Reading pages"].status == "fail"
     assert checks["Config file"].detail.startswith("none yet")
+    assert checks["Wikimedia contact"].status == "warn" and "RETRIEVER_WIKIMEDIA_CONTACT" in checks["Wikimedia contact"].fix
     assert doctor.print_checks(list(checks.values())) is False
 
 
@@ -50,3 +51,26 @@ def test_the_default_reranker_is_the_small_onnx_model_for_pages_and_passages():
     s = Settings(_env_file=None)
     assert (s.rerank, s.page_rerank, s.page_rerank_candidates) == ("onnx", "onnx", 20)
     assert (s.rerank_onnx_model, s.rerank_onnx_file) == ("jinaai/jina-reranker-v1-turbo-en", "onnx/model_int8.onnx")
+
+
+@pytest.mark.asyncio
+async def test_doctor_shows_the_user_agent_wikimedia_is_sent_once_a_contact_is_set(settings, monkeypatch, tmp_path):
+    monkeypatch.setenv("RETRIEVER_CONFIG_DIR", str(tmp_path))
+
+    async def no_model(settings, http):
+        raise NoModelServer("No language model found.")
+
+    async def no_hits(ctx, query, limit):
+        return []
+
+    async def no_page(ctx, url, title):
+        return None
+
+    monkeypatch.setattr(doctor, "resolve_endpoint", no_model)
+    for name in doctor.PROVIDERS:
+        monkeypatch.setitem(doctor.PROVIDERS, name, no_hits)
+    monkeypatch.setattr(doctor, "fetch_document", no_page)
+    settings.wikimedia_contact = "me@example.org"
+    checks = {c.name: c for c in await doctor.run_checks(settings)}
+    assert checks["Wikimedia contact"].status == "ok"
+    assert checks["Wikimedia contact"].detail.startswith("retriever-bot/") and "(me@example.org; " in checks["Wikimedia contact"].detail

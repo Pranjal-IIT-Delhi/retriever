@@ -377,7 +377,10 @@ def _applies(ctx: RunContext, name: str, url: str) -> bool:
     if name == "doi":
         return bool(doi_of(url))
     if name == "browser":
-        return s.browser_fallback == "auto" and browser_available() and ctx.extras.get("browser", False) is not None
+        # never for Wikimedia: its pages need no JavaScript, and Chromium would ask under a browser's
+        # name, which its User-Agent policy treats as malicious bot traffic
+        return (s.browser_fallback == "auto" and browser_available() and ctx.extras.get("browser", False) is not None
+                and not is_wikimedia(url))
     if name == "reader":
         return s.reader_fallback == "jina"
     return name == "archive" and url.startswith(("http://", "https://")) and "web.archive.org" not in url
@@ -396,7 +399,7 @@ async def _fallback(ctx: RunContext, name: str, url: str, title_hint: str) -> Fe
     if name == "doi":
         return await _doi_fetch(ctx, url, title_hint)
     if name == "browser":
-        if s.browser_fallback != "auto" or not browser_available():
+        if s.browser_fallback != "auto" or not browser_available() or is_wikimedia(url):
             return None
         doc = await _browser_fetch(ctx, url, title_hint)
     elif name == "reader":
