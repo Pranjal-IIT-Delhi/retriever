@@ -221,6 +221,31 @@ on the fixtures or a written reason why it stays. The causes are named. The disc
 reach the extractor on the fixtures. The writer's loss (411) can only be judged with the model
 (Phase 8).
 
+**Held-out review of round 1 inputs (2026-12-16).** Does discovery (search, pages, passages)
+hand the model what it needs? `evals/dump_round_inputs.py` runs round 1 of rounds mode (standard
+budget) up to the model call, with no model call, on 141 new questions
+(`evals/heldout_questions.jsonl`; their answers and sources stay out of the repo until the
+review) and on the old 48 (20 SimpleQA, 28 web30), live on the same day. Dumps go to
+`evals/round_inputs/{old,heldout}/`. The rubric, written before any output was read:
+
+Per question:
+- A = is the answer in the prompt, clear enough to answer from it alone (yes/partly/no);
+- B = if not, where it was lost (search / page not read: blocked or not picked / cleaning /
+  passage selection);
+- C = anything misleading next to it (the same kind of value for another subject, a table row
+  without its header);
+- D = how much of the prompt is irrelevant (none/some/most);
+- E = input tokens.
+
+Category rules:
+- multi_hop: judge the first hop only;
+- comparison: both values are needed for "yes";
+- false_premise: "yes" means the prompt holds the evidence that the premise is wrong;
+- unanswerable: "yes" means the prompt does NOT wrongly seem to answer;
+- explain: enough material to explain;
+- non_english_source: an answer in any language counts;
+- recent: judge against as_of.
+
 ### 7. The round loop and statement checking (built; validated in Phase 8)
 
 The old Phase 7 ("Citation: code ties statements to quotes") moved in here: in the round design,
