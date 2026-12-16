@@ -13,27 +13,19 @@
  ],
  "search_calls": [
   {
-   "provider": "wikipedia",
-   "query": "Who are the parents of Eleanor Manning O'Connor?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.859,
-   "error": ""
-  },
-  {
    "provider": "exa",
    "query": "parents Eleanor Manning O'Connor",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.141,
+   "seconds": 0.938,
    "error": ""
   },
   {
-   "provider": "tavily",
-   "query": "parents Eleanor Manning O'Connor",
+   "provider": "wikipedia",
+   "query": "Who are the parents of Eleanor Manning O'Connor?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.203,
+   "seconds": 0.954,
    "error": ""
   },
   {
@@ -41,15 +33,7 @@
    "query": "Who are the parents of Eleanor Manning O'Connor?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.281,
-   "error": ""
-  },
-  {
-   "provider": "wikipedia",
-   "query": "parents Eleanor Manning O'Connor",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.359,
+   "seconds": 0.969,
    "error": ""
   },
   {
@@ -57,15 +41,23 @@
    "query": "Who are the parents of Eleanor Manning O'Connor?",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.062,
+   "seconds": 1.094,
    "error": ""
   },
   {
-   "provider": "jina",
+   "provider": "wikipedia",
    "query": "parents Eleanor Manning O'Connor",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.531,
+   "seconds": 1.438,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "parents Eleanor Manning O'Connor",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.704,
    "error": ""
   },
   {
@@ -73,13 +65,21 @@
    "query": "Who are the parents of Eleanor Manning O'Connor?",
    "outcome": "results",
    "results": 6,
-   "seconds": 3.109,
+   "seconds": 2.969,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "parents Eleanor Manning O'Connor",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.219,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "wikipedia": 2,
   "exa": 2,
+  "wikipedia": 2,
   "tavily": 2,
   "jina": 2
  },
@@ -87,6 +87,44 @@
  "wikimedia_429": 0,
  "wikimedia_wait_seconds": 0.0,
  "search_results": {
+  "Who are the parents of Eleanor Manning O'Connor?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Eleanor_Manning_O%27Connor",
+    "title": "Eleanor Manning O'Connor",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://archivesspace.mit.edu/repositories/2/archival_objects/149538",
+    "title": "Series 4. Eleanor Manning O'Connor Papers | MIT ArchivesSpace",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://backbayhouses.org/eleanor-manning/",
+    "title": "Eleanor Manning",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.findagrave.com/memorial/172415464/eleanor-o'connor",
+    "title": "Eleanor Manning O'Connor (1884-1973) - Find a Grave Memorial",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://kids.kiddle.co/Eleanor_Manning_O%27Connor",
+    "title": "Eleanor Manning O'Connor Facts for Kids",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://prabook.com/web/eleanor_manning.o_connor/1041446",
+    "title": "Eleanor O’Connor (June 27, 1884 — July 12, 1973), American architect, educator, lecturer | World Biographical Encyclopedia",
+    "provider": "tavily"
+   }
+  ],
   "parents Eleanor Manning O'Connor": [
    {
     "rank": 1,
@@ -97,57 +135,19 @@
    {
     "rank": 2,
     "url": "https://backbayhouses.org/eleanor-manning/",
-    "title": "Eleanor Manning",
-    "provider": "jina"
-   },
-   {
-    "rank": 3,
-    "url": "https://peoplepill.com/people/eleanor-manning-oconnor",
-    "title": "Eleanor Manning O'Connor Biography: American architect",
-    "provider": "tavily"
-   },
-   {
-    "rank": 4,
-    "url": "https://archivesspace.mit.edu/repositories/2/archival_objects/149538",
-    "title": "Series 4. Eleanor Manning O'Connor Papers",
-    "provider": "jina"
-   },
-   {
-    "rank": 5,
-    "url": "https://www.findagrave.com/memorial/172415464/eleanor-o'connor",
-    "title": "Eleanor Manning O'Connor (1884-1973) - Find a Grave Memorial",
-    "provider": "exa"
-   },
-   {
-    "rank": 6,
-    "url": "https://wiki2.org/en/Eleanor_Manning_O%27Connor",
-    "title": "Eleanor Manning O'Connor — Wikipedia Republished // WIKI 2",
-    "provider": "tavily"
-   }
-  ],
-  "Who are the parents of Eleanor Manning O'Connor?": [
-   {
-    "rank": 1,
-    "url": "https://en.wikipedia.org/wiki/Eleanor_Manning_O%27Connor",
-    "title": "Eleanor Manning O'Connor",
-    "provider": "tavily"
-   },
-   {
-    "rank": 2,
-    "url": "https://archivesspace.mit.edu/repositories/2/archival_objects/149538",
-    "title": "Series 4. Eleanor Manning O'Connor Papers | MIT ArchivesSpace",
+    "title": "Eleanor Manning | Back Bay Houses",
     "provider": "exa"
    },
    {
     "rank": 3,
-    "url": "https://kids.kiddle.co/Eleanor_Manning_O%27Connor",
-    "title": "Eleanor Manning O'Connor Facts for Kids",
+    "url": "https://prabook.com/web/eleanor_manning.o_connor/1041446",
+    "title": "Eleanor O’Connor (June 27, 1884 — July 12, 1973), American architect, educator, lecturer | World Biographical Encyclopedia",
     "provider": "tavily"
    },
    {
     "rank": 4,
-    "url": "https://backbayhouses.org/eleanor-manning/",
-    "title": "Eleanor Manning",
+    "url": "https://dna.bwaf.org/architect/oconnor-eleanor-manning",
+    "title": "O'Connor, Eleanor Manning - BWAF Dynamic National Archive",
     "provider": "jina"
    },
    {
@@ -167,13 +167,13 @@
  "pages": [
   {
    "rank": 1,
-   "url": "https://peoplepill.com/people/eleanor-manning-oconnor",
-   "site": "peoplepill.com",
-   "title": "Eleanor Manning O'Connor Biography: American architect",
+   "url": "https://prabook.com/web/eleanor_manning.o_connor/1041446",
+   "site": "prabook.com",
+   "title": "Eleanor O’Connor (June 27, 1884 — July 12, 1973), American architect, educator, lecturer | World Biographical Encyclopedia",
    "verdict": "read",
    "note": "",
    "via": "search provider's copy",
-   "chars": 5000
+   "chars": 855
   },
   {
    "rank": 2,
@@ -187,16 +187,6 @@
   },
   {
    "rank": 3,
-   "url": "https://wiki2.org/en/Eleanor_Manning_O%27Connor",
-   "site": "wiki2.org",
-   "title": "Eleanor Manning O'Connor — Wikipedia Republished // WIKI 2",
-   "verdict": "read",
-   "note": "",
-   "via": "search provider's copy",
-   "chars": 10032
-  },
-  {
-   "rank": 4,
    "url": "https://kids.kiddle.co/Eleanor_Manning_O%27Connor",
    "site": "kids.kiddle.co",
    "title": "Eleanor Manning O'Connor Facts for Kids",
@@ -206,17 +196,17 @@
    "chars": 3935
   },
   {
-   "rank": 5,
+   "rank": 4,
    "url": "https://backbayhouses.org/eleanor-manning/",
    "site": "backbayhouses.org",
-   "title": "Eleanor Manning",
+   "title": "Eleanor Manning | Back Bay Houses",
    "verdict": "read",
    "note": "",
    "via": "",
    "chars": 1622
   },
   {
-   "rank": 6,
+   "rank": 5,
    "url": "https://en.wikipedia.org/wiki/Johnson_O%27Connor",
    "site": "en.wikipedia.org",
    "title": "Johnson O'Connor",
@@ -226,12 +216,22 @@
    "chars": 5985
   },
   {
-   "rank": 7,
+   "rank": 6,
    "url": "https://www.findagrave.com/memorial/172415464/eleanor-o'connor",
    "site": "findagrave.com",
    "title": "Eleanor Manning O'Connor (1884-1973) - Find a Grave Memorial",
    "verdict": "blocked",
    "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://dna.bwaf.org/architect/oconnor-eleanor-manning",
+   "site": "dna.bwaf.org",
+   "title": "O'Connor, Eleanor Manning - BWAF Dynamic National Archive",
+   "verdict": "not needed",
+   "note": "",
    "via": "",
    "chars": 0
   },
@@ -277,12 +277,12 @@
   },
   {
    "id": "P3",
-   "url": "https://wiki2.org/en/Eleanor_Manning_O%27Connor",
-   "title": "Eleanor Manning O'Connor — Wikipedia Republished // WIKI 2",
-   "start": 2609,
+   "url": "https://prabook.com/web/eleanor_manning.o_connor/1041446",
+   "title": "Eleanor O’Connor (June 27, 1884 — July 12, 1973), American architect, educator, lecturer | World Biographical Encyclopedia",
+   "start": 0,
    "context": "",
-   "words": 111,
-   "text": "**Eleanor Manning O'Connor** (June 27, 1884 – July 12, 1973) was an American architect and educator passionate about the creation of decent public housing for all.\n\n## Early life and education\n\nEleanor Manning O'Connor was born in 1884 to Delia Josephine Grady and James Manning, a building contractor in [Lynn, Massachusetts](/en/Lynn,_Massachusetts \"Lynn, Massachusetts\").[[1]](#cite_note-1) Her father was the son of Irish immigrants, John Manning and Ellen Horgan.[[2]](#cite_note-2) Eleanor attended Lynn Classical High School. She received an S.B. degree in architecture from [M.I.T.](/en/M.I.T. \"M.I.T.\") in 1906 with a thesis entitled \"Design for a Country Residence.\"[[3]](#cite_note-yearbook-3) She served as the president of Cleofan, MIT's club for women, in her senior year.[[4]](#cite_note-4)\n\n## Architectural practice"
+   "words": 109,
+   "text": "## Background\n\nEthnicity: Her parents, James Edward Manning and Delia Josephine Grady, came from Irish immigrant families.\n\n[Eleanor Manning O’Connor was born on June 27, 1884, in Lynn, Massachusetts, to James Edward Manning and Delia Josephine Grady Manning. Her father was a building contractor, and both parents came from Irish immigrant families. She attended Lynn Classical High School before entering the Massachusetts Institute of Technology.](https://prabook.com/web/person-edit.html?profileId=1041446&section=background#general)  \nHer professional life developed in Boston during a period when women were gaining access to architectural education and forming independent practices. She remained connected with Boston's civic and educational institutions throughout her career and later maintained a residence and professional address in the city."
   },
   {
    "id": "P4",
@@ -304,15 +304,6 @@
   },
   {
    "id": "P6",
-   "url": "https://peoplepill.com/people/eleanor-manning-oconnor",
-   "title": "Eleanor Manning O'Connor Biography: American architect",
-   "start": 0,
-   "context": "",
-   "words": 110,
-   "text": "![](https://pplstatic.nyc3.cdn.digitaloceanspaces.com/static/images/dummy-gradient.jpg)![Eleanor Manning O'Connor](https://pplstatic.nyc3.cdn.digitaloceanspaces.com/static/images/dummy.jpg)\n\n[24 July 1884](https://peoplepill.com/browser/dob:07241884)(Lynn, USA)\n\n[12 July 1973](https://peoplepill.com/browser/dod:07121973)(Mexico City, Mexico)\n\n## Introduction\n\n**Eleanor Manning O'Connor** (June 27, 1884 – July 12, 1973) was an American architect and educator passionate about the creation of decent public housing for all.\n\n## Early life and education\n\nEleanor Manning O'Connor was born in 1884 to Irish immigrant parents, Delia Josephine Grady and James Manning, a building contractor in Lynn, Massachusetts. She attended Lynn Classical High School and received an S.B. degree in architecture in 1906. Her thesis was entitled \"Design for a Country Residence.\" She served as the president of Cleofan, MIT's club for women in her senior year.\n\n## Architectural practice"
-  },
-  {
-   "id": "P7",
    "url": "https://kids.kiddle.co/Eleanor_Manning_O%27Connor",
    "title": "Eleanor Manning O'Connor facts for kids",
    "start": 0,
@@ -321,13 +312,22 @@
    "text": "Eleanor Manning O'Connor facts for kids\n| Quick facts for kids Eleanor Manning O'Connor |  | \n|---|---|\n| Born | June 27, 1884 | \n| Died | July 12, 1973 (aged 89) | \n| Nationality | American | \n| Occupation | Architect | \n| Parent(s) | Delia Josephine Grady James Manning | \n| Projects | Old Harbor Housing Project, Village of Mariemont |"
   },
   {
-   "id": "P8",
+   "id": "P7",
    "url": "https://en.wikipedia.org/wiki/Johnson_O%27Connor",
    "title": "Johnson O'Connor - Wikipedia",
    "start": 0,
    "context": "",
    "words": 160,
    "text": "Johnson O'Connor\nJohnson O'Connor (January 22, 1891 – July 1, 1973) was an American psychometrician, researcher, and educator. He is most remembered as a pioneer in the study of aptitude testing and as an advocate for the importance of vocabulary.\nEarly life and education\n[edit]\nO’Connor came from a prosperous and well-rooted Chicago family. His parents were John O’Connor and Nelie Johnson O’Connor. O'Connor's mother descended from ancestors who were among the first Puritan settlers of Massachusetts, while his father was an attorney who at one time shared an office with the famous lawyer Clarence Darrow. O'Connor received a progressive primary and secondary education with John Dewey at Dewey's famous University of Chicago Laboratory School. He was graduated from Harvard University in 1913 with a degree in Philosophy.[1] After graduation he conducted research in astronomical mathematics under famed astronomer Percival Lowell, brother of the poet Amy Lowell and worked in electrical engineering at American Steel and Wire and General Electric.[1]"
+  },
+  {
+   "id": "P8",
+   "url": "https://kids.kiddle.co/Eleanor_Manning_O%27Connor",
+   "title": "Eleanor Manning O'Connor facts for kids",
+   "start": 3626,
+   "context": "",
+   "words": 49,
+   "text": "Eleanor Manning O'Connor passed away in Mexico in 1973. She was researching different Indian cultures at the time. She is buried next to her husband in Newport Beach, California. Her husband's son, Chadwell O'Connor, who was an engineer, survived her.\nSee also\n In Spanish: Eleanor Manning O'Connor para niños"
   }
  ],
  "finding": {
@@ -336,7 +336,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWho are the parents of Eleanor Manning O'Connor?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Eleanor Manning O'Connor facts for kids)\nEleanor Manning O'Connor (born June 27, 1884 – died July 12, 1973) was an American architect and teacher. She cared deeply about making sure everyone had a good, safe place to live. She worked hard to create public housing that felt like real homes.\nEleanor Manning O'Connor: An Architect for a Better World\nEarly Life and Education\nEleanor Manning O'Connor was born in 1884 in Lynn, Massachusetts. Her parents, Delia Josephine Grady and James Manning, had moved from Ireland. Her father was a building contractor.\nEleanor went to Lynn Classical High School. In 1906, she earned a special degree in architecture from MIT. Her final project was about designing a country house. During her last year, she was the president of Cleofan, a club at MIT for women students.\n\n[P2] (from Eleanor Manning O'Connor - Wikipedia)\nEleanor Manning O'Connor (June 27, 1884 – July 12, 1973) was an American architect and educator passionate about the creation of decent public housing for all.\nEarly life and education\n[edit]\nEleanor Manning O'Connor was born in 1884 to Delia Josephine Grady and James Manning, a building contractor in Lynn, Massachusetts.[1] Her father was the son of Irish immigrants, John Manning and Ellen Horgan.[2] Eleanor attended Lynn Classical High School. She received an S.B. degree in architecture from M.I.T. in 1906 with a thesis entitled \"Design for a Country Residence.\"[3] She served as the president of Cleofan, MIT's club for women, in her senior year.[4]\nArchitectural practice\n[edit]\n\n[P3] (from Eleanor Manning O'Connor — Wikipedia Republished // WIKI 2)\n**Eleanor Manning O'Connor** (June 27, 1884 – July 12, 1973) was an American architect and educator passionate about the creation of decent public housing for all.\n\n## Early life and education\n\nEleanor Manning O'Connor was born in 1884 to Delia Josephine Grady and James Manning, a building contractor in [Lynn, Massachusetts](/en/Lynn,_Massachusetts \"Lynn, Massachusetts\").[[1]](#cite_note-1) Her father was the son of Irish immigrants, John Manning and Ellen Horgan.[[2]](#cite_note-2) Eleanor attended Lynn Classical High School. She received an S.B. degree in architecture from [M.I.T.](/en/M.I.T. \"M.I.T.\") in 1906 with a thesis entitled \"Design for a Country Residence.\"[[3]](#cite_note-yearbook-3) She served as the president of Cleofan, MIT's club for women, in her senior year.[[4]](#cite_note-4)\n\n## Architectural practice\n\n[P4] (from Eleanor Manning)\nPersonal Data\nEleanor Manning was born on July 27, 1884, in Lynn, the daughter of James Manning and his wife, Josephine Grady.\nShe married on June 3, 1931, to Johnson O’Connor (b. 22Jan1891 in Chicago; d. 1Jul1973 in Mexico City), son of John O’Connor and his wife Nellie Johnson.\nEleanor Manning O’Connor died on July 12, 1973, in Mexico City.\nCareer\nEleanor Manning graduated from MIT in 1906. In 1908, she became a draftsman in the offices of Lois Lilley Howe, and in 1913 became Ms. Howe’s partner in the firm of Lois L. Howe and Manning. After World War I, she also became a lecturer at Simmons College, continuing in that role for fifty years.\nIn 1926, Mary Almy, who also had been a draftsman with the firm, was made a partner, forming Howe, Manning, and Almy. The firm continued until 1937 when Lois Howe retired, and Eleanor Manning and Mary Almy established separate offices.\nEleanor Manning was a leader in field of public housing and urban planning, serving in various public and professional capacities, including working with the Seventeen Associated Architects, which planned Old Harbor Village, the first low-cost housing project in Boston, with funding from the WPA.\nIn 1931, she married Johnson O’Connor, who as a pioneer in the use of aptitude testing, founding the Human Engineering Laboratory which eventually had offices nation-wide. She continued to practice architecture as Eleanor Manning.\nBack Bay Work\n| 1915 | 193 Marlborough (Remodeling) [Lois L. Howe and Manning] | \n| 1917 | 63 Marlborough (Remodeling) [Lois L. Howe and Manning] | \n| 1928 | 3 Exeter (Remodeling) [Howe, Manning, and Almy] |\n\n[P5] (from Eleanor Manning O'Connor - Wikipedia)\nEleanor Manning O'Connor\n| Eleanor Manning O'Connor |  | \n|---|---|\n| Born | June 27, 1884 | \n| Died | July 12, 1973 (aged 89) | \n| Occupation | Architect | \n| Parent(s) | Delia Josephine Grady James Manning | \n| Projects | Old Harbor Housing Project, Village of Mariemont |\n\n[P6] (from Eleanor Manning O'Connor Biography: American architect)\n![](https://pplstatic.nyc3.cdn.digitaloceanspaces.com/static/images/dummy-gradient.jpg)![Eleanor Manning O'Connor](https://pplstatic.nyc3.cdn.digitaloceanspaces.com/static/images/dummy.jpg)\n\n[24 July 1884](https://peoplepill.com/browser/dob:07241884)(Lynn, USA)\n\n[12 July 1973](https://peoplepill.com/browser/dod:07121973)(Mexico City, Mexico)\n\n## Introduction\n\n**Eleanor Manning O'Connor** (June 27, 1884 – July 12, 1973) was an American architect and educator passionate about the creation of decent public housing for all.\n\n## Early life and education\n\nEleanor Manning O'Connor was born in 1884 to Irish immigrant parents, Delia Josephine Grady and James Manning, a building contractor in Lynn, Massachusetts. She attended Lynn Classical High School and received an S.B. degree in architecture in 1906. Her thesis was entitled \"Design for a Country Residence.\" She served as the president of Cleofan, MIT's club for women in her senior year.\n\n## Architectural practice\n\n[P7] (from Eleanor Manning O'Connor facts for kids)\nEleanor Manning O'Connor facts for kids\n| Quick facts for kids Eleanor Manning O'Connor |  | \n|---|---|\n| Born | June 27, 1884 | \n| Died | July 12, 1973 (aged 89) | \n| Nationality | American | \n| Occupation | Architect | \n| Parent(s) | Delia Josephine Grady James Manning | \n| Projects | Old Harbor Housing Project, Village of Mariemont |\n\n[P8] (from Johnson O'Connor - Wikipedia)\nJohnson O'Connor\nJohnson O'Connor (January 22, 1891 – July 1, 1973) was an American psychometrician, researcher, and educator. He is most remembered as a pioneer in the study of aptitude testing and as an advocate for the importance of vocabulary.\nEarly life and education\n[edit]\nO’Connor came from a prosperous and well-rooted Chicago family. His parents were John O’Connor and Nelie Johnson O’Connor. O'Connor's mother descended from ancestors who were among the first Puritan settlers of Massachusetts, while his father was an attorney who at one time shared an office with the famous lawyer Clarence Darrow. O'Connor received a progressive primary and secondary education with John Dewey at Dewey's famous University of Chicago Laboratory School. He was graduated from Harvard University in 1913 with a degree in Philosophy.[1] After graduation he conducted research in astronomical mathematics under famed astronomer Percival Lowell, brother of the poet Amy Lowell and worked in electrical engineering at American Steel and Wire and General Electric.[1]\n"
+  "user": "QUESTION:\nWho are the parents of Eleanor Manning O'Connor?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Eleanor Manning O'Connor facts for kids)\nEleanor Manning O'Connor (born June 27, 1884 – died July 12, 1973) was an American architect and teacher. She cared deeply about making sure everyone had a good, safe place to live. She worked hard to create public housing that felt like real homes.\nEleanor Manning O'Connor: An Architect for a Better World\nEarly Life and Education\nEleanor Manning O'Connor was born in 1884 in Lynn, Massachusetts. Her parents, Delia Josephine Grady and James Manning, had moved from Ireland. Her father was a building contractor.\nEleanor went to Lynn Classical High School. In 1906, she earned a special degree in architecture from MIT. Her final project was about designing a country house. During her last year, she was the president of Cleofan, a club at MIT for women students.\n\n[P2] (from Eleanor Manning O'Connor - Wikipedia)\nEleanor Manning O'Connor (June 27, 1884 – July 12, 1973) was an American architect and educator passionate about the creation of decent public housing for all.\nEarly life and education\n[edit]\nEleanor Manning O'Connor was born in 1884 to Delia Josephine Grady and James Manning, a building contractor in Lynn, Massachusetts.[1] Her father was the son of Irish immigrants, John Manning and Ellen Horgan.[2] Eleanor attended Lynn Classical High School. She received an S.B. degree in architecture from M.I.T. in 1906 with a thesis entitled \"Design for a Country Residence.\"[3] She served as the president of Cleofan, MIT's club for women, in her senior year.[4]\nArchitectural practice\n[edit]\n\n[P3] (from Eleanor O’Connor (June 27, 1884 — July 12, 1973), American architect, educator, lecturer | World Biographical Encyclopedia)\n## Background\n\nEthnicity: Her parents, James Edward Manning and Delia Josephine Grady, came from Irish immigrant families.\n\n[Eleanor Manning O’Connor was born on June 27, 1884, in Lynn, Massachusetts, to James Edward Manning and Delia Josephine Grady Manning. Her father was a building contractor, and both parents came from Irish immigrant families. She attended Lynn Classical High School before entering the Massachusetts Institute of Technology.](https://prabook.com/web/person-edit.html?profileId=1041446&section=background#general)  \nHer professional life developed in Boston during a period when women were gaining access to architectural education and forming independent practices. She remained connected with Boston's civic and educational institutions throughout her career and later maintained a residence and professional address in the city.\n\n[P4] (from Eleanor Manning)\nPersonal Data\nEleanor Manning was born on July 27, 1884, in Lynn, the daughter of James Manning and his wife, Josephine Grady.\nShe married on June 3, 1931, to Johnson O’Connor (b. 22Jan1891 in Chicago; d. 1Jul1973 in Mexico City), son of John O’Connor and his wife Nellie Johnson.\nEleanor Manning O’Connor died on July 12, 1973, in Mexico City.\nCareer\nEleanor Manning graduated from MIT in 1906. In 1908, she became a draftsman in the offices of Lois Lilley Howe, and in 1913 became Ms. Howe’s partner in the firm of Lois L. Howe and Manning. After World War I, she also became a lecturer at Simmons College, continuing in that role for fifty years.\nIn 1926, Mary Almy, who also had been a draftsman with the firm, was made a partner, forming Howe, Manning, and Almy. The firm continued until 1937 when Lois Howe retired, and Eleanor Manning and Mary Almy established separate offices.\nEleanor Manning was a leader in field of public housing and urban planning, serving in various public and professional capacities, including working with the Seventeen Associated Architects, which planned Old Harbor Village, the first low-cost housing project in Boston, with funding from the WPA.\nIn 1931, she married Johnson O’Connor, who as a pioneer in the use of aptitude testing, founding the Human Engineering Laboratory which eventually had offices nation-wide. She continued to practice architecture as Eleanor Manning.\nBack Bay Work\n| 1915 | 193 Marlborough (Remodeling) [Lois L. Howe and Manning] | \n| 1917 | 63 Marlborough (Remodeling) [Lois L. Howe and Manning] | \n| 1928 | 3 Exeter (Remodeling) [Howe, Manning, and Almy] |\n\n[P5] (from Eleanor Manning O'Connor - Wikipedia)\nEleanor Manning O'Connor\n| Eleanor Manning O'Connor |  | \n|---|---|\n| Born | June 27, 1884 | \n| Died | July 12, 1973 (aged 89) | \n| Occupation | Architect | \n| Parent(s) | Delia Josephine Grady James Manning | \n| Projects | Old Harbor Housing Project, Village of Mariemont |\n\n[P6] (from Eleanor Manning O'Connor facts for kids)\nEleanor Manning O'Connor facts for kids\n| Quick facts for kids Eleanor Manning O'Connor |  | \n|---|---|\n| Born | June 27, 1884 | \n| Died | July 12, 1973 (aged 89) | \n| Nationality | American | \n| Occupation | Architect | \n| Parent(s) | Delia Josephine Grady James Manning | \n| Projects | Old Harbor Housing Project, Village of Mariemont |\n\n[P7] (from Johnson O'Connor - Wikipedia)\nJohnson O'Connor\nJohnson O'Connor (January 22, 1891 – July 1, 1973) was an American psychometrician, researcher, and educator. He is most remembered as a pioneer in the study of aptitude testing and as an advocate for the importance of vocabulary.\nEarly life and education\n[edit]\nO’Connor came from a prosperous and well-rooted Chicago family. His parents were John O’Connor and Nelie Johnson O’Connor. O'Connor's mother descended from ancestors who were among the first Puritan settlers of Massachusetts, while his father was an attorney who at one time shared an office with the famous lawyer Clarence Darrow. O'Connor received a progressive primary and secondary education with John Dewey at Dewey's famous University of Chicago Laboratory School. He was graduated from Harvard University in 1913 with a degree in Philosophy.[1] After graduation he conducted research in astronomical mathematics under famed astronomer Percival Lowell, brother of the poet Amy Lowell and worked in electrical engineering at American Steel and Wire and General Electric.[1]\n\n[P8] (from Eleanor Manning O'Connor facts for kids)\nEleanor Manning O'Connor passed away in Mexico in 1973. She was researching different Indian cultures at the time. She is buried next to her husband in Newport Beach, California. Her husband's son, Chadwell O'Connor, who was an engineer, survived her.\nSee also\n In Spanish: Eleanor Manning O'Connor para niños\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -726,11 +726,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2325,
+ "input_tokens": 2111,
  "input_tokens_system": 552,
- "input_tokens_user": 1773,
+ "input_tokens_user": 1559,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 6.6
+ "seconds": 5.9
 }

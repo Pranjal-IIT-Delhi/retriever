@@ -3,8 +3,8 @@
 **Question:** What is the tallest mountain in Africa?
 
 Category: fact · as_of: - · mode rounds, budget standard
-The system assumes you cache the prompt and schema where you host the model. Tokens: 1644 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
-Model requests stopped before sending: 1. Seconds: 13.7.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1944 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 8.8.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 13.7.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | tallest mountain Africa | results | 6 | 0.859 |  |
-| exa | tallest mountain Africa | results | 6 | 1.0 |  |
-| exa | What is the tallest mountain in Africa? | results | 6 | 1.078 |  |
-| wikipedia | What is the tallest mountain in Africa? | results | 6 | 1.25 |  |
-| tavily | What is the tallest mountain in Africa? | results | 6 | 1.281 |  |
-| tavily | tallest mountain Africa | results | 6 | 1.312 |  |
-| jina | tallest mountain Africa | results | 6 | 1.812 |  |
-| jina | What is the tallest mountain in Africa? | results | 6 | 2.031 |  |
+| wikipedia | What is the tallest mountain in Africa? | results | 6 | 0.828 |  |
+| exa | What is the tallest mountain in Africa? | results | 6 | 1.141 |  |
+| tavily | tallest mountain Africa | results | 6 | 1.234 |  |
+| exa | tallest mountain Africa | results | 6 | 1.375 |  |
+| wikipedia | tallest mountain Africa | results | 6 | 1.5 |  |
+| tavily | What is the tallest mountain in Africa? | results | 6 | 2.0 |  |
+| jina | What is the tallest mountain in Africa? | results | 6 | 2.61 |  |
+| jina | tallest mountain Africa | results | 6 | 3.031 |  |
 
 Retries after rate limits: 0.
 
@@ -31,11 +31,11 @@ Retries after rate limits: 0.
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
 | 1 | read | safarisafricana.com | Highest Mountains In Africa: Top 10 African Mountains ⛰️ |  | https://safarisafricana.com/highest-mountains-in-africa |
-| 2 | read | discoveryuk.com | What are the Highest Mountains in Africa and where are they Located? - Discovery UK |  | https://www.discoveryuk.com/travel-and-exploration/what-are-the-highest-mountains-in-africa-and-where-are-they-located |
-| 3 | read | en.wikipedia.org | Mount Kilimanjaro |  | https://en.wikipedia.org/wiki/Mount_Kilimanjaro |
+| 2 | read | en.wikipedia.org | Mount Kilimanjaro |  | https://en.wikipedia.org/wiki/Mount_Kilimanjaro |
+| 3 | read | discoveryuk.com | What are the Highest Mountains in Africa and where are they Located? - Discovery UK |  | https://www.discoveryuk.com/travel-and-exploration/what-are-the-highest-mountains-in-africa-and-where-are-they-located |
 | 4 | read | education.nationalgeographic.org | Kilimanjaro |  | https://education.nationalgeographic.org/resource/kilimanjaro/ |
-| 5 | read | science.nasa.gov | Mount Kilimanjaro, Tanzania - NASA Science |  | https://science.nasa.gov/earth/earth-observatory/mount-kilimanjaro-tanzania-2720/ |
-| 6 | read | en.wikipedia.org | List of highest major summits of Africa |  | https://en.wikipedia.org/wiki/List_of_highest_major_summits_of_Africa |
+| 5 | read | en.wikipedia.org | List of highest major summits of Africa |  | https://en.wikipedia.org/wiki/List_of_highest_major_summits_of_Africa |
+| 6 | read | science.nasa.gov | Mount Kilimanjaro, Tanzania - NASA Science |  | https://science.nasa.gov/earth/earth-observatory/mount-kilimanjaro-tanzania-2720/ |
 | 7 | not needed | whc.unesco.org | Kilimanjaro National Park - UNESCO World Heritage Centre |  | https://whc.unesco.org/en/list/403/ |
 
 ## Search results not picked
@@ -103,7 +103,25 @@ The highest African mountain is Kilimanjaro, which has three peaks, named Kibo, 
 Some regions are still poorly described and the list is likely to be both incomplete and not completely accurate. This is especially true for the Ethiopian Highlands, where heights on maps and in the literature differ between each other by up to 500 m. All elevations have been checked or chosen to match the Shuttle Radar Topography Mission-based contour lines in the Google terrain maps.
 ````
 
-### P6: What are the Highest Mountains in Africa and where are they Located? - Discovery UK (130 words)
+### P6: Mount Kilimanjaro, Tanzania - NASA Science (244 words)
+
+https://science.nasa.gov/earth/earth-observatory/mount-kilimanjaro-tanzania-2720/  
+
+````text
+Mount Kilimanjaro (Kilima Njaro or “shining mountain” in Swahili), thehighest point in Africa, reaches 5,895 meters (19,340 feet) above sea level,tall enough to maintain a permanent snow cap despite being just 330 kilometers(210 miles) south of the equator. It is the tallest free-standing mountain onthe Earth’s land surface, rising about 4,600 meters (15,000 feet) above thesurrounding plain. Kilimanjaro is a triple volcano (has three peaks) that lasterupted perhaps more than 100,000 years ago but still exudes volcanic gases. Itis accompanied by about 20 other nearby volcanoes, some of which are seen to thewest (left) in the large image,prominently including Mount Meru, which last eruptedonly about a century ago. The volcanic mountain slopes are commonly fertile andsupport thick forests, while the much drier grasslands of the plains are home toelephants, lions, and other savanna wildlife.
+This 3-D perspective view was generated using topographic data from theShuttle Radar Topography Mission (SRTM), a Landsat 7 satellite image, and afalse sky. Topographic expression is vertically exaggerated two times.
+Size (large image): View width 124 kilometers (77 miles), View distance 166 kilometers (103miles)
+Location: 3 degrees South latitude, 37 degrees East longitude
+Orientation: View North, 2 degrees below horizontal, 2 times verticalexaggeration
+Image Data: Landsat Bands 3, 2+4, 1 as red, green, blue, respectively.
+Original Data Resolution: SRTM 1 arc-second (30 meters or 98 feet), ThematicMapper 30 meters (98 feet)
+Date Acquired: February 2000 (SRTM);  February 21, 2000 (Landsat 7)
+References & Resources
+Image Courtesy SRTM Team NASA/JPL/NIMA
+Downloads
+````
+
+### P7: What are the Highest Mountains in Africa and where are they Located? - Discovery UK (130 words)
 
 https://www.discoveryuk.com/travel-and-exploration/what-are-the-highest-mountains-in-africa-and-where-are-they-located  
 
@@ -118,7 +136,7 @@ Mount Kilimanjaro (Photo: Torleif Svensson via Getty Images)
 Height: 19,340 feet | Location: Tanzania | Parent range: The Eastern Rift mountains
 ````
 
-### P7: Kilimanjaro (97 words)
+### P8: Kilimanjaro (97 words)
 
 https://education.nationalgeographic.org/resource/kilimanjaro/  
 
@@ -136,25 +154,6 @@ Located in Tanzania, Mount Kilimanjaro is the African continent's highest peak a
 Photograph by W. Robert Moore, courtesy of the National Geographic image collection
 
 Located in Tanzania, Mount Kilimanjaro is Africa’s tallest mountain at about 5,895 meters (19,340 feet). It is the largest free-standing mountain rise in the world, meaning it is not part of a mountain range.
-````
-
-### P8: What are the Highest Mountains in Africa and where are they Located? - Discovery UK (77 words)
-
-https://www.discoveryuk.com/travel-and-exploration/what-are-the-highest-mountains-in-africa-and-where-are-they-located  
-
-````text
-Africa's Highest Mountains
-
-Route to the summit of Mt Kilimanjaro (Photo: 1111IESPDJ via Getty Images)
-As this list of Africa’s highest mountains comes to an end, it’s clear that the continent’s awe-inspiring topographical features reflect its diversity of plant and wildlife. We hope it “peaked” your interest.
-Related
-You May Also Like
-
-Alpine Wonders: Discovering the Highest Mountains in Albania
-
-Central American Summits: The Highest Mountains in Central America
-
-Vietnamese Heights: Exploring the Highest Mountains in Vietnam
 ````
 
 ## Prompt as sent
@@ -219,7 +218,20 @@ This is an incomplete list of the highest mountains of Africa. Peaks with less t
 The highest African mountain is Kilimanjaro, which has three peaks, named Kibo, Mawenzi and Shira, of which Kibo is the tallest and Mawenzi is sufficiently prominent to be a mountain. Mount Kenya is the second highest mountain in Africa which also has three main peaks, namely Batian, Nelion and Lenana Point.
 Some regions are still poorly described and the list is likely to be both incomplete and not completely accurate. This is especially true for the Ethiopian Highlands, where heights on maps and in the literature differ between each other by up to 500 m. All elevations have been checked or chosen to match the Shuttle Radar Topography Mission-based contour lines in the Google terrain maps.
 
-[P6] (from What are the Highest Mountains in Africa and where are they Located? - Discovery UK)
+[P6] (from Mount Kilimanjaro, Tanzania - NASA Science)
+Mount Kilimanjaro (Kilima Njaro or “shining mountain” in Swahili), thehighest point in Africa, reaches 5,895 meters (19,340 feet) above sea level,tall enough to maintain a permanent snow cap despite being just 330 kilometers(210 miles) south of the equator. It is the tallest free-standing mountain onthe Earth’s land surface, rising about 4,600 meters (15,000 feet) above thesurrounding plain. Kilimanjaro is a triple volcano (has three peaks) that lasterupted perhaps more than 100,000 years ago but still exudes volcanic gases. Itis accompanied by about 20 other nearby volcanoes, some of which are seen to thewest (left) in the large image,prominently including Mount Meru, which last eruptedonly about a century ago. The volcanic mountain slopes are commonly fertile andsupport thick forests, while the much drier grasslands of the plains are home toelephants, lions, and other savanna wildlife.
+This 3-D perspective view was generated using topographic data from theShuttle Radar Topography Mission (SRTM), a Landsat 7 satellite image, and afalse sky. Topographic expression is vertically exaggerated two times.
+Size (large image): View width 124 kilometers (77 miles), View distance 166 kilometers (103miles)
+Location: 3 degrees South latitude, 37 degrees East longitude
+Orientation: View North, 2 degrees below horizontal, 2 times verticalexaggeration
+Image Data: Landsat Bands 3, 2+4, 1 as red, green, blue, respectively.
+Original Data Resolution: SRTM 1 arc-second (30 meters or 98 feet), ThematicMapper 30 meters (98 feet)
+Date Acquired: February 2000 (SRTM);  February 21, 2000 (Landsat 7)
+References & Resources
+Image Courtesy SRTM Team NASA/JPL/NIMA
+Downloads
+
+[P7] (from What are the Highest Mountains in Africa and where are they Located? - Discovery UK)
 The Highest Peak in Africa
 
 Mountain top during a spectacular sunset (Photo: wilpunt via Getty Images)
@@ -229,7 +241,7 @@ The identities of the highest mountains in Africa and its highest peaks are not 
 Mount Kilimanjaro (Photo: Torleif Svensson via Getty Images)
 Height: 19,340 feet | Location: Tanzania | Parent range: The Eastern Rift mountains
 
-[P7] (from Kilimanjaro)
+[P8] (from Kilimanjaro)
 Kilimanjaro
 Kilimanjaro
 Mount Kilimanjaro is Africa’s tallest mountain and the world’s largest free-standing mountain.
@@ -243,20 +255,6 @@ Located in Tanzania, Mount Kilimanjaro is the African continent's highest peak a
 Photograph by W. Robert Moore, courtesy of the National Geographic image collection
 
 Located in Tanzania, Mount Kilimanjaro is Africa’s tallest mountain at about 5,895 meters (19,340 feet). It is the largest free-standing mountain rise in the world, meaning it is not part of a mountain range.
-
-[P8] (from What are the Highest Mountains in Africa and where are they Located? - Discovery UK)
-Africa's Highest Mountains
-
-Route to the summit of Mt Kilimanjaro (Photo: 1111IESPDJ via Getty Images)
-As this list of Africa’s highest mountains comes to an end, it’s clear that the continent’s awe-inspiring topographical features reflect its diversity of plant and wildlife. We hope it “peaked” your interest.
-Related
-You May Also Like
-
-Alpine Wonders: Discovering the Highest Mountains in Albania
-
-Central American Summits: The Highest Mountains in Central America
-
-Vietnamese Heights: Exploring the Highest Mountains in Vietnam
 
 ````
 

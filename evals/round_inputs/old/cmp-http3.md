@@ -3,8 +3,8 @@
 **Question:** What are the main differences between HTTP/2 and HTTP/3?
 
 Category: compare · as_of: - · mode rounds, budget standard
-The system assumes you cache the prompt and schema where you host the model. Tokens: 2104 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
-Model requests stopped before sending: 1. Seconds: 18.0.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 2248 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 8.7.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 18.0.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | main differences between HTTP/2 HTTP/3 | results | 6 | 1.0 |  |
-| tavily | What are the main differences between HTTP/2 and HTTP/3? | results | 6 | 1.203 |  |
-| exa | What are the main differences between HTTP/2 and HTTP/3? | results | 6 | 1.406 |  |
-| wikipedia | What are the main differences between HTTP/2 and HTTP/3? | results | 6 | 1.5 |  |
-| tavily | main differences between HTTP/2 HTTP/3 | results | 6 | 1.75 |  |
-| jina | What are the main differences between HTTP/2 and HTTP/3? | results | 6 | 2.0 |  |
-| exa | main differences between HTTP/2 HTTP/3 | results | 6 | 2.094 |  |
-| jina | main differences between HTTP/2 HTTP/3 | results | 6 | 3.407 |  |
+| wikipedia | main differences between HTTP/2 HTTP/3 | results | 6 | 1.062 |  |
+| exa | What are the main differences between HTTP/2 and HTTP/3? | results | 6 | 1.187 |  |
+| tavily | main differences between HTTP/2 HTTP/3 | results | 6 | 1.234 |  |
+| jina | main differences between HTTP/2 HTTP/3 | results | 6 | 1.328 |  |
+| exa | main differences between HTTP/2 HTTP/3 | results | 6 | 1.359 |  |
+| tavily | What are the main differences between HTTP/2 and HTTP/3? | results | 6 | 1.484 |  |
+| jina | What are the main differences between HTTP/2 and HTTP/3? | results | 6 | 1.609 |  |
+| wikipedia | What are the main differences between HTTP/2 and HTTP/3? | results | 6 | 1.672 |  |
 
 Retries after rate limits: 0.
 
@@ -30,14 +30,13 @@ Retries after rate limits: 0.
 
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
-| 1 | read | ably.com | HTTP/2 vs HTTP/3: A look at key differences and similarities |  | https://ably.com/topic/http-2-vs-http-3 |
-| 2 | read | logicmonitor.com | HTTP/2 vs. HTTP/3 |  | https://www.logicmonitor.com/deep-dive/http3-vs-http2/introduction |
-| 3 | read | http3-explained.haxx.se | Comparison with HTTP/2 \| HTTP/3 explained |  | https://http3-explained.haxx.se/en/h3/h3-h2 |
-| 4 | read | dev-toolbox.tech | HTTP/2 vs HTTP/3: Key Differences Explained \| DevToolbox |  | https://www.dev-toolbox.tech/tools/http-protocol-comparison/examples/http2-vs-http3-key-differences |
-| 5 | read | debugbear.com | HTTP/3 vs HTTP/2 Performance: Is the Upgrade Worth It? \| DebugBear |  | https://www.debugbear.com/blog/http3-vs-http2-performance |
-| 6 | read | en.wikipedia.org | HTTP/2 |  | https://en.wikipedia.org/wiki/HTTP/2 |
-| 7 | read | httpwg.org | RFC 9114 - HTTP/3 |  | https://httpwg.org/specs/rfc9114 |
-| 8 | read | learn.microsoft.com | Use HTTP/3 with the ASP.NET Core Kestrel web server |  | https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/http3?view=aspnetcore-9.0 |
+| 1 | read | linkedin.com | Understanding the Differences Between HTTP/2 and HTTP/3 in .NET |  | https://www.linkedin.com/pulse/understanding-differences-between-http2-http3-net-esmail-mahmoudian-bmcof |
+| 2 | read | flaviocopes.com | HTTP/2 and HTTP/3: what changed and why it matters |  | https://flaviocopes.com/http2-http3 |
+| 3 | read | logicmonitor.com | HTTP/2 vs. HTTP/3 |  | https://www.logicmonitor.com/deep-dive/http3-vs-http2/introduction |
+| 4 | read | ably.com | HTTP/2 vs HTTP/3: A look at key differences and similarities |  | https://ably.com/topic/http-2-vs-http-3 |
+| 5 | read | http3-explained.haxx.se | Comparison with HTTP/2 \| HTTP/3 explained |  | https://http3-explained.haxx.se/en/h3/h3-h2 |
+| 6 | read | dev-toolbox.tech | HTTP/2 vs HTTP/3: Key Differences Explained \| DevToolbox |  | https://www.dev-toolbox.tech/tools/http-protocol-comparison/examples/http2-vs-http3-key-differences |
+| 7 | read | en.wikipedia.org | HTTP/2 |  | https://en.wikipedia.org/wiki/HTTP/2 |
 
 ## Search results not picked
 
@@ -47,17 +46,18 @@ Retries after rate limits: 0.
 
 Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a model
 
-### P1: HTTP/3 vs HTTP/2 Performance: Is the Upgrade Worth It? \| DebugBear (127 words)
+### P1: Understanding the Differences Between HTTP/2 and HTTP/3 in .NET (162 words)
 
-https://www.debugbear.com/blog/http3-vs-http2-performance  
+https://www.linkedin.com/pulse/understanding-differences-between-http2-http3-net-esmail-mahmoudian-bmcof  
 
 ````text
-HTTP/3 vs HTTP/2: What Are the Main Performance Differences?
-HTTP/3 provides the same features as HTTP/2. The performance differences come from how HTTP messages are packaged and transported across the internet — from the 'how' rather than the 'what'.
-While HTTP/2 relies on the TCP protocol for transport, HTTP/3 uses the newer QUIC protocol, which approaches data transmission in a fundamentally different way. The goal of this switch was to make HTTP/2's features work more efficiently and speed up network communication (which sometimes happens, sometimes doesn't under real-world conditions).
-HTTP/3's main web performance benefits over HTTP/2 are as follows:
-Faster Connection Setup
-HTTP/2 requires separate handshakes for transport and authentication, which typically takes 2-3 round trips between server and browser before any actual data can be sent.
+Understanding the Differences Between HTTP/2 and HTTP/3 in .NET
+Introduction
+In the ever-evolving landscape of web development, understanding the differences between HTTP/2 and HTTP/3 is crucial for developers, especially those working with .NET. Both protocols aim to improve web performance, but they do so in different ways. This article explores the key differences between HTTP/2 and HTTP/3 and their impact on .NET applications.
+HTTP/2: The Evolution of HTTP/1.1
+HTTP/2 was designed to address the inefficiencies of HTTP/1.1, which required a new connection for each request. By allowing multiple requests and responses over a single connection, HTTP/2 significantly improved speed and efficiency. It introduced features like header compression and server push to enhance performance.
+HTTP/3: The Next Generation
+HTTP/3 builds on the foundation laid by HTTP/2 but introduces several improvements. The most notable change is the adoption of the QUIC transport protocol, which replaces TCP with UDP. This change reduces latency and avoids head-of-line blocking issues, leading to faster and more reliable connections.
 ````
 
 ### P2: HTTP/2 vs HTTP/3: Key Differences Explained (337 words)
@@ -114,30 +114,15 @@ The differences are in the details and primarily there thanks to HTTP/3's use of
 - The base HTTP/3 specification doesn't define prioritization itself. The HTTP/2 approach to prioritization has been deemed too complicated and is deprecated by the latest revision of the HTTP/2 specification RFC 9113. A simpler alternative, the Extensible Prioritization Scheme for HTTP (RFC 9218), has been published separately, which can be used in both HTTP/2 and HTTP/3.
 ````
 
-### P4: HTTP/3 vs HTTP/2 Performance: Is the Upgrade Worth It? \| DebugBear (120 words)
+### P4: HTTP/2 - Wikipedia (137 words)
 
-https://www.debugbear.com/blog/http3-vs-http2-performance  
-
-````text
-While HTTP/2 delivered major performance gains over HTTP/1.1, the differences between HTTP/3 vs HTTP/2 are more subtle.
-HTTP/3 doesn't add new functionality to HTTP/2 — instead, it adapts HTTP/2's existing features to work with QUIC, a next-generation transport protocol.
-Real-world performance differences between HTTP/3 vs HTTP/2 depend on several factors, such as the geographical distance between client and server, network quality, the number of files the page needs to download, whether it's a first-time visit to the domain, and others.
-If you're interested in the technical details, check out our in-depth guide to the HTTP/3 and QUIC protocols — in this article, we'll look into when it's worth adding HTTP/3 support to your website from an SEO and business standpoint.
-````
-
-### P5: HTTP/2 vs. HTTP/3 (123 words)
-
-https://www.logicmonitor.com/deep-dive/http3-vs-http2/introduction  
+https://en.wikipedia.org/wiki/HTTP/2  
 
 ````text
-The rest of this article explores these differences in detail.
-Protocol
-The main distinction between HTTP/2 and HTTP/3 lies in their underlying transport protocols, TCP and QUIC. HTTP/2 over TCP, the backbone of Internet communication for decades, offers reliable, ordered delivery of a byte stream between applications. However, it has particular challenges.
-HTTP/2 TCP limitations
-Most TCP flavors implemented nowadays ensure data integrity by requiring that packets be processed in order. In any case, independent of the TCP flavor, the application layer won’t be able to read the results being transmitted until they are received in sequence. If a packet is lost, subsequent packets must wait until the missing packet is retransmitted and received. This causes delays and head-of-line blocking in multiplexed connections.
+HTTP/2 (originally named HTTP/2.0) is a major revision of the HTTP network protocol used by the World Wide Web. It was derived from the earlier experimental SPDY protocol, originally developed by Google.[1][2] HTTP/2 was developed by the HTTP Working Group (also called httpbis, where "bis" means "twice" in Latin) of the Internet Engineering Task Force (IETF).[3][4][5] HTTP/2 was the first new version of HTTP since HTTP/1.1, which was standardized in RFC 2068 in 1997. The Working Group presented HTTP/2 to the Internet Engineering Steering Group (IESG) for consideration as a Proposed Standard in December 2014,[6][7] and IESG approved it to publish as Proposed Standard on February 17, 2015 (and was updated in February 2020 in regard to TLS 1.3 and again in June 2022). The initial HTTP/2 specification was published as RFC 7540 on May 14, 2015.[8]
 ````
 
-### P6: HTTP/2 vs HTTP/3: A look at key differences and similarities (140 words)
+### P5: HTTP/2 vs HTTP/3: A look at key differences and similarities (140 words)
 
 https://ably.com/topic/http-2-vs-http-3  
 
@@ -153,26 +138,47 @@ HTTP/2 is an extension of HTTP/1.1, not a replacement for it. The application se
 Every HTTP/2 connection starts as HTTP/1.1 and the connection upgrades if the client supports HTTP/2. HTTP/2 uses a single TCP connection between the client and the server, which remains open for the duration of the interaction.
 ````
 
-### P7: HTTP/2 vs. HTTP/3 (121 words)
+### P6: HTTP/2 vs. HTTP/3 (123 words)
 
 https://www.logicmonitor.com/deep-dive/http3-vs-http2/introduction  
 
 ````text
-The Internet has witnessed a remarkable transformation from the slow-loading pages in the early days to the lightning-fast web experiences today. The limitations of the early HTTP/1.1 protocol became evident very quickly; each request required a new connection, leading to inefficiencies and slower page loads. HTTP/2 addressed these limitations by allowing multiple requests and responses over a single connection to improve speed and efficiency.
-HTTP/3 is the next phase of web communication. It overcomes some significant shortcomings of HTTP/2 to better meet the requirements of real-time communication use cases. It brings benefits like reduced connection establishment time, improved security measures, and enhanced performance.
-This article explores key differences between HTTP/2 and HTTP/3 and its impact on application performance and user experience.
+The rest of this article explores these differences in detail.
+Protocol
+The main distinction between HTTP/2 and HTTP/3 lies in their underlying transport protocols, TCP and QUIC. HTTP/2 over TCP, the backbone of Internet communication for decades, offers reliable, ordered delivery of a byte stream between applications. However, it has particular challenges.
+HTTP/2 TCP limitations
+Most TCP flavors implemented nowadays ensure data integrity by requiring that packets be processed in order. In any case, independent of the TCP flavor, the application layer won’t be able to read the results being transmitted until they are received in sequence. If a packet is lost, subsequent packets must wait until the missing packet is retransmitted and received. This causes delays and head-of-line blocking in multiplexed connections.
 ````
 
-### P8: HTTP/2 vs HTTP/3: A look at key differences and similarities (131 words)
+### P7: HTTP/2 and HTTP/3: what changed and why it matters (124 words)
 
-https://ably.com/topic/http-2-vs-http-3  
+https://flaviocopes.com/http2-http3  
 
 ````text
-That pesky Head of Line Blocking again
-HTTP/2 addressed HTTP-level head-of-line blocking problem by allowing resources to be sent multiplexed, broken up into chunks simultaneously over the same connection. However, TCP-level head-of-the line blocking can still occur as packets get lost and have to get resent in the correct order all over again.
-How is HTTP/2 different from HTTP/3?
-The aim of HTTP/3 is to provide fast, reliable, and secure web connections across all forms of devices by resolving transport-related issues of HTTP/2. To do this, it uses a different transport layer network protocol called QUIC, originally developed by Google.
-The fundamental difference between HTTP/2 and HTTP/3 is that HTTP/3 runs over QUIC, and QUIC runs over connectionless UDP instead of the connection-oriented TCP (used by all previous versions of HTTP).
+That’s the short summary, though it doesn’t show why those changes matter when a real page loads. We’ll start with the problem HTTP/1.1 ran into, follow one page load through all three versions, and wrap up with the choices you should make on a modern site.
+Here’s a quick look at how the three versions compare:
+What is the difference between HTTP/2 and HTTP/3?
+The main difference between HTTP/2 and HTTP/3 is the transport underneath. HTTP/2 multiplexes many requests over one TCP connection, so a single lost packet can stall every stream sharing it. HTTP/3 runs the same HTTP over QUIC on top of UDP, where a lost packet normally stalls only the stream it belongs to, and QUIC also sets up connections faster.
+````
+
+### P8: Understanding the Differences Between HTTP/2 and HTTP/3 in .NET (136 words)
+
+https://www.linkedin.com/pulse/understanding-differences-between-http2-http3-net-esmail-mahmoudian-bmcof  
+
+````text
+Key Differences
+          
+      
+        
+    Transport Protocol: HTTP/2 uses TCP, while HTTP/3 uses QUIC.
+    Connection Establishment: HTTP/2 relies on the TCP three-way handshake, which can add latency. HTTP/3 combines cryptographic and transport handshakes, reducing connection establishment time.
+    Multiplexing: Both protocols support multiplexing, but HTTP/3 optimizes this capability further.
+    Security: HTTP/2 encourages TLS for encryption but does not require it. HTTP/3 incorporates TLS 1.3 by default, enhancing security.
+    Error Recovery: HTTP/3 introduces novel error recovery features like forward error correction (FEC), minimizing congestion and packet loss.
+    Mobility: HTTP/3 supports connection migration, making it more suitable for mobile networks.
+      
+Impact on .NET Applications
+For .NET developers, the transition from HTTP/2 to HTTP/3 means improved performance and reliability for web applications. The faster connection setup and enhanced security features of HTTP/3 can lead to better user experiences and more efficient resource utilization.
 ````
 
 ## Prompt as sent
@@ -205,13 +211,14 @@ FACTS ALREADY VERIFIED:
 (none yet)
 
 PASSAGES:
-[P1] (from HTTP/3 vs HTTP/2 Performance: Is the Upgrade Worth It? | DebugBear)
-HTTP/3 vs HTTP/2: What Are the Main Performance Differences?
-HTTP/3 provides the same features as HTTP/2. The performance differences come from how HTTP messages are packaged and transported across the internet — from the 'how' rather than the 'what'.
-While HTTP/2 relies on the TCP protocol for transport, HTTP/3 uses the newer QUIC protocol, which approaches data transmission in a fundamentally different way. The goal of this switch was to make HTTP/2's features work more efficiently and speed up network communication (which sometimes happens, sometimes doesn't under real-world conditions).
-HTTP/3's main web performance benefits over HTTP/2 are as follows:
-Faster Connection Setup
-HTTP/2 requires separate handshakes for transport and authentication, which typically takes 2-3 round trips between server and browser before any actual data can be sent.
+[P1] (from Understanding the Differences Between HTTP/2 and HTTP/3 in .NET)
+Understanding the Differences Between HTTP/2 and HTTP/3 in .NET
+Introduction
+In the ever-evolving landscape of web development, understanding the differences between HTTP/2 and HTTP/3 is crucial for developers, especially those working with .NET. Both protocols aim to improve web performance, but they do so in different ways. This article explores the key differences between HTTP/2 and HTTP/3 and their impact on .NET applications.
+HTTP/2: The Evolution of HTTP/1.1
+HTTP/2 was designed to address the inefficiencies of HTTP/1.1, which required a new connection for each request. By allowing multiple requests and responses over a single connection, HTTP/2 significantly improved speed and efficiency. It introduced features like header compression and server push to enhance performance.
+HTTP/3: The Next Generation
+HTTP/3 builds on the foundation laid by HTTP/2 but introduces several improvements. The most notable change is the adoption of the QUIC transport protocol, which replaces TCP with UDP. This change reduces latency and avoids head-of-line blocking issues, leading to faster and more reliable connections.
 
 [P2] (from HTTP/2 vs HTTP/3: Key Differences Explained)
 HTTP/2 vs HTTP/3: Key Differences Explained
@@ -257,20 +264,10 @@ The differences are in the details and primarily there thanks to HTTP/3's use of
 - HTTP/2 can be negotiated directly in a TLS handshake with the ALPN extension, while HTTP/3 is over QUIC so it needs an Alt-Svc: header response first to inform the client about this fact.
 - The base HTTP/3 specification doesn't define prioritization itself. The HTTP/2 approach to prioritization has been deemed too complicated and is deprecated by the latest revision of the HTTP/2 specification RFC 9113. A simpler alternative, the Extensible Prioritization Scheme for HTTP (RFC 9218), has been published separately, which can be used in both HTTP/2 and HTTP/3.
 
-[P4] (from HTTP/3 vs HTTP/2 Performance: Is the Upgrade Worth It? | DebugBear)
-While HTTP/2 delivered major performance gains over HTTP/1.1, the differences between HTTP/3 vs HTTP/2 are more subtle.
-HTTP/3 doesn't add new functionality to HTTP/2 — instead, it adapts HTTP/2's existing features to work with QUIC, a next-generation transport protocol.
-Real-world performance differences between HTTP/3 vs HTTP/2 depend on several factors, such as the geographical distance between client and server, network quality, the number of files the page needs to download, whether it's a first-time visit to the domain, and others.
-If you're interested in the technical details, check out our in-depth guide to the HTTP/3 and QUIC protocols — in this article, we'll look into when it's worth adding HTTP/3 support to your website from an SEO and business standpoint.
+[P4] (from HTTP/2 - Wikipedia)
+HTTP/2 (originally named HTTP/2.0) is a major revision of the HTTP network protocol used by the World Wide Web. It was derived from the earlier experimental SPDY protocol, originally developed by Google.[1][2] HTTP/2 was developed by the HTTP Working Group (also called httpbis, where "bis" means "twice" in Latin) of the Internet Engineering Task Force (IETF).[3][4][5] HTTP/2 was the first new version of HTTP since HTTP/1.1, which was standardized in RFC 2068 in 1997. The Working Group presented HTTP/2 to the Internet Engineering Steering Group (IESG) for consideration as a Proposed Standard in December 2014,[6][7] and IESG approved it to publish as Proposed Standard on February 17, 2015 (and was updated in February 2020 in regard to TLS 1.3 and again in June 2022). The initial HTTP/2 specification was published as RFC 7540 on May 14, 2015.[8]
 
-[P5] (from HTTP/2 vs. HTTP/3)
-The rest of this article explores these differences in detail.
-Protocol
-The main distinction between HTTP/2 and HTTP/3 lies in their underlying transport protocols, TCP and QUIC. HTTP/2 over TCP, the backbone of Internet communication for decades, offers reliable, ordered delivery of a byte stream between applications. However, it has particular challenges.
-HTTP/2 TCP limitations
-Most TCP flavors implemented nowadays ensure data integrity by requiring that packets be processed in order. In any case, independent of the TCP flavor, the application layer won’t be able to read the results being transmitted until they are received in sequence. If a packet is lost, subsequent packets must wait until the missing packet is retransmitted and received. This causes delays and head-of-line blocking in multiplexed connections.
-
-[P6] (from HTTP/2 vs HTTP/3: A look at key differences and similarities)
+[P5] (from HTTP/2 vs HTTP/3: A look at key differences and similarities)
 In terms of syntax and semantic structure, HTTP/3 is similar to HTTP/2. HTTP/3 engages in the same kinds of request/response message exchanges, with a data format that contains methods, headers, status codes, and body. However, a significant difference HTTP/3 introduces is in the stacking order of protocol layers on top of UDP, as shown in the following diagram.
 
 Source: Kinsta
@@ -281,17 +278,33 @@ An overview of HTTP/2
 HTTP/2 is an extension of HTTP/1.1, not a replacement for it. The application semantics remain the same, with the same HTTP methods, status codes, URIs, and header fields.
 Every HTTP/2 connection starts as HTTP/1.1 and the connection upgrades if the client supports HTTP/2. HTTP/2 uses a single TCP connection between the client and the server, which remains open for the duration of the interaction.
 
-[P7] (from HTTP/2 vs. HTTP/3)
-The Internet has witnessed a remarkable transformation from the slow-loading pages in the early days to the lightning-fast web experiences today. The limitations of the early HTTP/1.1 protocol became evident very quickly; each request required a new connection, leading to inefficiencies and slower page loads. HTTP/2 addressed these limitations by allowing multiple requests and responses over a single connection to improve speed and efficiency.
-HTTP/3 is the next phase of web communication. It overcomes some significant shortcomings of HTTP/2 to better meet the requirements of real-time communication use cases. It brings benefits like reduced connection establishment time, improved security measures, and enhanced performance.
-This article explores key differences between HTTP/2 and HTTP/3 and its impact on application performance and user experience.
+[P6] (from HTTP/2 vs. HTTP/3)
+The rest of this article explores these differences in detail.
+Protocol
+The main distinction between HTTP/2 and HTTP/3 lies in their underlying transport protocols, TCP and QUIC. HTTP/2 over TCP, the backbone of Internet communication for decades, offers reliable, ordered delivery of a byte stream between applications. However, it has particular challenges.
+HTTP/2 TCP limitations
+Most TCP flavors implemented nowadays ensure data integrity by requiring that packets be processed in order. In any case, independent of the TCP flavor, the application layer won’t be able to read the results being transmitted until they are received in sequence. If a packet is lost, subsequent packets must wait until the missing packet is retransmitted and received. This causes delays and head-of-line blocking in multiplexed connections.
 
-[P8] (from HTTP/2 vs HTTP/3: A look at key differences and similarities)
-That pesky Head of Line Blocking again
-HTTP/2 addressed HTTP-level head-of-line blocking problem by allowing resources to be sent multiplexed, broken up into chunks simultaneously over the same connection. However, TCP-level head-of-the line blocking can still occur as packets get lost and have to get resent in the correct order all over again.
-How is HTTP/2 different from HTTP/3?
-The aim of HTTP/3 is to provide fast, reliable, and secure web connections across all forms of devices by resolving transport-related issues of HTTP/2. To do this, it uses a different transport layer network protocol called QUIC, originally developed by Google.
-The fundamental difference between HTTP/2 and HTTP/3 is that HTTP/3 runs over QUIC, and QUIC runs over connectionless UDP instead of the connection-oriented TCP (used by all previous versions of HTTP).
+[P7] (from HTTP/2 and HTTP/3: what changed and why it matters)
+That’s the short summary, though it doesn’t show why those changes matter when a real page loads. We’ll start with the problem HTTP/1.1 ran into, follow one page load through all three versions, and wrap up with the choices you should make on a modern site.
+Here’s a quick look at how the three versions compare:
+What is the difference between HTTP/2 and HTTP/3?
+The main difference between HTTP/2 and HTTP/3 is the transport underneath. HTTP/2 multiplexes many requests over one TCP connection, so a single lost packet can stall every stream sharing it. HTTP/3 runs the same HTTP over QUIC on top of UDP, where a lost packet normally stalls only the stream it belongs to, and QUIC also sets up connections faster.
+
+[P8] (from Understanding the Differences Between HTTP/2 and HTTP/3 in .NET)
+Key Differences
+          
+      
+        
+    Transport Protocol: HTTP/2 uses TCP, while HTTP/3 uses QUIC.
+    Connection Establishment: HTTP/2 relies on the TCP three-way handshake, which can add latency. HTTP/3 combines cryptographic and transport handshakes, reducing connection establishment time.
+    Multiplexing: Both protocols support multiplexing, but HTTP/3 optimizes this capability further.
+    Security: HTTP/2 encourages TLS for encryption but does not require it. HTTP/3 incorporates TLS 1.3 by default, enhancing security.
+    Error Recovery: HTTP/3 introduces novel error recovery features like forward error correction (FEC), minimizing congestion and packet loss.
+    Mobility: HTTP/3 supports connection migration, making it more suitable for mobile networks.
+      
+Impact on .NET Applications
+For .NET developers, the transition from HTTP/2 to HTTP/3 means improved performance and reliability for web applications. The faster connection setup and enhanced security features of HTTP/3 can lead to better user experiences and more efficient resource utilization.
 
 ````
 

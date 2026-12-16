@@ -3,8 +3,8 @@
 **Question:** How many papers did Kunihiko Kodaira publish by 1941?
 
 Category: simpleqa · as_of: - · mode rounds, budget standard
-The system assumes you cache the prompt and schema where you host the model. Tokens: 1800 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
-Model requests stopped before sending: 1. Seconds: 10.6.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1738 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 14.7.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 10.6.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | How many papers did Kunihiko Kodaira publish by 1941? | results | 1 | 0.86 |  |
-| exa | many papers Kunihiko Kodaira publish 1941 | results | 6 | 1.25 |  |
-| wikipedia | many papers Kunihiko Kodaira publish 1941 | results | 1 | 1.406 |  |
-| jina | How many papers did Kunihiko Kodaira publish by 1941? | results | 6 | 1.547 |  |
-| jina | many papers Kunihiko Kodaira publish 1941 | results | 6 | 1.625 |  |
-| tavily | many papers Kunihiko Kodaira publish 1941 | results | 6 | 1.688 |  |
-| exa | How many papers did Kunihiko Kodaira publish by 1941? | results | 6 | 2.141 |  |
-| tavily | How many papers did Kunihiko Kodaira publish by 1941? | results | 6 | 2.344 |  |
+| wikipedia | How many papers did Kunihiko Kodaira publish by 1941? | results | 1 | 0.843 |  |
+| exa | How many papers did Kunihiko Kodaira publish by 1941? | results | 6 | 1.031 |  |
+| exa | many papers Kunihiko Kodaira publish 1941 | results | 6 | 1.187 |  |
+| wikipedia | many papers Kunihiko Kodaira publish 1941 | results | 1 | 1.218 |  |
+| jina | How many papers did Kunihiko Kodaira publish by 1941? | results | 6 | 1.656 |  |
+| tavily | How many papers did Kunihiko Kodaira publish by 1941? | results | 6 | 1.781 |  |
+| tavily | many papers Kunihiko Kodaira publish 1941 | results | 6 | 2.781 |  |
+| jina | many papers Kunihiko Kodaira publish 1941 | results | 6 | 5.218 |  |
 
 Retries after rate limits: 0.
 
@@ -31,10 +31,10 @@ Retries after rate limits: 0.
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
 | 1 | read | mail.almerja.net | Kunihiko Kodaira |  | https://mail.almerja.net/more.php?idm=93692 |
-| 2 | read | mail.almerja.com | Kunihiko Kodaira |  | https://mail.almerja.com/more.php?idm=93692 |
-| 3 | read | intlpress.com | PREFACE TO KODAIRA'S ISSUE |  | https://intlpress.com/site/pub/files/_fulltext/journals/ajm/2000/0004/0001/AJM-2000-0004-0001-f001.pdf |
-| 4 | read | en.wikipedia.org | Kunihiko Kodaira |  | https://en.wikipedia.org/wiki/Kunihiko_Kodaira |
-| 5 | read | mathsoc.jp | Centennial Anniversary of the Birth of Kunihiko Kodaira - Kunihiko Kodaira's works |  | https://www.mathsoc.jp/en/meeting/kodaira100/works.html |
+| 2 | read | en.wikipedia.org | Kunihiko Kodaira |  | https://en.wikipedia.org/wiki/Kunihiko_Kodaira |
+| 3 | read | mathsoc.jp | Centennial Anniversary of the Birth of Kunihiko Kodaira - Kunihiko Kodaira's works |  | https://www.mathsoc.jp/en/meeting/kodaira100/works.html |
+| 4 | read | intlpress.com | PREFACE TO KODAIRA'S ISSUE |  | https://intlpress.com/site/pub/files/_fulltext/journals/ajm/2000/0004/0001/AJM-2000-0004-0001-f001.pdf |
+| 5 | read | mathshistory.st-andrews.ac.uk | Kunihiko Kodaira |  | https://mathshistory.st-andrews.ac.uk/LMS/kodaira_lms_obit.pdf |
 | 6 | read | mathshistory.st-andrews.ac.uk | Kunihiko Kodaira (1915 - 1997) - Biography - MacTutor History of Mathematics |  | https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira/ |
 | 7 | read | en.wikipedia.org | List of Japanese inventions and discoveries |  | https://en.wikipedia.org/wiki/List_of_Japanese_inventions_and_discoveries |
 
@@ -48,7 +48,7 @@ Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a
 
 ### P1: Kunihiko Kodaira (122 words)
 
-https://mail.almerja.com/more.php?idm=93692  
+https://mail.almerja.net/more.php?idm=93692  
 
 ````text
 Kodaira graduated from the University of Tokyo in March 1938 with a Bachelor of Science in mathematics. Not content with one degree, he graduated from the physics department at the University of Tokyo in March 1941 with a Bachelor of Science in physics. We note that by 1941 he already had ten papers published. During these years while he studied physics he became more friendly with the Iyanaga family. In addition to Seiko, Shokichi Iyanaga's daughter, there were two boys in the family. Both achieved much in their lives: Kyojiro Iyanaga became president of Nikon Optics, and Teizo Iyanaga became a professor of Japanese history at the University of Tokyo. Tazuku Nakajima organised concerts and Kodaira accompanied the violinists on the piano.
@@ -87,7 +87,36 @@ was already turning worse in 1943!
 KUNIHIKO KODAIRA AS I HAVE SEEN HIM xvii
 ````
 
-### P4: Kunihiko Kodaira (131 words)
+### P4: PREFACE TO KODAIRA'S ISSUE (130 words)
+
+https://intlpress.com/site/pub/files/_fulltext/journals/ajm/2000/0004/0001/AJM-2000-0004-0001-f001.pdf  
+
+````text
+when he left the United States for Japan.
+I have explained how my selection of papers from Kodaira's Collected Works
+was motivated. Among them are eight joint papers by Kodaira and Spencer. Atiyah
+characterized the collaboration between the two, from which I profited so much: "The
+Kodaira-Spencer collaboration was more than just a working relationship. The two
+had very different personalities which were complementary. Kodaira's shyness and
+reticence were balanced by Spencer's dynamism. In the world of university politics
+Spencer was able to exercise his talents on Kodaira's behalf, providing a protective
+environment in which Kodaira's mathematical talents could flourish."
+I now begin to go into more detail concerning some of the selected papers. In [28]
+results of earlier papers are incorporated. Sheaves do not occur yet. The theory of
+````
+
+### P5: Kunihiko Kodaira - Wikipedia (161 words)
+
+https://en.wikipedia.org/wiki/Kunihiko_Kodaira  
+
+````text
+Kunihiko Kodaira (小平 邦彦, Kodaira Kunihiko; Japanese pronunciation: [kodaꜜiɾa kɯɲiꜜçi̥ko], 16 March 1915 – 26 July 1997) was a Japanese mathematician known for distinguished work in algebraic geometry and the theory of complex manifolds, and as the founder of the Japanese school of algebraic geometers.[1] He was awarded a Fields Medal in 1954, being the first Japanese national to receive this honour.[1]
+Early life and education
+[edit]
+Kunihiko Kodaira was born in Tokyo on Tuesday, March 16, 1915. He graduated from the University of Tokyo in 1938 with a degree in mathematics and also graduated from the physics department at the University of Tokyo in 1941. During the war years he worked in isolation, but was able to master Hodge theory as it then stood. He obtained his PhD from the University of Tokyo in 1949, with a thesis entitled Harmonic fields in Riemannian manifolds.[2] He was involved in cryptographic work from about 1944, while holding an academic post in Tokyo.
+````
+
+### P6: Kunihiko Kodaira (131 words)
 
 https://mail.almerja.net/more.php?idm=93692  
 
@@ -101,7 +130,25 @@ Books:
 - W L Baily (ed.), Kunihiko Kodaira: Collected Works Vol II (Princeton, 1975).
 ````
 
-### P5: Kunihiko Kodaira - Biography (132 words)
+### P7: PREFACE TO KODAIRA'S ISSUE (130 words)
+
+https://intlpress.com/site/pub/files/_fulltext/journals/ajm/2000/0004/0001/AJM-2000-0004-0001-f001.pdf  
+
+````text
+In 1954, Kodaira shared the Fields Medals with J.P. Serre at the International
+Congress of Mathematicians held in Amsterdam that year. In 1957 Kodaira received
+the Japan Academy Prize and in the same year, the Cultural Medal, bestowed by the
+Emperor of Japan on only a very few Japanese citizens each year. Kodaira became a
+member of the Japan Academy in 1965.
+Kodaira's earliest papers reflect a wide range of interests and were co-authored
+with several Japanese mathematicians of interests quite different from each other,
+including M. Abe, S. lyanaga, and S. Kakutani.
+After this initial period, Kodaira's work may be subdivided into several fields.
+Undoubtedly one of the most important influences on Kodaira's work was that of
+Hermann Weyl, whose work on solutions of partial differential equations using Hilbert
+````
+
+### P8: Kunihiko Kodaira - Biography (132 words)
 
 https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira/  
 
@@ -112,48 +159,6 @@ References (show)
 - Biography in Encyclopaedia Britannica. http://www.britannica.com/biography/Kodaira-Kunihiko,Encyclopaedia Britannica
 - W L Baily (ed.), Kunihiko Kodaira: Collected Works Vol I (Princeton, 1975).
 - W L Baily (ed.), Kunihiko Kodaira: Collected Works Vol II (Princeton, 1975).
-````
-
-### P6: Kunihiko Kodaira - Wikipedia (161 words)
-
-https://en.wikipedia.org/wiki/Kunihiko_Kodaira  
-
-````text
-Kunihiko Kodaira (小平 邦彦, Kodaira Kunihiko; Japanese pronunciation: [kodaꜜiɾa kɯɲiꜜçi̥ko], 16 March 1915 – 26 July 1997) was a Japanese mathematician known for distinguished work in algebraic geometry and the theory of complex manifolds, and as the founder of the Japanese school of algebraic geometers.[1] He was awarded a Fields Medal in 1954, being the first Japanese national to receive this honour.[1]
-Early life and education
-[edit]
-Kunihiko Kodaira was born in Tokyo on Tuesday, March 16, 1915. He graduated from the University of Tokyo in 1938 with a degree in mathematics and also graduated from the physics department at the University of Tokyo in 1941. During the war years he worked in isolation, but was able to master Hodge theory as it then stood. He obtained his PhD from the University of Tokyo in 1949, with a thesis entitled Harmonic fields in Riemannian manifolds.[2] He was involved in cryptographic work from about 1944, while holding an academic post in Tokyo.
-````
-
-### P7: PREFACE TO KODAIRA'S ISSUE (120 words)
-
-https://intlpress.com/site/pub/files/_fulltext/journals/ajm/2000/0004/0001/AJM-2000-0004-0001-f001.pdf  
-
-````text
-soon published. They appeared in fact in this famous journal and Kodaira's paper
-attracted the attention of Hermann Weyl. Kodaira obtained thus an invitation letter
-from Hermann Weyl to the Institute in Princeton in 1949 (though he could not take
-his family.)
-His book [3] contains a number of his letters to Seiko written in the period August
-1949 through September 1950, showing how he was amazed in arriving in the U.S.
-from Japan which was in ruins. I had a chance to see him again in August 1950
-when participating in the first International Congress of Mathematicians after the
-War which took place in Harvard University.
-In 1949, Kodaira had been kindly welcomed by smiling Hermann Weyl, who seemed,
-````
-
-### P8: Kunihiko Kodaira (129 words)
-
-https://mail.almerja.net/more.php?idm=93692  
-
-````text
-- F Hirzebruch, Kunihiko Kodaira: Mathematician, friend and teacher, in Kodaira's issue, Asian J. Math. 4 (1) (2000), v-xiii.
-- S Iyanaga, Kunihiko Kodaira as I have seen him, in Kodaira's issue, Asian J. Math. 4 (1) (2000), xiv-xix.
-- J Kirkup, Obituary: Kunihiko Kodaira, The Independent (Thursday, 7 August 1997).
-- K Kodaira, The works of Kunihiko Kodaira (Spanish), Gac. R. Soc. Mat. Esp. 16 (1) (2013), 169-183.
-- J Kohn, Remembering Professor K Kodaira, in Kodaira's issue, Asian J. Math. 4 (1) (2000), xx-xxi.
-- Y Miyaoka, Kunihiko Kodaira (Fields Medal 1954), Graduate School of Mathematical Sciences, The University of Tokyo.
-- Y Miyaoka and K Ueno, Life of Kunihiko Kodaira, in S-S Chern and F Hirzebruch, Wolf Prize in Mathematics Vol I (World Scientific, 2000), 626-647.
 ````
 
 ## Prompt as sent
@@ -212,7 +217,26 @@ was already turning worse in 1943!
 
 KUNIHIKO KODAIRA AS I HAVE SEEN HIM xvii
 
-[P4] (from Kunihiko Kodaira)
+[P4] (from PREFACE TO KODAIRA'S ISSUE)
+when he left the United States for Japan.
+I have explained how my selection of papers from Kodaira's Collected Works
+was motivated. Among them are eight joint papers by Kodaira and Spencer. Atiyah
+characterized the collaboration between the two, from which I profited so much: "The
+Kodaira-Spencer collaboration was more than just a working relationship. The two
+had very different personalities which were complementary. Kodaira's shyness and
+reticence were balanced by Spencer's dynamism. In the world of university politics
+Spencer was able to exercise his talents on Kodaira's behalf, providing a protective
+environment in which Kodaira's mathematical talents could flourish."
+I now begin to go into more detail concerning some of the selected papers. In [28]
+results of earlier papers are incorporated. Sheaves do not occur yet. The theory of
+
+[P5] (from Kunihiko Kodaira - Wikipedia)
+Kunihiko Kodaira (小平 邦彦, Kodaira Kunihiko; Japanese pronunciation: [kodaꜜiɾa kɯɲiꜜçi̥ko], 16 March 1915 – 26 July 1997) was a Japanese mathematician known for distinguished work in algebraic geometry and the theory of complex manifolds, and as the founder of the Japanese school of algebraic geometers.[1] He was awarded a Fields Medal in 1954, being the first Japanese national to receive this honour.[1]
+Early life and education
+[edit]
+Kunihiko Kodaira was born in Tokyo on Tuesday, March 16, 1915. He graduated from the University of Tokyo in 1938 with a degree in mathematics and also graduated from the physics department at the University of Tokyo in 1941. During the war years he worked in isolation, but was able to master Hodge theory as it then stood. He obtained his PhD from the University of Tokyo in 1949, with a thesis entitled Harmonic fields in Riemannian manifolds.[2] He was involved in cryptographic work from about 1944, while holding an academic post in Tokyo.
+
+[P6] (from Kunihiko Kodaira)
 Kunihiko Kodaira was friend and teacher for me. My wife and I remember our last visit to the Kodairas' house in Tokyo. He was working at the kitchen table on textbooks for secondary schools. Seiko Kodaira had to push the papers away when preparing the meal. In 1995 I congratulated him on his eightieth birthday. He answered in his charming way. But when we came to Tokyo in 1996, he was already in the hospital. We could not talk to him anymore.
 Kodaira's wife, Seiko, died in January 2000, two and a half years after her husband.
 - Biography in Encyclopaedia Britannica. 
@@ -221,40 +245,26 @@ Books:
 - W L Baily (ed.), Kunihiko Kodaira: Collected Works Vol I (Princeton, 1975).
 - W L Baily (ed.), Kunihiko Kodaira: Collected Works Vol II (Princeton, 1975).
 
-[P5] (from Kunihiko Kodaira - Biography)
+[P7] (from PREFACE TO KODAIRA'S ISSUE)
+In 1954, Kodaira shared the Fields Medals with J.P. Serre at the International
+Congress of Mathematicians held in Amsterdam that year. In 1957 Kodaira received
+the Japan Academy Prize and in the same year, the Cultural Medal, bestowed by the
+Emperor of Japan on only a very few Japanese citizens each year. Kodaira became a
+member of the Japan Academy in 1965.
+Kodaira's earliest papers reflect a wide range of interests and were co-authored
+with several Japanese mathematicians of interests quite different from each other,
+including M. Abe, S. lyanaga, and S. Kakutani.
+After this initial period, Kodaira's work may be subdivided into several fields.
+Undoubtedly one of the most important influences on Kodaira's work was that of
+Hermann Weyl, whose work on solutions of partial differential equations using Hilbert
+
+[P8] (from Kunihiko Kodaira - Biography)
 Kunihiko Kodaira was friend and teacher for me. My wife and I remember our last visit to the Kodairas' house in Tokyo. He was working at the kitchen table on textbooks for secondary schools. Seiko Kodaira had to push the papers away when preparing the meal. In 1995 I congratulated him on his eightieth birthday. He answered in his charming way. But when we came to Tokyo in 1996, he was already in the hospital. We could not talk to him anymore.
 Kodaira's wife, Seiko, died in January 2000, two and a half years after her husband.
 References (show)
 - Biography in Encyclopaedia Britannica. http://www.britannica.com/biography/Kodaira-Kunihiko,Encyclopaedia Britannica
 - W L Baily (ed.), Kunihiko Kodaira: Collected Works Vol I (Princeton, 1975).
 - W L Baily (ed.), Kunihiko Kodaira: Collected Works Vol II (Princeton, 1975).
-
-[P6] (from Kunihiko Kodaira - Wikipedia)
-Kunihiko Kodaira (小平 邦彦, Kodaira Kunihiko; Japanese pronunciation: [kodaꜜiɾa kɯɲiꜜçi̥ko], 16 March 1915 – 26 July 1997) was a Japanese mathematician known for distinguished work in algebraic geometry and the theory of complex manifolds, and as the founder of the Japanese school of algebraic geometers.[1] He was awarded a Fields Medal in 1954, being the first Japanese national to receive this honour.[1]
-Early life and education
-[edit]
-Kunihiko Kodaira was born in Tokyo on Tuesday, March 16, 1915. He graduated from the University of Tokyo in 1938 with a degree in mathematics and also graduated from the physics department at the University of Tokyo in 1941. During the war years he worked in isolation, but was able to master Hodge theory as it then stood. He obtained his PhD from the University of Tokyo in 1949, with a thesis entitled Harmonic fields in Riemannian manifolds.[2] He was involved in cryptographic work from about 1944, while holding an academic post in Tokyo.
-
-[P7] (from PREFACE TO KODAIRA'S ISSUE)
-soon published. They appeared in fact in this famous journal and Kodaira's paper
-attracted the attention of Hermann Weyl. Kodaira obtained thus an invitation letter
-from Hermann Weyl to the Institute in Princeton in 1949 (though he could not take
-his family.)
-His book [3] contains a number of his letters to Seiko written in the period August
-1949 through September 1950, showing how he was amazed in arriving in the U.S.
-from Japan which was in ruins. I had a chance to see him again in August 1950
-when participating in the first International Congress of Mathematicians after the
-War which took place in Harvard University.
-In 1949, Kodaira had been kindly welcomed by smiling Hermann Weyl, who seemed,
-
-[P8] (from Kunihiko Kodaira)
-- F Hirzebruch, Kunihiko Kodaira: Mathematician, friend and teacher, in Kodaira's issue, Asian J. Math. 4 (1) (2000), v-xiii.
-- S Iyanaga, Kunihiko Kodaira as I have seen him, in Kodaira's issue, Asian J. Math. 4 (1) (2000), xiv-xix.
-- J Kirkup, Obituary: Kunihiko Kodaira, The Independent (Thursday, 7 August 1997).
-- K Kodaira, The works of Kunihiko Kodaira (Spanish), Gac. R. Soc. Mat. Esp. 16 (1) (2013), 169-183.
-- J Kohn, Remembering Professor K Kodaira, in Kodaira's issue, Asian J. Math. 4 (1) (2000), xx-xxi.
-- Y Miyaoka, Kunihiko Kodaira (Fields Medal 1954), Graduate School of Mathematical Sciences, The University of Tokyo.
-- Y Miyaoka and K Ueno, Life of Kunihiko Kodaira, in S-S Chern and F Hirzebruch, Wolf Prize in Mathematics Vol I (World Scientific, 2000), 626-647.
 
 ````
 

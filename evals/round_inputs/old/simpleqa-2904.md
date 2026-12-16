@@ -3,8 +3,8 @@
 **Question:** What were the first, middle, and last names of the 13th Deputy Speaker of the National Assembly of Pakistan?
 
 Category: simpleqa · as_of: - · mode rounds, budget standard
-The system assumes you cache the prompt and schema where you host the model. Tokens: 2654 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
-Model requests stopped before sending: 1. Seconds: 16.6.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 3020 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 17.5.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 16.6.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| tavily | What were the first, middle, and last names of the 13th Deputy Speaker of the National Assembly of Pakistan? | results | 6 | 0.516 |  |
-| tavily | first middle last 13th Deputy Speaker National Assembly Pakistan | results | 6 | 0.516 |  |
-| exa | first middle last 13th Deputy Speaker National Assembly Pakistan | results | 6 | 0.875 |  |
-| wikipedia | What were the first, middle, and last names of the 13th Deputy Speaker of the National Assembly of Pakistan? | results | 6 | 0.984 |  |
-| wikipedia | first middle last 13th Deputy Speaker National Assembly Pakistan | results | 6 | 1.0 |  |
-| exa | What were the first, middle, and last names of the 13th Deputy Speaker of the National Assembly of Pakistan? | results | 6 | 1.157 |  |
-| jina | What were the first, middle, and last names of the 13th Deputy Speaker of the National Assembly of Pakistan? | results | 6 | 1.797 |  |
-| jina | first middle last 13th Deputy Speaker National Assembly Pakistan | results | 6 | 3.141 |  |
+| exa | first middle last 13th Deputy Speaker National Assembly Pakistan | results | 6 | 1.047 |  |
+| exa | What were the first, middle, and last names of the 13th Deputy Speaker of the National Assembly of Pakistan? | results | 6 | 1.047 |  |
+| tavily | first middle last 13th Deputy Speaker National Assembly Pakistan | results | 6 | 1.047 |  |
+| wikipedia | first middle last 13th Deputy Speaker National Assembly Pakistan | results | 6 | 1.11 |  |
+| wikipedia | What were the first, middle, and last names of the 13th Deputy Speaker of the National Assembly of Pakistan? | results | 6 | 1.75 |  |
+| jina | What were the first, middle, and last names of the 13th Deputy Speaker of the National Assembly of Pakistan? | results | 6 | 2.094 |  |
+| tavily | What were the first, middle, and last names of the 13th Deputy Speaker of the National Assembly of Pakistan? | results | 6 | 3.454 |  |
+| jina | first middle last 13th Deputy Speaker National Assembly Pakistan | results | 6 | 3.547 |  |
 
 Retries after rate limits: 0.
 
@@ -31,12 +31,13 @@ Retries after rate limits: 0.
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
 | 1 | read | en.wikipedia.org | Deputy Speaker of the National Assembly of Pakistan |  | https://en.wikipedia.org/wiki/Deputy_Speaker_of_the_National_Assembly_of_Pakistan |
-| 2 | not needed | na.gov.pk | National Assembly of Pakistan |  | https://na.gov.pk/en/dep_spkrs_list.php/content.php?id=13 |
-| 3 | read | en.wikipedia.org | Mohammad Nawaz Khokhar |  | https://en.wikipedia.org/wiki/Mohammad_Nawaz_Khokhar |
-| 4 | read | en.wikipedia.org | Parliament of Pakistan |  | https://en.wikipedia.org/wiki/Parliament_of_Pakistan |
-| 5 | read | pakinformation.com | Former Deputy Speakers of the National Assembly Ex Deputy Speaker Names 2026 |  | http://www.pakinformation.com/na/ex-deputy-speaker.html |
-| 6 | not needed | na.gov.pk | Deputy Speakers |  | https://na.gov.pk/en/dep_spkrs_list.php |
-| 7 | not needed | na.gov.pk | National Assembly of Pakistan |  | https://na.gov.pk/en/content.php?id=24 |
+| 2 | read | en.wikipedia.org | Mohammad Nawaz Khokhar |  | https://en.wikipedia.org/wiki/Mohammad_Nawaz_Khokhar |
+| 3 | not needed | na.gov.pk | National Assembly of Pakistan |  | https://na.gov.pk/en/dep_spkrs_list.php/content.php?id=13 |
+| 4 | read | reference.org | Deputy Speaker of the National Assembly of Pakistan - Reference.org |  | https://reference.org/facts/Deputy_Speaker_of_the_National_Assembly_of_Pakistan/v59SFoUK |
+| 5 | read | vshyne.org | Deputy Speakers of National Assembly of Pakistan – VShyne.org |  | https://vshyne.org/deputy-speakers-of-national-assembly-of-pakistan |
+| 6 | read | en.wikipedia.org | Parliament of Pakistan |  | https://en.wikipedia.org/wiki/Parliament_of_Pakistan |
+| 7 | not needed | na.gov.pk | Deputy Speakers |  | https://na.gov.pk/en/dep_spkrs_list.php |
+| 8 | read | pakinformation.com | Former Deputy Speakers of the National Assembly Ex Deputy Speaker Names 2026 |  | https://pakinformation.com/na/ex-deputy-speaker.html |
 
 ## Search results not picked
 
@@ -48,7 +49,7 @@ Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a
 
 ### P1: Former Deputy Speakers of National Assembly (133 words)
 
-http://www.pakinformation.com/na/ex-deputy-speaker.html  
+https://pakinformation.com/na/ex-deputy-speaker.html  
 
 ````text
 Detail Deputy Speakers of the National Assembly Pakistan
@@ -57,7 +58,7 @@ Deputy Speakers is elected as a nominee of a political party. Deputy Speaker Qoo
 
 ### P2: Former Deputy Speakers of National Assembly (142 words)
 
-http://www.pakinformation.com/na/ex-deputy-speaker.html  
+https://pakinformation.com/na/ex-deputy-speaker.html  
 
 ````text
 List of Ex Deputy Speakers of National Assembly
@@ -110,7 +111,17 @@ References
 - ↑ "Larger than life". The News International (newspaper). 17 January 2021. Retrieved 19 September 2021.
 ````
 
-### P4: Deputy Speaker of the National Assembly of Pakistan - Wikipedia (160 words)
+### P4: Deputy Speaker of the National Assembly of Pakistan - Reference.org (159 words)
+
+https://reference.org/facts/Deputy_Speaker_of_the_National_Assembly_of_Pakistan/v59SFoUK  
+
+````text
+The deputy speaker of the National Assembly of Pakistan presides over the assembly whenever the speaker is absent or unable to perform his or her duties. The office has its roots in 1947 when the Deputy Speaker was addressed as the Deputy President of the legislative assembly. After the ratification of the 1973 Constitution of Pakistan, the office was re-established. Currently, the position of Deputy Speaker is held by Ghulam Mustafa Shah who was elected by the National Assembly of Pakistan on 1 March 2024 along with the Speaker Ayaz Sadiq.
+Role and Responsibilities
+The office of the Deputy Speaker of the National Assembly is created by Article 53 of the Chapter 2 in Part III of the Constitution of Pakistan. The Deputy Speaker acts as Speaker on occasions when the Speaker is unable to do so. If both the Speaker and Deputy Speaker are unable to fulfil the role, another person is appointed to temporarily act as Speaker.1
+````
+
+### P5: Deputy Speaker of the National Assembly of Pakistan - Wikipedia (160 words)
 
 https://en.wikipedia.org/wiki/Deputy_Speaker_of_the_National_Assembly_of_Pakistan  
 
@@ -121,34 +132,21 @@ Role and Responsibilities
 The office of the Deputy Speaker of the National Assembly is created by Article 53 of the Chapter 2 in Part III of the Constitution of Pakistan. The Deputy Speaker acts as Speaker on occasions when the Speaker is unable to do so. If both the Speaker and Deputy Speaker are unable to fulfil the role, another person is appointed to temporarily act as Speaker.[1]
 ````
 
-### P5: Parliament of Pakistan - Wikipedia (140 words)
+### P6: Deputy Speaker of the National Assembly of Pakistan - Reference.org (394 words)
 
-https://en.wikipedia.org/wiki/Parliament_of_Pakistan  
-
-````text
-2008 Election
-[edit]
-The date of next General Election was fixed for 28 January 2008. After the assassination of Muhtarma Benazir Bhutto on 27 December 2007, date of election was rescheduled for 18 February 2008. The first session of the National Assembly was held on 17 March 2008. Dr. Fehmida Mirza and Mr. Fasial Karim Kundi were elected Speaker and Deputy Speaker of the National Assembly respectively on 19 March 2008. Syed Yousaf Raza Gilani was elected the Prime Minister of Pakistan by the house on 24 March 2008 and unanimously obtained the Vote of Confidence from the house on 29 March 2008. Mr. Pervez Musharraf submitted his resignation from his office to the Speaker National Assembly on 18 August 2008 and Mr. Asif Ali Zardari was elected 13th President of Pakistan for next five years on 6 September 2008.
-````
-
-### P6: Deputy Speaker of the National Assembly of Pakistan - Wikipedia (418 words)
-
-https://en.wikipedia.org/wiki/Deputy_Speaker_of_the_National_Assembly_of_Pakistan  
+https://reference.org/facts/Deputy_Speaker_of_the_National_Assembly_of_Pakistan/v59SFoUK  
 
 ````text
 List
-[edit]
-| Deputy Speakers of the National Assembly |  |  |  | 
-|---|---|---|---|
+Deputy Speakers of the National Assembly
 | Order | Deputy Speaker | Time Duration | Party | 
 |---|---|---|---|
-| — | Maulvi Tamizuddin Khan | 23 February 1948 – 23 February 1948 | Pakistan Muslim League | 
-| 1 | Cecil Edward Gibbon | 23 February 1948 – 13 December 1948 |  | 
-| 2 | Muhammad Hashim Gazdar | 23 February 1948 – 24 October 1954 |  | 
-| 3 | Cecil Edward Gibbon | 12 August 1955 – 7 October 1958 |  | 
+| 1 | Maulvi Tamizuddin Khan | 23 February 1948 – 13 December 1948 | Pakistan Muslim League | 
+| 2 | Muhammad Hashim Gazdar | 28 March 1953 – 24 October 1954 |  | 
+| 3 | Cecil Edward Gibbon | 12 August 1955 – 07 October 1958 |  | 
 | 4 | Mohammad Afzal Cheema | 11 June 1962 – 12 January 1965 |  | 
-| 5 | Mohammad Abul Quasem | 11 June 1962 – 12 January 1965 |  | 
-| 6 | Fazal Elahi Chaudhry | 12 January 1965 – 25 March 1969 |  | 
+| 5 | Abdul Kasem | 11 June 1962 – 12 January 1965 |  | 
+| 6 | Fazal Ilahi Chaudhry | 12 January 1965 – 25 March 1969 |  | 
 | 7 | A. T. M. Abdul Mateen | 12 January 1965 – 25 March 1969 |  | 
 | 8 | Mohammad Haneef Khan | 15 August 1972 – 10 August 1973 |  | 
 | 9 | Ashraf Khatoon Abbasi | 11 August 1973 – 10 January 1977 | Pakistan Peoples Party | 
@@ -163,26 +161,45 @@ List
 | 18 | Murtaza Javed Abbasi | 3 June 2013 – 31 May 2018 | Pakistan Muslim League (N) | 
 | 19 | Qasim Suri | 15 August 2018 – 16 April 2022 | Pakistan Tehreek-e-Insaf | 
 | 20 | Zahid Akram Durrani | 21 April 2022- 9 August 2023 | Jamiat Ulema-e-Islam (F) | 
-| 21 | Syed Ghulam Mustafa Shah | 1 March 2024- Incumbent | Pakistan Peoples Party |
+| 21 | Syed Ghulam Mustafa Shah | 01 March 2024- Incumbent | Pakistan Peoples Party |
 ````
 
-### P7: Parliament of Pakistan - Wikipedia (133 words)
+### P7: Former Deputy Speakers of National Assembly (236 words)
+
+https://pakinformation.com/na/ex-deputy-speaker.html  
+
+````text
+Names of Former Deputy Speakers of National Assembly
+| No. | Name | From | To | 
+| 01. | C. E. Gibbon | 12-08-1955 | 07-10-1958 | 
+| 02. | Ch. Mohammad Afzal Cheema (Senior) | 11-06-1962 | 12-01-1965 | 
+| 03. | Abul Kasem (2nd) | 11-06-1962 | 12-01-1965 | 
+| 04. | Fazal Elahi Chaudhry (Senior) | 12-01-1965 | 25-03-1969 | 
+| 05. | A.T.M Abdul Mateen (2nd) | 12-01-1965 | 25-03-1969 | 
+| 06. | Mohammad Haneef Khan | 15-08-1972 | 10-08-1973 | 
+| 07. | Begum Ashraf Khatoon Abbasi | 11-08-1973 | 10-01-1977 | 
+| 08. | Abdul Fateh | 27-03-1977 | 05-07-1977 | 
+| 09. | Wazir Ahmed Jogezai | 22-03-1985 | 29-05-1988 | 
+| 10. | Begum Ashraf Khatoon Abbasi | 03-12-1988 | 06-08-1990 | 
+| 11. | Haji Muhammad Nawaz Khokhar | 04-11-1990 | 18-07-1993 | 
+| 12. | Syed Zafar Ali Shah | 17-10-1993 | 05-11-1996 | 
+| 13. | Chaudhry Muhammad Jaffar Iqbal | 16-02-1997 | 20-08-2011 | 
+| 14. | Sardar Muhammad Yaqoob | 19-11-2002 | 15-11-2007 | 
+| 15. | Faisal Karim Kundi | 19-03-2008 | 16-03-2013 | 
+| 16. | Murtaza Javed Abbasi | 03-06-2013 | 31-05-2018 | 
+| 17. | Muhammad Qasim Khan Suri | 15-08-2018 | 16-04-2022 | 
+| 18. | Zahid Akram Durrani | 21-04-2022 | 10-08-2023 | 
+| 19. | Syed Ghulam Mustafa Shah | 01-03-2024 | Present |
+````
+
+### P8: Parliament of Pakistan - Wikipedia (140 words)
 
 https://en.wikipedia.org/wiki/Parliament_of_Pakistan  
 
 ````text
-On 20 June 2001, through a notification (C.E. Order No.1) the Chief Executive assumed the office of the president of Pakistan under President's Succession Order, 2001. On the same day, through another Order (C.E. Order No. 2, 2001), the president converted the orders of suspension of legislative bodies and their presiding officers, into dissolution. The elections for twelfth National Assembly was held on 10 October 2002. The inaugural session of the National Assembly was held on 16 November 2002 and Ch Amir Hussain and Sardar Muhammad Yaqoob were elected Speaker and Deputy Speaker respectively on 19 November 2002. Mir Zafar ullah Jamali was elected leader of the house on 21 November 2002. Speaker Chaudhry Amir Hussain gave the ruling on 14 June 2003 that LFO is the part of the Constitution of Pakistan.
-````
-
-### P8: Parliament of Pakistan - Wikipedia (143 words)
-
-https://en.wikipedia.org/wiki/Parliament_of_Pakistan  
-
-````text
-This was the first Assembly elected on the adult franchise and population basis. It consist of 313 members, 169 from East Pakistan and 144 from West Pakistan including 13 reserved seats for women (6 were from West Pakistan and 7 from East Pakistan). Soon after the elections, due to grave political differences, the Province of East Pakistan seceded from West Pakistan and became Bangladesh. On 20 December 1971 Mr. Zulfiqar Ali Bhutto took over as the President of Pakistan as well as the first civil Chief Martial Law Administrator.
-1973 Constitution of the Islamic Republic of Pakistan
+2008 Election
 [edit]
-The first session of the National Assembly, due to the delay caused by the separation of East Pakistan, was held on 14 April 1972 at the State Bank Building, Islamabad, in which all 144 Members from West Pakistan and two from former East Pakistan (Mr.
+The date of next General Election was fixed for 28 January 2008. After the assassination of Muhtarma Benazir Bhutto on 27 December 2007, date of election was rescheduled for 18 February 2008. The first session of the National Assembly was held on 17 March 2008. Dr. Fehmida Mirza and Mr. Fasial Karim Kundi were elected Speaker and Deputy Speaker of the National Assembly respectively on 19 March 2008. Syed Yousaf Raza Gilani was elected the Prime Minister of Pakistan by the house on 24 March 2008 and unanimously obtained the Vote of Confidence from the house on 29 March 2008. Mr. Pervez Musharraf submitted his resignation from his office to the Speaker National Assembly on 18 August 2008 and Mr. Asif Ali Zardari was elected 13th President of Pakistan for next five years on 6 September 2008.
 ````
 
 ## Prompt as sent
@@ -264,31 +281,28 @@ References
 - 1 2 "Funeral prayers of PPP's Haji Nawaz Khokhar held in Rawalpindi". The Express Tribune (newspaper). 10 January 2021. Retrieved 19 September 2021.
 - ↑ "Larger than life". The News International (newspaper). 17 January 2021. Retrieved 19 September 2021.
 
-[P4] (from Deputy Speaker of the National Assembly of Pakistan - Wikipedia)
+[P4] (from Deputy Speaker of the National Assembly of Pakistan - Reference.org)
+The deputy speaker of the National Assembly of Pakistan presides over the assembly whenever the speaker is absent or unable to perform his or her duties. The office has its roots in 1947 when the Deputy Speaker was addressed as the Deputy President of the legislative assembly. After the ratification of the 1973 Constitution of Pakistan, the office was re-established. Currently, the position of Deputy Speaker is held by Ghulam Mustafa Shah who was elected by the National Assembly of Pakistan on 1 March 2024 along with the Speaker Ayaz Sadiq.
+Role and Responsibilities
+The office of the Deputy Speaker of the National Assembly is created by Article 53 of the Chapter 2 in Part III of the Constitution of Pakistan. The Deputy Speaker acts as Speaker on occasions when the Speaker is unable to do so. If both the Speaker and Deputy Speaker are unable to fulfil the role, another person is appointed to temporarily act as Speaker.1
+
+[P5] (from Deputy Speaker of the National Assembly of Pakistan - Wikipedia)
 The deputy speaker of the National Assembly of Pakistan presides over the assembly whenever the speaker is absent or unable to perform his or her duties. The office has its roots in 1947 when the Deputy Speaker was addressed as the Deputy President of the legislative assembly. After the ratification of the 1973 Constitution of Pakistan, the office was re-established. Currently, the position of Deputy Speaker is held by Ghulam Mustafa Shah who was elected by the National Assembly of Pakistan on 1 March 2024 along with the Speaker Ayaz Sadiq.
 Role and Responsibilities
 [edit]
 The office of the Deputy Speaker of the National Assembly is created by Article 53 of the Chapter 2 in Part III of the Constitution of Pakistan. The Deputy Speaker acts as Speaker on occasions when the Speaker is unable to do so. If both the Speaker and Deputy Speaker are unable to fulfil the role, another person is appointed to temporarily act as Speaker.[1]
 
-[P5] (from Parliament of Pakistan - Wikipedia)
-2008 Election
-[edit]
-The date of next General Election was fixed for 28 January 2008. After the assassination of Muhtarma Benazir Bhutto on 27 December 2007, date of election was rescheduled for 18 February 2008. The first session of the National Assembly was held on 17 March 2008. Dr. Fehmida Mirza and Mr. Fasial Karim Kundi were elected Speaker and Deputy Speaker of the National Assembly respectively on 19 March 2008. Syed Yousaf Raza Gilani was elected the Prime Minister of Pakistan by the house on 24 March 2008 and unanimously obtained the Vote of Confidence from the house on 29 March 2008. Mr. Pervez Musharraf submitted his resignation from his office to the Speaker National Assembly on 18 August 2008 and Mr. Asif Ali Zardari was elected 13th President of Pakistan for next five years on 6 September 2008.
-
-[P6] (from Deputy Speaker of the National Assembly of Pakistan - Wikipedia)
+[P6] (from Deputy Speaker of the National Assembly of Pakistan - Reference.org)
 List
-[edit]
-| Deputy Speakers of the National Assembly |  |  |  | 
-|---|---|---|---|
+Deputy Speakers of the National Assembly
 | Order | Deputy Speaker | Time Duration | Party | 
 |---|---|---|---|
-| — | Maulvi Tamizuddin Khan | 23 February 1948 – 23 February 1948 | Pakistan Muslim League | 
-| 1 | Cecil Edward Gibbon | 23 February 1948 – 13 December 1948 |  | 
-| 2 | Muhammad Hashim Gazdar | 23 February 1948 – 24 October 1954 |  | 
-| 3 | Cecil Edward Gibbon | 12 August 1955 – 7 October 1958 |  | 
+| 1 | Maulvi Tamizuddin Khan | 23 February 1948 – 13 December 1948 | Pakistan Muslim League | 
+| 2 | Muhammad Hashim Gazdar | 28 March 1953 – 24 October 1954 |  | 
+| 3 | Cecil Edward Gibbon | 12 August 1955 – 07 October 1958 |  | 
 | 4 | Mohammad Afzal Cheema | 11 June 1962 – 12 January 1965 |  | 
-| 5 | Mohammad Abul Quasem | 11 June 1962 – 12 January 1965 |  | 
-| 6 | Fazal Elahi Chaudhry | 12 January 1965 – 25 March 1969 |  | 
+| 5 | Abdul Kasem | 11 June 1962 – 12 January 1965 |  | 
+| 6 | Fazal Ilahi Chaudhry | 12 January 1965 – 25 March 1969 |  | 
 | 7 | A. T. M. Abdul Mateen | 12 January 1965 – 25 March 1969 |  | 
 | 8 | Mohammad Haneef Khan | 15 August 1972 – 10 August 1973 |  | 
 | 9 | Ashraf Khatoon Abbasi | 11 August 1973 – 10 January 1977 | Pakistan Peoples Party | 
@@ -303,16 +317,35 @@ List
 | 18 | Murtaza Javed Abbasi | 3 June 2013 – 31 May 2018 | Pakistan Muslim League (N) | 
 | 19 | Qasim Suri | 15 August 2018 – 16 April 2022 | Pakistan Tehreek-e-Insaf | 
 | 20 | Zahid Akram Durrani | 21 April 2022- 9 August 2023 | Jamiat Ulema-e-Islam (F) | 
-| 21 | Syed Ghulam Mustafa Shah | 1 March 2024- Incumbent | Pakistan Peoples Party |
+| 21 | Syed Ghulam Mustafa Shah | 01 March 2024- Incumbent | Pakistan Peoples Party |
 
-[P7] (from Parliament of Pakistan - Wikipedia)
-On 20 June 2001, through a notification (C.E. Order No.1) the Chief Executive assumed the office of the president of Pakistan under President's Succession Order, 2001. On the same day, through another Order (C.E. Order No. 2, 2001), the president converted the orders of suspension of legislative bodies and their presiding officers, into dissolution. The elections for twelfth National Assembly was held on 10 October 2002. The inaugural session of the National Assembly was held on 16 November 2002 and Ch Amir Hussain and Sardar Muhammad Yaqoob were elected Speaker and Deputy Speaker respectively on 19 November 2002. Mir Zafar ullah Jamali was elected leader of the house on 21 November 2002. Speaker Chaudhry Amir Hussain gave the ruling on 14 June 2003 that LFO is the part of the Constitution of Pakistan.
+[P7] (from Former Deputy Speakers of National Assembly)
+Names of Former Deputy Speakers of National Assembly
+| No. | Name | From | To | 
+| 01. | C. E. Gibbon | 12-08-1955 | 07-10-1958 | 
+| 02. | Ch. Mohammad Afzal Cheema (Senior) | 11-06-1962 | 12-01-1965 | 
+| 03. | Abul Kasem (2nd) | 11-06-1962 | 12-01-1965 | 
+| 04. | Fazal Elahi Chaudhry (Senior) | 12-01-1965 | 25-03-1969 | 
+| 05. | A.T.M Abdul Mateen (2nd) | 12-01-1965 | 25-03-1969 | 
+| 06. | Mohammad Haneef Khan | 15-08-1972 | 10-08-1973 | 
+| 07. | Begum Ashraf Khatoon Abbasi | 11-08-1973 | 10-01-1977 | 
+| 08. | Abdul Fateh | 27-03-1977 | 05-07-1977 | 
+| 09. | Wazir Ahmed Jogezai | 22-03-1985 | 29-05-1988 | 
+| 10. | Begum Ashraf Khatoon Abbasi | 03-12-1988 | 06-08-1990 | 
+| 11. | Haji Muhammad Nawaz Khokhar | 04-11-1990 | 18-07-1993 | 
+| 12. | Syed Zafar Ali Shah | 17-10-1993 | 05-11-1996 | 
+| 13. | Chaudhry Muhammad Jaffar Iqbal | 16-02-1997 | 20-08-2011 | 
+| 14. | Sardar Muhammad Yaqoob | 19-11-2002 | 15-11-2007 | 
+| 15. | Faisal Karim Kundi | 19-03-2008 | 16-03-2013 | 
+| 16. | Murtaza Javed Abbasi | 03-06-2013 | 31-05-2018 | 
+| 17. | Muhammad Qasim Khan Suri | 15-08-2018 | 16-04-2022 | 
+| 18. | Zahid Akram Durrani | 21-04-2022 | 10-08-2023 | 
+| 19. | Syed Ghulam Mustafa Shah | 01-03-2024 | Present |
 
 [P8] (from Parliament of Pakistan - Wikipedia)
-This was the first Assembly elected on the adult franchise and population basis. It consist of 313 members, 169 from East Pakistan and 144 from West Pakistan including 13 reserved seats for women (6 were from West Pakistan and 7 from East Pakistan). Soon after the elections, due to grave political differences, the Province of East Pakistan seceded from West Pakistan and became Bangladesh. On 20 December 1971 Mr. Zulfiqar Ali Bhutto took over as the President of Pakistan as well as the first civil Chief Martial Law Administrator.
-1973 Constitution of the Islamic Republic of Pakistan
+2008 Election
 [edit]
-The first session of the National Assembly, due to the delay caused by the separation of East Pakistan, was held on 14 April 1972 at the State Bank Building, Islamabad, in which all 144 Members from West Pakistan and two from former East Pakistan (Mr.
+The date of next General Election was fixed for 28 January 2008. After the assassination of Muhtarma Benazir Bhutto on 27 December 2007, date of election was rescheduled for 18 February 2008. The first session of the National Assembly was held on 17 March 2008. Dr. Fehmida Mirza and Mr. Fasial Karim Kundi were elected Speaker and Deputy Speaker of the National Assembly respectively on 19 March 2008. Syed Yousaf Raza Gilani was elected the Prime Minister of Pakistan by the house on 24 March 2008 and unanimously obtained the Vote of Confidence from the house on 29 March 2008. Mr. Pervez Musharraf submitted his resignation from his office to the Speaker National Assembly on 18 August 2008 and Mr. Asif Ali Zardari was elected 13th President of Pakistan for next five years on 6 September 2008.
 
 ````
 

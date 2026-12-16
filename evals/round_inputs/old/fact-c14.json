@@ -14,18 +14,18 @@
  "search_calls": [
   {
    "provider": "wikipedia",
-   "query": "half-life carbon-14",
+   "query": "What is the half-life of carbon-14?",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.938,
+   "seconds": 0.969,
    "error": ""
   },
   {
    "provider": "tavily",
-   "query": "What is the half-life of carbon-14?",
+   "query": "half-life carbon-14",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.188,
+   "seconds": 1.0,
    "error": ""
   },
   {
@@ -33,15 +33,23 @@
    "query": "half-life carbon-14",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.203,
+   "seconds": 1.047,
    "error": ""
   },
   {
    "provider": "wikipedia",
+   "query": "half-life carbon-14",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.453,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
    "query": "What is the half-life of carbon-14?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.469,
+   "seconds": 1.61,
    "error": ""
   },
   {
@@ -49,7 +57,7 @@
    "query": "What is the half-life of carbon-14?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.5,
+   "seconds": 1.657,
    "error": ""
   },
   {
@@ -57,15 +65,7 @@
    "query": "What is the half-life of carbon-14?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.891,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "half-life carbon-14",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 2.969,
+   "seconds": 2.516,
    "error": ""
   },
   {
@@ -73,7 +73,7 @@
    "query": "half-life carbon-14",
    "outcome": "results",
    "results": 6,
-   "seconds": 5.656,
+   "seconds": 2.969,
    "error": ""
   }
  ],
@@ -90,39 +90,39 @@
   "What is the half-life of carbon-14?": [
    {
     "rank": 1,
+    "url": "https://www.britannica.com/science/carbon-14",
+    "title": "Carbon-14 | Dating, Mass, & Half-life | Britannica",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
     "url": "https://en.wikipedia.org/wiki/Carbon-14",
     "title": "Carbon-14",
     "provider": "wikipedia"
    },
    {
-    "rank": 2,
-    "url": "https://www.physics.purdue.edu/ams/ams/14C.php",
-    "title": "Carbon-14 (14C): Purdue Rare Isotope Measurement Laboratory: Purdue University",
-    "provider": "exa"
-   },
-   {
     "rank": 3,
-    "url": "https://www.britannica.com/print/article/94828",
-    "title": "Carbon-14 | Dating, Mass, & Half-life | Britannica",
-    "provider": "tavily"
-   },
-   {
-    "rank": 4,
-    "url": "https://www.britannica.com/science/carbon-14",
-    "title": "Carbon-14 | Dating, Mass, & Half-life",
-    "provider": "jina"
-   },
-   {
-    "rank": 5,
     "url": "https://www.nist.gov/how-do-you-measure-it/how-do-you-know-age-fossils-and-other-old-things",
     "title": "How Do You Know the Age of Fossils and Other Old Things? | NIST",
     "provider": "exa"
    },
    {
-    "rank": 6,
-    "url": "https://www.vedantu.com/chemistry/carbon-14-dating",
-    "title": "Carbon 14 Dating Method and Half Life Explained",
+    "rank": 4,
+    "url": "https://www.physics.purdue.edu/ams/ams/14C.php",
+    "title": "Carbon-14 (14C): Purdue Rare Isotope Measurement Laboratory: Purdue University",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.britannica.com/science/carbon-14/0",
+    "title": "Carbon-14 | Dating, Mass, & Half-life | Britannica",
     "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://gml.noaa.gov/education/isotopes/decay.html",
+    "title": "Radioactive Decay",
+    "provider": "jina"
    }
   ],
   "half-life carbon-14": [
@@ -134,21 +134,21 @@
    },
    {
     "rank": 2,
-    "url": "https://www.britannica.com/science/carbon-14",
-    "title": "Carbon-14 | Dating, Mass, & Half-life | Britannica",
-    "provider": "tavily"
-   },
-   {
-    "rank": 3,
     "url": "https://news.uchicago.edu/explainer/what-is-carbon-14-dating",
     "title": "Carbon-14 dating, explained - UChicago News",
     "provider": "jina"
    },
    {
-    "rank": 4,
+    "rank": 3,
     "url": "https://www.nist.gov/how-do-you-measure-it/how-do-you-know-age-fossils-and-other-old-things",
     "title": "How Do You Know the Age of Fossils and Other Old Things? | NIST",
     "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.vedantu.com/chemistry/carbon-14-dating",
+    "title": "Carbon 14 Dating Method and Half Life Explained",
+    "provider": "tavily"
    },
    {
     "rank": 5,
@@ -158,7 +158,7 @@
    },
    {
     "rank": 6,
-    "url": "https://www.britannica.com/science/carbon-14/0",
+    "url": "https://www.britannica.com/print/article/94828",
     "title": "Carbon-14 | Dating, Mass, & Half-life | Britannica",
     "provider": "tavily"
    }
@@ -240,20 +240,30 @@
    "url": "https://www.physics.purdue.edu/primelab/ams/14C.php",
    "site": "physics.purdue.edu",
    "title": "Carbon-14 (14C): Purdue Rare Isotope Measurement Laboratory: Purdue University",
-   "verdict": "duplicate",
-   "note": "same page as https://www.physics.purdue.edu/ams/ams/14C.php",
-   "via": "",
-   "chars": 292
-  },
-  {
-   "rank": 9,
-   "url": "https://www.nist.gov/how-do-you-measure-it/how-do-you-know-age-fossils-and-other-old-things",
-   "site": "nist.gov",
-   "title": "How Do You Know the Age of Fossils and Other Old Things? | NIST",
    "verdict": "not needed",
    "note": "",
    "via": "",
    "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://gml.noaa.gov/education/isotopes/decay.html",
+   "site": "gml.noaa.gov",
+   "title": "Radioactive Decay",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1827
+  },
+  {
+   "rank": 10,
+   "url": "https://www.nist.gov/how-do-you-measure-it/how-do-you-know-age-fossils-and-other-old-things",
+   "site": "nist.gov",
+   "title": "How Do You Know the Age of Fossils and Other Old Things? | NIST",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4212
   }
  ],
  "not_picked": [],
@@ -323,12 +333,12 @@
   },
   {
    "id": "P8",
-   "url": "https://en.wikipedia.org/wiki/Carbon-14",
-   "title": "Carbon-14 - Wikipedia",
-   "start": 10488,
+   "url": "https://www.nist.gov/how-do-you-measure-it/how-do-you-know-age-fossils-and-other-old-things",
+   "title": "How Do You Know the Age of Fossils and Other Old Things?",
+   "start": 2475,
    "context": "",
-   "words": 125,
-   "text": "Occurrence\n[edit]\nDispersion in the environment\n[edit]\nAfter production in the upper atmosphere, the carbon-14 reacts rapidly to form mostly (about 93%) 14CO (carbon monoxide), which subsequently oxidizes at a slower rate to form 14\nCO\n2, radioactive carbon dioxide. The gas mixes rapidly and becomes evenly distributed throughout the atmosphere (the mixing timescale on the order of weeks). Carbon dioxide also dissolves in water and thus permeates the oceans, but at a slower rate.[22] The atmospheric half-life for removal of 14\nCO\n2 has been estimated at roughly 12 to 16 years in the Northern Hemisphere. The transfer between the ocean shallow layer and the large reservoir of bicarbonates in the ocean depths occurs at a limited rate.[31]\nIn 2009 the activity of 14"
+   "words": 96,
+   "text": "Geologists use the radiometric dating of uranium and the isotopes of other radioactive elements, combined with observations of fossils and sediment layers, to chart the course of Earth’s natural history and the evolution of life.\nTo measure the age of plant and animal remains from the more recent past, scientists use a radioactive isotope of carbon, called carbon-14, as their clock. As carbon-14 decays, with a half-life of about 5,730 years, it becomes nitrogen-14. Using this clock, they have dated bones, campfires and other objects as old as 60,000 years, and in some cases even older."
   }
  ],
  "finding": {
@@ -337,7 +347,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWhat is the half-life of carbon-14?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Carbon 14 Dating Method and Half Life Explained)\n3. What is the half-life of carbon 14?\nThe half-life of carbon-14 is approximately 5730 years. This means that half of the original amount of 14C in a sample decays every 5730 years.\n- After 1 half-life (5730 years) → 50% remains.\n- After 2 half-lives (11,460 years) → 25% remains.\n- After 3 half-lives (17,190 years) → 12.5% remains.\nThis predictable decay rate makes 14C dating reliable for determining the age of organic materials up to about 50,000 years.\n4. What is the decay equation for carbon 14?\nThe decay equation for carbon-14 is 146C → 147N + 0-1e. This represents beta (β-) decay.\n- 14C emits a beta particle (0-1e).\n- A neutron in the nucleus converts into a proton.\n\n[P2] (from Carbon 14 Dating Method and Half Life Explained)\nThe half-life of carbon 14 is given as of 5,730.40 years, which means that half of the amount of radioisotope present at any given time will spontaneously disintegrate for the next 5,730 years. Since the Carbon-14 compound decays at a constant rate, calculating the amount of residual radiocarbon may be used to measure the date that an individual died.\nThe method of Carbon-14 dating was developed in about 1946 by the American Physicist named Willard F. Libby. It's also proven to be a flexible method for dating archaeological specimens and fossils varying in age from 500 to 50,000 years. Also, the method is widely used by anthropologists, Pleistocene geologists, investigators, and archaeologists in related fields.\nDating Considerations\nAtmospheric Variation\nIt was recognised in the early years of using the technique that it was dependent on the atmospheric 14C/12C ratio remaining constant over thousands of years. Many items that were dateable by other methods were checked to check the accuracy of this method; the testing results were in good agreement with the true ages of the objects.\n\n[P3] (from Carbon-14 (14C))\nCarbon-14 (14C)\nCarbon-14 (14C) is a long-lived radio-isotope of Carbon. Carbon-14 is called a cosmogenic nuclide, because it is created by energetic cosmic rays impacting matter in a fission reaction, called spallation.\n| half-life (λ) | 5,730y | \n|---|---|\n| Protons | 6 | \n| Neutrons | 8 |\n\n[P4] (from Carbon-14 - Wikipedia)\nCarbon-14, C-14, 14C or radiocarbon, is a radioactive isotope of carbon with an atomic nucleus containing 6 protons and 8 neutrons.\n\nCarbon-14 was discovered on February 27, 1940, by Martin Kamen and Sam Ruben at the University of California Radiation Laboratory in Berkeley, California. Its existence had been suggested by Franz Kurie in 1934. Its presence in organic matter is the basis of the radiocarbon dating method pioneered by Willard Libby and colleagues (1949) to date archaeological, geological and hydrogeological samples.[4]\nThere are three naturally occurring isotopes of carbon on Earth: carbon-12 (12C), which makes up 99% of all carbon on Earth; carbon-13 (13C), which makes up 1%; and carbon-14 (14C), which occurs in trace amounts, making up about 1.2[5] atoms per 1012 atoms of carbon in the atmosphere. 12C and 13C are both stable; 14C is unstable, with half-life 5700±30 years, decaying into nitrogen-14 (14\n\n[P5] (from Carbon 14 Dating Method and Half Life Explained)\nCarbon 14 Dating Principle Half Life and Applications\nCarbon 14 dating, also defined as radiocarbon dating, is a method of determining age and relies heavily on the decay of radiocarbon to nitrogen (otherwise called carbon-14). Carbon 14 dating is formed continuously in nature by the interaction of neutrons with nitrogen-14 in the atmosphere of Earth. The required neutrons for this particular reaction can be created by cosmic rays interacting with the atmosphere.\nAbout Radiocarbon Dating\nRadiocarbon, which is contained in ambient carbon dioxide molecules, reaches the biological carbon cycle by being consumed from the environment by green plants and then passed down the food chain to animals. Radiocarbon decays slowly in living organisms, and the amount lost is constantly replenished as long as the organism eats or breathes. However, after an organism dies, it stops absorbing carbon-14, resulting in a steady decline in the amount of radiocarbon in its tissues.\n\n[P6] (from Carbon-14 | Dating, Mass, & Half-life | Britannica)\nCarbon-14\nCarbon-14, the longest-lived radioactive isotope of carbon, whose decay allows the accurate dating of archaeological artifacts. The carbon-14 nucleus has six protons and eight neutrons, for an atomic mass of 14. The isotope also is used as a tracer in following the course of particular carbon atoms through chemical or biological transformations.\nIn carbon-14 dating, measurements of the amount of carbon-14 present in an archaeological specimen, such as a tree, are used to estimate the specimen’s age. Carbon-14 present in molecules of atmospheric carbon dioxide enters the biological carbon cycle. Green plants absorb it from the air, and it is then passed on to animals through the food chain. Carbon-14 decays slowly in a living organism, and the amount lost is continually replenished as long as the organism takes in air or food. Once the organism dies, however, it ceases to absorb carbon-14, so that the amount of the isotope in its tissues steadily decreases. Carbon-14 has a half-life of 5,730 ± 40 years (i.e., half the amount of the isotope present at any instant will undergo spontaneous disintegration during the succeeding 5,730 years). Because carbon-14 decays at this constant rate, an estimate of the date at which an organism died can be made by measuring the amount of its residual carbon-14. American physicist Willard F. Libby proposed the technique of carbon-14 dating in the mid-1940s and for it won the Nobel Prize for Chemistry in 1960. It has proved to be a versatile technique of dating archaeological specimens from 500 to 50,000 years old.\nCarbon-14 is continuously formed in nature through an interaction of cosmic rays and nitrogen atoms; it constantly disappears by the process of negative beta emission, in which a neutron in the nucleus disintegrates into a proton, an antineutrino, and an electron. The electron is expelled with the antineutrino, but the proton remains in the nucleus, which is thereby transformed by the proton’s positive charge into the nucleus of a stable isotope of nitrogen (nitrogen-14). The competing processes of formation and disintegration have been going on for so long that they have come into equilibrium, and the amount of carbon-14 on Earth has become constant at approximately 70 metric tons.\n\n[P7] (from Carbon-14 - Wikipedia)\n- 14\n6C → 14\n7N + e− + ν\ne + 0.1565 MeV\nBy emitting an electron and an electron antineutrino, one of the neutrons in carbon-14 decays to a proton and the carbon-14 (half-life of 5700±30 years[1]) decays into the stable (non-radioactive) isotope nitrogen-14.\n\n[P8] (from Carbon-14 - Wikipedia)\nOccurrence\n[edit]\nDispersion in the environment\n[edit]\nAfter production in the upper atmosphere, the carbon-14 reacts rapidly to form mostly (about 93%) 14CO (carbon monoxide), which subsequently oxidizes at a slower rate to form 14\nCO\n2, radioactive carbon dioxide. The gas mixes rapidly and becomes evenly distributed throughout the atmosphere (the mixing timescale on the order of weeks). Carbon dioxide also dissolves in water and thus permeates the oceans, but at a slower rate.[22] The atmospheric half-life for removal of 14\nCO\n2 has been estimated at roughly 12 to 16 years in the Northern Hemisphere. The transfer between the ocean shallow layer and the large reservoir of bicarbonates in the ocean depths occurs at a limited rate.[31]\nIn 2009 the activity of 14\n"
+  "user": "QUESTION:\nWhat is the half-life of carbon-14?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Carbon 14 Dating Method and Half Life Explained)\n3. What is the half-life of carbon 14?\nThe half-life of carbon-14 is approximately 5730 years. This means that half of the original amount of 14C in a sample decays every 5730 years.\n- After 1 half-life (5730 years) → 50% remains.\n- After 2 half-lives (11,460 years) → 25% remains.\n- After 3 half-lives (17,190 years) → 12.5% remains.\nThis predictable decay rate makes 14C dating reliable for determining the age of organic materials up to about 50,000 years.\n4. What is the decay equation for carbon 14?\nThe decay equation for carbon-14 is 146C → 147N + 0-1e. This represents beta (β-) decay.\n- 14C emits a beta particle (0-1e).\n- A neutron in the nucleus converts into a proton.\n\n[P2] (from Carbon 14 Dating Method and Half Life Explained)\nThe half-life of carbon 14 is given as of 5,730.40 years, which means that half of the amount of radioisotope present at any given time will spontaneously disintegrate for the next 5,730 years. Since the Carbon-14 compound decays at a constant rate, calculating the amount of residual radiocarbon may be used to measure the date that an individual died.\nThe method of Carbon-14 dating was developed in about 1946 by the American Physicist named Willard F. Libby. It's also proven to be a flexible method for dating archaeological specimens and fossils varying in age from 500 to 50,000 years. Also, the method is widely used by anthropologists, Pleistocene geologists, investigators, and archaeologists in related fields.\nDating Considerations\nAtmospheric Variation\nIt was recognised in the early years of using the technique that it was dependent on the atmospheric 14C/12C ratio remaining constant over thousands of years. Many items that were dateable by other methods were checked to check the accuracy of this method; the testing results were in good agreement with the true ages of the objects.\n\n[P3] (from Carbon-14 (14C))\nCarbon-14 (14C)\nCarbon-14 (14C) is a long-lived radio-isotope of Carbon. Carbon-14 is called a cosmogenic nuclide, because it is created by energetic cosmic rays impacting matter in a fission reaction, called spallation.\n| half-life (λ) | 5,730y | \n|---|---|\n| Protons | 6 | \n| Neutrons | 8 |\n\n[P4] (from Carbon-14 - Wikipedia)\nCarbon-14, C-14, 14C or radiocarbon, is a radioactive isotope of carbon with an atomic nucleus containing 6 protons and 8 neutrons.\n\nCarbon-14 was discovered on February 27, 1940, by Martin Kamen and Sam Ruben at the University of California Radiation Laboratory in Berkeley, California. Its existence had been suggested by Franz Kurie in 1934. Its presence in organic matter is the basis of the radiocarbon dating method pioneered by Willard Libby and colleagues (1949) to date archaeological, geological and hydrogeological samples.[4]\nThere are three naturally occurring isotopes of carbon on Earth: carbon-12 (12C), which makes up 99% of all carbon on Earth; carbon-13 (13C), which makes up 1%; and carbon-14 (14C), which occurs in trace amounts, making up about 1.2[5] atoms per 1012 atoms of carbon in the atmosphere. 12C and 13C are both stable; 14C is unstable, with half-life 5700±30 years, decaying into nitrogen-14 (14\n\n[P5] (from Carbon 14 Dating Method and Half Life Explained)\nCarbon 14 Dating Principle Half Life and Applications\nCarbon 14 dating, also defined as radiocarbon dating, is a method of determining age and relies heavily on the decay of radiocarbon to nitrogen (otherwise called carbon-14). Carbon 14 dating is formed continuously in nature by the interaction of neutrons with nitrogen-14 in the atmosphere of Earth. The required neutrons for this particular reaction can be created by cosmic rays interacting with the atmosphere.\nAbout Radiocarbon Dating\nRadiocarbon, which is contained in ambient carbon dioxide molecules, reaches the biological carbon cycle by being consumed from the environment by green plants and then passed down the food chain to animals. Radiocarbon decays slowly in living organisms, and the amount lost is constantly replenished as long as the organism eats or breathes. However, after an organism dies, it stops absorbing carbon-14, resulting in a steady decline in the amount of radiocarbon in its tissues.\n\n[P6] (from Carbon-14 | Dating, Mass, & Half-life | Britannica)\nCarbon-14\nCarbon-14, the longest-lived radioactive isotope of carbon, whose decay allows the accurate dating of archaeological artifacts. The carbon-14 nucleus has six protons and eight neutrons, for an atomic mass of 14. The isotope also is used as a tracer in following the course of particular carbon atoms through chemical or biological transformations.\nIn carbon-14 dating, measurements of the amount of carbon-14 present in an archaeological specimen, such as a tree, are used to estimate the specimen’s age. Carbon-14 present in molecules of atmospheric carbon dioxide enters the biological carbon cycle. Green plants absorb it from the air, and it is then passed on to animals through the food chain. Carbon-14 decays slowly in a living organism, and the amount lost is continually replenished as long as the organism takes in air or food. Once the organism dies, however, it ceases to absorb carbon-14, so that the amount of the isotope in its tissues steadily decreases. Carbon-14 has a half-life of 5,730 ± 40 years (i.e., half the amount of the isotope present at any instant will undergo spontaneous disintegration during the succeeding 5,730 years). Because carbon-14 decays at this constant rate, an estimate of the date at which an organism died can be made by measuring the amount of its residual carbon-14. American physicist Willard F. Libby proposed the technique of carbon-14 dating in the mid-1940s and for it won the Nobel Prize for Chemistry in 1960. It has proved to be a versatile technique of dating archaeological specimens from 500 to 50,000 years old.\nCarbon-14 is continuously formed in nature through an interaction of cosmic rays and nitrogen atoms; it constantly disappears by the process of negative beta emission, in which a neutron in the nucleus disintegrates into a proton, an antineutrino, and an electron. The electron is expelled with the antineutrino, but the proton remains in the nucleus, which is thereby transformed by the proton’s positive charge into the nucleus of a stable isotope of nitrogen (nitrogen-14). The competing processes of formation and disintegration have been going on for so long that they have come into equilibrium, and the amount of carbon-14 on Earth has become constant at approximately 70 metric tons.\n\n[P7] (from Carbon-14 - Wikipedia)\n- 14\n6C → 14\n7N + e− + ν\ne + 0.1565 MeV\nBy emitting an electron and an electron antineutrino, one of the neutrons in carbon-14 decays to a proton and the carbon-14 (half-life of 5700±30 years[1]) decays into the stable (non-radioactive) isotope nitrogen-14.\n\n[P8] (from How Do You Know the Age of Fossils and Other Old Things?)\nGeologists use the radiometric dating of uranium and the isotopes of other radioactive elements, combined with observations of fossils and sediment layers, to chart the course of Earth’s natural history and the evolution of life.\nTo measure the age of plant and animal remains from the more recent past, scientists use a radioactive isotope of carbon, called carbon-14, as their clock. As carbon-14 decays, with a half-life of about 5,730 years, it becomes nitrogen-14. Using this clock, they have dated bones, campfires and other objects as old as 60,000 years, and in some cases even older.\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -727,11 +737,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2392,
+ "input_tokens": 2357,
  "input_tokens_system": 552,
- "input_tokens_user": 1840,
+ "input_tokens_user": 1805,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 14.4
+ "seconds": 7.7
 }

@@ -17,15 +17,7 @@
    "query": "speed light vacuum metres per second",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.954,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "What is the speed of light in a vacuum, in metres per second?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.969,
+   "seconds": 1.235,
    "error": ""
   },
   {
@@ -33,7 +25,23 @@
    "query": "speed light vacuum metres per second",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.25,
+   "seconds": 1.235,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What is the speed of light in a vacuum, in metres per second?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.235,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What is the speed of light in a vacuum, in metres per second?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.329,
    "error": ""
   },
   {
@@ -41,23 +49,7 @@
    "query": "What is the speed of light in a vacuum, in metres per second?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.39,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "What is the speed of light in a vacuum, in metres per second?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.719,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "speed light vacuum metres per second",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.829,
+   "seconds": 1.563,
    "error": ""
   },
   {
@@ -65,7 +57,15 @@
    "query": "speed light vacuum metres per second",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.844,
+   "seconds": 1.75,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "speed light vacuum metres per second",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.813,
    "error": ""
   },
   {
@@ -73,7 +73,7 @@
    "query": "What is the speed of light in a vacuum, in metres per second?",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.672,
+   "seconds": 2.125,
    "error": ""
   }
  ],
@@ -96,27 +96,27 @@
    },
    {
     "rank": 2,
+    "url": "https://physicsfundamentals.org/blog/speed-of-light",
+    "title": "How Fast Is the Speed of Light, and How Was It First Measured?",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
     "url": "https://physics.nist.gov/cuu/Constants/Value/c.html",
     "title": "CODATA Value:    speed of light in vacuum",
     "provider": "exa"
    },
    {
-    "rank": 3,
+    "rank": 4,
     "url": "https://www.howengineeringworks.com/questions/what-is-the-speed-of-light-in-vacuum",
     "title": "What is the speed of light in vacuum?",
     "provider": "tavily"
    },
    {
-    "rank": 4,
+    "rank": 5,
     "url": "https://www.nist.gov/pml/owm/si-units-length",
     "title": "SI Units – Length | NIST",
     "provider": "exa"
-   },
-   {
-    "rank": 5,
-    "url": "https://physicsfundamentals.org/blog/speed-of-light",
-    "title": "How Fast Is the Speed of Light, and How Was It First Measured?",
-    "provider": "tavily"
    },
    {
     "rank": 6,
@@ -134,49 +134,39 @@
    },
    {
     "rank": 2,
-    "url": "https://physicsfundamentals.org/blog/speed-of-light",
-    "title": "How Fast Is the Speed of Light, and How Was It First Measured?",
-    "provider": "tavily"
-   },
-   {
-    "rank": 3,
     "url": "https://physics.nist.gov/cuu/Constants/Value/c.html",
     "title": "CODATA Value:    speed of light in vacuum",
     "provider": "exa"
    },
    {
-    "rank": 4,
-    "url": "https://asmr.education/faq/sunlight/speed-of-light-in-vacuum",
-    "title": "What Is the Speed of Light in a Vacuum? | Constant & Physics · asmr.education",
+    "rank": 3,
+    "url": "https://www.somerandomfacts.com/facts/what-is-the-speed-of-light",
+    "title": "What Is the Speed of Light? | Some Random Facts",
     "provider": "tavily"
    },
    {
-    "rank": 5,
+    "rank": 4,
     "url": "https://www.bipm.org/en/si-base-units/metre",
     "title": "- metre - BIPM",
     "provider": "exa"
    },
    {
-    "rank": 6,
-    "url": "https://en.wikipedia.org/wiki/The_speed_of_light_in_vacuum",
-    "title": "Speed of light - Wikipedia",
+    "rank": 5,
+    "url": "https://www.sciencenewstoday.org/what-is-the-speed-of-light-exact-value-formula-facts",
+    "title": "What Is the Speed of Light? Exact Value, Formula & Facts",
     "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.reddit.com/r/AskPhysics/comments/he0nz6/why_is_the_speed_of_light_exactly_299792458/",
+    "title": "Why is the speed of light exactly 299792458 meters per second? ...",
+    "provider": "jina"
    }
   ]
  },
  "pages": [
   {
    "rank": 1,
-   "url": "https://asmr.education/faq/sunlight/speed-of-light-in-vacuum",
-   "site": "asmr.education",
-   "title": "What Is the Speed of Light in a Vacuum? | Constant & Physics · asmr.education",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 10293
-  },
-  {
-   "rank": 2,
    "url": "https://www.howengineeringworks.com/questions/what-is-the-speed-of-light-in-vacuum",
    "site": "howengineeringworks.com",
    "title": "What is the speed of light in vacuum?",
@@ -186,7 +176,7 @@
    "chars": 5433
   },
   {
-   "rank": 3,
+   "rank": 2,
    "url": "https://physicsfundamentals.org/blog/speed-of-light",
    "site": "physicsfundamentals.org",
    "title": "How Fast Is the Speed of Light, and How Was It First Measured?",
@@ -196,24 +186,34 @@
    "chars": 13043
   },
   {
-   "rank": 4,
-   "url": "https://en.wikipedia.org/wiki/The_speed_of_light_in_vacuum",
-   "site": "en.wikipedia.org",
-   "title": "Speed of light - Wikipedia",
+   "rank": 3,
+   "url": "https://www.sciencenewstoday.org/what-is-the-speed-of-light-exact-value-formula-facts",
+   "site": "sciencenewstoday.org",
+   "title": "What Is the Speed of Light? Exact Value, Formula & Facts",
    "verdict": "not needed",
    "note": "",
    "via": "",
    "chars": 0
   },
   {
+   "rank": 4,
+   "url": "https://www.somerandomfacts.com/facts/what-is-the-speed-of-light",
+   "site": "somerandomfacts.com",
+   "title": "What Is the Speed of Light? | Some Random Facts",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4195
+  },
+  {
    "rank": 5,
    "url": "https://en.wikipedia.org/wiki/Speed_of_light",
    "site": "en.wikipedia.org",
    "title": "Speed of light",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 96327
   },
   {
    "rank": 6,
@@ -230,10 +230,10 @@
    "url": "https://www.bipm.org/en/si-base-units/metre",
    "site": "bipm.org",
    "title": "- metre - BIPM",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 692
   },
   {
    "rank": 8,
@@ -260,30 +260,30 @@
  "passages": [
   {
    "id": "P1",
-   "url": "https://asmr.education/faq/sunlight/speed-of-light-in-vacuum",
-   "title": "What Is the Speed of Light in a Vacuum? | Constant & Physics",
-   "start": 2460,
+   "url": "https://www.somerandomfacts.com/facts/what-is-the-speed-of-light",
+   "title": "What Is the Speed of Light?",
+   "start": 0,
    "context": "",
-   "words": 164,
-   "text": "The speed of light in a vacuum, universally symbolized as c, is precisely 299,792,458 meters per second. In more familiar units, that works out to about 186,282 miles per second, roughly 670,616,629 miles per hour, or about 1,079,252,849 kilometers per hour. At this speed, light can travel from the Moon to Earth in approximately 1.28 seconds and from the Sun to Earth in about 8 minutes and 20 seconds.\nWhat makes this number special is not just its size but its role in the architecture of physics. The value of c is not merely an observed property of photons. It is woven into the fabric of spacetime itself. Maxwell's equations of electromagnetism predict it. Einstein's special relativity elevates it to the cosmic speed limit: no object with mass can reach it, and no information can exceed it. The famous equation E = mc² directly ties mass to energy through this constant, making c the conversion factor between the two most fundamental quantities in physics."
+   "words": 157,
+   "text": "The speed of light in a vacuum is exactly 299,792,458 meters per second (about 186,000 miles per second), making it the fastest speed at which energy or information can travel in the universe.\nSince 1983, the meter has been officially defined based on the speed of light: it is the distance light travels in a vacuum in 1/299,792,458 of a second, which means the numerical value of the speed of light is exact by definition.\nThe Explanation\nThe Exact Value and Why It Is Defined, Not Measured\nThe speed of light in a vacuum, commonly denoted by the letter c, is exactly 299,792,458 meters per second. At this speed, a beam of light could circle the Earth approximately 7.5 times in a single second. In everyday terms, this is roughly 1.08 billion kilometers per hour or about 670 million miles per hour, making it the ultimate cosmic speed limit as established by Einstein's theory of special relativity."
   },
   {
    "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_light",
+   "title": "Speed of light - Wikipedia",
+   "start": 928,
+   "context": "",
+   "words": 134,
+   "text": "The speed of light is the speed of electromagnetic waves. Light travels at slower speed inside materials like glass or water; its highest speed is in a vacuum. The speed of light in vacuum is a universal physical constant denoted c (in ISO and IEC standards [4]), exactly equal to 299792458 m⋅s−1.[2] It is exact because, by international agreement, a metre is defined as the length of the path travelled by light in vacuum during a time interval of 1⁄299792458 second. The value 299,792,458 metres per second is approximately 1 billion kilometres per hour; 700 million miles per hour. For other approximations of c, valid for various units and size scales see the infobox. The shorter form, speed of light, means speed of light in vacuum in any context where the vacuum is implied.[4]"
+  },
+  {
+   "id": "P3",
    "url": "https://www.howengineeringworks.com/questions/what-is-the-speed-of-light-in-vacuum",
    "title": "What is the speed of light in vacuum?",
    "start": 0,
    "context": "",
    "words": 110,
    "text": "###### **Short Answer**\n\nThe speed of light in vacuum is a constant value of **3 × 10⁸ metres per second**. This means light travels 3 lakh kilometres every second when it moves through empty space. No other object or signal in the universe can travel faster than this speed. It is considered the highest possible speed in nature.\n\nLight travels fastest in vacuum because there are no particles to slow it down. When light enters air, water, or glass, its speed decreases slightly. The fixed value of light’s speed in vacuum is very important in physics, astronomy, and communication technologies.\n\n###### **Detailed Explanation :**\n\n# **Speed of Light in Vacuum**"
-  },
-  {
-   "id": "P3",
-   "url": "https://asmr.education/faq/sunlight/speed-of-light-in-vacuum",
-   "title": "What Is the Speed of Light in a Vacuum? | Constant & Physics",
-   "start": 0,
-   "context": "",
-   "words": 171,
-   "text": "What is the speed of light in a vacuum?\nIn the time it took you to blink, a beam of light just traveled roughly 30,000 kilometers. That distance is nearly equivalent to circling the entire Earth at the equator. Light moves so fast that for most of human history, philosophers and scientists debated whether it traveled instantaneously or simply at a speed too great to measure. It was not until careful experimentation over centuries that we pinned down a number, and that number turned out to be one of the most fundamental constants in all of physics. Today it underpins everything from GPS satellites to our understanding of the universe's age.\nTL;DR: The speed of light in a vacuum is exactly 299,792,458 meters per second (about 186,282 miles per second). This value is not just a measurement but a defined constant that anchors the modern definition of the meter. It represents the ultimate speed limit of the universe, central to Einstein's theory of relativity and countless technologies we rely on daily."
   },
   {
    "id": "P4",
@@ -296,21 +296,21 @@
   },
   {
    "id": "P5",
-   "url": "https://www.howengineeringworks.com/questions/what-is-the-speed-of-light-in-vacuum",
-   "title": "What is the speed of light in vacuum?",
-   "start": 666,
-   "context": "",
-   "words": 145,
-   "text": "The **speed of light in vacuum** is one of the most important and fundamental constants in physics. Scientists denote it using the symbol **c**, and its accepted value is **3 × 10⁸ m/s** (three hundred million metres per second). This means that in just one second, light can circle the Earth about seven and a half times. It is the maximum speed at which information, energy, or matter can travel in the universe. Nothing can move faster than light in a vacuum.\n\nA vacuum is a completely empty space that contains no air or particles. Because there are no particles to interact with, light can travel freely without slowing down. This is why its speed is greatest in a vacuum. When light moves through any material medium such as air, water, or glass, its speed decreases due to interactions with the particles inside those materials."
-  },
-  {
-   "id": "P6",
    "url": "https://www.nist.gov/pml/owm/si-units-length",
    "title": "SI Units – Length",
    "start": 696,
    "context": "",
    "words": 120,
    "text": "From the meter, several other units of measure are derived such as the:\nunit of speed is the meter per second (m/s). The speed of light in vacuum is 299 792 458 meters per second.\nunit of acceleration is the meter per second per second (m/s2).\nunit of volume is the cubic meter (m3). The liter (1 cubic decimeter), although not an SI unit, is accepted for use with the SI and is commonly used when measuring fluid volume, but is also used when measuring gases and solids.\nThe Metric Meal (option 2) focuses exclusively on length measurements and uses a multidisciplinary approach to build measurement skills.\nPractice measuring length with centimeters in the Squares and Rectangles activity (PBS). k-2"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.howengineeringworks.com/questions/what-is-the-speed-of-light-in-vacuum",
+   "title": "What is the speed of light in vacuum?",
+   "start": 666,
+   "context": "",
+   "words": 145,
+   "text": "The **speed of light in vacuum** is one of the most important and fundamental constants in physics. Scientists denote it using the symbol **c**, and its accepted value is **3 × 10⁸ m/s** (three hundred million metres per second). This means that in just one second, light can circle the Earth about seven and a half times. It is the maximum speed at which information, energy, or matter can travel in the universe. Nothing can move faster than light in a vacuum.\n\nA vacuum is a completely empty space that contains no air or particles. Because there are no particles to interact with, light can travel freely without slowing down. This is why its speed is greatest in a vacuum. When light moves through any material medium such as air, water, or glass, its speed decreases due to interactions with the particles inside those materials."
   },
   {
    "id": "P7",
@@ -323,12 +323,12 @@
   },
   {
    "id": "P8",
-   "url": "https://asmr.education/faq/sunlight/speed-of-light-in-vacuum",
-   "title": "What Is the Speed of Light in a Vacuum? | Constant & Physics",
-   "start": 8022,
+   "url": "https://www.somerandomfacts.com/facts/what-is-the-speed-of-light",
+   "title": "What Is the Speed of Light?",
+   "start": 905,
    "context": "",
-   "words": 144,
-   "text": "This universality hints at something profound. The speed of light is not really about light at all. It is the speed of causality, the maximum rate at which any effect can propagate through the universe. Photons happen to travel at this speed because they are massless, but gravitational waves also propagate at c, and so would any other massless particle. The speed limit is a property of spacetime itself, not of any particular particle. Understanding this reframes c from a mere measurement into a structural feature of reality, one that connects electromagnetism, gravity, quantum field theory, and cosmology into a coherent picture of how the universe operates at its most fundamental level.\nKey takeaways\n- The speed of light in a vacuum is exactly 299,792,458 meters per second (about 186,282 miles per second), a value that has been fixed by international agreement since 1983."
+   "words": 163,
+   "text": "Since 1983, the International Bureau of Weights and Measures redefined the meter so that the speed of light is exact by definition. The meter is now the distance light travels in a vacuum in exactly 1/299,792,458 of a second. This means the value of c is no longer subject to measurement uncertainty — instead, any improved measurements refine the definition of the meter itself.\nHow Was the Speed of Light First Measured?\nFor much of human history, scientists debated whether light traveled instantaneously or at a finite speed. The question was settled in 1676 when Danish astronomer Ole Rømer observed that the timing of eclipses of Jupiter's moon Io shifted depending on how far Earth was from Jupiter. He concluded that light must take time to cross the additional distance, estimating it took about 22 minutes to cross Earth's orbit — which gave an approximate speed of about 220,000 kilometers per second, roughly 26% lower than the modern value but a groundbreaking achievement."
   }
  ],
  "finding": {
@@ -337,7 +337,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWhat is the speed of light in a vacuum, in metres per second?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from What Is the Speed of Light in a Vacuum? | Constant & Physics)\nThe speed of light in a vacuum, universally symbolized as c, is precisely 299,792,458 meters per second. In more familiar units, that works out to about 186,282 miles per second, roughly 670,616,629 miles per hour, or about 1,079,252,849 kilometers per hour. At this speed, light can travel from the Moon to Earth in approximately 1.28 seconds and from the Sun to Earth in about 8 minutes and 20 seconds.\nWhat makes this number special is not just its size but its role in the architecture of physics. The value of c is not merely an observed property of photons. It is woven into the fabric of spacetime itself. Maxwell's equations of electromagnetism predict it. Einstein's special relativity elevates it to the cosmic speed limit: no object with mass can reach it, and no information can exceed it. The famous equation E = mc² directly ties mass to energy through this constant, making c the conversion factor between the two most fundamental quantities in physics.\n\n[P2] (from What is the speed of light in vacuum?)\n###### **Short Answer**\n\nThe speed of light in vacuum is a constant value of **3 × 10⁸ metres per second**. This means light travels 3 lakh kilometres every second when it moves through empty space. No other object or signal in the universe can travel faster than this speed. It is considered the highest possible speed in nature.\n\nLight travels fastest in vacuum because there are no particles to slow it down. When light enters air, water, or glass, its speed decreases slightly. The fixed value of light’s speed in vacuum is very important in physics, astronomy, and communication technologies.\n\n###### **Detailed Explanation :**\n\n# **Speed of Light in Vacuum**\n\n[P3] (from What Is the Speed of Light in a Vacuum? | Constant & Physics)\nWhat is the speed of light in a vacuum?\nIn the time it took you to blink, a beam of light just traveled roughly 30,000 kilometers. That distance is nearly equivalent to circling the entire Earth at the equator. Light moves so fast that for most of human history, philosophers and scientists debated whether it traveled instantaneously or simply at a speed too great to measure. It was not until careful experimentation over centuries that we pinned down a number, and that number turned out to be one of the most fundamental constants in all of physics. Today it underpins everything from GPS satellites to our understanding of the universe's age.\nTL;DR: The speed of light in a vacuum is exactly 299,792,458 meters per second (about 186,282 miles per second). This value is not just a measurement but a defined constant that anchors the modern definition of the meter. It represents the ultimate speed limit of the universe, central to Einstein's theory of relativity and countless technologies we rely on daily.\n\n[P4] (from How Fast Is the Speed of Light, and How Was It First Measured?)\n- How the speed of light is measured — from Rømer's 1676 astronomical method to modern laser techniques\nWhat Is the Speed of Light in m/s?\nThe speed of light in a vacuum is exactly c = 299,792,458 m/s. This is not a measured approximation — since 1983, the General Conference on Weights and Measures fixed c at this exact value and redefined the metre accordingly. One metre is now defined as the distance light travels in exactly 1/299,792,458 of a second.\nIn scientific notation: c = 2.99792458 × 10⁸ m/s. For most physics calculations, the approximation c ≈ 3 × 10⁸ m/s is accurate to 0.07% — sufficient for almost all problems at A-Level, GCSE, and AP Physics level.\n\n[P5] (from What is the speed of light in vacuum?)\nThe **speed of light in vacuum** is one of the most important and fundamental constants in physics. Scientists denote it using the symbol **c**, and its accepted value is **3 × 10⁸ m/s** (three hundred million metres per second). This means that in just one second, light can circle the Earth about seven and a half times. It is the maximum speed at which information, energy, or matter can travel in the universe. Nothing can move faster than light in a vacuum.\n\nA vacuum is a completely empty space that contains no air or particles. Because there are no particles to interact with, light can travel freely without slowing down. This is why its speed is greatest in a vacuum. When light moves through any material medium such as air, water, or glass, its speed decreases due to interactions with the particles inside those materials.\n\n[P6] (from SI Units – Length)\nFrom the meter, several other units of measure are derived such as the:\nunit of speed is the meter per second (m/s). The speed of light in vacuum is 299 792 458 meters per second.\nunit of acceleration is the meter per second per second (m/s2).\nunit of volume is the cubic meter (m3). The liter (1 cubic decimeter), although not an SI unit, is accepted for use with the SI and is commonly used when measuring fluid volume, but is also used when measuring gases and solids.\nThe Metric Meal (option 2) focuses exclusively on length measurements and uses a multidisciplinary approach to build measurement skills.\nPractice measuring length with centimeters in the Squares and Rectangles activity (PBS). k-2\n\n[P7] (from How Fast Is the Speed of Light, and How Was It First Measured?)\n| Speed of light in a vacuum — quick reference |  | \n|---|---|\n| Unit | Speed of light | \n|---|---|\n| Metres per second (m/s) | 299,792,458 | \n| Kilometres per second (km/s) | 299,792.458 | \n| Kilometres per hour (km/h) | 1,079,252,849 | \n| Miles per second (mi/s) | 186,282.4 | \n| Miles per hour (mph) | 670,616,629 | \n| Feet per second (ft/s) | 983,571,056 |\n\n[P8] (from What Is the Speed of Light in a Vacuum? | Constant & Physics)\nThis universality hints at something profound. The speed of light is not really about light at all. It is the speed of causality, the maximum rate at which any effect can propagate through the universe. Photons happen to travel at this speed because they are massless, but gravitational waves also propagate at c, and so would any other massless particle. The speed limit is a property of spacetime itself, not of any particular particle. Understanding this reframes c from a mere measurement into a structural feature of reality, one that connects electromagnetism, gravity, quantum field theory, and cosmology into a coherent picture of how the universe operates at its most fundamental level.\nKey takeaways\n- The speed of light in a vacuum is exactly 299,792,458 meters per second (about 186,282 miles per second), a value that has been fixed by international agreement since 1983.\n"
+  "user": "QUESTION:\nWhat is the speed of light in a vacuum, in metres per second?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from What Is the Speed of Light?)\nThe speed of light in a vacuum is exactly 299,792,458 meters per second (about 186,000 miles per second), making it the fastest speed at which energy or information can travel in the universe.\nSince 1983, the meter has been officially defined based on the speed of light: it is the distance light travels in a vacuum in 1/299,792,458 of a second, which means the numerical value of the speed of light is exact by definition.\nThe Explanation\nThe Exact Value and Why It Is Defined, Not Measured\nThe speed of light in a vacuum, commonly denoted by the letter c, is exactly 299,792,458 meters per second. At this speed, a beam of light could circle the Earth approximately 7.5 times in a single second. In everyday terms, this is roughly 1.08 billion kilometers per hour or about 670 million miles per hour, making it the ultimate cosmic speed limit as established by Einstein's theory of special relativity.\n\n[P2] (from Speed of light - Wikipedia)\nThe speed of light is the speed of electromagnetic waves. Light travels at slower speed inside materials like glass or water; its highest speed is in a vacuum. The speed of light in vacuum is a universal physical constant denoted c (in ISO and IEC standards [4]), exactly equal to 299792458 m⋅s−1.[2] It is exact because, by international agreement, a metre is defined as the length of the path travelled by light in vacuum during a time interval of 1⁄299792458 second. The value 299,792,458 metres per second is approximately 1 billion kilometres per hour; 700 million miles per hour. For other approximations of c, valid for various units and size scales see the infobox. The shorter form, speed of light, means speed of light in vacuum in any context where the vacuum is implied.[4]\n\n[P3] (from What is the speed of light in vacuum?)\n###### **Short Answer**\n\nThe speed of light in vacuum is a constant value of **3 × 10⁸ metres per second**. This means light travels 3 lakh kilometres every second when it moves through empty space. No other object or signal in the universe can travel faster than this speed. It is considered the highest possible speed in nature.\n\nLight travels fastest in vacuum because there are no particles to slow it down. When light enters air, water, or glass, its speed decreases slightly. The fixed value of light’s speed in vacuum is very important in physics, astronomy, and communication technologies.\n\n###### **Detailed Explanation :**\n\n# **Speed of Light in Vacuum**\n\n[P4] (from How Fast Is the Speed of Light, and How Was It First Measured?)\n- How the speed of light is measured — from Rømer's 1676 astronomical method to modern laser techniques\nWhat Is the Speed of Light in m/s?\nThe speed of light in a vacuum is exactly c = 299,792,458 m/s. This is not a measured approximation — since 1983, the General Conference on Weights and Measures fixed c at this exact value and redefined the metre accordingly. One metre is now defined as the distance light travels in exactly 1/299,792,458 of a second.\nIn scientific notation: c = 2.99792458 × 10⁸ m/s. For most physics calculations, the approximation c ≈ 3 × 10⁸ m/s is accurate to 0.07% — sufficient for almost all problems at A-Level, GCSE, and AP Physics level.\n\n[P5] (from SI Units – Length)\nFrom the meter, several other units of measure are derived such as the:\nunit of speed is the meter per second (m/s). The speed of light in vacuum is 299 792 458 meters per second.\nunit of acceleration is the meter per second per second (m/s2).\nunit of volume is the cubic meter (m3). The liter (1 cubic decimeter), although not an SI unit, is accepted for use with the SI and is commonly used when measuring fluid volume, but is also used when measuring gases and solids.\nThe Metric Meal (option 2) focuses exclusively on length measurements and uses a multidisciplinary approach to build measurement skills.\nPractice measuring length with centimeters in the Squares and Rectangles activity (PBS). k-2\n\n[P6] (from What is the speed of light in vacuum?)\nThe **speed of light in vacuum** is one of the most important and fundamental constants in physics. Scientists denote it using the symbol **c**, and its accepted value is **3 × 10⁸ m/s** (three hundred million metres per second). This means that in just one second, light can circle the Earth about seven and a half times. It is the maximum speed at which information, energy, or matter can travel in the universe. Nothing can move faster than light in a vacuum.\n\nA vacuum is a completely empty space that contains no air or particles. Because there are no particles to interact with, light can travel freely without slowing down. This is why its speed is greatest in a vacuum. When light moves through any material medium such as air, water, or glass, its speed decreases due to interactions with the particles inside those materials.\n\n[P7] (from How Fast Is the Speed of Light, and How Was It First Measured?)\n| Speed of light in a vacuum — quick reference |  | \n|---|---|\n| Unit | Speed of light | \n|---|---|\n| Metres per second (m/s) | 299,792,458 | \n| Kilometres per second (km/s) | 299,792.458 | \n| Kilometres per hour (km/h) | 1,079,252,849 | \n| Miles per second (mi/s) | 186,282.4 | \n| Miles per hour (mph) | 670,616,629 | \n| Feet per second (ft/s) | 983,571,056 |\n\n[P8] (from What Is the Speed of Light?)\nSince 1983, the International Bureau of Weights and Measures redefined the meter so that the speed of light is exact by definition. The meter is now the distance light travels in a vacuum in exactly 1/299,792,458 of a second. This means the value of c is no longer subject to measurement uncertainty — instead, any improved measurements refine the definition of the meter itself.\nHow Was the Speed of Light First Measured?\nFor much of human history, scientists debated whether light traveled instantaneously or at a finite speed. The question was settled in 1676 when Danish astronomer Ole Rømer observed that the timing of eclipses of Jupiter's moon Io shifted depending on how far Earth was from Jupiter. He concluded that light must take time to cross the additional distance, estimating it took about 22 minutes to cross Earth's orbit — which gave an approximate speed of about 220,000 kilometers per second, roughly 26% lower than the modern value but a groundbreaking achievement.\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -727,11 +727,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2108,
+ "input_tokens": 2066,
  "input_tokens_system": 552,
- "input_tokens_user": 1556,
+ "input_tokens_user": 1514,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 18.1
+ "seconds": 14.7
 }

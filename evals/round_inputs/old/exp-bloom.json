@@ -13,43 +13,19 @@
  ],
  "search_calls": [
   {
-   "provider": "wikipedia",
-   "query": "Bloom filter work give false positives",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.937,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "How does a Bloom filter work, and why can it give false positives?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.328,
-   "error": ""
-  },
-  {
-   "provider": "wikipedia",
-   "query": "How does a Bloom filter work, and why can it give false positives?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.438,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "How does a Bloom filter work, and why can it give false positives?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.531,
-   "error": ""
-  },
-  {
    "provider": "exa",
    "query": "Bloom filter work give false positives",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.828,
+   "seconds": 0.953,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Bloom filter work give false positives",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
    "error": ""
   },
   {
@@ -57,7 +33,31 @@
    "query": "Bloom filter work give false positives",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.937,
+   "seconds": 1.36,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "How does a Bloom filter work, and why can it give false positives?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.578,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "How does a Bloom filter work, and why can it give false positives?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.61,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "How does a Bloom filter work, and why can it give false positives?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.735,
    "error": ""
   },
   {
@@ -65,7 +65,7 @@
    "query": "Bloom filter work give false positives",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.515,
+   "seconds": 2.25,
    "error": ""
   },
   {
@@ -73,14 +73,14 @@
    "query": "How does a Bloom filter work, and why can it give false positives?",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.735,
+   "seconds": 5.922,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
+  "exa": 2,
   "wikipedia": 2,
   "tavily": 2,
-  "exa": 2,
   "jina": 2
  },
  "search_retries": 0,
@@ -92,31 +92,31 @@
     "rank": 1,
     "url": "https://en.wikipedia.org/wiki/Bloom_filter",
     "title": "Bloom filter",
-    "provider": "exa"
+    "provider": "jina"
    },
    {
     "rank": 2,
-    "url": "https://medium.com/@sanjeets1900/bloom-filter-demistified-what-and-hows-db55464c2ae0",
-    "title": "Medium",
-    "provider": "tavily"
-   },
-   {
-    "rank": 3,
-    "url": "https://singhajit.com/data-structures/bloom-filter",
-    "title": "How Bloom Filters Work - Ajit Singh",
-    "provider": "tavily"
-   },
-   {
-    "rank": 4,
     "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=903775",
     "title": "A New Analysis of the False-Positive Rate of a Bloom Filter",
     "provider": "exa"
    },
    {
-    "rank": 5,
-    "url": "https://www.linkedin.com/pulse/bloom-filter-explained-yeshwanth-n-xk5cc",
-    "title": "Bloom Filter Explained",
+    "rank": 3,
+    "url": "https://dev.to/umangsinha12/probabilistic-data-structures-in-go-building-and-benchmarking-a-bloom-filter-5b4k",
+    "title": "Probabilistic Data Structures in Go: Building and Benchmarking a Bloom Filter - DEV Community",
     "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://singhajit.com/data-structures/bloom-filter",
+    "title": "How Bloom Filters Work - Ajit Singh",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://cstheory.stackexchange.com/questions/6596/a-probabilistic-set-with-no-false-positives",
+    "title": "A probabilistic set with no false positives?",
+    "provider": "jina"
    },
    {
     "rank": 6,
@@ -134,8 +134,8 @@
    },
    {
     "rank": 2,
-    "url": "https://arxiv.org/pdf/1902.07353.pdf",
-    "title": "Introduction to Bloom filters",
+    "url": "https://cs.rpi.edu/~gittea/old-site/teaching/fall2026/randalg/files/lecture9-handout.pdf",
+    "title": "Randomized Algorithms - Bloom filters: checking membership with tiny memory",
     "provider": "exa"
    },
    {
@@ -146,8 +146,8 @@
    },
    {
     "rank": 4,
-    "url": "https://cs.rpi.edu/~gittea/old-site/teaching/fall2026/randalg/files/lecture9-handout.pdf",
-    "title": "Randomized Algorithms - Bloom filters: checking membership with tiny memory",
+    "url": "https://dotat.at/@/2008-01-27-some-notes-on-bloom-filters.html",
+    "title": "Some notes on Bloom filters – Tony Finch",
     "provider": "exa"
    },
    {
@@ -158,8 +158,8 @@
    },
    {
     "rank": 6,
-    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=903775",
-    "title": "A New Analysis of the False-Positive Rate of a Bloom Filter",
+    "url": "https://www.google.com/goto?url=CAESsgEBxCJF12OuiELJAH8c0pgft_-Vv7o5i7cbUCRH8c5tJHUVo-zwjPjhCeEwE_lCS4t2XeeovW5RkXE-Jus0PtHgyMT7NenY_AosjLU5gKPRxADm_sohmHmqMwZRhzfYjkDm3uWgAaM9DBmLJsdKItBv0xSbTpN8Lp7trDnxGiJG9Me_m-4yQ-wn6S_PBOmZiW4jID9Q8XaVKQZ3W0YGFn4fknbXjfclHI8uhq7mFF7SsUlv&gsessionid=1TflPZIiSuKseadjHc9uLkRihPlZ0peXPzeySYCKng9s6CgSdf3JvA",
+    "title": "What is the point of Bloom's filter if its false positive rate ...",
     "provider": "jina"
    }
   ]
@@ -177,16 +177,6 @@
   },
   {
    "rank": 2,
-   "url": "https://www.linkedin.com/pulse/bloom-filter-explained-yeshwanth-n-xk5cc",
-   "site": "linkedin.com",
-   "title": "Bloom Filter Explained",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 6058
-  },
-  {
-   "rank": 3,
    "url": "https://www.matthewswong.com/en/blog/bloom-filter-explained-system-design",
    "site": "matthewswong.com",
    "title": "Bloom Filter Explained: Where It Fits in System Design",
@@ -196,14 +186,24 @@
    "chars": 15093
   },
   {
-   "rank": 4,
-   "url": "https://en.wikipedia.org/wiki/Bloom_filter",
-   "site": "en.wikipedia.org",
-   "title": "Bloom filter",
+   "rank": 3,
+   "url": "https://dev.to/umangsinha12/probabilistic-data-structures-in-go-building-and-benchmarking-a-bloom-filter-5b4k",
+   "site": "dev.to",
+   "title": "Probabilistic Data Structures in Go: Building and Benchmarking a Bloom Filter - DEV Community",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 62534
+   "chars": 20217
+  },
+  {
+   "rank": 4,
+   "url": "https://www.google.com/goto?url=CAESsgEBxCJF12OuiELJAH8c0pgft_-Vv7o5i7cbUCRH8c5tJHUVo-zwjPjhCeEwE_lCS4t2XeeovW5RkXE-Jus0PtHgyMT7NenY_AosjLU5gKPRxADm_sohmHmqMwZRhzfYjkDm3uWgAaM9DBmLJsdKItBv0xSbTpN8Lp7trDnxGiJG9Me_m-4yQ-wn6S_PBOmZiW4jID9Q8XaVKQZ3W0YGFn4fknbXjfclHI8uhq7mFF7SsUlv&gsessionid=1TflPZIiSuKseadjHc9uLkRihPlZ0peXPzeySYCKng9s6CgSdf3JvA",
+   "site": "google.com",
+   "title": "What is the point of Bloom's filter if its false positive rate ...",
+   "verdict": "short",
+   "note": "too short (102 characters)",
+   "via": "",
+   "chars": 0
   },
   {
    "rank": 5,
@@ -217,16 +217,6 @@
   },
   {
    "rank": 6,
-   "url": "https://medium.com/@sanjeets1900/bloom-filter-demistified-what-and-hows-db55464c2ae0",
-   "site": "medium.com",
-   "title": "Medium",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 10112
-  },
-  {
-   "rank": 7,
    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=903775",
    "site": "tsapps.nist.gov",
    "title": "A New Analysis of the False-Positive Rate of a Bloom Filter",
@@ -236,7 +226,27 @@
    "chars": 22925
   },
   {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Bloom_filter",
+   "site": "en.wikipedia.org",
+   "title": "Bloom filter",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 62534
+  },
+  {
    "rank": 8,
+   "url": "https://cstheory.stackexchange.com/questions/6596/a-probabilistic-set-with-no-false-positives",
+   "site": "cstheory.stackexchange.com",
+   "title": "A probabilistic set with no false positives?",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
    "url": "https://en.wikipedia.org/wiki/Bloom_filters_in_bioinformatics",
    "site": "en.wikipedia.org",
    "title": "Bloom filters in bioinformatics",
@@ -246,17 +256,17 @@
    "chars": 10750
   },
   {
-   "rank": 9,
-   "url": "https://arxiv.org/pdf/1902.07353.pdf",
-   "site": "arxiv.org",
-   "title": "Introduction to Bloom filters",
+   "rank": 10,
+   "url": "https://dotat.at/@/2008-01-27-some-notes-on-bloom-filters.html",
+   "site": "dotat.at",
+   "title": "Some notes on Bloom filters – Tony Finch",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 30651
+   "chars": 3967
   },
   {
-   "rank": 10,
+   "rank": 11,
    "url": "https://cs.rpi.edu/~gittea/old-site/teaching/fall2026/randalg/files/lecture9-handout.pdf",
    "site": "cs.rpi.edu",
    "title": "Randomized Algorithms - Bloom filters: checking membership with tiny memory",
@@ -288,24 +298,15 @@
   },
   {
    "id": "P3",
-   "url": "https://www.linkedin.com/pulse/bloom-filter-explained-yeshwanth-n-xk5cc",
-   "title": "Bloom Filter Explained",
-   "start": 5136,
+   "url": "https://dev.to/umangsinha12/probabilistic-data-structures-in-go-building-and-benchmarking-a-bloom-filter-5b4k",
+   "title": "Probabilistic Data Structures in Go: Building and Benchmarking a Bloom Filter",
+   "start": 1561,
    "context": "",
-   "words": 149,
-   "text": "False Negatives: Bloom filters do not produce false negatives. If an element is not in the set, the Bloom filter will correctly indicate that it is not in the set.\n      \nLimitations:\n          \n      \n        \n    No Deletion: Standard Bloom filters do not support the deletion of items. Once a bit is set to 1, it cannot be reverted back to 0 without potentially affecting other elements.\n    Space vs Accuracy Trade-off: The smaller the bit array and fewer hash functions you use, the higher the probability of false positives. Conversely, a larger array and more hash functions reduce the false positive rate but use more memory.\n      \nIn summary, Bloom filters are a clever way to save space when you need to know if something is probably in a set or definitely not. They're particularly useful when working with large datasets where memory efficiency is crucial, and a certain rate of false positives is acceptable."
+   "words": 123,
+   "text": "What is a Bloom Filter?\nA Bloom filter is a probabilistic data structure used to test whether an element is a member of a set. It can return two possible answers:\n- “Definitely not present”\n- “Possibly present”\nIt’s fast, memory-efficient, and beautifully suited for large-scale systems where precision can be traded for performance.\nWhy “Probabilistic”?\nBloom filters are “probabilistic” because they allow false positives. That is, they might say an element is present even when it’s not. But the beauty is, they never give false negatives. If the filter says something isn't there, you can trust it.\nThis simple guarantee unlocks powerful optimizations in real-world systems.\nA Bloom filter starts with:\n- A bit array of size m, all initialized to 0"
   },
   {
    "id": "P4",
-   "url": "https://medium.com/@sanjeets1900/bloom-filter-demistified-what-and-hows-db55464c2ae0",
-   "title": "Bloom Filter Demistified: What and How’s",
-   "start": 2168,
-   "context": "",
-   "words": 143,
-   "text": "When sould we use bloom filter?\n- Space efficiency is crucial.\n- Quick lookups are needed.\n- Some probability of false positives is tolerable.\n- But false negatives are not acceptable.\nHow Does a Bloom Filter Work?\n- Initialization: A Bloom filter starts with a bit array whose all elements are initialized to zeros. \nThe size of the array is determined by the expected number of elements and the desired false positive rate (more on this later).\n- Hash Functions: It uses multiple independent hash functions. These hash functions produce multiple indices, those indices are used to insert a number in the bit array at the position of indices.\n- Insertion: For each element that we want to search, each hash function gives an index in the bit array. Then we insert a value 1 at the position returned by each hash function."
-  },
-  {
-   "id": "P5",
    "url": "https://www.linkedin.com/pulse/optimizing-large-scale-lookup-systems-bloom-filters-data-sami-olgcc",
    "title": "Optimizing Large-Scale Lookup Systems with Bloom Filters: A Probabilistic Data Structure to Accelerate Database Lookups and Minimize Disk I/O",
    "start": 3300,
@@ -314,7 +315,25 @@
    "text": "3. Use Multiple Bloom Filters to Reduce False Positives\nA powerful technique to reduce false positives is to use multiple independent Bloom filters.\nHere’s how it works:\n          \n      \n        \n    Instead of relying on a single Bloom filter, you insert the same item into multiple Bloom filters, each with its own hash functions and bit array.\n    When checking for membership, you query all the Bloom filters.\n    Only if all filters return “maybe,” you consider the item as potentially present.\n    If any one filter returns “definitely not,” you know the item is definitely not in the set.\n      \nThis strategy reduces the chance of false positives significantly, since the likelihood of all filters falsely returning “maybe” simultaneously is much lower than just one.\nIt’s especially useful in high-accuracy applications where the standard false positive rate of a single Bloom filter is too high."
   },
   {
+   "id": "P5",
+   "url": "https://dev.to/umangsinha12/probabilistic-data-structures-in-go-building-and-benchmarking-a-bloom-filter-5b4k",
+   "title": "Probabilistic Data Structures in Go: Building and Benchmarking a Bloom Filter",
+   "start": 5166,
+   "context": "",
+   "words": 136,
+   "text": "So, bloom filters give you a guaranteed no or a maybe yes.\nIf we query \"bloom\" again, we’ll get the same indices 1, 4, and 6. All are set to 1, so the bloom filter returns true, meaning \"bloom\" might be present. And in this case, it’s correct.\n\nNow, let’s insert another word - \"filter\". Suppose its hash functions return indices 4, 5, and 7. The updated bit array becomes:\n\nNotice the collision at index 4? Both \"bloom\" and \"filter\" caused that bit to be set. There’s no way to tell whether it was set by \"bloom\" or \"filter\". This ambiguity is at the heart of how bloom filters trade precision for speed and space.\nFalse positives:\nSince Bloom filters rely on shared bit positions, it’s possible for unrelated items to appear present just by chance."
+  },
+  {
    "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Bloom_filter",
+   "title": "Bloom filter - Wikipedia",
+   "start": 110,
+   "context": "",
+   "words": 90,
+   "text": "In computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set. False positive matches are possible, but false negatives are not – in other words, a query returns either \"possibly in set\" or \"definitely not in set\". Elements can be added to the set, but not removed (though this can be addressed with the counting Bloom filter variant); the more items added, the larger the probability of false positives."
+  },
+  {
+   "id": "P7",
    "url": "https://en.wikipedia.org/wiki/Bloom_filters_in_bioinformatics",
    "title": "Bloom filters in bioinformatics - Wikipedia",
    "start": 0,
@@ -323,22 +342,13 @@
    "text": "Bloom filters in bioinformatics\nBloom filters are space-efficient probabilistic data structures used to test whether an element is a part of a set. Bloom filters require much less space than other data structures for representing sets, however the downside of Bloom filters is that there is a false positive rate when querying the data structure. Since multiple elements may have the same hash values for a number of hash functions, then there is a probability that querying for a non-existent element may return a positive if another element with the same hash values has been added to the Bloom filter. Assuming that the hash function has equal probability of selecting any index of the Bloom filter, the false positive rate of querying a Bloom filter is a function of the number of bits, number of hash functions and number of elements of the Bloom filter. This allows the user to manage the risk of a getting a false positive by compromising on the space benefits of the Bloom filter."
   },
   {
-   "id": "P7",
+   "id": "P8",
    "url": "https://www.linkedin.com/pulse/optimizing-large-scale-lookup-systems-bloom-filters-data-sami-olgcc",
    "title": "Optimizing Large-Scale Lookup Systems with Bloom Filters: A Probabilistic Data Structure to Accelerate Database Lookups and Minimize Disk I/O",
    "start": 5111,
    "context": "",
    "words": 144,
    "text": "This combination gives spell checkers the speed and memory efficiency of a Bloom filter while keeping the accuracy of traditional dictionary lookups when needed.\nQuick Note on Accuracy\nUnderstanding Bloom filters requires accepting their probabilistic nature. They trade a small amount of accuracy for huge gains in speed and memory efficiency. Here's what that means in practice:\nWhy This Happens:\nBloom filters don't store the actual items—they store bit patterns derived from hashing each input. Because different inputs can set overlapping bits, it’s possible for multiple distinct items to appear identical from the filter’s perspective. That leads to false positives: the filter says an item might be present even if it was never added.\nHowever, the reverse can't happen. If even one of the required bits is 0, you can be 100% certain the item was never inserted. That’s why false negatives are impossible."
-  },
-  {
-   "id": "P8",
-   "url": "https://www.linkedin.com/pulse/optimizing-large-scale-lookup-systems-bloom-filters-data-sami-olgcc",
-   "title": "Optimizing Large-Scale Lookup Systems with Bloom Filters: A Probabilistic Data Structure to Accelerate Database Lookups and Minimize Disk I/O",
-   "start": 901,
-   "context": "",
-   "words": 123,
-   "text": "Here's what that means:\n          \n      \n        \n    If a Bloom filter says “no”, the item is definitely not in the set ✅\n    If it says “maybe”, the item might be in the set 🤔\n      \nIn other words, false positives are possible, but false negatives are not.\nHow It Works (The Intuition)\nA Bloom filter uses:\n          \n      \n        \n    A bit array (initialized with all zeros)\n    A few different hash functions\n      \nAdding an item:\nLet’s say you want to add \"elon\" to the filter.\n          \n      \n        \n    Hash \"elon\" using k different hash functions.\n    Each hash function gives you an index in the bit array.\n    You set the bits at those positions to 1.\n      \nSimple as that.\nNow, if you want to check whether \"elon\" is in the set, you do the same:"
   }
  ],
  "finding": {
@@ -347,7 +357,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nHow does a Bloom filter work, and why can it give false positives?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from A New Analysis of the False-Positive Rate of a Bloom Filter)\nAn object is tested for set membership by inputting it to the same group of k hash functions. If all k generated array \npositions are set to 1, then the object is probably a member. Non-member objects may coincidentally map to set bit \npositions in the Bloom filter array, thus false positives are possible. False negatives are not possible. The probability \nof a false positive – or false positive rate – of a Bloom filter is a function of the randomness of the values generated \nby the hash functions and of m, n, and k (n is the number of objects mapped into the Bloom filter). Given the \nwidespread application of Bloom filters, a thorough and correct understanding of the false positive rate is needed.\n\n[P2] (from Bloom Filter Explained: Where It Fits in System Design)\nThis post explains the Bloom filter as a way to answer that no cheaply. It covers how the bit array and the k hash functions work, derives m and k from n and p with the arithmetic shown, and runs a TypeScript implementation against 1,000,000 keys to measure the real false-positive rate. The claims about Redis, Cassandra and Bigtable come from their own documentation, linked at the end. The web crawler and key-value store design posts on this site both lean on Bloom filters; this one is the deep dive they point at.\nWhat is a Bloom filter, and what does it promise?\nA Bloom filter is a space-efficient probabilistic data structure that tests whether an element is a member of a set. Burton Bloom described it in 1970. Its answer has exactly two forms: possibly in the set, or definitely not in the set. False positives are possible and false negatives are not.\n\n[P3] (from Bloom Filter Explained)\nFalse Negatives: Bloom filters do not produce false negatives. If an element is not in the set, the Bloom filter will correctly indicate that it is not in the set.\n      \nLimitations:\n          \n      \n        \n    No Deletion: Standard Bloom filters do not support the deletion of items. Once a bit is set to 1, it cannot be reverted back to 0 without potentially affecting other elements.\n    Space vs Accuracy Trade-off: The smaller the bit array and fewer hash functions you use, the higher the probability of false positives. Conversely, a larger array and more hash functions reduce the false positive rate but use more memory.\n      \nIn summary, Bloom filters are a clever way to save space when you need to know if something is probably in a set or definitely not. They're particularly useful when working with large datasets where memory efficiency is crucial, and a certain rate of false positives is acceptable.\n\n[P4] (from Bloom Filter Demistified: What and How’s)\nWhen sould we use bloom filter?\n- Space efficiency is crucial.\n- Quick lookups are needed.\n- Some probability of false positives is tolerable.\n- But false negatives are not acceptable.\nHow Does a Bloom Filter Work?\n- Initialization: A Bloom filter starts with a bit array whose all elements are initialized to zeros. \nThe size of the array is determined by the expected number of elements and the desired false positive rate (more on this later).\n- Hash Functions: It uses multiple independent hash functions. These hash functions produce multiple indices, those indices are used to insert a number in the bit array at the position of indices.\n- Insertion: For each element that we want to search, each hash function gives an index in the bit array. Then we insert a value 1 at the position returned by each hash function.\n\n[P5] (from Optimizing Large-Scale Lookup Systems with Bloom Filters: A Probabilistic Data Structure to Accelerate Database Lookups and Minimize Disk I/O)\n3. Use Multiple Bloom Filters to Reduce False Positives\nA powerful technique to reduce false positives is to use multiple independent Bloom filters.\nHere’s how it works:\n          \n      \n        \n    Instead of relying on a single Bloom filter, you insert the same item into multiple Bloom filters, each with its own hash functions and bit array.\n    When checking for membership, you query all the Bloom filters.\n    Only if all filters return “maybe,” you consider the item as potentially present.\n    If any one filter returns “definitely not,” you know the item is definitely not in the set.\n      \nThis strategy reduces the chance of false positives significantly, since the likelihood of all filters falsely returning “maybe” simultaneously is much lower than just one.\nIt’s especially useful in high-accuracy applications where the standard false positive rate of a single Bloom filter is too high.\n\n[P6] (from Bloom filters in bioinformatics - Wikipedia)\nBloom filters in bioinformatics\nBloom filters are space-efficient probabilistic data structures used to test whether an element is a part of a set. Bloom filters require much less space than other data structures for representing sets, however the downside of Bloom filters is that there is a false positive rate when querying the data structure. Since multiple elements may have the same hash values for a number of hash functions, then there is a probability that querying for a non-existent element may return a positive if another element with the same hash values has been added to the Bloom filter. Assuming that the hash function has equal probability of selecting any index of the Bloom filter, the false positive rate of querying a Bloom filter is a function of the number of bits, number of hash functions and number of elements of the Bloom filter. This allows the user to manage the risk of a getting a false positive by compromising on the space benefits of the Bloom filter.\n\n[P7] (from Optimizing Large-Scale Lookup Systems with Bloom Filters: A Probabilistic Data Structure to Accelerate Database Lookups and Minimize Disk I/O)\nThis combination gives spell checkers the speed and memory efficiency of a Bloom filter while keeping the accuracy of traditional dictionary lookups when needed.\nQuick Note on Accuracy\nUnderstanding Bloom filters requires accepting their probabilistic nature. They trade a small amount of accuracy for huge gains in speed and memory efficiency. Here's what that means in practice:\nWhy This Happens:\nBloom filters don't store the actual items—they store bit patterns derived from hashing each input. Because different inputs can set overlapping bits, it’s possible for multiple distinct items to appear identical from the filter’s perspective. That leads to false positives: the filter says an item might be present even if it was never added.\nHowever, the reverse can't happen. If even one of the required bits is 0, you can be 100% certain the item was never inserted. That’s why false negatives are impossible.\n\n[P8] (from Optimizing Large-Scale Lookup Systems with Bloom Filters: A Probabilistic Data Structure to Accelerate Database Lookups and Minimize Disk I/O)\nHere's what that means:\n          \n      \n        \n    If a Bloom filter says “no”, the item is definitely not in the set ✅\n    If it says “maybe”, the item might be in the set 🤔\n      \nIn other words, false positives are possible, but false negatives are not.\nHow It Works (The Intuition)\nA Bloom filter uses:\n          \n      \n        \n    A bit array (initialized with all zeros)\n    A few different hash functions\n      \nAdding an item:\nLet’s say you want to add \"elon\" to the filter.\n          \n      \n        \n    Hash \"elon\" using k different hash functions.\n    Each hash function gives you an index in the bit array.\n    You set the bits at those positions to 1.\n      \nSimple as that.\nNow, if you want to check whether \"elon\" is in the set, you do the same:\n"
+  "user": "QUESTION:\nHow does a Bloom filter work, and why can it give false positives?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from A New Analysis of the False-Positive Rate of a Bloom Filter)\nAn object is tested for set membership by inputting it to the same group of k hash functions. If all k generated array \npositions are set to 1, then the object is probably a member. Non-member objects may coincidentally map to set bit \npositions in the Bloom filter array, thus false positives are possible. False negatives are not possible. The probability \nof a false positive – or false positive rate – of a Bloom filter is a function of the randomness of the values generated \nby the hash functions and of m, n, and k (n is the number of objects mapped into the Bloom filter). Given the \nwidespread application of Bloom filters, a thorough and correct understanding of the false positive rate is needed.\n\n[P2] (from Bloom Filter Explained: Where It Fits in System Design)\nThis post explains the Bloom filter as a way to answer that no cheaply. It covers how the bit array and the k hash functions work, derives m and k from n and p with the arithmetic shown, and runs a TypeScript implementation against 1,000,000 keys to measure the real false-positive rate. The claims about Redis, Cassandra and Bigtable come from their own documentation, linked at the end. The web crawler and key-value store design posts on this site both lean on Bloom filters; this one is the deep dive they point at.\nWhat is a Bloom filter, and what does it promise?\nA Bloom filter is a space-efficient probabilistic data structure that tests whether an element is a member of a set. Burton Bloom described it in 1970. Its answer has exactly two forms: possibly in the set, or definitely not in the set. False positives are possible and false negatives are not.\n\n[P3] (from Probabilistic Data Structures in Go: Building and Benchmarking a Bloom Filter)\nWhat is a Bloom Filter?\nA Bloom filter is a probabilistic data structure used to test whether an element is a member of a set. It can return two possible answers:\n- “Definitely not present”\n- “Possibly present”\nIt’s fast, memory-efficient, and beautifully suited for large-scale systems where precision can be traded for performance.\nWhy “Probabilistic”?\nBloom filters are “probabilistic” because they allow false positives. That is, they might say an element is present even when it’s not. But the beauty is, they never give false negatives. If the filter says something isn't there, you can trust it.\nThis simple guarantee unlocks powerful optimizations in real-world systems.\nA Bloom filter starts with:\n- A bit array of size m, all initialized to 0\n\n[P4] (from Optimizing Large-Scale Lookup Systems with Bloom Filters: A Probabilistic Data Structure to Accelerate Database Lookups and Minimize Disk I/O)\n3. Use Multiple Bloom Filters to Reduce False Positives\nA powerful technique to reduce false positives is to use multiple independent Bloom filters.\nHere’s how it works:\n          \n      \n        \n    Instead of relying on a single Bloom filter, you insert the same item into multiple Bloom filters, each with its own hash functions and bit array.\n    When checking for membership, you query all the Bloom filters.\n    Only if all filters return “maybe,” you consider the item as potentially present.\n    If any one filter returns “definitely not,” you know the item is definitely not in the set.\n      \nThis strategy reduces the chance of false positives significantly, since the likelihood of all filters falsely returning “maybe” simultaneously is much lower than just one.\nIt’s especially useful in high-accuracy applications where the standard false positive rate of a single Bloom filter is too high.\n\n[P5] (from Probabilistic Data Structures in Go: Building and Benchmarking a Bloom Filter)\nSo, bloom filters give you a guaranteed no or a maybe yes.\nIf we query \"bloom\" again, we’ll get the same indices 1, 4, and 6. All are set to 1, so the bloom filter returns true, meaning \"bloom\" might be present. And in this case, it’s correct.\n\nNow, let’s insert another word - \"filter\". Suppose its hash functions return indices 4, 5, and 7. The updated bit array becomes:\n\nNotice the collision at index 4? Both \"bloom\" and \"filter\" caused that bit to be set. There’s no way to tell whether it was set by \"bloom\" or \"filter\". This ambiguity is at the heart of how bloom filters trade precision for speed and space.\nFalse positives:\nSince Bloom filters rely on shared bit positions, it’s possible for unrelated items to appear present just by chance.\n\n[P6] (from Bloom filter - Wikipedia)\nIn computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set. False positive matches are possible, but false negatives are not – in other words, a query returns either \"possibly in set\" or \"definitely not in set\". Elements can be added to the set, but not removed (though this can be addressed with the counting Bloom filter variant); the more items added, the larger the probability of false positives.\n\n[P7] (from Bloom filters in bioinformatics - Wikipedia)\nBloom filters in bioinformatics\nBloom filters are space-efficient probabilistic data structures used to test whether an element is a part of a set. Bloom filters require much less space than other data structures for representing sets, however the downside of Bloom filters is that there is a false positive rate when querying the data structure. Since multiple elements may have the same hash values for a number of hash functions, then there is a probability that querying for a non-existent element may return a positive if another element with the same hash values has been added to the Bloom filter. Assuming that the hash function has equal probability of selecting any index of the Bloom filter, the false positive rate of querying a Bloom filter is a function of the number of bits, number of hash functions and number of elements of the Bloom filter. This allows the user to manage the risk of a getting a false positive by compromising on the space benefits of the Bloom filter.\n\n[P8] (from Optimizing Large-Scale Lookup Systems with Bloom Filters: A Probabilistic Data Structure to Accelerate Database Lookups and Minimize Disk I/O)\nThis combination gives spell checkers the speed and memory efficiency of a Bloom filter while keeping the accuracy of traditional dictionary lookups when needed.\nQuick Note on Accuracy\nUnderstanding Bloom filters requires accepting their probabilistic nature. They trade a small amount of accuracy for huge gains in speed and memory efficiency. Here's what that means in practice:\nWhy This Happens:\nBloom filters don't store the actual items—they store bit patterns derived from hashing each input. Because different inputs can set overlapping bits, it’s possible for multiple distinct items to appear identical from the filter’s perspective. That leads to false positives: the filter says an item might be present even if it was never added.\nHowever, the reverse can't happen. If even one of the required bits is 0, you can be 100% certain the item was never inserted. That’s why false negatives are impossible.\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -737,11 +747,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2149,
+ "input_tokens": 2080,
  "input_tokens_system": 552,
- "input_tokens_user": 1597,
+ "input_tokens_user": 1528,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 13.4
+ "seconds": 15.2
 }

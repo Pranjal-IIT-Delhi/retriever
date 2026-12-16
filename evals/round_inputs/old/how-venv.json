@@ -17,15 +17,7 @@
    "query": "create Python virtual environment venv",
    "outcome": "empty",
    "results": 0,
-   "seconds": 0.906,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "How do I create a Python virtual environment with venv?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.109,
+   "seconds": 0.891,
    "error": ""
   },
   {
@@ -33,20 +25,12 @@
    "query": "How do I create a Python virtual environment with venv?",
    "outcome": "empty",
    "results": 0,
-   "seconds": 1.297,
+   "seconds": 1.281,
    "error": ""
   },
   {
    "provider": "exa",
-   "query": "How do I create a Python virtual environment with venv?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.391,
-   "error": ""
-  },
-  {
-   "provider": "jina",
-   "query": "How do I create a Python virtual environment with venv?",
+   "query": "create Python virtual environment venv",
    "outcome": "results",
    "results": 6,
    "seconds": 1.547,
@@ -54,10 +38,10 @@
   },
   {
    "provider": "exa",
-   "query": "create Python virtual environment venv",
+   "query": "How do I create a Python virtual environment with venv?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.953,
+   "seconds": 1.609,
    "error": ""
   },
   {
@@ -65,7 +49,23 @@
    "query": "create Python virtual environment venv",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.094,
+   "seconds": 1.641,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "How do I create a Python virtual environment with venv?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.797,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "How do I create a Python virtual environment with venv?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.75,
    "error": ""
   },
   {
@@ -73,14 +73,14 @@
    "query": "create Python virtual environment venv",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.672,
+   "seconds": 3.031,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
   "wikipedia": 2,
-  "tavily": 2,
   "exa": 2,
+  "tavily": 2,
   "jina": 2
  },
  "search_retries": 0,
@@ -120,8 +120,8 @@
    },
    {
     "rank": 6,
-    "url": "https://stackoverflow.com/questions/43069780/how-can-i-create-a-virtual-environment-with-python-3",
-    "title": "How can I create a virtual environment with Python 3?",
+    "url": "https://www.w3schools.com/python/python_virtualenv.asp",
+    "title": "Python Virtual Environment - venv",
     "provider": "jina"
    }
   ],
@@ -140,53 +140,33 @@
    },
    {
     "rank": 3,
-    "url": "https://www.geeksforgeeks.org/create-virtual-environment-using-venv-python",
-    "title": "How to Create a Python Virtual Environment(Step-by-Step Guide) - GeeksforGeeks",
+    "url": "https://docs.python.org/3.7/library/venv.html",
+    "title": "venv — Creation of virtual environments — Python 3.7.17 documentation",
     "provider": "tavily"
    },
    {
     "rank": 4,
-    "url": "https://www.linkedin.com/pulse/creating-python-virtual-environment-venv-matthew-schafer-ry8df",
-    "title": "Creating a Python Virtual Environment with venv",
-    "provider": "tavily"
-   },
-   {
-    "rank": 5,
-    "url": "https://www.arch.jhu.edu/python-virtual-environments/",
-    "title": "Creating a Python virtual environment",
-    "provider": "jina"
-   },
-   {
-    "rank": 6,
     "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
     "title": "Install packages in a virtual environment using pip and venv - Python Packaging User Guide",
     "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://docs.python.org/3.11/library/venv.html#how-venvs-work",
+    "title": "venv — Creation of virtual environments — Python 3.11.18 documentation",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.arch.jhu.edu/python-virtual-environments/",
+    "title": "Creating a Python virtual environment",
+    "provider": "jina"
    }
   ]
  },
  "pages": [
   {
    "rank": 1,
-   "url": "https://www.linkedin.com/pulse/creating-python-virtual-environment-venv-matthew-schafer-ry8df",
-   "site": "linkedin.com",
-   "title": "Creating a Python Virtual Environment with venv",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 5568
-  },
-  {
-   "rank": 2,
-   "url": "https://www.geeksforgeeks.org/create-virtual-environment-using-venv-python",
-   "site": "geeksforgeeks.org",
-   "title": "How to Create a Python Virtual Environment(Step-by-Step Guide) - GeeksforGeeks",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 3670
-  },
-  {
-   "rank": 3,
    "url": "https://docs.python.org/3.11/library/venv.html#how-venvs-work",
    "site": "docs.python.org",
    "title": "venv — Creation of virtual environments — Python 3.11.18 documentation",
@@ -196,17 +176,27 @@
    "chars": 26882
   },
   {
-   "rank": 4,
-   "url": "https://docs.python.org/3/library/venv.html",
+   "rank": 2,
+   "url": "https://docs.python.org/3.7/library/venv.html",
    "site": "docs.python.org",
-   "title": "venv — Creation of virtual environments",
+   "title": "venv — Creation of virtual environments — Python 3.7.17 documentation",
    "verdict": "duplicate",
    "note": "same page as https://docs.python.org/3.11/library/venv.html#how-venvs-work",
    "via": "",
-   "chars": 26986
+   "chars": 23414
   },
   {
-   "rank": 5,
+   "rank": 3,
+   "url": "https://www.w3schools.com/python/python_virtualenv.asp",
+   "site": "w3schools.com",
+   "title": "Python Virtual Environment - venv",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5323
+  },
+  {
+   "rank": 4,
    "url": "https://huggingface.co/spaces/louiecerv/hf_hub_api_demo/discussions/1",
    "site": "huggingface.co",
    "title": "louiecerv/hf_hub_api_demo · To create a **virtual environment (venv)** using **Python 3.11** or older",
@@ -214,6 +204,16 @@
    "note": "",
    "via": "",
    "chars": 2672
+  },
+  {
+   "rank": 5,
+   "url": "https://docs.python.org/3/library/venv.html",
+   "site": "docs.python.org",
+   "title": "venv — Creation of virtual environments",
+   "verdict": "duplicate",
+   "note": "same page as https://docs.python.org/3.11/library/venv.html#how-venvs-work",
+   "via": "",
+   "chars": 26986
   },
   {
    "rank": 6,
@@ -230,42 +230,32 @@
    "url": "https://www.arch.jhu.edu/python-virtual-environments/",
    "site": "arch.jhu.edu",
    "title": "Creating a Python virtual environment",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 3967
   },
   {
    "rank": 8,
-   "url": "https://stackoverflow.com/questions/43069780/how-can-i-create-a-virtual-environment-with-python-3",
-   "site": "stackoverflow.com",
-   "title": "How can I create a virtual environment with Python 3?",
-   "verdict": "blocked",
-   "note": "HTTP 403",
-   "via": "",
-   "chars": 0
-  },
-  {
-   "rank": 9,
    "url": "https://docs.python.org/3/tutorial/venv.html",
    "site": "docs.python.org",
    "title": "12. Virtual Environments and Packages — Python 3.15.3 documentation",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 6991
   }
  ],
  "not_picked": [],
  "passages": [
   {
    "id": "P1",
-   "url": "https://www.geeksforgeeks.org/create-virtual-environment-using-venv-python",
-   "title": "How to Create a Python Virtual Environment(Step-by-Step Guide) - GeeksforGeeks",
-   "start": 864,
+   "url": "https://www.w3schools.com/python/python_virtualenv.asp",
+   "title": "Python Virtual Environment - venv",
+   "start": 828,
    "context": "",
-   "words": 151,
-   "text": "Create a Virtual Environment Using venv\nTo create a virtual environment, you can use the venv module, which is included in the Python standard library.\nSteps to Create a Virtual Environment\n1. Open a Terminal or Command Prompt:\nDepending on your operating system, you can use the terminal (macOS/Linux) or Command Prompt (Windows).\n2. Navigate to Your Project Directory:\nUse the cd command to change the directory to your project's folder. For example:\ncd path/to/your/project\n3. Create the Virtual Environment:\nUse the python -m venv command followed by the name you want to give to your virtual environment. It's common to name the environment venv or env.\nTo create a virtualenv use the following command:\npython -m venv venv\nAfter running this command, a directory named venv will be created. This is where Python packages will be installed. To list the files in the folder type below command in the terminal:"
+   "words": 121,
+   "text": "Creating a Virtual Environment\nPython has the built-in venv module for creating virtual environments.\nTo create a virtual environment on your computer, open the command prompt, and navigate to the folder where you want to create your project, then type this command:\nExample\nRun this command to create a virtual environment named myfirstproject:\nC:\\Users\\Your Name> python -m venv myfirstproject\n$ python -m venv myfirstproject\nThis will set up a virtual environment, and create a folder named \"myfirstproject\" with subfolders and files, like this:\nResult\nThe file/folder structure will look like this:\nmyfirstproject\nInclude\nLib\nScripts\n.gitignore\npyvenv.cfg\nActivate Virtual Environment\nTo use the virtual environment, you have to activate it with this command:\nExample\nActivate the virtual environment:\nC:\\Users\\Your Name> myfirstproject\\Scripts\\activate"
   },
   {
    "id": "P2",
@@ -278,21 +268,21 @@
   },
   {
    "id": "P3",
+   "url": "https://www.arch.jhu.edu/python-virtual-environments/",
+   "title": "Python Virtual Environments",
+   "start": 0,
+   "context": "",
+   "words": 129,
+   "text": "- ARCH\n- Short Tutorials\n- Python Virtual Environments\nPython Virtual Environments\nCreating a Python virtual environment\nHere’s an example of how to create a virtual Python environment using the built-in venv module in Python 3:\n- Open your terminal or command prompt and navigate to the directory where you want to create the virtual environment.\n- Enter the following command to create a new virtual environment:\n\t\t\t\t\n\t\t\t\t\tmodule load python/3.8.6\npython3 -m venv myenv \n\t\t\t\t\n\t\t\t\n\t\t\nThis will create a new virtual environment named myenv in the current directory.\n- Activate the virtual environment by running the appropriate command for your operating system:\n\t\t\t\t\n\t\t\t\t\tsource myenv/bin/activate \n\t\t\t\t\n\t\t\t\n\t\t\n- Once the virtual environment is activated, you can install any Python packages you need using pip. For example, to install the numpy package, simply run:"
+  },
+  {
+   "id": "P4",
    "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
    "title": "Install packages in a virtual environment using pip and venv¶",
    "start": 1000,
    "context": "",
    "words": 120,
    "text": "Create and Use Virtual Environments¶\nCreate a new virtual environment¶\nvenv (for Python 3) allows you to manage separate package installations for different projects. It creates a “virtual” isolated Python installation. When you switch projects, you can create a new virtual environment which is isolated from other virtual environments. You benefit from the virtual environment since packages can be installed confidently and will not interfere with another project’s environment.\nTip\nIt is recommended to use a virtual environment when working with third party packages.\nTo create a virtual environment, go to your project’s directory and run the\nfollowing command. This will create a new virtual environment in a local folder\nnamed .venv:\npython3 -m venv .venv\npy -m venv .venv"
-  },
-  {
-   "id": "P4",
-   "url": "https://www.linkedin.com/pulse/creating-python-virtual-environment-venv-matthew-schafer-ry8df",
-   "title": "Creating a Python Virtual Environment with venv",
-   "start": 0,
-   "context": "",
-   "words": 133,
-   "text": "Creating a Python Virtual Environment with venv\nA virtual environment in Python is a self-contained directory that contains a specific Python version and related dependencies. This environment is separate from your system-wide Python installation, allowing for better project management and dependency control.\nWhy Use a Virtual Environment?\n1. Dependency Isolation:\nEach project can have its own set of libraries and dependencies, ensuring that they do not conflict with libraries from other projects. This isolation prevents version conflicts, where one project might require an older or newer version of the same library than another project.\n2. Reproducibility:\nBy isolating dependencies, a virtual environment ensures that your project behaves the same on different machines or environments. It allows others (or future you) to replicate the exact setup you had when the project was initially developed."
   },
   {
    "id": "P5",
@@ -323,12 +313,12 @@
   },
   {
    "id": "P8",
-   "url": "https://docs.python.org/3.11/library/venv.html#how-venvs-work",
-   "title": "venv — Creation of virtual environments",
-   "start": 2697,
+   "url": "https://docs.python.org/3/tutorial/venv.html",
+   "title": "12. Virtual Environments and Packages",
+   "start": 924,
    "context": "",
-   "words": 121,
-   "text": "Deprecated since version 3.6: pyvenv was the recommended tool for creating virtual environments for\nPython 3.3 and 3.4, and is\ndeprecated in Python 3.6.\nOn Windows, invoke the venv command as follows:\nc:\\>c:\\Python35\\python -m venv c:\\path\\to\\myenv\nAlternatively, if you configured the PATH and PATHEXT variables for\nyour Python installation:\nc:\\>python -m venv c:\\path\\to\\myenv\nThe command, if run with -h, will show the available options:\nusage: venv [-h] [--system-site-packages] [--symlinks | --copies] [--clear]\n            [--upgrade] [--without-pip] [--prompt PROMPT] [--upgrade-deps]\n            ENV_DIR [ENV_DIR ...]\nCreates virtual Python environments in one or more target directories.\npositional arguments:\n  ENV_DIR               A directory to create the environment in.\noptional arguments:\n  -h, --help            show this help message and exit\n  --system-site-packages\n                        Give the virtual environment access to the system\n                        site-packages dir."
+   "words": 128,
+   "text": "Different applications can then use different virtual environments. To resolve the earlier example of conflicting requirements, application A can have its own virtual environment with version 1.0 installed while application B has another virtual environment with version 2.0. If application B requires a library be upgraded to version 3.0, this will not affect application A’s environment.\n12.2. Creating Virtual Environments¶\nThe module used to create and manage virtual environments is called\nvenv.  venv will install the Python version from which\nthe command was run (as reported by the --version option).\nFor instance, executing the command with python3.12 will install\nversion 3.12.\nTo create a virtual environment, decide upon a directory where you want to\nplace it, and run the venv module as a script with the directory path:"
   }
  ],
  "finding": {
@@ -337,7 +327,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nHow do I create a Python virtual environment with venv?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from How to Create a Python Virtual Environment(Step-by-Step Guide) - GeeksforGeeks)\nCreate a Virtual Environment Using venv\nTo create a virtual environment, you can use the venv module, which is included in the Python standard library.\nSteps to Create a Virtual Environment\n1. Open a Terminal or Command Prompt:\nDepending on your operating system, you can use the terminal (macOS/Linux) or Command Prompt (Windows).\n2. Navigate to Your Project Directory:\nUse the cd command to change the directory to your project's folder. For example:\ncd path/to/your/project\n3. Create the Virtual Environment:\nUse the python -m venv command followed by the name you want to give to your virtual environment. It's common to name the environment venv or env.\nTo create a virtualenv use the following command:\npython -m venv venv\nAfter running this command, a directory named venv will be created. This is where Python packages will be installed. To list the files in the folder type below command in the terminal:\n\n[P2] (from venv — Creation of virtual environments)\nCreation of virtual environments is done by executing the\ncommand venv:\npython -m venv /path/to/new/virtual/environment\nRunning this command creates the target directory (creating any parent\ndirectories that don’t exist already) and places a pyvenv.cfg file in it\nwith a home key pointing to the Python installation from which the command\nwas run (a common name for the target directory is .venv).  It also creates\na bin (or Scripts on Windows) subdirectory containing a copy/symlink\nof the Python binary/binaries (as appropriate for the platform or arguments\nused at environment creation time). It also creates an (initially empty)\nlib/pythonX.Y/site-packages subdirectory (on Windows, this is\nLib\\site-packages). If an existing directory is specified, it will be\nre-used.\nChanged in version 3.5: The use of venv is now recommended for creating virtual environments.\n\n[P3] (from Install packages in a virtual environment using pip and venv¶)\nCreate and Use Virtual Environments¶\nCreate a new virtual environment¶\nvenv (for Python 3) allows you to manage separate package installations for different projects. It creates a “virtual” isolated Python installation. When you switch projects, you can create a new virtual environment which is isolated from other virtual environments. You benefit from the virtual environment since packages can be installed confidently and will not interfere with another project’s environment.\nTip\nIt is recommended to use a virtual environment when working with third party packages.\nTo create a virtual environment, go to your project’s directory and run the\nfollowing command. This will create a new virtual environment in a local folder\nnamed .venv:\npython3 -m venv .venv\npy -m venv .venv\n\n[P4] (from Creating a Python Virtual Environment with venv)\nCreating a Python Virtual Environment with venv\nA virtual environment in Python is a self-contained directory that contains a specific Python version and related dependencies. This environment is separate from your system-wide Python installation, allowing for better project management and dependency control.\nWhy Use a Virtual Environment?\n1. Dependency Isolation:\nEach project can have its own set of libraries and dependencies, ensuring that they do not conflict with libraries from other projects. This isolation prevents version conflicts, where one project might require an older or newer version of the same library than another project.\n2. Reproducibility:\nBy isolating dependencies, a virtual environment ensures that your project behaves the same on different machines or environments. It allows others (or future you) to replicate the exact setup you had when the project was initially developed.\n\n[P5] (from Install packages in a virtual environment using pip and venv¶)\nThe second argument is the location to create the virtual environment. Generally, you\ncan just create this in your project and call it .venv.\nvenv will create a virtual Python installation in the .venv folder.\nNote\nYou should exclude your virtual environment directory from your version\ncontrol system using .gitignore or similar.\nActivate a virtual environment¶\nBefore you can start installing or using packages in your virtual environment you’ll\nneed to activate it. Activating a virtual environment will put the\nvirtual environment-specific python and pip executables into your\nshell’s PATH.\nsource .venv/bin/activate\n.venv\\Scripts\\activate\nTo confirm the virtual environment is activated, check the location of your Python interpreter:\nwhich python\nwhere python\nWhile the virtual environment is active, the above command will output a\n\n[P6] (from venv — Creation of virtual environments)\nvenv — Creation of virtual environments¶\nNew in version 3.3.\nSource code: Lib/venv/\nThe venv module supports creating lightweight “virtual environments”,\neach with their own independent set of Python packages installed in\ntheir site directories.\nA virtual environment is created on top of an existing\nPython installation, known as the virtual environment’s “base” Python, and may\noptionally be isolated from the packages in the base environment,\nso only those explicitly installed in the virtual environment are available.\nWhen used from within a virtual environment, common installation tools such as pip will install Python packages into a virtual environment without needing to be told to do so explicitly.\nA virtual environment is (amongst other things):\n- Used to contain a specific Python interpreter and software libraries and binaries which are needed to support a project (library or application). These are by default isolated from software in other virtual environments and Python interpreters and libraries installed in the operating system.\n\n[P7] (from Install packages in a virtual environment using pip and venv¶)\nfilepath that includes the .venv directory, by ending with the following:\n.venv/bin/python\n.venv\\Scripts\\python\nWhile a virtual environment is activated, pip will install packages into that specific environment. This enables you to import and use packages in your Python application.\nDeactivate a virtual environment¶\nIf you want to switch projects or leave your virtual environment,\ndeactivate the environment:\ndeactivate\nNote\nClosing your shell will deactivate the virtual environment. If you open a new shell window and want to use the virtual environment, reactivate it.\nReactivate a virtual environment¶\nIf you want to reactivate an existing virtual environment, follow the same instructions about activating a virtual environment. There’s no need to create a new virtual environment.\nPrepare pip¶\npip is the reference Python package manager. It’s used to install and update packages into a virtual environment.\n\n[P8] (from venv — Creation of virtual environments)\nDeprecated since version 3.6: pyvenv was the recommended tool for creating virtual environments for\nPython 3.3 and 3.4, and is\ndeprecated in Python 3.6.\nOn Windows, invoke the venv command as follows:\nc:\\>c:\\Python35\\python -m venv c:\\path\\to\\myenv\nAlternatively, if you configured the PATH and PATHEXT variables for\nyour Python installation:\nc:\\>python -m venv c:\\path\\to\\myenv\nThe command, if run with -h, will show the available options:\nusage: venv [-h] [--system-site-packages] [--symlinks | --copies] [--clear]\n            [--upgrade] [--without-pip] [--prompt PROMPT] [--upgrade-deps]\n            ENV_DIR [ENV_DIR ...]\nCreates virtual Python environments in one or more target directories.\npositional arguments:\n  ENV_DIR               A directory to create the environment in.\noptional arguments:\n  -h, --help            show this help message and exit\n  --system-site-packages\n                        Give the virtual environment access to the system\n                        site-packages dir.\n"
+  "user": "QUESTION:\nHow do I create a Python virtual environment with venv?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Python Virtual Environment - venv)\nCreating a Virtual Environment\nPython has the built-in venv module for creating virtual environments.\nTo create a virtual environment on your computer, open the command prompt, and navigate to the folder where you want to create your project, then type this command:\nExample\nRun this command to create a virtual environment named myfirstproject:\nC:\\Users\\Your Name> python -m venv myfirstproject\n$ python -m venv myfirstproject\nThis will set up a virtual environment, and create a folder named \"myfirstproject\" with subfolders and files, like this:\nResult\nThe file/folder structure will look like this:\nmyfirstproject\nInclude\nLib\nScripts\n.gitignore\npyvenv.cfg\nActivate Virtual Environment\nTo use the virtual environment, you have to activate it with this command:\nExample\nActivate the virtual environment:\nC:\\Users\\Your Name> myfirstproject\\Scripts\\activate\n\n[P2] (from venv — Creation of virtual environments)\nCreation of virtual environments is done by executing the\ncommand venv:\npython -m venv /path/to/new/virtual/environment\nRunning this command creates the target directory (creating any parent\ndirectories that don’t exist already) and places a pyvenv.cfg file in it\nwith a home key pointing to the Python installation from which the command\nwas run (a common name for the target directory is .venv).  It also creates\na bin (or Scripts on Windows) subdirectory containing a copy/symlink\nof the Python binary/binaries (as appropriate for the platform or arguments\nused at environment creation time). It also creates an (initially empty)\nlib/pythonX.Y/site-packages subdirectory (on Windows, this is\nLib\\site-packages). If an existing directory is specified, it will be\nre-used.\nChanged in version 3.5: The use of venv is now recommended for creating virtual environments.\n\n[P3] (from Python Virtual Environments)\n- ARCH\n- Short Tutorials\n- Python Virtual Environments\nPython Virtual Environments\nCreating a Python virtual environment\nHere’s an example of how to create a virtual Python environment using the built-in venv module in Python 3:\n- Open your terminal or command prompt and navigate to the directory where you want to create the virtual environment.\n- Enter the following command to create a new virtual environment:\n\t\t\t\t\n\t\t\t\t\tmodule load python/3.8.6\npython3 -m venv myenv \n\t\t\t\t\n\t\t\t\n\t\t\nThis will create a new virtual environment named myenv in the current directory.\n- Activate the virtual environment by running the appropriate command for your operating system:\n\t\t\t\t\n\t\t\t\t\tsource myenv/bin/activate \n\t\t\t\t\n\t\t\t\n\t\t\n- Once the virtual environment is activated, you can install any Python packages you need using pip. For example, to install the numpy package, simply run:\n\n[P4] (from Install packages in a virtual environment using pip and venv¶)\nCreate and Use Virtual Environments¶\nCreate a new virtual environment¶\nvenv (for Python 3) allows you to manage separate package installations for different projects. It creates a “virtual” isolated Python installation. When you switch projects, you can create a new virtual environment which is isolated from other virtual environments. You benefit from the virtual environment since packages can be installed confidently and will not interfere with another project’s environment.\nTip\nIt is recommended to use a virtual environment when working with third party packages.\nTo create a virtual environment, go to your project’s directory and run the\nfollowing command. This will create a new virtual environment in a local folder\nnamed .venv:\npython3 -m venv .venv\npy -m venv .venv\n\n[P5] (from Install packages in a virtual environment using pip and venv¶)\nThe second argument is the location to create the virtual environment. Generally, you\ncan just create this in your project and call it .venv.\nvenv will create a virtual Python installation in the .venv folder.\nNote\nYou should exclude your virtual environment directory from your version\ncontrol system using .gitignore or similar.\nActivate a virtual environment¶\nBefore you can start installing or using packages in your virtual environment you’ll\nneed to activate it. Activating a virtual environment will put the\nvirtual environment-specific python and pip executables into your\nshell’s PATH.\nsource .venv/bin/activate\n.venv\\Scripts\\activate\nTo confirm the virtual environment is activated, check the location of your Python interpreter:\nwhich python\nwhere python\nWhile the virtual environment is active, the above command will output a\n\n[P6] (from venv — Creation of virtual environments)\nvenv — Creation of virtual environments¶\nNew in version 3.3.\nSource code: Lib/venv/\nThe venv module supports creating lightweight “virtual environments”,\neach with their own independent set of Python packages installed in\ntheir site directories.\nA virtual environment is created on top of an existing\nPython installation, known as the virtual environment’s “base” Python, and may\noptionally be isolated from the packages in the base environment,\nso only those explicitly installed in the virtual environment are available.\nWhen used from within a virtual environment, common installation tools such as pip will install Python packages into a virtual environment without needing to be told to do so explicitly.\nA virtual environment is (amongst other things):\n- Used to contain a specific Python interpreter and software libraries and binaries which are needed to support a project (library or application). These are by default isolated from software in other virtual environments and Python interpreters and libraries installed in the operating system.\n\n[P7] (from Install packages in a virtual environment using pip and venv¶)\nfilepath that includes the .venv directory, by ending with the following:\n.venv/bin/python\n.venv\\Scripts\\python\nWhile a virtual environment is activated, pip will install packages into that specific environment. This enables you to import and use packages in your Python application.\nDeactivate a virtual environment¶\nIf you want to switch projects or leave your virtual environment,\ndeactivate the environment:\ndeactivate\nNote\nClosing your shell will deactivate the virtual environment. If you open a new shell window and want to use the virtual environment, reactivate it.\nReactivate a virtual environment¶\nIf you want to reactivate an existing virtual environment, follow the same instructions about activating a virtual environment. There’s no need to create a new virtual environment.\nPrepare pip¶\npip is the reference Python package manager. It’s used to install and update packages into a virtual environment.\n\n[P8] (from 12. Virtual Environments and Packages)\nDifferent applications can then use different virtual environments. To resolve the earlier example of conflicting requirements, application A can have its own virtual environment with version 1.0 installed while application B has another virtual environment with version 2.0. If application B requires a library be upgraded to version 3.0, this will not affect application A’s environment.\n12.2. Creating Virtual Environments¶\nThe module used to create and manage virtual environments is called\nvenv.  venv will install the Python version from which\nthe command was run (as reported by the --version option).\nFor instance, executing the command with python3.12 will install\nversion 3.12.\nTo create a virtual environment, decide upon a directory where you want to\nplace it, and run the venv module as a script with the directory path:\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -727,11 +717,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2217,
+ "input_tokens": 2137,
  "input_tokens_system": 552,
- "input_tokens_user": 1665,
+ "input_tokens_user": 1585,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 7.4
+ "seconds": 13.0
 }

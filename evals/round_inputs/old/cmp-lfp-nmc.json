@@ -17,7 +17,7 @@
    "query": "Compare LFP and NMC lithium-ion battery chemistries on cycle life and energy density.",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.032,
+   "seconds": 0.875,
    "error": ""
   },
   {
@@ -25,7 +25,7 @@
    "query": "Compare LFP and NMC lithium-ion battery chemistries on cycle life and energy density.",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.344,
+   "seconds": 1.219,
    "error": ""
   },
   {
@@ -33,7 +33,15 @@
    "query": "Compare LFP NMC lithium-ion battery chemistries cycle life energy density",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.453,
+   "seconds": 1.438,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Compare LFP and NMC lithium-ion battery chemistries on cycle life and energy density.",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.469,
    "error": ""
   },
   {
@@ -41,7 +49,7 @@
    "query": "Compare LFP NMC lithium-ion battery chemistries cycle life energy density",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.532,
+   "seconds": 1.875,
    "error": ""
   },
   {
@@ -49,7 +57,7 @@
    "query": "Compare LFP NMC lithium-ion battery chemistries cycle life energy density",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.922,
+   "seconds": 2.375,
    "error": ""
   },
   {
@@ -57,15 +65,7 @@
    "query": "Compare LFP and NMC lithium-ion battery chemistries on cycle life and energy density.",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.032,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "Compare LFP and NMC lithium-ion battery chemistries on cycle life and energy density.",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 2.469,
+   "seconds": 2.891,
    "error": ""
   },
   {
@@ -73,7 +73,7 @@
    "query": "Compare LFP NMC lithium-ion battery chemistries cycle life energy density",
    "outcome": "results",
    "results": 6,
-   "seconds": 4.703,
+   "seconds": 4.407,
    "error": ""
   }
  ],
@@ -90,20 +90,20 @@
   "Compare LFP and NMC lithium-ion battery chemistries on cycle life and energy density.": [
    {
     "rank": 1,
-    "url": "https://www.battery.mba/resources/lfp-vs-nmc-vs-sodium-ion",
-    "title": "LFP, NMC and Sodium-ion Compared (2026)",
-    "provider": "jina"
+    "url": "https://nx-tech.com/insight-hub/lfp-vs-nmc-batteries",
+    "title": "Lithium Battery Chemistry: LFP vs NMC Explained - NX Technologies",
+    "provider": "tavily"
    },
    {
     "rank": 2,
-    "url": "https://www.batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries",
-    "title": "Battery University | BU-216: Summary Table of Lithium-based Batteries",
+    "url": "https://cmxbattery.com/resources/lifepo4-vs-nmc/",
+    "title": "LiFePO4 vs NMC: Which Lithium Chemistry Fits Your Application - CMX",
     "provider": "exa"
    },
    {
     "rank": 3,
-    "url": "https://www.anernstore.com/blogs/diy-solar-guides/lithium-ion-chemistries-explained",
-    "title": "Lithium-Ion Battery Chemistries: LFP vs. NMC Guide - Anern",
+    "url": "https://www.bsl-battery.com/news/comparing-lfp-and-nmc-batteries-for-solar-pros-and-cons",
+    "title": "LFP vs NMC Batteries: A Comprehensive Comparison for Energy Storage",
     "provider": "tavily"
    },
    {
@@ -114,8 +114,8 @@
    },
    {
     "rank": 5,
-    "url": "https://en.wikipedia.org/wiki/Sodium-ion_battery",
-    "title": "Sodium-ion battery",
+    "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+    "title": "Lithium-ion battery",
     "provider": "wikipedia"
    },
    {
@@ -128,45 +128,55 @@
   "Compare LFP NMC lithium-ion battery chemistries cycle life energy density": [
    {
     "rank": 1,
-    "url": "https://www.mayfield.energy/technical-articles/comparing-nmc-and-lfp-lithium-ion-batteries-for-ci-applications/",
-    "title": "Comparing NMC and LFP Lithium-Ion Batteries for C&I Applications — Mayfield Renewables",
+    "url": "https://iopscience.iop.org/article/10.1149/1945-7111/abae37",
+    "title": "Degradation of Commercial Lithium-Ion Cells as a Function of Chemistry and Cycling Conditions - IOPscience",
     "provider": "exa"
    },
    {
     "rank": 2,
-    "url": "https://www.batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries",
-    "title": "Battery University | BU-216: Summary Table of Lithium-based Batteries",
-    "provider": "exa"
-   },
-   {
-    "rank": 3,
     "url": "https://www.anernstore.com/blogs/diy-solar-guides/lithium-ion-chemistries-explained",
     "title": "Lithium-Ion Battery Chemistries: LFP vs. NMC Guide - Anern",
     "provider": "tavily"
    },
    {
-    "rank": 4,
-    "url": "https://www.sciencedirect.com/science/article/pii/S2950264024000078",
-    "title": "Navigating battery choices: A comparative study of lithium ...",
+    "rank": 3,
+    "url": "https://dieselnet.com/tech/energy_powertrains_batteries.php",
+    "title": "Batteries",
     "provider": "jina"
    },
    {
-    "rank": 5,
+    "rank": 4,
     "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
     "title": "Lithium-ion battery",
     "provider": "wikipedia"
    },
    {
-    "rank": 6,
+    "rank": 5,
     "url": "https://www.halovolt.com/blog/lfp-vs-nmc-battery/",
     "title": "LFP vs NMC battery: what LiFePO4 is and which to choose",
     "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://bslbatt.com/blogs/lfp-vs-nmc-lithium-battery-comparison",
+    "title": "LFP Vs NMC Battery: A Technical Comparison Of Cycle Life, Safety, And Cost - BSLBATT",
+    "provider": "tavily"
    }
   ]
  },
  "pages": [
   {
    "rank": 1,
+   "url": "https://bslbatt.com/blogs/lfp-vs-nmc-lithium-battery-comparison",
+   "site": "bslbatt.com",
+   "title": "LFP Vs NMC Battery: A Technical Comparison Of Cycle Life, Safety, And Cost - BSLBATT",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 12379
+  },
+  {
+   "rank": 2,
    "url": "https://www.anernstore.com/blogs/diy-solar-guides/lithium-ion-chemistries-explained",
    "site": "anernstore.com",
    "title": "Lithium-Ion Battery Chemistries: LFP vs. NMC Guide - Anern",
@@ -176,34 +186,24 @@
    "chars": 11857
   },
   {
-   "rank": 2,
-   "url": "https://www.battery.mba/resources/lfp-vs-nmc-vs-sodium-ion",
-   "site": "battery.mba",
-   "title": "LFP, NMC and Sodium-ion Compared (2026)",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 9395
-  },
-  {
    "rank": 3,
-   "url": "https://www.mayfield.energy/technical-articles/comparing-nmc-and-lfp-lithium-ion-batteries-for-ci-applications/",
-   "site": "mayfield.energy",
-   "title": "Comparing NMC and LFP Lithium-Ion Batteries for C&I Applications — Mayfield Renewables",
+   "url": "https://www.bsl-battery.com/news/comparing-lfp-and-nmc-batteries-for-solar-pros-and-cons",
+   "site": "bsl-battery.com",
+   "title": "LFP vs NMC Batteries: A Comprehensive Comparison for Energy Storage",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 6076
+   "chars": 13834
   },
   {
    "rank": 4,
-   "url": "https://www.sciencedirect.com/science/article/pii/S2950264024000078",
-   "site": "sciencedirect.com",
-   "title": "Navigating battery choices: A comparative study of lithium iron ...",
+   "url": "https://nx-tech.com/insight-hub/lfp-vs-nmc-batteries",
+   "site": "nx-tech.com",
+   "title": "Lithium Battery Chemistry: LFP vs NMC Explained - NX Technologies",
    "verdict": "read",
    "note": "",
-   "via": "Jina Reader",
-   "chars": 3986
+   "via": "search provider's copy",
+   "chars": 9702
   },
   {
    "rank": 5,
@@ -220,16 +220,16 @@
    "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
    "site": "en.wikipedia.org",
    "title": "Lithium-ion battery",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 128415
   },
   {
    "rank": 7,
-   "url": "https://en.wikipedia.org/wiki/Sodium-ion_battery",
-   "site": "en.wikipedia.org",
-   "title": "Sodium-ion battery",
+   "url": "https://dieselnet.com/tech/energy_powertrains_batteries.php",
+   "site": "dieselnet.com",
+   "title": "Batteries",
    "verdict": "not needed",
    "note": "",
    "via": "",
@@ -237,16 +237,26 @@
   },
   {
    "rank": 8,
-   "url": "https://www.batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries",
-   "site": "batteryuniversity.com",
-   "title": "Battery University | BU-216: Summary Table of Lithium-based Batteries",
-   "verdict": "not needed",
-   "note": "",
+   "url": "https://www.sciencedirect.com/science/article/pii/S2950264024000078",
+   "site": "sciencedirect.com",
+   "title": "Navigating battery choices: A comparative study of lithium iron ...",
+   "verdict": "blocked",
+   "note": "HTTP 403",
    "via": "",
    "chars": 0
   },
   {
    "rank": 9,
+   "url": "https://cmxbattery.com/resources/lifepo4-vs-nmc/",
+   "site": "cmxbattery.com",
+   "title": "LiFePO4 vs NMC: Which Lithium Chemistry Fits Your Application - CMX",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
    "url": "https://iopscience.iop.org/article/10.1149/1945-7111/abae37",
    "site": "iopscience.iop.org",
    "title": "Degradation of Commercial Lithium-Ion Cells as a Function of Chemistry and Cycling Conditions - IOPscience",
@@ -260,6 +270,15 @@
  "passages": [
   {
    "id": "P1",
+   "url": "https://bslbatt.com/blogs/lfp-vs-nmc-lithium-battery-comparison",
+   "title": "LFP Vs NMC Battery: A Technical Comparison Of Cycle Life, Safety, And Cost - BSLBATT",
+   "start": 0,
+   "context": "",
+   "words": 149,
+   "text": "LFP (lithium iron phosphate) and NMC (lithium nickel manganese cobalt oxide) are the two dominant lithium-ion chemistries in commercial energy storage. LFP offers a cycle life of 4,000 to 10,000 cycles, a thermal runaway threshold near 270°C, and lower material cost due to the absence of cobalt and nickel. NMC delivers higher energy density of 150 to 220 Wh/kg, making it better suited to space-constrained or weight-sensitive applications. For stationary storage where long service life and safety take priority, LFP is the standard choice.\n\nThe choice between LFP and NMC affects every dimension of battery system performance: how long it lasts, how safely it operates under stress, how much space it requires, and what it costs over a full service life. Both chemistries share the same lithium-ion foundation, but differences in cathode material produce significantly different performance profiles. The sections below break down each comparison factor with specific data."
+  },
+  {
+   "id": "P2",
    "url": "https://www.anernstore.com/blogs/diy-solar-guides/lithium-ion-chemistries-explained",
    "title": "An In-Depth Look at Lithium-Ion Battery Chemistries",
    "start": 4395,
@@ -268,7 +287,25 @@
    "text": "However, this high energy density comes with trade-offs. NMC batteries have a lower thermal stability compared to LFP, increasing the risk of thermal runaway if damaged or mismanaged. They also typically have a shorter cycle life. According to the International Energy Agency (IEA), the push for higher energy density in EVs has led to a focus on nickel-rich chemistries, but this also creates concerns about mineral supply chain stability. For a direct comparison, explore our analysis: LFP vs. NMC Safety: A Deep Dive Into Battery Chemistries.\nOther Notable Chemistries (LCO, NCA, LMO)\nWhile LFP and NMC are the most relevant for stationary storage, other chemistries exist:\n- Lithium Cobalt Oxide (LCO): One of the earliest chemistries, LCO offers high specific energy but is limited by a shorter lifespan and lower thermal safety. It is primarily used in smaller consumer electronics like phones and laptops."
   },
   {
-   "id": "P2",
+   "id": "P3",
+   "url": "https://nx-tech.com/insight-hub/lfp-vs-nmc-batteries",
+   "title": "Lithium Battery Chemistry: LFP vs NMC Explained - NX Technologies",
+   "start": 0,
+   "context": "",
+   "words": 176,
+   "text": "[Skip to content](#primary)\n\n\n[NX Technologies](https://nx-tech.com/)\n\n\n\n# Lithium Battery Chemistry: LFP vs NMC Explained\n\nOctober 31, 2025\n\nA practical, engineering-focused comparison of Lithium Iron Phosphate (LFP) and Nickel Manganese Cobalt (NMC) chemistries—composition, energy density, lifecycle, safety, cost, and best-fit applications.\n\nLithium-ion batteries represent the backbone of modern electrification strategies, powering applications that range from electric motorcycles to large-scale commercial fleets. Among the various chemistries available, two stand out for their commercial relevance and technological maturity: Lithium Iron Phosphate (LFP) and Nickel Manganese Cobalt (NMC). While both chemistries rely on the movement of lithium ions between electrodes, their intrinsic differences in composition, performance, safety, and lifecycle create distinct advantages and trade-offs for specific applications.In this article, we provide a detailed comparison between LFP and NMC batteries, addressing their chemical composition and structure, energy density, lifecycle, safety characteristics, and cost implications. By evaluating these aspects in depth, decision-makers in industries such as electric motorcycles, hybrid and electric vehicles, electric tractors, buses, commercial vehicles, and electric boats will gain a clear understanding of which chemistry best suits their operational requirements."
+  },
+  {
+   "id": "P4",
+   "url": "https://iopscience.iop.org/article/10.1149/1945-7111/abae37",
+   "title": "Degradation of Commercial Lithium-Ion Cells as a Function of Chemistry and Cycling Conditions",
+   "start": 34217,
+   "context": "",
+   "words": 135,
+   "text": "Commercial Li-ion batteries based on NMC, NCA, and LFP chemistries were cycled with varying temperature, depth of discharge, and discharge rate. The capacity and discharge energy retention, as well as the round-trip efficiency, were compared. The dependence on each cycling variable was analyzed qualitatively as well as by analysis of variance. Key insights from this work include:\n- (1)Even within manufacturer specified operating ranges, the equivalent full cycle count at 80% capacity varied up to thousands of cycles depending on the conditions.\n- (2)LFP cells had the highest cycle lifetime across all conditions, but this performance gap was reduced when cells were compared according to the discharge energy throughput. The latter metric factored in the lower capacity and lower voltage of the LFP cells, illustrating the importance of identifying the appropriate metrics for each application."
+  },
+  {
+   "id": "P5",
    "url": "https://www.halovolt.com/blog/lfp-vs-nmc-battery/",
    "title": "LFP vs NMC battery: what LiFePO4 is and which to choose",
    "start": 1504,
@@ -277,58 +314,31 @@
    "text": "> - A cycle rating means little on its own. Compare two batteries only at the same depth of discharge (DoD), temperature, charge rate and end-of-life capacity.\n> - LFP reacts later and more slowly in a fire test, but its vent gas ignites at a lower concentration. Pack design matters in both chemistries.\n> - In Sandia's tests, LFP's fade rate rose with temperature between 15 and 35 °C and NMC's fell, though LFP was still projected to reach more cycles.\n\n## What is an LFP battery (LiFePO4, lithium iron phosphate)?\n\nAn LFP battery is a lithium-ion battery whose cathode is lithium iron phosphate. \"LFP\", \"LiFePO4 battery\" and \"lithium iron phosphate battery\" all mean the same chemistry. It is one type of lithium-ion battery, so \"LFP vs lithium-ion\" compares one type with the whole family."
   },
   {
-   "id": "P3",
-   "url": "https://www.mayfield.energy/technical-articles/comparing-nmc-and-lfp-lithium-ion-batteries-for-ci-applications/",
-   "title": "Comparing NMC and LFP Lithium-Ion Batteries for C&I Applications — Mayfield Renewables",
-   "start": 0,
-   "context": "",
-   "words": 127,
-   "text": "Technical Article\nComparing NMC and LFP Lithium-Ion Batteries for C&I Applications\nThe emerging energy storage industry can be overwhelming, but it is also exciting, with significant opportunities for impact. Energy storage is increasingly adopted to optimize energy usage, reduce costs, and lower carbon footprint. Among the various lithium-ion battery chemistries available, Nickel Manganese Cobalt (NMC) and Lithium Iron Phosphate (LiFePO4, or LFP for short) have emerged as popular choices for large-scale stationary energy storage applications. The strengths and drawbacks of each battery chemistry are important to align your product selection with the performance requirements of your overall system.\nUnderstanding Battery Chemistry\nIn a previous article, we discussed how a lithium-ion battery works and provided an introduction to NMC and LFP batteries. Let’s dive into the details further."
-  },
-  {
-   "id": "P4",
-   "url": "https://www.sciencedirect.com/science/article/pii/S2950264024000078",
-   "title": "Navigating battery choices: A comparative study of lithium iron ...",
-   "start": 811,
-   "context": "",
-   "words": 123,
-   "text": "•\nForecasts trends in battery technology evolution.\nAbstract\nThis research offers a comparative study on Lithium Iron Phosphate (LFP) and Nickel Manganese Cobalt (NMC) battery technologies through an extensive methodological approach that focuses on their chemical properties, performance metrics, cost efficiency, safety profiles, environmental footprints as well as innovatively comparing their market dynamics and technical performance to provide strategic recommendations and projections. Based upon an exhaustive examination into electrochemical attributes, thermal behavior, life cycle management aspects along with current trends within markets allow us to create a framework against which these most popular electricity storage alternatives might be assessed. Our results show LFP batteries are safer with life cycles beyond 2000 cycles at approximately 30 % lower costs than other similar battery technologies."
-  },
-  {
-   "id": "P5",
-   "url": "https://www.anernstore.com/blogs/diy-solar-guides/lithium-ion-chemistries-explained",
-   "title": "An In-Depth Look at Lithium-Ion Battery Chemistries",
-   "start": 5308,
-   "context": "Other Notable Chemistries (LCO, NCA, LMO)",
-   "words": 169,
-   "text": "- Lithium Nickel Cobalt Aluminum Oxide (NCA): Similar to NMC, NCA offers high energy density and is used by some EV manufacturers. It shares similar performance trade-offs regarding safety and cost.\n- Lithium Manganese Oxide (LMO): LMO batteries are known for good thermal stability but have a more limited cycle life, which has restricted their widespread use in long-term storage applications.\nPerformance Metrics: Comparing Chemistries Side-by-Side\nTo truly understand the differences between lithium ion battery types, it helps to compare them across key performance metrics. These factors directly influence how a battery will perform in a real-world application.\nEnergy Density vs. Power Density\nThese two terms are often confused but measure different things.\n- Energy Density is the amount of energy a battery can store relative to its mass (measured in Wh/kg) or volume (Wh/L). A higher energy density means a longer runtime from a lighter battery. Lithium-ion batteries offer a significant advantage here, with energy densities ranging from 90–260 Wh/kg compared to 35-40 Wh/kg for traditional lead-acid batteries."
-  },
-  {
    "id": "P6",
-   "url": "https://www.halovolt.com/blog/lfp-vs-nmc-battery/",
-   "title": "LFP vs NMC battery: what LiFePO4 is and which to choose",
-   "start": 0,
+   "url": "https://bslbatt.com/blogs/lfp-vs-nmc-lithium-battery-comparison",
+   "title": "LFP Vs NMC Battery: A Technical Comparison Of Cycle Life, Safety, And Cost - BSLBATT",
+   "start": 979,
    "context": "",
-   "words": 122,
-   "text": "LFP vs NMC battery: what LiFePO4 is and which to choose\n\n Shop batteries OEM & Enterprise Track order Register warranty sales@halovolt.com \n\n# LFP vs NMC battery: what LiFePO4 is and which to choose\n\n By Aum Parsana Published 4 Nov 2026 16 min read \n\nIn short\n\nLFP (lithium iron phosphate, or LiFePO4) and NMC are both lithium-ion chemistries. LFP usually costs less per kWh and uses no cobalt or nickel, so it usually suits home backup, solar storage, telecom, e-rickshaws and forklifts. NMC stores more energy per kg and per litre, so it is the usual pick where weight and space are tight, and it remains common in scooters and cars. Compare cycle ratings only at the same depth of discharge and temperature."
+   "words": 129,
+   "text": "## Key Differences Between LFP and NMC Battery Chemistry\n\nLFP uses lithium iron phosphate (LiFePO4) as the cathode material. The olivine crystal structure creates strong phosphorus-oxygen covalent bonds that resist thermal decomposition, giving LFP cells a stable electrochemical profile across a wide operating temperature range. The nominal cell voltage is 3.2V.\n\nNMC uses a layered oxide cathode combining nickel, manganese, and cobalt in varying ratios. Common formulations include NMC 111, NMC 622, and NMC 811, with higher nickel content increasing energy density but reducing thermal stability. The nominal cell voltage is 3.6V to 3.7V, which contributes to the higher energy density of NMC per unit of weight and volume.\n\nThe table below summarizes the full technical profile of both chemistries across the parameters most relevant to commercial procurement decisions."
   },
   {
    "id": "P7",
-   "url": "https://www.anernstore.com/blogs/diy-solar-guides/lithium-ion-chemistries-explained",
-   "title": "An In-Depth Look at Lithium-Ion Battery Chemistries",
-   "start": 3394,
+   "url": "https://bslbatt.com/blogs/lfp-vs-nmc-lithium-battery-comparison",
+   "title": "LFP Vs NMC Battery: A Technical Comparison Of Cycle Life, Safety, And Cost - BSLBATT",
+   "start": 2583,
    "context": "",
-   "words": 154,
-   "text": "Beyond safety, LFP batteries deliver a very long cycle life, often capable of thousands of charge-discharge cycles with minimal degradation. This durability ensures a long service life for a home or off-grid power system. While their energy density is slightly lower than some alternatives, their focus on safety and longevity provides significant long-term value. For more details, see our article, What Is a Lithium Iron Phosphate Battery (LiFePO4)?, or get help selecting the right one with our guide on How to Select the Best 12V LiFePO4 Battery for Your Needs.\nNickel Manganese Cobalt (NMC): The Energy Density Leader\nNMC batteries feature a cathode composed of a combination of lithium, nickel, manganese, and cobalt. This chemistry is engineered for high energy density, meaning it can store more energy in a smaller, lighter package. This characteristic has made NMC the dominant chemistry for electric vehicles (EVs) and portable electronics, where space and weight are critical constraints."
+   "words": 133,
+   "text": "The most significant divergence between the two chemistries is the trade-off between energy density and cycle life. NMC packs more energy per kilogram, but LFP lasts two to four times longer under the same operating conditions. For applications where the system runs daily over a decade or more, this trade-off almost always favors LFP on a total cost basis.\n\n## LFP vs NMC Cycle Life and Degradation\n\nLFP cells deliver 4,000 to 10,000 full charge and discharge cycles before capacity falls below 80% of the original rated value. NMC cells typically reach the same threshold after 1,500 to 3,000 cycles under comparable conditions. At daily cycling, an LFP system rated at 6,000 cycles supports over 16 years of operation, while an NMC system rated at 2,000 cycles reaches end-of-life in under 6 years."
   },
   {
    "id": "P8",
-   "url": "https://www.mayfield.energy/technical-articles/comparing-nmc-and-lfp-lithium-ion-batteries-for-ci-applications/",
-   "title": "Comparing NMC and LFP Lithium-Ion Batteries for C&I Applications — Mayfield Renewables",
-   "start": 4999,
+   "url": "https://www.bsl-battery.com/news/comparing-lfp-and-nmc-batteries-for-solar-pros-and-cons",
+   "title": "LFP vs NMC Batteries: A Deep Dive for Energy Storage Applications",
+   "start": 0,
    "context": "",
-   "words": 137,
-   "text": "Conclusion\nNickel Manganese Cobalt (NMC) and Lithium Iron Phosphate (LFP) both fall under the “lithium-ion” battery category, but differ based on a number of important factors. While NMC batteries boast higher energy density and specific power—making them suitable for space-constrained applications with high power demands—LFP batteries excel in safety, thermal stability, and cycle life, making them ideal for stationary energy storage projects where safety and long-term reliability are paramount.\nFor most C&I facilities seeking to implement stationary energy storage systems, the LFP advantages make it the most likely the best choice for your project. This is reflected in the increased use of LFP in many battery manufacturers and why LFP batteries are expected to lead the stationary storage market by 2030. While we addressed the key items, there are further differentiators that we didn’t get into here."
+   "words": 78,
+   "text": "Lithium Iron Phosphate (LFP) and Nickel Manganese Cobalt (NMC) are the two dominant lithium-ion chemistries used in battery energy storage systems (BESS). Both store energy through lithium-ion movement between cathode and anode, but the cathode material defines their differences. LFP uses a stable olivine-structure LiFePO4 cathode. NMC uses a blend of nickel, manganese, and cobalt oxides in varying ratios (NMC 111, 532, 622, 811), trading stability for higher energy density.\nQuick Answer: LFP vs NMC for Energy Storage"
   }
  ],
  "finding": {
@@ -337,7 +347,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nCompare LFP and NMC lithium-ion battery chemistries on cycle life and energy density.\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from An In-Depth Look at Lithium-Ion Battery Chemistries)\nHowever, this high energy density comes with trade-offs. NMC batteries have a lower thermal stability compared to LFP, increasing the risk of thermal runaway if damaged or mismanaged. They also typically have a shorter cycle life. According to the International Energy Agency (IEA), the push for higher energy density in EVs has led to a focus on nickel-rich chemistries, but this also creates concerns about mineral supply chain stability. For a direct comparison, explore our analysis: LFP vs. NMC Safety: A Deep Dive Into Battery Chemistries.\nOther Notable Chemistries (LCO, NCA, LMO)\nWhile LFP and NMC are the most relevant for stationary storage, other chemistries exist:\n- Lithium Cobalt Oxide (LCO): One of the earliest chemistries, LCO offers high specific energy but is limited by a shorter lifespan and lower thermal safety. It is primarily used in smaller consumer electronics like phones and laptops.\n\n[P2] (from LFP vs NMC battery: what LiFePO4 is and which to choose)\n> - A cycle rating means little on its own. Compare two batteries only at the same depth of discharge (DoD), temperature, charge rate and end-of-life capacity.\n> - LFP reacts later and more slowly in a fire test, but its vent gas ignites at a lower concentration. Pack design matters in both chemistries.\n> - In Sandia's tests, LFP's fade rate rose with temperature between 15 and 35 °C and NMC's fell, though LFP was still projected to reach more cycles.\n\n## What is an LFP battery (LiFePO4, lithium iron phosphate)?\n\nAn LFP battery is a lithium-ion battery whose cathode is lithium iron phosphate. \"LFP\", \"LiFePO4 battery\" and \"lithium iron phosphate battery\" all mean the same chemistry. It is one type of lithium-ion battery, so \"LFP vs lithium-ion\" compares one type with the whole family.\n\n[P3] (from Comparing NMC and LFP Lithium-Ion Batteries for C&I Applications — Mayfield Renewables)\nTechnical Article\nComparing NMC and LFP Lithium-Ion Batteries for C&I Applications\nThe emerging energy storage industry can be overwhelming, but it is also exciting, with significant opportunities for impact. Energy storage is increasingly adopted to optimize energy usage, reduce costs, and lower carbon footprint. Among the various lithium-ion battery chemistries available, Nickel Manganese Cobalt (NMC) and Lithium Iron Phosphate (LiFePO4, or LFP for short) have emerged as popular choices for large-scale stationary energy storage applications. The strengths and drawbacks of each battery chemistry are important to align your product selection with the performance requirements of your overall system.\nUnderstanding Battery Chemistry\nIn a previous article, we discussed how a lithium-ion battery works and provided an introduction to NMC and LFP batteries. Let’s dive into the details further.\n\n[P4] (from Navigating battery choices: A comparative study of lithium iron ...)\n•\nForecasts trends in battery technology evolution.\nAbstract\nThis research offers a comparative study on Lithium Iron Phosphate (LFP) and Nickel Manganese Cobalt (NMC) battery technologies through an extensive methodological approach that focuses on their chemical properties, performance metrics, cost efficiency, safety profiles, environmental footprints as well as innovatively comparing their market dynamics and technical performance to provide strategic recommendations and projections. Based upon an exhaustive examination into electrochemical attributes, thermal behavior, life cycle management aspects along with current trends within markets allow us to create a framework against which these most popular electricity storage alternatives might be assessed. Our results show LFP batteries are safer with life cycles beyond 2000 cycles at approximately 30 % lower costs than other similar battery technologies.\n\n[P5] (from An In-Depth Look at Lithium-Ion Battery Chemistries; Other Notable Chemistries (LCO, NCA, LMO))\n- Lithium Nickel Cobalt Aluminum Oxide (NCA): Similar to NMC, NCA offers high energy density and is used by some EV manufacturers. It shares similar performance trade-offs regarding safety and cost.\n- Lithium Manganese Oxide (LMO): LMO batteries are known for good thermal stability but have a more limited cycle life, which has restricted their widespread use in long-term storage applications.\nPerformance Metrics: Comparing Chemistries Side-by-Side\nTo truly understand the differences between lithium ion battery types, it helps to compare them across key performance metrics. These factors directly influence how a battery will perform in a real-world application.\nEnergy Density vs. Power Density\nThese two terms are often confused but measure different things.\n- Energy Density is the amount of energy a battery can store relative to its mass (measured in Wh/kg) or volume (Wh/L). A higher energy density means a longer runtime from a lighter battery. Lithium-ion batteries offer a significant advantage here, with energy densities ranging from 90–260 Wh/kg compared to 35-40 Wh/kg for traditional lead-acid batteries.\n\n[P6] (from LFP vs NMC battery: what LiFePO4 is and which to choose)\nLFP vs NMC battery: what LiFePO4 is and which to choose\n\n Shop batteries OEM & Enterprise Track order Register warranty sales@halovolt.com \n\n# LFP vs NMC battery: what LiFePO4 is and which to choose\n\n By Aum Parsana Published 4 Nov 2026 16 min read \n\nIn short\n\nLFP (lithium iron phosphate, or LiFePO4) and NMC are both lithium-ion chemistries. LFP usually costs less per kWh and uses no cobalt or nickel, so it usually suits home backup, solar storage, telecom, e-rickshaws and forklifts. NMC stores more energy per kg and per litre, so it is the usual pick where weight and space are tight, and it remains common in scooters and cars. Compare cycle ratings only at the same depth of discharge and temperature.\n\n[P7] (from An In-Depth Look at Lithium-Ion Battery Chemistries)\nBeyond safety, LFP batteries deliver a very long cycle life, often capable of thousands of charge-discharge cycles with minimal degradation. This durability ensures a long service life for a home or off-grid power system. While their energy density is slightly lower than some alternatives, their focus on safety and longevity provides significant long-term value. For more details, see our article, What Is a Lithium Iron Phosphate Battery (LiFePO4)?, or get help selecting the right one with our guide on How to Select the Best 12V LiFePO4 Battery for Your Needs.\nNickel Manganese Cobalt (NMC): The Energy Density Leader\nNMC batteries feature a cathode composed of a combination of lithium, nickel, manganese, and cobalt. This chemistry is engineered for high energy density, meaning it can store more energy in a smaller, lighter package. This characteristic has made NMC the dominant chemistry for electric vehicles (EVs) and portable electronics, where space and weight are critical constraints.\n\n[P8] (from Comparing NMC and LFP Lithium-Ion Batteries for C&I Applications — Mayfield Renewables)\nConclusion\nNickel Manganese Cobalt (NMC) and Lithium Iron Phosphate (LFP) both fall under the “lithium-ion” battery category, but differ based on a number of important factors. While NMC batteries boast higher energy density and specific power—making them suitable for space-constrained applications with high power demands—LFP batteries excel in safety, thermal stability, and cycle life, making them ideal for stationary energy storage projects where safety and long-term reliability are paramount.\nFor most C&I facilities seeking to implement stationary energy storage systems, the LFP advantages make it the most likely the best choice for your project. This is reflected in the increased use of LFP in many battery manufacturers and why LFP batteries are expected to lead the stationary storage market by 2030. While we addressed the key items, there are further differentiators that we didn’t get into here.\n"
+  "user": "QUESTION:\nCompare LFP and NMC lithium-ion battery chemistries on cycle life and energy density.\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from LFP Vs NMC Battery: A Technical Comparison Of Cycle Life, Safety, And Cost - BSLBATT)\nLFP (lithium iron phosphate) and NMC (lithium nickel manganese cobalt oxide) are the two dominant lithium-ion chemistries in commercial energy storage. LFP offers a cycle life of 4,000 to 10,000 cycles, a thermal runaway threshold near 270°C, and lower material cost due to the absence of cobalt and nickel. NMC delivers higher energy density of 150 to 220 Wh/kg, making it better suited to space-constrained or weight-sensitive applications. For stationary storage where long service life and safety take priority, LFP is the standard choice.\n\nThe choice between LFP and NMC affects every dimension of battery system performance: how long it lasts, how safely it operates under stress, how much space it requires, and what it costs over a full service life. Both chemistries share the same lithium-ion foundation, but differences in cathode material produce significantly different performance profiles. The sections below break down each comparison factor with specific data.\n\n[P2] (from An In-Depth Look at Lithium-Ion Battery Chemistries)\nHowever, this high energy density comes with trade-offs. NMC batteries have a lower thermal stability compared to LFP, increasing the risk of thermal runaway if damaged or mismanaged. They also typically have a shorter cycle life. According to the International Energy Agency (IEA), the push for higher energy density in EVs has led to a focus on nickel-rich chemistries, but this also creates concerns about mineral supply chain stability. For a direct comparison, explore our analysis: LFP vs. NMC Safety: A Deep Dive Into Battery Chemistries.\nOther Notable Chemistries (LCO, NCA, LMO)\nWhile LFP and NMC are the most relevant for stationary storage, other chemistries exist:\n- Lithium Cobalt Oxide (LCO): One of the earliest chemistries, LCO offers high specific energy but is limited by a shorter lifespan and lower thermal safety. It is primarily used in smaller consumer electronics like phones and laptops.\n\n[P3] (from Lithium Battery Chemistry: LFP vs NMC Explained - NX Technologies)\n[Skip to content](#primary)\n\n\n[NX Technologies](https://nx-tech.com/)\n\n\n\n# Lithium Battery Chemistry: LFP vs NMC Explained\n\nOctober 31, 2025\n\nA practical, engineering-focused comparison of Lithium Iron Phosphate (LFP) and Nickel Manganese Cobalt (NMC) chemistries—composition, energy density, lifecycle, safety, cost, and best-fit applications.\n\nLithium-ion batteries represent the backbone of modern electrification strategies, powering applications that range from electric motorcycles to large-scale commercial fleets. Among the various chemistries available, two stand out for their commercial relevance and technological maturity: Lithium Iron Phosphate (LFP) and Nickel Manganese Cobalt (NMC). While both chemistries rely on the movement of lithium ions between electrodes, their intrinsic differences in composition, performance, safety, and lifecycle create distinct advantages and trade-offs for specific applications.In this article, we provide a detailed comparison between LFP and NMC batteries, addressing their chemical composition and structure, energy density, lifecycle, safety characteristics, and cost implications. By evaluating these aspects in depth, decision-makers in industries such as electric motorcycles, hybrid and electric vehicles, electric tractors, buses, commercial vehicles, and electric boats will gain a clear understanding of which chemistry best suits their operational requirements.\n\n[P4] (from Degradation of Commercial Lithium-Ion Cells as a Function of Chemistry and Cycling Conditions)\nCommercial Li-ion batteries based on NMC, NCA, and LFP chemistries were cycled with varying temperature, depth of discharge, and discharge rate. The capacity and discharge energy retention, as well as the round-trip efficiency, were compared. The dependence on each cycling variable was analyzed qualitatively as well as by analysis of variance. Key insights from this work include:\n- (1)Even within manufacturer specified operating ranges, the equivalent full cycle count at 80% capacity varied up to thousands of cycles depending on the conditions.\n- (2)LFP cells had the highest cycle lifetime across all conditions, but this performance gap was reduced when cells were compared according to the discharge energy throughput. The latter metric factored in the lower capacity and lower voltage of the LFP cells, illustrating the importance of identifying the appropriate metrics for each application.\n\n[P5] (from LFP vs NMC battery: what LiFePO4 is and which to choose)\n> - A cycle rating means little on its own. Compare two batteries only at the same depth of discharge (DoD), temperature, charge rate and end-of-life capacity.\n> - LFP reacts later and more slowly in a fire test, but its vent gas ignites at a lower concentration. Pack design matters in both chemistries.\n> - In Sandia's tests, LFP's fade rate rose with temperature between 15 and 35 °C and NMC's fell, though LFP was still projected to reach more cycles.\n\n## What is an LFP battery (LiFePO4, lithium iron phosphate)?\n\nAn LFP battery is a lithium-ion battery whose cathode is lithium iron phosphate. \"LFP\", \"LiFePO4 battery\" and \"lithium iron phosphate battery\" all mean the same chemistry. It is one type of lithium-ion battery, so \"LFP vs lithium-ion\" compares one type with the whole family.\n\n[P6] (from LFP Vs NMC Battery: A Technical Comparison Of Cycle Life, Safety, And Cost - BSLBATT)\n## Key Differences Between LFP and NMC Battery Chemistry\n\nLFP uses lithium iron phosphate (LiFePO4) as the cathode material. The olivine crystal structure creates strong phosphorus-oxygen covalent bonds that resist thermal decomposition, giving LFP cells a stable electrochemical profile across a wide operating temperature range. The nominal cell voltage is 3.2V.\n\nNMC uses a layered oxide cathode combining nickel, manganese, and cobalt in varying ratios. Common formulations include NMC 111, NMC 622, and NMC 811, with higher nickel content increasing energy density but reducing thermal stability. The nominal cell voltage is 3.6V to 3.7V, which contributes to the higher energy density of NMC per unit of weight and volume.\n\nThe table below summarizes the full technical profile of both chemistries across the parameters most relevant to commercial procurement decisions.\n\n[P7] (from LFP Vs NMC Battery: A Technical Comparison Of Cycle Life, Safety, And Cost - BSLBATT)\nThe most significant divergence between the two chemistries is the trade-off between energy density and cycle life. NMC packs more energy per kilogram, but LFP lasts two to four times longer under the same operating conditions. For applications where the system runs daily over a decade or more, this trade-off almost always favors LFP on a total cost basis.\n\n## LFP vs NMC Cycle Life and Degradation\n\nLFP cells deliver 4,000 to 10,000 full charge and discharge cycles before capacity falls below 80% of the original rated value. NMC cells typically reach the same threshold after 1,500 to 3,000 cycles under comparable conditions. At daily cycling, an LFP system rated at 6,000 cycles supports over 16 years of operation, while an NMC system rated at 2,000 cycles reaches end-of-life in under 6 years.\n\n[P8] (from LFP vs NMC Batteries: A Deep Dive for Energy Storage Applications)\nLithium Iron Phosphate (LFP) and Nickel Manganese Cobalt (NMC) are the two dominant lithium-ion chemistries used in battery energy storage systems (BESS). Both store energy through lithium-ion movement between cathode and anode, but the cathode material defines their differences. LFP uses a stable olivine-structure LiFePO4 cathode. NMC uses a blend of nickel, manganese, and cobalt oxides in varying ratios (NMC 111, 532, 622, 811), trading stability for higher energy density.\nQuick Answer: LFP vs NMC for Energy Storage\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -727,11 +737,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2286,
+ "input_tokens": 2310,
  "input_tokens_system": 552,
- "input_tokens_user": 1734,
+ "input_tokens_user": 1758,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 16.2
+ "seconds": 13.0
 }

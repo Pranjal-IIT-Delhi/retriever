@@ -17,23 +17,15 @@
    "query": "first last first woman chair American Heart Association Board Directors",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.015,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "first last first woman chair American Heart Association Board Directors",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.172,
+   "seconds": 0.922,
    "error": ""
   },
   {
    "provider": "exa",
-   "query": "first last first woman chair American Heart Association Board Directors",
+   "query": "What is the first and last name of the first woman to chair the American Heart Association Board of Directors?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.343,
+   "seconds": 1.312,
    "error": ""
   },
   {
@@ -41,7 +33,31 @@
    "query": "What is the first and last name of the first woman to chair the American Heart Association Board of Directors?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.562,
+   "seconds": 1.469,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is the first and last name of the first woman to chair the American Heart Association Board of Directors?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.844,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "first last first woman chair American Heart Association Board Directors",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.359,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "first last first woman chair American Heart Association Board Directors",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.687,
    "error": ""
   },
   {
@@ -49,23 +65,7 @@
    "query": "What is the first and last name of the first woman to chair the American Heart Association Board of Directors?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.656,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "What is the first and last name of the first woman to chair the American Heart Association Board of Directors?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.812,
-   "error": ""
-  },
-  {
-   "provider": "jina",
-   "query": "What is the first and last name of the first woman to chair the American Heart Association Board of Directors?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.984,
+   "seconds": 4.141,
    "error": ""
   },
   {
@@ -73,15 +73,15 @@
    "query": "first last first woman chair American Heart Association Board Directors",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.75,
+   "seconds": 4.594,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
   "wikipedia": 2,
-  "tavily": 2,
   "exa": 2,
-  "jina": 2
+  "jina": 2,
+  "tavily": 2
  },
  "search_retries": 0,
  "wikimedia_429": 0,
@@ -120,47 +120,47 @@
    },
    {
     "rank": 6,
-    "url": "https://newsroom.heart.org/local-news/american-heart-association-austin-announces-2025-2026-board-leadership",
-    "title": "American Heart Association-Austin announces 2025-2026 board leadership | American Heart Association",
-    "provider": "tavily"
+    "url": "https://en.wikipedia.org/wiki/List_of_American_women%27s_firsts",
+    "title": "List of American women's firsts",
+    "provider": "wikipedia"
    }
   ],
   "first last first woman chair American Heart Association Board Directors": [
    {
     "rank": 1,
-    "url": "https://www.heart.org/en/around-the-aha/new-aha-board-chair-marsha-jones-knows-all-about-navigating-challenges",
-    "title": "New American Heart Association board chair Marsha Jones knows all about navigating challenges | American Heart Association",
-    "provider": "tavily"
-   },
-   {
-    "rank": 2,
-    "url": "https://www.heart.org/en/about-us",
-    "title": "About Us | American Heart Association",
+    "url": "https://washingtonexec.com/exec-moves/the-american-heart-association-adds-new-leadership-and-board-members",
+    "title": "American Heart Association Adds New Leadership, Board Members",
     "provider": "jina"
    },
    {
-    "rank": 3,
+    "rank": 2,
     "url": "https://www.heart.org/-/media/files/about-us/history/history-of-the-american-heart-association.pdf",
     "title": "Historical Timeline of the American Heart Association",
     "provider": "exa"
    },
    {
-    "rank": 4,
-    "url": "https://radiologybusiness.com/topics/medical-imaging/diagnostic-screening/aha-names-first-female-ceo",
-    "title": "AHA names first female CEO",
+    "rank": 3,
+    "url": "https://www.heart.org/en/around-the-aha/new-aha-board-chair-marsha-jones-knows-all-about-navigating-challenges",
+    "title": "New American Heart Association board chair Marsha Jones knows all about navigating challenges | American Heart Association",
     "provider": "tavily"
    },
    {
-    "rank": 5,
+    "rank": 4,
     "url": "https://en.wikipedia.org/wiki/Timeline_of_African-American_firsts",
     "title": "Timeline of African-American firsts",
     "provider": "wikipedia"
    },
    {
-    "rank": 6,
-    "url": "https://www.heart.org/en/about-us/past-chairs",
-    "title": "Past Chairs of the AHA | American Heart Association",
+    "rank": 5,
+    "url": "https://nuggetpedia.com/nugget/nw-2026-0035510",
+    "title": "NuggetPedia — Governed Atomic Knowledge",
     "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.heart.org/en/about-us",
+    "title": "About Us | American Heart Association",
+    "provider": "tavily"
    }
   ]
  },
@@ -177,46 +177,26 @@
   },
   {
    "rank": 2,
-   "url": "https://radiologybusiness.com/topics/medical-imaging/diagnostic-screening/aha-names-first-female-ceo",
-   "site": "radiologybusiness.com",
-   "title": "AHA names first female CEO",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 1312
-  },
-  {
-   "rank": 3,
    "url": "https://www.heart.org/en/around-the-aha/new-aha-board-chair-marsha-jones-knows-all-about-navigating-challenges",
    "site": "heart.org",
    "title": "New American Heart Association board chair Marsha Jones knows all about navigating challenges | American Heart Association",
    "verdict": "read",
    "note": "",
-   "via": "search provider's copy",
-   "chars": 11728
+   "via": "",
+   "chars": 10530
   },
   {
-   "rank": 4,
-   "url": "https://en.wikipedia.org/wiki/Timeline_of_African-American_firsts",
-   "site": "en.wikipedia.org",
-   "title": "Timeline of African-American firsts",
+   "rank": 3,
+   "url": "https://washingtonexec.com/exec-moves/the-american-heart-association-adds-new-leadership-and-board-members",
+   "site": "washingtonexec.com",
+   "title": "American Heart Association Adds New Leadership, Board Members",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 379875
+   "chars": 2562
   },
   {
-   "rank": 5,
-   "url": "https://www.heart.org/en/about-us/past-chairs",
-   "site": "heart.org",
-   "title": "Past Chairs of the AHA | American Heart Association",
-   "verdict": "read",
-   "note": "",
-   "via": "search provider's copy",
-   "chars": 1759
-  },
-  {
-   "rank": 6,
+   "rank": 4,
    "url": "https://www.heart.org/en/about-us",
    "site": "heart.org",
    "title": "About Us | American Heart Association",
@@ -226,17 +206,17 @@
    "chars": 2336
   },
   {
-   "rank": 7,
-   "url": "https://newsroom.heart.org/local-news/american-heart-association-austin-announces-2025-2026-board-leadership",
-   "site": "newsroom.heart.org",
-   "title": "American Heart Association-Austin announces 2025-2026 board leadership | American Heart Association",
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Timeline_of_African-American_firsts",
+   "site": "en.wikipedia.org",
+   "title": "Timeline of African-American firsts",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 4070
+   "chars": 379875
   },
   {
-   "rank": 8,
+   "rank": 6,
    "url": "https://www.heart.org/-/media/files/about-us/history/history-of-the-american-heart-association.pdf",
    "site": "heart.org",
    "title": "Historical Timeline of the American Heart Association",
@@ -244,6 +224,16 @@
    "note": "",
    "via": "",
    "chars": 49381
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_American_women%27s_firsts",
+   "site": "en.wikipedia.org",
+   "title": "List of American women's firsts",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 156781
   }
  ],
  "not_picked": [],
@@ -259,21 +249,21 @@
   },
   {
    "id": "P2",
-   "url": "https://radiologybusiness.com/topics/medical-imaging/diagnostic-screening/aha-names-first-female-ceo",
-   "title": "AHA names first female CEO",
+   "url": "https://washingtonexec.com/exec-moves/the-american-heart-association-adds-new-leadership-and-board-members",
+   "title": "American Heart Association Adds New Leadership, Board Members",
    "start": 0,
    "context": "",
-   "words": 221,
-   "text": "AHA names first female CEO\nNEW ORLEANS—Nancy Brown has been named the next CEO of the American Heart Association by its board of directors, effective Jan. 1, 2009.   \nBrown is the first female CEO in the history of the association. She succeeds Cass Wheeler, who has served as CEO of the association for 11 years.\nBrown has served as the AHA chief operating officer (COO) for the last seven years. Since 1986, she has worked with the AHA in a variety of roles, including Metro Detroit Director in the Michigan Affiliate; executive vice president for the Massachusetts Affiliate; executive vice president for the New England Affiliate; national executive vice president for science operations, and her current position at the National Center.\nIn her role as COO, Brown has lead a number of advances for the AHA, including the launch of its cause initiatives (Go Red for Women, START!, Power to End Stroke and the Alliance for a Healthier Generation); the Winning with Talent Task Force.\n“Although we’ve made great progress in the fight against heart disease and stroke, our work is far from over. The AHA will continue to work aggressively to help people live healthier lives, free of cardiovascular diseases and stroke. I look forward to the opportunity to lead the AHA to its next level of success,” Brown said."
+   "words": 390,
+   "text": "The American Heart Association Greater Washington Region has added a new president, chair-elect and four new members to its board of directors as others have completed their board terms.\nDr. Kelly Epps-Anderson, an interventional cardiologist at Inova Heart and Vascular Institute, has been named president of the board and will serve in this role for two years. She succeeds Federico Asch, director of the echocardiography core lab at MedStar Health Research Institute, who completed his 2-year term and will continue to serve on the board.\nEpps-Anderson is focused on women’s cardiovascular health, is the director of the Inova Women’s Cardiovascular Health Center and co-founded Inova’s cardio-oncology program.\nAmry Junaideen, principal at Deloitte & Touche LLP, has been named chair-elect of the board, and will begin his 2-year term July 1, 2023. Junaideen brings nearly 30 years of global, multi-industry experience including client service, firm management, operations, talent and governance.\nErich Sanchack, chief operating officer for Digital Realty, will also end his tenure after a 6-year board term and long-time role as a volunteer leader.\n“We will truly miss Erich as part of our Greater Washington Region board but look forward to all that he will accomplish as he continues to lead through volunteerism throughout the organization!” said Owen Billman, chair of the Greater Washington Region board of directors and president of Blake Real Estate. “We thank Federico for his leadership and his continued work on the AHA on the board.”\nAdditional new members include:\n- John Harrity, partner at Harrity & Harrity LLP\n- Erin Henderson Moore, executive director of Washington, D.C. & Maryland at UnitedHealthcare Community & State\n- Monique Sanfuentes, administrative director of community affairs and population health at Suburban Hospital/Johns Hopkins Medicine\n- Vishal Tulsian, senior vice president of operations at SAIC\nIncoming board members will work with Epps, Billman, Junaideen, Asch and other volunteer members to advance mission and fundraising priorities for the AHA. The board will also oversee opportunities for investment in the Greater Washington Region to improve health and well-being.\n“As champions for health equity, the American Heart Association believes that everyone everywhere deserves the opportunity to live a full and healthy life,” Billman said. “Together, this board will work hard to advance the Association’s work so that every single person across our community has access to the resources they need to be healthy.”"
   },
   {
    "id": "P3",
-   "url": "https://www.heart.org/en/around-the-aha/new-aha-board-chair-marsha-jones-knows-all-about-navigating-challenges",
-   "title": "New American Heart Association board chair Marsha Jones knows all about navigating challenges | American Heart Association",
-   "start": 8170,
+   "url": "https://www.heart.org/-/media/files/about-us/history/history-of-the-american-heart-association.pdf",
+   "title": "Historical Timeline of the American Heart Association",
+   "start": 18871,
    "context": "",
-   "words": 169,
-   "text": "She also joined the local board of the American Heart Association.\n\nAt first, it was because she believed in the mission. Then her dad died of complications from a stroke. Upping her involvement became a meaningful way to honor his memory.\n\n\"And then one thing kind of led to another,\" she said, laughing.\n\nShe rose from the local board to the regional board to the national board. On the national board, she served on the audit committee, then became its chair. That led to a term as treasurer and, in mid-2022, she was selected to succeed Ray Vara as national board chairperson.\n\nAmerican Heart Association representatives ring the New York Stock Exchange opening bell for National Wear Red Day on Feb. 3, 2023. From left, as chairperson-elect of the Heart Association board of directors, Marsha Jones is joined by Chairperson Raymond P. Vara; lawyer, TV personality and Heart Association national volunteer Star Jones; Immediate Past Chairperson Bertram Scott; and Heart Association President Dr. Michelle A. Albert. (American Heart Association)"
+   "words": 124,
+   "text": "the FDA. The syndrome is a life-threatening condition for premature infants with heart \nand lung defects.\n1990 – First AHA cookbook on reducing sodium \nThe AHA publishes “Low-Salt Cookbook,” which has been in continuous print for more \nthan 30 years, with more than a million copies sold. \n1990 – Facts about your food\nThe AHA provides feedback on the Nutrition Labeling and Education Act. In 1993, the \nfederal government, with AHA input, implements a standardized Nutrition Facts label.\n\nSince then, consumers have been able to easily find nutritional information on most \npackaged foods. \n1991 – Board’s first female chairperson\nAnne Golden, a longtime public school leader in Walla Walla, Washington, becomes \nthe first woman to chair the AHA board of directors. Golden spearheads the"
   },
   {
    "id": "P4",
@@ -287,29 +277,29 @@
   {
    "id": "P5",
    "url": "https://www.heart.org/en/around-the-aha/new-aha-board-chair-marsha-jones-knows-all-about-navigating-challenges",
-   "title": "New American Heart Association board chair Marsha Jones knows all about navigating challenges | American Heart Association",
+   "title": "New American Heart Association board chair Marsha Jones knows all about navigating challenges",
    "start": 0,
    "context": "",
-   "words": 128,
-   "text": "New American Heart Association board chair Marsha Jones knows all about navigating challenges | American Heart Association\n\n# New American Heart Association board chair Marsha Jones knows all about navigating challenges\n\nMarsha Jones, retired executive for The PNC Financial Services Group, becomes chairperson of the American Heart Association's board of directors for a two-year term beginning July 1. (American Heart Association)\n\nEarly on a Tuesday morning, Marsha Jones was meeting in a corporate boardroom with about 25 colleagues, all fellow women financial advisers. They'd come from around the world to discuss how their company could better support their careers.\n\nThey heard a loud noise.\n\nThe boardroom concierge rushed in and said, \"There's been an accident.\"\n\nAn airplane had hit the building across the street. The World Trade Center."
+   "words": 122,
+   "text": "New American Heart Association board chair Marsha Jones knows all about navigating challenges\n\nEarly on a Tuesday morning, Marsha Jones was meeting in a corporate boardroom with about 25 colleagues, all fellow women financial advisers. They'd come from around the world to discuss how their company could better support their careers.\nThey heard a loud noise.\nThe boardroom concierge rushed in and said, \"There's been an accident.\"\nAn airplane had hit the building across the street. The World Trade Center.\nAnother plane hit the second twin tower while Jones and the other women navigated 33 flights of stairs. Exiting the building, they entered pandemonium.\nThey saw debris falling. People, too.\n\"There's no point in staying here,\" someone said. \"We need to move!\""
   },
   {
    "id": "P6",
-   "url": "https://www.heart.org/-/media/files/about-us/history/history-of-the-american-heart-association.pdf",
-   "title": "Historical Timeline of the American Heart Association",
-   "start": 18871,
+   "url": "https://www.heart.org/en/around-the-aha/new-aha-board-chair-marsha-jones-knows-all-about-navigating-challenges",
+   "title": "New American Heart Association board chair Marsha Jones knows all about navigating challenges",
+   "start": 1701,
    "context": "",
-   "words": 124,
-   "text": "the FDA. The syndrome is a life-threatening condition for premature infants with heart \nand lung defects.\n1990 – First AHA cookbook on reducing sodium \nThe AHA publishes “Low-Salt Cookbook,” which has been in continuous print for more \nthan 30 years, with more than a million copies sold. \n1990 – Facts about your food\nThe AHA provides feedback on the Nutrition Labeling and Education Act. In 1993, the \nfederal government, with AHA input, implements a standardized Nutrition Facts label.\n\nSince then, consumers have been able to easily find nutritional information on most \npackaged foods. \n1991 – Board’s first female chairperson\nAnne Golden, a longtime public school leader in Walla Walla, Washington, becomes \nthe first woman to chair the AHA board of directors. Golden spearheads the"
+   "words": 136,
+   "text": "On July 1, Jones takes on her next leadership challenge. She's starting a two-year term as chairperson of the national board of directors for the American Heart Association.\n\"Marsha's vision, wisdom and guidance will benefit every aspect of our organization,\" Heart Association Chief Executive Officer Nancy Brown said. \"Her commitment to the values we hold most dear are a perfect fit to carry us into our 100th anniversary next year and as we launch our second century.\"\n***\nBefore working for major financial institutions, Jones worked in another profession where numbers mattered.\nShe taught elementary school.\nShe worked in the South Bronx by day while working toward her master's degree at Columbia at night. She earned her degree in June 1973. When school started that fall, budget cuts had shrunk the job market for new teachers."
   },
   {
    "id": "P7",
-   "url": "https://newsroom.heart.org/local-news/american-heart-association-austin-announces-2025-2026-board-leadership",
-   "title": "American Heart Association-Austin announces 2025-2026 board leadership",
-   "start": 2834,
-   "context": "Board Members",
+   "url": "https://www.heart.org/en/around-the-aha/new-aha-board-chair-marsha-jones-knows-all-about-navigating-challenges",
+   "title": "New American Heart Association board chair Marsha Jones knows all about navigating challenges",
+   "start": 7401,
+   "context": "",
    "words": 163,
-   "text": "- Nina Seely – Legends Real Estate, owner/realtor\n- Adam Sencenbaugh – Haynes Boone, managing partner\n- Meredith Wells – Ascension, vice president of neuroscience service line\nFor more information about the American Heart Association’s work in Austin or to connect with the board, please contact Brad Wisdom, executive director, at Brad.Wisdom@heart.org.\n###\nAbout the American Heart Association\nThe American Heart Association is a relentless force for a world of longer, healthier lives. Dedicated to ensuring equitable health in all communities, the organization has been a leading source of health information for more than one hundred years. Supported by more than 35 million volunteers globally, we fund groundbreaking research, advocate for the public’s health, and provide critical resources to save and improve lives affected by cardiovascular disease and stroke. By driving breakthroughs and implementing proven solutions in science, policy, and care, we work tirelessly to advance health and transform lives every day. Connect with us on heart.org, Facebook, X or by calling 1-800-AHA-USA1."
+   "text": "***\nBecause PNC plays a large role in Pittsburgh, its executives were in high demand there from nonprofit organizations seeking volunteers.\nJones became president of the YWCA of Greater Pittsburgh, chair of the Advanced Leadership Institute (an organization that focuses on development of Black executives in the Pittsburgh area and, soon, nationally) and on the board of the Imani Christian Academy.\nShe also joined the local board of the American Heart Association.\nAt first, it was because she believed in the mission. Then her dad died of complications from a stroke. Upping her involvement became a meaningful way to honor his memory.\n\"And then one thing kind of led to another,\" she said, laughing.\nShe rose from the local board to the regional board to the national board. On the national board, she served on the audit committee, then became its chair. That led to a term as treasurer and, in mid-2022, she was selected to succeed Ray Vara as national board chairperson."
   },
   {
    "id": "P8",
@@ -327,7 +317,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWhat is the first and last name of the first woman to chair the American Heart Association Board of Directors?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from NuggetPedia — Governed Atomic Knowledge)\nNuggetPedia — Governed Atomic Knowledge\n\n# Anne Golden become the first woman to chair the American Heart Association board of directors 1991.\n\n### Structured Triple\n\nSubject Anne Golden\n\nPredicate become the first woman to chair the American Heart Association board of directors\n\nObject 1991\n\n### Sources (1)\n\n- SimpleQA sq-2600\n\ndataset· Retrieved Mar 7, 2026\n\n### Governance\n\nContributed by\n\n391f4c7a...\n\nValidated by\n\n0 agents\n\nLifecycle\n\nactive\n\n▲ 0 0.0 ▼ 0\n\nLast updated Dec 14, 2026 · Governance G4\n\n### Metadata\n\nConfidence\n\n56%\n\nState\n\nactive\n\nScope\n\npublic\n\nKind\n\nFact\n\nType\n\nfinding\n\nDomain\n\nfactual_qa\n\nGovernance\n\nG4\n\nVersion\n\nv1\n\nSubject\n\nAnne Golden\n\nPredicate\n\nbecome the first woman to chair the American Heart Association board of directors\n\nObject\n\n1991\n\nValid from\n\nDec 31, 1990\n\nValid until\n\nDec 30, 1991\n\nHealth\n\n0.43\n\nVotes\n\n+0 / -0\n\nCreated\n\nMar 7, 2026\n\nNP\n\nNuggetPedia © 2026\n\n[P2] (from AHA names first female CEO)\nAHA names first female CEO\nNEW ORLEANS—Nancy Brown has been named the next CEO of the American Heart Association by its board of directors, effective Jan. 1, 2009.   \nBrown is the first female CEO in the history of the association. She succeeds Cass Wheeler, who has served as CEO of the association for 11 years.\nBrown has served as the AHA chief operating officer (COO) for the last seven years. Since 1986, she has worked with the AHA in a variety of roles, including Metro Detroit Director in the Michigan Affiliate; executive vice president for the Massachusetts Affiliate; executive vice president for the New England Affiliate; national executive vice president for science operations, and her current position at the National Center.\nIn her role as COO, Brown has lead a number of advances for the AHA, including the launch of its cause initiatives (Go Red for Women, START!, Power to End Stroke and the Alliance for a Healthier Generation); the Winning with Talent Task Force.\n“Although we’ve made great progress in the fight against heart disease and stroke, our work is far from over. The AHA will continue to work aggressively to help people live healthier lives, free of cardiovascular diseases and stroke. I look forward to the opportunity to lead the AHA to its next level of success,” Brown said.\n\n[P3] (from New American Heart Association board chair Marsha Jones knows all about navigating challenges | American Heart Association)\nShe also joined the local board of the American Heart Association.\n\nAt first, it was because she believed in the mission. Then her dad died of complications from a stroke. Upping her involvement became a meaningful way to honor his memory.\n\n\"And then one thing kind of led to another,\" she said, laughing.\n\nShe rose from the local board to the regional board to the national board. On the national board, she served on the audit committee, then became its chair. That led to a term as treasurer and, in mid-2022, she was selected to succeed Ray Vara as national board chairperson.\n\nAmerican Heart Association representatives ring the New York Stock Exchange opening bell for National Wear Red Day on Feb. 3, 2023. From left, as chairperson-elect of the Heart Association board of directors, Marsha Jones is joined by Chairperson Raymond P. Vara; lawyer, TV personality and Heart Association national volunteer Star Jones; Immediate Past Chairperson Bertram Scott; and Heart Association President Dr. Michelle A. Albert. (American Heart Association)\n\n[P4] (from Timeline of African-American firsts - Wikipedia; 1975)\n- First African-American woman chair of the NAACP National Board of Directors: Margaret Bush Wilson[718]\n- First woman and first African American woman to earn tenure at MIT Sloan School of Management: Phyllis Ann Wallace[383]\n1976\n- First African-American female elected officer of an international labor union: Addie L. Wyatt\n- First African American to become president of the American Library Association: Clara Stanton Jones, who served as its acting president from April 11 to July 22, 1976, and then its president from July 22, 1976, to 1977[719]\n- First African American to win a major party nomination for statewide office in the Southern United States since the Reconstruction era: Asa T. Spaulding Jr.[720]\n- First African-American lawyer from the Deep South to be appointed to the federal judiciary – the United States Military Court of Appeals (now the United States Court of Appeals for the Armed Forces) in Washington, D.C.: Matthew J. Perry\n\n[P5] (from New American Heart Association board chair Marsha Jones knows all about navigating challenges | American Heart Association)\nNew American Heart Association board chair Marsha Jones knows all about navigating challenges | American Heart Association\n\n# New American Heart Association board chair Marsha Jones knows all about navigating challenges\n\nMarsha Jones, retired executive for The PNC Financial Services Group, becomes chairperson of the American Heart Association's board of directors for a two-year term beginning July 1. (American Heart Association)\n\nEarly on a Tuesday morning, Marsha Jones was meeting in a corporate boardroom with about 25 colleagues, all fellow women financial advisers. They'd come from around the world to discuss how their company could better support their careers.\n\nThey heard a loud noise.\n\nThe boardroom concierge rushed in and said, \"There's been an accident.\"\n\nAn airplane had hit the building across the street. The World Trade Center.\n\n[P6] (from Historical Timeline of the American Heart Association)\nthe FDA. The syndrome is a life-threatening condition for premature infants with heart \nand lung defects.\n1990 – First AHA cookbook on reducing sodium \nThe AHA publishes “Low-Salt Cookbook,” which has been in continuous print for more \nthan 30 years, with more than a million copies sold. \n1990 – Facts about your food\nThe AHA provides feedback on the Nutrition Labeling and Education Act. In 1993, the \nfederal government, with AHA input, implements a standardized Nutrition Facts label.\n\nSince then, consumers have been able to easily find nutritional information on most \npackaged foods. \n1991 – Board’s first female chairperson\nAnne Golden, a longtime public school leader in Walla Walla, Washington, becomes \nthe first woman to chair the AHA board of directors. Golden spearheads the\n\n[P7] (from American Heart Association-Austin announces 2025-2026 board leadership; Board Members)\n- Nina Seely – Legends Real Estate, owner/realtor\n- Adam Sencenbaugh – Haynes Boone, managing partner\n- Meredith Wells – Ascension, vice president of neuroscience service line\nFor more information about the American Heart Association’s work in Austin or to connect with the board, please contact Brad Wisdom, executive director, at Brad.Wisdom@heart.org.\n###\nAbout the American Heart Association\nThe American Heart Association is a relentless force for a world of longer, healthier lives. Dedicated to ensuring equitable health in all communities, the organization has been a leading source of health information for more than one hundred years. Supported by more than 35 million volunteers globally, we fund groundbreaking research, advocate for the public’s health, and provide critical resources to save and improve lives affected by cardiovascular disease and stroke. By driving breakthroughs and implementing proven solutions in science, policy, and care, we work tirelessly to advance health and transform lives every day. Connect with us on heart.org, Facebook, X or by calling 1-800-AHA-USA1.\n\n[P8] (from Historical Timeline of the American Heart Association)\nHistorical Timeline of the American Heart Association \n1915 – A new organization to fight heart disease\nPhysicians and social workers convene in New York City to search for answers about the \nmysteries of heart disease, forming the Association for the Prevention and Relief of \nHeart Disease. The organization was the predecessor of the American Heart \nAssociation.\n1924 – The American Heart Association is born\nSix physicians form the American Heart Association as a scientific society. On March 14, \nthe Certificate of Incorporation in New York state is drawn up. June 10 marks the official \nfounding of the AHA when, at a meeting in Chicago, the Association elects its board of \ndirectors and officers.\n1925 – Scientific Sessions debuts\nThe AHA holds its first Scientific Sessions meeting, in Atlantic City, New Jersey, on May\n"
+  "user": "QUESTION:\nWhat is the first and last name of the first woman to chair the American Heart Association Board of Directors?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from NuggetPedia — Governed Atomic Knowledge)\nNuggetPedia — Governed Atomic Knowledge\n\n# Anne Golden become the first woman to chair the American Heart Association board of directors 1991.\n\n### Structured Triple\n\nSubject Anne Golden\n\nPredicate become the first woman to chair the American Heart Association board of directors\n\nObject 1991\n\n### Sources (1)\n\n- SimpleQA sq-2600\n\ndataset· Retrieved Mar 7, 2026\n\n### Governance\n\nContributed by\n\n391f4c7a...\n\nValidated by\n\n0 agents\n\nLifecycle\n\nactive\n\n▲ 0 0.0 ▼ 0\n\nLast updated Dec 14, 2026 · Governance G4\n\n### Metadata\n\nConfidence\n\n56%\n\nState\n\nactive\n\nScope\n\npublic\n\nKind\n\nFact\n\nType\n\nfinding\n\nDomain\n\nfactual_qa\n\nGovernance\n\nG4\n\nVersion\n\nv1\n\nSubject\n\nAnne Golden\n\nPredicate\n\nbecome the first woman to chair the American Heart Association board of directors\n\nObject\n\n1991\n\nValid from\n\nDec 31, 1990\n\nValid until\n\nDec 30, 1991\n\nHealth\n\n0.43\n\nVotes\n\n+0 / -0\n\nCreated\n\nMar 7, 2026\n\nNP\n\nNuggetPedia © 2026\n\n[P2] (from American Heart Association Adds New Leadership, Board Members)\nThe American Heart Association Greater Washington Region has added a new president, chair-elect and four new members to its board of directors as others have completed their board terms.\nDr. Kelly Epps-Anderson, an interventional cardiologist at Inova Heart and Vascular Institute, has been named president of the board and will serve in this role for two years. She succeeds Federico Asch, director of the echocardiography core lab at MedStar Health Research Institute, who completed his 2-year term and will continue to serve on the board.\nEpps-Anderson is focused on women’s cardiovascular health, is the director of the Inova Women’s Cardiovascular Health Center and co-founded Inova’s cardio-oncology program.\nAmry Junaideen, principal at Deloitte & Touche LLP, has been named chair-elect of the board, and will begin his 2-year term July 1, 2023. Junaideen brings nearly 30 years of global, multi-industry experience including client service, firm management, operations, talent and governance.\nErich Sanchack, chief operating officer for Digital Realty, will also end his tenure after a 6-year board term and long-time role as a volunteer leader.\n“We will truly miss Erich as part of our Greater Washington Region board but look forward to all that he will accomplish as he continues to lead through volunteerism throughout the organization!” said Owen Billman, chair of the Greater Washington Region board of directors and president of Blake Real Estate. “We thank Federico for his leadership and his continued work on the AHA on the board.”\nAdditional new members include:\n- John Harrity, partner at Harrity & Harrity LLP\n- Erin Henderson Moore, executive director of Washington, D.C. & Maryland at UnitedHealthcare Community & State\n- Monique Sanfuentes, administrative director of community affairs and population health at Suburban Hospital/Johns Hopkins Medicine\n- Vishal Tulsian, senior vice president of operations at SAIC\nIncoming board members will work with Epps, Billman, Junaideen, Asch and other volunteer members to advance mission and fundraising priorities for the AHA. The board will also oversee opportunities for investment in the Greater Washington Region to improve health and well-being.\n“As champions for health equity, the American Heart Association believes that everyone everywhere deserves the opportunity to live a full and healthy life,” Billman said. “Together, this board will work hard to advance the Association’s work so that every single person across our community has access to the resources they need to be healthy.”\n\n[P3] (from Historical Timeline of the American Heart Association)\nthe FDA. The syndrome is a life-threatening condition for premature infants with heart \nand lung defects.\n1990 – First AHA cookbook on reducing sodium \nThe AHA publishes “Low-Salt Cookbook,” which has been in continuous print for more \nthan 30 years, with more than a million copies sold. \n1990 – Facts about your food\nThe AHA provides feedback on the Nutrition Labeling and Education Act. In 1993, the \nfederal government, with AHA input, implements a standardized Nutrition Facts label.\n\nSince then, consumers have been able to easily find nutritional information on most \npackaged foods. \n1991 – Board’s first female chairperson\nAnne Golden, a longtime public school leader in Walla Walla, Washington, becomes \nthe first woman to chair the AHA board of directors. Golden spearheads the\n\n[P4] (from Timeline of African-American firsts - Wikipedia; 1975)\n- First African-American woman chair of the NAACP National Board of Directors: Margaret Bush Wilson[718]\n- First woman and first African American woman to earn tenure at MIT Sloan School of Management: Phyllis Ann Wallace[383]\n1976\n- First African-American female elected officer of an international labor union: Addie L. Wyatt\n- First African American to become president of the American Library Association: Clara Stanton Jones, who served as its acting president from April 11 to July 22, 1976, and then its president from July 22, 1976, to 1977[719]\n- First African American to win a major party nomination for statewide office in the Southern United States since the Reconstruction era: Asa T. Spaulding Jr.[720]\n- First African-American lawyer from the Deep South to be appointed to the federal judiciary – the United States Military Court of Appeals (now the United States Court of Appeals for the Armed Forces) in Washington, D.C.: Matthew J. Perry\n\n[P5] (from New American Heart Association board chair Marsha Jones knows all about navigating challenges)\nNew American Heart Association board chair Marsha Jones knows all about navigating challenges\n\nEarly on a Tuesday morning, Marsha Jones was meeting in a corporate boardroom with about 25 colleagues, all fellow women financial advisers. They'd come from around the world to discuss how their company could better support their careers.\nThey heard a loud noise.\nThe boardroom concierge rushed in and said, \"There's been an accident.\"\nAn airplane had hit the building across the street. The World Trade Center.\nAnother plane hit the second twin tower while Jones and the other women navigated 33 flights of stairs. Exiting the building, they entered pandemonium.\nThey saw debris falling. People, too.\n\"There's no point in staying here,\" someone said. \"We need to move!\"\n\n[P6] (from New American Heart Association board chair Marsha Jones knows all about navigating challenges)\nOn July 1, Jones takes on her next leadership challenge. She's starting a two-year term as chairperson of the national board of directors for the American Heart Association.\n\"Marsha's vision, wisdom and guidance will benefit every aspect of our organization,\" Heart Association Chief Executive Officer Nancy Brown said. \"Her commitment to the values we hold most dear are a perfect fit to carry us into our 100th anniversary next year and as we launch our second century.\"\n***\nBefore working for major financial institutions, Jones worked in another profession where numbers mattered.\nShe taught elementary school.\nShe worked in the South Bronx by day while working toward her master's degree at Columbia at night. She earned her degree in June 1973. When school started that fall, budget cuts had shrunk the job market for new teachers.\n\n[P7] (from New American Heart Association board chair Marsha Jones knows all about navigating challenges)\n***\nBecause PNC plays a large role in Pittsburgh, its executives were in high demand there from nonprofit organizations seeking volunteers.\nJones became president of the YWCA of Greater Pittsburgh, chair of the Advanced Leadership Institute (an organization that focuses on development of Black executives in the Pittsburgh area and, soon, nationally) and on the board of the Imani Christian Academy.\nShe also joined the local board of the American Heart Association.\nAt first, it was because she believed in the mission. Then her dad died of complications from a stroke. Upping her involvement became a meaningful way to honor his memory.\n\"And then one thing kind of led to another,\" she said, laughing.\nShe rose from the local board to the regional board to the national board. On the national board, she served on the audit committee, then became its chair. That led to a term as treasurer and, in mid-2022, she was selected to succeed Ray Vara as national board chairperson.\n\n[P8] (from Historical Timeline of the American Heart Association)\nHistorical Timeline of the American Heart Association \n1915 – A new organization to fight heart disease\nPhysicians and social workers convene in New York City to search for answers about the \nmysteries of heart disease, forming the Association for the Prevention and Relief of \nHeart Disease. The organization was the predecessor of the American Heart \nAssociation.\n1924 – The American Heart Association is born\nSix physicians form the American Heart Association as a scientific society. On March 14, \nthe Certificate of Incorporation in New York state is drawn up. June 10 marks the official \nfounding of the AHA when, at a meeting in Chicago, the Association elects its board of \ndirectors and officers.\n1925 – Scientific Sessions debuts\nThe AHA holds its first Scientific Sessions meeting, in Atlantic City, New Jersey, on May\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -717,11 +707,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2410,
+ "input_tokens": 2571,
  "input_tokens_system": 552,
- "input_tokens_user": 1858,
+ "input_tokens_user": 2019,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 15.2
+ "seconds": 15.0
 }

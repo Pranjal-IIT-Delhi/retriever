@@ -14,38 +14,14 @@
  "search_calls": [
   {
    "provider": "wikipedia",
-   "query": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
+   "query": "Bessie Smith dismissed Black Swan Records during auditions",
    "outcome": "results",
    "results": 6,
    "seconds": 0.984,
    "error": ""
   },
   {
-   "provider": "exa",
-   "query": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.125,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "Bessie Smith dismissed Black Swan Records during auditions",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.14,
-   "error": ""
-  },
-  {
    "provider": "tavily",
-   "query": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.437,
-   "error": ""
-  },
-  {
-   "provider": "jina",
    "query": "Bessie Smith dismissed Black Swan Records during auditions",
    "outcome": "results",
    "results": 6,
@@ -54,18 +30,34 @@
   },
   {
    "provider": "wikipedia",
-   "query": "Bessie Smith dismissed Black Swan Records during auditions",
+   "query": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.656,
+   "seconds": 1.515,
    "error": ""
   },
   {
-   "provider": "tavily",
+   "provider": "exa",
+   "query": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.828,
+   "error": ""
+  },
+  {
+   "provider": "jina",
    "query": "Bessie Smith dismissed Black Swan Records during auditions",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.953,
+   "seconds": 2.672,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Bessie Smith dismissed Black Swan Records during auditions",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.672,
    "error": ""
   },
   {
@@ -73,14 +65,22 @@
    "query": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
    "outcome": "results",
    "results": 6,
-   "seconds": 3.844,
+   "seconds": 2.687,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.125,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
   "wikipedia": 2,
-  "exa": 2,
   "tavily": 2,
+  "exa": 2,
   "jina": 2
  },
  "search_retries": 0,
@@ -91,8 +91,8 @@
    {
     "rank": 1,
     "url": "https://en.wikipedia.org/wiki/Bessie_Smith",
-    "title": "Bessie Smith - Wikipedia",
-    "provider": "tavily"
+    "title": "Bessie Smith",
+    "provider": "wikipedia"
    },
    {
     "rank": 2,
@@ -108,21 +108,21 @@
    },
    {
     "rank": 4,
-    "url": "https://www.newworldencyclopedia.org/entry/Bessie_Smith",
-    "title": "Bessie Smith - New World Encyclopedia",
+    "url": "https://www.tumblr.com/blackkudos/615403226253099008/bessie-smith",
+    "title": "Bessie Smith – @blackkudos on Tumblr",
     "provider": "tavily"
    },
    {
     "rank": 5,
-    "url": "https://en.wikipedia.org/wiki/The_Beatles",
-    "title": "The Beatles",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 6,
     "url": "https://www.neh.gov/humanities/2010/novemberdecember/feature/black-swan-rising",
     "title": "Black Swan Rising | National Endowment for the Humanities",
     "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/The_Beatles",
+    "title": "The Beatles",
+    "provider": "wikipedia"
    }
   ],
   "Why was Bessie Smith dismissed from Black Swan Records during auditions?": [
@@ -130,7 +130,7 @@
     "rank": 1,
     "url": "https://en.wikipedia.org/wiki/Bessie_Smith",
     "title": "Bessie Smith",
-    "provider": "exa"
+    "provider": "wikipedia"
    },
    {
     "rank": 2,
@@ -140,33 +140,43 @@
    },
    {
     "rank": 3,
-    "url": "https://nmaahc.si.edu/lgbtq/bessie-smith",
-    "title": "Bessie Smith",
-    "provider": "jina"
-   },
-   {
-    "rank": 4,
-    "url": "https://www.gpb.org/news/2021/07/01/radio-diaries-harry-pace-and-the-rise-and-fall-of-black-swan-records",
-    "title": "Radio Diaries: Harry Pace And The Rise And Fall Of Black Swan Records",
+    "url": "https://www.neh.gov/humanities/2010/novemberdecember/feature/black-swan-rising",
+    "title": "Black Swan Rising | National Endowment for the Humanities",
     "provider": "exa"
    },
    {
-    "rank": 5,
+    "rank": 4,
     "url": "https://www.newworldencyclopedia.org/entry/Bessie_Smith",
     "title": "Bessie Smith - New World Encyclopedia",
     "provider": "tavily"
    },
    {
+    "rank": 5,
+    "url": "https://www.quora.com/Why-did-so-many-people-believe-the-conclusions-of-the-Blind-Audition-study-that-female-musicians-success-rates-supposedly-soared-when-they-auditioned-behind-a-screen-when-these-conclusions-were-statistically",
+    "title": "Why did so many people believe the conclusions of the 'Blind Audition' study (that female ...",
+    "provider": "jina"
+   },
+   {
     "rank": 6,
-    "url": "https://en.wikipedia.org/wiki/The_Beatles",
-    "title": "The Beatles",
-    "provider": "wikipedia"
+    "url": "https://www.tumblr.com/blackkudos/615403226253099008/bessie-smith",
+    "title": "Bessie Smith – @blackkudos on Tumblr",
+    "provider": "tavily"
    }
   ]
  },
  "pages": [
   {
    "rank": 1,
+   "url": "https://www.tumblr.com/blackkudos/615403226253099008/bessie-smith",
+   "site": "tumblr.com",
+   "title": "Bessie Smith – @blackkudos on Tumblr",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19474
+  },
+  {
+   "rank": 2,
    "url": "https://www.newworldencyclopedia.org/entry/Bessie_Smith",
    "site": "newworldencyclopedia.org",
    "title": "Bessie Smith - New World Encyclopedia",
@@ -176,7 +186,7 @@
    "chars": 20390
   },
   {
-   "rank": 2,
+   "rank": 3,
    "url": "https://www.ebsco.com/research-starters/womens-studies-and-feminism/bessie-smith-records-downhearted-blues",
    "site": "ebsco.com",
    "title": "Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost",
@@ -186,7 +196,17 @@
    "chars": 27529
   },
   {
-   "rank": 3,
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Bessie_Smith",
+   "site": "en.wikipedia.org",
+   "title": "Bessie Smith",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 42867
+  },
+  {
+   "rank": 5,
    "url": "https://www.neh.gov/humanities/2010/novemberdecember/feature/black-swan-rising",
    "site": "neh.gov",
    "title": "Black Swan Rising | National Endowment for the Humanities",
@@ -196,17 +216,7 @@
    "chars": 0
   },
   {
-   "rank": 4,
-   "url": "https://nmaahc.si.edu/lgbtq/bessie-smith",
-   "site": "nmaahc.si.edu",
-   "title": "Bessie Smith",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 5221
-  },
-  {
-   "rank": 5,
+   "rank": 6,
    "url": "https://www.gpb.org/news/2021/07/01/radio-diaries-harry-pace-and-the-rise-and-fall-of-black-swan-records",
    "site": "gpb.org",
    "title": "Radio Diaries: Harry Pace And The Rise And Fall Of Black Swan Records",
@@ -214,16 +224,6 @@
    "note": "",
    "via": "",
    "chars": 9084
-  },
-  {
-   "rank": 6,
-   "url": "https://en.wikipedia.org/wiki/Bessie_Smith",
-   "site": "en.wikipedia.org",
-   "title": "Bessie Smith",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 42867
   },
   {
    "rank": 7,
@@ -234,12 +234,31 @@
    "note": "",
    "via": "",
    "chars": 151165
+  },
+  {
+   "rank": 8,
+   "url": "https://www.quora.com/Why-did-so-many-people-believe-the-conclusions-of-the-Blind-Audition-study-that-female-musicians-success-rates-supposedly-soared-when-they-auditioned-behind-a-screen-when-these-conclusions-were-statistically",
+   "site": "quora.com",
+   "title": "Why did so many people believe the conclusions of the 'Blind Audition' study (that female ...",
+   "verdict": "failed",
+   "note": "needs JavaScript",
+   "via": "",
+   "chars": 0
   }
  ],
  "not_picked": [],
  "passages": [
   {
    "id": "P1",
+   "url": "https://www.tumblr.com/blackkudos/615403226253099008/bessie-smith",
+   "title": "Post by @blackkudos · 1 image",
+   "start": 2528,
+   "context": "",
+   "words": 189,
+   "text": "Smith's recording career began in 1923. Despite her success, neither she nor her music was accepted in all circles. She once auditioned for Black Swan records (W. E. B. Du Bois was on its board of directors) and was dismissed because she was considered too rough, she supposedly stopped singing to spit. In fact, even her admirers, white and black, considered her a \"rough\" (i.e., working class or even \"low class\") woman. She was then living in Philadelphia, when she met Jack Gee, a security guard, whom she married on June 7, 1923, just as her first record was being released. During the marriage Smith became the highest-paid black entertainer of the day, heading her own shows, which sometimes featured as many as 40 troupers, and touring in her own custom-built railroad car. Their marriage was stormy with infidelity on both sides, including numerous female lovers for Bessie. Gee was impressed by the money but never adjusted to show business life or to Smith's bisexuality. In 1929, when she learned of his affair with another singer, Gertrude Saunders, Smith ended the relationship, although neither of them sought a divorce."
+  },
+  {
+   "id": "P2",
    "url": "https://www.ebsco.com/research-starters/womens-studies-and-feminism/bessie-smith-records-downhearted-blues",
    "title": "Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost",
    "start": 16461,
@@ -248,7 +267,7 @@
    "text": "Bessie Smith had two auditions with OKeh, but she was turned down each time because her voice was judged too rough to have general appeal. Black Swan Records, founded by blues composer W. C. Handy, also turned her down, choosing instead to promote the less strident singing of Ethel Waters, Smith’s principal competitor in the 1920’s. Smith’s chance finally came when Frank Walker, a producer of “race records” for Columbia Records, decided to give her an opportunity. Walker dispatched pianist Clarence Williams to Philadelphia to bring Smith to New York City for a recording session that began on February 15, 1923."
   },
   {
-   "id": "P2",
+   "id": "P3",
    "url": "https://en.wikipedia.org/wiki/Bessie_Smith",
    "title": "Bessie Smith - Wikipedia",
    "start": 5509,
@@ -257,7 +276,7 @@
    "text": "Despite her success, neither she nor her music was accepted in all circles. She once auditioned for Black Swan Records (W. E. B. Du Bois was on its board of directors) and was dismissed because she was considered too rough as she supposedly stopped singing to spit.[15] The businessmen involved with Black Swan Records were surprised when she became the most successful diva because her style was rougher and coarser than Mamie Smith.[16] Even her admirers—white and black—considered her a \"rough\" woman (i.e., working class or even \"low class\")."
   },
   {
-   "id": "P3",
+   "id": "P4",
    "url": "https://www.newworldencyclopedia.org/entry/Bessie_Smith",
    "title": "Bessie Smith",
    "start": 5106,
@@ -266,49 +285,40 @@
    "text": "It was not until 1918 when she had the opportunity to star in her own show, Liberty Belles Revue in Atlanta, Georgia, in which she appeared as a male impersonator. She then moved up the East Coast playing shows in Atlantic City before settling in Philadelphia where she work in Horan's Madhouse Club from 1920-1923. It was in 1923 when she appeared in the musical comedy How Come being staged at the Dunbar Theater in Philadelphia.[6]\nRecordings\nIn 1923, Smith was denied record contracts with both Okeh and Black Swan Records Black Swan for sounding 'too rough.'[7] Ironically both companies were founded to represent black artists, with W. E. B. Du Bois and John Nail serving on Black Swan's board of directors whose motto was 'The Only Genuine Colored Record-Others Are Only Passing.'[8]"
   },
   {
-   "id": "P4",
-   "url": "https://nmaahc.si.edu/lgbtq/bessie-smith",
-   "title": "Bessie Smith",
-   "start": 0,
-   "context": "",
-   "words": 164,
-   "text": "Bessie Smith\nBessie Smith (ca. 1895–1937) was a blues and jazz singer from the Harlem Renaissance who is remembered at as the Empress of the Blues.\nElizabeth “Bessie” Smith was the youngest child of seven, born to Laura and William Smith in Chattanooga, Tennessee. Her father was a Baptist minister and day laborer and her mother a laundress. In 1900, William Smith died in a work accident and his wife and son Bud passed away in 1906. The six remaining Smith children, including Bessie, were orphaned and left to be raised by an aunt. Living in poverty, Smith began singing as a street performer on Ninth Street, Chattanooga’s center of music and dance, with her guitar-playing brother Andrew. The first published reference of a performance by Smith—when she was only 14 years old—was in the May 8, 1909, issue of the Indianapolis newspaper The Freedman. According to the review of her performance at Atlanta's 81 Theater, Smith captivated her audience through her contralto voice."
-  },
-  {
    "id": "P5",
-   "url": "https://nmaahc.si.edu/lgbtq/bessie-smith",
-   "title": "Bessie Smith",
-   "start": 1913,
+   "url": "https://www.ebsco.com/research-starters/womens-studies-and-feminism/bessie-smith-records-downhearted-blues",
+   "title": "Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost",
+   "start": 14832,
    "context": "",
-   "words": 176,
-   "text": "The Great Depression cut Smith’s recording career short, and her last recording was in 1933. Still, Smith performed across the country. In 1937, enroute to Chattanooga, Smith suffered fatal injuries in a car accident in Mississippi. Smith’s funeral was held in Philadelphia, where she had been living since 1923, and was attended by more than 5,000 people.\nThroughout her career, Smith was unapologetically herself. She drank and was open about her romantic relationships with both men and women. Smith was married to Jack Gee from 1923 to 1929. Gee was unable to adjust to the show business life nor Smith’s bisexuality. Their marriage ended in 1929 when Smith learned about an affair between Gee and singer Gertrude Saunders. Smith incorporated the hardships of being Black working class in her lyrics by singing about poverty, racism, and sexism on top of singing about love and female sexuality. While some, such as the Black Swan Records, labeled her as “rough,” Smith’s ability to channel her personality and life experience into her voice is what made her stand out."
+   "words": 151,
+   "text": "Long before her first recording session in 1923, Bessie Smith had sung for audiences in cities throughout the American Southeast and Midwest. She began to sing publicly in 1903, when, at age nine, she stood on street corners in her hometown of Chattanooga, Tennessee, and shouted out Baptist hymns she learned from her father, a part-time preacher. In 1912, she joined a traveling vaudeville show, where she met Ma Rainey, a singer whose powerful, lusty voice influenced the style of singing Smith eventually followed. Moving from city to city appealed to Smith, because Chattanooga had become for her a virtual prison of poverty. She suffered indignities as part of the traveling show, however: She was considered too fat, too tall, and too black for featured roles. Smith greatly resented the preferential treatment that light-skinned black female performers received, but she channeled her hostility toward a positive goal—she was determined to succeed."
   },
   {
    "id": "P6",
-   "url": "https://www.ebsco.com/research-starters/womens-studies-and-feminism/bessie-smith-records-downhearted-blues",
-   "title": "Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost",
-   "start": 22257,
+   "url": "https://www.tumblr.com/blackkudos/615403226253099008/bessie-smith",
+   "title": "Post by @blackkudos · 1 image",
+   "start": 0,
    "context": "",
-   "words": 88,
-   "text": "It is difficult to gauge Smith’s influence on other artists in the 1940’s and early 1950’s. She was not forgotten, but the recorded music of the war and postwar eras was scarcely of the same brilliance as that of the 1920’s. In the late 1950’s, however, the mix of blues and gospel music began to inspire a new era for black artists. Gospel singer Mahalia Jackson, while rejecting Bessie Smith’s rather seamy way of life, essentially emulated her stage presence and style of singing to gain considerable popularity."
+   "words": 160,
+   "text": "Bessie Smith\nBessie Smith (April 15, 1894 – September 26, 1937) was an American blues singer. Nicknamed the Empress of the Blues, she was the most popular female blues singer of the 1920s and 1930s. Bessie did not have access to an education because her parents had died and her elder sister was taking care of her. She is often regarded as one of the greatest singers of her era and was a major influence on fellow blues singers, as well as jazz vocalists.\nLife\nThe 1900 census indicates that her family reported that Bessie Smith was born in Chattanooga, Tennessee, in July 1892. The 1910 census gives her age as 16, and a birth date of April 15, 1894 which appears on subsequent documents and was observed as her birthday by the Smith family. The 1870 and 1880 censuses report three older half-siblings, but later interviews with Smith's family and contemporaries contain no mention of them against her siblings."
   },
   {
    "id": "P7",
    "url": "https://en.wikipedia.org/wiki/Bessie_Smith",
    "title": "Bessie Smith - Wikipedia",
-   "start": 3536,
+   "start": 372,
    "context": "",
-   "words": 80,
-   "text": "Bessie Smith began forming her own act around 1913, at Atlanta's \"81\" Theater. By 1920, she had established a reputation in the South and along the East Coast. At the time, sales of over 100,000 copies of \"Crazy Blues\", recorded for Okeh Records by the singer Mamie Smith (no relation), pointed to a new market. The recording industry had not directed its product to black people, but the success of the record led to a search for female blues singers."
+   "words": 152,
+   "text": "Bessie Smith (April 15, 1892 – September 26, 1937) was an American blues singer widely renowned during the Jazz Age. Nicknamed the \"Empress of the Blues\" and formerly Queen of the Blues, she was the most popular female blues singer of the 1930s. Inducted into the Rock and Roll Hall of Fame in 1989, she is often regarded as one of the greatest singers of her era and was a major influence on fellow blues singers, as well as jazz vocalists.[1]\nBorn in Chattanooga, Tennessee, Smith was young when her parents died, and she and her six siblings survived by performing on street corners. She began touring and performed in a group that included Ma Rainey, and then went out on her own. Her successful recording career with Columbia Records began in 1923, but her performing career was cut short by a car crash that killed her at the age of 45."
   },
   {
    "id": "P8",
-   "url": "https://www.gpb.org/news/2021/07/01/radio-diaries-harry-pace-and-the-rise-and-fall-of-black-swan-records",
-   "title": "Radio Diaries: Harry Pace And The Rise And Fall Of Black Swan Records",
-   "start": 5189,
+   "url": "https://www.newworldencyclopedia.org/entry/Bessie_Smith",
+   "title": "Bessie Smith",
+   "start": 399,
    "context": "",
-   "words": 126,
-   "text": "(SOUNDBITE OF SONG, \"BRING BACK THE JOYS\")\nALBERTA HUNTER: (Singing) Why did we ever part?\nGIDDENS: They had Alberta Hunter, who was a great songwriter and singer of jazz, early jazz.\nPRICE: Then you have Fletcher Henderson. The jazz big band was his creation. He was the architect of that sound.\n(SOUNDBITE OF FLETCHER HENDERSON'S \"MY ORIENTAL ROSE\")\nGIDDENS: They've got a lot of talent. (Laughter). They've got it all.\n(SOUNDBITE OF FLETCHER HENDERSON'S \"MY ORIENTAL ROSE\")\nGIDDENS: But then we have class divisions within Black culture, which is something that people (laughter) like to forget.\nPRICE: So there's an old story (laughter) of Harry Pace and this phenomenal vocalist Bessie Smith.\nPACE: Bessie Smith came in to audition for Harry Pace and Black Swan Records."
+   "words": 83,
+   "text": "Bessie Smith (July, 1892 or April, 1894 – September 26, 1937) was the most popular and successful female blues singer of the 1920s and 1930s, and an important influence on subsequent singers, including Billie Holiday, Mahalia Jackson, Nina Simone and Janis Joplin. Smith's wrenching blues expressed the harsh realities experienced by the black underclass in the Jim Crow era. A pioneering artist and leading figure of the Harlem Renaissance, Smith defied racial barriers through the force of her indomitable personality and self-confident artistry."
   }
  ],
  "finding": {
@@ -317,7 +327,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWhy was Bessie Smith dismissed from Black Swan Records during auditions?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost)\nBessie Smith had two auditions with OKeh, but she was turned down each time because her voice was judged too rough to have general appeal. Black Swan Records, founded by blues composer W. C. Handy, also turned her down, choosing instead to promote the less strident singing of Ethel Waters, Smith’s principal competitor in the 1920’s. Smith’s chance finally came when Frank Walker, a producer of “race records” for Columbia Records, decided to give her an opportunity. Walker dispatched pianist Clarence Williams to Philadelphia to bring Smith to New York City for a recording session that began on February 15, 1923.\n\n[P2] (from Bessie Smith - Wikipedia)\nDespite her success, neither she nor her music was accepted in all circles. She once auditioned for Black Swan Records (W. E. B. Du Bois was on its board of directors) and was dismissed because she was considered too rough as she supposedly stopped singing to spit.[15] The businessmen involved with Black Swan Records were surprised when she became the most successful diva because her style was rougher and coarser than Mamie Smith.[16] Even her admirers—white and black—considered her a \"rough\" woman (i.e., working class or even \"low class\").\n\n[P3] (from Bessie Smith)\nIt was not until 1918 when she had the opportunity to star in her own show, Liberty Belles Revue in Atlanta, Georgia, in which she appeared as a male impersonator. She then moved up the East Coast playing shows in Atlantic City before settling in Philadelphia where she work in Horan's Madhouse Club from 1920-1923. It was in 1923 when she appeared in the musical comedy How Come being staged at the Dunbar Theater in Philadelphia.[6]\nRecordings\nIn 1923, Smith was denied record contracts with both Okeh and Black Swan Records Black Swan for sounding 'too rough.'[7] Ironically both companies were founded to represent black artists, with W. E. B. Du Bois and John Nail serving on Black Swan's board of directors whose motto was 'The Only Genuine Colored Record-Others Are Only Passing.'[8]\n\n[P4] (from Bessie Smith)\nBessie Smith\nBessie Smith (ca. 1895–1937) was a blues and jazz singer from the Harlem Renaissance who is remembered at as the Empress of the Blues.\nElizabeth “Bessie” Smith was the youngest child of seven, born to Laura and William Smith in Chattanooga, Tennessee. Her father was a Baptist minister and day laborer and her mother a laundress. In 1900, William Smith died in a work accident and his wife and son Bud passed away in 1906. The six remaining Smith children, including Bessie, were orphaned and left to be raised by an aunt. Living in poverty, Smith began singing as a street performer on Ninth Street, Chattanooga’s center of music and dance, with her guitar-playing brother Andrew. The first published reference of a performance by Smith—when she was only 14 years old—was in the May 8, 1909, issue of the Indianapolis newspaper The Freedman. According to the review of her performance at Atlanta's 81 Theater, Smith captivated her audience through her contralto voice.\n\n[P5] (from Bessie Smith)\nThe Great Depression cut Smith’s recording career short, and her last recording was in 1933. Still, Smith performed across the country. In 1937, enroute to Chattanooga, Smith suffered fatal injuries in a car accident in Mississippi. Smith’s funeral was held in Philadelphia, where she had been living since 1923, and was attended by more than 5,000 people.\nThroughout her career, Smith was unapologetically herself. She drank and was open about her romantic relationships with both men and women. Smith was married to Jack Gee from 1923 to 1929. Gee was unable to adjust to the show business life nor Smith’s bisexuality. Their marriage ended in 1929 when Smith learned about an affair between Gee and singer Gertrude Saunders. Smith incorporated the hardships of being Black working class in her lyrics by singing about poverty, racism, and sexism on top of singing about love and female sexuality. While some, such as the Black Swan Records, labeled her as “rough,” Smith’s ability to channel her personality and life experience into her voice is what made her stand out.\n\n[P6] (from Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost)\nIt is difficult to gauge Smith’s influence on other artists in the 1940’s and early 1950’s. She was not forgotten, but the recorded music of the war and postwar eras was scarcely of the same brilliance as that of the 1920’s. In the late 1950’s, however, the mix of blues and gospel music began to inspire a new era for black artists. Gospel singer Mahalia Jackson, while rejecting Bessie Smith’s rather seamy way of life, essentially emulated her stage presence and style of singing to gain considerable popularity.\n\n[P7] (from Bessie Smith - Wikipedia)\nBessie Smith began forming her own act around 1913, at Atlanta's \"81\" Theater. By 1920, she had established a reputation in the South and along the East Coast. At the time, sales of over 100,000 copies of \"Crazy Blues\", recorded for Okeh Records by the singer Mamie Smith (no relation), pointed to a new market. The recording industry had not directed its product to black people, but the success of the record led to a search for female blues singers.\n\n[P8] (from Radio Diaries: Harry Pace And The Rise And Fall Of Black Swan Records)\n(SOUNDBITE OF SONG, \"BRING BACK THE JOYS\")\nALBERTA HUNTER: (Singing) Why did we ever part?\nGIDDENS: They had Alberta Hunter, who was a great songwriter and singer of jazz, early jazz.\nPRICE: Then you have Fletcher Henderson. The jazz big band was his creation. He was the architect of that sound.\n(SOUNDBITE OF FLETCHER HENDERSON'S \"MY ORIENTAL ROSE\")\nGIDDENS: They've got a lot of talent. (Laughter). They've got it all.\n(SOUNDBITE OF FLETCHER HENDERSON'S \"MY ORIENTAL ROSE\")\nGIDDENS: But then we have class divisions within Black culture, which is something that people (laughter) like to forget.\nPRICE: So there's an old story (laughter) of Harry Pace and this phenomenal vocalist Bessie Smith.\nPACE: Bessie Smith came in to audition for Harry Pace and Black Swan Records.\n"
+  "user": "QUESTION:\nWhy was Bessie Smith dismissed from Black Swan Records during auditions?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Post by @blackkudos · 1 image)\nSmith's recording career began in 1923. Despite her success, neither she nor her music was accepted in all circles. She once auditioned for Black Swan records (W. E. B. Du Bois was on its board of directors) and was dismissed because she was considered too rough, she supposedly stopped singing to spit. In fact, even her admirers, white and black, considered her a \"rough\" (i.e., working class or even \"low class\") woman. She was then living in Philadelphia, when she met Jack Gee, a security guard, whom she married on June 7, 1923, just as her first record was being released. During the marriage Smith became the highest-paid black entertainer of the day, heading her own shows, which sometimes featured as many as 40 troupers, and touring in her own custom-built railroad car. Their marriage was stormy with infidelity on both sides, including numerous female lovers for Bessie. Gee was impressed by the money but never adjusted to show business life or to Smith's bisexuality. In 1929, when she learned of his affair with another singer, Gertrude Saunders, Smith ended the relationship, although neither of them sought a divorce.\n\n[P2] (from Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost)\nBessie Smith had two auditions with OKeh, but she was turned down each time because her voice was judged too rough to have general appeal. Black Swan Records, founded by blues composer W. C. Handy, also turned her down, choosing instead to promote the less strident singing of Ethel Waters, Smith’s principal competitor in the 1920’s. Smith’s chance finally came when Frank Walker, a producer of “race records” for Columbia Records, decided to give her an opportunity. Walker dispatched pianist Clarence Williams to Philadelphia to bring Smith to New York City for a recording session that began on February 15, 1923.\n\n[P3] (from Bessie Smith - Wikipedia)\nDespite her success, neither she nor her music was accepted in all circles. She once auditioned for Black Swan Records (W. E. B. Du Bois was on its board of directors) and was dismissed because she was considered too rough as she supposedly stopped singing to spit.[15] The businessmen involved with Black Swan Records were surprised when she became the most successful diva because her style was rougher and coarser than Mamie Smith.[16] Even her admirers—white and black—considered her a \"rough\" woman (i.e., working class or even \"low class\").\n\n[P4] (from Bessie Smith)\nIt was not until 1918 when she had the opportunity to star in her own show, Liberty Belles Revue in Atlanta, Georgia, in which she appeared as a male impersonator. She then moved up the East Coast playing shows in Atlantic City before settling in Philadelphia where she work in Horan's Madhouse Club from 1920-1923. It was in 1923 when she appeared in the musical comedy How Come being staged at the Dunbar Theater in Philadelphia.[6]\nRecordings\nIn 1923, Smith was denied record contracts with both Okeh and Black Swan Records Black Swan for sounding 'too rough.'[7] Ironically both companies were founded to represent black artists, with W. E. B. Du Bois and John Nail serving on Black Swan's board of directors whose motto was 'The Only Genuine Colored Record-Others Are Only Passing.'[8]\n\n[P5] (from Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost)\nLong before her first recording session in 1923, Bessie Smith had sung for audiences in cities throughout the American Southeast and Midwest. She began to sing publicly in 1903, when, at age nine, she stood on street corners in her hometown of Chattanooga, Tennessee, and shouted out Baptist hymns she learned from her father, a part-time preacher. In 1912, she joined a traveling vaudeville show, where she met Ma Rainey, a singer whose powerful, lusty voice influenced the style of singing Smith eventually followed. Moving from city to city appealed to Smith, because Chattanooga had become for her a virtual prison of poverty. She suffered indignities as part of the traveling show, however: She was considered too fat, too tall, and too black for featured roles. Smith greatly resented the preferential treatment that light-skinned black female performers received, but she channeled her hostility toward a positive goal—she was determined to succeed.\n\n[P6] (from Post by @blackkudos · 1 image)\nBessie Smith\nBessie Smith (April 15, 1894 – September 26, 1937) was an American blues singer. Nicknamed the Empress of the Blues, she was the most popular female blues singer of the 1920s and 1930s. Bessie did not have access to an education because her parents had died and her elder sister was taking care of her. She is often regarded as one of the greatest singers of her era and was a major influence on fellow blues singers, as well as jazz vocalists.\nLife\nThe 1900 census indicates that her family reported that Bessie Smith was born in Chattanooga, Tennessee, in July 1892. The 1910 census gives her age as 16, and a birth date of April 15, 1894 which appears on subsequent documents and was observed as her birthday by the Smith family. The 1870 and 1880 censuses report three older half-siblings, but later interviews with Smith's family and contemporaries contain no mention of them against her siblings.\n\n[P7] (from Bessie Smith - Wikipedia)\nBessie Smith (April 15, 1892 – September 26, 1937) was an American blues singer widely renowned during the Jazz Age. Nicknamed the \"Empress of the Blues\" and formerly Queen of the Blues, she was the most popular female blues singer of the 1930s. Inducted into the Rock and Roll Hall of Fame in 1989, she is often regarded as one of the greatest singers of her era and was a major influence on fellow blues singers, as well as jazz vocalists.[1]\nBorn in Chattanooga, Tennessee, Smith was young when her parents died, and she and her six siblings survived by performing on street corners. She began touring and performed in a group that included Ma Rainey, and then went out on her own. Her successful recording career with Columbia Records began in 1923, but her performing career was cut short by a car crash that killed her at the age of 45.\n\n[P8] (from Bessie Smith)\nBessie Smith (July, 1892 or April, 1894 – September 26, 1937) was the most popular and successful female blues singer of the 1920s and 1930s, and an important influence on subsequent singers, including Billie Holiday, Mahalia Jackson, Nina Simone and Janis Joplin. Smith's wrenching blues expressed the harsh realities experienced by the black underclass in the Jim Crow era. A pioneering artist and leading figure of the Harlem Renaissance, Smith defied racial barriers through the force of her indomitable personality and self-confident artistry.\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -707,11 +717,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2020,
+ "input_tokens": 2132,
  "input_tokens_system": 552,
- "input_tokens_user": 1468,
+ "input_tokens_user": 1580,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 15.7
+ "seconds": 17.5
 }

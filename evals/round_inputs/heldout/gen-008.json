@@ -17,15 +17,15 @@
    "query": "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions",
    "outcome": "empty",
    "results": 0,
-   "seconds": 0.813,
+   "seconds": 0.765,
    "error": ""
   },
   {
    "provider": "exa",
-   "query": "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions",
+   "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.985,
+   "seconds": 1.078,
    "error": ""
   },
   {
@@ -33,23 +33,23 @@
    "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
    "outcome": "empty",
    "results": 0,
-   "seconds": 1.141,
+   "seconds": 1.156,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.25,
    "error": ""
   },
   {
    "provider": "exa",
-   "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.766,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
    "query": "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.985,
+   "seconds": 1.594,
    "error": ""
   },
   {
@@ -57,15 +57,7 @@
    "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.328,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 2.735,
+   "seconds": 1.734,
    "error": ""
   },
   {
@@ -73,7 +65,15 @@
    "query": "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions",
    "outcome": "results",
    "results": 6,
-   "seconds": 5.141,
+   "seconds": 2.281,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.719,
    "error": ""
   }
  ],
@@ -87,44 +87,6 @@
  "wikimedia_429": 0,
  "wikimedia_wait_seconds": 0.0,
  "search_results": {
-  "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?": [
-   {
-    "rank": 1,
-    "url": "https://bitcoin.org/bitcoin.pdf",
-    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
-    "provider": "exa"
-   },
-   {
-    "rank": 2,
-    "url": "https://cryptoticker.io/en/bitcoin-whitepaper-explained-satoshi-nakamoto-2008",
-    "title": "Bitcoin whitepaper explained: Satoshi's nine pages",
-    "provider": "tavily"
-   },
-   {
-    "rank": 3,
-    "url": "https://www.ussc.gov/sites/default/files/pdf/training/annual-national-training-seminar/2018/Emerging_Tech_Bitcoin_Crypto.pdf",
-    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
-    "provider": "jina"
-   },
-   {
-    "rank": 4,
-    "url": "https://nakamotoinstitute.org/library/bitcoin/",
-    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System | Satoshi Nakamoto Institute",
-    "provider": "exa"
-   },
-   {
-    "rank": 5,
-    "url": "https://bortlesboat.github.io/bitcoin-protocol-guide/satoshi-quotes.html",
-    "title": "Satoshi's Words - Bitcoin Protocol Guide",
-    "provider": "tavily"
-   },
-   {
-    "rank": 6,
-    "url": "https://satoshi.nakamotoinstitute.org/quotes/bitcoin-design/",
-    "title": "The Quotable Satoshi - Bitcoin Design | Satoshi Nakamoto Institute",
-    "provider": "exa"
-   }
-  ],
   "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions": [
    {
     "rank": 1,
@@ -134,14 +96,52 @@
    },
    {
     "rank": 2,
+    "url": "https://phemex.com/academy/bitcoin-whitepaper",
+    "title": "What Is the Bitcoin Whitepaper? Satoshi's 2008 Paper",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://bortlesboat.github.io/bitcoin-protocol-guide/satoshi-quotes.html",
+    "title": "Satoshi's Words - Bitcoin Protocol Guide",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
     "url": "https://www.ussc.gov/sites/default/files/pdf/training/annual-national-training-seminar/2018/Emerging_Tech_Bitcoin_Crypto.pdf",
     "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
     "provider": "jina"
    },
    {
+    "rank": 5,
+    "url": "https://nakamotoinstitute.org/library/bitcoin/",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System | Satoshi Nakamoto Institute",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://satoshispeaks.com/reclaiming-disk-space-on-the-bitcoin-blockchain/",
+    "title": "Reclaiming Disk Space On The Bitcoin Blockchain – Satoshi Speaks",
+    "provider": "exa"
+   }
+  ],
+  "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?": [
+   {
+    "rank": 1,
+    "url": "https://bitcoin.org/bitcoin.pdf",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://hub.bsvblockchain.org/higher-learning/bsv-academy/bitcoin-whitepaper-series/section-7-reclaiming-disk-space-bitcoin-whitepaper/block-header-size-and-growth",
+    "title": "Block Header Size and Growth | Higher Learning - BSV Hub",
+    "provider": "jina"
+   },
+   {
     "rank": 3,
-    "url": "https://cryptoticker.io/en/bitcoin-whitepaper-explained-satoshi-nakamoto-2008",
-    "title": "Bitcoin whitepaper explained: Satoshi's nine pages",
+    "url": "https://bortlesboat.github.io/bitcoin-protocol-guide/satoshi-quotes.html",
+    "title": "Satoshi's Words - Bitcoin Protocol Guide",
     "provider": "tavily"
    },
    {
@@ -152,28 +152,28 @@
    },
    {
     "rank": 5,
-    "url": "https://satoshispeaks.com/reclaiming-disk-space-on-the-bitcoin-blockchain/",
-    "title": "Reclaiming Disk Space On The Bitcoin Blockchain – Satoshi Speaks",
-    "provider": "exa"
+    "url": "https://www.bitcoincasual.com/guides/bitcoin-white-paper-explained",
+    "title": "Bitcoin White Paper Explained | Bitcoin Casual",
+    "provider": "tavily"
    },
    {
     "rank": 6,
-    "url": "https://phemex.com/academy/bitcoin-whitepaper",
-    "title": "What Is the Bitcoin Whitepaper? Satoshi's 2008 Paper",
-    "provider": "tavily"
+    "url": "https://www.reddit.com/r/Bitcoin/comments/6hcxet/with_the_bitcoin_blockchain_at_well_over_100_gb/",
+    "title": "With the bitcoin blockchain at well over 100 GB, why is point 7. of the Satoshi ...",
+    "provider": "jina"
    }
   ]
  },
  "pages": [
   {
    "rank": 1,
-   "url": "https://bortlesboat.github.io/bitcoin-protocol-guide/satoshi-quotes.html",
-   "site": "bortlesboat.github.io",
-   "title": "Satoshi's Words - Bitcoin Protocol Guide",
-   "verdict": "read",
-   "note": "",
+   "url": "https://www.reddit.com/r/Bitcoin/comments/6hcxet/with_the_bitcoin_blockchain_at_well_over_100_gb/",
+   "site": "reddit.com",
+   "title": "With the bitcoin blockchain at well over 100 GB, why is point 7. of the Satoshi ...",
+   "verdict": "not needed",
+   "note": "trying the Jina Reader",
    "via": "",
-   "chars": 26889
+   "chars": 0
   },
   {
    "rank": 2,
@@ -187,16 +187,36 @@
   },
   {
    "rank": 3,
-   "url": "https://cryptoticker.io/en/bitcoin-whitepaper-explained-satoshi-nakamoto-2008",
-   "site": "cryptoticker.io",
-   "title": "Bitcoin whitepaper explained: Satoshi's nine pages",
+   "url": "https://bortlesboat.github.io/bitcoin-protocol-guide/satoshi-quotes.html",
+   "site": "bortlesboat.github.io",
+   "title": "Satoshi's Words - Bitcoin Protocol Guide",
    "verdict": "read",
    "note": "",
-   "via": "search provider's copy",
-   "chars": 20000
+   "via": "",
+   "chars": 26889
   },
   {
    "rank": 4,
+   "url": "https://hub.bsvblockchain.org/higher-learning/bsv-academy/bitcoin-whitepaper-series/section-7-reclaiming-disk-space-bitcoin-whitepaper/block-header-size-and-growth",
+   "site": "hub.bsvblockchain.org",
+   "title": "Block Header Size and Growth | Higher Learning - BSV Hub",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1206
+  },
+  {
+   "rank": 5,
+   "url": "https://www.bitcoincasual.com/guides/bitcoin-white-paper-explained",
+   "site": "bitcoincasual.com",
+   "title": "Bitcoin White Paper Explained | Bitcoin Casual",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8291
+  },
+  {
+   "rank": 6,
    "url": "https://www.ussc.gov/sites/default/files/pdf/training/annual-national-training-seminar/2018/Emerging_Tech_Bitcoin_Crypto.pdf",
    "site": "ussc.gov",
    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
@@ -206,7 +226,7 @@
    "chars": 44978
   },
   {
-   "rank": 5,
+   "rank": 7,
    "url": "https://satoshispeaks.com/reclaiming-disk-space-on-the-bitcoin-blockchain/",
    "site": "satoshispeaks.com",
    "title": "Reclaiming Disk Space On The Bitcoin Blockchain – Satoshi Speaks",
@@ -216,17 +236,7 @@
    "chars": 4350
   },
   {
-   "rank": 6,
-   "url": "https://satoshi.nakamotoinstitute.org/quotes/bitcoin-design/",
-   "site": "satoshi.nakamotoinstitute.org",
-   "title": "The Quotable Satoshi - Bitcoin Design | Satoshi Nakamoto Institute",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 12876
-  },
-  {
-   "rank": 7,
+   "rank": 8,
    "url": "https://bitcoin.org/bitcoin.pdf",
    "site": "bitcoin.org",
    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
@@ -236,7 +246,7 @@
    "chars": 21246
   },
   {
-   "rank": 8,
+   "rank": 9,
    "url": "https://nakamotoinstitute.org/library/bitcoin/",
    "site": "nakamotoinstitute.org",
    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System | Satoshi Nakamoto Institute",
@@ -250,12 +260,12 @@
  "passages": [
   {
    "id": "P1",
-   "url": "https://cryptoticker.io/en/bitcoin-whitepaper-explained-satoshi-nakamoto-2008",
-   "title": "Bitcoin whitepaper explained: Satoshi's nine pages",
-   "start": 12117,
+   "url": "https://hub.bsvblockchain.org/higher-learning/bsv-academy/bitcoin-whitepaper-series/section-7-reclaiming-disk-space-bitcoin-whitepaper/block-header-size-and-growth",
+   "title": "Block Header Size and Growth | Higher Learning | BSV Hub",
+   "start": 0,
    "context": "",
-   "words": 121,
-   "text": "The calculation in the whitepaper is one of the finest passages in the text. A block header without transactions is about 80 bytes. With one block every ten minutes, that comes to 80 bytes times 6 times 24 times 365, or 4.2 megabytes per year. Satoshi points out that computers in 2008 typically shipped with 2 gigabytes of RAM and that Moore's law predicted growth of 1.2 gigabytes per year. Storage would therefore not be a problem even if all block headers had to be kept in memory. For the block headers that still holds true today. The full blockchain with all transactions, on the other hand, has grown many times over, because pruning old data is hardly used in practice."
+   "words": 203,
+   "text": "Block Header Size and Growth\nA block header with no transactions would be about 80 bytes. If we suppose blocks are generated every 10 minutes, 80 bytes * 6 * 24 * 365 = 4.2MB per year. With computer systems typically selling with 2GB of RAM as of 2008, and Moore's Law predicting current growth of 1.2GB per year, storage should not be a problem even if the block headers must be kept in memory.\nSatoshi Nakamoto, Bitcoin Whitepaper\nThe block header serves as a concise record of a block's existence, containing essential information such as the previous block's hash, the timestamp, and the Merkle root. A block header without transactions is approximately 80 bytes in size. Given that blocks are generated roughly every 10 minutes, the annual growth of block headers can be calculated as follows:\n- 80 bytes/block × 6 blocks/hour × 24 hours/day × 365 days/year = 4.2 MB/year\nThis growth rate is manageable, especially considering that computer systems have historically been equipped with increasing amounts of RAM. As of 2008, systems typically came with 2GB of RAM, and with Moore's Law predicting an annual growth of 1.2GB, the storage of block headers remains feasible even as the blockchain expands."
   },
   {
    "id": "P2",
@@ -277,12 +287,12 @@
   },
   {
    "id": "P4",
-   "url": "https://cryptoticker.io/en/bitcoin-whitepaper-explained-satoshi-nakamoto-2008",
-   "title": "Bitcoin whitepaper explained: Satoshi's nine pages",
-   "start": 1193,
+   "url": "https://www.bitcoincasual.com/guides/bitcoin-white-paper-explained",
+   "title": "Bitcoin White Paper Explained | Bitcoin Casual",
+   "start": 0,
    "context": "",
-   "words": 174,
-   "text": "Weekly. 60 seconds. Carefully curated by our editors: no hype, no promo flood, no spam.\n\n[Subscribe](https://cryptoticker.substack.com/subscribe)\n\n[Privacy policy](https://cryptoticker.io/en/privacy/)\n\nThe Bitcoin whitepaper is a nine-page document titled “Bitcoin: A Peer-to-Peer Electronic Cash System”, published on October 31, 2008 by a person or group using the name Satoshi Nakamoto. In twelve short sections it describes how digital money can work without a bank: an open network of computers puts all payments into a fixed order, and computing work ensures that nobody can falsify that order after the fact. Every single [bitcoin](https://cryptoticker.io/en/prediction/bitcoin-price-prediction/) you buy, hold or send today still rests on these nine pages.\n\nOn October 31, 2026, the paper turned 18. Anyone who holds bitcoin today essentially owns what Satoshi sketched out back then: an entry in a public ledger that can only be spent by whoever holds the matching private key. This article goes through the whitepaper section by section, explains the technical terms in plain language and shows what still applies in exactly the same way in 2026 and what was only added later."
+   "words": 124,
+   "text": "The bitcoin white paper, titled Bitcoin: A Peer-to-Peer Electronic Cash System, is a nine-page document that explains how people can send money online directly to each other without a bank, by using a shared, public record of transactions secured with proof of work. Satoshi Nakamoto announced it on a cryptography mailing list on October 31, 2008, and it is still free to read at bitcoin.org.\nThe paper is short, but it is dense. Below is a section by section summary in plain English, followed by a few things the white paper does not say, which surprise a lot of first-time readers.\nThe bitcoin white paper at a glance\n- Author: Satoshi Nakamoto, a pseudonym. The paper lists an email address and the website bitcoin.org."
   },
   {
    "id": "P5",
@@ -295,15 +305,6 @@
   },
   {
    "id": "P6",
-   "url": "https://satoshispeaks.com/reclaiming-disk-space-on-the-bitcoin-blockchain/",
-   "title": "Reclaiming Disk Space On The Bitcoin Blockchain",
-   "start": 0,
-   "context": "",
-   "words": 178,
-   "text": "Let’s take a look at what how Satoshi envisioned optimizing the storage of Bitcoin transactions. First, we need to examine Bitcoin blocks’ structure. Here’s what Satoshi has to say about it:\n\nAs usual, let’s break it down!\nSatoshi starts off by stating that older transactions don’t need to be stored.\n“Once the latest transaction in a coin is buried under enough blocks, the spent transactions before it can be discarded to save disk space.”\nPut simply, once enough blocks have been confirmed in front of a block, we can be sure that it is probabilistically impossible to overwrite that block because it would require too much hash power from an attacker.\n\nRecall that the hash of each block contains the hash of the previous block, the transactions in the current block, and the nonce. If we discard the previous transactions, we would break the current block’s hash. Satoshi argues that we need some way to discard old transactions, but without breaking the block’s hash. It makes sense. Those transactions take up valuable disk space. So what to do?"
-  },
-  {
-   "id": "P7",
    "url": "https://bortlesboat.github.io/bitcoin-protocol-guide/satoshi-quotes.html",
    "title": "Keyboard shortcuts",
    "start": 5884,
@@ -312,13 +313,22 @@
    "text": "White Paper — Section 8 (Simplified Payment Verification)\n“It is possible to verify payments without running a full network node. A user only needs to keep a copy of the block headers of the longest proof-of-work chain, which he can get by querying network nodes until he’s convinced he has the longest chain, and obtain the Merkle branch linking the transaction to the block it’s timestamped in. He can’t check the transaction for himself, but by linking it to a place in the chain, he can see that a network node has accepted it, and blocks added after it further confirm the network has accepted it.”\nSource: Bitcoin white paper, Section 8 “Simplified Payment Verification” (October 2008) https://bitcoin.org/bitcoin.pdf\nWhy it matters: Satoshi built SPV (light clients) into the white paper from the beginning. He explicitly did NOT expect all users to run full nodes. This is the canonical source for the node security model debate."
   },
   {
-   "id": "P8",
-   "url": "https://www.ussc.gov/sites/default/files/pdf/training/annual-national-training-seminar/2018/Emerging_Tech_Bitcoin_Crypto.pdf",
-   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
-   "start": 40634,
+   "id": "P7",
+   "url": "https://www.bitcoincasual.com/guides/bitcoin-white-paper-explained",
+   "title": "Bitcoin White Paper Explained | Bitcoin Casual",
+   "start": 6534,
    "context": "",
-   "words": 121,
-   "text": "confirm transactions and increase security. \nAs a reward for their services, Bitcoin \nminers can collect transaction fees for the \ntransactions they confirm, along with \nnewly created bitcoins. Mining is a \nspecialized and competitive market where \nthe rewards are divided up according to \nhow much calculation is done. Not all \nBitcoin users do Bitcoin mining, and it is \nnot an easy way to make money.\nSatoshi Nakamoto – the creator of Bitcoin \nand the author of the original Bitcoin \nwhitepaper and code. His real identity is \nunknown to the world.\nSilk Road – An underground website, as \npart of the “dark web”, that was essentially \na black market online. One could \npurchase illegal drugs, organs or hire \nassassins online. The site used"
+   "words": 128,
+   "text": "What the white paper does not say\nSeveral famous bitcoin facts are not in the paper at all:\n- No 21 million cap. The paper mentions a predetermined number of coins but never gives one. The limit lives in the software Satoshi released in January 2009.\n- No halving schedule and no 50 BTC block reward. Those are also in the code, not the paper.\n- No word blockchain. The paper talks about a chain of blocks and a proof-of-work chain. The single word came later.\n- Barely any bitcoin. The word appears only in the title and the website address, never in the body text.\n- No mining, as such. Miners appear only in the gold analogy; the paper simply talks about nodes doing proof of work."
+  },
+  {
+   "id": "P8",
+   "url": "https://satoshispeaks.com/reclaiming-disk-space-on-the-bitcoin-blockchain/",
+   "title": "Reclaiming Disk Space On The Bitcoin Blockchain",
+   "start": 0,
+   "context": "",
+   "words": 178,
+   "text": "Let’s take a look at what how Satoshi envisioned optimizing the storage of Bitcoin transactions. First, we need to examine Bitcoin blocks’ structure. Here’s what Satoshi has to say about it:\n\nAs usual, let’s break it down!\nSatoshi starts off by stating that older transactions don’t need to be stored.\n“Once the latest transaction in a coin is buried under enough blocks, the spent transactions before it can be discarded to save disk space.”\nPut simply, once enough blocks have been confirmed in front of a block, we can be sure that it is probabilistically impossible to overwrite that block because it would require too much hash power from an attacker.\n\nRecall that the hash of each block contains the hash of the previous block, the transactions in the current block, and the nonce. If we discard the previous transactions, we would break the current block’s hash. Satoshi argues that we need some way to discard old transactions, but without breaking the block’s hash. It makes sense. Those transactions take up valuable disk space. So what to do?"
   }
  ],
  "finding": {
@@ -327,7 +337,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nIn the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Bitcoin whitepaper explained: Satoshi's nine pages)\nThe calculation in the whitepaper is one of the finest passages in the text. A block header without transactions is about 80 bytes. With one block every ten minutes, that comes to 80 bytes times 6 times 24 times 365, or 4.2 megabytes per year. Satoshi points out that computers in 2008 typically shipped with 2 gigabytes of RAM and that Moore's law predicted growth of 1.2 gigabytes per year. Storage would therefore not be a problem even if all block headers had to be kept in memory. For the block headers that still holds true today. The full blockchain with all transactions, on the other hand, has grown many times over, because pruning old data is hardly used in practice.\n\n[P2] (from Keyboard shortcuts)\nWhite Paper — Section 7 (Reclaiming Disk Space)\n“A block header with no transactions would be about 80 bytes. If we suppose blocks are generated every 10 minutes, 80 bytes * 6 * 24 * 365 = 4.2MB per year. With computer systems typically selling with 2GB of RAM as of 2008, and Moore’s Law predicting current growth of 1.2GB per year, storage should not be a problem even if the block headers must be kept in memory.”\nSource: Bitcoin white paper, Section 7 “Reclaiming Disk Space” (October 2008) https://bitcoin.org/bitcoin.pdf\nWhy it matters: Satoshi’s own scaling analysis. He assumed Moore’s Law would handle growth. His 4.2MB/year figure for headers-only storage shows he was thinking explicitly about long-term node resource requirements from day one.\n\n[P3] (from Keyboard shortcuts)\nSource: BitcoinTalk (quoted in “The Quotable Satoshi,” Nakamoto Institute) https://satoshi.nakamotoinstitute.org/quotes/bitcoin-design/\nWhy it matters: Satoshi worked on Bitcoin’s design for at least two years before the white paper. The ratio of design to coding work (“much more designing than coding”) explains why the protocol had such unusual conceptual coherence at launch.\nBitcoinTalk — On the 20-Year Horizon (2010)\n“I’m sure that in 20 years there will either be very large transaction volume or no volume.”\nSource: BitcoinTalk (quoted in multiple sources, original post 2010) https://bitcointalk.org/index.php?topic=400623.0\nWhy it matters: Satoshi was not naive about Bitcoin’s prospects. He explicitly acknowledged it could fail entirely. This binary framing — massive adoption or zero — shows he understood Bitcoin needed network effects to survive; there was no stable middle ground.\n\n[P4] (from Bitcoin whitepaper explained: Satoshi's nine pages)\nWeekly. 60 seconds. Carefully curated by our editors: no hype, no promo flood, no spam.\n\n[Subscribe](https://cryptoticker.substack.com/subscribe)\n\n[Privacy policy](https://cryptoticker.io/en/privacy/)\n\nThe Bitcoin whitepaper is a nine-page document titled “Bitcoin: A Peer-to-Peer Electronic Cash System”, published on October 31, 2008 by a person or group using the name Satoshi Nakamoto. In twelve short sections it describes how digital money can work without a bank: an open network of computers puts all payments into a fixed order, and computing work ensures that nobody can falsify that order after the fact. Every single [bitcoin](https://cryptoticker.io/en/prediction/bitcoin-price-prediction/) you buy, hold or send today still rests on these nine pages.\n\nOn October 31, 2026, the paper turned 18. Anyone who holds bitcoin today essentially owns what Satoshi sketched out back then: an entry in a public ledger that can only be spent by whoever holds the matching private key. This article goes through the whitepaper section by section, explains the technical terms in plain language and shows what still applies in exactly the same way in 2026 and what was only added later.\n\n[P5] (from Reclaiming Disk Space On The Bitcoin Blockchain)\nIf the blockchain gets too large, nodes that do not have enough RAM cannot store the blockchain on their computer. This limits the number of nodes that can participate in the network, thereby making the network less decentralized.\nSatoshi’s approach of using Merkle Trees massively reduces the size of the payload that nodes receive.\nOf course, the devil is in the details. If you are aware of the blockchain scaling problem, then you know that it is not as simple as just using Merkle Trees to reduce block size. We will get into the Bitcoin scaling stuff in a later lesson when we discuss Bitcoin in practice, but for now, let’s finish the rest of the Bitcoin whitepaper as Satoshi originally envisioned it.\n\n[P6] (from Reclaiming Disk Space On The Bitcoin Blockchain)\nLet’s take a look at what how Satoshi envisioned optimizing the storage of Bitcoin transactions. First, we need to examine Bitcoin blocks’ structure. Here’s what Satoshi has to say about it:\n\nAs usual, let’s break it down!\nSatoshi starts off by stating that older transactions don’t need to be stored.\n“Once the latest transaction in a coin is buried under enough blocks, the spent transactions before it can be discarded to save disk space.”\nPut simply, once enough blocks have been confirmed in front of a block, we can be sure that it is probabilistically impossible to overwrite that block because it would require too much hash power from an attacker.\n\nRecall that the hash of each block contains the hash of the previous block, the transactions in the current block, and the nonce. If we discard the previous transactions, we would break the current block’s hash. Satoshi argues that we need some way to discard old transactions, but without breaking the block’s hash. It makes sense. Those transactions take up valuable disk space. So what to do?\n\n[P7] (from Keyboard shortcuts)\nWhite Paper — Section 8 (Simplified Payment Verification)\n“It is possible to verify payments without running a full network node. A user only needs to keep a copy of the block headers of the longest proof-of-work chain, which he can get by querying network nodes until he’s convinced he has the longest chain, and obtain the Merkle branch linking the transaction to the block it’s timestamped in. He can’t check the transaction for himself, but by linking it to a place in the chain, he can see that a network node has accepted it, and blocks added after it further confirm the network has accepted it.”\nSource: Bitcoin white paper, Section 8 “Simplified Payment Verification” (October 2008) https://bitcoin.org/bitcoin.pdf\nWhy it matters: Satoshi built SPV (light clients) into the white paper from the beginning. He explicitly did NOT expect all users to run full nodes. This is the canonical source for the node security model debate.\n\n[P8] (from Bitcoin: A Peer-to-Peer Electronic Cash System)\nconfirm transactions and increase security. \nAs a reward for their services, Bitcoin \nminers can collect transaction fees for the \ntransactions they confirm, along with \nnewly created bitcoins. Mining is a \nspecialized and competitive market where \nthe rewards are divided up according to \nhow much calculation is done. Not all \nBitcoin users do Bitcoin mining, and it is \nnot an easy way to make money.\nSatoshi Nakamoto – the creator of Bitcoin \nand the author of the original Bitcoin \nwhitepaper and code. His real identity is \nunknown to the world.\nSilk Road – An underground website, as \npart of the “dark web”, that was essentially \na black market online. One could \npurchase illegal drugs, organs or hire \nassassins online. The site used\n"
+  "user": "QUESTION:\nIn the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Block Header Size and Growth | Higher Learning | BSV Hub)\nBlock Header Size and Growth\nA block header with no transactions would be about 80 bytes. If we suppose blocks are generated every 10 minutes, 80 bytes * 6 * 24 * 365 = 4.2MB per year. With computer systems typically selling with 2GB of RAM as of 2008, and Moore's Law predicting current growth of 1.2GB per year, storage should not be a problem even if the block headers must be kept in memory.\nSatoshi Nakamoto, Bitcoin Whitepaper\nThe block header serves as a concise record of a block's existence, containing essential information such as the previous block's hash, the timestamp, and the Merkle root. A block header without transactions is approximately 80 bytes in size. Given that blocks are generated roughly every 10 minutes, the annual growth of block headers can be calculated as follows:\n- 80 bytes/block × 6 blocks/hour × 24 hours/day × 365 days/year = 4.2 MB/year\nThis growth rate is manageable, especially considering that computer systems have historically been equipped with increasing amounts of RAM. As of 2008, systems typically came with 2GB of RAM, and with Moore's Law predicting an annual growth of 1.2GB, the storage of block headers remains feasible even as the blockchain expands.\n\n[P2] (from Keyboard shortcuts)\nWhite Paper — Section 7 (Reclaiming Disk Space)\n“A block header with no transactions would be about 80 bytes. If we suppose blocks are generated every 10 minutes, 80 bytes * 6 * 24 * 365 = 4.2MB per year. With computer systems typically selling with 2GB of RAM as of 2008, and Moore’s Law predicting current growth of 1.2GB per year, storage should not be a problem even if the block headers must be kept in memory.”\nSource: Bitcoin white paper, Section 7 “Reclaiming Disk Space” (October 2008) https://bitcoin.org/bitcoin.pdf\nWhy it matters: Satoshi’s own scaling analysis. He assumed Moore’s Law would handle growth. His 4.2MB/year figure for headers-only storage shows he was thinking explicitly about long-term node resource requirements from day one.\n\n[P3] (from Keyboard shortcuts)\nSource: BitcoinTalk (quoted in “The Quotable Satoshi,” Nakamoto Institute) https://satoshi.nakamotoinstitute.org/quotes/bitcoin-design/\nWhy it matters: Satoshi worked on Bitcoin’s design for at least two years before the white paper. The ratio of design to coding work (“much more designing than coding”) explains why the protocol had such unusual conceptual coherence at launch.\nBitcoinTalk — On the 20-Year Horizon (2010)\n“I’m sure that in 20 years there will either be very large transaction volume or no volume.”\nSource: BitcoinTalk (quoted in multiple sources, original post 2010) https://bitcointalk.org/index.php?topic=400623.0\nWhy it matters: Satoshi was not naive about Bitcoin’s prospects. He explicitly acknowledged it could fail entirely. This binary framing — massive adoption or zero — shows he understood Bitcoin needed network effects to survive; there was no stable middle ground.\n\n[P4] (from Bitcoin White Paper Explained | Bitcoin Casual)\nThe bitcoin white paper, titled Bitcoin: A Peer-to-Peer Electronic Cash System, is a nine-page document that explains how people can send money online directly to each other without a bank, by using a shared, public record of transactions secured with proof of work. Satoshi Nakamoto announced it on a cryptography mailing list on October 31, 2008, and it is still free to read at bitcoin.org.\nThe paper is short, but it is dense. Below is a section by section summary in plain English, followed by a few things the white paper does not say, which surprise a lot of first-time readers.\nThe bitcoin white paper at a glance\n- Author: Satoshi Nakamoto, a pseudonym. The paper lists an email address and the website bitcoin.org.\n\n[P5] (from Reclaiming Disk Space On The Bitcoin Blockchain)\nIf the blockchain gets too large, nodes that do not have enough RAM cannot store the blockchain on their computer. This limits the number of nodes that can participate in the network, thereby making the network less decentralized.\nSatoshi’s approach of using Merkle Trees massively reduces the size of the payload that nodes receive.\nOf course, the devil is in the details. If you are aware of the blockchain scaling problem, then you know that it is not as simple as just using Merkle Trees to reduce block size. We will get into the Bitcoin scaling stuff in a later lesson when we discuss Bitcoin in practice, but for now, let’s finish the rest of the Bitcoin whitepaper as Satoshi originally envisioned it.\n\n[P6] (from Keyboard shortcuts)\nWhite Paper — Section 8 (Simplified Payment Verification)\n“It is possible to verify payments without running a full network node. A user only needs to keep a copy of the block headers of the longest proof-of-work chain, which he can get by querying network nodes until he’s convinced he has the longest chain, and obtain the Merkle branch linking the transaction to the block it’s timestamped in. He can’t check the transaction for himself, but by linking it to a place in the chain, he can see that a network node has accepted it, and blocks added after it further confirm the network has accepted it.”\nSource: Bitcoin white paper, Section 8 “Simplified Payment Verification” (October 2008) https://bitcoin.org/bitcoin.pdf\nWhy it matters: Satoshi built SPV (light clients) into the white paper from the beginning. He explicitly did NOT expect all users to run full nodes. This is the canonical source for the node security model debate.\n\n[P7] (from Bitcoin White Paper Explained | Bitcoin Casual)\nWhat the white paper does not say\nSeveral famous bitcoin facts are not in the paper at all:\n- No 21 million cap. The paper mentions a predetermined number of coins but never gives one. The limit lives in the software Satoshi released in January 2009.\n- No halving schedule and no 50 BTC block reward. Those are also in the code, not the paper.\n- No word blockchain. The paper talks about a chain of blocks and a proof-of-work chain. The single word came later.\n- Barely any bitcoin. The word appears only in the title and the website address, never in the body text.\n- No mining, as such. Miners appear only in the gold analogy; the paper simply talks about nodes doing proof of work.\n\n[P8] (from Reclaiming Disk Space On The Bitcoin Blockchain)\nLet’s take a look at what how Satoshi envisioned optimizing the storage of Bitcoin transactions. First, we need to examine Bitcoin blocks’ structure. Here’s what Satoshi has to say about it:\n\nAs usual, let’s break it down!\nSatoshi starts off by stating that older transactions don’t need to be stored.\n“Once the latest transaction in a coin is buried under enough blocks, the spent transactions before it can be discarded to save disk space.”\nPut simply, once enough blocks have been confirmed in front of a block, we can be sure that it is probabilistically impossible to overwrite that block because it would require too much hash power from an attacker.\n\nRecall that the hash of each block contains the hash of the previous block, the transactions in the current block, and the nonce. If we discard the previous transactions, we would break the current block’s hash. Satoshi argues that we need some way to discard old transactions, but without breaking the block’s hash. It makes sense. Those transactions take up valuable disk space. So what to do?\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -717,11 +727,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2212,
+ "input_tokens": 2221,
  "input_tokens_system": 552,
- "input_tokens_user": 1660,
+ "input_tokens_user": 1669,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 17.7
+ "seconds": 16.4
 }

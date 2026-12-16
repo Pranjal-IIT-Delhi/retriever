@@ -3,8 +3,8 @@
 **Question:** How do you calculate compound interest?
 
 Category: howto · as_of: - · mode rounds, budget standard
-The system assumes you cache the prompt and schema where you host the model. Tokens: 1486 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
-Model requests stopped before sending: 1. Seconds: 9.2.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1529 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 11.7.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 9.2.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | calculate compound interest | results | 6 | 0.859 |  |
-| exa | How do you calculate compound interest? | results | 6 | 0.891 |  |
-| exa | calculate compound interest | results | 6 | 1.047 |  |
-| wikipedia | How do you calculate compound interest? | results | 6 | 1.344 |  |
-| jina | calculate compound interest | results | 6 | 1.781 |  |
-| jina | How do you calculate compound interest? | results | 6 | 1.954 |  |
-| tavily | How do you calculate compound interest? | results | 6 | 2.235 |  |
-| tavily | calculate compound interest | results | 6 | 2.281 |  |
+| wikipedia | How do you calculate compound interest? | results | 6 | 0.875 |  |
+| exa | calculate compound interest | results | 6 | 1.062 |  |
+| exa | How do you calculate compound interest? | results | 6 | 1.14 |  |
+| tavily | How do you calculate compound interest? | results | 6 | 1.171 |  |
+| wikipedia | calculate compound interest | results | 6 | 1.468 |  |
+| jina | calculate compound interest | results | 6 | 2.25 |  |
+| tavily | calculate compound interest | results | 6 | 2.375 |  |
+| jina | How do you calculate compound interest? | results | 6 | 2.39 |  |
 
 Retries after rate limits: 0.
 
@@ -30,14 +30,14 @@ Retries after rate limits: 0.
 
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
-| 1 | read | fortunebuilders.com | How Does Compound Interest Work & How Do You Calculate It? |  | https://www.fortunebuilders.com/p/how-compound-interest-works |
-| 2 | read | citizensbank.com | How To Calculate Compound Interest \| Citizens |  (via search provider's copy) | https://www.citizensbank.com/learning/how-to-calculate-compound-interest.aspx |
-| 3 | read | thecalculatorsite.com | Compound Interest Calculator - Daily, Monthly, Yearly Compounding |  | https://www.thecalculatorsite.com/finance/calculators/compoundinterestcalculator.php |
-| 4 | read | calculatorsoup.com | Compound Interest Calculator |  | https://www.calculatorsoup.com/calculators/financial/compound-interest-calculator.php |
-| 5 | read | nerdwallet.com | Compound Interest Calculator |  | https://www.nerdwallet.com/banking/calculators/compound-interest-calculator |
+| 1 | read | hdfclife.com | Compound Interest Calculator - Calculate Compound Interest Online |  | https://www.hdfclife.com/financial-tools-calculators/compound-interest-calculator |
+| 2 | read | investmentguide.co.uk | Compound Interest: Definition & Calculation Guide 2026 |  | https://www.investmentguide.co.uk/compound-interest-definition-and-how-to-calculate-it |
+| 3 | read | citizensbank.com | How To Calculate Compound Interest \| Citizens |  (via search provider's copy) | https://www.citizensbank.com/learning/how-to-calculate-compound-interest.aspx |
+| 4 | read | thecalculatorsite.com | Compound Interest Calculator - Daily, Monthly, Yearly Compounding |  | https://www.thecalculatorsite.com/finance/calculators/compoundinterestcalculator.php |
+| 5 | read | calculatorsoup.com | Compound Interest Calculator |  | https://www.calculatorsoup.com/calculators/financial/compound-interest-calculator.php |
 | 6 | read | unanswered.io | How do you calculate compound interest in Excel? · Unanswered |  | https://unanswered.io/guide/calculate-compound-interest-excel |
-| 7 | read | investor.gov | Compound Interest Calculator |  | https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator |
-| 8 | blocked | bankrate.com | Compound Interest Calculator | AWS WAF challenge | https://www.bankrate.com/banking/savings/compound-savings-calculator/ |
+| 7 | read | nerdwallet.com | Compound Interest Calculator |  | https://www.nerdwallet.com/banking/calculators/compound-interest-calculator |
+| 8 | read | investor.gov | Compound Interest Calculator |  | https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator |
 | 9 | read | en.wikipedia.org | Compound interest |  | https://en.wikipedia.org/wiki/Compound_interest |
 | 10 | read | moneysmart.gov.au | Compound interest - Moneysmart.gov.au |  | https://moneysmart.gov.au/saving/compound-interest |
 
@@ -75,7 +75,19 @@ Before you can calculate compound interest, you need to convert the interest rat
 Thankfully, you don't have to worry about doing all of this math to find out how much you can earn. Online compound interest calculators are available to help you quickly crunch the numbers, like this one. Using a calculator saves time and reduces the chance of errors so you can make quick investment comparisons.
 ````
 
-### P2: Compound Interest Calculator (167 words)
+### P2: Compound Interest Calculator - Calculate Compound Interest Online (134 words)
+
+https://www.hdfclife.com/financial-tools-calculators/compound-interest-calculator  
+
+````text
+You can calculate compound interest with a simple formula. It is calculated by multiplying the first principal amount by one and adding the annual interest rate raised to the number of compound periods subtract one. The total initial amount of your loan is then subtracted from the resulting value.
+Compound Interest = Total amount of Principal and Interest in future (or Future Value) less Principal amount at present (or Present Value)
+Compound Interest = P [(1 + i) n – 1]
+P is principal, I is the interest rate, n is the number of compounding periods.
+An investment of ₹ 1,00,000 at a 12% rate of return for 5 years compounded annually will be ₹ 1,76,234. From the graph below we can see how an investment of ₹ 1,00,000 has grown in 5 years.
+````
+
+### P3: Compound Interest Calculator (167 words)
 
 https://www.calculatorsoup.com/calculators/financial/compound-interest-calculator.php  
 
@@ -87,7 +99,18 @@ Why Use a Compound Interest Calculator
 See how interest compounding works for CDs, 529 accounts, Roth IRA holdings, retirement accounts or any interest-earning investment. Input any 4 values of principal, interest, rate, time or compounding frequency and calculate the missing value. The compound interest growth chart shows you how interest increases exponentially across the investment holding period.
 ````
 
-### P3: How To Calculate Compound Interest \| Citizens (163 words)
+### P4: Compound interest: definition and how to calculate it (142 words)
+
+https://www.investmentguide.co.uk/compound-interest-definition-and-how-to-calculate-it  
+
+````text
+Compound interest can be a great way to grow your savings over time. It is important to remember, however, that the longer you leave your money in an account, the more interest you will earn. Therefore, it is important to start saving early and to take advantage of compound interest.
+How to Calculate Compound Interest
+Calculating compound interest can be a great way to understand how your investments can grow over time. Compound interest is the interest that is earned on the initial principal and the accumulated interest of previous periods. It is calculated by multiplying the initial principal by one plus the annual interest rate raised to the number of compound periods minus one.
+To calculate compound interest, you will need to know the initial principal, the annual interest rate, and the number of compound periods. Let’s look at an example.
+````
+
+### P5: How To Calculate Compound Interest \| Citizens (163 words)
 
 https://www.citizensbank.com/learning/how-to-calculate-compound-interest.aspx  
 
@@ -105,7 +128,16 @@ How To Calculate Compound Interest | Citizens
 Compound interest is a powerful financial concept that can help you grow your savings over time. It can be used to invest for retirement, build an emergency fund, save for a big purchase and for many other savings goals. We'll go over the basics, why it's important and how to calculate compound interest so you can make your money work harder for you.
 ````
 
-### P4: Compound Interest Calculator (121 words)
+### P6: Compound interest: definition and how to calculate it (146 words)
+
+https://www.investmentguide.co.uk/compound-interest-definition-and-how-to-calculate-it  
+
+````text
+Introduction
+Compound interest is a type of interest that is calculated on the initial principal and the accumulated interest of previous periods. It is the result of reinvesting interest, rather than paying it out, so that interest in the next period is then earned on the principal and the previously accumulated interest. Compound interest is a powerful tool for growing wealth over time, as the interest earned in each period is added to the principal, so that the balance grows at an increasing rate. To calculate compound interest, you need to know the principal amount, the interest rate, and the number of compounding periods. The formula for calculating compound interest is A = P(1 + r/n)^nt, where A is the total amount, P is the principal amount, r is the interest rate, n is the number of compounding periods, and t is the number of years.
+````
+
+### P7: Compound Interest Calculator (121 words)
 
 https://www.calculatorsoup.com/calculators/financial/compound-interest-calculator.php  
 
@@ -119,70 +151,21 @@ In the formula:
 - P = Principal starting amount
 ````
 
-### P5: Compound Interest Calculator (154 words)
+### P8: Compound Interest Calculator - Calculate Compound Interest Online (122 words)
 
-https://www.thecalculatorsite.com/finance/calculators/compoundinterestcalculator.php  
-
-````text
-Three simple strategies to consider when doing your long-term financial planning.
-How is compound interest calculated?
-So, we know that compound interest can be incredibly powerful, but how exactly is it calculated? Let's take a look.
-Compound interest works by adding earned interest back to the principal. This generates additional interest in the periods that follow, which accelerates your investment growth.
-The formula used for calculating compound interest is:
-Where:
-- A = future value of the investment
-- P = principal amount (the initial amount you're investing)
-- r = annual interest rate (decimal)
-- n = number of times interest is compounded per year
-- t = number of years you're investing for
-For example, if you want to calculate monthly compound interest, simply divide the annual interest rate by 12 (the number of months in a year), add 1, and raise the result to the power of 12 * t (years).
-````
-
-### P6: How Does Compound Interest Work & How Do You Calculate It? (134 words)
-
-https://www.fortunebuilders.com/p/how-compound-interest-works  
+https://www.hdfclife.com/financial-tools-calculators/compound-interest-calculator  
 
 ````text
-[ Thinking about investing in real estate? Register to attend a FREE online real estate class and learn how to get started investing in real estate. ]
-
-How To Calculate Compound Interest
-Compound interest is your total principal plus its future value, minus its present value. It’s calculated by taking the initial principal and multiplying it by one plus the annual interest rate, raised to the number of compound periods minus one. This sounds complicated, but is much easier to understand how compound interest works by looking at the formula:
-Compound Interest = P[(1+r)^n – 1]
-In this formula, the “P” represents the total principal, the “r” represents the interest rate, and the “n” represents your number of compound periods. Let’s take our example regarding the savings account to show how this formula works.
-````
-
-### P7: Compound Interest Calculator - NerdWallet (72 words)
-
-https://www.nerdwallet.com/banking/calculators/compound-interest-calculator  
-
-````text
-» Dig deeper: NerdWallet's free investment return calculator
-Compound interest formula: How to calculate compound interest
-To calculate interest without a calculator, use the following formula:
-A=P(1+r/n)nt, where:
-A = ending amount. P = original balance. r = interest rate (as a decimal). n = number of times interest is compounded in a specific time frame. t = time frame.
-» Learn more about how to calculate interest in a savings account
-````
-
-### P8: Compound Interest Calculator (120 words)
-
-https://www.thecalculatorsite.com/finance/calculators/compoundinterestcalculator.php  
-
-````text
-Compound Interest Calculator
-Use our popular calculator to see how compounding can grow your savings or investments over time, with options for regular deposits and withdrawals. Our calculator has been hand-coded since 2010 and refined through user feedback.
-- Compound Interest
-- Simple Interest
-- Daily Compound
-- Forex Compound
-Interest calculation for 5 years
-$6,416.79 Total interest earned
-$1,416.79 Initial balance
-$5,000.00
-28.34% The RoR represents an illustrative return percentage over the entire investment term. Learn more.
-13 years, 11 months
-Note: This calculator is for informational purposes only and does not constitute financial advice. We do not offer investment opportunities or promise returns. Please consult a qualified professional before making financial decisions. Terms & conditions.
-Interest rate:5% yearly
+The bottom line is that if you are able to harness the advantage of compound interest then it can work wonders for your investment plan and financial goals.
+Compound interest is a method of earning interest on your invested money. To calculate compound interest, you first need to know:
+Your principal investment amount
+The rate of interest your investor offers
+The number of times your interest gets compounded per year
+The number of years that you want to stay invested
+Once you have these figures, you can quickly understand how much you will earn from an investment that uses the power of compounding interest.
+The compound interest formula is:A = P (1+r/n)nt
+The values are:
+A = Future value of the investment
 ````
 
 ## Prompt as sent
@@ -236,14 +219,27 @@ Before you can calculate compound interest, you need to convert the interest rat
 
 Thankfully, you don't have to worry about doing all of this math to find out how much you can earn. Online compound interest calculators are available to help you quickly crunch the numbers, like this one. Using a calculator saves time and reduces the chance of errors so you can make quick investment comparisons.
 
-[P2] (from Compound Interest Calculator)
+[P2] (from Compound Interest Calculator - Calculate Compound Interest Online)
+You can calculate compound interest with a simple formula. It is calculated by multiplying the first principal amount by one and adding the annual interest rate raised to the number of compound periods subtract one. The total initial amount of your loan is then subtracted from the resulting value.
+Compound Interest = Total amount of Principal and Interest in future (or Future Value) less Principal amount at present (or Present Value)
+Compound Interest = P [(1 + i) n – 1]
+P is principal, I is the interest rate, n is the number of compounding periods.
+An investment of ₹ 1,00,000 at a 12% rate of return for 5 years compounded annually will be ₹ 1,76,234. From the graph below we can see how an investment of ₹ 1,00,000 has grown in 5 years.
+
+[P3] (from Compound Interest Calculator)
 Compound Interest Calculator
 The compound interest calculator finds total account value, principal plus compound interest accrued over time. The answer shows the steps to calculate compound interest, and creates a bar chart to show how your investment grows with interest compounding -- when you earn interest on interest.
 You can calculate compound interest on a 401K, savings account or any investment that accrues interest. The calculator uses the compound interest formula \(A = P(1 + r/n)^{nt}\) where A is total principal plus accrued interest, P is the starting principal, r is the interest rate as a decimal, n is compounding frequency, and t is length of time for the investment.
 Why Use a Compound Interest Calculator
 See how interest compounding works for CDs, 529 accounts, Roth IRA holdings, retirement accounts or any interest-earning investment. Input any 4 values of principal, interest, rate, time or compounding frequency and calculate the missing value. The compound interest growth chart shows you how interest increases exponentially across the investment holding period.
 
-[P3] (from How To Calculate Compound Interest | Citizens)
+[P4] (from Compound interest: definition and how to calculate it)
+Compound interest can be a great way to grow your savings over time. It is important to remember, however, that the longer you leave your money in an account, the more interest you will earn. Therefore, it is important to start saving early and to take advantage of compound interest.
+How to Calculate Compound Interest
+Calculating compound interest can be a great way to understand how your investments can grow over time. Compound interest is the interest that is earned on the initial principal and the accumulated interest of previous periods. It is calculated by multiplying the initial principal by one plus the annual interest rate raised to the number of compound periods minus one.
+To calculate compound interest, you will need to know the initial principal, the annual interest rate, and the number of compound periods. Let’s look at an example.
+
+[P5] (from How To Calculate Compound Interest | Citizens)
 How To Calculate Compound Interest | Citizens
 
 # How to calculate compound interest
@@ -256,7 +252,11 @@ How To Calculate Compound Interest | Citizens
 
 Compound interest is a powerful financial concept that can help you grow your savings over time. It can be used to invest for retirement, build an emergency fund, save for a big purchase and for many other savings goals. We'll go over the basics, why it's important and how to calculate compound interest so you can make your money work harder for you.
 
-[P4] (from Compound Interest Calculator)
+[P6] (from Compound interest: definition and how to calculate it)
+Introduction
+Compound interest is a type of interest that is calculated on the initial principal and the accumulated interest of previous periods. It is the result of reinvesting interest, rather than paying it out, so that interest in the next period is then earned on the principal and the previously accumulated interest. Compound interest is a powerful tool for growing wealth over time, as the interest earned in each period is added to the principal, so that the balance grows at an increasing rate. To calculate compound interest, you need to know the principal amount, the interest rate, and the number of compounding periods. The formula for calculating compound interest is A = P(1 + r/n)^nt, where A is the total amount, P is the principal amount, r is the interest rate, n is the number of compounding periods, and t is the number of years.
+
+[P7] (from Compound Interest Calculator)
 Compound interest is different from simple interest, where the interest amount is calculated as a flat percentage of the value of the investment. Simple interest is not rolled back into the balance, and there are no ongoing interest calculations.
 The Compound Interest Formula
 This calculator uses the compound interest formula to find the total principal plus accrued interest. It uses this same formula to solve for principal, interest, rate or time given the other known values. You can also use the compound interest equation to set up compound interest calculations in Excel1 or other spreadsheet software.
@@ -265,51 +265,17 @@ In the formula:
 - A = Final amount (principal + accrued interest)
 - P = Principal starting amount
 
-[P5] (from Compound Interest Calculator)
-Three simple strategies to consider when doing your long-term financial planning.
-How is compound interest calculated?
-So, we know that compound interest can be incredibly powerful, but how exactly is it calculated? Let's take a look.
-Compound interest works by adding earned interest back to the principal. This generates additional interest in the periods that follow, which accelerates your investment growth.
-The formula used for calculating compound interest is:
-Where:
-- A = future value of the investment
-- P = principal amount (the initial amount you're investing)
-- r = annual interest rate (decimal)
-- n = number of times interest is compounded per year
-- t = number of years you're investing for
-For example, if you want to calculate monthly compound interest, simply divide the annual interest rate by 12 (the number of months in a year), add 1, and raise the result to the power of 12 * t (years).
-
-[P6] (from How Does Compound Interest Work & How Do You Calculate It?)
-[ Thinking about investing in real estate? Register to attend a FREE online real estate class and learn how to get started investing in real estate. ]
-
-How To Calculate Compound Interest
-Compound interest is your total principal plus its future value, minus its present value. It’s calculated by taking the initial principal and multiplying it by one plus the annual interest rate, raised to the number of compound periods minus one. This sounds complicated, but is much easier to understand how compound interest works by looking at the formula:
-Compound Interest = P[(1+r)^n – 1]
-In this formula, the “P” represents the total principal, the “r” represents the interest rate, and the “n” represents your number of compound periods. Let’s take our example regarding the savings account to show how this formula works.
-
-[P7] (from Compound Interest Calculator - NerdWallet)
-» Dig deeper: NerdWallet's free investment return calculator
-Compound interest formula: How to calculate compound interest
-To calculate interest without a calculator, use the following formula:
-A=P(1+r/n)nt, where:
-A = ending amount. P = original balance. r = interest rate (as a decimal). n = number of times interest is compounded in a specific time frame. t = time frame.
-» Learn more about how to calculate interest in a savings account
-
-[P8] (from Compound Interest Calculator)
-Compound Interest Calculator
-Use our popular calculator to see how compounding can grow your savings or investments over time, with options for regular deposits and withdrawals. Our calculator has been hand-coded since 2010 and refined through user feedback.
-- Compound Interest
-- Simple Interest
-- Daily Compound
-- Forex Compound
-Interest calculation for 5 years
-$6,416.79 Total interest earned
-$1,416.79 Initial balance
-$5,000.00
-28.34% The RoR represents an illustrative return percentage over the entire investment term. Learn more.
-13 years, 11 months
-Note: This calculator is for informational purposes only and does not constitute financial advice. We do not offer investment opportunities or promise returns. Please consult a qualified professional before making financial decisions. Terms & conditions.
-Interest rate:5% yearly
+[P8] (from Compound Interest Calculator - Calculate Compound Interest Online)
+The bottom line is that if you are able to harness the advantage of compound interest then it can work wonders for your investment plan and financial goals.
+Compound interest is a method of earning interest on your invested money. To calculate compound interest, you first need to know:
+Your principal investment amount
+The rate of interest your investor offers
+The number of times your interest gets compounded per year
+The number of years that you want to stay invested
+Once you have these figures, you can quickly understand how much you will earn from an investment that uses the power of compounding interest.
+The compound interest formula is:A = P (1+r/n)nt
+The values are:
+A = Future value of the investment
 
 ````
 

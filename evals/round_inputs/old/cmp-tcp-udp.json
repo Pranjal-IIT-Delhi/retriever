@@ -14,34 +14,10 @@
  "search_calls": [
   {
    "provider": "wikipedia",
-   "query": "Compare TCP UDP real-time video calls",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.984,
-   "error": ""
-  },
-  {
-   "provider": "exa",
    "query": "Compare TCP and UDP for real-time video calls.",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.172,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "Compare TCP and UDP for real-time video calls.",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.203,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "Compare TCP UDP real-time video calls",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.297,
+   "seconds": 0.843,
    "error": ""
   },
   {
@@ -49,15 +25,47 @@
    "query": "Compare TCP UDP real-time video calls",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.437,
+   "seconds": 1.218,
    "error": ""
   },
   {
    "provider": "wikipedia",
+   "query": "Compare TCP UDP real-time video calls",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.359,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
    "query": "Compare TCP and UDP for real-time video calls.",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.547,
+   "seconds": 1.468,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Compare TCP and UDP for real-time video calls.",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.625,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Compare TCP UDP real-time video calls",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.718,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Compare TCP and UDP for real-time video calls.",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.343,
    "error": ""
   },
   {
@@ -65,15 +73,7 @@
    "query": "Compare TCP UDP real-time video calls",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.14,
-   "error": ""
-  },
-  {
-   "provider": "jina",
-   "query": "Compare TCP and UDP for real-time video calls.",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 3.984,
+   "seconds": 4.109,
    "error": ""
   }
  ],
@@ -87,6 +87,44 @@
  "wikimedia_429": 0,
  "wikimedia_wait_seconds": 0.0,
  "search_results": {
+  "Compare TCP and UDP for real-time video calls.": [
+   {
+    "rank": 1,
+    "url": "https://blog.webex.com/engineering/rtp-transmission-coping-with-real-networks/",
+    "title": "RTP Transmission: coping with real networks",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.reddit.com/r/networking/comments/v35i40/streaming_udp_or_tcp/",
+    "title": "Streaming UDP or TCP? : r/networking",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol",
+    "title": "Transmission Control Protocol",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://hpbn.co/webrtc/",
+    "title": "Browser APIs and Protocols: WebRTC - High Performance Browser Networking (O'Reilly)",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.linkedin.com/posts/sathish-r-sh_webrtcpeer-to-peer-connection-analysis-activity-7393724158771159040-Zf-n",
+    "title": "How TCP and UDP work in WebRTC for video calls | Sathish R posted on the topic | LinkedIn",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://antmedia.io/tcp-vs-udp-video-streaming/",
+    "title": "TCP vs UDP: What's the Difference for Video Streaming?",
+    "provider": "jina"
+   }
+  ],
   "Compare TCP UDP real-time video calls": [
    {
     "rank": 1,
@@ -120,46 +158,8 @@
    },
    {
     "rank": 6,
-    "url": "https://cciedump.spoto.net/blog/what-is-tcp-and-udp_25435.html",
-    "title": "What Is TCP and UDP? - SPOTO Official Blog",
-    "provider": "tavily"
-   }
-  ],
-  "Compare TCP and UDP for real-time video calls.": [
-   {
-    "rank": 1,
-    "url": "https://blog.webex.com/engineering/rtp-transmission-coping-with-real-networks/",
-    "title": "RTP Transmission: coping with real networks",
-    "provider": "exa"
-   },
-   {
-    "rank": 2,
-    "url": "https://www.geeksforgeeks.org/computer-networks/tcp-vs-udp-for-video-streaming/",
-    "title": "TCP vs UDP for Video Streaming - GeeksforGeeks",
-    "provider": "jina"
-   },
-   {
-    "rank": 3,
-    "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol",
-    "title": "Transmission Control Protocol",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 4,
-    "url": "https://hpbn.co/webrtc/",
-    "title": "Browser APIs and Protocols: WebRTC - High Performance Browser Networking (O'Reilly)",
-    "provider": "exa"
-   },
-   {
-    "rank": 5,
-    "url": "https://www.linkedin.com/posts/sathish-r-sh_webrtcpeer-to-peer-connection-analysis-activity-7393724158771159040-Zf-n",
-    "title": "How TCP and UDP work in WebRTC for video calls | Sathish R posted on the topic | LinkedIn",
-    "provider": "tavily"
-   },
-   {
-    "rank": 6,
-    "url": "https://www.geeksforgeeks.org/computer-networks/differences-between-tcp-and-udp/",
-    "title": "TCP vs UDP - GeeksforGeeks",
+    "url": "https://antmedia.io/tcp-vs-udp-video-streaming/",
+    "title": "TCP vs UDP: What's the Difference for Video Streaming?",
     "provider": "jina"
    }
   ]
@@ -177,6 +177,16 @@
   },
   {
    "rank": 2,
+   "url": "https://antmedia.io/tcp-vs-udp-video-streaming/",
+   "site": "antmedia.io",
+   "title": "TCP vs UDP: What's the Difference for Video Streaming?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 23576
+  },
+  {
+   "rank": 3,
    "url": "https://www.reddit.com/r/networking/comments/a8so2p/understanding_tcp_udp_and_videoconferencing/",
    "site": "reddit.com",
    "title": "Understanding TCP, UDP and videoconferencing protocols",
@@ -184,16 +194,6 @@
    "note": "trying the Jina Reader",
    "via": "",
    "chars": 0
-  },
-  {
-   "rank": 3,
-   "url": "https://cciedump.spoto.net/blog/what-is-tcp-and-udp_25435.html",
-   "site": "cciedump.spoto.net",
-   "title": "What Is TCP and UDP? - SPOTO Official Blog",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 24873
   },
   {
    "rank": 4,
@@ -207,26 +207,6 @@
   },
   {
    "rank": 5,
-   "url": "https://www.geeksforgeeks.org/computer-networks/tcp-vs-udp-for-video-streaming/",
-   "site": "geeksforgeeks.org",
-   "title": "TCP vs UDP for Video Streaming - GeeksforGeeks",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 6129
-  },
-  {
-   "rank": 6,
-   "url": "https://www.geeksforgeeks.org/computer-networks/differences-between-tcp-and-udp/",
-   "site": "geeksforgeeks.org",
-   "title": "TCP vs UDP - GeeksforGeeks",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 1936
-  },
-  {
-   "rank": 7,
    "url": "https://blog.webex.com/engineering/rtp-transmission-coping-with-real-networks/",
    "site": "blog.webex.com",
    "title": "RTP Transmission: coping with real networks",
@@ -236,7 +216,17 @@
    "chars": 11661
   },
   {
-   "rank": 8,
+   "rank": 6,
+   "url": "https://www.reddit.com/r/networking/comments/v35i40/streaming_udp_or_tcp/",
+   "site": "reddit.com",
+   "title": "Streaming UDP or TCP? : r/networking",
+   "verdict": "short",
+   "note": "too short (0 characters)",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
    "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol",
    "site": "en.wikipedia.org",
    "title": "Transmission Control Protocol",
@@ -246,7 +236,7 @@
    "chars": 95906
   },
   {
-   "rank": 9,
+   "rank": 8,
    "url": "https://hpbn.co/webrtc/",
    "site": "hpbn.co",
    "title": "Browser APIs and Protocols: WebRTC - High Performance Browser Networking (O'Reilly)",
@@ -256,7 +246,7 @@
    "chars": 83288
   },
   {
-   "rank": 10,
+   "rank": 9,
    "url": "https://www.cloudflare.com/learning/video-streaming/how-webrtc-works/",
    "site": "cloudflare.com",
    "title": "How WebRTC works: What is WebRTC used for?",
@@ -279,15 +269,6 @@
   },
   {
    "id": "P2",
-   "url": "https://www.geeksforgeeks.org/computer-networks/tcp-vs-udp-for-video-streaming/",
-   "title": "TCP vs UDP for Video Streaming - GeeksforGeeks",
-   "start": 4669,
-   "context": "",
-   "words": 132,
-   "text": "Real Time Protocol :\n- UDP in itself does not provide many features that TCP does. But layering it with another protocol, we can achieve some features same as TCP.\n- In voice or video conferencing, some of the TCP features are added by inserting a protocol called Real Time Protocol (RTP). If we put the RTP header in with UDP, RTP will add sequence numbers, some time stamps and an identifier of the audio or video source and it will also allow for the protocol called RTCP to report loss.\n- While using RTP with UDP, voice packets are sent with uniform spacing based on the codec output.\nFor example, in voice they are sent every 20ms (1/50 sec). And in video, they are sent when an IP packet is filled."
-  },
-  {
-   "id": "P3",
    "url": "https://www.linkedin.com/posts/sathish-r-sh_webrtcpeer-to-peer-connection-analysis-activity-7393724158771159040-Zf-n",
    "title": "How TCP and UDP work in WebRTC for video calls | Sathish R posted on the topic | LinkedIn",
    "start": 0,
@@ -296,7 +277,7 @@
    "text": "Ever wondered how your video call connects so fast while your file download takes ages? It’s all about TCP vs UDP — and WebRTC makes it even cooler. TCP → Handshake → Mutual connection and acknowledgment of all data. UDP → “Yo bro, I’m sending you something — that’s close enough.” TCP focuses on reliability — every packet must be acknowledged. UDP focuses on speed — even if a few packets drop, it keeps going. Perfect for real-time communication like video or voice calls. WebRTC (Web Real-Time Communication) enables browsers to share audio, video, and data directly using a peer-to-peer (P2P) model. Instead of routing everything through a central server, your browser talks directly to another browser. Next time your video call connects instantly, thank UDP for being chill — and WebRTC for making it smart."
   },
   {
-   "id": "P4",
+   "id": "P3",
    "url": "https://www.linkedin.com/posts/sathish-r-sh_webrtcpeer-to-peer-connection-analysis-activity-7393724158771159040-Zf-n",
    "title": "How TCP and UDP work in WebRTC for video calls | Sathish R posted on the topic | LinkedIn",
    "start": 815,
@@ -305,7 +286,7 @@
    "text": "How TCP and UDP work in WebRTC for video calls\nMore Relevant Posts\n- Both developing the application and system design are important, but system design matters more. Have you ever wondered about the infrastructure behind media-sharing platforms like Zoom, Google Meet, and WhatsApp video calls? How do millions of users connect simultaneously to attend webinars, communicate with each other, and support various real-time scenarios? Networking plays a vital role in making this possible. There are a few topologies that help in these scenarios. Mesh — 1 to 2 peers = small friends project. SFU — 3 to 10 peers = Group Meeting and Calls MCU — 50+ peers / broadcasting = Webinar, Launch Event Check out the blog for simpler explanations!"
   },
   {
-   "id": "P5",
+   "id": "P4",
    "url": "https://www.forasoft.com/learn/video-streaming/articles-streaming/tcp-vs-udp-for-streaming",
    "title": "TCP or UDP for Video Streaming? Which Protocol and Why",
    "start": 21162,
@@ -314,7 +295,7 @@
    "text": "The right question is not \"TCP or UDP, which is more reliable?\" but \"what does my application define as 'arrived in time'?\" For a 24-second OTT buffer, TCP's eventual delivery is in time. For a 100-ms conferencing budget, anything that does not arrive within 100 ms is gone — and TCP's retransmission cannot meet that budget, so its \"reliability\" is moot.\nTreat reliability as a budget, not a property. UDP plus your own loss-recovery is more reliable inside a tight latency budget than TCP. TCP is more reliable outside any budget. Pick the one that matches your budget.\nTCP vs UDP for video streaming: FAQ\nDoes video streaming use TCP or UDP?\nBoth. On-demand and large-audience live streaming (HLS and MPEG-DASH, the way most VOD services deliver) runs over TCP, or over QUIC on UDP where HTTP/3 is available, because a few seconds of buffer hide retransmissions. Real-time video (video calls, WebRTC, SRT contribution, surveillance live view) runs over UDP because it cannot wait for a lost packet."
   },
   {
-   "id": "P6",
+   "id": "P5",
    "url": "https://www.forasoft.com/learn/video-streaming/articles-streaming/tcp-vs-udp-for-streaming",
    "title": "TCP or UDP for Video Streaming? Which Protocol and Why",
    "start": 8490,
@@ -323,22 +304,31 @@
    "text": "This is why every real-time streaming protocol sits on UDP. The protocol's job is to make UDP less bad — to add the right kind of loss recovery, the kind that does not block the head of the line.\nTCP versus UDP — the comparison table you can hand to your team\nSix dimensions, two columns. Memorise the table; almost every streaming protocol-choice debate fits inside it."
   },
   {
-   "id": "P7",
-   "url": "https://cciedump.spoto.net/blog/what-is-tcp-and-udp_25435.html",
-   "title": "What Is TCP and UDP? - SPOTO Official Blog",
-   "start": 7092,
+   "id": "P6",
+   "url": "https://antmedia.io/tcp-vs-udp-video-streaming/",
+   "title": "TCP vs UDP: What's the Difference for Video Streaming?",
+   "start": 8758,
    "context": "",
-   "words": 128,
-   "text": "In live interactive applications, waiting 150 milliseconds to retransmit an old packet freezes the user experience for data whose moment has already passed:\n- Fast-Paced Multiplayer Gaming: First-person shooters and racing simulators broadcast player coordinates and input ticks 30 to 128 times per second. If tick #42 drops on the wire, retransmitting it is pointless because tick #43 is already arriving with fresher coordinates. Games use UDP for real-time world state and reserve TCP (or selective application-level ACKs over UDP) for chat messages and inventory purchases.\n- VoIP and Video Conferencing (WebRTC, RTP/SRTP): During a live voice or video call, a dropped UDP audio frame produces a barely perceptible 10–20 ms micro-glitch concealed by codec interpolation, whereas TCP’s retransmission and congestion backoff would cause jarring multi-second audio freezes."
+   "words": 122,
+   "text": "The choice between TCP and UDP depends on your specific streaming requirements. TCP’s reliability makes it ideal for video-on-demand services where buffering is acceptable. UDP’s speed advantage shines in live streaming and real-time communication where instant delivery matters more than perfect accuracy.\nWhat Modern Protocols Build on TCP and UDP?\nSeveral specialized streaming protocols build upon TCP and UDP foundations to optimize video delivery for specific use cases. The eight protocols that dominate professional streaming in 2026 — WebRTC, HLS, LL-HLS, RTMP, MPEG-DASH, CMAF, RTSP, and SRT — each inherit specific characteristics from their TCP or UDP transport base, which is why understanding the transport layer determines how you architect the full video streaming protocol stack for your platform.\nWhat is WebRTC?"
+  },
+  {
+   "id": "P7",
+   "url": "https://antmedia.io/tcp-vs-udp-video-streaming/",
+   "title": "TCP vs UDP: What's the Difference for Video Streaming?",
+   "start": 9589,
+   "context": "",
+   "words": 149,
+   "text": "Web Real-Time Communication (WebRTC) uses UDP as its transport layer, enabling browser-based video calls and live streaming with less than 500-1000 milliseconds of latency. WebRTC includes mechanisms to handle packet loss through Forward Error Correction (FEC) and selective retransmissions, addressing UDP’s reliability concerns.\nAnt Media Server leverages WebRTC to deliver ultra-low latency streaming for applications requiring real-time interaction. Video conferencing, live auctions, and interactive broadcasts benefit from WebRTC’s speed while maintaining acceptable quality through adaptive bitrate streaming.\nWhat is SRT?\nSecure Reliable Transport (SRT) operates over UDP but adds reliability features typically associated with TCP. SRT implements automatic repeat request (ARQ) mechanisms to retransmit lost packets without the delays caused by TCP’s congestion control.\nThe protocol excels at streaming over unpredictable networks like cellular connections or congested internet links. By adjusting retransmission buffers based on network conditions, SRT maintains stream quality even when packet loss rates climb above 10%."
   },
   {
    "id": "P8",
-   "url": "https://cciedump.spoto.net/blog/what-is-tcp-and-udp_25435.html",
-   "title": "What Is TCP and UDP? - SPOTO Official Blog",
-   "start": 7967,
-   "context": "2. Choose UDP When Real-Time Timeliness Beats Perfect Delivery",
-   "words": 131,
-   "text": "- Live vs. On-Demand Video Streaming: Ultra-low-latency live broadcasts (sports feeds, cloud gaming, drone telemetry via RTP, WebRTC, or SRT) run over UDP to stay within sub-second glass-to-glass targets. By contrast, on-demand video platforms like Netflix or YouTube VOD primarily use HTTP over TCP (or QUIC) because the player maintains a multi-second playback buffer, giving TCP plenty of time to retransmit lost segments invisibly.\n3. Choose UDP for Single-Packet Queries and Broadcast Discovery\nWhen an entire request and response fit inside single packets, TCP’s 3-way handshake and 4-way teardown add more control packets than actual payload:\n- DNS Lookups: Standard domain name queries use UDP to resolve addresses in a single round trip, falling back to TCP only for zone transfers (AXFR) or large DNSSEC responses that exceed negotiated datagram limits."
+   "url": "https://blog.webex.com/engineering/rtp-transmission-coping-with-real-networks/",
+   "title": "RTP Transmission: coping with real networks",
+   "start": 0,
+   "context": "",
+   "words": 59,
+   "text": "In the previous blog we introduced the RTP format. In this blog, we will cover how RTP packets are sent across networks in the real world, and some of the challenges that can follow.\nRTP Transmission\nWhile most internet traffic is TCP-based, real-time media is generally sent over UDP instead. There are some key differences between TCP and UDP:"
   }
  ],
  "finding": {
@@ -347,7 +337,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nCompare TCP and UDP for real-time video calls.\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from RTP Transmission: coping with real networks)\nUDP over TCP\nWhen comparing TCP to UDP in the chart above, we see that UDP is a much simpler protocol, with none of the feedback and acknowledgement that makes TCP reliable and ordered. This means that media sent over UDP will generally have a significantly lower latency than TCP, so in cases where latency in important UDP is used in preference to TCP, even though doing so introduces significant complexity, coping with the lossy, out-of-order nature of UDP (see the Resilience section when it becomes available). TCP may still be used as a fallback if UDP is unavailable and may be used preferentially in cases where latency requirements are less stringent, such as unidirectional streaming over platforms such as Facebook Live.\n\n[P2] (from TCP vs UDP for Video Streaming - GeeksforGeeks)\nReal Time Protocol :\n- UDP in itself does not provide many features that TCP does. But layering it with another protocol, we can achieve some features same as TCP.\n- In voice or video conferencing, some of the TCP features are added by inserting a protocol called Real Time Protocol (RTP). If we put the RTP header in with UDP, RTP will add sequence numbers, some time stamps and an identifier of the audio or video source and it will also allow for the protocol called RTCP to report loss.\n- While using RTP with UDP, voice packets are sent with uniform spacing based on the codec output.\nFor example, in voice they are sent every 20ms (1/50 sec). And in video, they are sent when an IP packet is filled.\n\n[P3] (from How TCP and UDP work in WebRTC for video calls | Sathish R posted on the topic | LinkedIn)\nEver wondered how your video call connects so fast while your file download takes ages? It’s all about TCP vs UDP — and WebRTC makes it even cooler. TCP → Handshake → Mutual connection and acknowledgment of all data. UDP → “Yo bro, I’m sending you something — that’s close enough.” TCP focuses on reliability — every packet must be acknowledged. UDP focuses on speed — even if a few packets drop, it keeps going. Perfect for real-time communication like video or voice calls. WebRTC (Web Real-Time Communication) enables browsers to share audio, video, and data directly using a peer-to-peer (P2P) model. Instead of routing everything through a central server, your browser talks directly to another browser. Next time your video call connects instantly, thank UDP for being chill — and WebRTC for making it smart.\n\n[P4] (from How TCP and UDP work in WebRTC for video calls | Sathish R posted on the topic | LinkedIn)\nHow TCP and UDP work in WebRTC for video calls\nMore Relevant Posts\n- Both developing the application and system design are important, but system design matters more. Have you ever wondered about the infrastructure behind media-sharing platforms like Zoom, Google Meet, and WhatsApp video calls? How do millions of users connect simultaneously to attend webinars, communicate with each other, and support various real-time scenarios? Networking plays a vital role in making this possible. There are a few topologies that help in these scenarios. Mesh — 1 to 2 peers = small friends project. SFU — 3 to 10 peers = Group Meeting and Calls MCU — 50+ peers / broadcasting = Webinar, Launch Event Check out the blog for simpler explanations!\n\n[P5] (from TCP or UDP for Video Streaming? Which Protocol and Why)\nThe right question is not \"TCP or UDP, which is more reliable?\" but \"what does my application define as 'arrived in time'?\" For a 24-second OTT buffer, TCP's eventual delivery is in time. For a 100-ms conferencing budget, anything that does not arrive within 100 ms is gone — and TCP's retransmission cannot meet that budget, so its \"reliability\" is moot.\nTreat reliability as a budget, not a property. UDP plus your own loss-recovery is more reliable inside a tight latency budget than TCP. TCP is more reliable outside any budget. Pick the one that matches your budget.\nTCP vs UDP for video streaming: FAQ\nDoes video streaming use TCP or UDP?\nBoth. On-demand and large-audience live streaming (HLS and MPEG-DASH, the way most VOD services deliver) runs over TCP, or over QUIC on UDP where HTTP/3 is available, because a few seconds of buffer hide retransmissions. Real-time video (video calls, WebRTC, SRT contribution, surveillance live view) runs over UDP because it cannot wait for a lost packet.\n\n[P6] (from TCP or UDP for Video Streaming? Which Protocol and Why)\nThis is why every real-time streaming protocol sits on UDP. The protocol's job is to make UDP less bad — to add the right kind of loss recovery, the kind that does not block the head of the line.\nTCP versus UDP — the comparison table you can hand to your team\nSix dimensions, two columns. Memorise the table; almost every streaming protocol-choice debate fits inside it.\n\n[P7] (from What Is TCP and UDP? - SPOTO Official Blog)\nIn live interactive applications, waiting 150 milliseconds to retransmit an old packet freezes the user experience for data whose moment has already passed:\n- Fast-Paced Multiplayer Gaming: First-person shooters and racing simulators broadcast player coordinates and input ticks 30 to 128 times per second. If tick #42 drops on the wire, retransmitting it is pointless because tick #43 is already arriving with fresher coordinates. Games use UDP for real-time world state and reserve TCP (or selective application-level ACKs over UDP) for chat messages and inventory purchases.\n- VoIP and Video Conferencing (WebRTC, RTP/SRTP): During a live voice or video call, a dropped UDP audio frame produces a barely perceptible 10–20 ms micro-glitch concealed by codec interpolation, whereas TCP’s retransmission and congestion backoff would cause jarring multi-second audio freezes.\n\n[P8] (from What Is TCP and UDP? - SPOTO Official Blog; 2. Choose UDP When Real-Time Timeliness Beats Perfect Delivery)\n- Live vs. On-Demand Video Streaming: Ultra-low-latency live broadcasts (sports feeds, cloud gaming, drone telemetry via RTP, WebRTC, or SRT) run over UDP to stay within sub-second glass-to-glass targets. By contrast, on-demand video platforms like Netflix or YouTube VOD primarily use HTTP over TCP (or QUIC) because the player maintains a multi-second playback buffer, giving TCP plenty of time to retransmit lost segments invisibly.\n3. Choose UDP for Single-Packet Queries and Broadcast Discovery\nWhen an entire request and response fit inside single packets, TCP’s 3-way handshake and 4-way teardown add more control packets than actual payload:\n- DNS Lookups: Standard domain name queries use UDP to resolve addresses in a single round trip, falling back to TCP only for zone transfers (AXFR) or large DNSSEC responses that exceed negotiated datagram limits.\n"
+  "user": "QUESTION:\nCompare TCP and UDP for real-time video calls.\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from RTP Transmission: coping with real networks)\nUDP over TCP\nWhen comparing TCP to UDP in the chart above, we see that UDP is a much simpler protocol, with none of the feedback and acknowledgement that makes TCP reliable and ordered. This means that media sent over UDP will generally have a significantly lower latency than TCP, so in cases where latency in important UDP is used in preference to TCP, even though doing so introduces significant complexity, coping with the lossy, out-of-order nature of UDP (see the Resilience section when it becomes available). TCP may still be used as a fallback if UDP is unavailable and may be used preferentially in cases where latency requirements are less stringent, such as unidirectional streaming over platforms such as Facebook Live.\n\n[P2] (from How TCP and UDP work in WebRTC for video calls | Sathish R posted on the topic | LinkedIn)\nEver wondered how your video call connects so fast while your file download takes ages? It’s all about TCP vs UDP — and WebRTC makes it even cooler. TCP → Handshake → Mutual connection and acknowledgment of all data. UDP → “Yo bro, I’m sending you something — that’s close enough.” TCP focuses on reliability — every packet must be acknowledged. UDP focuses on speed — even if a few packets drop, it keeps going. Perfect for real-time communication like video or voice calls. WebRTC (Web Real-Time Communication) enables browsers to share audio, video, and data directly using a peer-to-peer (P2P) model. Instead of routing everything through a central server, your browser talks directly to another browser. Next time your video call connects instantly, thank UDP for being chill — and WebRTC for making it smart.\n\n[P3] (from How TCP and UDP work in WebRTC for video calls | Sathish R posted on the topic | LinkedIn)\nHow TCP and UDP work in WebRTC for video calls\nMore Relevant Posts\n- Both developing the application and system design are important, but system design matters more. Have you ever wondered about the infrastructure behind media-sharing platforms like Zoom, Google Meet, and WhatsApp video calls? How do millions of users connect simultaneously to attend webinars, communicate with each other, and support various real-time scenarios? Networking plays a vital role in making this possible. There are a few topologies that help in these scenarios. Mesh — 1 to 2 peers = small friends project. SFU — 3 to 10 peers = Group Meeting and Calls MCU — 50+ peers / broadcasting = Webinar, Launch Event Check out the blog for simpler explanations!\n\n[P4] (from TCP or UDP for Video Streaming? Which Protocol and Why)\nThe right question is not \"TCP or UDP, which is more reliable?\" but \"what does my application define as 'arrived in time'?\" For a 24-second OTT buffer, TCP's eventual delivery is in time. For a 100-ms conferencing budget, anything that does not arrive within 100 ms is gone — and TCP's retransmission cannot meet that budget, so its \"reliability\" is moot.\nTreat reliability as a budget, not a property. UDP plus your own loss-recovery is more reliable inside a tight latency budget than TCP. TCP is more reliable outside any budget. Pick the one that matches your budget.\nTCP vs UDP for video streaming: FAQ\nDoes video streaming use TCP or UDP?\nBoth. On-demand and large-audience live streaming (HLS and MPEG-DASH, the way most VOD services deliver) runs over TCP, or over QUIC on UDP where HTTP/3 is available, because a few seconds of buffer hide retransmissions. Real-time video (video calls, WebRTC, SRT contribution, surveillance live view) runs over UDP because it cannot wait for a lost packet.\n\n[P5] (from TCP or UDP for Video Streaming? Which Protocol and Why)\nThis is why every real-time streaming protocol sits on UDP. The protocol's job is to make UDP less bad — to add the right kind of loss recovery, the kind that does not block the head of the line.\nTCP versus UDP — the comparison table you can hand to your team\nSix dimensions, two columns. Memorise the table; almost every streaming protocol-choice debate fits inside it.\n\n[P6] (from TCP vs UDP: What's the Difference for Video Streaming?)\nThe choice between TCP and UDP depends on your specific streaming requirements. TCP’s reliability makes it ideal for video-on-demand services where buffering is acceptable. UDP’s speed advantage shines in live streaming and real-time communication where instant delivery matters more than perfect accuracy.\nWhat Modern Protocols Build on TCP and UDP?\nSeveral specialized streaming protocols build upon TCP and UDP foundations to optimize video delivery for specific use cases. The eight protocols that dominate professional streaming in 2026 — WebRTC, HLS, LL-HLS, RTMP, MPEG-DASH, CMAF, RTSP, and SRT — each inherit specific characteristics from their TCP or UDP transport base, which is why understanding the transport layer determines how you architect the full video streaming protocol stack for your platform.\nWhat is WebRTC?\n\n[P7] (from TCP vs UDP: What's the Difference for Video Streaming?)\nWeb Real-Time Communication (WebRTC) uses UDP as its transport layer, enabling browser-based video calls and live streaming with less than 500-1000 milliseconds of latency. WebRTC includes mechanisms to handle packet loss through Forward Error Correction (FEC) and selective retransmissions, addressing UDP’s reliability concerns.\nAnt Media Server leverages WebRTC to deliver ultra-low latency streaming for applications requiring real-time interaction. Video conferencing, live auctions, and interactive broadcasts benefit from WebRTC’s speed while maintaining acceptable quality through adaptive bitrate streaming.\nWhat is SRT?\nSecure Reliable Transport (SRT) operates over UDP but adds reliability features typically associated with TCP. SRT implements automatic repeat request (ARQ) mechanisms to retransmit lost packets without the delays caused by TCP’s congestion control.\nThe protocol excels at streaming over unpredictable networks like cellular connections or congested internet links. By adjusting retransmission buffers based on network conditions, SRT maintains stream quality even when packet loss rates climb above 10%.\n\n[P8] (from RTP Transmission: coping with real networks)\nIn the previous blog we introduced the RTP format. In this blog, we will cover how RTP packets are sent across networks in the real world, and some of the challenges that can follow.\nRTP Transmission\nWhile most internet traffic is TCP-based, real-time media is generally sent over UDP instead. There are some key differences between TCP and UDP:\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -737,11 +727,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2036,
+ "input_tokens": 1926,
  "input_tokens_system": 552,
- "input_tokens_user": 1484,
+ "input_tokens_user": 1374,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 20.4
+ "seconds": 17.8
 }

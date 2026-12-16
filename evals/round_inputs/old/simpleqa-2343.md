@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 6.6.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| tavily | first person born Antarctica | results | 6 | 0.625 |  |
-| tavily | On what day and month was the first person born in Antarctica? | results | 6 | 0.625 |  |
-| wikipedia | On what day and month was the first person born in Antarctica? | results | 6 | 0.875 |  |
-| wikipedia | first person born Antarctica | results | 6 | 0.875 |  |
-| exa | first person born Antarctica | results | 6 | 1.344 |  |
-| exa | On what day and month was the first person born in Antarctica? | results | 6 | 1.422 |  |
-| jina | On what day and month was the first person born in Antarctica? | results | 6 | 2.047 |  |
-| jina | first person born Antarctica | results | 6 | 2.297 |  |
+| exa | On what day and month was the first person born in Antarctica? | results | 6 | 1.031 |  |
+| wikipedia | first person born Antarctica | results | 6 | 1.047 |  |
+| exa | first person born Antarctica | results | 6 | 1.281 |  |
+| wikipedia | On what day and month was the first person born in Antarctica? | results | 6 | 1.5 |  |
+| tavily | first person born Antarctica | results | 6 | 1.609 |  |
+| jina | first person born Antarctica | results | 6 | 1.844 |  |
+| tavily | On what day and month was the first person born in Antarctica? | results | 6 | 2.14 |  |
+| jina | On what day and month was the first person born in Antarctica? | results | 6 | 2.453 |  |
 
 Retries after rate limits: 0.
 
@@ -32,11 +32,12 @@ Retries after rate limits: 0.
 |---|---|---|---|---|---|
 | 1 | read | brainly.com | [FREE] Who was the first person born in Antarctica? - brainly.com |  (via search provider's copy) | https://brainly.com/question/40483426 |
 | 2 | read | ncesc.com | https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica/ |  (via search provider's copy) | https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica |
-| 3 | read | en.wikipedia.org | Emilio Palma |  | https://en.wikipedia.org/wiki/Emilio_Palma |
-| 4 | read | sbrhsbreeze.org | The First Antarctican - The Breeze |  | https://www.sbrhsbreeze.org/news/2017/12/24/the-first-antarctican/ |
+| 3 | read | sbrhsbreeze.org | The First Antarctican - The Breeze |  | https://www.sbrhsbreeze.org/news/2017/12/24/the-first-antarctican/ |
+| 4 | read | en.wikipedia.org | Emilio Palma |  | https://en.wikipedia.org/wiki/Emilio_Palma |
 | 5 | read | explorersweb.com | Born in Antarctica: The White Continent Has 11 'Citizens' |  | https://explorersweb.com/born-in-antarctica-the-white-continent-has-11-citizens/ |
 | 6 | read | en.wikipedia.org | Demographics of Antarctica |  | https://en.wikipedia.org/wiki/Demographics_of_Antarctica |
 | 7 | read | guinnessworldrecords.com | Most southerly birth \| Guinness World Records |  | https://www.guinnessworldrecords.com/world-records/73079-most-southerly-birth |
+| 8 | not needed | chicos.legistdf.gob.ar | EL PRIMER BEBÉ QUE NACIÓ EN LA ANTÁRTIDA - La Legislatura de los Chicos |  | https://chicos.legistdf.gob.ar/el-primer-bebe-que-nacio-en-la-antartida-7-de-enero/ |
 
 ## Search results not picked
 
@@ -46,32 +47,7 @@ Retries after rate limits: 0.
 
 Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a model
 
-### P1: [FREE] Who was the first person born in Antarctica? - brainly.com (151 words)
-
-https://brainly.com/question/40483426  
-
-````text
-### **Explanation**
-
-The first person born in Antarctica was Emilio Marcos de Palma. He was born on January 7, 1978, at the Argentine research station called Esperanza Base. His birth is significant because it made him the first recorded human to enter the world on this remote continent. Emilio's parents were part of the Argentine research team working at the base during this time.
-
-The decision to have a child in Antarctica was part of Argentina's strategy to reinforce its claims to territorial rights over Antarctic regions. Following Emilio’s birth, another notable event occurred in 1984, when a girl named Jubany was born at the same base, marking her as the first female born in Antarctica.
-
-This historic moment emphasizes the challenges and unique circumstances of living and working in such an isolated environment as Antarctica, where scientific research is crucial, and human life is primarily associated with temporary research stations.
-````
-
-### P2: Demographics of Antarctica - Wikipedia (125 words)
-
-https://en.wikipedia.org/wiki/Demographics_of_Antarctica  
-
-````text
-Births
-[edit]
-At least 11 children have been born in Antarctica.[4] The first was Emilio Marcos Palma, born on 7 January 1978 to Argentine parents at Esperanza, Hope Bay, near the tip of the Antarctic peninsula.[5] The first girl born on the Antarctic continent was Marisa De Las Nieves Delgado, born on 27 May 1978. The birth occurred at Fortín Sargento Cabral, Base Esperanza (Argentine Army).[6][7]
-James Kerguelen Robinson of Australia, born in the Kerguelen Islands on 11 March 1859, was the first person born in the Antarctic (the world region south of the Antarctic Convergence).[8] The first human born and raised south of the Antarctic Convergence was the Norwegian Solveig Gunbjørg Jacobsen, born in the island territory of South Georgia on 8 October 1913.[9]
-````
-
-### P3: https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica/ (113 words)
+### P1: https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica/ (113 words)
 
 https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica  
 
@@ -87,7 +63,7 @@ Understanding the Circumstances of the First Birth
 A Calculated Move
 ````
 
-### P4: [FREE] Who was the first person born in Antarctica? - brainly.com (141 words)
+### P2: [FREE] Who was the first person born in Antarctica? - brainly.com (141 words)
 
 https://brainly.com/question/40483426  
 
@@ -101,31 +77,32 @@ Learn more about **Antarctic Birth** here:
 Emilio Marcos de Palma was the first person born in Antarctica, arriving at the Argentine Esperanza Base on January 7, 1978. His birth was part of Argentina's efforts to assert territorial claims in the region. Later, in 1984, Jubany became the first female born in Antarctica.
 ````
 
-### P5: [FREE] Who was the first person born in Antarctica? - brainly.com (102 words)
+### P3: Demographics of Antarctica - Wikipedia (125 words)
+
+https://en.wikipedia.org/wiki/Demographics_of_Antarctica  
+
+````text
+Births
+[edit]
+At least 11 children have been born in Antarctica.[4] The first was Emilio Marcos Palma, born on 7 January 1978 to Argentine parents at Esperanza, Hope Bay, near the tip of the Antarctic peninsula.[5] The first girl born on the Antarctic continent was Marisa De Las Nieves Delgado, born on 27 May 1978. The birth occurred at Fortín Sargento Cabral, Base Esperanza (Argentine Army).[6][7]
+James Kerguelen Robinson of Australia, born in the Kerguelen Islands on 11 March 1859, was the first person born in the Antarctic (the world region south of the Antarctic Convergence).[8] The first human born and raised south of the Antarctic Convergence was the Norwegian Solveig Gunbjørg Jacobsen, born in the island territory of South Georgia on 8 October 1913.[9]
+````
+
+### P4: [FREE] Who was the first person born in Antarctica? - brainly.com (151 words)
 
 https://brainly.com/question/40483426  
 
 ````text
-Students spend **30% less time**
-
-Drop a question or upload your notes
-
-Learn faster with guided worksheets
-
-Practice tests and crush grades
-
-# Who was the first person born in Antarctica?
-
-## Community Answer
-
-The first person born in **Antarctica** was Emilio Marcos de Palma at the Argentine **Esperanza** Base in 1978.
-
 ### **Explanation**
 
-The first person born in Antarctica was **Emilio Marcos de Palma**. He was born on January 7, 1978, at the Argentine Esperanza Base, making him the first recorded human to be born on the continent. Emilio's parents were part of the Argentine research team **stationed** at the base.
+The first person born in Antarctica was Emilio Marcos de Palma. He was born on January 7, 1978, at the Argentine research station called Esperanza Base. His birth is significant because it made him the first recorded human to enter the world on this remote continent. Emilio's parents were part of the Argentine research team working at the base during this time.
+
+The decision to have a child in Antarctica was part of Argentina's strategy to reinforce its claims to territorial rights over Antarctic regions. Following Emilio’s birth, another notable event occurred in 1984, when a girl named Jubany was born at the same base, marking her as the first female born in Antarctica.
+
+This historic moment emphasizes the challenges and unique circumstances of living and working in such an isolated environment as Antarctica, where scientific research is crucial, and human life is primarily associated with temporary research stations.
 ````
 
-### P6: Emilio Palma - Wikipedia (412 words)
+### P5: Emilio Palma - Wikipedia (412 words)
 
 https://en.wikipedia.org/wiki/Emilio_Palma  
 
@@ -160,7 +137,7 @@ References
 - ↑ McWhirter, Norris (1986). 1986 Guinness book of world records. Internet Archive. Toronto; New York : Bantam Books. p. 25. ISBN 978-0-553-25454-9.
 ````
 
-### P7: The First Antarctican (317 words)
+### P6: The First Antarctican (317 words)
 
 https://www.sbrhsbreeze.org/news/2017/12/24/the-first-antarctican/  
 
@@ -173,6 +150,30 @@ Antarctica was a continent that many different countries were competing for. Thi
 
 This is where Emilio Palma’s parents come into the story. His father was Captain Jorge Emilio Palma, leader of the Argentine army at Esperanza Base in Antarctica. His wife, Sílvia Morella de Palma was pregnant. The idea was if Argentina could birth the first baby in Antarctica, it would have a legitimate claim to the peninsula. She was sent to Esperanza Base in late 1977 and gave birth to Emilio Palma in early 1978. After his birth, the Argentine government banned the making of maps of Argentina that did not include Antarctica.
 Chile was not about to admit defeat. After the birth of Emilio Palma, Chile sent a recently married couple to their own base to make the first baby conceived and born in Antarctica. In total, eleven children have been born in Antarctica, eight from Argentinian Esperanza Base and the other three from Chile’s Base Presidente Eduardo Frei Montalva. Ultimately, this “baby boom” ended due to the risk being too high for something with little reward.
+````
+
+### P7: [FREE] Who was the first person born in Antarctica? - brainly.com (102 words)
+
+https://brainly.com/question/40483426  
+
+````text
+Students spend **30% less time**
+
+Drop a question or upload your notes
+
+Learn faster with guided worksheets
+
+Practice tests and crush grades
+
+# Who was the first person born in Antarctica?
+
+## Community Answer
+
+The first person born in **Antarctica** was Emilio Marcos de Palma at the Argentine **Esperanza** Base in 1978.
+
+### **Explanation**
+
+The first person born in Antarctica was **Emilio Marcos de Palma**. He was born on January 7, 1978, at the Argentine Esperanza Base, making him the first recorded human to be born on the continent. Emilio's parents were part of the Argentine research team **stationed** at the base.
 ````
 
 ### P8: Most southerly birth (69 words)
@@ -224,22 +225,7 @@ FACTS ALREADY VERIFIED:
 (none yet)
 
 PASSAGES:
-[P1] (from [FREE] Who was the first person born in Antarctica? - brainly.com)
-### **Explanation**
-
-The first person born in Antarctica was Emilio Marcos de Palma. He was born on January 7, 1978, at the Argentine research station called Esperanza Base. His birth is significant because it made him the first recorded human to enter the world on this remote continent. Emilio's parents were part of the Argentine research team working at the base during this time.
-
-The decision to have a child in Antarctica was part of Argentina's strategy to reinforce its claims to territorial rights over Antarctic regions. Following Emilio’s birth, another notable event occurred in 1984, when a girl named Jubany was born at the same base, marking her as the first female born in Antarctica.
-
-This historic moment emphasizes the challenges and unique circumstances of living and working in such an isolated environment as Antarctica, where scientific research is crucial, and human life is primarily associated with temporary research stations.
-
-[P2] (from Demographics of Antarctica - Wikipedia)
-Births
-[edit]
-At least 11 children have been born in Antarctica.[4] The first was Emilio Marcos Palma, born on 7 January 1978 to Argentine parents at Esperanza, Hope Bay, near the tip of the Antarctic peninsula.[5] The first girl born on the Antarctic continent was Marisa De Las Nieves Delgado, born on 27 May 1978. The birth occurred at Fortín Sargento Cabral, Base Esperanza (Argentine Army).[6][7]
-James Kerguelen Robinson of Australia, born in the Kerguelen Islands on 11 March 1859, was the first person born in the Antarctic (the world region south of the Antarctic Convergence).[8] The first human born and raised south of the Antarctic Convergence was the Norwegian Solveig Gunbjørg Jacobsen, born in the island territory of South Georgia on 8 October 1913.[9]
-
-[P3] (from https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica/)
+[P1] (from https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica/)
 What year was the first person born in Antarctica?
 
 The First Birth on the Frozen Continent: Understanding Antarctica’s Unique History
@@ -250,7 +236,7 @@ Understanding the Circumstances of the First Birth
 
 A Calculated Move
 
-[P4] (from [FREE] Who was the first person born in Antarctica? - brainly.com)
+[P2] (from [FREE] Who was the first person born in Antarctica? - brainly.com)
 The first known person born in Antarctica was a boy named Emilio Marcos de Palma, born on November 7, 1978. He was not born in the heart of Antarctica, but rather at the Argentine Esperanza Base, situated on the very northern tip of the Antarctic Peninsula. His birth **was part of a** plan by Argentina to strengthen their sovereignty claims over the South Atlantic and Antarctic territories. Later, in 1984, a girl named Jubany, also born at the same Argentine base, became the first female born in Antarctica.
 
 Learn more about **Antarctic Birth** here:
@@ -259,26 +245,22 @@ Learn more about **Antarctic Birth** here:
 
 Emilio Marcos de Palma was the first person born in Antarctica, arriving at the Argentine Esperanza Base on January 7, 1978. His birth was part of Argentina's efforts to assert territorial claims in the region. Later, in 1984, Jubany became the first female born in Antarctica.
 
-[P5] (from [FREE] Who was the first person born in Antarctica? - brainly.com)
-Students spend **30% less time**
+[P3] (from Demographics of Antarctica - Wikipedia)
+Births
+[edit]
+At least 11 children have been born in Antarctica.[4] The first was Emilio Marcos Palma, born on 7 January 1978 to Argentine parents at Esperanza, Hope Bay, near the tip of the Antarctic peninsula.[5] The first girl born on the Antarctic continent was Marisa De Las Nieves Delgado, born on 27 May 1978. The birth occurred at Fortín Sargento Cabral, Base Esperanza (Argentine Army).[6][7]
+James Kerguelen Robinson of Australia, born in the Kerguelen Islands on 11 March 1859, was the first person born in the Antarctic (the world region south of the Antarctic Convergence).[8] The first human born and raised south of the Antarctic Convergence was the Norwegian Solveig Gunbjørg Jacobsen, born in the island territory of South Georgia on 8 October 1913.[9]
 
-Drop a question or upload your notes
-
-Learn faster with guided worksheets
-
-Practice tests and crush grades
-
-# Who was the first person born in Antarctica?
-
-## Community Answer
-
-The first person born in **Antarctica** was Emilio Marcos de Palma at the Argentine **Esperanza** Base in 1978.
-
+[P4] (from [FREE] Who was the first person born in Antarctica? - brainly.com)
 ### **Explanation**
 
-The first person born in Antarctica was **Emilio Marcos de Palma**. He was born on January 7, 1978, at the Argentine Esperanza Base, making him the first recorded human to be born on the continent. Emilio's parents were part of the Argentine research team **stationed** at the base.
+The first person born in Antarctica was Emilio Marcos de Palma. He was born on January 7, 1978, at the Argentine research station called Esperanza Base. His birth is significant because it made him the first recorded human to enter the world on this remote continent. Emilio's parents were part of the Argentine research team working at the base during this time.
 
-[P6] (from Emilio Palma - Wikipedia)
+The decision to have a child in Antarctica was part of Argentina's strategy to reinforce its claims to territorial rights over Antarctic regions. Following Emilio’s birth, another notable event occurred in 1984, when a girl named Jubany was born at the same base, marking her as the first female born in Antarctica.
+
+This historic moment emphasizes the challenges and unique circumstances of living and working in such an isolated environment as Antarctica, where scientific research is crucial, and human life is primarily associated with temporary research stations.
+
+[P5] (from Emilio Palma - Wikipedia)
 Emilio Palma
 | Emilio Palma |  | 
 |---|---|
@@ -308,7 +290,7 @@ References
 - ↑ Routen, Ash (1 October 2025). "Born in Antarctica: The White Continent Has 11 'Citizens'". yahoo! news.
 - ↑ McWhirter, Norris (1986). 1986 Guinness book of world records. Internet Archive. Toronto; New York : Bantam Books. p. 25. ISBN 978-0-553-25454-9.
 
-[P7] (from The First Antarctican)
+[P6] (from The First Antarctican)
 The First Antarctican
 
 December 24, 2017
@@ -317,6 +299,25 @@ Antarctica was a continent that many different countries were competing for. Thi
 
 This is where Emilio Palma’s parents come into the story. His father was Captain Jorge Emilio Palma, leader of the Argentine army at Esperanza Base in Antarctica. His wife, Sílvia Morella de Palma was pregnant. The idea was if Argentina could birth the first baby in Antarctica, it would have a legitimate claim to the peninsula. She was sent to Esperanza Base in late 1977 and gave birth to Emilio Palma in early 1978. After his birth, the Argentine government banned the making of maps of Argentina that did not include Antarctica.
 Chile was not about to admit defeat. After the birth of Emilio Palma, Chile sent a recently married couple to their own base to make the first baby conceived and born in Antarctica. In total, eleven children have been born in Antarctica, eight from Argentinian Esperanza Base and the other three from Chile’s Base Presidente Eduardo Frei Montalva. Ultimately, this “baby boom” ended due to the risk being too high for something with little reward.
+
+[P7] (from [FREE] Who was the first person born in Antarctica? - brainly.com)
+Students spend **30% less time**
+
+Drop a question or upload your notes
+
+Learn faster with guided worksheets
+
+Practice tests and crush grades
+
+# Who was the first person born in Antarctica?
+
+## Community Answer
+
+The first person born in **Antarctica** was Emilio Marcos de Palma at the Argentine **Esperanza** Base in 1978.
+
+### **Explanation**
+
+The first person born in Antarctica was **Emilio Marcos de Palma**. He was born on January 7, 1978, at the Argentine Esperanza Base, making him the first recorded human to be born on the continent. Emilio's parents were part of the Argentine research team **stationed** at the base.
 
 [P8] (from Most southerly birth)
 Most southerly birth

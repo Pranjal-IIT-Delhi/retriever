@@ -13,27 +13,11 @@
  ],
  "search_calls": [
   {
-   "provider": "wikipedia",
-   "query": "official language Brazil",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.016,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "official language Brazil",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.078,
-   "error": ""
-  },
-  {
    "provider": "exa",
    "query": "What is the official language of Brazil?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.5,
+   "seconds": 0.906,
    "error": ""
   },
   {
@@ -41,31 +25,7 @@
    "query": "What is the official language of Brazil?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.594,
-   "error": ""
-  },
-  {
-   "provider": "jina",
-   "query": "official language Brazil",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.719,
-   "error": ""
-  },
-  {
-   "provider": "jina",
-   "query": "What is the official language of Brazil?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.875,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "What is the official language of Brazil?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 2.25,
+   "seconds": 0.937,
    "error": ""
   },
   {
@@ -73,15 +33,55 @@
    "query": "official language Brazil",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.907,
+   "seconds": 1.218,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What is the official language of Brazil?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.312,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "official language Brazil",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.531,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "official language Brazil",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.562,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is the official language of Brazil?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.968,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "official language Brazil",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.015,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "wikipedia": 2,
   "exa": 2,
-  "jina": 2,
-  "tavily": 2
+  "wikipedia": 2,
+  "tavily": 2,
+  "jina": 2
  },
  "search_retries": 0,
  "wikimedia_429": 0,
@@ -115,7 +115,7 @@
    {
     "rank": 5,
     "url": "https://www.daytranslations.com/blog/languages-of-brazil",
-    "title": "Languages of Brazil | Day Translations Blog | Day Translations Blog",
+    "title": "Languages of Brazil | Day Translations Blog",
     "provider": "tavily"
    },
    {
@@ -128,27 +128,27 @@
   "official language Brazil": [
    {
     "rank": 1,
-    "url": "https://en.wikipedia.org/wiki/Brazil",
-    "title": "Brazil",
-    "provider": "tavily"
-   },
-   {
-    "rank": 2,
     "url": "https://en.wikipedia.org/wiki/Languages_of_Brazil",
     "title": "Languages of Brazil",
     "provider": "jina"
    },
    {
-    "rank": 3,
-    "url": "https://thebrazilianways.com/official-language-of-brazil",
-    "title": "Official Language of Brazil: Portuguese & More",
-    "provider": "tavily"
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Brazil",
+    "title": "Brazil",
+    "provider": "wikipedia"
    },
    {
-    "rank": 4,
+    "rank": 3,
     "url": "https://www.gov.br/studyinbrazil/en/study-research-in-brasil/about-brazil",
     "title": "About Brazil",
     "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://thebrazilianways.com/official-language-of-brazil",
+    "title": "Official Language of Brazil: Portuguese & More",
+    "provider": "tavily"
    },
    {
     "rank": 5,
@@ -159,7 +159,7 @@
    {
     "rank": 6,
     "url": "https://www.daytranslations.com/blog/languages-of-brazil",
-    "title": "Languages of Brazil | Day Translations Blog | Day Translations Blog",
+    "title": "Languages of Brazil | Day Translations Blog",
     "provider": "tavily"
    }
   ]
@@ -167,6 +167,16 @@
  "pages": [
   {
    "rank": 1,
+   "url": "https://www.daytranslations.com/blog/languages-of-brazil",
+   "site": "daytranslations.com",
+   "title": "Languages of Brazil | Day Translations Blog",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8357
+  },
+  {
+   "rank": 2,
    "url": "https://thebrazilianways.com/official-language-of-brazil",
    "site": "thebrazilianways.com",
    "title": "Official Language of Brazil: Portuguese & More",
@@ -176,34 +186,24 @@
    "chars": 21464
   },
   {
-   "rank": 2,
-   "url": "https://www.daytranslations.com/blog/languages-of-brazil",
-   "site": "daytranslations.com",
-   "title": "Languages of Brazil | Day Translations Blog | Day Translations Blog",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 8357
-  },
-  {
    "rank": 3,
    "url": "https://en.wikipedia.org/wiki/Languages_of_Brazil",
    "site": "en.wikipedia.org",
    "title": "Languages of Brazil",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 77460
   },
   {
    "rank": 4,
    "url": "https://en.wikipedia.org/wiki/Brazil",
    "site": "en.wikipedia.org",
    "title": "Brazil",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 178093
   },
   {
    "rank": 5,
@@ -220,10 +220,10 @@
    "url": "https://www.gov.br/studyinbrazil/en/study-research-in-brasil/about-brazil",
    "site": "gov.br",
    "title": "About Brazil",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 11183
   },
   {
    "rank": 7,
@@ -240,6 +240,24 @@
  "passages": [
   {
    "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Brazil",
+   "title": "Brazil - Wikipedia",
+   "start": 65933,
+   "context": "",
+   "words": 75,
+   "text": "Language\n\n\nThe official language of Brazil is Portuguese (Article 13 of the Constitution of the Federal Republic of Brazil), which almost all of the population speaks and is virtually the only language used in newspapers, radio, television, and for business and administrative purposes. Brazil is the only Portuguese-speaking nation in the Americas, making the language an important part of Brazilian national identity and giving it a national culture distinct from those of its Spanish-speaking neighbors.[412]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Languages_of_Brazil",
+   "title": "Languages of Brazil - Wikipedia",
+   "start": 817,
+   "context": "",
+   "words": 163,
+   "text": "Portuguese is the official and national language of Brazil,[4] being widely spoken by nearly all of its population. Brazil is the most populous Portuguese-speaking country in the world, with its lands comprising the majority of Portugal's former colonial holdings in the Americas.\nAside from Portuguese, the country also has numerous minority languages, including over 200 different indigenous languages, such as Nheengatu (a descendant of Tupi), and languages of more recent European and Asian immigrants, such as Italian, German and Japanese. In some municipalities, those minor languages have official status: Nheengatu, for example, is an official language in São Gabriel da Cachoeira, while a number of German dialects are official in nine southern municipalities.\nHunsrik (also known as Riograndenser Hunsrückisch) is a Germanic language[5],[6][7] which derived from the Hunsrückisch dialect. Hunsrik has official status in Antônio Carlos and Santa Maria do Herval, and is recognized by the states of Rio Grande do Sul and Santa Catarina as part of their historical and cultural heritage.[8][9]"
+  },
+  {
+   "id": "P3",
    "url": "https://thebrazilianways.com/official-language-of-brazil",
    "title": "Official Language of Brazil: Portuguese & More",
    "start": 0,
@@ -248,7 +266,7 @@
    "text": "What Is the Official Language of Brazil? Portuguese and Brazil’s Linguistic Diversity\nLanguage, identity, and cultural diversity in Brazil\nPortuguese is Brazil’s official language—but Brazil has never been linguistically simple\nArticle 13 of Brazil’s Federal Constitution gives the direct legal answer: Portuguese is the official language of the Federative Republic of Brazil. It is the language of federal administration, courts, national institutions, most education, media, and everyday communication across the country.\nBut “Brazil speaks Portuguese” is only the beginning. Brazilian Portuguese contains major regional and social variation. Brazil also has Libras, hundreds of Indigenous languages, immigration languages, border languages, and state or municipal laws that recognize additional languages locally.\nThe direct legal answer\nBrazil’s Federal Constitution names Portuguese as the official language"
   },
   {
-   "id": "P2",
+   "id": "P4",
    "url": "https://www.daytranslations.com/blog/languages-of-brazil",
    "title": "Languages of Brazil | Day Translations Blog",
    "start": 0,
@@ -257,7 +275,16 @@
    "text": "Brazil is the largest country in South America, a sprawling giant with more than 215 million people, breathtaking landscapes, and a vibrant culture known worldwide. But beyond samba, football, and the Amazon, the languages of Brazil reveal a fascinating story of colonization, identity, and survival. When people ask what language do they speak in Brazil, the quick answer is Portuguese. Yet, the real picture is far more complex, stretching from Portuguese to Indigenous tongues to immigrant heritage languages that still echo in towns and cities.\nThe Official Language of Brazil\nThe official languages of Brazil are often thought of as plural, but constitutionally, there is just one. Portuguese is the official language of Brazil, enshrined in the 1988 Constitution. This makes Brazil unique: while most of South America speaks Spanish, Brazil alone uses Portuguese. This linguistic difference is the result of the Treaty of Tordesillas (1494), when Spain and Portugal divided the New World."
   },
   {
-   "id": "P3",
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Brazil",
+   "title": "Brazil - Wikipedia",
+   "start": 92090,
+   "context": "",
+   "words": 124,
+   "text": "See also\nNotes\n- ↑ See the drop-down essay on \"The Growth of Religious Pluralism\" for further details.\n- ↑ According to Article 13 of the Constitution: A língua portuguesa é o idioma oficial da República Federativa do Brasil (\"The Portuguese language is the official language of the Federative Republic of Brazil\"). Brazilian Sign Language is also officially recognized and protected.[2] 95 municipalities and 3 Brazilian states also have co-official languages, with 61 co-officialized languages.[3] The list can be seen at Languages of Brazil.\n- ↑ The Brazilian census uses the term amarela (or yellow in English) as a racial category to describe people of East Asian background. This category therefore excludes those of other Asian origins, such as West Asians/Arabs and South Asians."
+  },
+  {
+   "id": "P6",
    "url": "https://www.daytranslations.com/blog/languages-of-brazil",
    "title": "Languages of Brazil | Day Translations Blog",
    "start": 7370,
@@ -266,16 +293,7 @@
    "text": "Why It Matters\nThe languages of Brazil are a reflection of its history: Indigenous roots, Portuguese colonization, African influence, and waves of immigration. Preserving this diversity isn’t just about saving words, it’s about protecting culture, identity, and memory. From São Paulo’s skyscrapers to Amazonian villages, language shapes how Brazilians see themselves and how they are seen by the world.\nConclusion\nBrazil speaks in many voices. Officially, the Brazil language is Portuguese, but in reality, the country resonates with the hum of Indigenous chants, German village songs, Italian family dinners, and Japanese community festivals. When asked what are the official languages of Brazil, the constitutional answer is just Portuguese. But if you want the real story of what languages do they speak in Brazil, the answer is: hundreds."
   },
   {
-   "id": "P4",
-   "url": "https://assets.publishing.service.gov.uk/media/67eaade0ba01abac8e9fe98c/Brazil_Toponymic_Factfile.pdf",
-   "title": "Brazil",
-   "start": 3692,
-   "context": "",
-   "words": 129,
-   "text": "required and the short name can be used when space is limited.\nLanguage\nPortuguese (por: português) is the official language of Brazil. Almost all the population speak \nPortuguese, and it is used for most purposes. It is written in Roman script, and the alphabet includes \nthe 26 letters of the standard Roman alphabet. In addition, Portuguese employs 12 vowel-diacritic \ncombinations (see below) and seven digraphs (ch, lh, nh, rr, ss, qu and gu).\nBrazilian Portuguese differs in some ways (e.g. vocabulary and pronunciation) from the Portuguese \nspoken in Portugal. The difference is comparable to that between British and American English.\nThe definite article (English: the) commonly occurs in Brazilian place names. It has four forms in \nPortuguese: o (masculine singular), a (feminine singular), os (masculine plural), and as (feminine"
-  },
-  {
-   "id": "P5",
+   "id": "P7",
    "url": "https://www.daytranslations.com/blog/languages-of-brazil",
    "title": "Languages of Brazil | Day Translations Blog",
    "start": 1850,
@@ -284,31 +302,13 @@
    "text": "So while the Brazil language is officially Portuguese, Brazilians will proudly tell you it’s their Portuguese, flexible, expressive, and globally recognizable thanks to Brazilian music, telenovelas, and cinema.\nWhat Are the Languages of Brazil\nIf Portuguese dominates the official stage, the bigger question is: what are the languages of Brazil beyond it? According to Brazil’s 2010 census and linguistic studies, there are more than 200 Indigenous languages and at least a dozen immigrant heritage languages spoken across the country.\nThat means when people ask what languages do they speak in Brazil, the complete answer includes not only Portuguese but also Indigenous tongues like Guarani, Tikuna, and Yanomami, as well as immigrant languages like German and Italian in certain regions.\nIndigenous Languages of Brazil"
   },
   {
-   "id": "P6",
+   "id": "P8",
    "url": "https://thebrazilianways.com/official-language-of-brazil",
    "title": "Official Language of Brazil: Portuguese & More",
    "start": 1309,
    "context": "",
    "words": 203,
    "text": "Official, legally recognized, protected, and locally coofficial are not identical statuses\n| Language or group | Legal or social status | Main legal basis | Where it appears | \n|---|---|---|---|\n| Portuguese | Official language of the Federative Republic of Brazil | Federal Constitution, Article 13 | Government, courts, administration, national education, media, and most public life | \n| Brazilian Sign Language — Libras | Legally recognized means of communication and expression | Federal Law 10,436/2002 | Used by Brazilian Deaf communities; public institutions must support access and diffusion | \n| Indigenous languages | Constitutionally recognized and protected; some are coofficial under state or municipal law | Federal Constitution, Articles 210 and 231, plus specific local laws | Community life, Indigenous education, public services in some jurisdictions, cultural transmission | \n| Immigration and heritage languages | Recognized or protected through specific cultural, state, or municipal instruments; some are locally coofficial | Specific laws, heritage policy, and the National Inventory of Linguistic Diversity | Family, religion, schools, festivals, media, and community institutions | \n| Spanish and English | Foreign languages, not official national languages | Education, tourism, business, border contact, and international communication | Knowledge varies widely by person, region, profession, and education |"
-  },
-  {
-   "id": "P7",
-   "url": "https://assets.publishing.service.gov.uk/media/67eaade0ba01abac8e9fe98c/Brazil_Toponymic_Factfile.pdf",
-   "title": "Brazil",
-   "start": 0,
-   "context": "",
-   "words": 135,
-   "text": "TOPONYMIC FACTFILE\n© Crown Copyright 2025\nOFFICIAL\n1\nBrazil\nCountry name Brazil\nState title Federative Republic of Brazil\nName of citizen Brazilian\nOfficial language(s) Portuguese (por)\n1\nCountry name in official language(s) Brasil\nState title in official language(s) República Federativa do Brasil\nScript Roman\nISO-3166 code (alpha-2/alpha-3) BR/BRA\nCapital Brasília2\nPopulation/Area 218,689,757 (2023 est./8,515,770 sq km3\nIntroduction\nBrazil is the largest and most populous country in South America. It borders nearly every country in \nSouth America, with the exception only of Ecuador and Chile, and has a coastline on the Atlantic \nOcean. It has many Atlantic islands and some in the Amazon Delta. Geographically diverse, Brazil \nincludes the Pampas grasslands, Pantanal wetlands, mountainous highlands, and the world’s largest \nrainforest in the Amazon Basin. The name of the country comes from the brazilwood tree (por: pau￾brasil)."
-  },
-  {
-   "id": "P8",
-   "url": "https://thebrazilianways.com/official-language-of-brazil",
-   "title": "Official Language of Brazil: Portuguese & More",
-   "start": 19379,
-   "context": "",
-   "words": 121,
-   "text": "Is Spanish an official language in Brazil?\nNo. Spanish is a foreign language in Brazil. It is useful in border regions, education, tourism, and regional business, but it is not the national official language.\nIs Libras Brazil’s second official language?\nFederal law recognizes Libras as a legal means of communication and expression, but the Constitution names Portuguese as the federal official language. It is more accurate to describe Libras by its legal recognition rather than casually calling it a second national official language.\nHow many Indigenous languages are spoken in Brazil?\nThe 2022 Census identified 295 Indigenous languages and 474,856 speakers aged two or older who reported speaking or using an Indigenous language.\nCan a Brazilian municipality have another official language?"
   }
  ],
  "finding": {
@@ -317,7 +317,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWhat is the official language of Brazil?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Official Language of Brazil: Portuguese & More)\nWhat Is the Official Language of Brazil? Portuguese and Brazil’s Linguistic Diversity\nLanguage, identity, and cultural diversity in Brazil\nPortuguese is Brazil’s official language—but Brazil has never been linguistically simple\nArticle 13 of Brazil’s Federal Constitution gives the direct legal answer: Portuguese is the official language of the Federative Republic of Brazil. It is the language of federal administration, courts, national institutions, most education, media, and everyday communication across the country.\nBut “Brazil speaks Portuguese” is only the beginning. Brazilian Portuguese contains major regional and social variation. Brazil also has Libras, hundreds of Indigenous languages, immigration languages, border languages, and state or municipal laws that recognize additional languages locally.\nThe direct legal answer\nBrazil’s Federal Constitution names Portuguese as the official language\n\n[P2] (from Languages of Brazil | Day Translations Blog)\nBrazil is the largest country in South America, a sprawling giant with more than 215 million people, breathtaking landscapes, and a vibrant culture known worldwide. But beyond samba, football, and the Amazon, the languages of Brazil reveal a fascinating story of colonization, identity, and survival. When people ask what language do they speak in Brazil, the quick answer is Portuguese. Yet, the real picture is far more complex, stretching from Portuguese to Indigenous tongues to immigrant heritage languages that still echo in towns and cities.\nThe Official Language of Brazil\nThe official languages of Brazil are often thought of as plural, but constitutionally, there is just one. Portuguese is the official language of Brazil, enshrined in the 1988 Constitution. This makes Brazil unique: while most of South America speaks Spanish, Brazil alone uses Portuguese. This linguistic difference is the result of the Treaty of Tordesillas (1494), when Spain and Portugal divided the New World.\n\n[P3] (from Languages of Brazil | Day Translations Blog)\nWhy It Matters\nThe languages of Brazil are a reflection of its history: Indigenous roots, Portuguese colonization, African influence, and waves of immigration. Preserving this diversity isn’t just about saving words, it’s about protecting culture, identity, and memory. From São Paulo’s skyscrapers to Amazonian villages, language shapes how Brazilians see themselves and how they are seen by the world.\nConclusion\nBrazil speaks in many voices. Officially, the Brazil language is Portuguese, but in reality, the country resonates with the hum of Indigenous chants, German village songs, Italian family dinners, and Japanese community festivals. When asked what are the official languages of Brazil, the constitutional answer is just Portuguese. But if you want the real story of what languages do they speak in Brazil, the answer is: hundreds.\n\n[P4] (from Brazil)\nrequired and the short name can be used when space is limited.\nLanguage\nPortuguese (por: português) is the official language of Brazil. Almost all the population speak \nPortuguese, and it is used for most purposes. It is written in Roman script, and the alphabet includes \nthe 26 letters of the standard Roman alphabet. In addition, Portuguese employs 12 vowel-diacritic \ncombinations (see below) and seven digraphs (ch, lh, nh, rr, ss, qu and gu).\nBrazilian Portuguese differs in some ways (e.g. vocabulary and pronunciation) from the Portuguese \nspoken in Portugal. The difference is comparable to that between British and American English.\nThe definite article (English: the) commonly occurs in Brazilian place names. It has four forms in \nPortuguese: o (masculine singular), a (feminine singular), os (masculine plural), and as (feminine\n\n[P5] (from Languages of Brazil | Day Translations Blog)\nSo while the Brazil language is officially Portuguese, Brazilians will proudly tell you it’s their Portuguese, flexible, expressive, and globally recognizable thanks to Brazilian music, telenovelas, and cinema.\nWhat Are the Languages of Brazil\nIf Portuguese dominates the official stage, the bigger question is: what are the languages of Brazil beyond it? According to Brazil’s 2010 census and linguistic studies, there are more than 200 Indigenous languages and at least a dozen immigrant heritage languages spoken across the country.\nThat means when people ask what languages do they speak in Brazil, the complete answer includes not only Portuguese but also Indigenous tongues like Guarani, Tikuna, and Yanomami, as well as immigrant languages like German and Italian in certain regions.\nIndigenous Languages of Brazil\n\n[P6] (from Official Language of Brazil: Portuguese & More)\nOfficial, legally recognized, protected, and locally coofficial are not identical statuses\n| Language or group | Legal or social status | Main legal basis | Where it appears | \n|---|---|---|---|\n| Portuguese | Official language of the Federative Republic of Brazil | Federal Constitution, Article 13 | Government, courts, administration, national education, media, and most public life | \n| Brazilian Sign Language — Libras | Legally recognized means of communication and expression | Federal Law 10,436/2002 | Used by Brazilian Deaf communities; public institutions must support access and diffusion | \n| Indigenous languages | Constitutionally recognized and protected; some are coofficial under state or municipal law | Federal Constitution, Articles 210 and 231, plus specific local laws | Community life, Indigenous education, public services in some jurisdictions, cultural transmission | \n| Immigration and heritage languages | Recognized or protected through specific cultural, state, or municipal instruments; some are locally coofficial | Specific laws, heritage policy, and the National Inventory of Linguistic Diversity | Family, religion, schools, festivals, media, and community institutions | \n| Spanish and English | Foreign languages, not official national languages | Education, tourism, business, border contact, and international communication | Knowledge varies widely by person, region, profession, and education |\n\n[P7] (from Brazil)\nTOPONYMIC FACTFILE\n© Crown Copyright 2025\nOFFICIAL\n1\nBrazil\nCountry name Brazil\nState title Federative Republic of Brazil\nName of citizen Brazilian\nOfficial language(s) Portuguese (por)\n1\nCountry name in official language(s) Brasil\nState title in official language(s) República Federativa do Brasil\nScript Roman\nISO-3166 code (alpha-2/alpha-3) BR/BRA\nCapital Brasília2\nPopulation/Area 218,689,757 (2023 est./8,515,770 sq km3\nIntroduction\nBrazil is the largest and most populous country in South America. It borders nearly every country in \nSouth America, with the exception only of Ecuador and Chile, and has a coastline on the Atlantic \nOcean. It has many Atlantic islands and some in the Amazon Delta. Geographically diverse, Brazil \nincludes the Pampas grasslands, Pantanal wetlands, mountainous highlands, and the world’s largest \nrainforest in the Amazon Basin. The name of the country comes from the brazilwood tree (por: pau￾brasil).\n\n[P8] (from Official Language of Brazil: Portuguese & More)\nIs Spanish an official language in Brazil?\nNo. Spanish is a foreign language in Brazil. It is useful in border regions, education, tourism, and regional business, but it is not the national official language.\nIs Libras Brazil’s second official language?\nFederal law recognizes Libras as a legal means of communication and expression, but the Constitution names Portuguese as the federal official language. It is more accurate to describe Libras by its legal recognition rather than casually calling it a second national official language.\nHow many Indigenous languages are spoken in Brazil?\nThe 2022 Census identified 295 Indigenous languages and 474,856 speakers aged two or older who reported speaking or using an Indigenous language.\nCan a Brazilian municipality have another official language?\n"
+  "user": "QUESTION:\nWhat is the official language of Brazil?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Brazil - Wikipedia)\nLanguage\n\n\nThe official language of Brazil is Portuguese (Article 13 of the Constitution of the Federal Republic of Brazil), which almost all of the population speaks and is virtually the only language used in newspapers, radio, television, and for business and administrative purposes. Brazil is the only Portuguese-speaking nation in the Americas, making the language an important part of Brazilian national identity and giving it a national culture distinct from those of its Spanish-speaking neighbors.[412]\n\n[P2] (from Languages of Brazil - Wikipedia)\nPortuguese is the official and national language of Brazil,[4] being widely spoken by nearly all of its population. Brazil is the most populous Portuguese-speaking country in the world, with its lands comprising the majority of Portugal's former colonial holdings in the Americas.\nAside from Portuguese, the country also has numerous minority languages, including over 200 different indigenous languages, such as Nheengatu (a descendant of Tupi), and languages of more recent European and Asian immigrants, such as Italian, German and Japanese. In some municipalities, those minor languages have official status: Nheengatu, for example, is an official language in São Gabriel da Cachoeira, while a number of German dialects are official in nine southern municipalities.\nHunsrik (also known as Riograndenser Hunsrückisch) is a Germanic language[5],[6][7] which derived from the Hunsrückisch dialect. Hunsrik has official status in Antônio Carlos and Santa Maria do Herval, and is recognized by the states of Rio Grande do Sul and Santa Catarina as part of their historical and cultural heritage.[8][9]\n\n[P3] (from Official Language of Brazil: Portuguese & More)\nWhat Is the Official Language of Brazil? Portuguese and Brazil’s Linguistic Diversity\nLanguage, identity, and cultural diversity in Brazil\nPortuguese is Brazil’s official language—but Brazil has never been linguistically simple\nArticle 13 of Brazil’s Federal Constitution gives the direct legal answer: Portuguese is the official language of the Federative Republic of Brazil. It is the language of federal administration, courts, national institutions, most education, media, and everyday communication across the country.\nBut “Brazil speaks Portuguese” is only the beginning. Brazilian Portuguese contains major regional and social variation. Brazil also has Libras, hundreds of Indigenous languages, immigration languages, border languages, and state or municipal laws that recognize additional languages locally.\nThe direct legal answer\nBrazil’s Federal Constitution names Portuguese as the official language\n\n[P4] (from Languages of Brazil | Day Translations Blog)\nBrazil is the largest country in South America, a sprawling giant with more than 215 million people, breathtaking landscapes, and a vibrant culture known worldwide. But beyond samba, football, and the Amazon, the languages of Brazil reveal a fascinating story of colonization, identity, and survival. When people ask what language do they speak in Brazil, the quick answer is Portuguese. Yet, the real picture is far more complex, stretching from Portuguese to Indigenous tongues to immigrant heritage languages that still echo in towns and cities.\nThe Official Language of Brazil\nThe official languages of Brazil are often thought of as plural, but constitutionally, there is just one. Portuguese is the official language of Brazil, enshrined in the 1988 Constitution. This makes Brazil unique: while most of South America speaks Spanish, Brazil alone uses Portuguese. This linguistic difference is the result of the Treaty of Tordesillas (1494), when Spain and Portugal divided the New World.\n\n[P5] (from Brazil - Wikipedia)\nSee also\nNotes\n- ↑ See the drop-down essay on \"The Growth of Religious Pluralism\" for further details.\n- ↑ According to Article 13 of the Constitution: A língua portuguesa é o idioma oficial da República Federativa do Brasil (\"The Portuguese language is the official language of the Federative Republic of Brazil\"). Brazilian Sign Language is also officially recognized and protected.[2] 95 municipalities and 3 Brazilian states also have co-official languages, with 61 co-officialized languages.[3] The list can be seen at Languages of Brazil.\n- ↑ The Brazilian census uses the term amarela (or yellow in English) as a racial category to describe people of East Asian background. This category therefore excludes those of other Asian origins, such as West Asians/Arabs and South Asians.\n\n[P6] (from Languages of Brazil | Day Translations Blog)\nWhy It Matters\nThe languages of Brazil are a reflection of its history: Indigenous roots, Portuguese colonization, African influence, and waves of immigration. Preserving this diversity isn’t just about saving words, it’s about protecting culture, identity, and memory. From São Paulo’s skyscrapers to Amazonian villages, language shapes how Brazilians see themselves and how they are seen by the world.\nConclusion\nBrazil speaks in many voices. Officially, the Brazil language is Portuguese, but in reality, the country resonates with the hum of Indigenous chants, German village songs, Italian family dinners, and Japanese community festivals. When asked what are the official languages of Brazil, the constitutional answer is just Portuguese. But if you want the real story of what languages do they speak in Brazil, the answer is: hundreds.\n\n[P7] (from Languages of Brazil | Day Translations Blog)\nSo while the Brazil language is officially Portuguese, Brazilians will proudly tell you it’s their Portuguese, flexible, expressive, and globally recognizable thanks to Brazilian music, telenovelas, and cinema.\nWhat Are the Languages of Brazil\nIf Portuguese dominates the official stage, the bigger question is: what are the languages of Brazil beyond it? According to Brazil’s 2010 census and linguistic studies, there are more than 200 Indigenous languages and at least a dozen immigrant heritage languages spoken across the country.\nThat means when people ask what languages do they speak in Brazil, the complete answer includes not only Portuguese but also Indigenous tongues like Guarani, Tikuna, and Yanomami, as well as immigrant languages like German and Italian in certain regions.\nIndigenous Languages of Brazil\n\n[P8] (from Official Language of Brazil: Portuguese & More)\nOfficial, legally recognized, protected, and locally coofficial are not identical statuses\n| Language or group | Legal or social status | Main legal basis | Where it appears | \n|---|---|---|---|\n| Portuguese | Official language of the Federative Republic of Brazil | Federal Constitution, Article 13 | Government, courts, administration, national education, media, and most public life | \n| Brazilian Sign Language — Libras | Legally recognized means of communication and expression | Federal Law 10,436/2002 | Used by Brazilian Deaf communities; public institutions must support access and diffusion | \n| Indigenous languages | Constitutionally recognized and protected; some are coofficial under state or municipal law | Federal Constitution, Articles 210 and 231, plus specific local laws | Community life, Indigenous education, public services in some jurisdictions, cultural transmission | \n| Immigration and heritage languages | Recognized or protected through specific cultural, state, or municipal instruments; some are locally coofficial | Specific laws, heritage policy, and the National Inventory of Linguistic Diversity | Family, religion, schools, festivals, media, and community institutions | \n| Spanish and English | Foreign languages, not official national languages | Education, tourism, business, border contact, and international communication | Knowledge varies widely by person, region, profession, and education |\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -707,11 +707,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2184,
+ "input_tokens": 2100,
  "input_tokens_system": 552,
- "input_tokens_user": 1632,
+ "input_tokens_user": 1548,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 17.9
+ "seconds": 11.5
 }

@@ -3,8 +3,8 @@
 **Question:** Marcia Bartusiak traces the term "black hole" to which physicist (first name, middle initial, and surname), who reportedly compared the phenomenon in the early 1960s to the Black Hole of Calcutta, a notorious prison where people entered but never left alive?
 
 Category: simpleqa · as_of: - · mode rounds, budget standard
-The system assumes you cache the prompt and schema where you host the model. Tokens: 1546 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
-Model requests stopped before sending: 1. Seconds: 12.7.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1648 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 16.7.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 12.7.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | Marcia Bartusiak traces term black hole physicist first middle initial surname reportedly compared phenomenon early 1960s Black Hole Calcutta notorious prison people entered never left alive | empty | 0 | 0.922 |  |
+| wikipedia | Marcia Bartusiak traces the term "black hole" to which physicist (first name, middle initial, and surname), who reportedly compared the phenomenon in the early 1960s to the Black Hole of Calcutta, a notorious prison where people entered but never left alive? | empty | 0 | 0.829 |  |
 | exa | Marcia Bartusiak traces the term "black hole" to which physicist (first name, middle initial, and surname), who reportedly compared the phenomenon in the early 1960s to the Black Hole of Calcutta, a notorious prison where people entered but never left alive? | results | 6 | 1.125 |  |
-| wikipedia | Marcia Bartusiak traces the term "black hole" to which physicist (first name, middle initial, and surname), who reportedly compared the phenomenon in the early 1960s to the Black Hole of Calcutta, a notorious prison where people entered but never left alive? | empty | 0 | 1.328 |  |
-| exa | Marcia Bartusiak traces term black hole physicist first middle initial surname reportedly compared phenomenon early 1960s Black Hole Calcutta notorious prison people entered never left alive | results | 6 | 1.5 |  |
-| jina | Marcia Bartusiak traces the term "black hole" to which physicist (first name, middle initial, and surname), who reportedly compared the phenomenon in the early 1960s to the Black Hole of Calcutta, a notorious prison where people entered but never left alive? | results | 6 | 2.141 |  |
-| tavily | Marcia Bartusiak traces the term "black hole" to which physicist (first name, middle initial, and surname), who reportedly compared the phenomenon in the early 1960s to the Black Hole of Calcutta, a notorious prison where people entered but never left alive? | results | 6 | 2.36 |  |
-| tavily | Marcia Bartusiak traces term black hole physicist first middle initial surname reportedly compared phenomenon early 1960s Black Hole Calcutta notorious prison people entered never left alive | results | 6 | 4.313 |  |
-| jina | Marcia Bartusiak traces term black hole physicist first middle initial surname reportedly compared phenomenon early 1960s Black Hole Calcutta notorious prison people entered never left alive | results | 6 | 6.547 |  |
+| wikipedia | Marcia Bartusiak traces term black hole physicist first middle initial surname reportedly compared phenomenon early 1960s Black Hole Calcutta notorious prison people entered never left alive | empty | 0 | 1.235 |  |
+| exa | Marcia Bartusiak traces term black hole physicist first middle initial surname reportedly compared phenomenon early 1960s Black Hole Calcutta notorious prison people entered never left alive | results | 6 | 1.36 |  |
+| tavily | Marcia Bartusiak traces term black hole physicist first middle initial surname reportedly compared phenomenon early 1960s Black Hole Calcutta notorious prison people entered never left alive | results | 6 | 2.188 |  |
+| jina | Marcia Bartusiak traces the term "black hole" to which physicist (first name, middle initial, and surname), who reportedly compared the phenomenon in the early 1960s to the Black Hole of Calcutta, a notorious prison where people entered but never left alive? | results | 6 | 2.454 |  |
+| tavily | Marcia Bartusiak traces the term "black hole" to which physicist (first name, middle initial, and surname), who reportedly compared the phenomenon in the early 1960s to the Black Hole of Calcutta, a notorious prison where people entered but never left alive? | results | 6 | 2.985 |  |
+| jina | Marcia Bartusiak traces term black hole physicist first middle initial surname reportedly compared phenomenon early 1960s Black Hole Calcutta notorious prison people entered never left alive | results | 6 | 3.5 |  |
 
 Retries after rate limits: 0.
 
@@ -30,13 +30,13 @@ Retries after rate limits: 0.
 
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
-| 1 | read | en.wikipedia.org | History of black hole physics |  | https://en.wikipedia.org/wiki/History_of_black_hole_physics |
-| 2 | read | forums.theregister.com | Reply to post • Massive news, literally: Three super-boffins awarded Nobel Prize in physics for their black-hole breakthroughs • The Register Forums |  | https://forums.theregister.com/post/reply/4123423 |
-| 3 | read | marciabartusiak.com | Celestial Lockup |  | http://www.marciabartusiak.com/uploads/8/5/8/9/8589314/celestial_lockup.pdf |
-| 4 | read | crumey.co.uk | Don't Get Sucked In |  | https://crumey.co.uk/archive/articles/black_hole.html |
-| 5 | read | ar5iv.labs.arxiv.org | [1811.06587] The black hole fifty years after: Genesis of the name - ar5iv |  | https://ar5iv.labs.arxiv.org/html/1811.06587 |
-| 6 | not needed | sciencenews.org | 50 years later, it’s hard to say who named black holes \| Science News |  | https://www.sciencenews.org/blog/context/50-years-later-its-hard-say-who-named-black-holes |
-| 7 | not needed | aaa.org | “The Little Book That Could” — Explain the History and Mysteries of Black ... |  | https://aaa.org/2020/10/01/the-little-book-that-could-explain-the-history-and-mysteries-of-black-holes/ |
+| 1 | read | quora.com | When was the first time that a black hole was mentioned? - Quora |  (via search provider's copy) | https://www.quora.com/When-was-the-first-time-that-a-black-hole-was-mentioned |
+| 2 | read | newsgram.com | How the Black Hole tragedy in Colonial Calcutta found its way into astrophysics |  | https://www.newsgram.com/history/2026/10/28/black-hole-calcutta |
+| 3 | read | forums.theregister.com | Reply to post • Massive news, literally: Three super-boffins awarded Nobel Prize in physics for their black-hole breakthroughs • The Register Forums |  | https://forums.theregister.com/post/reply/4123423 |
+| 4 | read | marciabartusiak.com | Celestial Lockup |  | http://www.marciabartusiak.com/uploads/8/5/8/9/8589314/celestial_lockup.pdf |
+| 5 | read | sciencenews.org | 50 years later, it’s hard to say who named black holes \| Science News |  | https://www.sciencenews.org/blog/context/50-years-later-its-hard-say-who-named-black-holes |
+| 6 | read | aaa.org | “The Little Book That Could” — Explain the History and Mysteries of Black ... |  | https://aaa.org/2020/10/01/the-little-book-that-could-explain-the-history-and-mysteries-of-black-holes/ |
+| 7 | read | crumey.co.uk | Don't Get Sucked In |  | https://crumey.co.uk/archive/articles/black_hole.html |
 | 8 | read | firstpost.com | How a siege in 18th-century British-occupied Calcutta gave us the term 'black hole' – Firstpost |  | https://www.firstpost.com/tech/science/how-a-siege-in-18th-century-british-occupied-calcutta-gave-us-the-term-black-hole-6507601.html |
 
 ## Search results not picked
@@ -47,18 +47,7 @@ Retries after rate limits: 0.
 
 Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a model
 
-### P1: History of black hole physics - Wikipedia (145 words)
-
-https://en.wikipedia.org/wiki/History_of_black_hole_physics  
-
-````text
-However, the term was used by others around that time. Science writer Marcia Bartusiak traces the term black hole to physicist Robert H. Dicke, who in the early 1960s reportedly compared the phenomenon to the Black Hole of Calcutta, notorious as a prison where people entered but never left alive. The term was used in print by Life and Science News magazines in 1963, and by science journalist Ann Ewing in her article "'Black Holes' in Space", dated 18 January 1964, which was a report on a meeting of the American Association for the Advancement of Science held in Cleveland, Ohio.[20]
-References
-[edit]
-- 1 2 3 Montgomery, Colin; Orchiston, Wayne; Whittingham, Ian (2009) [Available online 18 April 2023]. "Michell, Laplace and the origin of the black hole concept" (PDF). Journal of Astronomical History and Heritage (Research article). 12 (2): 90–96. Bibcode:2009JAHH...12...90M. doi:10.3724/SP.J.1440-2807.2009.02.01. S2CID 55890996.
-````
-
-### P2: How a siege in 18th-century British-occupied Calcutta gave us the term 'black hole' (123 words)
+### P1: How a siege in 18th-century British-occupied Calcutta gave us the term 'black hole' (123 words)
 
 https://www.firstpost.com/tech/science/how-a-siege-in-18th-century-british-occupied-calcutta-gave-us-the-term-black-hole-6507601.html  
 
@@ -66,7 +55,26 @@ https://www.firstpost.com/tech/science/how-a-siege-in-18th-century-british-occup
 Science News magazine carried a report by Ann Ewing on this meeting, describing how intense gravitational field could cause a star to form a ‘black hole’ in the space, in its January 18,194 issue. And this is when the term ‘black hole’ made its first print appearance.MIT Professor and science writer, Marcia Bartusiak traces the origins of the term ‘black hole’ in her book Black Holes. Bartusiak writes that it was Hong-Yee Chiu, an American Astrophysicists of Chinese origins, who also coined the term "quasars", organized the January 1964 AAAS talk at Cleveland. Chiu first stumbled upon the term in a seminar at Princeton, in the early 1960s, where physicist Robert Dicke was explaining the dense stars collapsing in their own gravitational field.
 ````
 
-### P3: Reply to post: (172 words)
+### P2: When was the first time that a black hole was mentioned? - Quora (139 words)
+
+https://www.quora.com/When-was-the-first-time-that-a-black-hole-was-mentioned  
+
+````text
+Let’s start with a bit of historical context. The first (registered) mention to objects having gravity so strong that not even light could escape appeared in the 18th century by John Michell and Pierre-Simon Laplace. Much later, in 1916, Karl Schwarzschild found the first analytical solution of the general relativity equations that would characterize a black hole. Then in 1958, David Finkelstein, first published the interpretation of "black hole" as a region of space from which nothing can escape.
+
+Now, regarding the nomenclature, John Michell adopted the term "dark star", and physicists in the early 20th century used "gravitationally collapsed object". Science writer Marcia Bartusiak traces the term "black hole" to physicist Robert H. Dicke, who in the early 1960s reportedly compared the phenomenon to the Black Hole of Calcutta, a prison where people entered but never left alive.
+````
+
+### P3: The Black Hole of Calcutta: How a dark chapter from British India inspired the term for collapsed stars in astrophysics (121 words)
+
+https://www.newsgram.com/history/2026/10/28/black-hole-calcutta  
+
+````text
+In her book, “Black Holes”, Marcia Bartusiak — MIT Professor and science writer — traced the origins of the term “Black hole.” According to her, Hong-Yee-Chiu — an American astrophysicist — was the first person to have noted the term. In the 1960s, Chiu came across the term “Black hole” in a seminar at Princeton. It was a seminar lecture by physicist Robert Dicke, in which Mr Dicke used the term. While describing how dense stars collapse in their own gravitational field, Dicke used the analogy of “the Black hole of Calcutta.” Like the Calcutta incident, where the prisoners went in and did not come out, the dense stars too are collapsing in their own gravitational field.
+(Edited by Harsh Pandey)
+````
+
+### P4: Reply to post: (172 words)
 
 https://forums.theregister.com/post/reply/4123423  
 
@@ -79,7 +87,16 @@ The term "black hole" was used in print by Life and Science News magazines in 19
 In December 1967, a student reportedly suggested the phrase "black hole" at a lecture by John Wheeler;[58] Wheeler adopted the term for its brevity and "advertising value", and it quickly caught on,[60] leading some to credit Wheeler with coining the phrase.".
 ````
 
-### P4: Celestial Lockup (123 words)
+### P5: Don't Get Sucked In (164 words)
+
+https://crumey.co.uk/archive/articles/black_hole.html  
+
+````text
+Dicke died in 1997, Wheeler in 2008, and the latter claimed only to have popularised the name "black hole", which first appeared in print in 1964. But Bartusiak cites physicist Hong-Yee Chiu who attended a talk Robert Dicke gave around 1960, where he said the hypothetical objects were "like the Black Hole of Calcutta". According to Bartusiak, "It was one of Dicke's favourite expressions... His sons recall their father exclaiming, 'Black Hole of Calcutta!' whenever a household item appeared to have been swallowed up and gone missing."
+Whether this is more interesting than getting to grips with spherically symmetric solutions of general relativity is a matter of personal taste. Die-hard physicists can be apt to see the history of their subject as trivial gossip about the contingencies of human life, which is exactly why we need people with a different outlook to chronicle what they do. But it is science that occupies most of this fairly brief book, and Bartusiak relates it with aplomb.
+````
+
+### P6: Celestial Lockup (123 words)
 
 http://www.marciabartusiak.com/uploads/8/5/8/9/8589314/celestial_lockup.pdf  
 
@@ -109,39 +126,21 @@ of confinement, a locked cell, where
 it was anticipated that once YOLl went
 ````
 
-### P5: Don't Get Sucked In (164 words)
-
-https://crumey.co.uk/archive/articles/black_hole.html  
-
-````text
-Dicke died in 1997, Wheeler in 2008, and the latter claimed only to have popularised the name "black hole", which first appeared in print in 1964. But Bartusiak cites physicist Hong-Yee Chiu who attended a talk Robert Dicke gave around 1960, where he said the hypothetical objects were "like the Black Hole of Calcutta". According to Bartusiak, "It was one of Dicke's favourite expressions... His sons recall their father exclaiming, 'Black Hole of Calcutta!' whenever a household item appeared to have been swallowed up and gone missing."
-Whether this is more interesting than getting to grips with spherically symmetric solutions of general relativity is a matter of personal taste. Die-hard physicists can be apt to see the history of their subject as trivial gossip about the contingencies of human life, which is exactly why we need people with a different outlook to chronicle what they do. But it is science that occupies most of this fairly brief book, and Bartusiak relates it with aplomb.
-````
-
-### P6: The black hole fifty years after: Genesis of the name (13 words)
-
-https://ar5iv.labs.arxiv.org/html/1811.06587  
-
-````text
-As such, according to Wheeler, the name black hole entered the scientific literature.
-````
-
-### P7: The black hole fifty years after: Genesis of the name (85 words)
-
-https://ar5iv.labs.arxiv.org/html/1811.06587  
-
-````text
-Both authors, Rosenfeld [24] and Ewing [25], published the term black hole with the same meaning as Wheeler but four years before Wheeler’s article [7]. It is known that they did not create the term. Marcia Bartusiak, states that Rosenfeld himself said that he did not invent the term, he simply heard it named in the Dallas meeting [20]. Notwithstanding, neither Rosenfeld nor Ewing clarified which physicist or physicists utilized the term in Dallas and Cleveland.
-V. Robert Dicke and the black hole of Calcutta
-````
-
-### P8: How a siege in 18th-century British-occupied Calcutta gave us the term 'black hole' (78 words)
+### P7: How a siege in 18th-century British-occupied Calcutta gave us the term 'black hole' (78 words)
 
 https://www.firstpost.com/tech/science/how-a-siege-in-18th-century-british-occupied-calcutta-gave-us-the-term-black-hole-6507601.html  
 
 ````text
 Dicke described these objects as "like the Black Hole Of Calcutta"- a prison so bad that people went in but did not come out. In fact, it appears that Dicke used the phrase quite liberally, Bartusiak notes that Robert Dicke’s children remember their father saying "Ah, it must have been sucked into the black hole of Calcutta" whenever something got lost at their house.So, what is that black hole of Calcutta, Dicke referring to?
 The Siege Of Calcutta
+````
+
+### P8: 50 years later, it’s hard to say who named black holes \| Science News (78 words)
+
+https://www.sciencenews.org/blog/context/50-years-later-its-hard-say-who-named-black-holes  
+
+````text
+Wheeler himself spoke at the symposium, but no one recalls him naming black holes back then. But somebody did, because the term appeared in the January 24, 1964, issue of Life magazine. Life’s science editor, Al Rosenfeld, had attended the symposium and used the term in his report. Bartusiak tracked him down, and Rosenfeld confirmed that he had heard the term at the meeting (he didn’t make it up himself), but he didn’t remember who said it, either.
 ````
 
 ## Prompt as sent
@@ -174,16 +173,19 @@ FACTS ALREADY VERIFIED:
 (none yet)
 
 PASSAGES:
-[P1] (from History of black hole physics - Wikipedia)
-However, the term was used by others around that time. Science writer Marcia Bartusiak traces the term black hole to physicist Robert H. Dicke, who in the early 1960s reportedly compared the phenomenon to the Black Hole of Calcutta, notorious as a prison where people entered but never left alive. The term was used in print by Life and Science News magazines in 1963, and by science journalist Ann Ewing in her article "'Black Holes' in Space", dated 18 January 1964, which was a report on a meeting of the American Association for the Advancement of Science held in Cleveland, Ohio.[20]
-References
-[edit]
-- 1 2 3 Montgomery, Colin; Orchiston, Wayne; Whittingham, Ian (2009) [Available online 18 April 2023]. "Michell, Laplace and the origin of the black hole concept" (PDF). Journal of Astronomical History and Heritage (Research article). 12 (2): 90–96. Bibcode:2009JAHH...12...90M. doi:10.3724/SP.J.1440-2807.2009.02.01. S2CID 55890996.
-
-[P2] (from How a siege in 18th-century British-occupied Calcutta gave us the term 'black hole')
+[P1] (from How a siege in 18th-century British-occupied Calcutta gave us the term 'black hole')
 Science News magazine carried a report by Ann Ewing on this meeting, describing how intense gravitational field could cause a star to form a ‘black hole’ in the space, in its January 18,194 issue. And this is when the term ‘black hole’ made its first print appearance.MIT Professor and science writer, Marcia Bartusiak traces the origins of the term ‘black hole’ in her book Black Holes. Bartusiak writes that it was Hong-Yee Chiu, an American Astrophysicists of Chinese origins, who also coined the term "quasars", organized the January 1964 AAAS talk at Cleveland. Chiu first stumbled upon the term in a seminar at Princeton, in the early 1960s, where physicist Robert Dicke was explaining the dense stars collapsing in their own gravitational field.
 
-[P3] (from Reply to post:)
+[P2] (from When was the first time that a black hole was mentioned? - Quora)
+Let’s start with a bit of historical context. The first (registered) mention to objects having gravity so strong that not even light could escape appeared in the 18th century by John Michell and Pierre-Simon Laplace. Much later, in 1916, Karl Schwarzschild found the first analytical solution of the general relativity equations that would characterize a black hole. Then in 1958, David Finkelstein, first published the interpretation of "black hole" as a region of space from which nothing can escape.
+
+Now, regarding the nomenclature, John Michell adopted the term "dark star", and physicists in the early 20th century used "gravitationally collapsed object". Science writer Marcia Bartusiak traces the term "black hole" to physicist Robert H. Dicke, who in the early 1960s reportedly compared the phenomenon to the Black Hole of Calcutta, a prison where people entered but never left alive.
+
+[P3] (from The Black Hole of Calcutta: How a dark chapter from British India inspired the term for collapsed stars in astrophysics)
+In her book, “Black Holes”, Marcia Bartusiak — MIT Professor and science writer — traced the origins of the term “Black hole.” According to her, Hong-Yee-Chiu — an American astrophysicist — was the first person to have noted the term. In the 1960s, Chiu came across the term “Black hole” in a seminar at Princeton. It was a seminar lecture by physicist Robert Dicke, in which Mr Dicke used the term. While describing how dense stars collapse in their own gravitational field, Dicke used the analogy of “the Black hole of Calcutta.” Like the Calcutta incident, where the prisoners went in and did not come out, the dense stars too are collapsing in their own gravitational field.
+(Edited by Harsh Pandey)
+
+[P4] (from Reply to post:)
 "how tax money disappears in South Africa.",
 Or perhaps "the Black Hole of Calcutta", quoting the Wikipedia.
 "Etymology
@@ -191,7 +193,11 @@ John Michell used the term "dark star",[56] and in the early 20th century, physi
 The term "black hole" was used in print by Life and Science News magazines in 1963,[57] and by science journalist Ann Ewing in her article "'Black Holes' in Space", dated 18 January 1964, which was a report on a meeting of the American Association for the Advancement of Science held in Cleveland, Ohio.[58][59]
 In December 1967, a student reportedly suggested the phrase "black hole" at a lecture by John Wheeler;[58] Wheeler adopted the term for its brevity and "advertising value", and it quickly caught on,[60] leading some to credit Wheeler with coining the phrase.".
 
-[P4] (from Celestial Lockup)
+[P5] (from Don't Get Sucked In)
+Dicke died in 1997, Wheeler in 2008, and the latter claimed only to have popularised the name "black hole", which first appeared in print in 1964. But Bartusiak cites physicist Hong-Yee Chiu who attended a talk Robert Dicke gave around 1960, where he said the hypothetical objects were "like the Black Hole of Calcutta". According to Bartusiak, "It was one of Dicke's favourite expressions... His sons recall their father exclaiming, 'Black Hole of Calcutta!' whenever a household item appeared to have been swallowed up and gone missing."
+Whether this is more interesting than getting to grips with spherically symmetric solutions of general relativity is a matter of personal taste. Die-hard physicists can be apt to see the history of their subject as trivial gossip about the contingencies of human life, which is exactly why we need people with a different outlook to chronicle what they do. But it is science that occupies most of this fairly brief book, and Bartusiak relates it with aplomb.
+
+[P6] (from Celestial Lockup)
 COSMIC BACKGROUND BY MARCIA BARTUSIAK 
 Celestial Lockup 
 How black holes came to be named 
@@ -216,20 +222,12 @@ words "black hole" referred to a place
 of confinement, a locked cell, where 
 it was anticipated that once YOLl went
 
-[P5] (from Don't Get Sucked In)
-Dicke died in 1997, Wheeler in 2008, and the latter claimed only to have popularised the name "black hole", which first appeared in print in 1964. But Bartusiak cites physicist Hong-Yee Chiu who attended a talk Robert Dicke gave around 1960, where he said the hypothetical objects were "like the Black Hole of Calcutta". According to Bartusiak, "It was one of Dicke's favourite expressions... His sons recall their father exclaiming, 'Black Hole of Calcutta!' whenever a household item appeared to have been swallowed up and gone missing."
-Whether this is more interesting than getting to grips with spherically symmetric solutions of general relativity is a matter of personal taste. Die-hard physicists can be apt to see the history of their subject as trivial gossip about the contingencies of human life, which is exactly why we need people with a different outlook to chronicle what they do. But it is science that occupies most of this fairly brief book, and Bartusiak relates it with aplomb.
-
-[P6] (from The black hole fifty years after: Genesis of the name)
-As such, according to Wheeler, the name black hole entered the scientific literature.
-
-[P7] (from The black hole fifty years after: Genesis of the name)
-Both authors, Rosenfeld [24] and Ewing [25], published the term black hole with the same meaning as Wheeler but four years before Wheeler’s article [7]. It is known that they did not create the term. Marcia Bartusiak, states that Rosenfeld himself said that he did not invent the term, he simply heard it named in the Dallas meeting [20]. Notwithstanding, neither Rosenfeld nor Ewing clarified which physicist or physicists utilized the term in Dallas and Cleveland.
-V. Robert Dicke and the black hole of Calcutta
-
-[P8] (from How a siege in 18th-century British-occupied Calcutta gave us the term 'black hole')
+[P7] (from How a siege in 18th-century British-occupied Calcutta gave us the term 'black hole')
 Dicke described these objects as "like the Black Hole Of Calcutta"- a prison so bad that people went in but did not come out. In fact, it appears that Dicke used the phrase quite liberally, Bartusiak notes that Robert Dicke’s children remember their father saying "Ah, it must have been sucked into the black hole of Calcutta" whenever something got lost at their house.So, what is that black hole of Calcutta, Dicke referring to?
 The Siege Of Calcutta
+
+[P8] (from 50 years later, it’s hard to say who named black holes | Science News)
+Wheeler himself spoke at the symposium, but no one recalls him naming black holes back then. But somebody did, because the term appeared in the January 24, 1964, issue of Life magazine. Life’s science editor, Al Rosenfeld, had attended the symposium and used the term in his report. Bartusiak tracked him down, and Rosenfeld confirmed that he had heard the term at the meeting (he didn’t make it up himself), but he didn’t remember who said it, either.
 
 ````
 
