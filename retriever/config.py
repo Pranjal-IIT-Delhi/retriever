@@ -324,10 +324,15 @@ class Settings(BaseSettings):
         default="", description="Where its tokenizer.json is; empty: the same repository or folder as the model"
     )
     rerank_candidates: int = Field(
-        default=20, ge=0, le=500,
-        description="How many of the BM25 and meaning candidates (up to 2 x bm25_candidates) the cross-encoder "
-        "scores, best first; 0: all. Fewer is faster (the time grows with the count) but can drop an answer "
-        "that BM25 and meaning ranked low",
+        default=0, ge=0, le=500,
+        description="How many of the BM25 and meaning candidates (up to 2 x bm25_candidates, plus each page's "
+        "best) the cross-encoder scores, best first; 0: all. Fewer is faster (the time grows with the count) "
+        "but drops what only one ranker listed: the fused order puts every passage both list first",
+    )
+    rerank_every_page: bool = Field(
+        default=True,
+        description="Each page read also sends its best passage by BM25 and by meaning to the cross-encoder, "
+        "when neither top list holds it",
     )
     table_passage_words: int = Field(
         default=400, ge=0, le=5000,
