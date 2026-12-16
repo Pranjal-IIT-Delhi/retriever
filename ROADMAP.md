@@ -293,6 +293,50 @@ Category rules:
 - non_english_source: an answer in any language counts;
 - recent: judge against as_of.
 
+**Result (2026-12-16, PC runs at 03756f1, 5384420 and 598de9b; review in
+`evals/round_input_review.jsonl`).** No model was called. The new set does slightly worse
+than the old one: 2 of 141 answers did not reach the prompt, against 0 of 48.
+
+| Set | A yes | A partly | A no | Question tokens min / median / max | In 1,500-2,000 | Over 2,000 |
+|---|---|---|---|---|---|---|
+| Old 48 | 48 | 0 | 0 | 1,374 / 1,719 / 3,020 | 30 | 13 |
+| New 141 | 139 | 0 | 2 | 1,201 / 1,794 / 3,467 | 90 | 36 |
+
+E counts the question part only; the system prompt (552) and schema (1,782) are fixed and
+cached. By category, every new category is all yes except document (14 of 15) and table
+(18 of 19); every old category is all yes. By where the answer sits (the set's first source;
+for the old set, the first passage that holds it): new prose 89/89, table 24/25, pdf 15/16,
+list 9/9, infobox 2/2; old prose 41/41, infobox 3/3, list 3/3, pdf 1/1.
+
+Losses:
+- gen-066 (document, pdf): Japan's 94 in the Kyoto Protocol's Annex B. The treaty text with
+  the table was not among the pages read; the Doha amendment PDF that was read gave no Japan
+  row. Cause: page not picked, or passage selection on that PDF.
+- gen-134 (table): GHS07 is the exclamation mark. PubChem's GHS page (a source) and
+  Wikipedia were read, but no passage names GHS07. Cause: passage selection or cleaning.
+
+Automatic column against the hand judgement: they disagree on 6 new questions, all
+automatic misses that are yes by hand (gen-027 and gen-107 name the first hop only, as the
+multi_hop rule allows; gen-029, gen-046 and gen-117 hold the evidence against the premise in
+other words; gen-129 explains in other words). gen-012 matched "19" inside "covid-19", but
+"Ranked 19th" is there. Unanswerable questions have no strings to match; all 9 are yes by
+hand. Discovery read one of the set's source pages for 59 of 141 questions.
+
+Largest prompts and why:
+- new: gen-032 3,467 (chemical formulas, a 448-word hobby page and a 332-word site menu),
+  gen-004 2,794 (Britannica's table of every Booker winner), gen-077 2,731 (an infobox and a
+  page of picture captions), gen-018 2,727 (the list of longest rail tunnels, 525 words),
+  gen-020 2,455 (two 400-word passages, a LinkedIn post and an obituary);
+- old: simpleqa-2904 3,020 (the deputy speakers list twice), simpleqa-4223 2,811 (the
+  award's table of winners), simpleqa-4300 2,798 (a Romanian copy of the page and a Turkish
+  page), simpleqa-3793 2,587 (an infobox and long news passages), simpleqa-72 2,566 (a
+  SimpleQA dataset dump that holds the question and its answer).
+
+Hand reading: 33 new rows and 7 old rows were read in full (every automatic miss, every
+loss, every unanswerable question, short-string matches and the 7 reruns); the rest are yes
+on the automatic match. gen-034's set answer looks wrong: two passages say the Lotus Temple
+was dedicated in December 1986 and opened to the public on 1 January 1987.
+
 ### 7. The round loop and statement checking (built; validated in Phase 8)
 
 The old Phase 7 ("Citation: code ties statements to quotes") moved in here: in the round design,
