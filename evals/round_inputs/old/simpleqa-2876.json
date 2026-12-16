@@ -1,0 +1,717 @@
+{
+ "id": "simpleqa-2876",
+ "question": "How many papers did Kunihiko Kodaira publish by 1941?",
+ "category": "simpleqa",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "How many papers did Kunihiko Kodaira publish by 1941?",
+  "many papers Kunihiko Kodaira publish 1941"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "How many papers did Kunihiko Kodaira publish by 1941?",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 0.782,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "How many papers did Kunihiko Kodaira publish by 1941?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.907,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "many papers Kunihiko Kodaira publish 1941",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.125,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "many papers Kunihiko Kodaira publish 1941",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.141,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "many papers Kunihiko Kodaira publish 1941",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 1.172,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "How many papers did Kunihiko Kodaira publish by 1941?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.579,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "How many papers did Kunihiko Kodaira publish by 1941?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.579,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "many papers Kunihiko Kodaira publish 1941",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.297,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "How many papers did Kunihiko Kodaira publish by 1941?": [
+   {
+    "rank": 1,
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira/",
+    "title": "Kunihiko Kodaira  (1915 - 1997) - Biography - MacTutor History of Mathematics",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Kunihiko_Kodaira",
+    "title": "Kunihiko Kodaira",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_Japanese_inventions_and_discoveries",
+    "title": "List of Japanese inventions and discoveries",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.mathsoc.jp/en/meeting/kodaira100/works.html",
+    "title": "Centennial Anniversary of the Birth of Kunihiko Kodaira - Kunihiko Kodaira's works",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira.html",
+    "title": "Kunihiko Kodaira (1915 - 1997) - Biography - MacTutor History of Mathematics",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://intlpress.com/site/pub/files/_fulltext/journals/ajm/2000/0004/0001/AJM-2000-0004-0001-f001.pdf",
+    "title": "PREFACE TO KODAIRA'S ISSUE",
+    "provider": "jina"
+   }
+  ],
+  "many papers Kunihiko Kodaira publish 1941": [
+   {
+    "rank": 1,
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira/",
+    "title": "Kunihiko Kodaira  (1915 - 1997) - Biography - MacTutor History of Mathematics",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://mathshistory.st-andrews.ac.uk/LMS/kodaira_lms_obit.pdf",
+    "title": "Kunihiko Kodaira",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.mathsoc.jp/en/meeting/kodaira100/works.html",
+    "title": "Centennial Anniversary of the Birth of Kunihiko Kodaira - Kunihiko Kodaira's works",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira.html",
+    "title": "Kunihiko Kodaira (1915 - 1997) - Biography - MacTutor History of Mathematics",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Kunihiko_Kodaira",
+    "title": "Kunihiko Kodaira",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/List_of_Japanese_inventions_and_discoveries",
+    "title": "List of Japanese inventions and discoveries",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira.html",
+   "site": "mathshistory.st-andrews.ac.uk",
+   "title": "Kunihiko Kodaira (1915 - 1997) - Biography - MacTutor History of Mathematics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 22222
+  },
+  {
+   "rank": 2,
+   "url": "https://intlpress.com/site/pub/files/_fulltext/journals/ajm/2000/0004/0001/AJM-2000-0004-0001-f001.pdf",
+   "site": "intlpress.com",
+   "title": "PREFACE TO KODAIRA'S ISSUE",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 72224
+  },
+  {
+   "rank": 3,
+   "url": "https://www.mathsoc.jp/en/meeting/kodaira100/works.html",
+   "site": "mathsoc.jp",
+   "title": "Centennial Anniversary of the Birth of Kunihiko Kodaira - Kunihiko Kodaira's works",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11959
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Kunihiko_Kodaira",
+   "site": "en.wikipedia.org",
+   "title": "Kunihiko Kodaira",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6850
+  },
+  {
+   "rank": 5,
+   "url": "https://mathshistory.st-andrews.ac.uk/LMS/kodaira_lms_obit.pdf",
+   "site": "mathshistory.st-andrews.ac.uk",
+   "title": "Kunihiko Kodaira",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19061
+  },
+  {
+   "rank": 6,
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira/",
+   "site": "mathshistory.st-andrews.ac.uk",
+   "title": "Kunihiko Kodaira  (1915 - 1997) - Biography - MacTutor History of Mathematics",
+   "verdict": "duplicate",
+   "note": "same page as https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira.html",
+   "via": "",
+   "chars": 22222
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_Japanese_inventions_and_discoveries",
+   "site": "en.wikipedia.org",
+   "title": "List of Japanese inventions and discoveries",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 102593
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira.html",
+   "title": "Kunihiko Kodaira - Biography",
+   "start": 0,
+   "context": "",
+   "words": 121,
+   "text": "Kunihiko Kodaira\nQuick Info\nTokyo, Japan\nKofu, Japan\nBiography\nKunihiko Kodaira's parents were Gon-ichi (1884-1976) and Ichi Kodaira (1894-1993). Gon-ichi, Kunihiko's father, had studied agriculture and politics at Tokyo Imperial University and, at the time his son was born, was working at the Ministry of Agriculture. He retired from the Ministry of Agriculture in 1939 and was elected to the Japanese Parliament where he served during World War II. After Japan was defeated, the Allies removed him from public office. In addition to these activities, he wrote around 40 academic books and 350 academic papers. Ichi, Kunihiko's mother, was the daughter of the schoolmaster Kyuji Kanai. Kunihiko was the eldest of his parents' sons, having a younger brother Nobuhiko (born 1919)."
+  },
+  {
+   "id": "P2",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira.html",
+   "title": "Kunihiko Kodaira - Biography",
+   "start": 5495,
+   "context": "",
+   "words": 122,
+   "text": "Kodaira graduated from the University of Tokyo in March 1938 with a Bachelor of Science in mathematics. Not content with one degree, he graduated from the physics department at the University of Tokyo in March 1941 with a Bachelor of Science in physics. We note that by 1941 he already had ten papers published. During these years while he studied physics he became more friendly with the Iyanaga family. In addition to Seiko, Shokichi Iyanaga's daughter, there were two boys in the family. Both achieved much in their lives: Kyojiro Iyanaga became president of Nikon Optics, and Teizo Iyanaga became a professor of Japanese history at the University of Tokyo. Tazuku Nakajima organised concerts and Kodaira accompanied the violinists on the piano."
+  },
+  {
+   "id": "P3",
+   "url": "https://intlpress.com/site/pub/files/_fulltext/journals/ajm/2000/0004/0001/AJM-2000-0004-0001-f001.pdf",
+   "title": "PREFACE TO KODAIRA'S ISSUE",
+   "start": 50400,
+   "context": "",
+   "words": 127,
+   "text": "next year. After Kodaira finished the undergraduate course in 1939, he wished to\nstudy theoretical physics in the Physics Department of the same Faculty, which he\ndid in 1939-42. He was charged with giving lectures in the Physics Department soon\nafter graduation and one year later he was named lecturer of mathematics at the Tokyo\nBunrika University, so that he was secured in a living when he got married. He began\nto publish his scientific papers from 1937 when he was a student of the Department of\nMathematics and continued to publish regularly since then. It was very unfortunate,\nhowever, that our country had engaged in World War II since December 1941, which\nwas already turning worse in 1943!\n\nKUNIHIKO KODAIRA AS I HAVE SEEN HIM xvii"
+  },
+  {
+   "id": "P4",
+   "url": "https://intlpress.com/site/pub/files/_fulltext/journals/ajm/2000/0004/0001/AJM-2000-0004-0001-f001.pdf",
+   "title": "PREFACE TO KODAIRA'S ISSUE",
+   "start": 13360,
+   "context": "",
+   "words": 144,
+   "text": "Baily Jr. giving a survey and appreciation of Kodaira's work until then.\nAt the end of this paper I shall reproduce twenty-six entries from the table of\ncontents of the Collected Works using the numbering there. These are mostly the\npapers quoted in my book Topological Methods in Algebraic Geometry (Translation\nand Appendix One by R. L. E. Schwarzenberger, Appendix Two by A. Borel), which\nwas published by Springer-Verlag in 1966 as the English version of Neue topologische\nMethoden in der algebraischen Geometrie (Springer-Verlag, 1956). I added reference\n[28] (\"Work done at Princeton University, 1952\"). These are the lecture notes of\nhis course at Princeton University which I attended, at least partially, in the winter\n1952-53. I do not know how much of [28] he covered in his course, but this rich ma￾terial certainly occurred in the many conversations and private seminars of Kodaira,"
+  },
+  {
+   "id": "P5",
+   "url": "https://intlpress.com/site/pub/files/_fulltext/journals/ajm/2000/0004/0001/AJM-2000-0004-0001-f001.pdf",
+   "title": "PREFACE TO KODAIRA'S ISSUE",
+   "start": 55552,
+   "context": "",
+   "words": 120,
+   "text": "soon published. They appeared in fact in this famous journal and Kodaira's paper\nattracted the attention of Hermann Weyl. Kodaira obtained thus an invitation letter\nfrom Hermann Weyl to the Institute in Princeton in 1949 (though he could not take\nhis family.)\nHis book [3] contains a number of his letters to Seiko written in the period August\n1949 through September 1950, showing how he was amazed in arriving in the U.S.\nfrom Japan which was in ruins. I had a chance to see him again in August 1950\nwhen participating in the first International Congress of Mathematicians after the\nWar which took place in Harvard University.\nIn 1949, Kodaira had been kindly welcomed by smiling Hermann Weyl, who seemed,"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Kunihiko_Kodaira",
+   "title": "Kunihiko Kodaira - Wikipedia",
+   "start": 658,
+   "context": "",
+   "words": 161,
+   "text": "Kunihiko Kodaira (小平 邦彦, Kodaira Kunihiko; Japanese pronunciation: [kodaꜜiɾa kɯɲiꜜçi̥ko], 16 March 1915 – 26 July 1997) was a Japanese mathematician known for distinguished work in algebraic geometry and the theory of complex manifolds, and as the founder of the Japanese school of algebraic geometers.[1] He was awarded a Fields Medal in 1954, being the first Japanese national to receive this honour.[1]\nEarly life and education\n[edit]\nKunihiko Kodaira was born in Tokyo on Tuesday, March 16, 1915. He graduated from the University of Tokyo in 1938 with a degree in mathematics and also graduated from the physics department at the University of Tokyo in 1941. During the war years he worked in isolation, but was able to master Hodge theory as it then stood. He obtained his PhD from the University of Tokyo in 1949, with a thesis entitled Harmonic fields in Riemannian manifolds.[2] He was involved in cryptographic work from about 1944, while holding an academic post in Tokyo."
+  },
+  {
+   "id": "P7",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kodaira.html",
+   "title": "Kunihiko Kodaira - Biography",
+   "start": 19303,
+   "context": "",
+   "words": 132,
+   "text": "Kunihiko Kodaira was friend and teacher for me. My wife and I remember our last visit to the Kodairas' house in Tokyo. He was working at the kitchen table on textbooks for secondary schools. Seiko Kodaira had to push the papers away when preparing the meal. In 1995 I congratulated him on his eightieth birthday. He answered in his charming way. But when we came to Tokyo in 1996, he was already in the hospital. We could not talk to him anymore.\nKodaira's wife, Seiko, died in January 2000, two and a half years after her husband.\nReferences (show)\n- Biography in Encyclopaedia Britannica. http://www.britannica.com/biography/Kodaira-Kunihiko,Encyclopaedia Britannica\n- W L Baily (ed.), Kunihiko Kodaira: Collected Works Vol I (Princeton, 1975).\n- W L Baily (ed.), Kunihiko Kodaira: Collected Works Vol II (Princeton, 1975)."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Kunihiko_Kodaira",
+   "title": "Kunihiko Kodaira - Wikipedia",
+   "start": 4692,
+   "context": "",
+   "words": 129,
+   "text": "Bibliography\n[edit]\n- Morrow, James; Kodaira, Kunihiko (2006) [1971], Complex manifolds, AMS Chelsea Publishing, Providence, RI, ISBN 978-0-8218-4055-9, MR 0302937\n- Kodaira, Kunihiko (1975), Baily, Walter L. (ed.), Kunihiko Kodaira: collected works, vol. I, Iwanami Shoten, Publishers, Tokyo; Princeton University Press, Princeton, N.J., ISBN 978-0-691-08158-8, MR 0366598\n- Kodaira, Kunihiko (1975), Baily, Walter L. (ed.), Kunihiko Kodaira: collected works, vol. II, Iwanami Shoten, Publishers, Tokyo; Princeton University Press, Princeton, N.J., ISBN 978-0-691-08163-2, MR 0366599\n- Kodaira, Kunihiko (1975), Baily, Walter L. (ed.), Kunihiko Kodaira: collected works, vol. III, Iwanami Shoten, Publishers, Tokyo; Princeton University Press, Princeton, N.J., ISBN 978-0-691-08164-9, MR 0366600\n- Kodaira, Kunihiko (2005) [1981], Complex manifolds and deformation of complex structures, Classics in Mathematics, Berlin, New York: Springer-Verlag, ISBN 978-3-540-22614-7, MR 0815922, review by Andrew J. Sommese"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nHow many papers did Kunihiko Kodaira publish by 1941?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Kunihiko Kodaira - Biography)\nKunihiko Kodaira\nQuick Info\nTokyo, Japan\nKofu, Japan\nBiography\nKunihiko Kodaira's parents were Gon-ichi (1884-1976) and Ichi Kodaira (1894-1993). Gon-ichi, Kunihiko's father, had studied agriculture and politics at Tokyo Imperial University and, at the time his son was born, was working at the Ministry of Agriculture. He retired from the Ministry of Agriculture in 1939 and was elected to the Japanese Parliament where he served during World War II. After Japan was defeated, the Allies removed him from public office. In addition to these activities, he wrote around 40 academic books and 350 academic papers. Ichi, Kunihiko's mother, was the daughter of the schoolmaster Kyuji Kanai. Kunihiko was the eldest of his parents' sons, having a younger brother Nobuhiko (born 1919).\n\n[P2] (from Kunihiko Kodaira - Biography)\nKodaira graduated from the University of Tokyo in March 1938 with a Bachelor of Science in mathematics. Not content with one degree, he graduated from the physics department at the University of Tokyo in March 1941 with a Bachelor of Science in physics. We note that by 1941 he already had ten papers published. During these years while he studied physics he became more friendly with the Iyanaga family. In addition to Seiko, Shokichi Iyanaga's daughter, there were two boys in the family. Both achieved much in their lives: Kyojiro Iyanaga became president of Nikon Optics, and Teizo Iyanaga became a professor of Japanese history at the University of Tokyo. Tazuku Nakajima organised concerts and Kodaira accompanied the violinists on the piano.\n\n[P3] (from PREFACE TO KODAIRA'S ISSUE)\nnext year. After Kodaira finished the undergraduate course in 1939, he wished to\nstudy theoretical physics in the Physics Department of the same Faculty, which he\ndid in 1939-42. He was charged with giving lectures in the Physics Department soon\nafter graduation and one year later he was named lecturer of mathematics at the Tokyo\nBunrika University, so that he was secured in a living when he got married. He began\nto publish his scientific papers from 1937 when he was a student of the Department of\nMathematics and continued to publish regularly since then. It was very unfortunate,\nhowever, that our country had engaged in World War II since December 1941, which\nwas already turning worse in 1943!\n\nKUNIHIKO KODAIRA AS I HAVE SEEN HIM xvii\n\n[P4] (from PREFACE TO KODAIRA'S ISSUE)\nBaily Jr. giving a survey and appreciation of Kodaira's work until then.\nAt the end of this paper I shall reproduce twenty-six entries from the table of\ncontents of the Collected Works using the numbering there. These are mostly the\npapers quoted in my book Topological Methods in Algebraic Geometry (Translation\nand Appendix One by R. L. E. Schwarzenberger, Appendix Two by A. Borel), which\nwas published by Springer-Verlag in 1966 as the English version of Neue topologische\nMethoden in der algebraischen Geometrie (Springer-Verlag, 1956). I added reference\n[28] (\"Work done at Princeton University, 1952\"). These are the lecture notes of\nhis course at Princeton University which I attended, at least partially, in the winter\n1952-53. I do not know how much of [28] he covered in his course, but this rich ma￾terial certainly occurred in the many conversations and private seminars of Kodaira,\n\n[P5] (from PREFACE TO KODAIRA'S ISSUE)\nsoon published. They appeared in fact in this famous journal and Kodaira's paper\nattracted the attention of Hermann Weyl. Kodaira obtained thus an invitation letter\nfrom Hermann Weyl to the Institute in Princeton in 1949 (though he could not take\nhis family.)\nHis book [3] contains a number of his letters to Seiko written in the period August\n1949 through September 1950, showing how he was amazed in arriving in the U.S.\nfrom Japan which was in ruins. I had a chance to see him again in August 1950\nwhen participating in the first International Congress of Mathematicians after the\nWar which took place in Harvard University.\nIn 1949, Kodaira had been kindly welcomed by smiling Hermann Weyl, who seemed,\n\n[P6] (from Kunihiko Kodaira - Wikipedia)\nKunihiko Kodaira (小平 邦彦, Kodaira Kunihiko; Japanese pronunciation: [kodaꜜiɾa kɯɲiꜜçi̥ko], 16 March 1915 – 26 July 1997) was a Japanese mathematician known for distinguished work in algebraic geometry and the theory of complex manifolds, and as the founder of the Japanese school of algebraic geometers.[1] He was awarded a Fields Medal in 1954, being the first Japanese national to receive this honour.[1]\nEarly life and education\n[edit]\nKunihiko Kodaira was born in Tokyo on Tuesday, March 16, 1915. He graduated from the University of Tokyo in 1938 with a degree in mathematics and also graduated from the physics department at the University of Tokyo in 1941. During the war years he worked in isolation, but was able to master Hodge theory as it then stood. He obtained his PhD from the University of Tokyo in 1949, with a thesis entitled Harmonic fields in Riemannian manifolds.[2] He was involved in cryptographic work from about 1944, while holding an academic post in Tokyo.\n\n[P7] (from Kunihiko Kodaira - Biography)\nKunihiko Kodaira was friend and teacher for me. My wife and I remember our last visit to the Kodairas' house in Tokyo. He was working at the kitchen table on textbooks for secondary schools. Seiko Kodaira had to push the papers away when preparing the meal. In 1995 I congratulated him on his eightieth birthday. He answered in his charming way. But when we came to Tokyo in 1996, he was already in the hospital. We could not talk to him anymore.\nKodaira's wife, Seiko, died in January 2000, two and a half years after her husband.\nReferences (show)\n- Biography in Encyclopaedia Britannica. http://www.britannica.com/biography/Kodaira-Kunihiko,Encyclopaedia Britannica\n- W L Baily (ed.), Kunihiko Kodaira: Collected Works Vol I (Princeton, 1975).\n- W L Baily (ed.), Kunihiko Kodaira: Collected Works Vol II (Princeton, 1975).\n\n[P8] (from Kunihiko Kodaira - Wikipedia)\nBibliography\n[edit]\n- Morrow, James; Kodaira, Kunihiko (2006) [1971], Complex manifolds, AMS Chelsea Publishing, Providence, RI, ISBN 978-0-8218-4055-9, MR 0302937\n- Kodaira, Kunihiko (1975), Baily, Walter L. (ed.), Kunihiko Kodaira: collected works, vol. I, Iwanami Shoten, Publishers, Tokyo; Princeton University Press, Princeton, N.J., ISBN 978-0-691-08158-8, MR 0366598\n- Kodaira, Kunihiko (1975), Baily, Walter L. (ed.), Kunihiko Kodaira: collected works, vol. II, Iwanami Shoten, Publishers, Tokyo; Princeton University Press, Princeton, N.J., ISBN 978-0-691-08163-2, MR 0366599\n- Kodaira, Kunihiko (1975), Baily, Walter L. (ed.), Kunihiko Kodaira: collected works, vol. III, Iwanami Shoten, Publishers, Tokyo; Princeton University Press, Princeton, N.J., ISBN 978-0-691-08164-9, MR 0366600\n- Kodaira, Kunihiko (2005) [1981], Complex manifolds and deformation of complex structures, Classics in Mathematics, Berlin, New York: Springer-Verlag, ISBN 978-3-540-22614-7, MR 0815922, review by Andrew J. Sommese\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2403,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1851,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 10.1
+}

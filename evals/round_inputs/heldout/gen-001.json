@@ -13,43 +13,11 @@
  ],
  "search_calls": [
   {
-   "provider": "tavily",
-   "query": "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?",
-   "outcome": "HTTPStatusError",
-   "results": null,
-   "seconds": 0.657,
-   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
-  },
-  {
-   "provider": "tavily",
-   "query": "18th-century astronomical observatory built Sawai Jai Singh II Jaipur added UNESCO's World Heritage List",
-   "outcome": "HTTPStatusError",
-   "results": null,
-   "seconds": 0.672,
-   "error": "Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
-  },
-  {
-   "provider": "wikipedia",
-   "query": "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?",
-   "outcome": "results",
-   "results": 3,
-   "seconds": 1.016,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.5,
-   "error": ""
-  },
-  {
    "provider": "wikipedia",
    "query": "18th-century astronomical observatory built Sawai Jai Singh II Jaipur added UNESCO's World Heritage List",
    "outcome": "results",
    "results": 3,
-   "seconds": 1.485,
+   "seconds": 0.953,
    "error": ""
   },
   {
@@ -57,7 +25,23 @@
    "query": "18th-century astronomical observatory built Sawai Jai Singh II Jaipur added UNESCO's World Heritage List",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.485,
+   "seconds": 1.453,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 1.484,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.61,
    "error": ""
   },
   {
@@ -65,7 +49,7 @@
    "query": "18th-century astronomical observatory built Sawai Jai Singh II Jaipur added UNESCO's World Heritage List",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.985,
+   "seconds": 1.953,
    "error": ""
   },
   {
@@ -73,20 +57,74 @@
    "query": "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?",
    "outcome": "results",
    "results": 6,
-   "seconds": 3.141,
+   "seconds": 2.5,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.703,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "18th-century astronomical observatory built Sawai Jai Singh II Jaipur added UNESCO's World Heritage List",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.89,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "tavily": 2,
   "wikipedia": 2,
   "exa": 2,
-  "jina": 2
+  "jina": 2,
+  "tavily": 2
  },
  "search_retries": 0,
  "wikimedia_429": 0,
  "wikimedia_wait_seconds": 0.0,
  "search_results": {
+  "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?": [
+   {
+    "rank": 1,
+    "url": "https://whc.unesco.org/en/list/1338/",
+    "title": "The Jantar Mantar, Jaipur",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://whc.unesco.org/document/164636",
+    "title": "2. Statement of Outstanding Universal Value",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
+    "title": "List of World Heritage Sites in India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://whc.unesco.org/en/decisions/3996/",
+    "title": "UNESCO World Heritage Centre - Decision - 34 COM 8B.17",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Asia",
+    "title": "List of World Heritage Sites in Southern Asia",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/jul/doc2024718350501.pdf",
+    "title": "UNESCO World Heritage Sites",
+    "provider": "exa"
+   }
+  ],
   "18th-century astronomical observatory built Sawai Jai Singh II Jaipur added UNESCO's World Heritage List": [
    {
     "rank": 1,
@@ -102,65 +140,27 @@
    },
    {
     "rank": 3,
+    "url": "https://www.rajasthanplaces.com/jaipur/jantar-mantar",
+    "title": "Jantar Mantar Jaipur: Timings, Ticket Price and Visitor Guide (2026)",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
     "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
     "title": "List of World Heritage Sites in India",
     "provider": "wikipedia"
    },
    {
-    "rank": 4,
+    "rank": 5,
     "url": "https://whc.unesco.org/en/decisions/3996/",
     "title": "UNESCO World Heritage Centre - Decision - 34 COM 8B.17",
     "provider": "exa"
    },
    {
-    "rank": 5,
-    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Asia",
-    "title": "List of World Heritage Sites in Southern Asia",
-    "provider": "wikipedia"
-   },
-   {
     "rank": 6,
-    "url": "https://cnn-news18.in/lifestyle/unesco-inscribes-jaipur-jantar-mantar-astronomical-observatory-world-heritage-list-2010/",
-    "title": "UNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living | CNN-News18",
-    "provider": "exa"
-   }
-  ],
-  "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?": [
-   {
-    "rank": 1,
-    "url": "https://whc.unesco.org/en/list/1338/",
-    "title": "The Jantar Mantar, Jaipur",
-    "provider": "jina"
-   },
-   {
-    "rank": 2,
-    "url": "https://whc.unesco.org/en/decisions/3996/",
-    "title": "UNESCO World Heritage Centre - Decision - 34 COM 8B.17",
-    "provider": "exa"
-   },
-   {
-    "rank": 3,
-    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
-    "title": "List of World Heritage Sites in India",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 4,
-    "url": "https://whc.unesco.org/document/164636",
-    "title": "2. Statement of Outstanding Universal Value",
-    "provider": "exa"
-   },
-   {
-    "rank": 5,
-    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Asia",
-    "title": "List of World Heritage Sites in Southern Asia",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 6,
-    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/jul/doc2024718350501.pdf",
-    "title": "UNESCO World Heritage Sites",
-    "provider": "exa"
+    "url": "https://www.linkedin.com/pulse/jantar-mantar-jaipur-rajasthan-india-unesco-world-heritage-jaipur",
+    "title": "Jantar Mantar, Jaipur, Rajasthan, India. UNESCO World heritage site.",
+    "provider": "tavily"
    }
   ]
  },
@@ -177,16 +177,26 @@
   },
   {
    "rank": 2,
-   "url": "https://cnn-news18.in/lifestyle/unesco-inscribes-jaipur-jantar-mantar-astronomical-observatory-world-heritage-list-2010/",
-   "site": "cnn-news18.in",
-   "title": "UNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living | CNN-News18",
+   "url": "https://www.linkedin.com/pulse/jantar-mantar-jaipur-rajasthan-india-unesco-world-heritage-jaipur",
+   "site": "linkedin.com",
+   "title": "Jantar Mantar, Jaipur, Rajasthan, India. UNESCO World heritage site.",
    "verdict": "read",
    "note": "",
-   "via": "search provider's copy",
-   "chars": 9823
+   "via": "",
+   "chars": 9266
   },
   {
    "rank": 3,
+   "url": "https://www.rajasthanplaces.com/jaipur/jantar-mantar",
+   "site": "rajasthanplaces.com",
+   "title": "Jantar Mantar Jaipur: Timings, Ticket Price and Visitor Guide (2026)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9226
+  },
+  {
+   "rank": 4,
    "url": "https://whc.unesco.org/en/decisions/3996/",
    "site": "whc.unesco.org",
    "title": "UNESCO World Heritage Centre - Decision - 34 COM 8B.17",
@@ -196,7 +206,7 @@
    "chars": 6447
   },
   {
-   "rank": 4,
+   "rank": 5,
    "url": "https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur",
    "site": "en.wikipedia.org",
    "title": "Jantar Mantar, Jaipur",
@@ -206,7 +216,7 @@
    "chars": 15302
   },
   {
-   "rank": 5,
+   "rank": 6,
    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
    "site": "en.wikipedia.org",
    "title": "List of World Heritage Sites in India",
@@ -216,7 +226,7 @@
    "chars": 82727
   },
   {
-   "rank": 6,
+   "rank": 7,
    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/jul/doc2024718350501.pdf",
    "site": "static.pib.gov.in",
    "title": "UNESCO World Heritage Sites",
@@ -226,7 +236,7 @@
    "chars": 31036
   },
   {
-   "rank": 7,
+   "rank": 8,
    "url": "https://whc.unesco.org/document/164636",
    "site": "whc.unesco.org",
    "title": "2. Statement of Outstanding Universal Value",
@@ -236,20 +246,38 @@
    "chars": 38637
   },
   {
-   "rank": 8,
+   "rank": 9,
    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Asia",
    "site": "en.wikipedia.org",
    "title": "List of World Heritage Sites in Southern Asia",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 63367
   }
  ],
  "not_picked": [],
  "passages": [
   {
    "id": "P1",
+   "url": "https://www.linkedin.com/pulse/jantar-mantar-jaipur-rajasthan-india-unesco-world-heritage-jaipur",
+   "title": "Jantar Mantar, Jaipur, Rajasthan, India. UNESCO World heritage site.",
+   "start": 972,
+   "context": "",
+   "words": 99,
+   "text": "Who built Jantar Mantar?\nIn the early 18th century Maharaja Sawai Jai Singh II of Jaipur constructed five Jantar Mantar in total in New Delhi, Jaipur, Ujjain, Mathura and Varanasi. They were completed between 1724 -1735. The Jantar Mantar observatory was constructed between 1728 -1734. It is the largest observatories among five and best preserved and still running. It is a collection of 19 architectural astronomical instruments. It features the world's biggest stone sundial \"Smarat Yantra\", and is UNESCO World heritage site. The one observatory in Mathura has almost disappeared today.\nWhy was Jantar Mantar built? Jantar Mantar history."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.linkedin.com/pulse/jantar-mantar-jaipur-rajasthan-india-unesco-world-heritage-jaipur",
+   "title": "Jantar Mantar, Jaipur, Rajasthan, India. UNESCO World heritage site.",
+   "start": 1616,
+   "context": "",
+   "words": 84,
+   "text": "This observatory was built in 1734 for the study of space and time. The builder of the Jantar Mantar Maharaja Sawai Jai Singh was a brilliant star and great scholar of his subjects like astronomy and Indian politics. He is the ruler of Amber and founder of Jaipur, a great builder and ruler and exceptional astronomer. Sawai Jai Singh II was commissioned by Emperor Muhammad Shah, to make corrections in the astronomical tables and to confirm the data, already available on the planetary positions."
+  },
+  {
+   "id": "P3",
    "url": "https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur",
    "title": "Jantar Mantar, Jaipur - Wikipedia",
    "start": 2594,
@@ -258,16 +286,34 @@
    "text": "History\n[edit]\nExactly when Sawai Jai Singh began construction in Jaipur is unknown, but several instruments had been built by 1728, and the construction of the instruments in Jaipur continued until 1738. During 1735, when construction was at its peak, at least 23 astronomers were employed in Jaipur, and due to the changing political climate, Jaipur replaced Delhi as Raja Jai Singh's main observatory and remained Jai Singh's central observatory until his death in 1743. The observatory lost support under Ishwari Singh (r.1743-1750) because of a succession war between him and his brother. However, Madho Singh I (r. 1750–1768), Ishwari Singh's successor, supported the observatory, although it did not see the same level of activity as under Jai Singh. Although some restorations were made to the Jantar Mantar under Pratap Singh (r.1778-1803), activity at the observatory died down again. During this time, a temple was constructed and Pratap Singh turned the site of the observatory into a gun factory.[9]"
   },
   {
-   "id": "P2",
-   "url": "https://cnn-news18.in/lifestyle/unesco-inscribes-jaipur-jantar-mantar-astronomical-observatory-world-heritage-list-2010/",
-   "title": "UNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living | CNN-News18",
-   "start": 1009,
+   "id": "P4",
+   "url": "https://www.rajasthanplaces.com/jaipur/jantar-mantar",
+   "title": "Jantar Mantar Jaipur: Timings, Ticket Price and Visitor Guide (2026)",
+   "start": 0,
    "context": "",
-   "words": 148,
-   "text": "In Brief: Key Verified Takeaways\n\n- On August 1, 2010 in Brasília, UNESCO inscribed Jaipur’s Jantar Mantar—built between 1728 and 1738 by Rajput scholar-ruler Sawai Jai Singh II—as India’s 28th World Heritage Site.\n- Comprising 19 architectural astronomical instruments crafted in local stone and marble, the complex enables naked-eye observation of celestial positions accurate to within two seconds.\n- Its centrepiece Brihat Samrat Yantra stands 27 metres (88 feet) tall as the world’s largest stone equinoctial sundial.\n- Later in November 2010, UNESCO also added three Indian living art forms—Chhau dance, Rajasthan’s Kalbelia folk songs and dances, and Kerala’s ritual theatre Mudiyettu—to the Intangible Cultural Heritage Representative List.\n\nRecognizing an extraordinary 18th-century synthesis of observational astronomy, Ptolemaic-Islamic-Sanskrit mathematics, and monumental civic architecture, the UNESCO World Heritage Committee meeting in Brasília on August 1, 2010 inscribed Jaipur’s Jantar Mantar onto the World Heritage List under Criteria (iii) and (iv)."
+   "words": 128,
+   "text": "Planning to visit Jantar Mantar in Jaipur? This 18th-century astronomical observatory, built by Maharaja Sawai Jai Singh II, features 19 instruments used to measure time, track stars, and predict eclipses. It is also a UNESCO World Heritage Site and one of Jaipur’s top attractions.\nWhat is Jantar Mantar Jaipur?\nJantar Mantar Jaipur is an 18th-century astronomical observatory built by Maharaja Sawai Jai Singh II, featuring 19 instruments to measure time and track celestial objects.\nThe Jaipur location of the observatory is among the five such observatories constructed throughout India and is also the largest and most well preserved of the five.\nThe observatory is equipped with a set of instruments that have been made of stone and marble and that were specifically designed to perform accurate astronomical calculations."
   },
   {
-   "id": "P3",
+   "id": "P5",
+   "url": "https://www.rajasthanplaces.com/jaipur/jantar-mantar",
+   "title": "Jantar Mantar Jaipur: Timings, Ticket Price and Visitor Guide (2026)",
+   "start": 829,
+   "context": "",
+   "words": 123,
+   "text": "Who built Jantar Mantar Jaipur and when?\nMaharaja Sawai Jai Singh II built Jantar Mantar Jaipur between 1728 and 1734 to improve astronomical calculations and observations.\nMaharaja Sawai Jai Singh II, a ruler of Jaipur and a skilled astronomer, commissioned the observatory as part of a larger scientific initiative. He built five observatories across India, with Jaipur being the largest and most advanced.\nThe instruments were designed using knowledge from Indian, Islamic and European astronomy in order to accurately measure time, planetary locations, and eclipses as well as to create very precise instrument markings.\nWhat Instruments Are Inside Jantar Mantar Jaipur?\nJantar Mantar Jaipur houses 19 instruments, including Samrat Yantra, Jai Prakash, and Rama Yantra, used for measuring time and tracking celestial bodies."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.linkedin.com/pulse/jantar-mantar-jaipur-rajasthan-india-unesco-world-heritage-jaipur",
+   "title": "Jantar Mantar, Jaipur, Rajasthan, India. UNESCO World heritage site.",
+   "start": 3331,
+   "context": "",
+   "words": 90,
+   "text": "It took seven years to finish the task. He built the first stone observatory in 1724 in Delhi. The Jaipur observatory of Rajasthan was built in 1728-1734. The king Sawai Jai Singh built three more observatories in various places. The Jaipur observatory is the largest and more accurate than others.\nJantar mantar is the most complete and best preserved great observatory site built in the Ptolemaic tradition. It provides an outstanding testimony of the scientific and technical conceptions of the great observatory devised in the medieval world.\nJantar Mantar Observatory"
+  },
+  {
+   "id": "P7",
    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
    "title": "List of World Heritage Sites in India - Wikipedia",
    "start": 16534,
@@ -276,49 +322,13 @@
    "text": "| Jantar Mantar, Jaipur |  | Rajasthan | 2010 | 1338; iii, vi (cultural) | The Jantar Mantar in Jaipur is India's most significant historic astronomical observatory. It dates from the early 18th century and was built by Rajput king Sawai Jai Singh. There are about 20 astronomical instruments that were designed and built for naked eye observations of the positions of stars and planets. It also served as a meeting point for different scientific cultures.[39] | \n| Western Ghats |  | Maharashtra, Karnataka, Kerala, Tamil Nadu | 2012 | 1342rev; ix, x (natural) | The Western Ghats is a mountain range that runs along the western coast of the Indian subcontinent. It is covered with montane forests. The area is a biodiversity hotspot and home to endangered species such as the Bengal tiger, lion-tailed macaque, Nilgiri tahr, and Nilgiri langur. In terms of evolutionary history, the area is important given the breakup of Gondwana in the early Jurassic period, after which India was an isolated landmass until its collision with the Eurasian Plate. The World Heritage Site comprises 39 individual properties.[40] | \n| Hill Forts of Rajasthan |  | Rajasthan | 2013 | 247rev; ii, iii (cultural) | This site comprises six forts: the Chittor Fort, Kumbhalgarh Fort, Ranthambore Fort, Gagron Fort, Amber Fort (pictured), and Jaisalmer Fort, which were constructed between the 8th and 18th centuries by Rajput kingdoms. They are eclectic in style, with elements of Sultanate and Mughal architecture, and were influential on the later styles of the Maratha Empire. They are situated in different settings; for example, Ranthambore is in a forest, and Jaisalmer is in a desert.[41] | \n| Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat |  | Gujarat | 2014 | 922; i, iv (cultural) | Rani-ki-Vav is one of the finest examples of a stepwell, an elaborate type of well where groundwater is accessed through several levels of stairs. It was constructed in the 11th century, during the Chaulukya dynasty, on the banks of the Saraswati River in the city of Patan. It has seven levels, each decorated with stone carvings and sculptures depicting religious and secular themes and literary works. After the change in the river course in the 13th century, it was no longer in use and got covered with silt, which allowed for its preservation.[42] |"
   },
   {
-   "id": "P4",
-   "url": "https://cnn-news18.in/lifestyle/unesco-inscribes-jaipur-jantar-mantar-astronomical-observatory-world-heritage-list-2010/",
-   "title": "UNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living | CNN-News18",
-   "start": 0,
-   "context": "",
-   "words": 141,
-   "text": "UNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living | CNN-News18\n\n# UNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living Traditions in 2010\n\nMaharaja Sawai Jai Singh II’s monumental masonry instruments including the 27-metre Samrat Yantra sundial joined the World Heritage List alongside Chhau dance, Kalbelia folk arts, and Kerala’s Mudiyettu.\n\nPublished — August 1, 2010 13:45 IST | Updated — November 18, 2010 10:30 IST\n\n CNN-News18 Culture & Lifestyle Desk• Desk: CNN-News18 Health & Lifestyle Desk • ✓ Multi-Source Verified • ⏱ 4 min read (693 words) \n\n📅 Historical Milestone Archive Coverage (2010): Preserved in the CNN-News18 Multi-Year Milestone Archive with verified primary institutional filings, statutory citations, and original reporting benchmarks.\n\nUNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living Traditions in 2010 • Beat: Cultural Heritage • 2010 • CNN-News18 Newsroom Photo"
-  },
-  {
-   "id": "P5",
+   "id": "P8",
    "url": "https://whc.unesco.org/en/decisions/3996/",
    "title": "34 COM 8B.17 - Decision",
    "start": 729,
    "context": "",
    "words": 178,
    "text": "The Jantar Mantar observatory in Jaipur constitutes the most significant and best preserved set of fixed monumental instruments built in India in the first half of the 18th century; some of them are the largest ever built in their categories. Designed for the observation of astronomical positions with the naked eye, they embody several architectural and instrumental innovations. The observatory forms part of a tradition of Ptolemaic positional astronomy which was shared by many civilizations. It contributed by this type of observation to the completion of the astronomical tables of Zij. It is a late and ultimate monumental culmination of this tradition.\nThrough the impetus of its creator, the prince Jai Singh II, the observatory was a meeting point for different scientific cultures, and gave rise to widespread social practices linked to cosmology. It was also a symbol of royal authority, through its urban dimensions, its control of time, and its rational and astrological forecasting capacities. The observatory is the monumental embodiment of the coming together of needs which were at the same time political, scientific, and religious."
-  },
-  {
-   "id": "P6",
-   "url": "https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur",
-   "title": "Jantar Mantar, Jaipur - Wikipedia",
-   "start": 510,
-   "context": "",
-   "words": 138,
-   "text": "The Jantar Mantar is a collection of 19 astronomical instruments built by the Rajput king Sawai Jai Singh, the founder of Jaipur, Rajasthan, India. The monument was completed in 1734.[1][2] It features the world's largest stone sundial, and is a UNESCO World Heritage Site.[1][3] It is near City Palace and Hawa Mahal.[4] The instruments allow the observation of astronomical positions with the naked eye.[1] The observatory is an example of the Ptolemaic positional astronomy which was shared by many civilizations.[1][2]\nThe monument features instruments operating in each of the three main classical celestial coordinate systems: the horizon-zenith local system, the equatorial system, and the ecliptic system.[2] The Kanmala Yantraprakara is one that works in two systems and allows the transformation of the coordinates directly from one system to the other.[5] It has the biggest sundial in the world."
-  },
-  {
-   "id": "P7",
-   "url": "https://cnn-news18.in/lifestyle/unesco-inscribes-jaipur-jantar-mantar-astronomical-observatory-world-heritage-list-2010/",
-   "title": "UNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living | CNN-News18",
-   "start": 2082,
-   "context": "",
-   "words": 121,
-   "text": "Commissioned between 1728 and 1738 by Maharaja Sawai Jai Singh II, founder of the walled city of Jaipur, the open-air precinct houses nineteen geometric stone-and-marble instruments engineered to measure local solar time, planetary declinations, eclipses, and zodiacal altitudes with naked-eye precision. Towering 27 metres above the courtyard, the Brihat Samrat Yantra casts a shadow moving roughly one millimetre per second across finely graduated marble quadrants.\n\n## Intangible Heritage Recognition for Chhau, Kalbelia, and Mudiyettu\n\nIndia’s cultural preservation milestones expanded further in November 2010 when UNESCO inscribed three living performing-art traditions—eastern India’s martial-folk Chhau dance across Seraikella, Purulia, and Mayurbhanj; Rajasthan’s nomadic Kalbelia songs and swirling dances; and Kerala’s Bhagavathy temple ritual drama Mudiyettu—invigorating heritage tourism and artisan patronage across Lifestyle features."
-  },
-  {
-   "id": "P8",
-   "url": "https://whc.unesco.org/en/list/1338/",
-   "title": "The Jantar Mantar, Jaipur",
-   "start": 4847,
-   "context": "",
-   "words": 174,
-   "text": "The Jantar Mantar, Jaipur, is an astronomical observation site built in the early 18th century. It includes a set of some twenty main fixed instruments. They are monumental examples in masonry of known instruments but which in many cases have specific characteristics of their own. The Jantar Mantar is an expression of the astronomical skills and cosmological concepts of the court of a scholarly prince at the end of the Mughal period.\nThe Jantar Mantar observatory in Jaipur constitutes the most significant and best preserved set of fixed monumental instruments built in India in the first half of the 18th century; some of them are the largest ever built in their categories. Designed for the observation of astronomical positions with the naked eye, they embody several architectural and instrumental innovations. The observatory forms part of a tradition of Ptolemaic positional astronomy which was shared by many civilizations. It contributed by this type of observation to the completion of the astronomical tables of Zij. It is a late and ultimate monumental culmination of this tradition."
   }
  ],
  "finding": {
@@ -327,7 +337,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nIn what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Jantar Mantar, Jaipur - Wikipedia)\nHistory\n[edit]\nExactly when Sawai Jai Singh began construction in Jaipur is unknown, but several instruments had been built by 1728, and the construction of the instruments in Jaipur continued until 1738. During 1735, when construction was at its peak, at least 23 astronomers were employed in Jaipur, and due to the changing political climate, Jaipur replaced Delhi as Raja Jai Singh's main observatory and remained Jai Singh's central observatory until his death in 1743. The observatory lost support under Ishwari Singh (r.1743-1750) because of a succession war between him and his brother. However, Madho Singh I (r. 1750–1768), Ishwari Singh's successor, supported the observatory, although it did not see the same level of activity as under Jai Singh. Although some restorations were made to the Jantar Mantar under Pratap Singh (r.1778-1803), activity at the observatory died down again. During this time, a temple was constructed and Pratap Singh turned the site of the observatory into a gun factory.[9]\n\n[P2] (from UNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living | CNN-News18)\nIn Brief: Key Verified Takeaways\n\n- On August 1, 2010 in Brasília, UNESCO inscribed Jaipur’s Jantar Mantar—built between 1728 and 1738 by Rajput scholar-ruler Sawai Jai Singh II—as India’s 28th World Heritage Site.\n- Comprising 19 architectural astronomical instruments crafted in local stone and marble, the complex enables naked-eye observation of celestial positions accurate to within two seconds.\n- Its centrepiece Brihat Samrat Yantra stands 27 metres (88 feet) tall as the world’s largest stone equinoctial sundial.\n- Later in November 2010, UNESCO also added three Indian living art forms—Chhau dance, Rajasthan’s Kalbelia folk songs and dances, and Kerala’s ritual theatre Mudiyettu—to the Intangible Cultural Heritage Representative List.\n\nRecognizing an extraordinary 18th-century synthesis of observational astronomy, Ptolemaic-Islamic-Sanskrit mathematics, and monumental civic architecture, the UNESCO World Heritage Committee meeting in Brasília on August 1, 2010 inscribed Jaipur’s Jantar Mantar onto the World Heritage List under Criteria (iii) and (iv).\n\n[P3] (from List of World Heritage Sites in India - Wikipedia; World Heritage Sites; | Site | Image | Location (state) | Year listed | UNESCO data | Description |)\n| Jantar Mantar, Jaipur |  | Rajasthan | 2010 | 1338; iii, vi (cultural) | The Jantar Mantar in Jaipur is India's most significant historic astronomical observatory. It dates from the early 18th century and was built by Rajput king Sawai Jai Singh. There are about 20 astronomical instruments that were designed and built for naked eye observations of the positions of stars and planets. It also served as a meeting point for different scientific cultures.[39] | \n| Western Ghats |  | Maharashtra, Karnataka, Kerala, Tamil Nadu | 2012 | 1342rev; ix, x (natural) | The Western Ghats is a mountain range that runs along the western coast of the Indian subcontinent. It is covered with montane forests. The area is a biodiversity hotspot and home to endangered species such as the Bengal tiger, lion-tailed macaque, Nilgiri tahr, and Nilgiri langur. In terms of evolutionary history, the area is important given the breakup of Gondwana in the early Jurassic period, after which India was an isolated landmass until its collision with the Eurasian Plate. The World Heritage Site comprises 39 individual properties.[40] | \n| Hill Forts of Rajasthan |  | Rajasthan | 2013 | 247rev; ii, iii (cultural) | This site comprises six forts: the Chittor Fort, Kumbhalgarh Fort, Ranthambore Fort, Gagron Fort, Amber Fort (pictured), and Jaisalmer Fort, which were constructed between the 8th and 18th centuries by Rajput kingdoms. They are eclectic in style, with elements of Sultanate and Mughal architecture, and were influential on the later styles of the Maratha Empire. They are situated in different settings; for example, Ranthambore is in a forest, and Jaisalmer is in a desert.[41] | \n| Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat |  | Gujarat | 2014 | 922; i, iv (cultural) | Rani-ki-Vav is one of the finest examples of a stepwell, an elaborate type of well where groundwater is accessed through several levels of stairs. It was constructed in the 11th century, during the Chaulukya dynasty, on the banks of the Saraswati River in the city of Patan. It has seven levels, each decorated with stone carvings and sculptures depicting religious and secular themes and literary works. After the change in the river course in the 13th century, it was no longer in use and got covered with silt, which allowed for its preservation.[42] |\n\n[P4] (from UNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living | CNN-News18)\nUNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living | CNN-News18\n\n# UNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living Traditions in 2010\n\nMaharaja Sawai Jai Singh II’s monumental masonry instruments including the 27-metre Samrat Yantra sundial joined the World Heritage List alongside Chhau dance, Kalbelia folk arts, and Kerala’s Mudiyettu.\n\nPublished — August 1, 2010 13:45 IST | Updated — November 18, 2010 10:30 IST\n\n CNN-News18 Culture & Lifestyle Desk• Desk: CNN-News18 Health & Lifestyle Desk • ✓ Multi-Source Verified • ⏱ 4 min read (693 words) \n\n📅 Historical Milestone Archive Coverage (2010): Preserved in the CNN-News18 Multi-Year Milestone Archive with verified primary institutional filings, statutory citations, and original reporting benchmarks.\n\nUNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living Traditions in 2010 • Beat: Cultural Heritage • 2010 • CNN-News18 Newsroom Photo\n\n[P5] (from 34 COM 8B.17 - Decision)\nThe Jantar Mantar observatory in Jaipur constitutes the most significant and best preserved set of fixed monumental instruments built in India in the first half of the 18th century; some of them are the largest ever built in their categories. Designed for the observation of astronomical positions with the naked eye, they embody several architectural and instrumental innovations. The observatory forms part of a tradition of Ptolemaic positional astronomy which was shared by many civilizations. It contributed by this type of observation to the completion of the astronomical tables of Zij. It is a late and ultimate monumental culmination of this tradition.\nThrough the impetus of its creator, the prince Jai Singh II, the observatory was a meeting point for different scientific cultures, and gave rise to widespread social practices linked to cosmology. It was also a symbol of royal authority, through its urban dimensions, its control of time, and its rational and astrological forecasting capacities. The observatory is the monumental embodiment of the coming together of needs which were at the same time political, scientific, and religious.\n\n[P6] (from Jantar Mantar, Jaipur - Wikipedia)\nThe Jantar Mantar is a collection of 19 astronomical instruments built by the Rajput king Sawai Jai Singh, the founder of Jaipur, Rajasthan, India. The monument was completed in 1734.[1][2] It features the world's largest stone sundial, and is a UNESCO World Heritage Site.[1][3] It is near City Palace and Hawa Mahal.[4] The instruments allow the observation of astronomical positions with the naked eye.[1] The observatory is an example of the Ptolemaic positional astronomy which was shared by many civilizations.[1][2]\nThe monument features instruments operating in each of the three main classical celestial coordinate systems: the horizon-zenith local system, the equatorial system, and the ecliptic system.[2] The Kanmala Yantraprakara is one that works in two systems and allows the transformation of the coordinates directly from one system to the other.[5] It has the biggest sundial in the world.\n\n[P7] (from UNESCO Inscribes Jaipur’s 18th-Century Jantar Mantar Observatory and Three Indian Living | CNN-News18)\nCommissioned between 1728 and 1738 by Maharaja Sawai Jai Singh II, founder of the walled city of Jaipur, the open-air precinct houses nineteen geometric stone-and-marble instruments engineered to measure local solar time, planetary declinations, eclipses, and zodiacal altitudes with naked-eye precision. Towering 27 metres above the courtyard, the Brihat Samrat Yantra casts a shadow moving roughly one millimetre per second across finely graduated marble quadrants.\n\n## Intangible Heritage Recognition for Chhau, Kalbelia, and Mudiyettu\n\nIndia’s cultural preservation milestones expanded further in November 2010 when UNESCO inscribed three living performing-art traditions—eastern India’s martial-folk Chhau dance across Seraikella, Purulia, and Mayurbhanj; Rajasthan’s nomadic Kalbelia songs and swirling dances; and Kerala’s Bhagavathy temple ritual drama Mudiyettu—invigorating heritage tourism and artisan patronage across Lifestyle features.\n\n[P8] (from The Jantar Mantar, Jaipur)\nThe Jantar Mantar, Jaipur, is an astronomical observation site built in the early 18th century. It includes a set of some twenty main fixed instruments. They are monumental examples in masonry of known instruments but which in many cases have specific characteristics of their own. The Jantar Mantar is an expression of the astronomical skills and cosmological concepts of the court of a scholarly prince at the end of the Mughal period.\nThe Jantar Mantar observatory in Jaipur constitutes the most significant and best preserved set of fixed monumental instruments built in India in the first half of the 18th century; some of them are the largest ever built in their categories. Designed for the observation of astronomical positions with the naked eye, they embody several architectural and instrumental innovations. The observatory forms part of a tradition of Ptolemaic positional astronomy which was shared by many civilizations. It contributed by this type of observation to the completion of the astronomical tables of Zij. It is a late and ultimate monumental culmination of this tradition.\n"
+  "user": "QUESTION:\nIn what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Jantar Mantar, Jaipur, Rajasthan, India. UNESCO World heritage site.)\nWho built Jantar Mantar?\nIn the early 18th century Maharaja Sawai Jai Singh II of Jaipur constructed five Jantar Mantar in total in New Delhi, Jaipur, Ujjain, Mathura and Varanasi. They were completed between 1724 -1735. The Jantar Mantar observatory was constructed between 1728 -1734. It is the largest observatories among five and best preserved and still running. It is a collection of 19 architectural astronomical instruments. It features the world's biggest stone sundial \"Smarat Yantra\", and is UNESCO World heritage site. The one observatory in Mathura has almost disappeared today.\nWhy was Jantar Mantar built? Jantar Mantar history.\n\n[P2] (from Jantar Mantar, Jaipur, Rajasthan, India. UNESCO World heritage site.)\nThis observatory was built in 1734 for the study of space and time. The builder of the Jantar Mantar Maharaja Sawai Jai Singh was a brilliant star and great scholar of his subjects like astronomy and Indian politics. He is the ruler of Amber and founder of Jaipur, a great builder and ruler and exceptional astronomer. Sawai Jai Singh II was commissioned by Emperor Muhammad Shah, to make corrections in the astronomical tables and to confirm the data, already available on the planetary positions.\n\n[P3] (from Jantar Mantar, Jaipur - Wikipedia)\nHistory\n[edit]\nExactly when Sawai Jai Singh began construction in Jaipur is unknown, but several instruments had been built by 1728, and the construction of the instruments in Jaipur continued until 1738. During 1735, when construction was at its peak, at least 23 astronomers were employed in Jaipur, and due to the changing political climate, Jaipur replaced Delhi as Raja Jai Singh's main observatory and remained Jai Singh's central observatory until his death in 1743. The observatory lost support under Ishwari Singh (r.1743-1750) because of a succession war between him and his brother. However, Madho Singh I (r. 1750–1768), Ishwari Singh's successor, supported the observatory, although it did not see the same level of activity as under Jai Singh. Although some restorations were made to the Jantar Mantar under Pratap Singh (r.1778-1803), activity at the observatory died down again. During this time, a temple was constructed and Pratap Singh turned the site of the observatory into a gun factory.[9]\n\n[P4] (from Jantar Mantar Jaipur: Timings, Ticket Price and Visitor Guide (2026))\nPlanning to visit Jantar Mantar in Jaipur? This 18th-century astronomical observatory, built by Maharaja Sawai Jai Singh II, features 19 instruments used to measure time, track stars, and predict eclipses. It is also a UNESCO World Heritage Site and one of Jaipur’s top attractions.\nWhat is Jantar Mantar Jaipur?\nJantar Mantar Jaipur is an 18th-century astronomical observatory built by Maharaja Sawai Jai Singh II, featuring 19 instruments to measure time and track celestial objects.\nThe Jaipur location of the observatory is among the five such observatories constructed throughout India and is also the largest and most well preserved of the five.\nThe observatory is equipped with a set of instruments that have been made of stone and marble and that were specifically designed to perform accurate astronomical calculations.\n\n[P5] (from Jantar Mantar Jaipur: Timings, Ticket Price and Visitor Guide (2026))\nWho built Jantar Mantar Jaipur and when?\nMaharaja Sawai Jai Singh II built Jantar Mantar Jaipur between 1728 and 1734 to improve astronomical calculations and observations.\nMaharaja Sawai Jai Singh II, a ruler of Jaipur and a skilled astronomer, commissioned the observatory as part of a larger scientific initiative. He built five observatories across India, with Jaipur being the largest and most advanced.\nThe instruments were designed using knowledge from Indian, Islamic and European astronomy in order to accurately measure time, planetary locations, and eclipses as well as to create very precise instrument markings.\nWhat Instruments Are Inside Jantar Mantar Jaipur?\nJantar Mantar Jaipur houses 19 instruments, including Samrat Yantra, Jai Prakash, and Rama Yantra, used for measuring time and tracking celestial bodies.\n\n[P6] (from Jantar Mantar, Jaipur, Rajasthan, India. UNESCO World heritage site.)\nIt took seven years to finish the task. He built the first stone observatory in 1724 in Delhi. The Jaipur observatory of Rajasthan was built in 1728-1734. The king Sawai Jai Singh built three more observatories in various places. The Jaipur observatory is the largest and more accurate than others.\nJantar mantar is the most complete and best preserved great observatory site built in the Ptolemaic tradition. It provides an outstanding testimony of the scientific and technical conceptions of the great observatory devised in the medieval world.\nJantar Mantar Observatory\n\n[P7] (from List of World Heritage Sites in India - Wikipedia; World Heritage Sites; | Site | Image | Location (state) | Year listed | UNESCO data | Description |)\n| Jantar Mantar, Jaipur |  | Rajasthan | 2010 | 1338; iii, vi (cultural) | The Jantar Mantar in Jaipur is India's most significant historic astronomical observatory. It dates from the early 18th century and was built by Rajput king Sawai Jai Singh. There are about 20 astronomical instruments that were designed and built for naked eye observations of the positions of stars and planets. It also served as a meeting point for different scientific cultures.[39] | \n| Western Ghats |  | Maharashtra, Karnataka, Kerala, Tamil Nadu | 2012 | 1342rev; ix, x (natural) | The Western Ghats is a mountain range that runs along the western coast of the Indian subcontinent. It is covered with montane forests. The area is a biodiversity hotspot and home to endangered species such as the Bengal tiger, lion-tailed macaque, Nilgiri tahr, and Nilgiri langur. In terms of evolutionary history, the area is important given the breakup of Gondwana in the early Jurassic period, after which India was an isolated landmass until its collision with the Eurasian Plate. The World Heritage Site comprises 39 individual properties.[40] | \n| Hill Forts of Rajasthan |  | Rajasthan | 2013 | 247rev; ii, iii (cultural) | This site comprises six forts: the Chittor Fort, Kumbhalgarh Fort, Ranthambore Fort, Gagron Fort, Amber Fort (pictured), and Jaisalmer Fort, which were constructed between the 8th and 18th centuries by Rajput kingdoms. They are eclectic in style, with elements of Sultanate and Mughal architecture, and were influential on the later styles of the Maratha Empire. They are situated in different settings; for example, Ranthambore is in a forest, and Jaisalmer is in a desert.[41] | \n| Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat |  | Gujarat | 2014 | 922; i, iv (cultural) | Rani-ki-Vav is one of the finest examples of a stepwell, an elaborate type of well where groundwater is accessed through several levels of stairs. It was constructed in the 11th century, during the Chaulukya dynasty, on the banks of the Saraswati River in the city of Patan. It has seven levels, each decorated with stone carvings and sculptures depicting religious and secular themes and literary works. After the change in the river course in the 13th century, it was no longer in use and got covered with silt, which allowed for its preservation.[42] |\n\n[P8] (from 34 COM 8B.17 - Decision)\nThe Jantar Mantar observatory in Jaipur constitutes the most significant and best preserved set of fixed monumental instruments built in India in the first half of the 18th century; some of them are the largest ever built in their categories. Designed for the observation of astronomical positions with the naked eye, they embody several architectural and instrumental innovations. The observatory forms part of a tradition of Ptolemaic positional astronomy which was shared by many civilizations. It contributed by this type of observation to the completion of the astronomical tables of Zij. It is a late and ultimate monumental culmination of this tradition.\nThrough the impetus of its creator, the prince Jai Singh II, the observatory was a meeting point for different scientific cultures, and gave rise to widespread social practices linked to cosmology. It was also a symbol of royal authority, through its urban dimensions, its control of time, and its rational and astrological forecasting capacities. The observatory is the monumental embodiment of the coming together of needs which were at the same time political, scientific, and religious.\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -717,14 +727,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2887,
+ "input_tokens": 2489,
  "input_tokens_system": 552,
- "input_tokens_user": 2335,
+ "input_tokens_user": 1937,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
- "errors": [
-  "search tavily (In what year was the 18th-century astronomical observatory b): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432",
-  "search tavily (18th-century astronomical observatory built Sawai Jai Singh ): HTTPStatusError Client error '432 ' for url 'https://api.tavily.com/search'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/432"
- ],
- "seconds": 9.9
+ "errors": [],
+ "seconds": 12.0
 }

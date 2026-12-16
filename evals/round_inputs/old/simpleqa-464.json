@@ -1,0 +1,757 @@
+{
+ "id": "simpleqa-464",
+ "question": "What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress?",
+ "category": "simpleqa",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress?",
+  "long-stalled trade agreement South Korea came effect U.S Congress"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "long-stalled trade agreement South Korea came effect U.S Congress",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.875,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "long-stalled trade agreement South Korea came effect U.S Congress",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.907,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "long-stalled trade agreement South Korea came effect U.S Congress",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.36,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.734,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.781,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "long-stalled trade agreement South Korea came effect U.S Congress",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.766,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.922,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "long-stalled trade agreement South Korea came effect U.S Congress": [
+   {
+    "rank": 1,
+    "url": "https://www.bbc.com/news/world-asia-17377444",
+    "title": "Trade deal between South Korea and the US takes effect - BBC News",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "http://koreauspartnership.org/news/index.htm",
+    "title": "KORUS FTA in the News :: Korea-U.S. Trade Partnership",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://finance.yahoo.com/news/long-delayed-skorea-us-trade-014811709.html",
+    "title": "Long delayed SKorea-US trade deal takes effect",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Comprehensive_and_Progressive_Agreement_for_Trans-Pacific_Partnership",
+    "title": "Comprehensive and Progressive Agreement for Trans-Pacific Partnership",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.reuters.com/article/business/landmark-us-south-korea-free-trade-pact-takes-effect-idUSL4E8EF2RD/",
+    "title": "Landmark US-South Korea free trade pact takes effect | Reuters",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.crowell.com/en/insights/client-alerts/long-stalled-trade-legislation-finally-passes-congress",
+    "title": "Long-Stalled Trade Legislation Finally Passes Congress | Crowell & Moring LLP",
+    "provider": "tavily"
+   }
+  ],
+  "What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress?": [
+   {
+    "rank": 1,
+    "url": "https://ustr.gov/trade-agreements/free-trade-agreements/korus-fta",
+    "title": "U.S. - Korea Free Trade Agreement | United States Trade Representative",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2012/march/us-korea-trade-agreement-enters-force-march-15-2012",
+    "title": "Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force | United States Trade Representative",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.today.com/news/s-korea-u-s-free-trade-deal-take-effect-march-wbna39960367",
+    "title": "S. Korea, U.S. free trade deal to take effect March 15",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/United_States%E2%80%93Korea_Free_Trade_Agreement",
+    "title": "United States–Korea Free Trade Agreement",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Comprehensive_and_Progressive_Agreement_for_Trans-Pacific_Partnership",
+    "title": "Comprehensive and Progressive Agreement for Trans-Pacific Partnership",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.grassley.senate.gov/news/news-releases/grassley-us-korea-trade-agreement-welcome-speedy-effective-date-concern",
+    "title": "Grassley: U.S.-Korea Trade Agreement is Welcome, Speedy Effective Date of Concern",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://finance.yahoo.com/news/long-delayed-skorea-us-trade-014811709.html",
+   "site": "finance.yahoo.com",
+   "title": "Long delayed SKorea-US trade deal takes effect",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2744
+  },
+  {
+   "rank": 2,
+   "url": "https://www.bbc.com/news/world-asia-17377444",
+   "site": "bbc.com",
+   "title": "Trade deal between South Korea and the US takes effect - BBC News",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1793
+  },
+  {
+   "rank": 3,
+   "url": "https://www.today.com/news/s-korea-u-s-free-trade-deal-take-effect-march-wbna39960367",
+   "site": "today.com",
+   "title": "S. Korea, U.S. free trade deal to take effect March 15",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4045
+  },
+  {
+   "rank": 4,
+   "url": "https://www.crowell.com/en/insights/client-alerts/long-stalled-trade-legislation-finally-passes-congress",
+   "site": "crowell.com",
+   "title": "Long-Stalled Trade Legislation Finally Passes Congress | Crowell & Moring LLP",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9374
+  },
+  {
+   "rank": 5,
+   "url": "http://koreauspartnership.org/news/index.htm",
+   "site": "koreauspartnership.org",
+   "title": "KORUS FTA in the News :: Korea-U.S. Trade Partnership",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3539
+  },
+  {
+   "rank": 6,
+   "url": "https://www.grassley.senate.gov/news/news-releases/grassley-us-korea-trade-agreement-welcome-speedy-effective-date-concern",
+   "site": "grassley.senate.gov",
+   "title": "Grassley: U.S.-Korea Trade Agreement is Welcome, Speedy Effective Date of Concern",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.reuters.com/article/business/landmark-us-south-korea-free-trade-pact-takes-effect-idUSL4E8EF2RD/",
+   "site": "reuters.com",
+   "title": "Landmark US-South Korea free trade pact takes effect | Reuters",
+   "verdict": "blocked",
+   "note": "HTTP 401",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/United_States%E2%80%93Korea_Free_Trade_Agreement",
+   "site": "en.wikipedia.org",
+   "title": "United States–Korea Free Trade Agreement",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 37449
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Comprehensive_and_Progressive_Agreement_for_Trans-Pacific_Partnership",
+   "site": "en.wikipedia.org",
+   "title": "Comprehensive and Progressive Agreement for Trans-Pacific Partnership",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 84596
+  },
+  {
+   "rank": 10,
+   "url": "https://ustr.gov/trade-agreements/free-trade-agreements/korus-fta",
+   "site": "ustr.gov",
+   "title": "U.S. - Korea Free Trade Agreement | United States Trade Representative",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4977
+  },
+  {
+   "rank": 11,
+   "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2012/march/us-korea-trade-agreement-enters-force-march-15-2012",
+   "site": "ustr.gov",
+   "title": "Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force | United States Trade Representative",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7274
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://finance.yahoo.com/news/long-delayed-skorea-us-trade-014811709.html",
+   "title": "Long delayed SKorea-US trade deal takes effect",
+   "start": 0,
+   "context": "",
+   "words": 150,
+   "text": "SEOUL, South Korea (AP) -- A long-stalled free trade deal between South Korea and the United States went into effect at midnight Wednesday about five years after the two countries struck the accord aimed at slashing tariffs and other trade barriers.\nThe deal, which triggered heated debate in both countries, faces lingering resistance in South Korea with the main liberal opposition party pledging to seek a renegotiation if it wins December's presidential election. Activists also say they will continue to rally for the deal's nullification.\nProponents say it will boost trade and the half-century alliance between the U.S. and South Korea, but critics say it favors the United States over South Korean workers.\nThe deal would give South Korean companies improved access to U.S. markets, widen consumers' choice of products and create 350,000 jobs over the next 10 years, the Ministry of Foreign Affairs and Trade said in a statement."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.bbc.com/news/world-asia-17377444",
+   "title": "Trade deal between South Korea and the US takes effect",
+   "start": 0,
+   "context": "",
+   "words": 310,
+   "text": "The long-delayed free trade agreement between South Korea and the US has come into effect, amid protests in Seoul.\nThe deal, signed five years ago, is the biggest such agreement for the US in 16 years and comes as Seoul is trying to open its markets to other trading partners.\nUS President Barack Obama spoke with South Korean President Lee Myung-bak on the phone to mark the launch.\nBut many South Koreans expressed scepticism about who will benefit.\nFirst signed in 2007, the deal was approved by the US Congress and ratified by the South Korean parliament last year.\nUnder the deal, tariffs on 80% of products traded between the two countries will disappear immediately, with 95% of trade being covered within five years.\nDuring a 10-minute phone call with Mr Obama, Mr Lee said he believes the agreement is a good model for global free trade, Mr Lee's office said in a statement.\nMr Obama thanked Mr Lee for South Korea's \"cooperation in getting the deal implemented\", according to a press statement from the White House.\nOfficials in South Korea hope the agreement with the US will create more than 300,000 jobs over the next 10 years and boost economic growth.\nBut not everyone is happy with the deal, reports the BBC's Lucy Williamson, in Seoul. Farmers and small business owners say that they will end up paying the price for a rise in car and electronic exports by South Korea's big companies.\nActivists also say they will continue to protest against the deal, with a number staging a rally in Seoul on Wednesday, calling for the deal to be scrapped.\nAside from the US, South Korea also has a free-trade agreement with the European Union and is in talks with China about negotiating a similar deal.\n  - Published14 March 2012\n  - Published22 November 2011\n  - Published13 October 2011"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/United_States%E2%80%93Korea_Free_Trade_Agreement",
+   "title": "United States–Korea Free Trade Agreement - Wikipedia",
+   "start": 326,
+   "context": "",
+   "words": 139,
+   "text": "The United States–Korea Free Trade Agreement (officially: Free Trade Agreement Between the United States of America and the Republic of Korea),[1] also known as KORUS FTA,[2] is a trade agreement between the United States and South Korea. Negotiations were announced on February 2, 2006, and concluded on April 1, 2007. The treaty was first signed on June 30, 2007, with a renegotiated version signed in early December 2010.[3][4]\nThe agreement was ratified by the United States on October 12, 2011, with the Senate passing it 83–15[5] and the House 278–151.[6] It was ratified by the National Assembly of South Korea on November 22, 2011, with a vote of 151–7, with 12 abstentions.[7] The agreement entered into effect in March 2012.[8] Another renegotiation took place from late 2017 to late March 2018, when an agreement was reached between both governments.[9]"
+  },
+  {
+   "id": "P4",
+   "url": "https://www.today.com/news/s-korea-u-s-free-trade-deal-take-effect-march-wbna39960367",
+   "title": "S. Korea, U.S. free trade deal to take effect March 15",
+   "start": 0,
+   "context": "",
+   "words": 152,
+   "text": "A long-delayed free trade deal between the United States and South Korea will go into effect on March 15 following months of technical-level talks, officials said on Tuesday, cheering business groups that have waited years for the day.\nThe pact was signed nearly five years ago but faced tough resistance from some industry and agricultural interests in both countries. It may face still more hurdles in South Korea, where the opposition party has said it will try to repeal it.\nSouth Korea's Minister for Trade Park Tae-ho told reporters implementation of the deal would help South Korean exporters who have lost sales to Europe because of that continent's debt crisis that has hurt consumer and business demand.\n\"Coming at a time such as this, the U.S. free trade agreement is a positive opportunity for our exports to the United States, which is the world's largest developed market, to grow significantly,\" he said."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.crowell.com/en/insights/client-alerts/long-stalled-trade-legislation-finally-passes-congress",
+   "title": "Long-Stalled Trade Legislation Finally Passes Congress",
+   "start": 0,
+   "context": "",
+   "words": 107,
+   "text": "Long-Stalled Trade Legislation Finally Passes Congress\nClient Alert | 5 min read | 10.17.11\nSpurred by the visit of South Korean President Lee Myung-bak, Congress has passed three long-stalled Free Trade Agreements (\"FTAs\") with South Korea, Panama and Colombia, which now await signature on President Obama 's desk and mark the first major trade policy initiative of his administration. Congress simultaneously passed bills that retroactively extend the Generalized System of Preferences (\"GSP\") and the Trade Adjustment Assistance (\"TAA\") programs, which the White House had made a condition of its support for the FTAs. The following is a brief overview of the key legislation enacted:\nFree Trade Agreements"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.today.com/news/s-korea-u-s-free-trade-deal-take-effect-march-wbna39960367",
+   "title": "S. Korea, U.S. free trade deal to take effect March 15",
+   "start": 1821,
+   "context": "",
+   "words": 120,
+   "text": "Meanwhile, Representative Dave Camp, Republican chairman of the House of Representatives Ways and Means Committee, urged President Barack Obama's administration to also bring two other long-delayed trade pacts with Colombia and Panama into force \"as quickly as possible.\"\nCongress passed all three agreements in October.\nThe Obama administration has said it is working to implement the two Latin American deals as soon as possible, but has not given a precise timetable for that.\nThe U.S.-South Korea deal will eliminate Seoul's duties on almost 80 percent of U.S. industrial products and almost 67 percent of U.S. farm goods on its first day of entry into force.\nCommitments opening up South Korea's $580 billion services market also take effect beginning March 15."
+  },
+  {
+   "id": "P7",
+   "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2012/march/us-korea-trade-agreement-enters-force-march-15-2012",
+   "title": "Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force",
+   "start": 1317,
+   "context": "",
+   "words": 145,
+   "text": "In December 2010, President Obama announced the successful resolution of outstanding issues with the U.S.-Korea trade agreement, setting the stage for Congressional approval of an agreement estimated to support 70,000 American jobs from increased goods exports alone, with additional jobs potential from the further opening of Korea’s large services market to American firms and the elimination of non-tariff measures. Congress approved the pact in October 2011, with the largest-ever recorded vote of support in the U.S. Senate for a pending trade agreement.\nThe U.S.-Korea trade agreement is an integral part of the President’s efforts to increase opportunities for U.S. businesses, farmers and workers through improved access for their products and services in foreign markets, and supports the President’s National Export Initiative goal of doubling of U.S. exports in 5 years. For more on this agreement and its benefits for U.S. businesses and workers, visit http://www.ustr.gov/uskoreaFTA"
+  },
+  {
+   "id": "P8",
+   "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2012/march/us-korea-trade-agreement-enters-force-march-15-2012",
+   "title": "Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force",
+   "start": 0,
+   "context": "",
+   "words": 98,
+   "text": "Washington, D.C. – United States Trade Representative Ron Kirk today applauded the entry into force on March 15, 2012, of the U.S.-Korea trade agreement. At President Obama’s direction, the Office of the U.S. Trade Representative worked with Congress, stakeholders, and the Korean government to address outstanding issues with the agreement and win its overwhelming bipartisan approval in Congress last fall. Today, thousands of tariffs on U.S. exports to Korea will be eliminated, non-tariff barriers to U.S. goods and services will come down, and new protections will come into place for U.S. exporters, investors, and intellectual property rights holders."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Long delayed SKorea-US trade deal takes effect)\nSEOUL, South Korea (AP) -- A long-stalled free trade deal between South Korea and the United States went into effect at midnight Wednesday about five years after the two countries struck the accord aimed at slashing tariffs and other trade barriers.\nThe deal, which triggered heated debate in both countries, faces lingering resistance in South Korea with the main liberal opposition party pledging to seek a renegotiation if it wins December's presidential election. Activists also say they will continue to rally for the deal's nullification.\nProponents say it will boost trade and the half-century alliance between the U.S. and South Korea, but critics say it favors the United States over South Korean workers.\nThe deal would give South Korean companies improved access to U.S. markets, widen consumers' choice of products and create 350,000 jobs over the next 10 years, the Ministry of Foreign Affairs and Trade said in a statement.\n\n[P2] (from Trade deal between South Korea and the US takes effect)\nThe long-delayed free trade agreement between South Korea and the US has come into effect, amid protests in Seoul.\nThe deal, signed five years ago, is the biggest such agreement for the US in 16 years and comes as Seoul is trying to open its markets to other trading partners.\nUS President Barack Obama spoke with South Korean President Lee Myung-bak on the phone to mark the launch.\nBut many South Koreans expressed scepticism about who will benefit.\nFirst signed in 2007, the deal was approved by the US Congress and ratified by the South Korean parliament last year.\nUnder the deal, tariffs on 80% of products traded between the two countries will disappear immediately, with 95% of trade being covered within five years.\nDuring a 10-minute phone call with Mr Obama, Mr Lee said he believes the agreement is a good model for global free trade, Mr Lee's office said in a statement.\nMr Obama thanked Mr Lee for South Korea's \"cooperation in getting the deal implemented\", according to a press statement from the White House.\nOfficials in South Korea hope the agreement with the US will create more than 300,000 jobs over the next 10 years and boost economic growth.\nBut not everyone is happy with the deal, reports the BBC's Lucy Williamson, in Seoul. Farmers and small business owners say that they will end up paying the price for a rise in car and electronic exports by South Korea's big companies.\nActivists also say they will continue to protest against the deal, with a number staging a rally in Seoul on Wednesday, calling for the deal to be scrapped.\nAside from the US, South Korea also has a free-trade agreement with the European Union and is in talks with China about negotiating a similar deal.\n  - Published14 March 2012\n  - Published22 November 2011\n  - Published13 October 2011\n\n[P3] (from United States–Korea Free Trade Agreement - Wikipedia)\nThe United States–Korea Free Trade Agreement (officially: Free Trade Agreement Between the United States of America and the Republic of Korea),[1] also known as KORUS FTA,[2] is a trade agreement between the United States and South Korea. Negotiations were announced on February 2, 2006, and concluded on April 1, 2007. The treaty was first signed on June 30, 2007, with a renegotiated version signed in early December 2010.[3][4]\nThe agreement was ratified by the United States on October 12, 2011, with the Senate passing it 83–15[5] and the House 278–151.[6] It was ratified by the National Assembly of South Korea on November 22, 2011, with a vote of 151–7, with 12 abstentions.[7] The agreement entered into effect in March 2012.[8] Another renegotiation took place from late 2017 to late March 2018, when an agreement was reached between both governments.[9]\n\n[P4] (from S. Korea, U.S. free trade deal to take effect March 15)\nA long-delayed free trade deal between the United States and South Korea will go into effect on March 15 following months of technical-level talks, officials said on Tuesday, cheering business groups that have waited years for the day.\nThe pact was signed nearly five years ago but faced tough resistance from some industry and agricultural interests in both countries. It may face still more hurdles in South Korea, where the opposition party has said it will try to repeal it.\nSouth Korea's Minister for Trade Park Tae-ho told reporters implementation of the deal would help South Korean exporters who have lost sales to Europe because of that continent's debt crisis that has hurt consumer and business demand.\n\"Coming at a time such as this, the U.S. free trade agreement is a positive opportunity for our exports to the United States, which is the world's largest developed market, to grow significantly,\" he said.\n\n[P5] (from Long-Stalled Trade Legislation Finally Passes Congress)\nLong-Stalled Trade Legislation Finally Passes Congress\nClient Alert | 5 min read | 10.17.11\nSpurred by the visit of South Korean President Lee Myung-bak, Congress has passed three long-stalled Free Trade Agreements (\"FTAs\") with South Korea, Panama and Colombia, which now await signature on President Obama 's desk and mark the first major trade policy initiative of his administration. Congress simultaneously passed bills that retroactively extend the Generalized System of Preferences (\"GSP\") and the Trade Adjustment Assistance (\"TAA\") programs, which the White House had made a condition of its support for the FTAs. The following is a brief overview of the key legislation enacted:\nFree Trade Agreements\n\n[P6] (from S. Korea, U.S. free trade deal to take effect March 15)\nMeanwhile, Representative Dave Camp, Republican chairman of the House of Representatives Ways and Means Committee, urged President Barack Obama's administration to also bring two other long-delayed trade pacts with Colombia and Panama into force \"as quickly as possible.\"\nCongress passed all three agreements in October.\nThe Obama administration has said it is working to implement the two Latin American deals as soon as possible, but has not given a precise timetable for that.\nThe U.S.-South Korea deal will eliminate Seoul's duties on almost 80 percent of U.S. industrial products and almost 67 percent of U.S. farm goods on its first day of entry into force.\nCommitments opening up South Korea's $580 billion services market also take effect beginning March 15.\n\n[P7] (from Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force)\nIn December 2010, President Obama announced the successful resolution of outstanding issues with the U.S.-Korea trade agreement, setting the stage for Congressional approval of an agreement estimated to support 70,000 American jobs from increased goods exports alone, with additional jobs potential from the further opening of Korea’s large services market to American firms and the elimination of non-tariff measures. Congress approved the pact in October 2011, with the largest-ever recorded vote of support in the U.S. Senate for a pending trade agreement.\nThe U.S.-Korea trade agreement is an integral part of the President’s efforts to increase opportunities for U.S. businesses, farmers and workers through improved access for their products and services in foreign markets, and supports the President’s National Export Initiative goal of doubling of U.S. exports in 5 years. For more on this agreement and its benefits for U.S. businesses and workers, visit http://www.ustr.gov/uskoreaFTA\n\n[P8] (from Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force)\nWashington, D.C. – United States Trade Representative Ron Kirk today applauded the entry into force on March 15, 2012, of the U.S.-Korea trade agreement. At President Obama’s direction, the Office of the U.S. Trade Representative worked with Congress, stakeholders, and the Korean government to address outstanding issues with the agreement and win its overwhelming bipartisan approval in Congress last fall. Today, thousands of tariffs on U.S. exports to Korea will be eliminated, non-tariff barriers to U.S. goods and services will come down, and new protections will come into place for U.S. exporters, investors, and intellectual property rights holders.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2346,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1794,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.5
+}

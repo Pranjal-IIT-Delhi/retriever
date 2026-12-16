@@ -1,0 +1,737 @@
+{
+ "id": "fact-everest",
+ "question": "On the border of which two countries is Mount Everest?",
+ "category": "fact",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On the border of which two countries is Mount Everest?",
+  "border two countries Mount Everest"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "border two countries Mount Everest",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.859,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "On the border of which two countries is Mount Everest?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "border two countries Mount Everest",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.047,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On the border of which two countries is Mount Everest?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On the border of which two countries is Mount Everest?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.281,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "border two countries Mount Everest",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.891,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On the border of which two countries is Mount Everest?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.219,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "border two countries Mount Everest",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.391,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "On the border of which two countries is Mount Everest?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+    "title": "Mount Everest",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://testbook.com/question-answer/mount-everest-lies-on-the-border-between-which-two--6882cc38b6c570f3ab89506c",
+    "title": "[Solved] Mount Everest lies on the border between which two countries",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://kids.britannica.com/scholars/article/Mount-Everest/33358",
+    "title": "Mount Everest\n                    \n                \n                - Scholars | Britannica Kids | Encyclopedia",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.trexmount.com/blog/which-country-is-mount-everest-in",
+    "title": "Which Country is Mount Everest in 2026? Nepal, China, or Both?",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Everest%3A_The_Other_Side",
+    "title": "Everest: The Other Side",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://education.nationalgeographic.org/resource/mount-everest/",
+    "title": "Mount Everest",
+    "provider": "exa"
+   }
+  ],
+  "border two countries Mount Everest": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+    "title": "Mount Everest",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://testbook.com/question-answer/mount-everest-lies-on-the-border-between-which-two--6882cc38b6c570f3ab89506c",
+    "title": "[Solved] Mount Everest lies on the border between which two countries",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.majestictrailsnepal.com/blogs/does-mount-everest-belong-to-nepal-or-china",
+    "title": "What Country Is Mount Everest In? Nepal, China & the Truth",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Everest%3A_The_Other_Side",
+    "title": "Everest: The Other Side",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
+    "title": "Where is Mt Everest located? Location, Map, Country & Height",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.burningcompass.com/on-world-map/where-is-mount-everest.html",
+    "title": "Where is Mount Everest Located ? - Mount Everest on World Map",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.trexmount.com/blog/which-country-is-mount-everest-in",
+   "site": "trexmount.com",
+   "title": "Which Country is Mount Everest in 2026? Nepal, China, or Both?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13255
+  },
+  {
+   "rank": 2,
+   "url": "https://testbook.com/question-answer/mount-everest-lies-on-the-border-between-which-two--6882cc38b6c570f3ab89506c",
+   "site": "testbook.com",
+   "title": "[Solved] Mount Everest lies on the border between which two countries",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2842
+  },
+  {
+   "rank": 3,
+   "url": "https://www.majestictrailsnepal.com/blogs/does-mount-everest-belong-to-nepal-or-china",
+   "site": "majestictrailsnepal.com",
+   "title": "What Country Is Mount Everest In? Nepal, China & the Truth",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 28612
+  },
+  {
+   "rank": 4,
+   "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
+   "site": "nepalhikingteam.com",
+   "title": "Where is Mt Everest located? Location, Map, Country & Height",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 35357
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+   "site": "en.wikipedia.org",
+   "title": "Mount Everest",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 153619
+  },
+  {
+   "rank": 6,
+   "url": "https://www.burningcompass.com/on-world-map/where-is-mount-everest.html",
+   "site": "burningcompass.com",
+   "title": "Where is Mount Everest Located ? - Mount Everest on World Map",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Everest%3A_The_Other_Side",
+   "site": "en.wikipedia.org",
+   "title": "Everest: The Other Side",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9889
+  },
+  {
+   "rank": 8,
+   "url": "https://education.nationalgeographic.org/resource/mount-everest/",
+   "site": "education.nationalgeographic.org",
+   "title": "Mount Everest",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4781
+  },
+  {
+   "rank": 9,
+   "url": "https://kids.britannica.com/scholars/article/Mount-Everest/33358",
+   "site": "kids.britannica.com",
+   "title": "Mount Everest\n                    \n                \n                - Scholars | Britannica Kids | Encyclopedia",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.majestictrailsnepal.com/blogs/does-mount-everest-belong-to-nepal-or-china",
+   "title": "What Country Is Mount Everest In? Nepal, China & the Truth",
+   "start": 13927,
+   "context": "",
+   "words": 42,
+   "text": "Mount Everest's border is shared between Nepal and China (Tibet). The summit of Mount Everest sits exactly on the international border between these two countries, with the southern face in Nepal and the northern face in the Tibet Autonomous Region of China."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.trexmount.com/blog/which-country-is-mount-everest-in",
+   "title": "Which Country is Mount Everest in 2026? Nepal, China, or Both?",
+   "start": 0,
+   "context": "",
+   "words": 134,
+   "text": "Popular Searches\nSo, which country is Mount Everest in? Mount Everest sits on the border of two countries: Nepal and Tibet (administered by China). The southern face belongs to Nepal, while the northern face falls under Tibetan territory, which is governed by China. So, the straightforward answer is that Everest belongs to both, but Nepal is where most climbers begin their journey, and where the mountain holds its deepest cultural and commercial roots.\nMount Everest lies between Nepal and Tibet, China is a straightforward answer to the question “Which country is Mount Everest in?” The border runs directly across the summit, meaning the peak is shared. However, the Government of Nepal officially recognizes Everest as part of its territory on the southern side, and China administers the northern side through the Tibet Autonomous Region."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.majestictrailsnepal.com/blogs/does-mount-everest-belong-to-nepal-or-china",
+   "title": "What Country Is Mount Everest In? Nepal, China & the Truth",
+   "start": 17366,
+   "context": "",
+   "words": 111,
+   "text": "Why people might think Mount Everest borders Japan:\nMount Everest has only two border-sharing countries — Nepal on the southern face (which includes the standard climbing route and the Everest Base Camp Trek) and China (Tibet Autonomous Region) on the northern face (which includes the alternate climbing route via the North Col). No other country touches the Mount Everest border. Japan is in East Asia; Mount Everest is in South Asia.\nShort answer: No, Mount Everest does not border Japan. Mount Everest is on the border between Nepal and China (Tibet). Japan is approximately 4,500 km east of Mount Everest, separated by China, the East China Sea, and the Pacific Ocean."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
+   "title": "Where is Mt Everest located? Location, Map, Country & Height",
+   "start": 921,
+   "context": "",
+   "words": 87,
+   "text": "Mount Everest is located on the border between Nepal and Tibet (China), within the Mahalangur sub-range of the Himalayas. Mount everest is not in India & Pakistan and it is true. It stands on the Tibetan Plateau and is a shared natural wonder between these two regions, with the summit sitting precisely on the international border. On the Nepalese side, Mt Everest is located in the Solukhumbu District and Sagarmatha National Park, while on the Chinese side, it is in the Tingri County of the Tibetan Plateau."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.majestictrailsnepal.com/blogs/does-mount-everest-belong-to-nepal-or-china",
+   "title": "What Country Is Mount Everest In? Nepal, China & the Truth",
+   "start": 14491,
+   "context": "",
+   "words": 162,
+   "text": "Important context for the Mount Everest border question:\nDespite the technical border position, Mount Everest is overwhelmingly associated with Nepal because the 1953 first ascent by Hillary and Tenzing Norgay was from the Nepal side, the Sherpa community that supports all climbing expeditions is Nepali, the iconic Everest Base Camp Trek goes entirely through Nepal, all major trekking infrastructure (Lukla, Namche Bazaar, Tengboche) is in Nepal, and Mount Everest's Nepali name \"Sagarmatha\" is more widely known than the Tibetan name \"Chomolungma.\"\nShort answer: Mount Everest sits on the border between Nepal and China (Tibet). The summit itself is exactly on this international border — making both countries the official border-sharing nations of the world's highest mountain.\nNo, Mount Everest is not located in the Alps. Mount Everest is located in the Himalayas, a completely different mountain range on a different continent. The Alps are in Europe, while the Himalayas are in Asia. These are two separate mountain systems with no geographic connection."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
+   "title": "Where is Mt Everest located? Location, Map, Country & Height",
+   "start": 2681,
+   "context": "",
+   "words": 168,
+   "text": "Wondering where Mount Everest is or which country it belongs to? You’re not alone thousands and millions of searches like \"Where is Mount Everest located?\", \"Mount Everest in which country?\", and \"Mount Everest height\" are among the most frequently asked questions online.\nTo clarify: Mount Everest is located on the border of Nepal and the Tibet Autonomous Region of China, with its most popular access route and southern face lying entirely within Nepal.\nSo if you're asking \"What country is Mount Everest in?\", the answer is Nepal and China.\nKnown locally as Sagarmatha and standing at a breathtaking height of 8,848.86 meters and in kilometres is 8.84886 km (29,031.7 feet), Everest is more than just the world’s tallest mountain it’s a cultural icon, a natural wonder, and a dream for adventurers. In this blog about Mount Everest, we’ll take you beyond just facts like \"Everest height\" or \"Mt Everest country\". We’ll explore its location, meaning, significance, and how you can experience it up close right here in Nepal."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.trexmount.com/blog/which-country-is-mount-everest-in",
+   "title": "Which Country is Mount Everest in 2026? Nepal, China, or Both?",
+   "start": 11798,
+   "context": "",
+   "words": 164,
+   "text": "Under clear conditions, Mount Everest is visible from certain high vantage points in and around Kathmandu, such as Nagarkot and Chandragiri Hill. However, it is not easily visible from the city center because of the low hills in the foreground. The clearest views are typically available in the early morning during autumn and winter when the air is dry, and visibility is high.\nMount Everest is located in both Nepal and China (Tibet). The question of which country is Mount Everest in does not have a single answer, because the summit sits directly on the border between the two nations. The southern face and the most popular climbing route fall within Nepal, while the northern face lies in the Tibet Autonomous Region, governed by China. Most climbers, trekkers, and tourism operators associate Everest with Nepal due to its well-developed infrastructure, accessible trekking routes, and the cultural legacy of the Sherpa community. That said, both countries hold legal and geographical claims to this iconic peak."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
+   "title": "Where is Mt Everest located? Location, Map, Country & Height",
+   "start": 1433,
+   "context": "",
+   "words": 219,
+   "text": "| Everest Where is Mount Everest Located in the world? Find out in Detail |  | \n|---|---|\n| Mountain Name | Mount Everest is in which country | \n| Local Name of Mount Everest | Sagarmatha, which means \"Forehead of the Sky Chomolungma (or Qomolangma), meaning \"Goddess Mother of the World. | \n| Continent | Asia | \n| Mountain Range of Mt Everest | Himalayas | \n| Significance | Highest mountain in the world | \n| Specific Range | Mahalangur Himal (or Mahalangur Range, sub-range of the larger Himalayas) | \n| Coordinates of Highest peak | The summit is approximately 27°59′N latitude and 86°9250′E longitude | \n| Country Location of Mount Everest | Border between Nepal and the Tibet Autonomous Region of China | \n| On the Border | The peak of Mount Everest sits directly on the international border between the two countries | \n| Nepal Side (South) | In Nepal, the mountain is in the Sagarmatha National Park, within the Solukhumbu District. The park is a UNESCO World Heritage site known for its rich biodiversity. | \n| China side (North) | The northern face of Everest is in Tingri County, part of the Xigazê Prefecture in Tibet. This side is protected by the Qomolangma National Nature Preserve. | \n| Park | Sagarmatha National Park of Nepal |"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn the border of which two countries is Mount Everest?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from What Country Is Mount Everest In? Nepal, China & the Truth)\nMount Everest's border is shared between Nepal and China (Tibet). The summit of Mount Everest sits exactly on the international border between these two countries, with the southern face in Nepal and the northern face in the Tibet Autonomous Region of China.\n\n[P2] (from Which Country is Mount Everest in 2026? Nepal, China, or Both?)\nPopular Searches\nSo, which country is Mount Everest in? Mount Everest sits on the border of two countries: Nepal and Tibet (administered by China). The southern face belongs to Nepal, while the northern face falls under Tibetan territory, which is governed by China. So, the straightforward answer is that Everest belongs to both, but Nepal is where most climbers begin their journey, and where the mountain holds its deepest cultural and commercial roots.\nMount Everest lies between Nepal and Tibet, China is a straightforward answer to the question “Which country is Mount Everest in?” The border runs directly across the summit, meaning the peak is shared. However, the Government of Nepal officially recognizes Everest as part of its territory on the southern side, and China administers the northern side through the Tibet Autonomous Region.\n\n[P3] (from What Country Is Mount Everest In? Nepal, China & the Truth)\nWhy people might think Mount Everest borders Japan:\nMount Everest has only two border-sharing countries — Nepal on the southern face (which includes the standard climbing route and the Everest Base Camp Trek) and China (Tibet Autonomous Region) on the northern face (which includes the alternate climbing route via the North Col). No other country touches the Mount Everest border. Japan is in East Asia; Mount Everest is in South Asia.\nShort answer: No, Mount Everest does not border Japan. Mount Everest is on the border between Nepal and China (Tibet). Japan is approximately 4,500 km east of Mount Everest, separated by China, the East China Sea, and the Pacific Ocean.\n\n[P4] (from Where is Mt Everest located? Location, Map, Country & Height)\nMount Everest is located on the border between Nepal and Tibet (China), within the Mahalangur sub-range of the Himalayas. Mount everest is not in India & Pakistan and it is true. It stands on the Tibetan Plateau and is a shared natural wonder between these two regions, with the summit sitting precisely on the international border. On the Nepalese side, Mt Everest is located in the Solukhumbu District and Sagarmatha National Park, while on the Chinese side, it is in the Tingri County of the Tibetan Plateau.\n\n[P5] (from What Country Is Mount Everest In? Nepal, China & the Truth)\nImportant context for the Mount Everest border question:\nDespite the technical border position, Mount Everest is overwhelmingly associated with Nepal because the 1953 first ascent by Hillary and Tenzing Norgay was from the Nepal side, the Sherpa community that supports all climbing expeditions is Nepali, the iconic Everest Base Camp Trek goes entirely through Nepal, all major trekking infrastructure (Lukla, Namche Bazaar, Tengboche) is in Nepal, and Mount Everest's Nepali name \"Sagarmatha\" is more widely known than the Tibetan name \"Chomolungma.\"\nShort answer: Mount Everest sits on the border between Nepal and China (Tibet). The summit itself is exactly on this international border — making both countries the official border-sharing nations of the world's highest mountain.\nNo, Mount Everest is not located in the Alps. Mount Everest is located in the Himalayas, a completely different mountain range on a different continent. The Alps are in Europe, while the Himalayas are in Asia. These are two separate mountain systems with no geographic connection.\n\n[P6] (from Where is Mt Everest located? Location, Map, Country & Height)\nWondering where Mount Everest is or which country it belongs to? You’re not alone thousands and millions of searches like \"Where is Mount Everest located?\", \"Mount Everest in which country?\", and \"Mount Everest height\" are among the most frequently asked questions online.\nTo clarify: Mount Everest is located on the border of Nepal and the Tibet Autonomous Region of China, with its most popular access route and southern face lying entirely within Nepal.\nSo if you're asking \"What country is Mount Everest in?\", the answer is Nepal and China.\nKnown locally as Sagarmatha and standing at a breathtaking height of 8,848.86 meters and in kilometres is 8.84886 km (29,031.7 feet), Everest is more than just the world’s tallest mountain it’s a cultural icon, a natural wonder, and a dream for adventurers. In this blog about Mount Everest, we’ll take you beyond just facts like \"Everest height\" or \"Mt Everest country\". We’ll explore its location, meaning, significance, and how you can experience it up close right here in Nepal.\n\n[P7] (from Which Country is Mount Everest in 2026? Nepal, China, or Both?)\nUnder clear conditions, Mount Everest is visible from certain high vantage points in and around Kathmandu, such as Nagarkot and Chandragiri Hill. However, it is not easily visible from the city center because of the low hills in the foreground. The clearest views are typically available in the early morning during autumn and winter when the air is dry, and visibility is high.\nMount Everest is located in both Nepal and China (Tibet). The question of which country is Mount Everest in does not have a single answer, because the summit sits directly on the border between the two nations. The southern face and the most popular climbing route fall within Nepal, while the northern face lies in the Tibet Autonomous Region, governed by China. Most climbers, trekkers, and tourism operators associate Everest with Nepal due to its well-developed infrastructure, accessible trekking routes, and the cultural legacy of the Sherpa community. That said, both countries hold legal and geographical claims to this iconic peak.\n\n[P8] (from Where is Mt Everest located? Location, Map, Country & Height)\n| Everest Where is Mount Everest Located in the world? Find out in Detail |  | \n|---|---|\n| Mountain Name | Mount Everest is in which country | \n| Local Name of Mount Everest | Sagarmatha, which means \"Forehead of the Sky Chomolungma (or Qomolangma), meaning \"Goddess Mother of the World. | \n| Continent | Asia | \n| Mountain Range of Mt Everest | Himalayas | \n| Significance | Highest mountain in the world | \n| Specific Range | Mahalangur Himal (or Mahalangur Range, sub-range of the larger Himalayas) | \n| Coordinates of Highest peak | The summit is approximately 27°59′N latitude and 86°9250′E longitude | \n| Country Location of Mount Everest | Border between Nepal and the Tibet Autonomous Region of China | \n| On the Border | The peak of Mount Everest sits directly on the international border between the two countries | \n| Nepal Side (South) | In Nepal, the mountain is in the Sagarmatha National Park, within the Solukhumbu District. The park is a UNESCO World Heritage site known for its rich biodiversity. | \n| China side (North) | The northern face of Everest is in Tingri County, part of the Xigazê Prefecture in Tibet. This side is protected by the Qomolangma National Nature Preserve. | \n| Park | Sagarmatha National Park of Nepal |\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2125,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1573,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 7.1
+}

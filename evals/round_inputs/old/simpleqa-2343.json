@@ -1,0 +1,717 @@
+{
+ "id": "simpleqa-2343",
+ "question": "On what day and month was the first person born in Antarctica?",
+ "category": "simpleqa",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what day and month was the first person born in Antarctica?",
+  "first person born Antarctica"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "first person born Antarctica",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.985,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "On what day and month was the first person born in Antarctica?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.328,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "first person born Antarctica",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.313,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On what day and month was the first person born in Antarctica?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.344,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what day and month was the first person born in Antarctica?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.484,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "first person born Antarctica",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.485,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "first person born Antarctica",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.766,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On what day and month was the first person born in Antarctica?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.344,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "first person born Antarctica": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Emilio_Palma",
+    "title": "Emilio Palma",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Demographics_of_Antarctica",
+    "title": "Demographics of Antarctica",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.guinnessworldrecords.com/world-records/73079-most-southerly-birth",
+    "title": "Most southerly birth | Guinness World Records",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://brainly.com/question/40483426",
+    "title": "[FREE] Who was the first person born in Antarctica? - brainly.com",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica",
+    "title": "https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica/",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://explorersweb.com/born-in-antarctica-the-white-continent-has-11-citizens/",
+    "title": "Born in Antarctica: The White Continent Has 11 'Citizens'",
+    "provider": "jina"
+   }
+  ],
+  "On what day and month was the first person born in Antarctica?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Emilio_Palma",
+    "title": "Emilio Palma",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Demographics_of_Antarctica",
+    "title": "Demographics of Antarctica",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.guinnessworldrecords.com/world-records/73079-most-southerly-birth",
+    "title": "Most southerly birth | Guinness World Records",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://brainly.com/question/40483426",
+    "title": "[FREE] Who was the first person born in Antarctica? - brainly.com",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica",
+    "title": "https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica/",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.sbrhsbreeze.org/news/2017/12/24/the-first-antarctican/",
+    "title": "The First Antarctican - The Breeze",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://brainly.com/question/40483426",
+   "site": "brainly.com",
+   "title": "[FREE] Who was the first person born in Antarctica? - brainly.com",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 5645
+  },
+  {
+   "rank": 2,
+   "url": "https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica",
+   "site": "ncesc.com",
+   "title": "https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica/",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 7548
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Emilio_Palma",
+   "site": "en.wikipedia.org",
+   "title": "Emilio Palma",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2502
+  },
+  {
+   "rank": 4,
+   "url": "https://www.sbrhsbreeze.org/news/2017/12/24/the-first-antarctican/",
+   "site": "sbrhsbreeze.org",
+   "title": "The First Antarctican - The Breeze",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1903
+  },
+  {
+   "rank": 5,
+   "url": "https://explorersweb.com/born-in-antarctica-the-white-continent-has-11-citizens/",
+   "site": "explorersweb.com",
+   "title": "Born in Antarctica: The White Continent Has 11 'Citizens'",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6609
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Demographics_of_Antarctica",
+   "site": "en.wikipedia.org",
+   "title": "Demographics of Antarctica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4811
+  },
+  {
+   "rank": 7,
+   "url": "https://www.guinnessworldrecords.com/world-records/73079-most-southerly-birth",
+   "site": "guinnessworldrecords.com",
+   "title": "Most southerly birth | Guinness World Records",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 398
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://brainly.com/question/40483426",
+   "title": "[FREE] Who was the first person born in Antarctica? - brainly.com",
+   "start": 1474,
+   "context": "",
+   "words": 151,
+   "text": "### **Explanation**\n\nThe first person born in Antarctica was Emilio Marcos de Palma. He was born on January 7, 1978, at the Argentine research station called Esperanza Base. His birth is significant because it made him the first recorded human to enter the world on this remote continent. Emilio's parents were part of the Argentine research team working at the base during this time.\n\nThe decision to have a child in Antarctica was part of Argentina's strategy to reinforce its claims to territorial rights over Antarctic regions. Following Emilio’s birth, another notable event occurred in 1984, when a girl named Jubany was born at the same base, marking her as the first female born in Antarctica.\n\nThis historic moment emphasizes the challenges and unique circumstances of living and working in such an isolated environment as Antarctica, where scientific research is crucial, and human life is primarily associated with temporary research stations."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Demographics_of_Antarctica",
+   "title": "Demographics of Antarctica - Wikipedia",
+   "start": 1064,
+   "context": "",
+   "words": 125,
+   "text": "Births\n[edit]\nAt least 11 children have been born in Antarctica.[4] The first was Emilio Marcos Palma, born on 7 January 1978 to Argentine parents at Esperanza, Hope Bay, near the tip of the Antarctic peninsula.[5] The first girl born on the Antarctic continent was Marisa De Las Nieves Delgado, born on 27 May 1978. The birth occurred at Fortín Sargento Cabral, Base Esperanza (Argentine Army).[6][7]\nJames Kerguelen Robinson of Australia, born in the Kerguelen Islands on 11 March 1859, was the first person born in the Antarctic (the world region south of the Antarctic Convergence).[8] The first human born and raised south of the Antarctic Convergence was the Norwegian Solveig Gunbjørg Jacobsen, born in the island territory of South Georgia on 8 October 1913.[9]"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica",
+   "title": "https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica/",
+   "start": 0,
+   "context": "",
+   "words": 113,
+   "text": "What year was the first person born in Antarctica?\n\nThe First Birth on the Frozen Continent: Understanding Antarctica’s Unique History\n\nThe first person born in Antarctica was Emilio Marcos Palma, an Argentine man born on January 7, 1978. His birth at the Esperanza Base on the Antarctic Peninsula marked a significant moment in the continent’s history, highlighting the unique intersection of scientific research, territorial claims, and human presence on this remote landmass. While many associate Antarctica solely with scientists and research, Emilio’s birth and those of a small number of others have etched a different narrative in the story of the southernmost continent.\n\nUnderstanding the Circumstances of the First Birth\n\nA Calculated Move"
+  },
+  {
+   "id": "P4",
+   "url": "https://brainly.com/question/40483426",
+   "title": "[FREE] Who was the first person born in Antarctica? - brainly.com",
+   "start": 629,
+   "context": "",
+   "words": 141,
+   "text": "The first known person born in Antarctica was a boy named Emilio Marcos de Palma, born on November 7, 1978. He was not born in the heart of Antarctica, but rather at the Argentine Esperanza Base, situated on the very northern tip of the Antarctic Peninsula. His birth **was part of a** plan by Argentina to strengthen their sovereignty claims over the South Atlantic and Antarctic territories. Later, in 1984, a girl named Jubany, also born at the same Argentine base, became the first female born in Antarctica.\n\nLearn more about **Antarctic Birth** here:\n\n#SPJ11\n\nEmilio Marcos de Palma was the first person born in Antarctica, arriving at the Argentine Esperanza Base on January 7, 1978. His birth was part of Argentina's efforts to assert territorial claims in the region. Later, in 1984, Jubany became the first female born in Antarctica."
+  },
+  {
+   "id": "P5",
+   "url": "https://brainly.com/question/40483426",
+   "title": "[FREE] Who was the first person born in Antarctica? - brainly.com",
+   "start": 0,
+   "context": "",
+   "words": 102,
+   "text": "Students spend **30% less time**\n\nDrop a question or upload your notes\n\nLearn faster with guided worksheets\n\nPractice tests and crush grades\n\n# Who was the first person born in Antarctica?\n\n## Community Answer\n\nThe first person born in **Antarctica** was Emilio Marcos de Palma at the Argentine **Esperanza** Base in 1978.\n\n### **Explanation**\n\nThe first person born in Antarctica was **Emilio Marcos de Palma**. He was born on January 7, 1978, at the Argentine Esperanza Base, making him the first recorded human to be born on the continent. Emilio's parents were part of the Argentine research team **stationed** at the base."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Emilio_Palma",
+   "title": "Emilio Palma - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 412,
+   "text": "Emilio Palma\n| Emilio Palma |  | \n|---|---|\n| Born | Emilio Marcos Palma 7 January 1978 | \n| Citizenship | Argentina, United Kingdom | \n| Known for | Being the first human born on the Antarctic mainland | \n| Relatives |  | \nEmilio Marcos Palma (Spanish pronunciation: [eˈmiljo ˈmaɾkos ˈpalma]; born 7 January 1978) is an Argentine man who was the first person born on the continent Antarctica.[1][2] The first person to be conceived in the continent was Juan Pablo Camacho.[3]\nBiography\n[edit]\nPalma was born in Fortín Sargento Cabral at the Esperanza Base, near the tip of the Antarctic Peninsula, and weighed 3.4 kg (7 lb 8 oz). His father, Captain Jorge Emilio Palma, was head of the Argentine Army detachment at the base.[4]\nIn late 1977, Silvia Morella de Palma, who was then seven months pregnant, was airlifted to Esperanza Base, in order to complete her pregnancy in the base.[5] Emilio Palma was born on 7 January 1978 and baptized at the Chapel of St. Francis of Assisi on the base.[6] As he was born before 1983 in land claimed by the United Kingdom, he had British citizenship at birth.[7]\nHe is featured in the Guinness Book of Records as the first person born on the continent.[8]\nSee also\n[edit]\nNotes\n[edit]\n- ↑ This area was and is still disputed between the Argentine Antarctic Territory, British Antarctic Territory and Chilean Antarctic Territory.\nReferences\n[edit]\n- ↑ Alexander Kumar; Sophie Duong (2012). \"Surviving on the Edge: Medicine in Antarctica\" (PDF). Issues (100). Control Publications: 24. ISSN 0819-8101.\n- ↑ Frye, Ellen C. (2022). \"8 - The ant-architecture of religion and spirituality in Antarctica\". In Kelman, Ilan (ed.). Antarcticness - Inspirations and imaginaries (PDF). Google Scholar: UCL Press. p. 119. ISBN 978-1-80008-146-8.\n- ↑ Camilo Bravo (25 November 2014). \"Chile en la Antártica: a treinta años del primer chileno nacido en el fin del mundo\". 24 Horas (in Spanish). Retrieved 27 January 2026.\n- ↑ \"Life found under S Pole ice shelf\". The Times. 10 January 1978.\n- ↑ \"Born Freezing: Meet Antarctica's First Citizen\". WebEcoist. Retrieved 12 July 2012.[dead link]\n- ↑ \"Chapel of San Francisco de Asís. Base Esperanza (WAP ARG-Ø4)\". Worldwide Antarctic Program. 2018-04-21. Retrieved 2025-10-28.\n- ↑ Routen, Ash (1 October 2025). \"Born in Antarctica: The White Continent Has 11 'Citizens'\". yahoo! news.\n- ↑ McWhirter, Norris (1986). 1986 Guinness book of world records. Internet Archive. Toronto; New York : Bantam Books. p. 25. ISBN 978-0-553-25454-9."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.sbrhsbreeze.org/news/2017/12/24/the-first-antarctican/",
+   "title": "The First Antarctican",
+   "start": 0,
+   "context": "",
+   "words": 317,
+   "text": "The First Antarctican\nDecember 24, 2017\nOn January 7, 1978 Argentinan Emilio Marcos Palma became the first person to be born in Antarctica. The story of why he was born on this desolate continent is fascinating and, maybe to some, comical.\nAntarctica was a continent that many different countries were competing for. This competition mostly ended when multiple countries (45 to be exact) signed the Antarctic Treaty of 1959, barring any one nation from taking over the icy continent. However, disputes still remained between Argentina and Chile. Both countries claimed the Antarctic Peninsula was a continuation of the Andes Mountains and therefore part of their own country. It is important to note the Antarctic Peninsula is basically a useless strip of land; it might have some coal, oil, and other minerals but mining or extracting of these resources would be illegal and the exact amount in the peninsula is unknown.\nThis is where Emilio Palma’s parents come into the story. His father was Captain Jorge Emilio Palma, leader of the Argentine army at Esperanza Base in Antarctica. His wife, Sílvia Morella de Palma was pregnant. The idea was if Argentina could birth the first baby in Antarctica, it would have a legitimate claim to the peninsula. She was sent to Esperanza Base in late 1977 and gave birth to Emilio Palma in early 1978. After his birth, the Argentine government banned the making of maps of Argentina that did not include Antarctica.\nChile was not about to admit defeat. After the birth of Emilio Palma, Chile sent a recently married couple to their own base to make the first baby conceived and born in Antarctica. In total, eleven children have been born in Antarctica, eight from Argentinian Esperanza Base and the other three from Chile’s Base Presidente Eduardo Frei Montalva. Ultimately, this “baby boom” ended due to the risk being too high for something with little reward."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.guinnessworldrecords.com/world-records/73079-most-southerly-birth",
+   "title": "Most southerly birth",
+   "start": 0,
+   "context": "",
+   "words": 69,
+   "text": "Most southerly birth\n- Who\n- Emilio Marcos Palma\n- What\n- First\n- Where\n- Antarctica\n- When\n- 07 January 1978\n                        At the time of his birth, Emilio Marcos Palma (Argentina) born 7 January 1978 at the Sargento Cabral Base, Antarctica, could claim to be the first and only child to be born on the icy southern continent.\nThe mother was flown from Argentina at governmental expense."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what day and month was the first person born in Antarctica?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from [FREE] Who was the first person born in Antarctica? - brainly.com)\n### **Explanation**\n\nThe first person born in Antarctica was Emilio Marcos de Palma. He was born on January 7, 1978, at the Argentine research station called Esperanza Base. His birth is significant because it made him the first recorded human to enter the world on this remote continent. Emilio's parents were part of the Argentine research team working at the base during this time.\n\nThe decision to have a child in Antarctica was part of Argentina's strategy to reinforce its claims to territorial rights over Antarctic regions. Following Emilio’s birth, another notable event occurred in 1984, when a girl named Jubany was born at the same base, marking her as the first female born in Antarctica.\n\nThis historic moment emphasizes the challenges and unique circumstances of living and working in such an isolated environment as Antarctica, where scientific research is crucial, and human life is primarily associated with temporary research stations.\n\n[P2] (from Demographics of Antarctica - Wikipedia)\nBirths\n[edit]\nAt least 11 children have been born in Antarctica.[4] The first was Emilio Marcos Palma, born on 7 January 1978 to Argentine parents at Esperanza, Hope Bay, near the tip of the Antarctic peninsula.[5] The first girl born on the Antarctic continent was Marisa De Las Nieves Delgado, born on 27 May 1978. The birth occurred at Fortín Sargento Cabral, Base Esperanza (Argentine Army).[6][7]\nJames Kerguelen Robinson of Australia, born in the Kerguelen Islands on 11 March 1859, was the first person born in the Antarctic (the world region south of the Antarctic Convergence).[8] The first human born and raised south of the Antarctic Convergence was the Norwegian Solveig Gunbjørg Jacobsen, born in the island territory of South Georgia on 8 October 1913.[9]\n\n[P3] (from https://www.ncesc.com/geographic-pedia/what-year-was-the-first-person-born-in-antarctica/)\nWhat year was the first person born in Antarctica?\n\nThe First Birth on the Frozen Continent: Understanding Antarctica’s Unique History\n\nThe first person born in Antarctica was Emilio Marcos Palma, an Argentine man born on January 7, 1978. His birth at the Esperanza Base on the Antarctic Peninsula marked a significant moment in the continent’s history, highlighting the unique intersection of scientific research, territorial claims, and human presence on this remote landmass. While many associate Antarctica solely with scientists and research, Emilio’s birth and those of a small number of others have etched a different narrative in the story of the southernmost continent.\n\nUnderstanding the Circumstances of the First Birth\n\nA Calculated Move\n\n[P4] (from [FREE] Who was the first person born in Antarctica? - brainly.com)\nThe first known person born in Antarctica was a boy named Emilio Marcos de Palma, born on November 7, 1978. He was not born in the heart of Antarctica, but rather at the Argentine Esperanza Base, situated on the very northern tip of the Antarctic Peninsula. His birth **was part of a** plan by Argentina to strengthen their sovereignty claims over the South Atlantic and Antarctic territories. Later, in 1984, a girl named Jubany, also born at the same Argentine base, became the first female born in Antarctica.\n\nLearn more about **Antarctic Birth** here:\n\n#SPJ11\n\nEmilio Marcos de Palma was the first person born in Antarctica, arriving at the Argentine Esperanza Base on January 7, 1978. His birth was part of Argentina's efforts to assert territorial claims in the region. Later, in 1984, Jubany became the first female born in Antarctica.\n\n[P5] (from [FREE] Who was the first person born in Antarctica? - brainly.com)\nStudents spend **30% less time**\n\nDrop a question or upload your notes\n\nLearn faster with guided worksheets\n\nPractice tests and crush grades\n\n# Who was the first person born in Antarctica?\n\n## Community Answer\n\nThe first person born in **Antarctica** was Emilio Marcos de Palma at the Argentine **Esperanza** Base in 1978.\n\n### **Explanation**\n\nThe first person born in Antarctica was **Emilio Marcos de Palma**. He was born on January 7, 1978, at the Argentine Esperanza Base, making him the first recorded human to be born on the continent. Emilio's parents were part of the Argentine research team **stationed** at the base.\n\n[P6] (from Emilio Palma - Wikipedia)\nEmilio Palma\n| Emilio Palma |  | \n|---|---|\n| Born | Emilio Marcos Palma 7 January 1978 | \n| Citizenship | Argentina, United Kingdom | \n| Known for | Being the first human born on the Antarctic mainland | \n| Relatives |  | \nEmilio Marcos Palma (Spanish pronunciation: [eˈmiljo ˈmaɾkos ˈpalma]; born 7 January 1978) is an Argentine man who was the first person born on the continent Antarctica.[1][2] The first person to be conceived in the continent was Juan Pablo Camacho.[3]\nBiography\n[edit]\nPalma was born in Fortín Sargento Cabral at the Esperanza Base, near the tip of the Antarctic Peninsula, and weighed 3.4 kg (7 lb 8 oz). His father, Captain Jorge Emilio Palma, was head of the Argentine Army detachment at the base.[4]\nIn late 1977, Silvia Morella de Palma, who was then seven months pregnant, was airlifted to Esperanza Base, in order to complete her pregnancy in the base.[5] Emilio Palma was born on 7 January 1978 and baptized at the Chapel of St. Francis of Assisi on the base.[6] As he was born before 1983 in land claimed by the United Kingdom, he had British citizenship at birth.[7]\nHe is featured in the Guinness Book of Records as the first person born on the continent.[8]\nSee also\n[edit]\nNotes\n[edit]\n- ↑ This area was and is still disputed between the Argentine Antarctic Territory, British Antarctic Territory and Chilean Antarctic Territory.\nReferences\n[edit]\n- ↑ Alexander Kumar; Sophie Duong (2012). \"Surviving on the Edge: Medicine in Antarctica\" (PDF). Issues (100). Control Publications: 24. ISSN 0819-8101.\n- ↑ Frye, Ellen C. (2022). \"8 - The ant-architecture of religion and spirituality in Antarctica\". In Kelman, Ilan (ed.). Antarcticness - Inspirations and imaginaries (PDF). Google Scholar: UCL Press. p. 119. ISBN 978-1-80008-146-8.\n- ↑ Camilo Bravo (25 November 2014). \"Chile en la Antártica: a treinta años del primer chileno nacido en el fin del mundo\". 24 Horas (in Spanish). Retrieved 27 January 2026.\n- ↑ \"Life found under S Pole ice shelf\". The Times. 10 January 1978.\n- ↑ \"Born Freezing: Meet Antarctica's First Citizen\". WebEcoist. Retrieved 12 July 2012.[dead link]\n- ↑ \"Chapel of San Francisco de Asís. Base Esperanza (WAP ARG-Ø4)\". Worldwide Antarctic Program. 2018-04-21. Retrieved 2025-10-28.\n- ↑ Routen, Ash (1 October 2025). \"Born in Antarctica: The White Continent Has 11 'Citizens'\". yahoo! news.\n- ↑ McWhirter, Norris (1986). 1986 Guinness book of world records. Internet Archive. Toronto; New York : Bantam Books. p. 25. ISBN 978-0-553-25454-9.\n\n[P7] (from The First Antarctican)\nThe First Antarctican\nDecember 24, 2017\nOn January 7, 1978 Argentinan Emilio Marcos Palma became the first person to be born in Antarctica. The story of why he was born on this desolate continent is fascinating and, maybe to some, comical.\nAntarctica was a continent that many different countries were competing for. This competition mostly ended when multiple countries (45 to be exact) signed the Antarctic Treaty of 1959, barring any one nation from taking over the icy continent. However, disputes still remained between Argentina and Chile. Both countries claimed the Antarctic Peninsula was a continuation of the Andes Mountains and therefore part of their own country. It is important to note the Antarctic Peninsula is basically a useless strip of land; it might have some coal, oil, and other minerals but mining or extracting of these resources would be illegal and the exact amount in the peninsula is unknown.\nThis is where Emilio Palma’s parents come into the story. His father was Captain Jorge Emilio Palma, leader of the Argentine army at Esperanza Base in Antarctica. His wife, Sílvia Morella de Palma was pregnant. The idea was if Argentina could birth the first baby in Antarctica, it would have a legitimate claim to the peninsula. She was sent to Esperanza Base in late 1977 and gave birth to Emilio Palma in early 1978. After his birth, the Argentine government banned the making of maps of Argentina that did not include Antarctica.\nChile was not about to admit defeat. After the birth of Emilio Palma, Chile sent a recently married couple to their own base to make the first baby conceived and born in Antarctica. In total, eleven children have been born in Antarctica, eight from Argentinian Esperanza Base and the other three from Chile’s Base Presidente Eduardo Frei Montalva. Ultimately, this “baby boom” ended due to the risk being too high for something with little reward.\n\n[P8] (from Most southerly birth)\nMost southerly birth\n- Who\n- Emilio Marcos Palma\n- What\n- First\n- Where\n- Antarctica\n- When\n- 07 January 1978\n                        At the time of his birth, Emilio Marcos Palma (Argentina) born 7 January 1978 at the Sargento Cabral Base, Antarctica, could claim to be the first and only child to be born on the icy southern continent.\nThe mother was flown from Argentina at governmental expense.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2744,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2192,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 6.4
+}

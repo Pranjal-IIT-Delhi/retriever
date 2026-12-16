@@ -1,0 +1,747 @@
+{
+ "id": "fact-apollo",
+ "question": "In what year did Apollo 11 land on the Moon?",
+ "category": "fact",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year did Apollo 11 land on the Moon?",
+  "Apollo 11 land Moon"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "In what year did Apollo 11 land on the Moon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.781,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Apollo 11 land Moon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.813,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Apollo 11 land Moon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.016,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year did Apollo 11 land on the Moon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.219,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Apollo 11 land Moon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.391,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year did Apollo 11 land on the Moon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.594,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Apollo 11 land Moon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.703,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In what year did Apollo 11 land on the Moon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.375,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "wikipedia": 2,
+  "jina": 2,
+  "tavily": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "Apollo 11 land Moon": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Apollo_11",
+    "title": "Apollo 11",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://airandspace.si.edu/explore/stories/apollo-11-moon-landing",
+    "title": "Apollo 11: The Moon Landing",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.nasa.gov/mission/apollo-11/",
+    "title": "Apollo 11",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.nasa.gov/image-article/explorers-on-the-moon-apollo-11-landing/",
+    "title": "Explorers on the Moon: Apollo 11 Landing - NASA",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.rmg.co.uk/discover/explore/apollo-11-crew",
+    "title": "Apollo 11 crew | Royal Museums Greenwich",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/space_level2/apollo11.html",
+    "title": "StarChild: Apollo 11",
+    "provider": "exa"
+   }
+  ],
+  "In what year did Apollo 11 land on the Moon?": [
+   {
+    "rank": 1,
+    "url": "https://www.nasa.gov/mission/apollo-11/",
+    "title": "Apollo 11 - NASA",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Apollo_11",
+    "title": "Apollo 11",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://airandspace.si.edu/explore/stories/apollo-missions/apollo-11-moon-landing/apollo-11-timeline",
+    "title": "Apollo 11 Timeline",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.bbc.com/newsround/48789792",
+    "title": "Apollo 11 Moon landing: Everything you need to know - BBC Newsround",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html",
+    "title": "Apollo 11",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://interestingengineering.com/science/a-closer-look-at-the-apollo-moon-landings",
+    "title": "A Closer Look at the Apollo Moon Landings",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Apollo_11",
+   "site": "en.wikipedia.org",
+   "title": "Apollo 11",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 129991
+  },
+  {
+   "rank": 2,
+   "url": "https://interestingengineering.com/science/a-closer-look-at-the-apollo-moon-landings",
+   "site": "interestingengineering.com",
+   "title": "A Closer Look at the Apollo Moon Landings",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5293
+  },
+  {
+   "rank": 3,
+   "url": "https://airandspace.si.edu/explore/stories/apollo-missions/apollo-11-moon-landing/apollo-11-timeline",
+   "site": "airandspace.si.edu",
+   "title": "Apollo 11 Timeline",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2682
+  },
+  {
+   "rank": 4,
+   "url": "https://www.nasa.gov/mission/apollo-11/",
+   "site": "nasa.gov",
+   "title": "Apollo 11 - NASA",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3863
+  },
+  {
+   "rank": 5,
+   "url": "https://www.rmg.co.uk/discover/explore/apollo-11-crew",
+   "site": "rmg.co.uk",
+   "title": "Apollo 11 crew | Royal Museums Greenwich",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6029
+  },
+  {
+   "rank": 6,
+   "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/space_level2/apollo11.html",
+   "site": "starchild.gsfc.nasa.gov",
+   "title": "StarChild: Apollo 11",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2294
+  },
+  {
+   "rank": 7,
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html",
+   "site": "nssdc.gsfc.nasa.gov",
+   "title": "Apollo 11",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.nasa.gov/image-article/explorers-on-the-moon-apollo-11-landing/",
+   "site": "nasa.gov",
+   "title": "Explorers on the Moon: Apollo 11 Landing - NASA",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 956
+  },
+  {
+   "rank": 9,
+   "url": "https://airandspace.si.edu/explore/stories/apollo-11-moon-landing",
+   "site": "airandspace.si.edu",
+   "title": "Apollo 11: The Moon Landing",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5028
+  },
+  {
+   "rank": 10,
+   "url": "https://www.bbc.com/newsround/48789792",
+   "site": "bbc.com",
+   "title": "Apollo 11 Moon landing: Everything you need to know - BBC Newsround",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6517
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://interestingengineering.com/science/a-closer-look-at-the-apollo-moon-landings",
+   "title": "A Closer Look at the Apollo Moon Landings",
+   "start": 1341,
+   "context": "",
+   "words": 152,
+   "text": "Apollo 15 to Apollo 16 – 1119 km\nApollo 15 to Apollo 17 – 776 km\nApollo 16 to Apollo 17 – 995 km\nAlso, take a look at the photo below, which details the relation between the Apollo sites and the Soviet Luna mission sites. The Surveyor and Chang’e mission sites are also depicted as well.\nApollo 11\nApollo 11 landed at Mare Tranquillitatis, Latin for sea of tranquility, a basalt basin on the moon.\nThe mission was the first to land humans on the moon on July 20, 1969. This fateful day changed the course of humanity forever. Neil Armstrong and Buzz Aldrin became the first humans to step foot on lunar soil. In total, they spent two and a half hours walking on the moon, nearly a day on the lunar surface and collected 47.5 pounds of lunar soil while there to bring back to earth for further studying."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.nasa.gov/image-article/explorers-on-the-moon-apollo-11-landing/",
+   "title": "Explorers on the Moon: Apollo 11 Landing - NASA",
+   "start": 0,
+   "context": "",
+   "words": 159,
+   "text": "On July 20, 1969, astronauts Neil Armstrong and Buzz Aldrin landed on the Moon in the lunar module “Eagle.” Afterward, Aldrin posed for this photo, taken by Armstrong, beside the United States flag.\nThe Apollo 11 mission’s main goal was to perform a crewed lunar landing and return to Earth. The crew also conducted scientific exploration of the Moon’s surface and deployed a television camera to transmit signals to Earth. Armstrong and Aldrin spent 21 hours and 36 minutes on the Moon. They explored the surface, took extensive photographs of the lunar terrain and each other, and collected lunar surface samples.\nThe two moonwalkers left behind commemorative medallions bearing the names of the three Apollo 1 astronauts who lost their lives in a launch pad fire, and two cosmonauts who also died in accidents, on the lunar surface. Also left on the Moon were several tokens of world peace.\nSee more photos from this historic mission.\nImage credit: NASA"
+  },
+  {
+   "id": "P3",
+   "url": "https://interestingengineering.com/science/a-closer-look-at-the-apollo-moon-landings",
+   "title": "A Closer Look at the Apollo Moon Landings",
+   "start": 4776,
+   "context": "",
+   "words": 92,
+   "text": "Apollo 17\nApollo 17 landed on Taurus-Litrow, a valley on the near side of the moon.\nRELATED: THIS IS WHAT THE APOLLO 11 CREW FACED DURING THE MOON LANDING\nThe final mission of NASA’s Apollo program launched on December 7, 1972. Apollo 17 carried Eugene Cernan, Ronald Evans, and Harrison Schmitt to the moon, with Cernan and Schmitt becoming the last two humans to ever walk on the moon. Cernan was the second man to step into the lunar lander module, making him, technically, the last man to touch the lunar surface."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.rmg.co.uk/discover/explore/apollo-11-crew",
+   "title": "Apollo 11 crew",
+   "start": 1469,
+   "context": "",
+   "words": 126,
+   "text": "'Roger, Twan— Tranquility, we copy you on the ground. You got a bunch of guys about to turn blue. We're breathing again. Thanks a lot.'\nWhat time did Apollo 11 land on the Moon?\nEagle landed at 8.17pm UK time (20:17:40) on 20 July 1969 with around 25 seconds of fuel left. If they had been forced to fly for any longer, they probably would have run out of fuel.\nThe hatch was opened at 11.43pm. At 2.51am on 21 July, Armstrong began his descent to the surface and made history.\nThe three astronauts on Apollo 11\nThe Apollo 11 crew consisted of three men.\n- Neil Armstrong - Mission Commander\n- Edwin ‘Buzz’ Aldrin - lunar module pilot\n- Michael Collins - command module pilot"
+  },
+  {
+   "id": "P5",
+   "url": "https://www.bbc.com/newsround/48789792",
+   "title": "Apollo 11 Moon landing: Everything you need to know",
+   "start": 3493,
+   "context": "",
+   "words": 148,
+   "text": "When did Apollo 11 return to Earth?\nBy the time the crew landed back on Earth, on July 24 1969, the mission had taken 8 days, 3 hours, 18 minutes and 35 seconds.\nSadly, Mr Kennedy never got to see his dream come true as he was killed in 1963.\nIn the end, it was President Nixon who made the first telephone call to the Moon and the longest distance phone call (some 240,000 miles) ever made.\nWhat did the Apollo 11 astronauts do on the Moon?\nWhile many say a big part of the lunar landing was technological superiority in the space race, there were other reasons it was such an important mission.\nThese including establishing the technology to do it in the first place (which could have other uses), carrying out scientific exploration of the Moon, and developing human capability to work in a lunar environment."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.nasa.gov/mission/apollo-11/",
+   "title": "Apollo 11 - NASA",
+   "start": 1390,
+   "context": "",
+   "words": 121,
+   "text": "Watch on NASA+\nApollo 11 Mission Overview\nApollo 11 launched on July 16, 1969, carrying Neil Armstrong, Michael Collins and Edwin “Buzz” Aldrin for the first crewed…\nRead the Story\nJuly 20, 1969: One Giant Leap For Mankind\nJuly 1969. It’s a little over eight years since the flights of Gagarin and Shepard, followed quickly by President Kennedy’s challenge to put a man on the moon before the decade is out.\nLearn More\nWho Was Neil Armstrong? (Grades K-4)\nNeil Armstrong was the first person to walk on the moon. He was an astronaut. He flew on two space missions. One was Apollo 11. That mission landed on the moon. He was also an engineer, a pilot and a college professor."
+  },
+  {
+   "id": "P7",
+   "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/space_level2/apollo11.html",
+   "title": "Apollo 11",
+   "start": 0,
+   "context": "",
+   "words": 399,
+   "text": "|  | Wow! Footprints left on the Moon by the Apollo 11 astronauts will still be visible to Moon visitors 1 million years from now! | \n| During a Congressional address on May 25, 1961, President John F. Kennedy proposed that the United States accelerate its space program and set as a national goal a manned lunar landing and safe return by the end of the decade. With the launch of Apollo 11 on July 16, 1969, that goal became a reality. The Apollo 11 astronauts were Neil Armstrong, mission commander, Edwin (Buzz) Aldrin, lunar module pilot, and Michael Collins, command module pilot. The spacecraft went into lunar orbit 110 kilometers above the Moon's surface. On July 20, Armstrong and Aldrin landed the Lunar Module Eagle on the Moon's Sea of Tranquility at 4:18 P.M. Approximately six and one-half hours later at 10:56 Eastern Daylight Savings Time, Armstrong put his left foot down on the rocky plain while the largest television audience in history watched live. Michael Collins remained in orbit in the command module conducting scientific experiments and taking photographs. Armstrong and Aldrin \"moon walked\" for three hours setting up scientific instruments and collecting soil and rock samples. The astronauts also planted an American flag in the lunar soil and left a plaque commerating man's landing on the Moon. Eagle was on the Moon's surface for 22 hours before it lifted off to rejoin the command module. After a flight of 8 days, 3 hours, and 19 minutes, Apollo 11 splashed down in the Pacific Ocean on July 24 at 12:51 E.D.S.T. |  | \n|  | \n| Buzz Aldrin \"moon walking\" | \n|  | Show me a movie about the Apollo 11 landing Show me a movie about the first steps on the Moon These movies are large, but worth the wait! | \n|  | \n| The first footprint on the Moon | \n| A Question Who was the first man to walk on the Moon's surface? |  | \n| Did you know? | The Answer | \n| Show me the Level 1 version of this page. | \nThe StarChild site is a service of the High Energy Astrophysics Science Archive Research Center (HEASARC), within the Astrophysics Science Division (ASD) at NASA/ GSFC.\nStarChild Authors: The StarChild Team\nStarChild Graphics & Music: Acknowledgments\nStarChild Project Leader: Dr. Laura A.\nWhitlock\nCurator: J.D. Myers\nResponsible NASA Official: Amber Straughn"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.bbc.com/newsround/48789792",
+   "title": "Apollo 11 Moon landing: Everything you need to know",
+   "start": 2060,
+   "context": "",
+   "words": 138,
+   "text": "- The mission blasted off on 16 July 1969\n- It took four days, six hours and 45 minutes to get to the Moon\n- The lunar module landed on the Moon at 8:17pm on 20 July 1969\n- By the time the crew landed back on Earth, the mission had taken 8 days, 3 hours, 18 minutes and 35 seconds\n- A total of 12 people have walked on the Moon\n- The last people walked on the Moon in 1972\nHow did Apollo 11 astronauts get to the Moon?\nThe Moon is about 240,000 miles from Earth - so the Apollo mission was not going to be an easy task. It was also a dangerous mission.\nThe Apollo mission that would eventually land a man on the Moon - Apollo 11 - was not the first."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year did Apollo 11 land on the Moon?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from A Closer Look at the Apollo Moon Landings)\nApollo 15 to Apollo 16 – 1119 km\nApollo 15 to Apollo 17 – 776 km\nApollo 16 to Apollo 17 – 995 km\nAlso, take a look at the photo below, which details the relation between the Apollo sites and the Soviet Luna mission sites. The Surveyor and Chang’e mission sites are also depicted as well.\nApollo 11\nApollo 11 landed at Mare Tranquillitatis, Latin for sea of tranquility, a basalt basin on the moon.\nThe mission was the first to land humans on the moon on July 20, 1969. This fateful day changed the course of humanity forever. Neil Armstrong and Buzz Aldrin became the first humans to step foot on lunar soil. In total, they spent two and a half hours walking on the moon, nearly a day on the lunar surface and collected 47.5 pounds of lunar soil while there to bring back to earth for further studying.\n\n[P2] (from Explorers on the Moon: Apollo 11 Landing - NASA)\nOn July 20, 1969, astronauts Neil Armstrong and Buzz Aldrin landed on the Moon in the lunar module “Eagle.” Afterward, Aldrin posed for this photo, taken by Armstrong, beside the United States flag.\nThe Apollo 11 mission’s main goal was to perform a crewed lunar landing and return to Earth. The crew also conducted scientific exploration of the Moon’s surface and deployed a television camera to transmit signals to Earth. Armstrong and Aldrin spent 21 hours and 36 minutes on the Moon. They explored the surface, took extensive photographs of the lunar terrain and each other, and collected lunar surface samples.\nThe two moonwalkers left behind commemorative medallions bearing the names of the three Apollo 1 astronauts who lost their lives in a launch pad fire, and two cosmonauts who also died in accidents, on the lunar surface. Also left on the Moon were several tokens of world peace.\nSee more photos from this historic mission.\nImage credit: NASA\n\n[P3] (from A Closer Look at the Apollo Moon Landings)\nApollo 17\nApollo 17 landed on Taurus-Litrow, a valley on the near side of the moon.\nRELATED: THIS IS WHAT THE APOLLO 11 CREW FACED DURING THE MOON LANDING\nThe final mission of NASA’s Apollo program launched on December 7, 1972. Apollo 17 carried Eugene Cernan, Ronald Evans, and Harrison Schmitt to the moon, with Cernan and Schmitt becoming the last two humans to ever walk on the moon. Cernan was the second man to step into the lunar lander module, making him, technically, the last man to touch the lunar surface.\n\n[P4] (from Apollo 11 crew)\n'Roger, Twan— Tranquility, we copy you on the ground. You got a bunch of guys about to turn blue. We're breathing again. Thanks a lot.'\nWhat time did Apollo 11 land on the Moon?\nEagle landed at 8.17pm UK time (20:17:40) on 20 July 1969 with around 25 seconds of fuel left. If they had been forced to fly for any longer, they probably would have run out of fuel.\nThe hatch was opened at 11.43pm. At 2.51am on 21 July, Armstrong began his descent to the surface and made history.\nThe three astronauts on Apollo 11\nThe Apollo 11 crew consisted of three men.\n- Neil Armstrong - Mission Commander\n- Edwin ‘Buzz’ Aldrin - lunar module pilot\n- Michael Collins - command module pilot\n\n[P5] (from Apollo 11 Moon landing: Everything you need to know)\nWhen did Apollo 11 return to Earth?\nBy the time the crew landed back on Earth, on July 24 1969, the mission had taken 8 days, 3 hours, 18 minutes and 35 seconds.\nSadly, Mr Kennedy never got to see his dream come true as he was killed in 1963.\nIn the end, it was President Nixon who made the first telephone call to the Moon and the longest distance phone call (some 240,000 miles) ever made.\nWhat did the Apollo 11 astronauts do on the Moon?\nWhile many say a big part of the lunar landing was technological superiority in the space race, there were other reasons it was such an important mission.\nThese including establishing the technology to do it in the first place (which could have other uses), carrying out scientific exploration of the Moon, and developing human capability to work in a lunar environment.\n\n[P6] (from Apollo 11 - NASA)\nWatch on NASA+\nApollo 11 Mission Overview\nApollo 11 launched on July 16, 1969, carrying Neil Armstrong, Michael Collins and Edwin “Buzz” Aldrin for the first crewed…\nRead the Story\nJuly 20, 1969: One Giant Leap For Mankind\nJuly 1969. It’s a little over eight years since the flights of Gagarin and Shepard, followed quickly by President Kennedy’s challenge to put a man on the moon before the decade is out.\nLearn More\nWho Was Neil Armstrong? (Grades K-4)\nNeil Armstrong was the first person to walk on the moon. He was an astronaut. He flew on two space missions. One was Apollo 11. That mission landed on the moon. He was also an engineer, a pilot and a college professor.\n\n[P7] (from Apollo 11)\n|  | Wow! Footprints left on the Moon by the Apollo 11 astronauts will still be visible to Moon visitors 1 million years from now! | \n| During a Congressional address on May 25, 1961, President John F. Kennedy proposed that the United States accelerate its space program and set as a national goal a manned lunar landing and safe return by the end of the decade. With the launch of Apollo 11 on July 16, 1969, that goal became a reality. The Apollo 11 astronauts were Neil Armstrong, mission commander, Edwin (Buzz) Aldrin, lunar module pilot, and Michael Collins, command module pilot. The spacecraft went into lunar orbit 110 kilometers above the Moon's surface. On July 20, Armstrong and Aldrin landed the Lunar Module Eagle on the Moon's Sea of Tranquility at 4:18 P.M. Approximately six and one-half hours later at 10:56 Eastern Daylight Savings Time, Armstrong put his left foot down on the rocky plain while the largest television audience in history watched live. Michael Collins remained in orbit in the command module conducting scientific experiments and taking photographs. Armstrong and Aldrin \"moon walked\" for three hours setting up scientific instruments and collecting soil and rock samples. The astronauts also planted an American flag in the lunar soil and left a plaque commerating man's landing on the Moon. Eagle was on the Moon's surface for 22 hours before it lifted off to rejoin the command module. After a flight of 8 days, 3 hours, and 19 minutes, Apollo 11 splashed down in the Pacific Ocean on July 24 at 12:51 E.D.S.T. |  | \n|  | \n| Buzz Aldrin \"moon walking\" | \n|  | Show me a movie about the Apollo 11 landing Show me a movie about the first steps on the Moon These movies are large, but worth the wait! | \n|  | \n| The first footprint on the Moon | \n| A Question Who was the first man to walk on the Moon's surface? |  | \n| Did you know? | The Answer | \n| Show me the Level 1 version of this page. | \nThe StarChild site is a service of the High Energy Astrophysics Science Archive Research Center (HEASARC), within the Astrophysics Science Division (ASD) at NASA/ GSFC.\nStarChild Authors: The StarChild Team\nStarChild Graphics & Music: Acknowledgments\nStarChild Project Leader: Dr. Laura A.\nWhitlock\nCurator: J.D. Myers\nResponsible NASA Official: Amber Straughn\n\n[P8] (from Apollo 11 Moon landing: Everything you need to know)\n- The mission blasted off on 16 July 1969\n- It took four days, six hours and 45 minutes to get to the Moon\n- The lunar module landed on the Moon at 8:17pm on 20 July 1969\n- By the time the crew landed back on Earth, the mission had taken 8 days, 3 hours, 18 minutes and 35 seconds\n- A total of 12 people have walked on the Moon\n- The last people walked on the Moon in 1972\nHow did Apollo 11 astronauts get to the Moon?\nThe Moon is about 240,000 miles from Earth - so the Apollo mission was not going to be an easy task. It was also a dangerous mission.\nThe Apollo mission that would eventually land a man on the Moon - Apollo 11 - was not the first.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2477,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1925,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 9.6
+}

@@ -1,0 +1,737 @@
+{
+ "id": "how-venv",
+ "question": "How do I create a Python virtual environment with venv?",
+ "category": "howto",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "How do I create a Python virtual environment with venv?",
+  "create Python virtual environment venv"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "How do I create a Python virtual environment with venv?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 0.828,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "How do I create a Python virtual environment with venv?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.063,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "create Python virtual environment venv",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.141,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "create Python virtual environment venv",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 1.218,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "create Python virtual environment venv",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.281,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "create Python virtual environment venv",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.969,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "How do I create a Python virtual environment with venv?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.016,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "How do I create a Python virtual environment with venv?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.797,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "create Python virtual environment venv": [
+   {
+    "rank": 1,
+    "url": "https://docs.python.org/3/library/venv.html",
+    "title": "venv — Creation of virtual environments",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://docs.python.org/3/tutorial/venv.html",
+    "title": "12. Virtual Environments and Packages — Python 3.15.3 documentation",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://docs.python.org/3.7/library/venv.html",
+    "title": "venv — Creation of virtual environments — Python 3.7.17 documentation",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://docs.python.org/3.11/library/venv.html#how-venvs-work",
+    "title": "venv — Creation of virtual environments — Python 3.11.18 documentation",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.arch.jhu.edu/python-virtual-environments/",
+    "title": "Creating a Python virtual environment",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+    "title": "Install packages in a virtual environment using pip and venv - Python Packaging User Guide",
+    "provider": "exa"
+   }
+  ],
+  "How do I create a Python virtual environment with venv?": [
+   {
+    "rank": 1,
+    "url": "https://docs.python.org/3/library/venv.html",
+    "title": "venv — Creation of virtual environments",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://docs.python.org/3/tutorial/venv.html",
+    "title": "12. Virtual Environments and Packages — Python 3.15.3 documentation",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://medium.com/@subhransunayak726/a-simple-guide-to-virtual-environments-in-python-and-how-to-set-them-up-20dc6a3de680",
+    "title": "Medium",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.linkedin.com/pulse/creating-python-virtual-environment-venv-matthew-schafer-ry8df",
+    "title": "Creating a Python Virtual Environment with venv",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://stackoverflow.com/questions/43069780/how-can-i-create-a-virtual-environment-with-python-3",
+    "title": "How can I create a virtual environment with Python 3?",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+    "title": "Install packages in a virtual environment using pip and venv - Python Packaging User Guide",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.linkedin.com/pulse/creating-python-virtual-environment-venv-matthew-schafer-ry8df",
+   "site": "linkedin.com",
+   "title": "Creating a Python Virtual Environment with venv",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5568
+  },
+  {
+   "rank": 2,
+   "url": "https://docs.python.org/3.7/library/venv.html",
+   "site": "docs.python.org",
+   "title": "venv — Creation of virtual environments — Python 3.7.17 documentation",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 23414
+  },
+  {
+   "rank": 3,
+   "url": "https://docs.python.org/3.11/library/venv.html#how-venvs-work",
+   "site": "docs.python.org",
+   "title": "venv — Creation of virtual environments — Python 3.11.18 documentation",
+   "verdict": "duplicate",
+   "note": "same page as https://docs.python.org/3.7/library/venv.html",
+   "via": "",
+   "chars": 26882
+  },
+  {
+   "rank": 4,
+   "url": "https://medium.com/@subhransunayak726/a-simple-guide-to-virtual-environments-in-python-and-how-to-set-them-up-20dc6a3de680",
+   "site": "medium.com",
+   "title": "Medium",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7940
+  },
+  {
+   "rank": 5,
+   "url": "https://docs.python.org/3/library/venv.html",
+   "site": "docs.python.org",
+   "title": "venv — Creation of virtual environments",
+   "verdict": "duplicate",
+   "note": "same page as https://docs.python.org/3.7/library/venv.html",
+   "via": "",
+   "chars": 26986
+  },
+  {
+   "rank": 6,
+   "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+   "site": "packaging.python.org",
+   "title": "Install packages in a virtual environment using pip and venv - Python Packaging User Guide",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9293
+  },
+  {
+   "rank": 7,
+   "url": "https://www.arch.jhu.edu/python-virtual-environments/",
+   "site": "arch.jhu.edu",
+   "title": "Creating a Python virtual environment",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3967
+  },
+  {
+   "rank": 8,
+   "url": "https://stackoverflow.com/questions/43069780/how-can-i-create-a-virtual-environment-with-python-3",
+   "site": "stackoverflow.com",
+   "title": "How can I create a virtual environment with Python 3?",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://docs.python.org/3/tutorial/venv.html",
+   "site": "docs.python.org",
+   "title": "12. Virtual Environments and Packages — Python 3.15.3 documentation",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6991
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+   "title": "Install packages in a virtual environment using pip and venv¶",
+   "start": 1000,
+   "context": "",
+   "words": 120,
+   "text": "Create and Use Virtual Environments¶\nCreate a new virtual environment¶\nvenv (for Python 3) allows you to manage separate package installations for different projects. It creates a “virtual” isolated Python installation. When you switch projects, you can create a new virtual environment which is isolated from other virtual environments. You benefit from the virtual environment since packages can be installed confidently and will not interfere with another project’s environment.\nTip\nIt is recommended to use a virtual environment when working with third party packages.\nTo create a virtual environment, go to your project’s directory and run the\nfollowing command. This will create a new virtual environment in a local folder\nnamed .venv:\npython3 -m venv .venv\npy -m venv .venv"
+  },
+  {
+   "id": "P2",
+   "url": "https://docs.python.org/3.7/library/venv.html",
+   "title": "venv — Creation of virtual environments¶",
+   "start": 778,
+   "context": "",
+   "words": 128,
+   "text": "Creation of virtual environments is done by executing the\ncommand venv:\npython3 -m venv /path/to/new/virtual/environment\nRunning this command creates the target directory (creating any parent\ndirectories that don’t exist already) and places a pyvenv.cfg file in it\nwith a home key pointing to the Python installation from which the command\nwas run.  It also creates a bin (or Scripts on Windows) subdirectory\ncontaining a copy/symlink of the Python binary/binaries (as appropriate for the\nplatform or arguments used at environment creation time). It also creates an\n(initially empty) lib/pythonX.Y/site-packages subdirectory\n(on Windows, this is Lib\\site-packages). If an existing\ndirectory is specified, it will be re-used.\nDeprecated since version 3.6: pyvenv was the recommended tool for creating virtual environments for\nPython 3.3 and 3.4, and is deprecated in Python 3.6."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.arch.jhu.edu/python-virtual-environments/",
+   "title": "Python Virtual Environments",
+   "start": 0,
+   "context": "",
+   "words": 129,
+   "text": "- ARCH\n- Short Tutorials\n- Python Virtual Environments\nPython Virtual Environments\nCreating a Python virtual environment\nHere’s an example of how to create a virtual Python environment using the built-in venv module in Python 3:\n- Open your terminal or command prompt and navigate to the directory where you want to create the virtual environment.\n- Enter the following command to create a new virtual environment:\n\t\t\t\t\n\t\t\t\t\tmodule load python/3.8.6\npython3 -m venv myenv \n\t\t\t\t\n\t\t\t\n\t\t\nThis will create a new virtual environment named myenv in the current directory.\n- Activate the virtual environment by running the appropriate command for your operating system:\n\t\t\t\t\n\t\t\t\t\tsource myenv/bin/activate \n\t\t\t\t\n\t\t\t\n\t\t\n- Once the virtual environment is activated, you can install any Python packages you need using pip. For example, to install the numpy package, simply run:"
+  },
+  {
+   "id": "P4",
+   "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+   "title": "Install packages in a virtual environment using pip and venv¶",
+   "start": 1781,
+   "context": "",
+   "words": 123,
+   "text": "The second argument is the location to create the virtual environment. Generally, you\ncan just create this in your project and call it .venv.\nvenv will create a virtual Python installation in the .venv folder.\nNote\nYou should exclude your virtual environment directory from your version\ncontrol system using .gitignore or similar.\nActivate a virtual environment¶\nBefore you can start installing or using packages in your virtual environment you’ll\nneed to activate it. Activating a virtual environment will put the\nvirtual environment-specific python and pip executables into your\nshell’s PATH.\nsource .venv/bin/activate\n.venv\\Scripts\\activate\nTo confirm the virtual environment is activated, check the location of your Python interpreter:\nwhich python\nwhere python\nWhile the virtual environment is active, the above command will output a"
+  },
+  {
+   "id": "P5",
+   "url": "https://medium.com/@subhransunayak726/a-simple-guide-to-virtual-environments-in-python-and-how-to-set-them-up-20dc6a3de680",
+   "title": "A Simple Guide to Virtual Environments in Python and How to Set Them Up",
+   "start": 1881,
+   "context": "",
+   "words": 121,
+   "text": "I use the `virtualenv` package or the built-in `venv` module to create virtual environments while I work on my project.However, there are some additional methods for creating virtual environments, and I recommend that everyone read through the methods listed below.\nSetting Up a Virtual Environment in Multiple Ways:\n1. Using `venv` Module (Built-in):\nPython 3.3 and newer versions come with the built-in `venv` module, which can be used to create virtual environments.\nCreate your Virtual Environment:\n# Create a virtual environment named 'venv_name' \npython3 -m venv venv_name\nActivate the Environment:\n# For UNIX-like systems\nsource venv_name/bin/activate\n# For Windows\n.\\venv_name\\Scripts\\activate\nDeactivate the Environment:\ndeactivate\nDelete the virtual environment:\n# On Windows \nrmdir /s /q myenv\n# On macOS/Linux \nrm -r myenv"
+  },
+  {
+   "id": "P6",
+   "url": "https://docs.python.org/3.7/library/venv.html",
+   "title": "venv — Creation of virtual environments¶",
+   "start": 0,
+   "context": "",
+   "words": 120,
+   "text": "venv — Creation of virtual environments¶\nNew in version 3.3.\nSource code: Lib/venv/\nThe venv module provides support for creating lightweight “virtual\nenvironments” with their own site directories, optionally isolated from system\nsite directories.  Each virtual environment has its own Python binary (which\nmatches the version of the binary that was used to create this environment) and\ncan have its own independent set of installed Python packages in its site\ndirectories.\nSee PEP 405 for more information about Python virtual environments.\nNote\nThe pyvenv script has been deprecated as of Python 3.6 in favor of using\npython3 -m venv to help prevent any potential confusion as to which\nPython interpreter a virtual environment will be based on.\nCreating virtual environments¶"
+  },
+  {
+   "id": "P7",
+   "url": "https://medium.com/@subhransunayak726/a-simple-guide-to-virtual-environments-in-python-and-how-to-set-them-up-20dc6a3de680",
+   "title": "A Simple Guide to Virtual Environments in Python and How to Set Them Up",
+   "start": 2716,
+   "context": "",
+   "words": 129,
+   "text": "2. Using `virtualenv` Package:\nInstall the `virtualenv`(A third-party Python package) using `pip`(Python package installer) and then use it to create virtual environments.\nCreate your Environment:\n# Install virtualenv using pip \npip install virtualenv \n# Create a virtual environment named 'venv_name' \nvirtualenv venv_name\nActivate the Environment:\n# For UNIX-like systems\nsource venv_name/bin/activate\n# For Windows\n.\\venv_name\\Scripts\\activate\nDeactivate the Environment:\ndeactivate\nRemove the Virtual Environment:\n# On Windows\nrmdir /s /q myenv\n# On macOS/Linux\nrm -r myenv\n3. Using `conda` (Anaconda/Miniconda):\nIf you are using Anaconda or Miniconda(Python distributions), you can use `conda` to create virtual environments.\n`conda` is a package management and environment management system for installing and managing software packages in the Python programming language.\nCreate your Environment:\n# Create a virtual environment named 'venv_name' with Python 3.x"
+  },
+  {
+   "id": "P8",
+   "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+   "title": "Install packages in a virtual environment using pip and venv¶",
+   "start": 2620,
+   "context": "",
+   "words": 134,
+   "text": "filepath that includes the .venv directory, by ending with the following:\n.venv/bin/python\n.venv\\Scripts\\python\nWhile a virtual environment is activated, pip will install packages into that specific environment. This enables you to import and use packages in your Python application.\nDeactivate a virtual environment¶\nIf you want to switch projects or leave your virtual environment,\ndeactivate the environment:\ndeactivate\nNote\nClosing your shell will deactivate the virtual environment. If you open a new shell window and want to use the virtual environment, reactivate it.\nReactivate a virtual environment¶\nIf you want to reactivate an existing virtual environment, follow the same instructions about activating a virtual environment. There’s no need to create a new virtual environment.\nPrepare pip¶\npip is the reference Python package manager. It’s used to install and update packages into a virtual environment."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nHow do I create a Python virtual environment with venv?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Install packages in a virtual environment using pip and venv¶)\nCreate and Use Virtual Environments¶\nCreate a new virtual environment¶\nvenv (for Python 3) allows you to manage separate package installations for different projects. It creates a “virtual” isolated Python installation. When you switch projects, you can create a new virtual environment which is isolated from other virtual environments. You benefit from the virtual environment since packages can be installed confidently and will not interfere with another project’s environment.\nTip\nIt is recommended to use a virtual environment when working with third party packages.\nTo create a virtual environment, go to your project’s directory and run the\nfollowing command. This will create a new virtual environment in a local folder\nnamed .venv:\npython3 -m venv .venv\npy -m venv .venv\n\n[P2] (from venv — Creation of virtual environments¶)\nCreation of virtual environments is done by executing the\ncommand venv:\npython3 -m venv /path/to/new/virtual/environment\nRunning this command creates the target directory (creating any parent\ndirectories that don’t exist already) and places a pyvenv.cfg file in it\nwith a home key pointing to the Python installation from which the command\nwas run.  It also creates a bin (or Scripts on Windows) subdirectory\ncontaining a copy/symlink of the Python binary/binaries (as appropriate for the\nplatform or arguments used at environment creation time). It also creates an\n(initially empty) lib/pythonX.Y/site-packages subdirectory\n(on Windows, this is Lib\\site-packages). If an existing\ndirectory is specified, it will be re-used.\nDeprecated since version 3.6: pyvenv was the recommended tool for creating virtual environments for\nPython 3.3 and 3.4, and is deprecated in Python 3.6.\n\n[P3] (from Python Virtual Environments)\n- ARCH\n- Short Tutorials\n- Python Virtual Environments\nPython Virtual Environments\nCreating a Python virtual environment\nHere’s an example of how to create a virtual Python environment using the built-in venv module in Python 3:\n- Open your terminal or command prompt and navigate to the directory where you want to create the virtual environment.\n- Enter the following command to create a new virtual environment:\n\t\t\t\t\n\t\t\t\t\tmodule load python/3.8.6\npython3 -m venv myenv \n\t\t\t\t\n\t\t\t\n\t\t\nThis will create a new virtual environment named myenv in the current directory.\n- Activate the virtual environment by running the appropriate command for your operating system:\n\t\t\t\t\n\t\t\t\t\tsource myenv/bin/activate \n\t\t\t\t\n\t\t\t\n\t\t\n- Once the virtual environment is activated, you can install any Python packages you need using pip. For example, to install the numpy package, simply run:\n\n[P4] (from Install packages in a virtual environment using pip and venv¶)\nThe second argument is the location to create the virtual environment. Generally, you\ncan just create this in your project and call it .venv.\nvenv will create a virtual Python installation in the .venv folder.\nNote\nYou should exclude your virtual environment directory from your version\ncontrol system using .gitignore or similar.\nActivate a virtual environment¶\nBefore you can start installing or using packages in your virtual environment you’ll\nneed to activate it. Activating a virtual environment will put the\nvirtual environment-specific python and pip executables into your\nshell’s PATH.\nsource .venv/bin/activate\n.venv\\Scripts\\activate\nTo confirm the virtual environment is activated, check the location of your Python interpreter:\nwhich python\nwhere python\nWhile the virtual environment is active, the above command will output a\n\n[P5] (from A Simple Guide to Virtual Environments in Python and How to Set Them Up)\nI use the `virtualenv` package or the built-in `venv` module to create virtual environments while I work on my project.However, there are some additional methods for creating virtual environments, and I recommend that everyone read through the methods listed below.\nSetting Up a Virtual Environment in Multiple Ways:\n1. Using `venv` Module (Built-in):\nPython 3.3 and newer versions come with the built-in `venv` module, which can be used to create virtual environments.\nCreate your Virtual Environment:\n# Create a virtual environment named 'venv_name' \npython3 -m venv venv_name\nActivate the Environment:\n# For UNIX-like systems\nsource venv_name/bin/activate\n# For Windows\n.\\venv_name\\Scripts\\activate\nDeactivate the Environment:\ndeactivate\nDelete the virtual environment:\n# On Windows \nrmdir /s /q myenv\n# On macOS/Linux \nrm -r myenv\n\n[P6] (from venv — Creation of virtual environments¶)\nvenv — Creation of virtual environments¶\nNew in version 3.3.\nSource code: Lib/venv/\nThe venv module provides support for creating lightweight “virtual\nenvironments” with their own site directories, optionally isolated from system\nsite directories.  Each virtual environment has its own Python binary (which\nmatches the version of the binary that was used to create this environment) and\ncan have its own independent set of installed Python packages in its site\ndirectories.\nSee PEP 405 for more information about Python virtual environments.\nNote\nThe pyvenv script has been deprecated as of Python 3.6 in favor of using\npython3 -m venv to help prevent any potential confusion as to which\nPython interpreter a virtual environment will be based on.\nCreating virtual environments¶\n\n[P7] (from A Simple Guide to Virtual Environments in Python and How to Set Them Up)\n2. Using `virtualenv` Package:\nInstall the `virtualenv`(A third-party Python package) using `pip`(Python package installer) and then use it to create virtual environments.\nCreate your Environment:\n# Install virtualenv using pip \npip install virtualenv \n# Create a virtual environment named 'venv_name' \nvirtualenv venv_name\nActivate the Environment:\n# For UNIX-like systems\nsource venv_name/bin/activate\n# For Windows\n.\\venv_name\\Scripts\\activate\nDeactivate the Environment:\ndeactivate\nRemove the Virtual Environment:\n# On Windows\nrmdir /s /q myenv\n# On macOS/Linux\nrm -r myenv\n3. Using `conda` (Anaconda/Miniconda):\nIf you are using Anaconda or Miniconda(Python distributions), you can use `conda` to create virtual environments.\n`conda` is a package management and environment management system for installing and managing software packages in the Python programming language.\nCreate your Environment:\n# Create a virtual environment named 'venv_name' with Python 3.x\n\n[P8] (from Install packages in a virtual environment using pip and venv¶)\nfilepath that includes the .venv directory, by ending with the following:\n.venv/bin/python\n.venv\\Scripts\\python\nWhile a virtual environment is activated, pip will install packages into that specific environment. This enables you to import and use packages in your Python application.\nDeactivate a virtual environment¶\nIf you want to switch projects or leave your virtual environment,\ndeactivate the environment:\ndeactivate\nNote\nClosing your shell will deactivate the virtual environment. If you open a new shell window and want to use the virtual environment, reactivate it.\nReactivate a virtual environment¶\nIf you want to reactivate an existing virtual environment, follow the same instructions about activating a virtual environment. There’s no need to create a new virtual environment.\nPrepare pip¶\npip is the reference Python package manager. It’s used to install and update packages into a virtual environment.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2196,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1644,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 13.9
+}

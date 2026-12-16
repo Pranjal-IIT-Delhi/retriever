@@ -1,0 +1,727 @@
+{
+ "id": "exp-crispr",
+ "question": "What is CRISPR-Cas9 and how does it edit genes?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is CRISPR-Cas9 and how does it edit genes?",
+  "CRISPR-Cas9 edit genes"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What is CRISPR-Cas9 and how does it edit genes?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.984,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "CRISPR-Cas9 edit genes",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.375,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "CRISPR-Cas9 edit genes",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.375,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What is CRISPR-Cas9 and how does it edit genes?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.875,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What is CRISPR-Cas9 and how does it edit genes?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.297,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "CRISPR-Cas9 edit genes",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.359,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is CRISPR-Cas9 and how does it edit genes?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.0,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "CRISPR-Cas9 edit genes",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.938,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 0.0,
+ "search_results": {
+  "What is CRISPR-Cas9 and how does it edit genes?": [
+   {
+    "rank": 1,
+    "url": "https://www.yourgenome.org/theme/what-is-crispr-cas9/",
+    "title": "What is CRISPR-Cas9? | How does CRISPR-Cas9 work?",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://innovativegenomics.org/what-is-crispr/",
+    "title": "What is CRISPR? - Innovative Genomics Institute (IGI)",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.genome.gov/about-genomics/policy-issues/Genome-Editing/How-genome-editing-works",
+    "title": "How Does Genome Editing Work?",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://lifesciences.danaher.com/us/en/library/crispr-cas9.html",
+    "title": "CRISPR-Cas9 Technology: Mechanism & Gene Editing Solutions | Danaher Life Sciences",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://crisprtx.com/gene-editing",
+    "title": "Gene Editing",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+    "title": "CRISPR gene editing",
+    "provider": "wikipedia"
+   }
+  ],
+  "CRISPR-Cas9 edit genes": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+    "title": "CRISPR gene editing",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://medlineplus.gov/genetics/understanding/genomicresearch/genomeediting/",
+    "title": "What are genome editing and CRISPR-Cas9?",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://innovativegenomics.org/what-is-crispr/",
+    "title": "What is CRISPR? - Innovative Genomics Institute (IGI)",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.yourgenome.org/theme/what-is-crispr-cas9/",
+    "title": "What is CRISPR-Cas9? | How does CRISPR-Cas9 work?",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://synapse.patsnap.com/article/what-is-crispr-cas9-and-how-does-it-edit-genes",
+    "title": "What is CRISPR-Cas9 and How Does It Edit Genes?",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://crisprtx.com/gene-editing",
+    "title": "Gene Editing",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://synapse.patsnap.com/article/what-is-crispr-cas9-and-how-does-it-edit-genes",
+   "site": "synapse.patsnap.com",
+   "title": "What is CRISPR-Cas9 and How Does It Edit Genes?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4518
+  },
+  {
+   "rank": 2,
+   "url": "https://crisprtx.com/gene-editing",
+   "site": "crisprtx.com",
+   "title": "Gene Editing",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3429
+  },
+  {
+   "rank": 3,
+   "url": "https://www.yourgenome.org/theme/what-is-crispr-cas9/",
+   "site": "yourgenome.org",
+   "title": "What is CRISPR-Cas9? | How does CRISPR-Cas9 work?",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 8676
+  },
+  {
+   "rank": 4,
+   "url": "https://lifesciences.danaher.com/us/en/library/crispr-cas9.html",
+   "site": "lifesciences.danaher.com",
+   "title": "CRISPR-Cas9 Technology: Mechanism & Gene Editing Solutions | Danaher Life Sciences",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8991
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+   "site": "en.wikipedia.org",
+   "title": "CRISPR gene editing",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 146742
+  },
+  {
+   "rank": 6,
+   "url": "https://medlineplus.gov/genetics/understanding/genomicresearch/genomeediting/",
+   "site": "medlineplus.gov",
+   "title": "What are genome editing and CRISPR-Cas9?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5133
+  },
+  {
+   "rank": 7,
+   "url": "https://innovativegenomics.org/what-is-crispr/",
+   "site": "innovativegenomics.org",
+   "title": "What is CRISPR? - Innovative Genomics Institute (IGI)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4799
+  },
+  {
+   "rank": 8,
+   "url": "https://www.genome.gov/about-genomics/policy-issues/Genome-Editing/How-genome-editing-works",
+   "site": "genome.gov",
+   "title": "How Does Genome Editing Work?",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://lifesciences.danaher.com/us/en/library/crispr-cas9.html",
+   "title": "CRISPR-Cas9 Technology: Mechanism & Gene Editing Solutions | Danaher Life Sciences",
+   "start": 0,
+   "context": "",
+   "words": 120,
+   "text": "CRISPR-Cas9 Gene Editing\nOverview\nCRISPR-Cas9 is a powerful gene-editing tool that uses a bacterial defense system to enable precise, efficient edits. The process relies on the guide RNA (gRNA) to direct the Cas9 protein to a specific site, where it can cut the DNA and either insert, delete, or replace specific sequences. This method offers key benefits, such as efficiency and precision. CRISPR-Cas9 capabilities advance gene therapy, cell therapy and precision medicine.\nKey takeaways\n- CRISPR-Cas9 enables precise and efficient gene editing based on bacterial natural defense mechanisms\n- The CRISPR-Cas9 complex uses guide RNA and Cas9 protein to target DNA for editing purposes\n- Off-target effects can occur in gene editing and depend on guide RNA and Cas9 efficiency"
+  },
+  {
+   "id": "P2",
+   "url": "https://synapse.patsnap.com/article/what-is-crispr-cas9-and-how-does-it-edit-genes",
+   "title": "What is CRISPR-Cas9 and How Does It Edit Genes?",
+   "start": 0,
+   "context": "",
+   "words": 130,
+   "text": "CRISPR-Cas9 technology has revolutionized the field of genetics by providing a precise, efficient, and relatively simple method for editing genes. This transformative tool is derived from a natural defense mechanism found in bacteria and archaea, where it serves to protect against invading viruses. But what makes CRISPR-Cas9 so revolutionary, and how exactly does it facilitate gene editing?\nAt its core, CRISPR stands for \"Clustered Regularly Interspaced Short Palindromic Repeats,\" which refers to a series of DNA sequences found in the genomes of these microorganisms. Accompanying these sequences are CRISPR-associated (Cas) genes, which produce proteins that can cut DNA. Cas9 is one such protein that acts as molecular scissors, capable of slicing through DNA strands at specific locations.\nResearching What is CRISPR-Cas9 and How Does It Edit Genes beyond the basics?"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.yourgenome.org/theme/what-is-crispr-cas9/",
+   "title": "What is CRISPR-Cas9? | How does CRISPR-Cas9 work?",
+   "start": 0,
+   "context": "",
+   "words": 120,
+   "text": "# What is CRISPR-Cas9?\n\nImage credit: Shutterstock\n\n### CRISPR-Cas9 is a genome editing tool that is creating a buzz in the science world. It is faster, cheaper and more accurate than previous techniques of editing DNA and has a wide range of potential applications.\n\n- CRISPR-Cas9 is a unique technology that enables geneticists and medical researchers to [edit parts of the genome](https://www.yourgenome.org/theme/types-of-genome-edits/) by removing, adding or altering sections of the DNA sequence.\n- It is currently the simplest, most versatile and precise method of genetic manipulation and is therefore causing a buzz in the science world.\n\n## How does CRISPR-Cas9 work?\n\n- The CRISPR-Cas9 system consists of two key molecules that introduce a change (mutation) into the DNA. These are:"
+  },
+  {
+   "id": "P4",
+   "url": "https://crisprtx.com/gene-editing",
+   "title": "Gene Editing",
+   "start": 0,
+   "context": "",
+   "words": 136,
+   "text": "Gene Editing\nCRISPR/Cas9 – a revolutionary gene-editing technology that can be used to modify or correct precise regions of our DNA to treat serious diseases\nDr. Emmanuelle Charpentier, one of our scientific founders, co-invented CRISPR/Cas9 gene editing. She and her collaborator, Dr. Jennifer Doudna, won a Nobel Prize for this groundbreaking work. As a gene-editing tool, CRISPR/Cas9 has revolutionized biomedical research and enabled medical breakthroughs.\nCRISPR/Cas9 edits genes by precisely cutting DNA and then harnessing natural DNA repair processes to modify the gene in the desired manner. The system has two components: the Cas9 enzyme and a guide RNA.\nCRISPR Lexicon\n- CRISPR: “Clustered Regularly Interspaced Short Palindromic Repeats” of genetic information that some bacteria use as part of an antiviral system and that Dr. Charpentier and others discovered how to use as a gene-editing tool"
+  },
+  {
+   "id": "P5",
+   "url": "https://lifesciences.danaher.com/us/en/library/crispr-cas9.html",
+   "title": "CRISPR-Cas9 Technology: Mechanism & Gene Editing Solutions | Danaher Life Sciences",
+   "start": 776,
+   "context": "Key takeaways",
+   "words": 136,
+   "text": "- CRISPR-Cas9 advantages include efficiency, simplicity, precision and applicability across species\nCRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats – CRISPR-associated endonuclease 9) is a revolutionary tool that enables gene editing with unprecedented precision and efficiency. It is based on a natural defense mechanism used by bacteria to protect themselves from viral infections.\nThe CRISPR-Cas9 system consists of two main components: the CRISPR guide RNA (gRNA) and the Cas9 protein. The gRNA directs the Cas9 protein to the specific site on the DNA where the desired edit is to be made. Once at the site, the Cas9 protein can cut the DNA and insert, delete or replace specific sequences of genetic information.\nCRISPR-Cas9 Mechanism: How it Works\nThe CRISPR-Cas9 enzymatic complex performs gene editing functions by a combination of sequence homology, guide RNA and DNA repair mechanisms:"
+  },
+  {
+   "id": "P6",
+   "url": "https://lifesciences.danaher.com/us/en/library/crispr-cas9.html",
+   "title": "CRISPR-Cas9 Technology: Mechanism & Gene Editing Solutions | Danaher Life Sciences",
+   "start": 6931,
+   "context": "CRISPR-Cas9 Technology Applications",
+   "words": 169,
+   "text": "- Precision medicine: CRISPR-Cas9 gene editing offers the potential for developing personalized therapies that are tailored to an individual's genetic makeup. This may help ensure that patients receive the most effective treatment with the fewest side effects.\n- Drug development: CRISPR-Cas9 can be used to develop model systems for safety testing.\nSee how Danaher Life Sciences can help\nFAQs\nWhat is CRISPR-Cas9?\nCRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats – CRISPR-associated endonuclease 9) is a revolutionary tool that enables gene editing with unprecedented precision and efficiency. It is based on a natural defense mechanism used by bacteria to protect themselves from viral infections.\nWhat are the key components of CRISPR-Cas9?\nThe CRISPR-Cas9 system consists of two main components: the CRISPR guide RNA (gRNA) and the Cas9 protein. The gRNA directs the Cas9 protein to the specific site on the DNA where the desired edit is to be made. Once at the site, the Cas9 protein can cut the DNA and insert, delete or replace specific sequences of genetic information."
+  },
+  {
+   "id": "P7",
+   "url": "https://synapse.patsnap.com/article/what-is-crispr-cas9-and-how-does-it-edit-genes",
+   "title": "What is CRISPR-Cas9 and How Does It Edit Genes?",
+   "start": 877,
+   "context": "",
+   "words": 130,
+   "text": "Synapse Hiro LS Researcher, the Synapse AI Insight Engine, is built to accelerate biopharma decisions. Search across billion-scale life sciences data to uncover signals, validate evidence, and act with confidence. Explore What is CRISPR-Cas9 and How Does It Edit Genes with Hiro LS Researcher →\nThe natural immune function of CRISPR in bacteria involves capturing snippets of DNA from invading viruses and inserting them into the CRISPR sequences of their genome. These snippets are then transcribed into RNA, which guides the Cas9 protein to the matching viral sequences if the virus attacks again. By cutting the viral DNA, the bacteria can neutralize the threat.\nScientists have harnessed this naturally occurring system for gene editing by engineering the CRISPR-Cas9 complex to target almost any DNA sequence. Here's how the process works:"
+  },
+  {
+   "id": "P8",
+   "url": "https://crisprtx.com/gene-editing",
+   "title": "Gene Editing",
+   "start": 908,
+   "context": "CRISPR Lexicon",
+   "words": 136,
+   "text": "- Cas9: a CRISPR-associated (Cas) endonuclease, or enzyme, that acts as “molecular scissors” to cut DNA at a location specified by a guide RNA\n- Guide RNA (gRNA): a type of ribonucleic acid (RNA) molecule that binds to Cas9 and specifies, based on the sequence of the gRNA, the location at which Cas9 will cut DNA\nA variety of genetic edits can be performed with CRISPR/Cas9, including:\nCRISPR/Cas9 Gene Editing\nDISRUPT\nCRISPR/Cas9 can make a single cut using one guide RNA; the cut is then repaired through natural processes, which can result in the addition or deletion of base pairs, leading to gene inactivation.\nDELETE\nA segment of DNA can be removed by using two guide RNAs that target separate sites; after cleavage the two separate ends are joined together while the intervening sequence is removed."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is CRISPR-Cas9 and how does it edit genes?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from CRISPR-Cas9 Technology: Mechanism & Gene Editing Solutions | Danaher Life Sciences)\nCRISPR-Cas9 Gene Editing\nOverview\nCRISPR-Cas9 is a powerful gene-editing tool that uses a bacterial defense system to enable precise, efficient edits. The process relies on the guide RNA (gRNA) to direct the Cas9 protein to a specific site, where it can cut the DNA and either insert, delete, or replace specific sequences. This method offers key benefits, such as efficiency and precision. CRISPR-Cas9 capabilities advance gene therapy, cell therapy and precision medicine.\nKey takeaways\n- CRISPR-Cas9 enables precise and efficient gene editing based on bacterial natural defense mechanisms\n- The CRISPR-Cas9 complex uses guide RNA and Cas9 protein to target DNA for editing purposes\n- Off-target effects can occur in gene editing and depend on guide RNA and Cas9 efficiency\n\n[P2] (from What is CRISPR-Cas9 and How Does It Edit Genes?)\nCRISPR-Cas9 technology has revolutionized the field of genetics by providing a precise, efficient, and relatively simple method for editing genes. This transformative tool is derived from a natural defense mechanism found in bacteria and archaea, where it serves to protect against invading viruses. But what makes CRISPR-Cas9 so revolutionary, and how exactly does it facilitate gene editing?\nAt its core, CRISPR stands for \"Clustered Regularly Interspaced Short Palindromic Repeats,\" which refers to a series of DNA sequences found in the genomes of these microorganisms. Accompanying these sequences are CRISPR-associated (Cas) genes, which produce proteins that can cut DNA. Cas9 is one such protein that acts as molecular scissors, capable of slicing through DNA strands at specific locations.\nResearching What is CRISPR-Cas9 and How Does It Edit Genes beyond the basics?\n\n[P3] (from What is CRISPR-Cas9? | How does CRISPR-Cas9 work?)\n# What is CRISPR-Cas9?\n\nImage credit: Shutterstock\n\n### CRISPR-Cas9 is a genome editing tool that is creating a buzz in the science world. It is faster, cheaper and more accurate than previous techniques of editing DNA and has a wide range of potential applications.\n\n- CRISPR-Cas9 is a unique technology that enables geneticists and medical researchers to [edit parts of the genome](https://www.yourgenome.org/theme/types-of-genome-edits/) by removing, adding or altering sections of the DNA sequence.\n- It is currently the simplest, most versatile and precise method of genetic manipulation and is therefore causing a buzz in the science world.\n\n## How does CRISPR-Cas9 work?\n\n- The CRISPR-Cas9 system consists of two key molecules that introduce a change (mutation) into the DNA. These are:\n\n[P4] (from Gene Editing)\nGene Editing\nCRISPR/Cas9 – a revolutionary gene-editing technology that can be used to modify or correct precise regions of our DNA to treat serious diseases\nDr. Emmanuelle Charpentier, one of our scientific founders, co-invented CRISPR/Cas9 gene editing. She and her collaborator, Dr. Jennifer Doudna, won a Nobel Prize for this groundbreaking work. As a gene-editing tool, CRISPR/Cas9 has revolutionized biomedical research and enabled medical breakthroughs.\nCRISPR/Cas9 edits genes by precisely cutting DNA and then harnessing natural DNA repair processes to modify the gene in the desired manner. The system has two components: the Cas9 enzyme and a guide RNA.\nCRISPR Lexicon\n- CRISPR: “Clustered Regularly Interspaced Short Palindromic Repeats” of genetic information that some bacteria use as part of an antiviral system and that Dr. Charpentier and others discovered how to use as a gene-editing tool\n\n[P5] (from CRISPR-Cas9 Technology: Mechanism & Gene Editing Solutions | Danaher Life Sciences; Key takeaways)\n- CRISPR-Cas9 advantages include efficiency, simplicity, precision and applicability across species\nCRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats – CRISPR-associated endonuclease 9) is a revolutionary tool that enables gene editing with unprecedented precision and efficiency. It is based on a natural defense mechanism used by bacteria to protect themselves from viral infections.\nThe CRISPR-Cas9 system consists of two main components: the CRISPR guide RNA (gRNA) and the Cas9 protein. The gRNA directs the Cas9 protein to the specific site on the DNA where the desired edit is to be made. Once at the site, the Cas9 protein can cut the DNA and insert, delete or replace specific sequences of genetic information.\nCRISPR-Cas9 Mechanism: How it Works\nThe CRISPR-Cas9 enzymatic complex performs gene editing functions by a combination of sequence homology, guide RNA and DNA repair mechanisms:\n\n[P6] (from CRISPR-Cas9 Technology: Mechanism & Gene Editing Solutions | Danaher Life Sciences; CRISPR-Cas9 Technology Applications)\n- Precision medicine: CRISPR-Cas9 gene editing offers the potential for developing personalized therapies that are tailored to an individual's genetic makeup. This may help ensure that patients receive the most effective treatment with the fewest side effects.\n- Drug development: CRISPR-Cas9 can be used to develop model systems for safety testing.\nSee how Danaher Life Sciences can help\nFAQs\nWhat is CRISPR-Cas9?\nCRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats – CRISPR-associated endonuclease 9) is a revolutionary tool that enables gene editing with unprecedented precision and efficiency. It is based on a natural defense mechanism used by bacteria to protect themselves from viral infections.\nWhat are the key components of CRISPR-Cas9?\nThe CRISPR-Cas9 system consists of two main components: the CRISPR guide RNA (gRNA) and the Cas9 protein. The gRNA directs the Cas9 protein to the specific site on the DNA where the desired edit is to be made. Once at the site, the Cas9 protein can cut the DNA and insert, delete or replace specific sequences of genetic information.\n\n[P7] (from What is CRISPR-Cas9 and How Does It Edit Genes?)\nSynapse Hiro LS Researcher, the Synapse AI Insight Engine, is built to accelerate biopharma decisions. Search across billion-scale life sciences data to uncover signals, validate evidence, and act with confidence. Explore What is CRISPR-Cas9 and How Does It Edit Genes with Hiro LS Researcher →\nThe natural immune function of CRISPR in bacteria involves capturing snippets of DNA from invading viruses and inserting them into the CRISPR sequences of their genome. These snippets are then transcribed into RNA, which guides the Cas9 protein to the matching viral sequences if the virus attacks again. By cutting the viral DNA, the bacteria can neutralize the threat.\nScientists have harnessed this naturally occurring system for gene editing by engineering the CRISPR-Cas9 complex to target almost any DNA sequence. Here's how the process works:\n\n[P8] (from Gene Editing; CRISPR Lexicon)\n- Cas9: a CRISPR-associated (Cas) endonuclease, or enzyme, that acts as “molecular scissors” to cut DNA at a location specified by a guide RNA\n- Guide RNA (gRNA): a type of ribonucleic acid (RNA) molecule that binds to Cas9 and specifies, based on the sequence of the gRNA, the location at which Cas9 will cut DNA\nA variety of genetic edits can be performed with CRISPR/Cas9, including:\nCRISPR/Cas9 Gene Editing\nDISRUPT\nCRISPR/Cas9 can make a single cut using one guide RNA; the cut is then repaired through natural processes, which can result in the addition or deletion of base pairs, leading to gene inactivation.\nDELETE\nA segment of DNA can be removed by using two guide RNAs that target separate sites; after cleavage the two separate ends are joined together while the intervening sequence is removed.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2326,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1774,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 8.5
+}
