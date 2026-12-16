@@ -460,3 +460,56 @@ async def test_by_default_the_missing_part_goes_to_the_web_as_written(settings, 
     web, pipeline = run_with(settings, index, folder, partial_extract("industry average budget 42,000 euros"))
     await pipeline.run("How does the Zephyr budget compare with the industry average?")
     assert web.searched[-1] == "industry average budget 42,000 euros"
+
+
+# --- rounds mode with folders ---------------------------------------------------------------------
+
+
+def rounds_with_follow_up(seen):
+    """Round 1 quotes the file and asks a follow-up; round 2 quotes the web page if it was shown."""
+    import re
+
+    from tests.unit.test_rounds import reply
+
+    def pid(user, words):
+        """The id of the shown passage holding `words`, whatever its source label (file or page)."""
+        blocks = re.split(r"\n(?=\[P\d+\] )", user)
+        return next(re.match(r"\[(P\d+)\]", b).group(1) for b in blocks if b.startswith("[P") and words in b)
+
+    def handler(user):
+        seen.append(user)
+        if len(seen) == 1:
+            return reply(facts=[("F1", pid(user, "42,000 euros"), "The Zephyr budget was approved at 42,000 euros")],
+                         tldr="The Zephyr budget was 42,000 euros.", tldr_claims=["F1"],
+                         follow_ups=["Where did the Zephyr office move after the old lease ended?"])
+        facts = [("F1", pid(user, "50,000 euros"), "approved by the council at 50,000 euros")] if "50,000" in user else []
+        return reply(facts=facts, tldr="The files say 42,000 euros; a council approved 50,000.",
+                     tldr_claims=["C1", *(["F1"] if facts else [])])
+    return handler
+
+
+@pytest.mark.asyncio
+async def test_rounds_read_the_files_first_and_a_follow_up_also_searches_the_web(settings, index, folder):
+    """The model's follow-up is what the files did not answer, so it goes to the web too, after the
+    files; the question itself stays in the files when they give passages (both-country, 2026-12-16)."""
+    settings.folders, settings.mode, settings.max_rounds = [str(folder)], "rounds", 2
+    web, seen = web_tools(), []
+    pipeline = ResearchPipeline(settings, llm=FakeLLM({"RoundReply": rounds_with_follow_up(seen)}), tools=web,
+                                local=LocalTools(settings, settings.folders, index))
+    report = await pipeline.run("What budget was approved for Zephyr?")
+    assert len(seen) == 2
+    assert "Where did the Zephyr office move after the old lease ended?" in web.searched  # the follow-up went to the web
+    assert "What budget was approved for Zephyr?" not in web.searched  # round 1 stayed in the files
+    assert "Lyon" in seen[1]  # the files gave a new passage for the follow-up, and the web was still searched
+    assert "50,000 euros" in seen[1] and "50,000 euros" not in seen[0]
+    assert {c.url for c in report.claims} == {file_url(str(folder / "projects" / "plan.md")), "https://web.example/zephyr"}
+
+
+@pytest.mark.asyncio
+async def test_rounds_with_local_sources_only_never_touch_the_web(settings, index, folder):
+    settings.folders, settings.mode, settings.max_rounds, settings.sources = [str(folder)], "rounds", 2, "local"
+    web, seen = web_tools(), []
+    pipeline = ResearchPipeline(settings, llm=FakeLLM({"RoundReply": rounds_with_follow_up(seen)}), tools=web,
+                                local=LocalTools(settings, settings.folders, index))
+    await pipeline.run("What budget was approved for Zephyr?")
+    assert web.searched == [] and web.fetched == []

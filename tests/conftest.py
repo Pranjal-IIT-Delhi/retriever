@@ -73,8 +73,13 @@ class FakeLLM:
         self.light: list[str] = []
 
     async def structured(self, ctx, *, system, user, schema, max_tokens=1500, reserved=False, light=False):
+        from retriever.llm import STAGES
+        from retriever.models import StageTokens
+
         ctx.budget.charge(reserved=reserved)
         ctx.stats.llm_calls += 1
+        # per stage, as the real client counts them (no tokens: a fake has none)
+        ctx.stats.stages.setdefault(STAGES.get(schema.__name__, schema.__name__), StageTokens()).calls += 1
         self.calls.append((schema.__name__, user))
         if light:
             self.light.append(schema.__name__)

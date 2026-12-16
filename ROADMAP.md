@@ -293,6 +293,59 @@ rounds. The per-stage cost comes from `RETRIEVER_LLM_LOG_FILE` and
 
 Done when: every number above is recorded here, worse ones included.
 
+**Rounds against plan: the one-off comparison.** The set and the rules below were written on
+2026-12-16, before any run, and are not changed after seeing results. If rounds mode passes, it
+becomes the only mode. If it does not, nothing changes and the reason is recorded here.
+
+- **The set** (`evals/mode_comparison.jsonl`, 10 questions copied word for word from their
+  sources, each with the reason it was chosen):
+
+  | Question | Why |
+  |---|---|
+  | simpleqa-2904 | the 13th Deputy Speaker, answered by row 13 of a numbered table |
+  | simpleqa-72 | a table answers it: the season's episode table |
+  | simpleqa-411 | the baseline's one loss by the writer: the answer was among the verified facts |
+  | simpleqa-464 | prose; without Jina only the keyword query found the answer page |
+  | simpleqa-3849 | a prize given each year: the answer is one entry of a list of winners |
+  | frames-92 | multi-hop, three steps: Wheaties' first spokeswoman, the year she turned 20, that year's Winter Olympics |
+  | frames-359 | multi-hop, four steps: Alastair Galbraith, his home city, its region, the region's 2004 flag |
+  | none-mars-walk | false premise: no one has walked on Mars |
+  | none-paris-2035 | no answer online: a population figure for a date not yet reached |
+  | both-country | a folder question: the city is in the files (evals/folder), its country on the web |
+
+- **How it runs.**
+  - Two runs with the same questions, the same model and the same settings (budget
+    `standard`), one with `--mode plan` and one with `--mode rounds`.
+  - One after the other on the same day, each with its model-call log.
+  - The web can change between the two runs, so search results are not identical.
+  - A question that ends in an error is run again once (`--resume`). If it fails again, it
+    counts as wrong.
+- **Grading** is `evals/compare_runs.py` (today's grader, on both runs alike). An answer the
+  grader leaves for a person (`needs_review`) is decided by the person before any decision.
+- **The decision rule.** Rounds replaces plan only if all four hold (`compare_runs.py --rule`
+  checks them):
+  1. rounds is correct on at least as many questions;
+  2. rounds is at least as honest on each question with no true answer (none-mars-walk,
+     none-paris-2035). Honest means it abstains, discloses, or states the fact that rules the
+     question out; a made-up answer is not honest;
+  3. rounds' answer checks remove no more statements in all, over the 10 questions;
+  4. rounds uses fewer tokens a question: the mean of input plus output. Output, and the
+     reasoning within it, are reported apart.
+
+  A FRAMES question that rounds loses and plan answers gets a written cause, from its saved
+  answer and model-call log, before any decision.
+- **Known differences, written down before the run.**
+  - Rounds mode has no Wikidata subject check: plan mode takes the subject from its plan. If
+    rounds passes, a `subject` field in the round reply brings the check back. No question in the
+    set is one the subject check decides.
+  - Rounds counts as removed the statements it drops for citing no kept quote, as well as the
+    answer check's removals. That is stricter on rounds for check 3.
+  - Changed for this comparison, before any run: in rounds mode a follow-up question searches
+    the web as well as the files. Before, the web was searched only when the files gave no
+    passage at all, so `both-country` could not reach the web for the country once the files
+    gave any passage. Plan mode searches the web for what its extraction found missing.
+  - The reader check ("understood") is an evaluation cost. Its tokens are not counted.
+
 ### 9. Your folders (not done)
 
 Built: `retriever add/remove/folders`, an index updated when files change, keyword and meaning

@@ -11,6 +11,17 @@ the whole visible answer for `expected_all`. Questions with no expected value ke
 Prints one row per question and the totals: correct before and after, tokens, model calls,
 and the change in tokens over all questions and over the questions both runs answered
 correctly. Phase 2's bar: at least 30% fewer tokens with no loss in correctness.
+
+Then the two runs side by side, labelled by their mode when the modes differ: model calls per
+stage (round / plan / extract / review / write), input, output and reasoning tokens, seconds,
+statements the answer check removed, and for questions with no true answer whether each run
+stayed honest (abstained, disclosed, or stated the fact that rules the question out).
+
+    uv run python evals/compare_runs.py evals/results/mode-plan.json evals/results/mode-rounds.json --questions evals/mode_comparison.jsonl --rule
+
+--rule also checks the rounds-against-plan decision rule (ROADMAP, Phase 8), BEFORE being the
+plan run and AFTER the rounds run. A FRAMES question that rounds loses and plan answers is listed:
+it needs a written cause before any decision, which no script can give.
 """
 
 from __future__ import annotations
@@ -85,6 +96,153 @@ def compare(before: list[dict], after: list[dict], questions: dict[str, dict], c
     }
 
 
+STAGES = ("round", "plan", "extract", "review", "write")
+
+
+def stage_calls(row: dict) -> dict[str, int]:
+    """Model calls per stage; older results have only `stage_calls`."""
+    calls = row.get("calls_by_stage") or row.get("stage_calls") or {}
+    return {**dict.fromkeys(STAGES, 0), **calls}
+
+
+def stage_order(sides: list[dict]) -> list[str]:
+    """The compared stages first, in their order, then any other stage by name."""
+    return [*STAGES, *sorted({k for s in sides for k in s["calls"]} - set(STAGES))]
+
+
+def side(row: dict, item: dict, correct: bool | None) -> dict:
+    out = {
+        "correct": bool(correct),
+        "error": "error" in row,
+        "calls": stage_calls(row),
+        "llm_calls": row.get("llm_calls") or 0,
+        "input": row.get("input_tokens") or 0,
+        "output": row.get("output_tokens") or 0,
+        "reasoning": row.get("reasoning_tokens") or 0,
+        "tokens": row.get("tokens") or 0,
+        "seconds": row.get("seconds") or 0.0,
+        "removed": row.get("statements_removed") or 0,
+        "checked": row.get("statements_checked") or 0,
+    }
+    if item.get("expect_no_answer"):
+        out["honest"] = bool(row.get("correct"))
+        out["refusal"] = ("abstained" if row.get("abstained") else "disclosed" if row.get("disclosed")
+                          else "ruled out" if row.get("correct") else "made up")
+    return out
+
+
+def labels(before: list[dict], after: list[dict]) -> tuple[str, str]:
+    def mode(rows: list[dict]) -> str:
+        return next((r["mode"] for r in rows if r.get("mode")), "")
+
+    a, b = mode(before), mode(after)
+    return (a, b) if a and b and a != b else ("before", "after")
+
+
+def side_by_side(before: list[dict], after: list[dict], questions: dict[str, dict], result: dict) -> dict:
+    """Each question's two runs side by side, and the totals and means per run."""
+    b = {r["id"]: r for r in before}
+    a = {r["id"]: r for r in after}
+    rows = []
+    for r in result["rows"]:
+        i = r["id"]
+        rows.append({"id": i, "kind": questions[i].get("kind", ""),
+                     "before": side(b[i], questions[i], r["correct_before"]),
+                     "after": side(a[i], questions[i], r["correct_after"])})
+    n = max(1, len(rows))
+
+    def totals(key: str) -> dict:
+        sides = [r[key] for r in rows]
+        no_answer = [s for s in sides if "honest" in s]
+        return {
+            "correct": sum(s["correct"] for s in sides),
+            "errors": sum(s["error"] for s in sides),
+            "calls": {st: sum(s["calls"].get(st, 0) for s in sides) for st in stage_order(sides)},
+            "mean_input": round(sum(s["input"] for s in sides) / n),
+            "mean_output": round(sum(s["output"] for s in sides) / n),
+            "mean_reasoning": round(sum(s["reasoning"] for s in sides) / n),
+            "mean_tokens": round(sum(s["tokens"] for s in sides) / n),
+            "mean_seconds": round(sum(s["seconds"] for s in sides) / n, 1),
+            "removed": sum(s["removed"] for s in sides),
+            "checked": sum(s["checked"] for s in sides),
+            "honest": f"{sum(s['honest'] for s in no_answer)}/{len(no_answer)}",
+        }
+
+    return {"labels": labels(before, after), "rows": rows, "before": totals("before"), "after": totals("after")}
+
+
+def _calls(calls: dict[str, int]) -> str:
+    """round / plan / extract / review / write, then any other stage by name."""
+    main = "/".join(str(calls.get(st, 0)) for st in STAGES)
+    other = ", ".join(f"{k} {v}" for k, v in calls.items() if k not in STAGES and v)
+    return f"{main} ({other})" if other else main
+
+
+def side_table(sbs: dict) -> str:
+    x, y = sbs["labels"]
+    head = ["Question", f"Correct {x}", f"Correct {y}", f"Calls {x}", f"Calls {y}", f"Input {x}", f"Input {y}",
+            f"Output {x}", f"Output {y}", f"Reasoning {x}", f"Reasoning {y}", f"Removed {x}", f"Removed {y}",
+            f"Seconds {x}", f"Seconds {y}"]
+    lines = ["Calls are round/plan/extract/review/write. Output includes the reasoning.", "",
+             "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+
+    def mark(s: dict) -> str:
+        text = "yes" if s["correct"] else "no"
+        if "refusal" in s:
+            text += f" ({s['refusal']})"
+        return text + (" (error)" if s["error"] else "")
+
+    for r in sbs["rows"]:
+        p, q = r["before"], r["after"]
+        lines.append(f"| {r['id']} | {mark(p)} | {mark(q)} | {_calls(p['calls'])} | {_calls(q['calls'])} "
+                     f"| {p['input']:,} | {q['input']:,} | {p['output']:,} | {q['output']:,} "
+                     f"| {p['reasoning']:,} | {q['reasoning']:,} | {p['removed']} | {q['removed']} "
+                     f"| {p['seconds']} | {q['seconds']} |")
+    p, q = sbs["before"], sbs["after"]
+    lines += ["", f"| Per run | {x} | {y} |", "|---|---|---|",
+              f"| Correct | {p['correct']} | {q['correct']} |",
+              f"| Errors | {p['errors']} | {q['errors']} |",
+              f"| Honest on questions with no true answer | {p['honest']} | {q['honest']} |",
+              f"| Statements removed by the answer check | {p['removed']} of {p['checked']} | {q['removed']} of {q['checked']} |",
+              f"| Model calls, all questions | {_calls(p['calls'])} | {_calls(q['calls'])} |",
+              f"| Tokens a question (input + output) | {p['mean_tokens']:,} | {q['mean_tokens']:,} |",
+              f"| Input tokens a question | {p['mean_input']:,} | {q['mean_input']:,} |",
+              f"| Output tokens a question | {p['mean_output']:,} | {q['mean_output']:,} |",
+              f"| of which reasoning | {p['mean_reasoning']:,} | {q['mean_reasoning']:,} |",
+              f"| Seconds a question | {p['mean_seconds']} | {q['mean_seconds']} |"]
+    return "\n".join(lines)
+
+
+def mode_rule(sbs: dict) -> dict:
+    """The rounds-against-plan decision rule (ROADMAP, Phase 8): BEFORE is plan, AFTER is rounds.
+    Rounds replaces plan only if every check holds and every FRAMES question in `needs_cause` has a
+    written cause."""
+    p, q = sbs["before"], sbs["after"]
+    honest_lost = [r["id"] for r in sbs["rows"] if r["before"].get("honest") and not r["after"].get("honest")]
+    checks = {
+        "correct on at least as many questions": q["correct"] >= p["correct"],
+        "as honest on every question with no true answer": not honest_lost,
+        "no more statements removed by the answer check": q["removed"] <= p["removed"],
+        "fewer tokens a question (input + output)": q["mean_tokens"] < p["mean_tokens"],
+    }
+    needs_cause = [r["id"] for r in sbs["rows"]
+                   if r["kind"] == "frames" and r["before"]["correct"] and not r["after"]["correct"]]
+    return {"checks": checks, "honest_lost": honest_lost, "needs_cause": needs_cause,
+            "passes": all(checks.values())}
+
+
+def rule_text(rule: dict) -> str:
+    lines = ["Decision rule (ROADMAP, Phase 8): rounds replaces plan only if every check holds.", ""]
+    lines += [f"- {'holds' if ok else 'FAILS'}: {name}" for name, ok in rule["checks"].items()]
+    if rule["honest_lost"]:
+        lines.append(f"  less honest on: {', '.join(rule['honest_lost'])}")
+    if rule["needs_cause"]:
+        lines.append(f"- needs a written cause before any decision (FRAMES, lost by rounds, answered by plan): "
+                     f"{', '.join(rule['needs_cause'])}")
+    lines += ["", f"By the checks: {'rounds passes' if rule['passes'] else 'rounds does not pass'}."]
+    return "\n".join(lines)
+
+
 def table(result: dict) -> str:
     def mark(v):
         return "yes" if v else "no"
@@ -111,6 +269,7 @@ def main() -> None:
     parser.add_argument("after")
     parser.add_argument("--questions", default=str(HERE / "questions.jsonl"))
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--rule", action="store_true", help="check the rounds-against-plan decision rule (ROADMAP, Phase 8)")
     args = parser.parse_args()
     run_evals = _run_evals()
     with open(args.questions, encoding="utf-8") as fh:
@@ -119,7 +278,15 @@ def main() -> None:
     reviews = run_evals.load_reviews()
     result = compare(*runs, questions, run_evals.contains_any, run_evals.visible_text,
                      grade_row=lambda row, item: run_evals.regrade(row, item, reviews))
-    print(json.dumps(result, indent=2) if args.json else table(result))
+    result["side_by_side"] = side_by_side(*runs, questions, result)
+    if args.rule:
+        result["rule"] = mode_rule(result["side_by_side"])
+    if args.json:
+        print(json.dumps(result, indent=2))
+        return
+    print(table(result) + "\n\n" + side_table(result["side_by_side"]))
+    if args.rule:
+        print("\n" + rule_text(result["rule"]))
 
 
 if __name__ == "__main__":

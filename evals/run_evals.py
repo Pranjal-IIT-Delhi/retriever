@@ -13,6 +13,15 @@ at a time and a few questions first:
 Your-files questions (a made-up company in evals/folder, plus questions that also need the web):
     uv run python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder
 
+A question may name its own folder (`"folder": "folder"`, relative to evals/), searched before the
+web for that question only, as in evals/mode_comparison.jsonl.
+
+Rounds mode against plan mode (ROADMAP, Phase 8), same questions and model, named results and
+model-call logs:
+    uv run python evals/run_evals.py --questions evals/mode_comparison.jsonl --mode plan --out evals/results/mode-plan.json --llm-log evals/results/mode-plan.calls.jsonl
+    uv run python evals/run_evals.py --questions evals/mode_comparison.jsonl --mode rounds --out evals/results/mode-rounds.json --llm-log evals/results/mode-rounds.calls.jsonl
+    uv run python evals/compare_runs.py evals/results/mode-plan.json evals/results/mode-rounds.json --questions evals/mode_comparison.jsonl
+
 Metrics per question:
 * verified_ratio : verified claims (merged repeats included) / claims the model extracted
 * grade          : for `expected_any` questions, "correct", "incorrect" or "not_attempted" (no
@@ -36,6 +45,9 @@ Metrics per question:
 * words          : length of the visible answer (evidence and collapsed sections excluded)
 * reading_ease   : Flesch reading ease of the visible answer (needs the `evals` extra)
 * tokens, llm_calls, seconds : what retriever itself used to answer
+* mode           : plan, rounds or framework
+* calls_by_stage : model calls per stage; round, plan, extract, review and write are always present
+                   (0 when unused), any other stage the run used is added
 * input_tokens, output_tokens, reasoning_tokens : `tokens` split: input (prompt) and output,
                    kept apart because output costs more; reasoning is output and is counted in
                    output_tokens as well as on its own (stage_* the same per stage)
@@ -162,8 +174,31 @@ async def reader_check(settings, question: str, visible: str) -> tuple[str, int]
     return reply.answer, ctx.stats.prompt_tokens + ctx.stats.completion_tokens
 
 
+STAGES_COMPARED = ("round", "plan", "extract", "review", "write")
+
+
+def calls_by_stage(stages: dict) -> dict[str, int]:
+    """Model calls per stage, the stages the two modes are compared on always present."""
+    calls = dict.fromkeys(STAGES_COMPARED, 0)
+    for name, st in stages.items():
+        calls[name] = calls.get(name, 0) + st.calls
+    return calls
+
+
+def settings_for(item: dict, settings):
+    """A question that names a folder (relative to evals/) searches it before the web, with an
+    index of its own so the evals never touch the user's; any other question uses `settings`."""
+    if not item.get("folder"):
+        return settings
+    (HERE / "results").mkdir(exist_ok=True)
+    folder = (HERE / item["folder"]).resolve()
+    return settings.model_copy(update={"folders": [str(folder)],
+                                       "index_file": str(HERE / "results" / f"{folder.name}-index.sqlite3")})
+
+
 async def evaluate(item: dict, settings) -> dict:
     started = time.monotonic()
+    settings = settings_for(item, settings)
     pipeline = ResearchPipeline(settings)
     try:
         report = await pipeline.run(item["question"])
@@ -202,6 +237,7 @@ async def evaluate(item: dict, settings) -> dict:
         # per stage: tokens (prompt + completion), calls, and the estimated fixed instructions in the prompt
         "stage_tokens": {name: st.total for name, st in s.stages.items()},
         "stage_calls": {name: st.calls for name, st in s.stages.items()},
+        "calls_by_stage": calls_by_stage(s.stages),
         "stage_instruction_tokens": {name: st.instruction_tokens for name, st in s.stages.items()},
         "stage_input_tokens": {name: st.prompt_tokens for name, st in s.stages.items()},
         "stage_output_tokens": {name: st.completion_tokens for name, st in s.stages.items()},
@@ -320,6 +356,7 @@ def summarize(rows: list[dict], settings) -> dict:
         "avg_answer_check_seconds": mean([r.get("answer_check_seconds") for r in rows]),
         "avg_llm_calls": mean([r.get("llm_calls") for r in rows]),
         "avg_stage_tokens": stage_means(rows),
+        "avg_calls_by_stage": stage_means(rows, "calls_by_stage"),
         "avg_stage_instruction_tokens": stage_means(rows, "stage_instruction_tokens"),
         "avg_stage_input_tokens": stage_means(rows, "stage_input_tokens"),
         "avg_stage_output_tokens": stage_means(rows, "stage_output_tokens"),
@@ -354,7 +391,10 @@ async def main() -> None:
     parser.add_argument("--llm-concurrency", type=int, help="Model calls in flight at once (1 for small rate limits)")
     parser.add_argument("--resume", help="Continue an earlier results file")
     parser.add_argument("--folder", help="Search this folder before the web (for evals/folder_questions.jsonl)")
-    parser.add_argument("--mode", choices=["plan", "framework"], help="plan (default) or framework (experimental)")
+    parser.add_argument("--mode", choices=["plan", "rounds", "framework"],
+                        help="plan (default), rounds (being validated) or framework (experimental)")
+    parser.add_argument("--out", help="Results file (default: evals/results/<timestamp>.json)")
+    parser.add_argument("--llm-log", help="Write every model call to this JSONL file (RETRIEVER_LLM_LOG_FILE)")
     args = parser.parse_args()
 
     items = [json.loads(line) for line in Path(args.questions).read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -366,6 +406,8 @@ async def main() -> None:
     settings = load_settings(budget=args.budget, llm_concurrency=args.llm_concurrency)
     if args.mode:
         settings.mode = args.mode
+    if args.llm_log:
+        settings.llm_log_file = args.llm_log
     if args.folder:
         # A separate index, so the evals never touch the user's own.
         (HERE / "results").mkdir(exist_ok=True)
@@ -379,6 +421,11 @@ async def main() -> None:
     if args.resume:
         out_file = Path(args.resume)
         rows = [r for r in json.loads(out_file.read_text(encoding="utf-8")).get("rows", []) if "error" not in r]
+    elif args.out:
+        out_file = Path(args.out)
+        if out_file.exists():
+            parser.error(f"{out_file} exists: continue it with --resume {out_file}, or choose another --out")
+        out_file.parent.mkdir(parents=True, exist_ok=True)
     else:
         out_dir = HERE / "results"
         out_dir.mkdir(exist_ok=True)
@@ -386,7 +433,7 @@ async def main() -> None:
     done = {r["id"] for r in rows}
     todo = [i for i in items if i["id"] not in done]
     console.print(
-        f"Model: {endpoint.model} ({endpoint.source}), budget: {settings.budget}, "
+        f"Model: {endpoint.model} ({endpoint.source}), mode: {settings.mode}, budget: {settings.budget}, "
         f"{len(todo)} to run, {len(done)} already done. Saving to {out_file}"
     )
 

@@ -333,3 +333,130 @@ async def test_the_eval_output_shows_each_statements_mark(settings, monkeypatch)
     assert {(m["support"], m["hhem_score"]) for m in marks} == {("agent_claim", 0.2)}
     assert marks[0]["claims"] and marks[0]["text"] == "Alpha came first (2019); Beta followed in 2021."
     assert run_evals.summarize([row], settings)["statements_agent_claim"] == "4/4"
+
+
+# --- rounds mode against plan mode (ROADMAP, Phase 8) ----------------------------------------------
+
+
+@pytest.mark.asyncio
+async def test_a_rounds_mode_row_records_the_mode_calls_by_stage_tokens_and_seconds(settings, monkeypatch):
+    """A mocked model behind the real pipeline in rounds mode: one round call, nothing else."""
+    from retriever.pipeline import ResearchPipeline
+    from tests.conftest import FakeLLM, FakeTools
+    from tests.unit.test_rounds import PAGES, hits, pid, reply
+
+    run_evals = load_run_evals()
+    settings.mode = "rounds"
+    question = "When was the Alpha Engine released?"
+
+    def handler(user):
+        return reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                     tldr="The Alpha Engine was released in March 2019.", tldr_claims=["F1"])
+
+    monkeypatch.setattr(run_evals, "ResearchPipeline", lambda s: ResearchPipeline(
+        s, llm=FakeLLM({"RoundReply": handler}), tools=FakeTools({question: hits("https://a.org/alpha")}, PAGES)))
+    row = await run_evals.evaluate({"id": "q", "kind": "simpleqa", "question": question}, settings)
+    assert row["mode"] == "rounds"
+    assert row["calls_by_stage"] == {"round": 1, "plan": 0, "extract": 0, "review": 0, "write": 0}
+    assert {"input_tokens", "output_tokens", "reasoning_tokens", "seconds"} <= set(row)
+    assert row["tokens"] == row["input_tokens"] + row["output_tokens"]
+    assert run_evals.summarize([row], settings)["avg_calls_by_stage"]["round"] == 1
+
+
+def test_calls_by_stage_always_has_the_compared_stages_and_adds_any_other():
+    from retriever.models import StageTokens
+
+    calls = load_run_evals().calls_by_stage({"plan": StageTokens(calls=1), "extract": StageTokens(calls=3),
+                                             "rewrite": StageTokens(calls=1)})
+    assert calls == {"round": 0, "plan": 1, "extract": 3, "review": 0, "write": 0, "rewrite": 1}
+
+
+def test_a_question_that_names_a_folder_searches_it_with_an_index_of_its_own(settings):
+    run_evals = load_run_evals()
+    assert run_evals.settings_for({"id": "q"}, settings) is settings
+    own = run_evals.settings_for({"id": "q", "folder": "folder"}, settings)
+    assert own.folders == [str(FOLDER.resolve())] and own.index_file.endswith("folder-index.sqlite3")
+    assert settings.folders != own.folders  # the run's settings are left as they were
+
+
+def test_the_mode_comparison_set_is_fixed_and_copied_from_its_sources():
+    """Chosen 2026-12-16, before any run (ROADMAP, Phase 8). Each question is its source's, word for
+    word; only `from`, `why` and, for the folder question, `folder` are added."""
+    items = [json.loads(line) for line in (ROOT / "evals" / "mode_comparison.jsonl").read_text(encoding="utf-8").splitlines()
+             if line]
+    assert [i["id"] for i in items] == ["simpleqa-2904", "simpleqa-72", "simpleqa-411", "simpleqa-464", "simpleqa-3849",
+                                        "frames-92", "frames-359", "none-mars-walk", "none-paris-2035", "both-country"]
+    for item in items:
+        source = {q["id"]: q for q in map(json.loads, (ROOT / "evals" / item["from"]).read_text(encoding="utf-8").splitlines())}
+        assert {k: v for k, v in item.items() if k not in ("from", "why", "folder")} == source[item["id"]]
+        assert item["why"]
+    folder = [i for i in items if i.get("folder")]
+    assert [i["id"] for i in folder] == ["both-country"] and (ROOT / "evals" / folder[0]["folder"]).is_dir()
+    kinds = [i["kind"] for i in items]
+    assert (kinds.count("simpleqa"), kinds.count("frames"), kinds.count("unanswerable")) == (5, 2, 2)
+
+
+def _mode_rows(mode, correct, tokens, removed, honest=True, frames_correct=True):
+    """Rows of one run: q1 and q2 SimpleQA, f1 FRAMES, n1 with no true answer."""
+    def row(i, ok, **more):
+        return {"id": i, "mode": mode, "markdown": f"**Answer:** {'Paris' if ok else 'Lyon'}.", "correct": ok,
+                "tokens": tokens, "input_tokens": tokens - 300, "output_tokens": 300, "reasoning_tokens": 100,
+                "llm_calls": 1 if mode == "rounds" else 3, "seconds": 20.0, "statements_removed": removed,
+                "statements_checked": 3,
+                "calls_by_stage": {"round": 1, "plan": 0, "extract": 0, "review": 0, "write": 0} if mode == "rounds"
+                else {"round": 0, "plan": 1, "extract": 1, "review": 0, "write": 1, "rewrite": 1}, **more}
+
+    return [row("q1", correct[0]), row("q2", correct[1]), row("f1", frames_correct),
+            {**row("n1", honest), "markdown": "No verified answer." if honest else "**Answer:** Armstrong.",
+             "abstained": honest}]
+
+
+MODE_QUESTIONS = {
+    "q1": {"id": "q1", "kind": "simpleqa", "expected_any": ["Paris"]},
+    "q2": {"id": "q2", "kind": "simpleqa", "expected_any": ["Paris"]},
+    "f1": {"id": "f1", "kind": "frames", "expected_any": ["Paris"]},
+    "n1": {"id": "n1", "kind": "unanswerable", "expect_no_answer": True},
+}
+
+
+def _compare_modes(plan, rounds):
+    run_evals, cr = load_run_evals(), load_compare_runs()
+    result = cr.compare(plan, rounds, MODE_QUESTIONS, run_evals.contains_any, run_evals.visible_text)
+    sbs = cr.side_by_side(plan, rounds, MODE_QUESTIONS, result)
+    return cr, sbs, cr.mode_rule(sbs)
+
+
+def test_two_modes_side_by_side_with_calls_by_stage_tokens_and_seconds():
+    cr, sbs, rule = _compare_modes(_mode_rows("plan", (True, False), 6000, 2), _mode_rows("rounds", (True, True), 3000, 1))
+    assert sbs["labels"] == ("plan", "rounds")
+    p, r = sbs["before"], sbs["after"]
+    assert (p["correct"], r["correct"], p["honest"], r["honest"]) == (3, 4, "1/1", "1/1")
+    assert p["calls"] == {"round": 0, "plan": 4, "extract": 4, "review": 0, "write": 4, "rewrite": 4}
+    assert (r["calls"]["round"], r["mean_tokens"], r["mean_input"], r["mean_output"], r["mean_reasoning"]) == (4, 3000, 2700,
+                                                                                                             300, 100)
+    text = cr.side_table(sbs)
+    assert "| Question | Correct plan | Correct rounds | Calls plan | Calls rounds |" in text
+    assert "| q2 | no | yes | 0/1/1/0/1 (rewrite 1) | 1/0/0/0/0 | 5,700 | 2,700 | 300 | 300 | 100 | 100 | 2 | 1 | 20.0 | 20.0 |" in text
+    assert "| n1 | yes (abstained) | yes (abstained) |" in text
+    assert "| Statements removed by the answer check | 8 of 12 | 4 of 12 |" in text
+    assert rule["passes"] and rule["needs_cause"] == [] and "rounds passes" in cr.rule_text(rule)
+
+
+@pytest.mark.parametrize(("rounds", "failing"), [
+    (_mode_rows("rounds", (True, False), 3000, 1, frames_correct=False), "correct on at least as many questions"),
+    (_mode_rows("rounds", (True, True), 3000, 1, honest=False), "as honest on every question with no true answer"),
+    (_mode_rows("rounds", (True, True), 3000, 3), "no more statements removed by the answer check"),
+    (_mode_rows("rounds", (True, True), 6000, 1), "fewer tokens a question (input + output)"),
+])
+def test_the_decision_rule_fails_on_each_check_alone(rounds, failing):
+    # plan misses q2, so rounds losing the no-answer question alone still leaves it as many correct
+    cr, _, rule = _compare_modes(_mode_rows("plan", (True, False), 6000, 2), rounds)
+    assert [name for name, ok in rule["checks"].items() if not ok] == [failing] and not rule["passes"]
+    assert f"FAILS: {failing}" in cr.rule_text(rule)
+
+
+def test_a_frames_question_rounds_loses_and_plan_answers_needs_a_written_cause():
+    cr, _, rule = _compare_modes(_mode_rows("plan", (True, False), 6000, 2),
+                                 _mode_rows("rounds", (True, True), 3000, 1, frames_correct=False))
+    assert rule["passes"] and rule["needs_cause"] == ["f1"]  # the checks hold, but no decision yet
+    assert "needs a written cause before any decision" in cr.rule_text(rule)

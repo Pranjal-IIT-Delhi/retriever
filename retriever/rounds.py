@@ -66,23 +66,33 @@ class RoundsResult:
 # --- discovery: code only ------------------------------------------------------------------------
 
 
-async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Shown, local=None) -> tuple[Finding, list[Passage]]:
+async def discover(ctx: RunContext, tools, unit: str, question: str, shown: Shown, local=None,
+                   follow_up: bool = False) -> tuple[Finding, list[Passage]]:
     """Search the question as written and its keyword query, read the best pages and select the
-    passages not shown before. With the user's folders, they are read first, and the web only when
-    they give nothing (unless the sources are local only); web searches carry no word seen in the
-    files (privacy.py)."""
+    passages not shown before. With the user's folders, they are read first. The question itself
+    goes to the web only when the files give nothing; a follow-up question goes to the web as
+    well, after the files: the model asked it because what it was shown did not answer, and code
+    cannot tell whether the files' new passages do (plan mode searches the web for what its
+    extraction found missing). Never with the sources set to local only; with `file_privacy`
+    strict, web searches carry no word seen in the files (privacy.py)."""
     queries = [question, *code_queries(question)]
     finding = Finding(subquestion_id=unit, question=question, queries=queries)
     ctx.checklist.update(unit, state="searching", searches=list(queries))
-    passages: list[Passage] = []
+    files: list[Passage] = []
     if local is not None:
-        passages = await _passages(ctx, local, unit, question, queries, shown, finding, "files")
-        if passages or ctx.settings.sources == "local":
-            return finding, passages
+        files = await _passages(ctx, local, unit, question, queries, shown, finding, "files")
+        if (files and not follow_up) or ctx.settings.sources == "local":
+            return finding, files
         queries = ctx.web_queries(queries)
         if not queries:
-            finding.note = "not in your files; a web search would have carried words from them"
-            return finding, []
+            if not files:
+                finding.note = "not in your files; a web search would have carried words from them"
+            return finding, files
+        status, note = finding.status, finding.note
+        web = await _passages(ctx, tools, unit, question, queries, shown, finding, "pages")
+        if files and not web:  # the files answered with passages; the web adding none is no failure
+            finding.status, finding.note = status, note
+        return finding, files + web
     return finding, await _passages(ctx, tools, unit, question, queries, shown, finding, "pages")
 
 
@@ -215,7 +225,8 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
     for n in range(1, s.max_rounds + 1):
         for unit, question in steps:
             ctx.checklist.add(unit, question, "planned" if n == 1 else "follow-up")
-        found = await asyncio.gather(*(discover(ctx, tools, unit, q, shown, local) for unit, q in steps))
+        found = await asyncio.gather(*(discover(ctx, tools, unit, q, shown, local, follow_up=n > 1)
+                                       for unit, q in steps))
         findings = {f.subquestion_id: f for f, _ in found}
         new = [p for _, passages in found for p in passages]
         if not new:  # nothing new to read: another round could only repeat the last
