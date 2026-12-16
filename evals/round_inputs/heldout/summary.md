@@ -30,13 +30,13 @@ The system assumes you cache the prompt and schema where you host the model: tok
 | gen-026 | multi_hop | 2083 | 11 | 11 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 16.3 |
 | gen-027 | multi_hop | 1662 | 10 | 11 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 17.3 |
 | gen-028 | document | 1540 | 7 | 10 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 17.8 |
-| gen-029 | false_premise | no call | 0 | 0 | 0 | 10 | ddgs 2, exa 2, jina 2, tavily 2, wikipedia 2 | 10 | 1.3 |
-| gen-030 | recent | no call | 0 | 0 | 0 | 10 | ddgs 2, exa 2, jina 2, tavily 2, wikipedia 2 | 10 | 0.1 |
-| gen-031 | table | no call | 0 | 0 | 0 | 10 | ddgs 2, exa 2, jina 2, tavily 2, wikipedia 2 | 10 | 0.1 |
-| gen-032 | near_miss | no call | 0 | 0 | 0 | 10 | ddgs 2, exa 2, jina 2, tavily 2, wikipedia 2 | 10 | 0.1 |
-| gen-033 | table | no call | 0 | 0 | 0 | 10 | ddgs 2, exa 2, jina 2, tavily 2, wikipedia 2 | 10 | 0.1 |
-| gen-034 | long_tail | no call | 0 | 0 | 0 | 10 | ddgs 2, exa 2, jina 2, tavily 2, wikipedia 2 | 10 | 0.1 |
-| gen-035 | long_tail | no call | 0 | 0 | 0 | 10 | ddgs 2, exa 2, jina 2, tavily 2, wikipedia 2 | 10 | 0.1 |
+| gen-029 | false_premise | 1805 | 8 | 8 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 16.3 |
+| gen-030 | recent | 1508 | 8 | 8 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 9.3 |
+| gen-031 | table | 1201 | 8 | 8 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 9.7 |
+| gen-032 | near_miss | 3467 | 7 | 8 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 15.5 |
+| gen-033 | table | 1448 | 8 | 9 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 7.9 |
+| gen-034 | long_tail | 2192 | 6 | 8 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 9.8 |
+| gen-035 | long_tail | 1664 | 8 | 8 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 12.2 |
 | gen-036 | long_tail | 1857 | 9 | 10 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 12.3 |
 | gen-037 | unanswerable | 1766 | 5 | 9 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 26.4 |
 | gen-038 | unanswerable | 1701 | 6 | 8 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 16.2 |
@@ -146,9 +146,9 @@ The system assumes you cache the prompt and schema where you host the model: tok
 | gen-150 | false_premise | 2049 | 6 | 9 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 8.3 |
 | gen-151 | recent | 1828 | 7 | 9 | 8 | 8 | exa 2, jina 2, tavily 2, wikipedia 2 | 0 | 16.9 |
 
-Questions: 141; with a round 1 prompt: 134; with errors or warnings: 7.
-Question tokens: min 1356, median 1794.5, max 2794; under 2,000: 100 of 134 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Fixed apart, not in those counts: system prompt 552 + schema 1782.
-Search calls a question: min 8, median 8, max 10.
+Questions: 141; with a round 1 prompt: 141; with errors or warnings: 0.
+Question tokens: min 1201, median 1794, max 3467; under 2,000: 105 of 141 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Fixed apart, not in those counts: system prompt 552 + schema 1782.
+Search calls a question: min 8, median 8, max 8.
 Wikimedia HTTP 429 (waited out, then sent again): 0 in 0 of 141 questions.
 
 | category | questions | min | median | max |
@@ -156,11 +156,11 @@ Wikimedia HTTP 429 (waited out, then sent again): 0 in 0 of 141 questions.
 | comparison | 9 | 1635 | 1933 | 2727 |
 | document | 15 | 1395 | 1648 | 2269 |
 | explain | 10 | 1429 | 1656 | 2211 |
-| false_premise | 8 | 1513 | 1858 | 2075 |
-| long_tail | 26 | 1442 | 1804.5 | 2236 |
+| false_premise | 9 | 1513 | 1805 | 2075 |
+| long_tail | 28 | 1442 | 1804.5 | 2236 |
 | multi_hop | 19 | 1356 | 1767 | 2455 |
-| near_miss | 9 | 1479 | 1852 | 2794 |
+| near_miss | 10 | 1479 | 1970 | 3467 |
 | non_english_source | 5 | 1797 | 1964 | 2219 |
-| recent | 7 | 1558 | 1828 | 2236 |
-| table | 17 | 1425 | 1789 | 2412 |
+| recent | 8 | 1508 | 1811.5 | 2236 |
+| table | 19 | 1201 | 1789 | 2412 |
 | unanswerable | 9 | 1592 | 1766 | 2731 |

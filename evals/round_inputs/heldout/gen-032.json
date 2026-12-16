@@ -6,135 +6,722 @@
  "mode": "rounds",
  "budget": "standard",
  "model": "openai/gpt-oss-120b",
- "model_called": 0,
+ "model_called": 1,
  "queries": [
   "Which reference mineral sits at hardness 8 on the Mohs scale?",
   "reference mineral sits hardness 8 Mohs scale"
  ],
  "search_calls": [
   {
-   "provider": "tavily",
+   "provider": "wikipedia",
    "query": "Which reference mineral sits at hardness 8 on the Mohs scale?",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.0,
-   "error": "[Errno 11001] getaddrinfo failed"
-  },
-  {
-   "provider": "exa",
-   "query": "reference mineral sits hardness 8 Mohs scale",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.0,
-   "error": "[Errno 11001] getaddrinfo failed"
-  },
-  {
-   "provider": "jina",
-   "query": "Which reference mineral sits at hardness 8 on the Mohs scale?",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.015,
-   "error": "[Errno 11001] getaddrinfo failed"
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.921,
+   "error": ""
   },
   {
    "provider": "exa",
    "query": "Which reference mineral sits at hardness 8 on the Mohs scale?",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.015,
-   "error": "[Errno 11001] getaddrinfo failed"
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.093,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "reference mineral sits hardness 8 Mohs scale",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.25,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which reference mineral sits at hardness 8 on the Mohs scale?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.265,
+   "error": ""
   },
   {
    "provider": "wikipedia",
-   "query": "Which reference mineral sits at hardness 8 on the Mohs scale?",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.015,
-   "error": "[Errno 11001] getaddrinfo failed"
+   "query": "reference mineral sits hardness 8 Mohs scale",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.421,
+   "error": ""
   },
   {
    "provider": "tavily",
    "query": "reference mineral sits hardness 8 Mohs scale",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.015,
-   "error": "[Errno 11001] getaddrinfo failed"
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.937,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which reference mineral sits at hardness 8 on the Mohs scale?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.796,
+   "error": ""
   },
   {
    "provider": "jina",
    "query": "reference mineral sits hardness 8 Mohs scale",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.015,
-   "error": "[Errno 11001] getaddrinfo failed"
-  },
-  {
-   "provider": "wikipedia",
-   "query": "reference mineral sits hardness 8 Mohs scale",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.015,
-   "error": "[Errno 11001] getaddrinfo failed"
-  },
-  {
-   "provider": "ddgs",
-   "query": "reference mineral sits hardness 8 Mohs scale",
-   "outcome": "DDGSException",
-   "results": null,
-   "seconds": 0.032,
-   "error": "DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=reference+mineral+sits+hardness+8+Mohs+scale) > error resolving DNS > no connections available')"
-  },
-  {
-   "provider": "ddgs",
-   "query": "Which reference mineral sits at hardness 8 on the Mohs scale?",
-   "outcome": "DDGSException",
-   "results": null,
-   "seconds": 0.032,
-   "error": "DNSError: DNSError('error sending request for url (https://www.startpage.com/) > error resolving DNS > no connections available')"
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.015,
+   "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "tavily": 2,
-  "exa": 2,
-  "jina": 2,
   "wikipedia": 2,
-  "ddgs": 2
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2
  },
  "search_retries": 0,
  "wikimedia_429": 0,
  "wikimedia_wait_seconds": 0.0,
  "search_results": {
-  "reference mineral sits hardness 8 Mohs scale": [],
-  "Which reference mineral sits at hardness 8 on the Mohs scale?": []
+  "Which reference mineral sits at hardness 8 on the Mohs scale?": [
+   {
+    "rank": 1,
+    "url": "https://www.nps.gov/articles/mohs-hardness-scale.htm",
+    "title": "Mohs Hardness Scale (U.S. National Park Service)",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+    "title": "Mohs scale",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://knowhowspot.blog/mohs-hardness-scale-guide",
+    "title": "Mohs Hardness Scale: Your Ultimate Guide to Mineral Hardness - Knowhowspot.blog",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Kyawthuite",
+    "title": "Kyawthuite",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.amfed.org/mohs-scale",
+    "title": "AFMS - Mohs Scale",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://rockhounding.org/rockhounding-articles/mohs-hardness-scale",
+    "title": "Mohs Hardness Scale — Complete Chart, 60+ Minerals & Field Testing Guide | RockHounding.Org",
+    "provider": "tavily"
+   }
+  ],
+  "reference mineral sits hardness 8 Mohs scale": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+    "title": "Mohs scale",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nps.gov/articles/mohs-hardness-scale.htm",
+    "title": "Mohs Hardness Scale",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.mineralogist.org/browse/hardness/8",
+    "title": "Mohs 8 minerals - The Open Mineral Encyclopedia - Mineralogist.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://rockhounding.org/rockhounding-articles/mohs-hardness-scale",
+    "title": "Mohs Hardness Scale — Complete Chart, 60+ Minerals & Field Testing Guide | RockHounding.Org",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Kyawthuite",
+    "title": "Kyawthuite",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://copelandjewelers.com/mohs-scale",
+    "title": "Mohs Scale of Hardness: Gemstone Rankings From 1 to 10",
+    "provider": "tavily"
+   }
+  ]
  },
- "pages": [],
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.mineralogist.org/browse/hardness/8",
+   "site": "mineralogist.org",
+   "title": "Mohs 8 minerals - The Open Mineral Encyclopedia - Mineralogist.org",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2632
+  },
+  {
+   "rank": 2,
+   "url": "https://copelandjewelers.com/mohs-scale",
+   "site": "copelandjewelers.com",
+   "title": "Mohs Scale of Hardness: Gemstone Rankings From 1 to 10",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12578
+  },
+  {
+   "rank": 3,
+   "url": "https://www.nps.gov/articles/mohs-hardness-scale.htm",
+   "site": "nps.gov",
+   "title": "Mohs Hardness Scale (U.S. National Park Service)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1750
+  },
+  {
+   "rank": 4,
+   "url": "https://rockhounding.org/rockhounding-articles/mohs-hardness-scale",
+   "site": "rockhounding.org",
+   "title": "Mohs Hardness Scale — Complete Chart, 60+ Minerals & Field Testing Guide | RockHounding.Org",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 2687
+  },
+  {
+   "rank": 5,
+   "url": "https://knowhowspot.blog/mohs-hardness-scale-guide",
+   "site": "knowhowspot.blog",
+   "title": "Mohs Hardness Scale: Your Ultimate Guide to Mineral Hardness - Knowhowspot.blog",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.amfed.org/mohs-scale",
+   "site": "amfed.org",
+   "title": "AFMS - Mohs Scale",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2910
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+   "site": "en.wikipedia.org",
+   "title": "Mohs scale",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9265
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Kyawthuite",
+   "site": "en.wikipedia.org",
+   "title": "Kyawthuite",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15451
+  }
+ ],
  "not_picked": [],
- "passages": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+   "title": "Mohs scale - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 161,
+   "text": "Mohs scale\n\nThe Mohs scale (/moʊz/ ⓘ[1] MOHZ) of mineral hardness is a qualitative ordinal scale, from 1 to 10, characterizing scratch resistance of minerals through the ability of harder material to scratch softer material.\nThe scale was introduced in 1812 by the German geologist and mineralogist Friedrich Mohs, in his book Versuch einer Elementar-Methode zur naturhistorischen Bestimmung und Erkennung der Fossilien (transl. Attempt at an Elementary Method for the Natural-Historical Determination and Recognition of Fossils);[2][3][a] it is one of several definitions of hardness in materials science, some of which are more quantitative.[4]\nThe method of comparing hardness by observing which minerals can scratch others is of great antiquity, having been mentioned by Theophrastus in his treatise On Stones, c. 300 BC, followed by Pliny the Elder in his Naturalis Historia, c. AD 77.[5][6][7] The Mohs scale is useful for identification of minerals in the field, but is not an accurate predictor of how well materials endure in an industrial setting.[8]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+   "title": "Mohs scale - Wikipedia",
+   "start": 2743,
+   "context": "",
+   "words": 164,
+   "text": "- Mohs \nhardnessReference \nmineralChemical formula Absolute \nhardness[14]Example image 1 Talc Mg3Si4O10(OH)2 1  2 Gypsum CaSO4·2H2O 2  3 Calcite CaCO3 14  4 Fluorite CaF2 21  5 Apatite Ca5(PO4)3(OH,Cl,F) 48  6 Orthoclase \nfeldsparKAlSi3O8 72  7 Quartz SiO2 100  8 Topaz Al2SiO4(OH,F)2 200  9 Corundum Al2O3 400  10 Diamond C 1500 \nExamples\n[edit]\nBelow is a table of more materials by Mohs scale. Some of them have a hardness between two of the Mohs scale reference minerals. Some solid substances that are not minerals have been assigned a hardness on the Mohs scale. Hardness may be difficult to determine, or may be misleading or meaningless, if a material is a mixture of multiple substances. For example, granite has been assigned by some sources a Mohs hardness between 6 and 7, but it is a rock made of several minerals, each with its own Mohs hardness. Topaz-rich granite is mainly composed of topaz (Mohs 8), quartz (Mohs 7), orthoclase (Mohs 6), plagioclase (Mohs 6–6.5), and mica (Mohs 2–4)."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+   "title": "Mohs scale - Wikipedia",
+   "start": 1061,
+   "context": "",
+   "words": 121,
+   "text": "Reference minerals\n[edit]\n\nThe Mohs scale of mineral hardness is based on the ability of one natural sample of mineral to visibly scratch another mineral. Minerals are chemically pure solids found in nature. Rocks are mixtures of one or more minerals.\nDiamond was the hardest known naturally occurring mineral when the scale was designed and defines the top of the scale, arbitrarily set at 10. The hardness of a material is measured against the scale by finding the hardest material that the given material can scratch, or the softest material that can scratch the given material. For example, if some material is scratched by apatite but not by fluorite, its hardness on the Mohs scale would be between 4 and 5.[9]"
+  },
+  {
+   "id": "P4",
+   "url": "https://rockhounding.org/rockhounding-articles/mohs-hardness-scale",
+   "title": "Mohs Hardness Scale — Complete Chart, 60+ Minerals & Field Testing Guide | RockHounding.Org",
+   "start": 0,
+   "context": "",
+   "words": 448,
+   "text": "The Mohs hardness scale is the most practical tool in a mineral collector's kit — a simple, consistent way to narrow down what you've found using nothing more than a steel nail and your own fingernail. Developed by German mineralogist Friedrich Mohs in 1812, it ranks minerals from 1 (softest) to 10 (hardest) based on one principle: a harder mineral will scratch a softer one, but not the reverse.\n\nThis guide gives you everything you need to use the scale in the field — the standard 10-mineral reference chart, a complete list of 60+ minerals by hardness, a household objects testing guide for when you don't have a kit, and a step-by-step testing procedure. All in one printable, downloadable reference.\n\n**⬇ Download the free printable Mohs hardness scale chart (PDF)**  \n[Download Chart PDF →](https://rockhounding.org/downloads/mohs-hardness-scale-chart.pdf)  \n*A clean, print-ready reference card — 10 reference minerals, common objects, and 30 key specimens. Letter and A4 sizes included.*\n\n## The Standard Mohs Hardness Scale — The 10 Reference Minerals\n\nThese are the ten minerals Friedrich Mohs selected to define the scale in 1812. Each is used as a reference point — if your specimen is scratched by fluorite (4) but scratches calcite (3), its hardness is between 3 and 4.\n\n| Hardness | Mineral | Chemical Formula | Notes for Rockhounds |\n|---|---|---|---|\n| **1** | Talc | Mg₃Si₄O₁₀(OH)₂ | Feels soapy; leaves a mark on paper; scratched by fingernail |\n| **2** | Gypsum | CaSO₄·2H₂O | Includes selenite, satin spar, alabaster; scratched by fingernail |\n| **3** | Calcite | CaCO₃ | Rhombohedral cleavage; fizzes in dilute acid; scratched by a copper penny |\n| **4** | Fluorite | CaF₂ | Cubic cleavage; wide color range; scratched easily with a knife |\n| **5** | Apatite | Ca₅(PO₄)₃(F,Cl,OH) | Barely scratched by a knife; common in igneous and metamorphic rock |\n| **6** | Orthoclase feldspar | KAlSi₃O₈ | Common rock-forming mineral; scratches glass with effort |\n| **7** | Quartz | SiO₂ | The most common and useful field reference; scratches glass and steel easily |\n| **8** | Topaz | Al₂SiO₄(F,OH)₂ | Perfect basal cleavage; gem variety common in pegmatites |\n| **9** | Corundum | Al₂O₃ | Includes ruby and sapphire; extremely hard — scratches almost everything |\n| **10** | Diamond | C | Hardest natural substance; scratches all other minerals; not scratched by anything |\n\n**Important:** The Mohs scale is **not linear.** The jump from 9 (corundum) to 10 (diamond) in absolute hardness is far greater than any other step on the scale — diamond is approximately four times harder than corundum in absolute terms, even though the scale shows them just one number apart."
+  },
+  {
+   "id": "P5",
+   "url": "https://copelandjewelers.com/mohs-scale",
+   "title": "Mohs Scale of Hardness: Gemstone Rankings From 1 to 10",
+   "start": 693,
+   "context": "Key Takeaways",
+   "words": 121,
+   "text": "- Quartz sits at 7, and quartz is a major part of household dust. Gems softer than 7 slowly lose their polish to everyday dust.\n- Hardness is not durability. Toughness (resistance to chipping and breaking) and stability (resistance to heat, light, and chemicals) matter just as much.\n- A ring takes far more abuse than a pendant or earrings, so gemstone hardness should weigh more heavily when choosing a ring stone.\n \nWhat Is the Mohs Scale?\nThe Mohs scale is a ranking of ten reference minerals, each able to scratch every mineral below it. Any other material is placed on the scale by testing what it can scratch and what scratches it.\nThe ten reference minerals, from softest to hardest:"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.amfed.org/mohs-scale",
+   "title": "AFMS - Mohs Scale",
+   "start": 1298,
+   "context": "",
+   "words": 126,
+   "text": "Download and print a Mohs Quick Reference\nClick here for a quick reference that you can download and print.\nAll of the images in the Mohs Scale table below are courtesy of and copyrighted by Jeff Scovil (except talc). Click an image to see the full picture, and click \"More\" below the image for additional pictures.\nPick sets are available for testing Mohs scale hardness. Each point on the picks has a different hardness and can be used to try to scratch a specimen. The points are usually made of various alloys, copper (Mohs 3), and even plastic (Mohs 2). Picks can be more accurate than using other minerals because minerals may have impurities or inclusions that may affect their ability to scratch or be scratched."
+  },
+  {
+   "id": "P7",
+   "url": "https://copelandjewelers.com/mohs-scale",
+   "title": "Mohs Scale of Hardness: Gemstone Rankings From 1 to 10",
+   "start": 2035,
+   "context": "",
+   "words": 106,
+   "text": "Materials that fall between two reference minerals get a half step. If apatite scratches a sample but fluorite does not, that sample rates about 4.5.\nThe National Park Service describes the scale as a field tool for identifying minerals with common objects like a fingernail, a penny, or a nail. That simplicity is why the Mohs scale is still in everyday use two centuries after it was introduced.\nMohs Hardness of Popular Gemstones\nGemstone hardness ranges from 10 for diamond down to 2.5 for pearl. The values below come from GIA’s gem care guides, and several are ranges because natural composition varies from stone to stone."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.mineralogist.org/browse/hardness/8",
+   "title": "Mohs 8 minerals - The Open Mineral Encyclopedia - Mineralogist.org",
+   "start": 0,
+   "context": "",
+   "words": 332,
+   "text": "The open encyclopedia of minerals\nGlossary\nCite the database\nMineralogist\nThe Open Mineral Encyclopedia\nMinerals A–Z\nCollections\nIdentify\nBy Property\nMap\nContribute\nSearch\n→\nMineralogist\n.org\n×\nMinerals A–Z\nSearch\nCollections\nBrowse by Property\nIdentify a Specimen\nCompare Minerals\nLocalities Map\nGlossary\nContribute\nSearch the Database →\nHome\n/\nBrowse by Property\nMohs 8\nminerals\nThe reference mineral for 8 is topaz.\n← All properties\n36\nminerals · Mohs 8 minerals\nVariety\nAquamarine\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nBeryl\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nVariety\nEmerald\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nTopaz\nAl₂SiO₄F₂\nSilicate\nOrthorhombic\nMohs 8\nArmenite\nBaCa₂(Al₆Si₉)O₃₀·2H₂O\nSilicate\nOrthorhombic\nMohs 7–8\nC\nChukochenite\n(Li₀.₅Al₀.₅)Al₂O₄\nOxides & Hydroxide\nOrthorhombic\nMohs 8\nCoesite\nSiO₂\nSilicate\nMonoclinic\nMohs 7–8\nDumortierite\nAlAl₆BSi₃O₁₈\nSilicate\nOrthorhombic\nMohs 7–8.4\nEskolaite\nCr₂O₃\nOxides & Hydroxide\nHexagonal\nMohs 8\nFerronigerite-2N1S\n(Al,Fe,Zn)₂(Al,Sn)₆O₁₁(OH)\nOxides & Hydroxide\nHexagonal\nMohs 8–9\nF\nFerrotaaffeite-6N'3S\nBeFe²⁺₂Al₆O₁₂\nOxides & Hydroxide\nHexagonal\nMohs 8–8.5\nGahnite\nZnAl₂O₄\nOxides & Hydroxide\nCubic\nMohs 7.5–8\nVariety\nGoshenite\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nVariety\nHeliodor\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nHercynite\nFe²⁺Al₂O₄\nOxides & Hydroxide\nCubic\nMohs 7.5–8\nHibonite\nCaAl₁₂O₁₉\nOxides & Hydroxide\nHexagonal\nMohs 7.5–8\nKarelianite\nV₂O₃\nVanadate\nHexagonal\nMohs 8–9\nLakargiite\nCaZrO₃\nOxides & Hydroxide\nOrthorhombic\nMohs 8–9\nLondonite\nCsBe₄Al₄(B₁₁Be)O₂₈\nOxides & Hydroxide\nCubic\nMohs 8\nM\nMagnesio-lucchesiite\nCaMg₃Al₆(Si₆O₁₈)(BO₃)₃(OH)₃O\nSilicate\nHexagonal\nMohs 7–8\nM\nMagnesionigerite-2N1S\n(Mg,Al,Zn)₂(Al,Sn)₆O₁₁(OH)\nOxides & Hydroxide\nHexagonal\nMohs 8\nMagnesiotaaffeite-6N'3S\nMg₂BeAl₆O₁₂\nOxides & Hydroxide\nHexagonal\nMohs 8–8.5\nM\nMelliniite\n(Ni,Fe)₄P\nNative Element\nCubic\nMohs 8–8.5\nM\nMengxianminite\nCa₂Sn₂Mg₃Al₈[(BO₃)(BeO₄)O₆]₂\nBorate\nOrthorhombic\nMohs 8\nVariety\nMorganite\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nM\nMukhinite\nCa₂(Al₂V³⁺)[Si₂O₇][SiO₄]O(OH)\nSilicate\nMonoclinic\nMohs 8\nNsutite\nMn²⁺ₓMn⁴⁺₁₋ₓO₂₋₂ₓ(OH)₂ₓ\nOxides & Hydroxide\nMohs 6.5–8.5\nPainite\nCaZrAl₉O₁₅(BO₃)\nBorate\nHexagonal\nMohs 8\nPezzottaite\nCsLiBe₂Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 8\nPhenakite\nBe₂(SiO₄)\nSilicate\nHexagonal\nMohs 7.5–8\nVariety\nRed Beryl\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nRhodizite\nKBe₄Al₄(B₁₁Be)O₂₈\nOxides & Hydroxide\nCubic\nMohs 8\nSchiavinatoite\nNb(BO₄)\nBorate\nTetragonal\nMohs 8\nSpinel\nMgAl₂O₄\nOxides & Hydroxide\nCubic\nMohs 7.5–8\nSwedenborgite\nNaBe₄Sb⁵⁺O₇\nOxides & Hydroxide\nHexagonal\nMohs 8\nT\nTrembathite\nMg₃B₇O₁₃Cl\nHalide\nHexagonal\nMohs 6–8"
+  }
+ ],
  "finding": {
-  "status": "no_pages",
-  "note": "search returned nothing"
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
  },
  "prompt": {
-  "system": "",
-  "user": ""
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich reference mineral sits at hardness 8 on the Mohs scale?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Mohs scale - Wikipedia)\nMohs scale\n\nThe Mohs scale (/moʊz/ ⓘ[1] MOHZ) of mineral hardness is a qualitative ordinal scale, from 1 to 10, characterizing scratch resistance of minerals through the ability of harder material to scratch softer material.\nThe scale was introduced in 1812 by the German geologist and mineralogist Friedrich Mohs, in his book Versuch einer Elementar-Methode zur naturhistorischen Bestimmung und Erkennung der Fossilien (transl. Attempt at an Elementary Method for the Natural-Historical Determination and Recognition of Fossils);[2][3][a] it is one of several definitions of hardness in materials science, some of which are more quantitative.[4]\nThe method of comparing hardness by observing which minerals can scratch others is of great antiquity, having been mentioned by Theophrastus in his treatise On Stones, c. 300 BC, followed by Pliny the Elder in his Naturalis Historia, c. AD 77.[5][6][7] The Mohs scale is useful for identification of minerals in the field, but is not an accurate predictor of how well materials endure in an industrial setting.[8]\n\n[P2] (from Mohs scale - Wikipedia)\n- Mohs \nhardnessReference \nmineralChemical formula Absolute \nhardness[14]Example image 1 Talc Mg3Si4O10(OH)2 1  2 Gypsum CaSO4·2H2O 2  3 Calcite CaCO3 14  4 Fluorite CaF2 21  5 Apatite Ca5(PO4)3(OH,Cl,F) 48  6 Orthoclase \nfeldsparKAlSi3O8 72  7 Quartz SiO2 100  8 Topaz Al2SiO4(OH,F)2 200  9 Corundum Al2O3 400  10 Diamond C 1500 \nExamples\n[edit]\nBelow is a table of more materials by Mohs scale. Some of them have a hardness between two of the Mohs scale reference minerals. Some solid substances that are not minerals have been assigned a hardness on the Mohs scale. Hardness may be difficult to determine, or may be misleading or meaningless, if a material is a mixture of multiple substances. For example, granite has been assigned by some sources a Mohs hardness between 6 and 7, but it is a rock made of several minerals, each with its own Mohs hardness. Topaz-rich granite is mainly composed of topaz (Mohs 8), quartz (Mohs 7), orthoclase (Mohs 6), plagioclase (Mohs 6–6.5), and mica (Mohs 2–4).\n\n[P3] (from Mohs scale - Wikipedia)\nReference minerals\n[edit]\n\nThe Mohs scale of mineral hardness is based on the ability of one natural sample of mineral to visibly scratch another mineral. Minerals are chemically pure solids found in nature. Rocks are mixtures of one or more minerals.\nDiamond was the hardest known naturally occurring mineral when the scale was designed and defines the top of the scale, arbitrarily set at 10. The hardness of a material is measured against the scale by finding the hardest material that the given material can scratch, or the softest material that can scratch the given material. For example, if some material is scratched by apatite but not by fluorite, its hardness on the Mohs scale would be between 4 and 5.[9]\n\n[P4] (from Mohs Hardness Scale — Complete Chart, 60+ Minerals & Field Testing Guide | RockHounding.Org)\nThe Mohs hardness scale is the most practical tool in a mineral collector's kit — a simple, consistent way to narrow down what you've found using nothing more than a steel nail and your own fingernail. Developed by German mineralogist Friedrich Mohs in 1812, it ranks minerals from 1 (softest) to 10 (hardest) based on one principle: a harder mineral will scratch a softer one, but not the reverse.\n\nThis guide gives you everything you need to use the scale in the field — the standard 10-mineral reference chart, a complete list of 60+ minerals by hardness, a household objects testing guide for when you don't have a kit, and a step-by-step testing procedure. All in one printable, downloadable reference.\n\n**⬇ Download the free printable Mohs hardness scale chart (PDF)**  \n[Download Chart PDF →](https://rockhounding.org/downloads/mohs-hardness-scale-chart.pdf)  \n*A clean, print-ready reference card — 10 reference minerals, common objects, and 30 key specimens. Letter and A4 sizes included.*\n\n## The Standard Mohs Hardness Scale — The 10 Reference Minerals\n\nThese are the ten minerals Friedrich Mohs selected to define the scale in 1812. Each is used as a reference point — if your specimen is scratched by fluorite (4) but scratches calcite (3), its hardness is between 3 and 4.\n\n| Hardness | Mineral | Chemical Formula | Notes for Rockhounds |\n|---|---|---|---|\n| **1** | Talc | Mg₃Si₄O₁₀(OH)₂ | Feels soapy; leaves a mark on paper; scratched by fingernail |\n| **2** | Gypsum | CaSO₄·2H₂O | Includes selenite, satin spar, alabaster; scratched by fingernail |\n| **3** | Calcite | CaCO₃ | Rhombohedral cleavage; fizzes in dilute acid; scratched by a copper penny |\n| **4** | Fluorite | CaF₂ | Cubic cleavage; wide color range; scratched easily with a knife |\n| **5** | Apatite | Ca₅(PO₄)₃(F,Cl,OH) | Barely scratched by a knife; common in igneous and metamorphic rock |\n| **6** | Orthoclase feldspar | KAlSi₃O₈ | Common rock-forming mineral; scratches glass with effort |\n| **7** | Quartz | SiO₂ | The most common and useful field reference; scratches glass and steel easily |\n| **8** | Topaz | Al₂SiO₄(F,OH)₂ | Perfect basal cleavage; gem variety common in pegmatites |\n| **9** | Corundum | Al₂O₃ | Includes ruby and sapphire; extremely hard — scratches almost everything |\n| **10** | Diamond | C | Hardest natural substance; scratches all other minerals; not scratched by anything |\n\n**Important:** The Mohs scale is **not linear.** The jump from 9 (corundum) to 10 (diamond) in absolute hardness is far greater than any other step on the scale — diamond is approximately four times harder than corundum in absolute terms, even though the scale shows them just one number apart.\n\n[P5] (from Mohs Scale of Hardness: Gemstone Rankings From 1 to 10; Key Takeaways)\n- Quartz sits at 7, and quartz is a major part of household dust. Gems softer than 7 slowly lose their polish to everyday dust.\n- Hardness is not durability. Toughness (resistance to chipping and breaking) and stability (resistance to heat, light, and chemicals) matter just as much.\n- A ring takes far more abuse than a pendant or earrings, so gemstone hardness should weigh more heavily when choosing a ring stone.\n \nWhat Is the Mohs Scale?\nThe Mohs scale is a ranking of ten reference minerals, each able to scratch every mineral below it. Any other material is placed on the scale by testing what it can scratch and what scratches it.\nThe ten reference minerals, from softest to hardest:\n\n[P6] (from AFMS - Mohs Scale)\nDownload and print a Mohs Quick Reference\nClick here for a quick reference that you can download and print.\nAll of the images in the Mohs Scale table below are courtesy of and copyrighted by Jeff Scovil (except talc). Click an image to see the full picture, and click \"More\" below the image for additional pictures.\nPick sets are available for testing Mohs scale hardness. Each point on the picks has a different hardness and can be used to try to scratch a specimen. The points are usually made of various alloys, copper (Mohs 3), and even plastic (Mohs 2). Picks can be more accurate than using other minerals because minerals may have impurities or inclusions that may affect their ability to scratch or be scratched.\n\n[P7] (from Mohs Scale of Hardness: Gemstone Rankings From 1 to 10)\nMaterials that fall between two reference minerals get a half step. If apatite scratches a sample but fluorite does not, that sample rates about 4.5.\nThe National Park Service describes the scale as a field tool for identifying minerals with common objects like a fingernail, a penny, or a nail. That simplicity is why the Mohs scale is still in everyday use two centuries after it was introduced.\nMohs Hardness of Popular Gemstones\nGemstone hardness ranges from 10 for diamond down to 2.5 for pearl. The values below come from GIA’s gem care guides, and several are ranges because natural composition varies from stone to stone.\n\n[P8] (from Mohs 8 minerals - The Open Mineral Encyclopedia - Mineralogist.org)\nThe open encyclopedia of minerals\nGlossary\nCite the database\nMineralogist\nThe Open Mineral Encyclopedia\nMinerals A–Z\nCollections\nIdentify\nBy Property\nMap\nContribute\nSearch\n→\nMineralogist\n.org\n×\nMinerals A–Z\nSearch\nCollections\nBrowse by Property\nIdentify a Specimen\nCompare Minerals\nLocalities Map\nGlossary\nContribute\nSearch the Database →\nHome\n/\nBrowse by Property\nMohs 8\nminerals\nThe reference mineral for 8 is topaz.\n← All properties\n36\nminerals · Mohs 8 minerals\nVariety\nAquamarine\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nBeryl\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nVariety\nEmerald\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nTopaz\nAl₂SiO₄F₂\nSilicate\nOrthorhombic\nMohs 8\nArmenite\nBaCa₂(Al₆Si₉)O₃₀·2H₂O\nSilicate\nOrthorhombic\nMohs 7–8\nC\nChukochenite\n(Li₀.₅Al₀.₅)Al₂O₄\nOxides & Hydroxide\nOrthorhombic\nMohs 8\nCoesite\nSiO₂\nSilicate\nMonoclinic\nMohs 7–8\nDumortierite\nAlAl₆BSi₃O₁₈\nSilicate\nOrthorhombic\nMohs 7–8.4\nEskolaite\nCr₂O₃\nOxides & Hydroxide\nHexagonal\nMohs 8\nFerronigerite-2N1S\n(Al,Fe,Zn)₂(Al,Sn)₆O₁₁(OH)\nOxides & Hydroxide\nHexagonal\nMohs 8–9\nF\nFerrotaaffeite-6N'3S\nBeFe²⁺₂Al₆O₁₂\nOxides & Hydroxide\nHexagonal\nMohs 8–8.5\nGahnite\nZnAl₂O₄\nOxides & Hydroxide\nCubic\nMohs 7.5–8\nVariety\nGoshenite\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nVariety\nHeliodor\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nHercynite\nFe²⁺Al₂O₄\nOxides & Hydroxide\nCubic\nMohs 7.5–8\nHibonite\nCaAl₁₂O₁₉\nOxides & Hydroxide\nHexagonal\nMohs 7.5–8\nKarelianite\nV₂O₃\nVanadate\nHexagonal\nMohs 8–9\nLakargiite\nCaZrO₃\nOxides & Hydroxide\nOrthorhombic\nMohs 8–9\nLondonite\nCsBe₄Al₄(B₁₁Be)O₂₈\nOxides & Hydroxide\nCubic\nMohs 8\nM\nMagnesio-lucchesiite\nCaMg₃Al₆(Si₆O₁₈)(BO₃)₃(OH)₃O\nSilicate\nHexagonal\nMohs 7–8\nM\nMagnesionigerite-2N1S\n(Mg,Al,Zn)₂(Al,Sn)₆O₁₁(OH)\nOxides & Hydroxide\nHexagonal\nMohs 8\nMagnesiotaaffeite-6N'3S\nMg₂BeAl₆O₁₂\nOxides & Hydroxide\nHexagonal\nMohs 8–8.5\nM\nMelliniite\n(Ni,Fe)₄P\nNative Element\nCubic\nMohs 8–8.5\nM\nMengxianminite\nCa₂Sn₂Mg₃Al₈[(BO₃)(BeO₄)O₆]₂\nBorate\nOrthorhombic\nMohs 8\nVariety\nMorganite\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nM\nMukhinite\nCa₂(Al₂V³⁺)[Si₂O₇][SiO₄]O(OH)\nSilicate\nMonoclinic\nMohs 8\nNsutite\nMn²⁺ₓMn⁴⁺₁₋ₓO₂₋₂ₓ(OH)₂ₓ\nOxides & Hydroxide\nMohs 6.5–8.5\nPainite\nCaZrAl₉O₁₅(BO₃)\nBorate\nHexagonal\nMohs 8\nPezzottaite\nCsLiBe₂Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 8\nPhenakite\nBe₂(SiO₄)\nSilicate\nHexagonal\nMohs 7.5–8\nVariety\nRed Beryl\nBe₃Al₂Si₆O₁₈\nSilicate\nHexagonal\nMohs 7.5–8\nRhodizite\nKBe₄Al₄(B₁₁Be)O₂₈\nOxides & Hydroxide\nCubic\nMohs 8\nSchiavinatoite\nNb(BO₄)\nBorate\nTetragonal\nMohs 8\nSpinel\nMgAl₂O₄\nOxides & Hydroxide\nCubic\nMohs 7.5–8\nSwedenborgite\nNaBe₄Sb⁵⁺O₇\nOxides & Hydroxide\nHexagonal\nMohs 8\nT\nTrembathite\nMg₃B₇O₁₃Cl\nHalide\nHexagonal\nMohs 6–8\n"
  },
- "request": {},
- "input_tokens": 0,
- "input_tokens_system": 0,
- "input_tokens_user": 0,
- "schema_tokens": 0,
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 4019,
+ "input_tokens_system": 552,
+ "input_tokens_user": 3467,
+ "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
- "errors": [
-  "search tavily (Which reference mineral sits at hardness 8 on the Mohs scale): ConnectError [Errno 11001] getaddrinfo failed",
-  "search exa (reference mineral sits hardness 8 Mohs scale): ConnectError [Errno 11001] getaddrinfo failed",
-  "search jina (Which reference mineral sits at hardness 8 on the Mohs scale): ConnectError [Errno 11001] getaddrinfo failed",
-  "search exa (Which reference mineral sits at hardness 8 on the Mohs scale): ConnectError [Errno 11001] getaddrinfo failed",
-  "search wikipedia (Which reference mineral sits at hardness 8 on the Mohs scale): ConnectError [Errno 11001] getaddrinfo failed",
-  "search tavily (reference mineral sits hardness 8 Mohs scale): ConnectError [Errno 11001] getaddrinfo failed",
-  "search jina (reference mineral sits hardness 8 Mohs scale): ConnectError [Errno 11001] getaddrinfo failed",
-  "search wikipedia (reference mineral sits hardness 8 Mohs scale): ConnectError [Errno 11001] getaddrinfo failed",
-  "search ddgs (reference mineral sits hardness 8 Mohs scale): DDGSException DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=reference+mineral+sits+hardness+8+Mohs+scale) > error resolving DNS > no connections available')",
-  "search ddgs (Which reference mineral sits at hardness 8 on the Mohs scale): DDGSException DNSError: DNSError('error sending request for url (https://www.startpage.com/) > error resolving DNS > no connections available')"
- ],
- "seconds": 0.1
+ "errors": [],
+ "seconds": 15.5
 }

@@ -6,135 +6,722 @@
  "mode": "rounds",
  "budget": "standard",
  "model": "openai/gpt-oss-120b",
- "model_called": 0,
+ "model_called": 1,
  "queries": [
   "On what date was Annapurna I first climbed to the summit?",
   "Annapurna first climbed summit"
  ],
  "search_calls": [
   {
-   "provider": "tavily",
-   "query": "On what date was Annapurna I first climbed to the summit?",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.016,
-   "error": "[Errno 11001] getaddrinfo failed"
-  },
-  {
-   "provider": "tavily",
-   "query": "Annapurna first climbed summit",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.016,
-   "error": "[Errno 11001] getaddrinfo failed"
-  },
-  {
    "provider": "wikipedia",
-   "query": "On what date was Annapurna I first climbed to the summit?",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.016,
-   "error": "[Errno 11001] getaddrinfo failed"
-  },
-  {
-   "provider": "jina",
-   "query": "On what date was Annapurna I first climbed to the summit?",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.016,
-   "error": "[Errno 11001] getaddrinfo failed"
+   "query": "Annapurna first climbed summit",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.968,
+   "error": ""
   },
   {
    "provider": "exa",
    "query": "Annapurna first climbed summit",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.016,
-   "error": "[Errno 11001] getaddrinfo failed"
-  },
-  {
-   "provider": "wikipedia",
-   "query": "Annapurna first climbed summit",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.016,
-   "error": "[Errno 11001] getaddrinfo failed"
-  },
-  {
-   "provider": "jina",
-   "query": "Annapurna first climbed summit",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.016,
-   "error": "[Errno 11001] getaddrinfo failed"
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.0,
+   "error": ""
   },
   {
    "provider": "exa",
    "query": "On what date was Annapurna I first climbed to the summit?",
-   "outcome": "ConnectError",
-   "results": null,
-   "seconds": 0.031,
-   "error": "[Errno 11001] getaddrinfo failed"
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.218,
+   "error": ""
   },
   {
-   "provider": "ddgs",
-   "query": "Annapurna first climbed summit",
-   "outcome": "DDGSException",
-   "results": null,
-   "seconds": 0.063,
-   "error": "DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=Annapurna+first+climbed+summit) > error resolving DNS > no connections available')"
-  },
-  {
-   "provider": "ddgs",
+   "provider": "tavily",
    "query": "On what date was Annapurna I first climbed to the summit?",
-   "outcome": "DDGSException",
-   "results": null,
-   "seconds": 0.063,
-   "error": "DNSError: DNSError('error sending request for url (https://search.brave.com/search?q=On+what+date+was+Annapurna+I+first+climbed+to+the+summit%3F&source=web) > error resolving DNS > no connections avai"
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.359,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date was Annapurna I first climbed to the summit?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.39,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Annapurna first climbed summit",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.687,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Annapurna first climbed summit",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.953,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On what date was Annapurna I first climbed to the summit?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.078,
+   "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "tavily": 2,
   "wikipedia": 2,
-  "jina": 2,
   "exa": 2,
-  "ddgs": 2
+  "tavily": 2,
+  "jina": 2
  },
  "search_retries": 0,
  "wikimedia_429": 0,
  "wikimedia_wait_seconds": 0.0,
  "search_results": {
-  "Annapurna first climbed summit": [],
-  "On what date was Annapurna I first climbed to the summit?": []
+  "Annapurna first climbed summit": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Annapurna",
+    "title": "Annapurna",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/1950_French_Annapurna_expedition",
+    "title": "1950 French Annapurna expedition",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.guinnessworldrecords.com/world-records/109056-first-ascent-of-annapurna-i",
+    "title": "First ascent of Annapurna I | Guinness World Records",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://globalsummitguide.com/annapurna-1950-first-ascent",
+    "title": "Annapurna 1950: First Ascent of an 8,000er",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://science.nasa.gov/earth/earth-observatory/annapurna-deadly-mountain-82550/",
+    "title": "Annapurna: Deadly Mountain - NASA Science",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://globalsummitguide.com/mountains/annapurna-i-climb-guide-nepal",
+    "title": "Annapurna I: Height, Route, Cost & How to Climb It",
+    "provider": "tavily"
+   }
+  ],
+  "On what date was Annapurna I first climbed to the summit?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Annapurna",
+    "title": "Annapurna",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.guinnessworldrecords.com/world-records/109056-first-ascent-of-annapurna-i",
+    "title": "First ascent of Annapurna I | Guinness World Records",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://globalsummitguide.com/annapurna-1950-first-ascent",
+    "title": "Annapurna 1950: First Ascent of an 8,000er",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/1950_French_Annapurna_expedition",
+    "title": "1950 French Annapurna expedition",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://ntb.gov.np/annapurna",
+    "title": "Annapurna | 10th highest mountain | Nepal Tourism Board",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://annapurnatrek.net/who-was-the-first-person-to-climb-annapurna",
+    "title": "Who Was the First Person to Climb Annapurna? Discover Here",
+    "provider": "tavily"
+   }
+  ]
  },
- "pages": [],
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://globalsummitguide.com/annapurna-1950-first-ascent",
+   "site": "globalsummitguide.com",
+   "title": "Annapurna 1950: First Ascent of an 8,000er",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19181
+  },
+  {
+   "rank": 2,
+   "url": "https://annapurnatrek.net/who-was-the-first-person-to-climb-annapurna",
+   "site": "annapurnatrek.net",
+   "title": "Who Was the First Person to Climb Annapurna? Discover Here",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4258
+  },
+  {
+   "rank": 3,
+   "url": "https://globalsummitguide.com/mountains/annapurna-i-climb-guide-nepal",
+   "site": "globalsummitguide.com",
+   "title": "Annapurna I: Height, Route, Cost & How to Climb It",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 64807
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/1950_French_Annapurna_expedition",
+   "site": "en.wikipedia.org",
+   "title": "1950 French Annapurna expedition",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 58406
+  },
+  {
+   "rank": 5,
+   "url": "https://www.guinnessworldrecords.com/world-records/109056-first-ascent-of-annapurna-i",
+   "site": "guinnessworldrecords.com",
+   "title": "First ascent of Annapurna I | Guinness World Records",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 410
+  },
+  {
+   "rank": 6,
+   "url": "https://science.nasa.gov/earth/earth-observatory/annapurna-deadly-mountain-82550/",
+   "site": "science.nasa.gov",
+   "title": "Annapurna: Deadly Mountain - NASA Science",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3322
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Annapurna",
+   "site": "en.wikipedia.org",
+   "title": "Annapurna",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11563
+  },
+  {
+   "rank": 8,
+   "url": "https://ntb.gov.np/annapurna",
+   "site": "ntb.gov.np",
+   "title": "Annapurna | 10th highest mountain | Nepal Tourism Board",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3198
+  }
+ ],
  "not_picked": [],
- "passages": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://globalsummitguide.com/mountains/annapurna-i-climb-guide-nepal",
+   "title": "Annapurna I: Height, Route, Cost & How to Climb It",
+   "start": 54213,
+   "context": "",
+   "words": 131,
+   "text": "Annapurna I was first climbed on June 3, 1950 by French climbers Maurice Herzog and Louis Lachenal as members of a French Annapurna expedition led by Herzog. The team included Lionel Terray, Gaston Rébuffat, Marcel Ichac, Jean Couzy, Marcel Schatz, Jacques Oudot, and Francis de Noyelle. Annapurna I was the first 8,000-meter peak ever climbed — preceding Mount Everest’s 1953 ascent by three years — making it one of the landmark achievements of 20th-century mountaineering. The ascent came at significant cost: both Herzog and Lachenal suffered severe frostbite that required amputations during the dramatic retreat. Herzog’s book Annapurna remains one of the best-selling mountaineering accounts ever written. The South Face was first climbed on May 27, 1970 by Don Whillans and Dougal Haston during a British expedition led by Chris Bonington."
+  },
+  {
+   "id": "P2",
+   "url": "https://annapurnatrek.net/who-was-the-first-person-to-climb-annapurna",
+   "title": "Who Was the First Person to Climb Annapurna? Discover Here",
+   "start": 0,
+   "context": "",
+   "words": 170,
+   "text": "Key takeaways\n- Maurice Herzog and Louis Lachenal were the first people to successfully climb Annapurna I, reaching the summit on June 3, 1950, without supplemental oxygen.\n- The climb was extremely challenging, featuring severe weather like snowstorms and avalanches, along with dangerous terrain including crevasses and ice walls.\n- The expedition used a siege-style approach, setting up multiple camps to support the ascent, choosing the North Face route after exploring other difficult options.\n- The descent was perilous, with Herzog and Lachenal suffering severe frostbite, demonstrating the extreme risks faced during this historic climb.\nAnnapurna is one of the most famous and challenging mountains in the world. It is part of the Himalayas in Nepal and stands at 8,091 meters (26,545 feet) tall. The first successful climb of Annapurna was a major milestone in mountain climbing history because it was the first mountain over 8,000 meters to be climbed by humans. This blog will tell you who that first person was and share the story of this amazing adventure."
+  },
+  {
+   "id": "P3",
+   "url": "https://globalsummitguide.com/mountains/annapurna-i-climb-guide-nepal",
+   "title": "Annapurna I: Height, Route, Cost & How to Climb It",
+   "start": 52451,
+   "context": "",
+   "words": 148,
+   "text": "When is the best time to climb Annapurna I?\nSpring (late March through early May) is the primary climbing season for Annapurna I, aligning with pre-monsoon weather windows in the Nepal Himalaya. The 2025 spring season saw Imagine Nepal lead the first summit on April 6, 2025 with Dipan Gurung, Phinjo Dorjee Sherpa, and client Zhao Yiyi, followed by a multi-team summit wave on April 6-7 including a Kyrgyz expedition that succeeded via the North Face on April 7. Autumn (October-November) is a secondary option but sees fewer commercial expeditions due to shorter windows and post-monsoon snowpack instability. Winter (December-February) is reserved for elite specialized climbing — Annapurna was first climbed in winter on February 3, 1987 by Polish climbers Jerzy Kukuczka and Artur Hajzer. Monsoon climbing (June-September) is not feasible. Climbers should arrive at Base Camp by late March to allow full acclimatization rotations before April windows."
+  },
+  {
+   "id": "P4",
+   "url": "https://annapurnatrek.net/who-was-the-first-person-to-climb-annapurna",
+   "title": "Who Was the First Person to Climb Annapurna? Discover Here",
+   "start": 1071,
+   "context": "",
+   "words": 138,
+   "text": "Table of Contents\nThe First Person to Climb Annapurna\nThe first person to reach the summit of Annapurna was Maurice Herzog, a French climber. He achieved this historic climb on June 3, 1950. Maurice Herzog was part of a French expedition team that was led by him. Along with his climbing partner Louis Lachenal, Herzog reached the peak at 2 pm after overcoming many dangerous obstacles.\nAbout Maurice Herzog and the 1950 Expedition\nMaurice Herzog was born in France in 1919 and loved adventure. After World War II, people needed hope and inspiration, and Herzog’s climb gave them that. The expedition was very tough because there were no detailed maps, and the team faced snowstorms, avalanches, and extremely cold temperatures as low as -40°C. Herzog and Lachenal climbed without using supplemental oxygen, which made the climb even harder."
+  },
+  {
+   "id": "P5",
+   "url": "https://globalsummitguide.com/mountains/annapurna-i-climb-guide-nepal",
+   "title": "Annapurna I: Height, Route, Cost & How to Climb It",
+   "start": 14572,
+   "context": "",
+   "words": 125,
+   "text": "Annapurna I History: The First 8,000er and the Mountain That Followed\nAnnapurna’s climbing history spans over seven decades — from the 1950 French first ascent that opened the 8,000-meter era, through the 1970 South Face revolution, the 1987 first winter ascent, and the 2025 spring summit wave. Understanding this history provides essential context for the mountain’s character.\nThe 1950 French First Ascent\nAnnapurna I was first climbed on June 3, 1950 by French climbers Maurice Herzog and Louis Lachenal, members of a French expedition led by Herzog. The team included Lionel Terray, Gaston Rébuffat, Marcel Ichac, Jean Couzy, Marcel Schatz, Jacques Oudot, and Francis de Noyelle. The expedition made Annapurna the first 8,000-meter peak ever climbed — preceding the 1953 Everest ascent by three years."
+  },
+  {
+   "id": "P6",
+   "url": "https://globalsummitguide.com/annapurna-1950-first-ascent",
+   "title": "Annapurna 1950: The First 8,000 m Summit & Its Cost",
+   "start": 0,
+   "context": "",
+   "words": 108,
+   "text": "Last updated September 21, 2026\n \nAnnapurna 1950: The First 8,000er\nOn June 3, 1950, Maurice Herzog and Louis Lachenal reached the 8,091 m summit of Annapurna I without supplementary oxygen, becoming the first people to stand on any 8,000-metre peak. No one died on the expedition—but the descent nearly killed the summit pair. Herzog ultimately lost all of his fingers and toes to frostbite; Lachenal lost all of his toes. Terray and Rébuffat became snow-blind, the group bivouacked in a crevasse, and an avalanche swept part of the retreating party. The first 8,000er was a triumph measured in both history and permanent injury.\nWho first climbed Annapurna I?"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.guinnessworldrecords.com/world-records/109056-first-ascent-of-annapurna-i",
+   "title": "First ascent of Annapurna I",
+   "start": 0,
+   "context": "",
+   "words": 74,
+   "text": "First ascent of Annapurna I\n \n- Who\n- Maurice Herzog, Louis Lachenal\n- What\n- First\n- Where\n- Nepal\n- When\n- 03 June 1950\n                        Mount Annapurna 1 is the tallest mountain in the Annapurna range within the Himalayas, Nepal. At a height of 8,091 m (26,545 ft) it is the 10th tallest mountain in the world. It was first summitted on 3 June 1950 by Maurice Herzog and Louis Lachenal (both France)."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Annapurna",
+   "title": "Annapurna - Wikipedia",
+   "start": 4369,
+   "context": "",
+   "words": 127,
+   "text": "In 1978, the American Women's Himalayan Expedition, a team led by Arlene Blum, became the first United States team to climb Annapurna I. The first summit team, composed of Vera Komarkova and Irene Miller, and Sherpas Mingma Tsering and Chewang Ringjing, reached the top at 3:30 pm on 15 October 1978. Komarkova and Miller were the first women ever to reach the summit of the mountain.[19] The second summit team, Alison Chadwick-Onyszkiewicz and Vera Watson, died during this climb.[20]\nIn 1981 Polish expedition Zakopane Alpine Club set a new route on Annapurna I Central (8051 m). Maciej Berbeka and Bogusław Probulski reached the summit on 23 May 1981. The route called Zakopiańczyków Way was recognized as the best achievement of the Himalayan season in 1981.[citation needed ]"
+  }
+ ],
  "finding": {
-  "status": "no_pages",
-  "note": "search returned nothing"
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
  },
  "prompt": {
-  "system": "",
-  "user": ""
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date was Annapurna I first climbed to the summit?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Annapurna I: Height, Route, Cost & How to Climb It)\nAnnapurna I was first climbed on June 3, 1950 by French climbers Maurice Herzog and Louis Lachenal as members of a French Annapurna expedition led by Herzog. The team included Lionel Terray, Gaston Rébuffat, Marcel Ichac, Jean Couzy, Marcel Schatz, Jacques Oudot, and Francis de Noyelle. Annapurna I was the first 8,000-meter peak ever climbed — preceding Mount Everest’s 1953 ascent by three years — making it one of the landmark achievements of 20th-century mountaineering. The ascent came at significant cost: both Herzog and Lachenal suffered severe frostbite that required amputations during the dramatic retreat. Herzog’s book Annapurna remains one of the best-selling mountaineering accounts ever written. The South Face was first climbed on May 27, 1970 by Don Whillans and Dougal Haston during a British expedition led by Chris Bonington.\n\n[P2] (from Who Was the First Person to Climb Annapurna? Discover Here)\nKey takeaways\n- Maurice Herzog and Louis Lachenal were the first people to successfully climb Annapurna I, reaching the summit on June 3, 1950, without supplemental oxygen.\n- The climb was extremely challenging, featuring severe weather like snowstorms and avalanches, along with dangerous terrain including crevasses and ice walls.\n- The expedition used a siege-style approach, setting up multiple camps to support the ascent, choosing the North Face route after exploring other difficult options.\n- The descent was perilous, with Herzog and Lachenal suffering severe frostbite, demonstrating the extreme risks faced during this historic climb.\nAnnapurna is one of the most famous and challenging mountains in the world. It is part of the Himalayas in Nepal and stands at 8,091 meters (26,545 feet) tall. The first successful climb of Annapurna was a major milestone in mountain climbing history because it was the first mountain over 8,000 meters to be climbed by humans. This blog will tell you who that first person was and share the story of this amazing adventure.\n\n[P3] (from Annapurna I: Height, Route, Cost & How to Climb It)\nWhen is the best time to climb Annapurna I?\nSpring (late March through early May) is the primary climbing season for Annapurna I, aligning with pre-monsoon weather windows in the Nepal Himalaya. The 2025 spring season saw Imagine Nepal lead the first summit on April 6, 2025 with Dipan Gurung, Phinjo Dorjee Sherpa, and client Zhao Yiyi, followed by a multi-team summit wave on April 6-7 including a Kyrgyz expedition that succeeded via the North Face on April 7. Autumn (October-November) is a secondary option but sees fewer commercial expeditions due to shorter windows and post-monsoon snowpack instability. Winter (December-February) is reserved for elite specialized climbing — Annapurna was first climbed in winter on February 3, 1987 by Polish climbers Jerzy Kukuczka and Artur Hajzer. Monsoon climbing (June-September) is not feasible. Climbers should arrive at Base Camp by late March to allow full acclimatization rotations before April windows.\n\n[P4] (from Who Was the First Person to Climb Annapurna? Discover Here)\nTable of Contents\nThe First Person to Climb Annapurna\nThe first person to reach the summit of Annapurna was Maurice Herzog, a French climber. He achieved this historic climb on June 3, 1950. Maurice Herzog was part of a French expedition team that was led by him. Along with his climbing partner Louis Lachenal, Herzog reached the peak at 2 pm after overcoming many dangerous obstacles.\nAbout Maurice Herzog and the 1950 Expedition\nMaurice Herzog was born in France in 1919 and loved adventure. After World War II, people needed hope and inspiration, and Herzog’s climb gave them that. The expedition was very tough because there were no detailed maps, and the team faced snowstorms, avalanches, and extremely cold temperatures as low as -40°C. Herzog and Lachenal climbed without using supplemental oxygen, which made the climb even harder.\n\n[P5] (from Annapurna I: Height, Route, Cost & How to Climb It)\nAnnapurna I History: The First 8,000er and the Mountain That Followed\nAnnapurna’s climbing history spans over seven decades — from the 1950 French first ascent that opened the 8,000-meter era, through the 1970 South Face revolution, the 1987 first winter ascent, and the 2025 spring summit wave. Understanding this history provides essential context for the mountain’s character.\nThe 1950 French First Ascent\nAnnapurna I was first climbed on June 3, 1950 by French climbers Maurice Herzog and Louis Lachenal, members of a French expedition led by Herzog. The team included Lionel Terray, Gaston Rébuffat, Marcel Ichac, Jean Couzy, Marcel Schatz, Jacques Oudot, and Francis de Noyelle. The expedition made Annapurna the first 8,000-meter peak ever climbed — preceding the 1953 Everest ascent by three years.\n\n[P6] (from Annapurna 1950: The First 8,000 m Summit & Its Cost)\nLast updated September 21, 2026\n \nAnnapurna 1950: The First 8,000er\nOn June 3, 1950, Maurice Herzog and Louis Lachenal reached the 8,091 m summit of Annapurna I without supplementary oxygen, becoming the first people to stand on any 8,000-metre peak. No one died on the expedition—but the descent nearly killed the summit pair. Herzog ultimately lost all of his fingers and toes to frostbite; Lachenal lost all of his toes. Terray and Rébuffat became snow-blind, the group bivouacked in a crevasse, and an avalanche swept part of the retreating party. The first 8,000er was a triumph measured in both history and permanent injury.\nWho first climbed Annapurna I?\n\n[P7] (from First ascent of Annapurna I)\nFirst ascent of Annapurna I\n \n- Who\n- Maurice Herzog, Louis Lachenal\n- What\n- First\n- Where\n- Nepal\n- When\n- 03 June 1950\n                        Mount Annapurna 1 is the tallest mountain in the Annapurna range within the Himalayas, Nepal. At a height of 8,091 m (26,545 ft) it is the 10th tallest mountain in the world. It was first summitted on 3 June 1950 by Maurice Herzog and Louis Lachenal (both France).\n\n[P8] (from Annapurna - Wikipedia)\nIn 1978, the American Women's Himalayan Expedition, a team led by Arlene Blum, became the first United States team to climb Annapurna I. The first summit team, composed of Vera Komarkova and Irene Miller, and Sherpas Mingma Tsering and Chewang Ringjing, reached the top at 3:30 pm on 15 October 1978. Komarkova and Miller were the first women ever to reach the summit of the mountain.[19] The second summit team, Alison Chadwick-Onyszkiewicz and Vera Watson, died during this climb.[20]\nIn 1981 Polish expedition Zakopane Alpine Club set a new route on Annapurna I Central (8051 m). Maciej Berbeka and Bogusław Probulski reached the summit on 23 May 1981. The route called Zakopiańczyków Way was recognized as the best achievement of the Himalayan season in 1981.[citation needed ]\n"
  },
- "request": {},
- "input_tokens": 0,
- "input_tokens_system": 0,
- "input_tokens_user": 0,
- "schema_tokens": 0,
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2216,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1664,
+ "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
- "errors": [
-  "search tavily (On what date was Annapurna I first climbed to the summit?): ConnectError [Errno 11001] getaddrinfo failed",
-  "search tavily (Annapurna first climbed summit): ConnectError [Errno 11001] getaddrinfo failed",
-  "search wikipedia (On what date was Annapurna I first climbed to the summit?): ConnectError [Errno 11001] getaddrinfo failed",
-  "search jina (On what date was Annapurna I first climbed to the summit?): ConnectError [Errno 11001] getaddrinfo failed",
-  "search exa (Annapurna first climbed summit): ConnectError [Errno 11001] getaddrinfo failed",
-  "search wikipedia (Annapurna first climbed summit): ConnectError [Errno 11001] getaddrinfo failed",
-  "search jina (Annapurna first climbed summit): ConnectError [Errno 11001] getaddrinfo failed",
-  "search exa (On what date was Annapurna I first climbed to the summit?): ConnectError [Errno 11001] getaddrinfo failed",
-  "search ddgs (Annapurna first climbed summit): DDGSException DNSError: DNSError('error sending request for url (https://www.mojeek.com/search?q=Annapurna+first+climbed+summit) > error resolving DNS > no connections available')",
-  "search ddgs (On what date was Annapurna I first climbed to the summit?): DDGSException DNSError: DNSError('error sending request for url (https://search.brave.com/search?q=On+what+date+was+Annapurna+I+first+climbed+to+the+summit%3F&source=web) > error resolving DNS > no connections avai"
- ],
- "seconds": 0.1
+ "errors": [],
+ "seconds": 12.2
 }
