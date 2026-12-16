@@ -13,43 +13,11 @@
  ],
  "search_calls": [
   {
-   "provider": "jina",
-   "query": "Which is taller, Taipei 101 or Petronas Tower 1 in Kuala Lumpur, and what are their architectural heights?",
-   "outcome": "HTTPStatusError",
-   "results": null,
-   "seconds": 0.172,
-   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Which+is+taller%2C+Taipei+101+or+Petronas+Tower+1+in+Kuala+Lumpur%2C+and+what+are+their+architectural+heights%3F'\nFor more information"
-  },
-  {
-   "provider": "wikipedia",
-   "query": "taller Taipei 101 Petronas Tower 1 Kuala Lumpur architectural heights",
-   "outcome": "HTTPStatusError",
-   "results": null,
-   "seconds": 0.194,
-   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=taller+Taipei+101+Petronas+Tower+1+Kuala+Lumpur+architectural+heights&srlimit=6&forma"
-  },
-  {
-   "provider": "wikipedia",
-   "query": "Which is taller, Taipei 101 or Petronas Tower 1 in Kuala Lumpur, and what are their architectural heights?",
-   "outcome": "HTTPStatusError",
-   "results": null,
-   "seconds": 0.306,
-   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=taller+Taipei+101+Petronas+Tower+1+Kuala+Lumpur+architectural+heights&srlimit=6&forma"
-  },
-  {
-   "provider": "jina",
-   "query": "taller Taipei 101 Petronas Tower 1 Kuala Lumpur architectural heights",
-   "outcome": "HTTPStatusError",
-   "results": null,
-   "seconds": 0.592,
-   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=taller+Taipei+101+Petronas+Tower+1+Kuala+Lumpur+architectural+heights'\nFor more information check: https://developer.mozilla.org/en-US"
-  },
-  {
-   "provider": "exa",
+   "provider": "tavily",
    "query": "Which is taller, Taipei 101 or Petronas Tower 1 in Kuala Lumpur, and what are their architectural heights?",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.693,
+   "seconds": 0.193,
    "error": ""
   },
   {
@@ -57,7 +25,15 @@
    "query": "taller Taipei 101 Petronas Tower 1 Kuala Lumpur architectural heights",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.108,
+   "seconds": 0.392,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Which is taller, Taipei 101 or Petronas Tower 1 in Kuala Lumpur, and what are their architectural heights?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.724,
    "error": ""
   },
   {
@@ -65,64 +41,50 @@
    "query": "taller Taipei 101 Petronas Tower 1 Kuala Lumpur architectural heights",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.311,
+   "seconds": 0.817,
    "error": ""
   },
   {
-   "provider": "tavily",
+   "provider": "jina",
    "query": "Which is taller, Taipei 101 or Petronas Tower 1 in Kuala Lumpur, and what are their architectural heights?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.475,
+   "seconds": 0.942,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "taller Taipei 101 Petronas Tower 1 Kuala Lumpur architectural heights",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.593,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which is taller, Taipei 101 or Petronas Tower 1 in Kuala Lumpur, and what are their architectural heights?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 29.711,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "taller Taipei 101 Petronas Tower 1 Kuala Lumpur architectural heights",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 29.836,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "jina": 2,
-  "wikipedia": 2,
+  "tavily": 2,
   "exa": 2,
-  "tavily": 2
+  "jina": 2,
+  "wikipedia": 2
  },
  "search_retries": 0,
  "search_results": {
-  "taller Taipei 101 Petronas Tower 1 Kuala Lumpur architectural heights": [
-   {
-    "rank": 1,
-    "url": "https://tallestbuildingscouncil.org/comparison/petronas-tower-1-vs-taipei-101",
-    "title": "Petronas Towers vs Taipei 101: The Asian Spire Wars · TBC",
-    "provider": "exa"
-   },
-   {
-    "rank": 2,
-    "url": "https://brainly.com/question/37690220",
-    "title": "[FREE] If you were standing on the top floor of the Taipei 101 in Taiwan, how much higher would you be than if you - brainly.com",
-    "provider": "tavily"
-   },
-   {
-    "rank": 3,
-    "url": "https://www.skyscrapercenter.com/118-tallest",
-    "title": "The Skyscraper Center",
-    "provider": "exa"
-   },
-   {
-    "rank": 4,
-    "url": "https://heightcomparison3d.com/landmarks/petronas-towers",
-    "title": "How Tall Is the Petronas Towers? 451.9 m (1,483 ft)",
-    "provider": "tavily"
-   },
-   {
-    "rank": 5,
-    "url": "https://www.skyscrapercenter.com/building/petronas-twin-towers/149",
-    "title": "Petronas Twin Tower 1 -\n                The Skyscraper Center",
-    "provider": "exa"
-   },
-   {
-    "rank": 6,
-    "url": "https://www.visualcapitalist.com/tag/petronas-towers/feed",
-    "title": "petronas towers Archives - Visual Capitalist",
-    "provider": "tavily"
-   }
-  ],
   "Which is taller, Taipei 101 or Petronas Tower 1 in Kuala Lumpur, and what are their architectural heights?": [
    {
     "rank": 1,
@@ -138,26 +100,64 @@
    },
    {
     "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+    "title": "List of tallest buildings",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
     "url": "https://tallestbuildingscouncil.org/comparison/petronas-tower-1-vs-taipei-101",
     "title": "Petronas Towers vs Taipei 101: The Asian Spire Wars · TBC",
     "provider": "exa"
    },
    {
-    "rank": 4,
+    "rank": 5,
     "url": "https://www.visualcapitalist.com/tag/petronas-towers/feed",
     "title": "petronas towers Archives - Visual Capitalist",
     "provider": "tavily"
    },
    {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/List_of_tallest_freestanding_structures",
+    "title": "List of tallest freestanding structures",
+    "provider": "wikipedia"
+   }
+  ],
+  "taller Taipei 101 Petronas Tower 1 Kuala Lumpur architectural heights": [
+   {
+    "rank": 1,
+    "url": "https://tallestbuildingscouncil.org/comparison/petronas-tower-1-vs-taipei-101",
+    "title": "Petronas Towers vs Taipei 101: The Asian Spire Wars · TBC",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://brainly.com/question/37690220",
+    "title": "[FREE] If you were standing on the top floor of the Taipei 101 in Taiwan, how much higher would you be than if you - brainly.com",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Petronas_Towers",
+    "title": "Petronas Towers",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Taipei_101",
+    "title": "Taipei 101",
+    "provider": "wikipedia"
+   },
+   {
     "rank": 5,
-    "url": "https://www.skyscrapercenter.com/building/101/117",
-    "title": "TAIPEI 101 -\n                The Skyscraper Center",
+    "url": "https://www.skyscrapercenter.com/118-tallest",
+    "title": "The Skyscraper Center",
     "provider": "exa"
    },
    {
     "rank": 6,
-    "url": "https://meterstofeet.com/guides/worlds-tallest-buildings-meters-feet",
-    "title": "The World's Tallest Buildings: Heights in Meters and Feet (2026 Ranking)",
+    "url": "https://heightcomparison3d.com/landmarks/petronas-towers",
+    "title": "How Tall Is the Petronas Towers? 451.9 m (1,483 ft)",
     "provider": "tavily"
    }
   ]
@@ -185,16 +185,6 @@
   },
   {
    "rank": 3,
-   "url": "https://heightcomparison3d.com/landmarks/petronas-towers",
-   "site": "heightcomparison3d.com",
-   "title": "How Tall Is the Petronas Towers? 451.9 m (1,483 ft)",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 13987
-  },
-  {
-   "rank": 4,
    "url": "https://tallestbuildingscouncil.org/comparison/petronas-tower-1-vs-taipei-101",
    "site": "tallestbuildingscouncil.org",
    "title": "Petronas Towers vs Taipei 101: The Asian Spire Wars · TBC",
@@ -204,37 +194,57 @@
    "chars": 1220
   },
   {
-   "rank": 5,
-   "url": "https://www.skyscrapercenter.com/building/101/117",
-   "site": "skyscrapercenter.com",
-   "title": "TAIPEI 101 -\n                The Skyscraper Center",
+   "rank": 4,
+   "url": "https://heightcomparison3d.com/landmarks/petronas-towers",
+   "site": "heightcomparison3d.com",
+   "title": "How Tall Is the Petronas Towers? 451.9 m (1,483 ft)",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 4420
+   "chars": 13987
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Petronas_Towers",
+   "site": "en.wikipedia.org",
+   "title": "Petronas Towers",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 20522
   },
   {
    "rank": 6,
-   "url": "https://en.wikipedia.org/wiki/Taipei_101",
+   "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
    "site": "en.wikipedia.org",
-   "title": "Taipei 101",
-   "verdict": "read",
+   "title": "List of tallest buildings",
+   "verdict": "not needed",
    "note": "",
    "via": "",
-   "chars": 49135
+   "chars": 0
   },
   {
    "rank": 7,
-   "url": "https://meterstofeet.com/guides/worlds-tallest-buildings-meters-feet",
-   "site": "meterstofeet.com",
-   "title": "The World's Tallest Buildings: Heights in Meters and Feet (2026 Ranking)",
-   "verdict": "read",
+   "url": "https://en.wikipedia.org/wiki/Taipei_101",
+   "site": "en.wikipedia.org",
+   "title": "Taipei 101",
+   "verdict": "not needed",
    "note": "",
    "via": "",
-   "chars": 8129
+   "chars": 0
   },
   {
    "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/List_of_tallest_freestanding_structures",
+   "site": "en.wikipedia.org",
+   "title": "List of tallest freestanding structures",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
    "url": "https://www.visualcapitalist.com/tag/petronas-towers/feed",
    "site": "visualcapitalist.com",
    "title": "petronas towers Archives - Visual Capitalist",
@@ -244,20 +254,10 @@
    "chars": 0
   },
   {
-   "rank": 9,
+   "rank": 10,
    "url": "https://www.skyscrapercenter.com/118-tallest",
    "site": "skyscrapercenter.com",
    "title": "The Skyscraper Center",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 27119
-  },
-  {
-   "rank": 10,
-   "url": "https://www.skyscrapercenter.com/building/petronas-twin-towers/149",
-   "site": "skyscrapercenter.com",
-   "title": "Petronas Twin Tower 1 -\n                The Skyscraper Center",
    "verdict": "not needed",
    "note": "",
    "via": "",
@@ -277,6 +277,15 @@
   },
   {
    "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Petronas_Towers",
+   "title": "Petronas Towers - Wikipedia",
+   "start": 1781,
+   "context": "",
+   "words": 127,
+   "text": "The Petronas Towers (Malay: Menara Berkembar Petronas), also known as the Petronas Twin Towers and colloquially the KLCC Twin Towers, are an interlinked pair of 88-storey supertall skyscrapers in Kuala Lumpur, Malaysia, standing at 451.9 m (1,483 ft). From 1998 to 2004, they were the tallest buildings in the world until they were surpassed by the Taipei 101 skyscraper in Taiwan. The Petronas Towers remain the world's tallest twin skyscrapers, surpassing the original World Trade Center towers in New York City, and were the tallest buildings in Malaysia until 2019, when they were surpassed by The Exchange 106. The Petronas Towers are a major landmark of Kuala Lumpur, along with the nearby Kuala Lumpur Tower and Merdeka 118, and are visible in many places across the city."
+  },
+  {
+   "id": "P3",
    "url": "https://brainly.com/question/37690220",
    "title": "[FREE] If you were standing on the top floor of the Taipei 101 in Taiwan, how much higher would you be than if you - brainly.com",
    "start": 2803,
@@ -285,7 +294,7 @@
    "text": "To find out how much higher the Taipei 101 is than the Petronas Towers, we can perform a subtraction of the two heights:\n\n1,670 feet (Taipei 101)−1,483 feet (Petronas Towers)=187 feet\n\nThis means that if you were on the top floor of the Taipei 101, you would be approximately 187 feet higher than on the top floor of the Petronas Towers.\n\nNone of the provided answer choices (A: 130 ft higher, B: 210 ft higher, C: 550 ft higher, D: 1,200 ft higher) correctly match this height difference, indicating that the correct answer is not among the options provided.\n\n## Examples & Evidence\n\nFor example, if the Taipei 101 were measured by someone standing at the top floor and they compared it to someone standing at the top of the Petronas Towers, they would find the Taipei 101 to be about 187 feet higher, representing a significant height difference between two of the tallest buildings in the world."
   },
   {
-   "id": "P3",
+   "id": "P4",
    "url": "https://captioncoore.com/taipei-101-height",
    "title": "Aipei 101 Height: How Tall Is It in 2026? - captioncoore.com",
    "start": 3547,
@@ -294,7 +303,7 @@
    "text": "Taipei 101 height exceeds the Petronas Towers by more than 50 meters and was the first building to break the 500-meter mark. It remains taller than many well-known Western skyscrapers while sitting below the newer Asian and Middle Eastern giants.\n\n## **Taipei 101 Height vs Average Person and Everyday Scale**\n\n![taipei 101 height](https://captioncoore.com/wp-content/uploads/2026/08/taipei-101-height-3-convert.io_-1024x576.webp)\n\nThe average adult human height is roughly 1.6–1.8 meters (5 ft 3 in to 5 ft 11 in). Taipei 101 height is therefore about 280–320 times the height of an average person. Stacking roughly 280–300 average-height adults head-to-toe would still fall short of the full architectural height.\n\nIn city-scale terms, Taipei 101 height dwarfs typical mid-rise buildings (often 50–100 meters) and even many high-rises. It is more than twice the height of Taipei’s next-tallest completed buildings in recent years (around 270–280 meters for structures such as Taipei Nanshan Plaza or The Sky Taipei). This scale explains why the tower dominates local views and New Year’s Eve fireworks broadcasts."
   },
   {
-   "id": "P4",
+   "id": "P5",
    "url": "https://captioncoore.com/taipei-101-height",
    "title": "Aipei 101 Height: How Tall Is It in 2026? - captioncoore.com",
    "start": 0,
@@ -303,7 +312,7 @@
    "text": "Taipei 101 height stands at 508 meters (1,667 feet) to its architectural top, making it one of the world’s most recognizable skyscrapers and Taiwan’s tallest building. Including the tip, it reaches approximately 509.2 meters (1,671 feet).\n\nPeople search for Taipei 101 height because the tower was once the tallest building on Earth, remains an engineering icon in a seismically active region, and continues to define Taipei’s skyline.\n\nVisitors, architecture fans, and travelers want precise figures in both metric and imperial units, along with context about how it stacks up against modern giants.\n\nThis article covers the official measurements, comparisons, design factors, and interesting details surrounding Taipei 101 height.\n\n## **Exact Taipei 101 Height Measurements**\n\n![taipei 101 height](https://captioncoore.com/wp-content/uploads/2026/08/taipei-101-height-1-convert.io_-1-1024x576.webp)\n\nTaipei 101 height is officially listed as 508 meters (1,667 feet) architectural height by the Council on Tall Buildings and Urban Habitat (CTBUH) standards. Key breakdowns include:"
   },
   {
-   "id": "P5",
+   "id": "P6",
    "url": "https://heightcomparison3d.com/landmarks/petronas-towers",
    "title": "How Tall Is the Petronas Towers? 451.9 m (1,483 ft)",
    "start": 620,
@@ -312,31 +321,22 @@
    "text": "- 4.86×\n- vs Eiffel Tower\n- 1.37×\n- vs Burj Khalifa\n- 0.55×\nThe Petronas Towers compared with other landmarks\nHow tall are the Petronas Towers?\nEach of the two Petronas Towers in Kuala Lumpur rises 451.9 m (1,483 ft) to the tip of its spire, the height used on this site. The official Petronas Twin Towers site rounds this to 452 m. Each tower has 88 floors above ground and five below, and the two are joined at levels 41 and 42 by a double-deck skybridge. From 1998 until Taipei 101 opened at the end of 2004, they were the tallest buildings in the world, and they remain the world's tallest twin skyscrapers.\nThe headline figure is an architectural height under the rules of the Council on Tall Buildings and Urban Habitat (CTBUH), which count spires but not antennas. The towers' main roofs are considerably lower."
   },
   {
-   "id": "P6",
+   "id": "P7",
    "url": "https://captioncoore.com/taipei-101-height",
    "title": "Aipei 101 Height: How Tall Is It in 2026? - captioncoore.com",
-   "start": 7404,
-   "context": "## **Interesting and Surprising Facts About Taipei 101 Height**",
-   "words": 123,
-   "text": "- Despite its height, advanced damping and foundation systems allow it to perform well in strong earthquakes and typhoons.\n\nThese details make searches for “Taipei 101 height comparison” and related terms popular among both casual readers and architecture enthusiasts.\n\n## **Frequently Asked Questions**\n\n**How tall is Taipei 101?**\n\nTaipei 101 height is 508 meters (1,667 feet) architectural, or about 509.2 meters (1,671 feet) to the tip.\n\n**What is Taipei 101 height in feet and centimeters?**\n\n1,667 feet or 50,800 centimeters to the architectural top.\n\n**Is Taipei 101 taller than the average building or person?**\n\nYes. It is hundreds of times taller than an average adult and significantly taller than most urban high-rises in Taiwan and globally.\n\n**Has Taipei 101 height changed over time?**"
+   "start": 2156,
+   "context": "",
+   "words": 75,
+   "text": "Many people searching “how tall is Taipei 101” also want practical context: the indoor observatory on the 89th floor and outdoor deck on the 91st floor offer panoramic views, while the publicly visible tuned mass damper sits between the upper floors.\n\n## **Taipei 101 Height Comparison with Other Skyscrapers**\n\n![taipei 101 height](https://captioncoore.com/wp-content/uploads/2026/08/taipei-101-height-2-convert.io_-1024x576.webp)\n\nTaipei 101 height looks impressive next to many landmarks but has been surpassed by several newer supertalls. Here is a clear comparison table:"
   },
   {
-   "id": "P7",
+   "id": "P8",
    "url": "https://tallestbuildingscouncil.org/comparison/petronas-tower-1-vs-taipei-101",
    "title": "Petronas Towers vs Taipei 101: The Asian Spire Wars",
    "start": 0,
    "context": "",
    "words": 197,
    "text": "The comparison\nTwo of Asia's most celebrated supertalls from the 1990s and 2000s. Petronas Towers held the world's tallest title from 1998 to 2004 via twin steel spires that extend 73m above the highest occupied floor. Taipei 101 took the title in 2004 with its pagoda-inspired taper and a 60m spire that extends above floor 91. Both towers use spires as architectural signatures - and both show a significant Vanity Ratio as a result.\nArchitectural top vs Honest Height\nPetronas Tower 1 - 17.0% vanity\nTaipei 101 - 13.8% vanity\nOccupied height. Vanity (non-occupiable structure).Vanity Ratio explained →\nThe honest take\nThe 1990s and 2000s were peak spire-war years. Petronas Towers' spires are structurally integral to the building's identity - they are the towers. Taipei 101's spire is more decorative. Both architects designed skyline monuments first and office buildings second. The honest height comparison shows Taipei 101 is the taller building where people work (438m vs 375m) even though Petronas Towers won the 1998 title race. By Vanity Ratio, Taipei 101 is slightly more honest - 13.8% vs 17% for Petronas. A close match. Both are legitimately impressive.\nSee also: methodology · vanity height · Honest 100"
-  },
-  {
-   "id": "P8",
-   "url": "https://heightcomparison3d.com/landmarks/petronas-towers",
-   "title": "How Tall Is the Petronas Towers? 451.9 m (1,483 ft)",
-   "start": 10313,
-   "context": "",
-   "words": 139,
-   "text": "The towers are also home to the Petronas Philharmonic Hall, base of the Malaysian Philharmonic Orchestra. For converting the heights in this article, the height converter handles meters and feet, and the landmarks hub ranks the towers among every structure on the site.\nWhat the 451.9 meters represents\nThe Petronas Towers' height carries more meaning than most. It moved the title of world's tallest building from the United States to Southeast Asia, where it has stayed ever since, passing to Taiwan and then the Middle East. The decision to count spires remains debated, and the towers have long since been surpassed. Yet their 451.9 m, delivered by two rival construction teams on some of the deepest foundations ever built, still makes them the tallest twin buildings on Earth, and their silver silhouette is the defining image of Kuala Lumpur."
   }
  ],
  "finding": {
@@ -345,7 +345,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWhich is taller, Taipei 101 or Petronas Tower 1 in Kuala Lumpur, and what are their architectural heights?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from [FREE] If you were standing on the top floor of the Taipei 101 in Taiwan, how much higher would you be than if you - brainly.com)\n1,670 feet (Taipei 101) - 1,483 feet (Petronas Towers) = 187 feet\n\nSo, if you were standing on the top floor of the Taipei 101, you would be approximately 187 feet higher than if you were **standing** on the top floor of the Petronas Towers.\n\nTherefore, none of the provided answer choices (a, b, c, d) is correct. The correct answer is not listed among the options.\n\nFor more questions on **Height**\n\n[brainly.com/question/1559743](https://brainly.com/question/1559743)\n\n#SPJ1\n\n## [Expert-Verified⬈(opens in a new tab)](https://brainly.com/experts?source=QP+Experts)\n\nThe Taipei 101 is approximately 187 feet taller than the Petronas Towers. Therefore, the correct answer is not listed among the provided choices.\n\n## Explanation\n\nStanding on the top floor of the Taipei 101 in Taiwan, you are at a height of approximately 1,670 feet (508 meters). In comparison, the Petronas Towers in Kuala Lumpur stand at around 1,483 feet (452 meters).\n\n[P2] (from [FREE] If you were standing on the top floor of the Taipei 101 in Taiwan, how much higher would you be than if you - brainly.com)\nTo find out how much higher the Taipei 101 is than the Petronas Towers, we can perform a subtraction of the two heights:\n\n1,670 feet (Taipei 101)−1,483 feet (Petronas Towers)=187 feet\n\nThis means that if you were on the top floor of the Taipei 101, you would be approximately 187 feet higher than on the top floor of the Petronas Towers.\n\nNone of the provided answer choices (A: 130 ft higher, B: 210 ft higher, C: 550 ft higher, D: 1,200 ft higher) correctly match this height difference, indicating that the correct answer is not among the options provided.\n\n## Examples & Evidence\n\nFor example, if the Taipei 101 were measured by someone standing at the top floor and they compared it to someone standing at the top of the Petronas Towers, they would find the Taipei 101 to be about 187 feet higher, representing a significant height difference between two of the tallest buildings in the world.\n\n[P3] (from Aipei 101 Height: How Tall Is It in 2026? - captioncoore.com)\nTaipei 101 height exceeds the Petronas Towers by more than 50 meters and was the first building to break the 500-meter mark. It remains taller than many well-known Western skyscrapers while sitting below the newer Asian and Middle Eastern giants.\n\n## **Taipei 101 Height vs Average Person and Everyday Scale**\n\n![taipei 101 height](https://captioncoore.com/wp-content/uploads/2026/08/taipei-101-height-3-convert.io_-1024x576.webp)\n\nThe average adult human height is roughly 1.6–1.8 meters (5 ft 3 in to 5 ft 11 in). Taipei 101 height is therefore about 280–320 times the height of an average person. Stacking roughly 280–300 average-height adults head-to-toe would still fall short of the full architectural height.\n\nIn city-scale terms, Taipei 101 height dwarfs typical mid-rise buildings (often 50–100 meters) and even many high-rises. It is more than twice the height of Taipei’s next-tallest completed buildings in recent years (around 270–280 meters for structures such as Taipei Nanshan Plaza or The Sky Taipei). This scale explains why the tower dominates local views and New Year’s Eve fireworks broadcasts.\n\n[P4] (from Aipei 101 Height: How Tall Is It in 2026? - captioncoore.com)\nTaipei 101 height stands at 508 meters (1,667 feet) to its architectural top, making it one of the world’s most recognizable skyscrapers and Taiwan’s tallest building. Including the tip, it reaches approximately 509.2 meters (1,671 feet).\n\nPeople search for Taipei 101 height because the tower was once the tallest building on Earth, remains an engineering icon in a seismically active region, and continues to define Taipei’s skyline.\n\nVisitors, architecture fans, and travelers want precise figures in both metric and imperial units, along with context about how it stacks up against modern giants.\n\nThis article covers the official measurements, comparisons, design factors, and interesting details surrounding Taipei 101 height.\n\n## **Exact Taipei 101 Height Measurements**\n\n![taipei 101 height](https://captioncoore.com/wp-content/uploads/2026/08/taipei-101-height-1-convert.io_-1-1024x576.webp)\n\nTaipei 101 height is officially listed as 508 meters (1,667 feet) architectural height by the Council on Tall Buildings and Urban Habitat (CTBUH) standards. Key breakdowns include:\n\n[P5] (from How Tall Is the Petronas Towers? 451.9 m (1,483 ft); How big is that?)\n- 4.86×\n- vs Eiffel Tower\n- 1.37×\n- vs Burj Khalifa\n- 0.55×\nThe Petronas Towers compared with other landmarks\nHow tall are the Petronas Towers?\nEach of the two Petronas Towers in Kuala Lumpur rises 451.9 m (1,483 ft) to the tip of its spire, the height used on this site. The official Petronas Twin Towers site rounds this to 452 m. Each tower has 88 floors above ground and five below, and the two are joined at levels 41 and 42 by a double-deck skybridge. From 1998 until Taipei 101 opened at the end of 2004, they were the tallest buildings in the world, and they remain the world's tallest twin skyscrapers.\nThe headline figure is an architectural height under the rules of the Council on Tall Buildings and Urban Habitat (CTBUH), which count spires but not antennas. The towers' main roofs are considerably lower.\n\n[P6] (from Aipei 101 Height: How Tall Is It in 2026? - captioncoore.com; ## **Interesting and Surprising Facts About Taipei 101 Height**)\n- Despite its height, advanced damping and foundation systems allow it to perform well in strong earthquakes and typhoons.\n\nThese details make searches for “Taipei 101 height comparison” and related terms popular among both casual readers and architecture enthusiasts.\n\n## **Frequently Asked Questions**\n\n**How tall is Taipei 101?**\n\nTaipei 101 height is 508 meters (1,667 feet) architectural, or about 509.2 meters (1,671 feet) to the tip.\n\n**What is Taipei 101 height in feet and centimeters?**\n\n1,667 feet or 50,800 centimeters to the architectural top.\n\n**Is Taipei 101 taller than the average building or person?**\n\nYes. It is hundreds of times taller than an average adult and significantly taller than most urban high-rises in Taiwan and globally.\n\n**Has Taipei 101 height changed over time?**\n\n[P7] (from Petronas Towers vs Taipei 101: The Asian Spire Wars)\nThe comparison\nTwo of Asia's most celebrated supertalls from the 1990s and 2000s. Petronas Towers held the world's tallest title from 1998 to 2004 via twin steel spires that extend 73m above the highest occupied floor. Taipei 101 took the title in 2004 with its pagoda-inspired taper and a 60m spire that extends above floor 91. Both towers use spires as architectural signatures - and both show a significant Vanity Ratio as a result.\nArchitectural top vs Honest Height\nPetronas Tower 1 - 17.0% vanity\nTaipei 101 - 13.8% vanity\nOccupied height. Vanity (non-occupiable structure).Vanity Ratio explained →\nThe honest take\nThe 1990s and 2000s were peak spire-war years. Petronas Towers' spires are structurally integral to the building's identity - they are the towers. Taipei 101's spire is more decorative. Both architects designed skyline monuments first and office buildings second. The honest height comparison shows Taipei 101 is the taller building where people work (438m vs 375m) even though Petronas Towers won the 1998 title race. By Vanity Ratio, Taipei 101 is slightly more honest - 13.8% vs 17% for Petronas. A close match. Both are legitimately impressive.\nSee also: methodology · vanity height · Honest 100\n\n[P8] (from How Tall Is the Petronas Towers? 451.9 m (1,483 ft))\nThe towers are also home to the Petronas Philharmonic Hall, base of the Malaysian Philharmonic Orchestra. For converting the heights in this article, the height converter handles meters and feet, and the landmarks hub ranks the towers among every structure on the site.\nWhat the 451.9 meters represents\nThe Petronas Towers' height carries more meaning than most. It moved the title of world's tallest building from the United States to Southeast Asia, where it has stayed ever since, passing to Taiwan and then the Middle East. The decision to count spires remains debated, and the towers have long since been surpassed. Yet their 451.9 m, delivered by two rival construction teams on some of the deepest foundations ever built, still makes them the tallest twin buildings on Earth, and their silver silhouette is the defining image of Kuala Lumpur.\n"
+  "user": "QUESTION:\nWhich is taller, Taipei 101 or Petronas Tower 1 in Kuala Lumpur, and what are their architectural heights?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from [FREE] If you were standing on the top floor of the Taipei 101 in Taiwan, how much higher would you be than if you - brainly.com)\n1,670 feet (Taipei 101) - 1,483 feet (Petronas Towers) = 187 feet\n\nSo, if you were standing on the top floor of the Taipei 101, you would be approximately 187 feet higher than if you were **standing** on the top floor of the Petronas Towers.\n\nTherefore, none of the provided answer choices (a, b, c, d) is correct. The correct answer is not listed among the options.\n\nFor more questions on **Height**\n\n[brainly.com/question/1559743](https://brainly.com/question/1559743)\n\n#SPJ1\n\n## [Expert-Verified⬈(opens in a new tab)](https://brainly.com/experts?source=QP+Experts)\n\nThe Taipei 101 is approximately 187 feet taller than the Petronas Towers. Therefore, the correct answer is not listed among the provided choices.\n\n## Explanation\n\nStanding on the top floor of the Taipei 101 in Taiwan, you are at a height of approximately 1,670 feet (508 meters). In comparison, the Petronas Towers in Kuala Lumpur stand at around 1,483 feet (452 meters).\n\n[P2] (from Petronas Towers - Wikipedia)\nThe Petronas Towers (Malay: Menara Berkembar Petronas), also known as the Petronas Twin Towers and colloquially the KLCC Twin Towers, are an interlinked pair of 88-storey supertall skyscrapers in Kuala Lumpur, Malaysia, standing at 451.9 m (1,483 ft). From 1998 to 2004, they were the tallest buildings in the world until they were surpassed by the Taipei 101 skyscraper in Taiwan. The Petronas Towers remain the world's tallest twin skyscrapers, surpassing the original World Trade Center towers in New York City, and were the tallest buildings in Malaysia until 2019, when they were surpassed by The Exchange 106. The Petronas Towers are a major landmark of Kuala Lumpur, along with the nearby Kuala Lumpur Tower and Merdeka 118, and are visible in many places across the city.\n\n[P3] (from [FREE] If you were standing on the top floor of the Taipei 101 in Taiwan, how much higher would you be than if you - brainly.com)\nTo find out how much higher the Taipei 101 is than the Petronas Towers, we can perform a subtraction of the two heights:\n\n1,670 feet (Taipei 101)−1,483 feet (Petronas Towers)=187 feet\n\nThis means that if you were on the top floor of the Taipei 101, you would be approximately 187 feet higher than on the top floor of the Petronas Towers.\n\nNone of the provided answer choices (A: 130 ft higher, B: 210 ft higher, C: 550 ft higher, D: 1,200 ft higher) correctly match this height difference, indicating that the correct answer is not among the options provided.\n\n## Examples & Evidence\n\nFor example, if the Taipei 101 were measured by someone standing at the top floor and they compared it to someone standing at the top of the Petronas Towers, they would find the Taipei 101 to be about 187 feet higher, representing a significant height difference between two of the tallest buildings in the world.\n\n[P4] (from Aipei 101 Height: How Tall Is It in 2026? - captioncoore.com)\nTaipei 101 height exceeds the Petronas Towers by more than 50 meters and was the first building to break the 500-meter mark. It remains taller than many well-known Western skyscrapers while sitting below the newer Asian and Middle Eastern giants.\n\n## **Taipei 101 Height vs Average Person and Everyday Scale**\n\n![taipei 101 height](https://captioncoore.com/wp-content/uploads/2026/08/taipei-101-height-3-convert.io_-1024x576.webp)\n\nThe average adult human height is roughly 1.6–1.8 meters (5 ft 3 in to 5 ft 11 in). Taipei 101 height is therefore about 280–320 times the height of an average person. Stacking roughly 280–300 average-height adults head-to-toe would still fall short of the full architectural height.\n\nIn city-scale terms, Taipei 101 height dwarfs typical mid-rise buildings (often 50–100 meters) and even many high-rises. It is more than twice the height of Taipei’s next-tallest completed buildings in recent years (around 270–280 meters for structures such as Taipei Nanshan Plaza or The Sky Taipei). This scale explains why the tower dominates local views and New Year’s Eve fireworks broadcasts.\n\n[P5] (from Aipei 101 Height: How Tall Is It in 2026? - captioncoore.com)\nTaipei 101 height stands at 508 meters (1,667 feet) to its architectural top, making it one of the world’s most recognizable skyscrapers and Taiwan’s tallest building. Including the tip, it reaches approximately 509.2 meters (1,671 feet).\n\nPeople search for Taipei 101 height because the tower was once the tallest building on Earth, remains an engineering icon in a seismically active region, and continues to define Taipei’s skyline.\n\nVisitors, architecture fans, and travelers want precise figures in both metric and imperial units, along with context about how it stacks up against modern giants.\n\nThis article covers the official measurements, comparisons, design factors, and interesting details surrounding Taipei 101 height.\n\n## **Exact Taipei 101 Height Measurements**\n\n![taipei 101 height](https://captioncoore.com/wp-content/uploads/2026/08/taipei-101-height-1-convert.io_-1-1024x576.webp)\n\nTaipei 101 height is officially listed as 508 meters (1,667 feet) architectural height by the Council on Tall Buildings and Urban Habitat (CTBUH) standards. Key breakdowns include:\n\n[P6] (from How Tall Is the Petronas Towers? 451.9 m (1,483 ft); How big is that?)\n- 4.86×\n- vs Eiffel Tower\n- 1.37×\n- vs Burj Khalifa\n- 0.55×\nThe Petronas Towers compared with other landmarks\nHow tall are the Petronas Towers?\nEach of the two Petronas Towers in Kuala Lumpur rises 451.9 m (1,483 ft) to the tip of its spire, the height used on this site. The official Petronas Twin Towers site rounds this to 452 m. Each tower has 88 floors above ground and five below, and the two are joined at levels 41 and 42 by a double-deck skybridge. From 1998 until Taipei 101 opened at the end of 2004, they were the tallest buildings in the world, and they remain the world's tallest twin skyscrapers.\nThe headline figure is an architectural height under the rules of the Council on Tall Buildings and Urban Habitat (CTBUH), which count spires but not antennas. The towers' main roofs are considerably lower.\n\n[P7] (from Aipei 101 Height: How Tall Is It in 2026? - captioncoore.com)\nMany people searching “how tall is Taipei 101” also want practical context: the indoor observatory on the 89th floor and outdoor deck on the 91st floor offer panoramic views, while the publicly visible tuned mass damper sits between the upper floors.\n\n## **Taipei 101 Height Comparison with Other Skyscrapers**\n\n![taipei 101 height](https://captioncoore.com/wp-content/uploads/2026/08/taipei-101-height-2-convert.io_-1024x576.webp)\n\nTaipei 101 height looks impressive next to many landmarks but has been surpassed by several newer supertalls. Here is a clear comparison table:\n\n[P8] (from Petronas Towers vs Taipei 101: The Asian Spire Wars)\nThe comparison\nTwo of Asia's most celebrated supertalls from the 1990s and 2000s. Petronas Towers held the world's tallest title from 1998 to 2004 via twin steel spires that extend 73m above the highest occupied floor. Taipei 101 took the title in 2004 with its pagoda-inspired taper and a 60m spire that extends above floor 91. Both towers use spires as architectural signatures - and both show a significant Vanity Ratio as a result.\nArchitectural top vs Honest Height\nPetronas Tower 1 - 17.0% vanity\nTaipei 101 - 13.8% vanity\nOccupied height. Vanity (non-occupiable structure).Vanity Ratio explained →\nThe honest take\nThe 1990s and 2000s were peak spire-war years. Petronas Towers' spires are structurally integral to the building's identity - they are the towers. Taipei 101's spire is more decorative. Both architects designed skyline monuments first and office buildings second. The honest height comparison shows Taipei 101 is the taller building where people work (438m vs 375m) even though Petronas Towers won the 1998 title race. By Vanity Ratio, Taipei 101 is slightly more honest - 13.8% vs 17% for Petronas. A close match. Both are legitimately impressive.\nSee also: methodology · vanity height · Honest 100\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -735,16 +735,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2674,
+ "input_tokens": 2622,
  "input_tokens_system": 552,
- "input_tokens_user": 2122,
+ "input_tokens_user": 2070,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
- "errors": [
-  "search jina (Which is taller, Taipei 101 or Petronas Tower 1 in Kuala Lum): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Which+is+taller%2C+Taipei+101+or+Petronas+Tower+1+in+Kuala+Lumpur%2C+and+what+are+their+architectural+heights%3F'\nFor more information",
-  "search wikipedia (taller Taipei 101 Petronas Tower 1 Kuala Lumpur architectura): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=taller+Taipei+101+Petronas+Tower+1+Kuala+Lumpur+architectural+heights&srlimit=6&forma",
-  "search wikipedia (Which is taller, Taipei 101 or Petronas Tower 1 in Kuala Lum): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=taller+Taipei+101+Petronas+Tower+1+Kuala+Lumpur+architectural+heights&srlimit=6&forma",
-  "search jina (taller Taipei 101 Petronas Tower 1 Kuala Lumpur architectura): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=taller+Taipei+101+Petronas+Tower+1+Kuala+Lumpur+architectural+heights'\nFor more information check: https://developer.mozilla.org/en-US"
- ],
- "seconds": 7.3
+ "errors": [],
+ "seconds": 33.4
 }

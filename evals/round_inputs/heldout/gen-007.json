@@ -13,59 +13,27 @@
  ],
  "search_calls": [
   {
-   "provider": "jina",
-   "query": "many lines Shakespeare's own handwritten manuscript Hamlet contain",
-   "outcome": "HTTPStatusError",
-   "results": null,
-   "seconds": 0.316,
-   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=many+lines+Shakespeare%27s+own+handwritten+manuscript+Hamlet+contain'\nFor more information check: https://developer.mozilla.org/en-US/"
-  },
-  {
-   "provider": "wikipedia",
-   "query": "How many lines did Shakespeare's own handwritten manuscript of Hamlet contain?",
-   "outcome": "HTTPStatusError",
-   "results": null,
-   "seconds": 0.335,
-   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=many+lines+Shakespeare%27s+own+handwritten+manuscript+Hamlet+contain&srlimit=6&format"
-  },
-  {
    "provider": "wikipedia",
    "query": "many lines Shakespeare's own handwritten manuscript Hamlet contain",
    "outcome": "HTTPStatusError",
    "results": null,
-   "seconds": 0.338,
+   "seconds": 0.322,
    "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=many+lines+Shakespeare%27s+own+handwritten+manuscript+Hamlet+contain&srlimit=6&format"
   },
   {
-   "provider": "jina",
+   "provider": "wikipedia",
    "query": "How many lines did Shakespeare's own handwritten manuscript of Hamlet contain?",
    "outcome": "HTTPStatusError",
    "results": null,
-   "seconds": 0.565,
-   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=How+many+lines+did+Shakespeare%27s+own+handwritten+manuscript+of+Hamlet+contain%3F'\nFor more information check: https://developer.mozi"
-  },
-  {
-   "provider": "exa",
-   "query": "many lines Shakespeare's own handwritten manuscript Hamlet contain",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.064,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "How many lines did Shakespeare's own handwritten manuscript of Hamlet contain?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.115,
-   "error": ""
+   "seconds": 0.324,
+   "error": "Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=many+lines+Shakespeare%27s+own+handwritten+manuscript+Hamlet+contain&srlimit=6&format"
   },
   {
    "provider": "tavily",
    "query": "many lines Shakespeare's own handwritten manuscript Hamlet contain",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.149,
+   "seconds": 0.397,
    "error": ""
   },
   {
@@ -73,30 +41,62 @@
    "query": "How many lines did Shakespeare's own handwritten manuscript of Hamlet contain?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.203,
+   "seconds": 0.471,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "How many lines did Shakespeare's own handwritten manuscript of Hamlet contain?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.684,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "many lines Shakespeare's own handwritten manuscript Hamlet contain",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.772,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "many lines Shakespeare's own handwritten manuscript Hamlet contain",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.449,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "How many lines did Shakespeare's own handwritten manuscript of Hamlet contain?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.22,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "jina": 2,
   "wikipedia": 2,
+  "tavily": 2,
   "exa": 2,
-  "tavily": 2
+  "jina": 2
  },
  "search_retries": 0,
  "search_results": {
   "many lines Shakespeare's own handwritten manuscript Hamlet contain": [
    {
     "rank": 1,
-    "url": "https://ericsams.org/index.php/on-shakespeare/essays-and-reviews/168-shakespeare-s-hand-in-the-copy-for-the-1603-first-quarto-of-hamlet",
-    "title": "Shakespeare’s Hand in the Copy for the 1603 First Quarto of 'Hamlet' (HamS 1998)",
+    "url": "https://www.bl.uk/stories/blogs/posts/shakespeares-only-surviving-playscript",
+    "title": "Shakespeare's only surviving playscript now online",
     "provider": "exa"
    },
    {
     "rank": 2,
-    "url": "https://internetshakespeare.uvic.ca/doc/Ham_TextIntro/index.html",
-    "title": "Hamlet: The Texts :: Internet Shakespeare Editions",
-    "provider": "exa"
+    "url": "https://www.ericsams.org/index.php/on-shakespeare/essays-and-reviews/168-shakespeare-s-hand-in-the-copy-for-the-1603-first-quarto-of-hamlet",
+    "title": "Shakespeare’s Hand in the Copy for the 1603 First Quarto of 'Hamlet' (HamS 1998)",
+    "provider": "tavily"
    },
    {
     "rank": 3,
@@ -106,21 +106,21 @@
    },
    {
     "rank": 4,
-    "url": "https://res.cloudinary.com/bloomsbury-online-resources/image/upload/v1655716518/RGP/R/RSC%20-%20Shakespeare/the-case-for-the-folio.pdf",
-    "title": "THE CASE FOR THE FOLIO",
+    "url": "https://internetshakespeare.uvic.ca/doc/Ham_TextIntro/index.html",
+    "title": "Hamlet: The Texts :: Internet Shakespeare Editions",
     "provider": "exa"
    },
    {
     "rank": 5,
-    "url": "https://www.bl.uk/stories/blogs/posts/shakespeares-only-surviving-playscript",
-    "title": "Shakespeare's only surviving playscript now online",
-    "provider": "exa"
+    "url": "https://www.reddit.com/r/shakespeare/comments/1utzevp/why_are_there_no_letters_manuscripts_etc_written/",
+    "title": "Why are there no letters, manuscripts etc written by shakespeare? I think ...",
+    "provider": "jina"
    },
    {
     "rank": 6,
-    "url": "https://jcu.pressbooks.pub/shakespearesmajorplays/chapter/hamlet-context",
-    "title": "Context – Shakespeare's Major Plays",
-    "provider": "tavily"
+    "url": "https://www.neh.gov/humanities/2014/januaryfebruary/feature/be-or-not-be",
+    "title": "To Be or Not to Be | National Endowment for the Humanities",
+    "provider": "exa"
    }
   ],
   "How many lines did Shakespeare's own handwritten manuscript of Hamlet contain?": [
@@ -144,21 +144,21 @@
    },
    {
     "rank": 4,
-    "url": "https://www.shakespeareflix.net/2015/03/the-texts-of-hamlet-or-why-kenneth.html",
-    "title": "The Texts of Hamlet, or, Why Kenneth Branagh's Movie Is So !*@%ing Long",
-    "provider": "exa"
+    "url": "https://en.wikipedia.org/wiki/Shakespeare%27s_handwriting",
+    "title": "Shakespeare's handwriting",
+    "provider": "jina"
    },
    {
     "rank": 5,
-    "url": "https://www.quora.com/Are-there-any-handwritten-manuscripts-from-William-Shakespeare-in-a-museum-anywhere",
-    "title": "Are there any handwritten manuscripts from William Shakespeare in a museum anywhere? - Quora",
-    "provider": "tavily"
-   },
-   {
-    "rank": 6,
     "url": "https://internetshakespeare.uvic.ca/Annex/Texts/Ham/",
     "title": "Hamlet :: Internet Shakespeare Editions",
     "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.quora.com/Are-there-any-handwritten-manuscripts-from-William-Shakespeare-in-a-museum-anywhere",
+    "title": "Are there any handwritten manuscripts from William Shakespeare in a museum anywhere? - Quora",
+    "provider": "tavily"
    }
   ]
  },
@@ -175,16 +175,6 @@
   },
   {
    "rank": 2,
-   "url": "https://jcu.pressbooks.pub/shakespearesmajorplays/chapter/hamlet-context",
-   "site": "jcu.pressbooks.pub",
-   "title": "Context – Shakespeare's Major Plays",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 18281
-  },
-  {
-   "rank": 3,
    "url": "https://www.bard.org/study-guides/words-words-words-shakespeares-three-hamlets",
    "site": "bard.org",
    "title": "Words, Words, Words: Shakespeare's Three Hamlets | Utah Shakespeare Festival",
@@ -194,7 +184,27 @@
    "chars": 7217
   },
   {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Shakespeare%27s_handwriting",
+   "site": "en.wikipedia.org",
+   "title": "Shakespeare's handwriting",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 33269
+  },
+  {
    "rank": 4,
+   "url": "https://www.reddit.com/r/shakespeare/comments/1utzevp/why_are_there_no_letters_manuscripts_etc_written/",
+   "site": "reddit.com",
+   "title": "Why are there no letters, manuscripts etc written by shakespeare? I think ...",
+   "verdict": "short",
+   "note": "too short (0 characters)",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
    "url": "https://www.quora.com/Are-there-any-handwritten-manuscripts-from-William-Shakespeare-in-a-museum-anywhere",
    "site": "quora.com",
    "title": "Are there any handwritten manuscripts from William Shakespeare in a museum anywhere? - Quora",
@@ -202,16 +212,6 @@
    "note": "",
    "via": "search provider's copy",
    "chars": 10146
-  },
-  {
-   "rank": 5,
-   "url": "https://res.cloudinary.com/bloomsbury-online-resources/image/upload/v1655716518/RGP/R/RSC%20-%20Shakespeare/the-case-for-the-folio.pdf",
-   "site": "res.cloudinary.com",
-   "title": "THE CASE FOR THE FOLIO",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 136146
   },
   {
    "rank": 6,
@@ -225,16 +225,6 @@
   },
   {
    "rank": 7,
-   "url": "https://www.shakespeareflix.net/2015/03/the-texts-of-hamlet-or-why-kenneth.html",
-   "site": "shakespeareflix.net",
-   "title": "The Texts of Hamlet, or, Why Kenneth Branagh's Movie Is So !*@%ing Long",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 8366
-  },
-  {
-   "rank": 8,
    "url": "https://internetshakespeare.uvic.ca/Annex/Texts/Ham/",
    "site": "internetshakespeare.uvic.ca",
    "title": "Hamlet :: Internet Shakespeare Editions",
@@ -242,6 +232,16 @@
    "note": "",
    "via": "",
    "chars": 931
+  },
+  {
+   "rank": 8,
+   "url": "https://www.neh.gov/humanities/2014/januaryfebruary/feature/be-or-not-be",
+   "site": "neh.gov",
+   "title": "To Be or Not to Be | National Endowment for the Humanities",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11440
   },
   {
    "rank": 9,
@@ -254,28 +254,10 @@
    "chars": 15486
   }
  ],
- "not_picked": [
-  {
-   "rank": 1,
-   "url": "https://ericsams.org/index.php/on-shakespeare/essays-and-reviews/168-shakespeare-s-hand-in-the-copy-for-the-1603-first-quarto-of-hamlet",
-   "title": "Shakespeare’s Hand in the Copy for the 1603 First Quarto of 'Hamlet' (HamS 1998)",
-   "provider": "exa",
-   "query": "many lines Shakespeare's own handwritten manuscript Hamlet contain",
-   "verdict": "not picked"
-  }
- ],
+ "not_picked": [],
  "passages": [
   {
    "id": "P1",
-   "url": "https://jcu.pressbooks.pub/shakespearesmajorplays/chapter/hamlet-context",
-   "title": "Context – Shakespeare's Major Plays",
-   "start": 4471,
-   "context": "Early Printings",
-   "words": 151,
-   "text": "- The Second Quarto of late 1604 and early 1605 (Q2). This is the ‘good quarto,’ Newly imprinted and enlarged to almost as much againe as it was, according to the true and perfect Coppie. Q2 is probably close to a Shakespeare manuscript, and may have been printed from it (Spencer 149). While acknowledging that their choice is a compromise, the latest Oxford and Cambridge editors of Hamlet opt for Q2 as their foundation or ‘copy’ text, with varying input from the other two early texts.\n- The First Folio, a collection of Shakespeare’s plays printed in 1623 (F). Like Q2, the Folio version of Hamlet is probably based on a Shakespeare manuscript, the date of which and process of transmission to F are unknown. The Folio Hamlet contains some 85 lines not found in Q2, lacks about 230 of Q2’s lines, and differs from Q2 in hundreds of individual words."
-  },
-  {
-   "id": "P2",
    "url": "https://www.bard.org/study-guides/words-words-words-shakespeares-three-hamlets",
    "title": "Words, Words, Words: Shakespeare's Three Hamlets | Utah Shakespeare Festival",
    "start": 1814,
@@ -284,7 +266,25 @@
    "text": "Second Quarto: From the Desk of William Shakespeare?\nWhile the Folio was the first to put all the plays together, it wasn’t the first time many of the plays had been published. Nineteen of Shakespeare’s plays were published earlier, all individually, in what’s known as the quarto format (which was about the size of a modern paperback). The Second Quarto edition of Hamlet, published in 1604, was (according to some scholars) likely copied from Shakespeare’s own manuscripts. Unlike the Folio, it was published during Shakespeare’s lifetime, meaning it’s possible the Bard had some input on the printing. The Second Quarto is by far the longest of the Hamlets, containing around 200 lines that were cut from the First Folio. Many scholars consider it the most complete version. According to them, it’s the closest to Shakespeare’s original intent."
   },
   {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Shakespeare%27s_handwriting",
+   "title": "Shakespeare's handwriting - Wikipedia",
+   "start": 0,
+   "context": "",
+   "words": 180,
+   "text": "Shakespeare's handwriting\nWilliam Shakespeare's handwriting is known from six surviving signatures, all of which appear on legal documents. It is believed by many scholars that three pages of the handwritten manuscript of the play Sir Thomas More are also in William Shakespeare's handwriting.[1][2][3] This is based on scholarly studies that considered handwriting, spelling, vocabulary, literary aspects, and other factors.[4]\nDescription\n[edit]\nShakespeare's six extant signatures were written in the style known as secretary hand. It was native and common in England at the time, and was the cursive style taught in schools. It is distinct from italic script, which was encroaching as an alternate form (and which is more familiar to readers of today).\nThe secretary hand was popular with authors of Shakespeare's time, including Christopher Marlowe and Francis Bacon. It could be written with ease and swiftness and was conducive to the use of abbreviations. As it was taught in the schools and by tutors, it allowed for great diversity—each writer could choose a style for each letter. Secretary hand can be difficult to decipher for current day readers.[6]"
+  },
+  {
    "id": "P3",
+   "url": "https://internetshakespeare.uvic.ca/doc/Ham_TextIntro/index.html",
+   "title": "Hamlet: The Texts :: Internet Shakespeare Editions",
+   "start": 5166,
+   "context": "",
+   "words": 162,
+   "text": "7Editors once assumed that the 1623 Folio text was set from a heavily annotated exemplar of Q2, but this assumption has turned out to be not the case. F's numerous departures from Q2 bespeak another manuscript source or sources. The compositors of F in the printing shop of William Jaggard and his son Isaac, identified by textual scholars as B, E, and I, may well have consulted one of the earlier quartos at times, although contamination from Q3 and Q4 appears to have been minor. More important for today's editor is to decide how to handle the many instances in which F and Q2 differ.\n8The Folio text of Hamlet omits more than two hundred lines in Q2. Conversely, F adds some shorter materials not in Q2, notably a discussion of some 26 lines between Hamlet and his friends, Rosencrantz and Guildenstern, about a theatrical rivalry between adult actors and \"an aerie of children\" who have captured the attention of audiences (2."
+  },
+  {
+   "id": "P4",
    "url": "https://internetshakespeare.uvic.ca/Annex/Texts/Ham/",
    "title": "Hamlet :: Internet Shakespeare Editions",
    "start": 0,
@@ -293,7 +293,7 @@
    "text": "Hamlet\nEdited by David Bevington\nQuick start: Hamlet (Modern, Editor's Version)\nIntroduction\nTexts of this edition\nHamlet was published in three widely variant versions. The First Quarto (Q1, 1603) was apparently unauthorized, and differs greatly from the Second Quarto (Q2, 1604), which may have been based on Shakespeare's own papers. The Folio text (F1, 1623) was apparently based on a transcript differing in numerous details from Q2 and omitting more than two hundred lines in that quarto, along with some shorter additions. The Editor's Choice version combines the most effective passages from all three texts.\nHamlet (Editor's Choice)\nHamlet (First Quarto)\nHamlet (Second Quarto)\nHamlet (First Folio)\nSupplementary and related materials\nRelated Resources\nLinks in this section are to pages on the websites of the Internet Shakespeare Editions, Digital Renaissance Editions, Queen's Men Editions and Shakespeare in/au Québec."
   },
   {
-   "id": "P4",
+   "id": "P5",
    "url": "https://www.ericsams.org/index.php/on-shakespeare/essays-and-reviews/168-shakespeare-s-hand-in-the-copy-for-the-1603-first-quarto-of-hamlet",
    "title": "Shakespeare’s Hand in the Copy for the 1603 First Quarto of 'Hamlet' (HamS 1998)",
    "start": 11260,
@@ -302,7 +302,7 @@
    "text": "Another well-known characteristic of Shakespeare is his quite frequent use of medial -y- instead of -i-, a spelling preference which was already old-fashioned by 1600. The More manuscript, though undated and apparently undatable, is commonly assigned to that period; but it nevertheless contains such words as aucthoryty, babyes, banysh, and so forth, in some profusion. This idiosyncrasy would be expected to occur in the handwritten text that Shakespeare provided for Hamlet Q2; and several examples of it, unsurprisingly in so long a play, have survived the normalisation process: auoyde, ayre, ayres, coyn-, dayly, foyle, foyles, iuyce, layd, likelyhood, loynes, Lyon, noyse, poynt, poysned, poyson, poysons, toyle(s), voyce, yce, yfaith. But the same words, in the exact same y-spellings, also occur throughout Q1."
   },
   {
-   "id": "P5",
+   "id": "P6",
    "url": "https://www.quora.com/Are-there-any-handwritten-manuscripts-from-William-Shakespeare-in-a-museum-anywhere",
    "title": "Are there any handwritten manuscripts from William Shakespeare in a museum anywhere? - Quora",
    "start": 1669,
@@ -311,22 +311,13 @@
    "text": "His own hand is his signature which I believe there is 3 of. His signature for his Father’s application for a family crest is still held by the College of Heraldry. His theatre actors would have copied their speeches in their own hand, since multiple copies by printing was an expense too far during the early part of his life. So his own copy would have passed from one actor to another and over time needed replacing as it got progressively dog-eared. Eventually those actor’s copies would have been assembled and kept, included in the first folio printing. So if you ever invent a time machine, something priceless is waiting for you in the past.\n\nRelated questions\n\n[How much is a manuscript (handwritten book) worth?](https://www.quora.com/unanswered/How-much-is-a-manuscript-handwritten-book-worth)"
   },
   {
-   "id": "P6",
+   "id": "P7",
    "url": "https://www.quora.com/Are-there-any-handwritten-manuscripts-from-William-Shakespeare-in-a-museum-anywhere",
    "title": "Are there any handwritten manuscripts from William Shakespeare in a museum anywhere? - Quora",
    "start": 2475,
    "context": "",
    "words": 139,
    "text": "[What is the history of William Shakespeare's original manuscripts? Do we have any copies of them? If so, where are they kept and what do they look like (e.g., do they contain handwritten edits)?](https://www.quora.com/unanswered/What-is-the-history-of-William-Shakespeares-original-manuscripts-Do-we-have-any-copies-of-them-If-so-where-are-they-kept-and-what-do-they-look-like-e-g-do-they-contain-handwritten-edits)\n\n[Why is there no manuscripts of any of Shakespeare's works written in his hand? Even in his will there were no hand written manuscripts?](https://www.quora.com/Why-is-there-no-manuscripts-of-any-of-Shakespeares-works-written-in-his-hand-Even-in-his-will-there-were-no-hand-written-manuscripts)\n\n[Do we have any copies of Shakespeare's original manuscripts?](https://www.quora.com/Do-we-have-any-copies-of-Shakespeares-original-manuscripts)\n\n[Is it possible to publish a manuscript that is handwritten?](https://www.quora.com/Is-it-possible-to-publish-a-manuscript-that-is-handwritten)\n\n[Barrie Nigel Thurlow](https://www.quora.com/profile/Barrie-Nigel-Thurlow)\n\nFormer Civil Servant\n · \nAuthor has 6.7K answers and 2.3M answer views\n\n · \n\n\n[2y](https://www.quora.com/Are-there-any-handwritten-manuscripts-from-William-Shakespeare-in-a-museum-anywhere/answer/Barrie-Nigel-Thurlow)\n\nThank you, Steve - aye, a number of signatures are known, witnessing wills, property matters and so on. Also, I seem to recall from my reading that there’s an idea that one part of an early play, Sir Thomas More, may be in Shakespeare’s hand."
-  },
-  {
-   "id": "P7",
-   "url": "https://www.quora.com/Are-there-any-handwritten-manuscripts-from-William-Shakespeare-in-a-museum-anywhere",
-   "title": "Are there any handwritten manuscripts from William Shakespeare in a museum anywhere? - Quora",
-   "start": 5310,
-   "context": "",
-   "words": 167,
-   "text": "Shakespeare, referred to as “Hand D,” was probably brought in to revise the script before its performance at the request of the Master of Revels. Handwriting analysis based on his signatures and vocabulary and structure ana\n\nUnfortunately, we have no surviving copies of any working drafts of Shakespeare's own plays, (called “foul papers\"), or even “fair copies\" (performance-ready scripts). We do, however, have one draft of a play called Sir Thomas More, ostensibly written by Anthony Munday and Henry Chettle but more likely a collaborative effort between five or six people, including Shakespeare.\n\nShakespeare, referred to as “Hand D,” was probably brought in to revise the script before its performance at the request of the Master of Revels. Handwriting analysis based on his signatures and vocabulary and structure analysis suggest that Shakespeare was responsible for three pages of the script. You probably know part of them — they include the pro-immigration passage that's been floating around the internet for the last year or so, attributed to him."
   },
   {
    "id": "P8",
@@ -344,7 +335,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nHow many lines did Shakespeare's own handwritten manuscript of Hamlet contain?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Context – Shakespeare's Major Plays; Early Printings)\n- The Second Quarto of late 1604 and early 1605 (Q2). This is the ‘good quarto,’ Newly imprinted and enlarged to almost as much againe as it was, according to the true and perfect Coppie. Q2 is probably close to a Shakespeare manuscript, and may have been printed from it (Spencer 149). While acknowledging that their choice is a compromise, the latest Oxford and Cambridge editors of Hamlet opt for Q2 as their foundation or ‘copy’ text, with varying input from the other two early texts.\n- The First Folio, a collection of Shakespeare’s plays printed in 1623 (F). Like Q2, the Folio version of Hamlet is probably based on a Shakespeare manuscript, the date of which and process of transmission to F are unknown. The Folio Hamlet contains some 85 lines not found in Q2, lacks about 230 of Q2’s lines, and differs from Q2 in hundreds of individual words.\n\n[P2] (from Words, Words, Words: Shakespeare's Three Hamlets | Utah Shakespeare Festival)\nSecond Quarto: From the Desk of William Shakespeare?\nWhile the Folio was the first to put all the plays together, it wasn’t the first time many of the plays had been published. Nineteen of Shakespeare’s plays were published earlier, all individually, in what’s known as the quarto format (which was about the size of a modern paperback). The Second Quarto edition of Hamlet, published in 1604, was (according to some scholars) likely copied from Shakespeare’s own manuscripts. Unlike the Folio, it was published during Shakespeare’s lifetime, meaning it’s possible the Bard had some input on the printing. The Second Quarto is by far the longest of the Hamlets, containing around 200 lines that were cut from the First Folio. Many scholars consider it the most complete version. According to them, it’s the closest to Shakespeare’s original intent.\n\n[P3] (from Hamlet :: Internet Shakespeare Editions)\nHamlet\nEdited by David Bevington\nQuick start: Hamlet (Modern, Editor's Version)\nIntroduction\nTexts of this edition\nHamlet was published in three widely variant versions. The First Quarto (Q1, 1603) was apparently unauthorized, and differs greatly from the Second Quarto (Q2, 1604), which may have been based on Shakespeare's own papers. The Folio text (F1, 1623) was apparently based on a transcript differing in numerous details from Q2 and omitting more than two hundred lines in that quarto, along with some shorter additions. The Editor's Choice version combines the most effective passages from all three texts.\nHamlet (Editor's Choice)\nHamlet (First Quarto)\nHamlet (Second Quarto)\nHamlet (First Folio)\nSupplementary and related materials\nRelated Resources\nLinks in this section are to pages on the websites of the Internet Shakespeare Editions, Digital Renaissance Editions, Queen's Men Editions and Shakespeare in/au Québec.\n\n[P4] (from Shakespeare’s Hand in the Copy for the 1603 First Quarto of 'Hamlet' (HamS 1998))\nAnother well-known characteristic of Shakespeare is his quite frequent use of medial -y- instead of -i-, a spelling preference which was already old-fashioned by 1600. The More manuscript, though undated and apparently undatable, is commonly assigned to that period; but it nevertheless contains such words as aucthoryty, babyes, banysh, and so forth, in some profusion. This idiosyncrasy would be expected to occur in the handwritten text that Shakespeare provided for Hamlet Q2; and several examples of it, unsurprisingly in so long a play, have survived the normalisation process: auoyde, ayre, ayres, coyn-, dayly, foyle, foyles, iuyce, layd, likelyhood, loynes, Lyon, noyse, poynt, poysned, poyson, poysons, toyle(s), voyce, yce, yfaith. But the same words, in the exact same y-spellings, also occur throughout Q1.\n\n[P5] (from Are there any handwritten manuscripts from William Shakespeare in a museum anywhere? - Quora)\nHis own hand is his signature which I believe there is 3 of. His signature for his Father’s application for a family crest is still held by the College of Heraldry. His theatre actors would have copied their speeches in their own hand, since multiple copies by printing was an expense too far during the early part of his life. So his own copy would have passed from one actor to another and over time needed replacing as it got progressively dog-eared. Eventually those actor’s copies would have been assembled and kept, included in the first folio printing. So if you ever invent a time machine, something priceless is waiting for you in the past.\n\nRelated questions\n\n[How much is a manuscript (handwritten book) worth?](https://www.quora.com/unanswered/How-much-is-a-manuscript-handwritten-book-worth)\n\n[P6] (from Are there any handwritten manuscripts from William Shakespeare in a museum anywhere? - Quora)\n[What is the history of William Shakespeare's original manuscripts? Do we have any copies of them? If so, where are they kept and what do they look like (e.g., do they contain handwritten edits)?](https://www.quora.com/unanswered/What-is-the-history-of-William-Shakespeares-original-manuscripts-Do-we-have-any-copies-of-them-If-so-where-are-they-kept-and-what-do-they-look-like-e-g-do-they-contain-handwritten-edits)\n\n[Why is there no manuscripts of any of Shakespeare's works written in his hand? Even in his will there were no hand written manuscripts?](https://www.quora.com/Why-is-there-no-manuscripts-of-any-of-Shakespeares-works-written-in-his-hand-Even-in-his-will-there-were-no-hand-written-manuscripts)\n\n[Do we have any copies of Shakespeare's original manuscripts?](https://www.quora.com/Do-we-have-any-copies-of-Shakespeares-original-manuscripts)\n\n[Is it possible to publish a manuscript that is handwritten?](https://www.quora.com/Is-it-possible-to-publish-a-manuscript-that-is-handwritten)\n\n[Barrie Nigel Thurlow](https://www.quora.com/profile/Barrie-Nigel-Thurlow)\n\nFormer Civil Servant\n · \nAuthor has 6.7K answers and 2.3M answer views\n\n · \n\n\n[2y](https://www.quora.com/Are-there-any-handwritten-manuscripts-from-William-Shakespeare-in-a-museum-anywhere/answer/Barrie-Nigel-Thurlow)\n\nThank you, Steve - aye, a number of signatures are known, witnessing wills, property matters and so on. Also, I seem to recall from my reading that there’s an idea that one part of an early play, Sir Thomas More, may be in Shakespeare’s hand.\n\n[P7] (from Are there any handwritten manuscripts from William Shakespeare in a museum anywhere? - Quora)\nShakespeare, referred to as “Hand D,” was probably brought in to revise the script before its performance at the request of the Master of Revels. Handwriting analysis based on his signatures and vocabulary and structure ana\n\nUnfortunately, we have no surviving copies of any working drafts of Shakespeare's own plays, (called “foul papers\"), or even “fair copies\" (performance-ready scripts). We do, however, have one draft of a play called Sir Thomas More, ostensibly written by Anthony Munday and Henry Chettle but more likely a collaborative effort between five or six people, including Shakespeare.\n\nShakespeare, referred to as “Hand D,” was probably brought in to revise the script before its performance at the request of the Master of Revels. Handwriting analysis based on his signatures and vocabulary and structure analysis suggest that Shakespeare was responsible for three pages of the script. You probably know part of them — they include the pro-immigration passage that's been floating around the internet for the last year or so, attributed to him.\n\n[P8] (from Words, Words, Words: Shakespeare's Three Hamlets | Utah Shakespeare Festival)\nFirst Folio: The Theatrical Cut?\nIn 1623, seven years after Shakespeare’s death, two of the actors in his company finished a monumental project: a printed edition of 36 of his plays. It was the very first Complete Works of Shakespeare, instrumental in preserving his work for the entire world. The book, known by scholars as the First Folio (‘folio’ referring to the size of the paper, which was similar to an encyclopedia volume), was very possibly compiled based on the performance manuscripts; it was, after all, made by the actors of the company. This might be why some lines have been cut from this version, and a few things have been added. These changes, some scholars say, are revisions that Shakespeare (or other members of the company) added for practical, production reasons. They believe it’s the closest to what Shakespeare wanted for the stage.\n"
+  "user": "QUESTION:\nHow many lines did Shakespeare's own handwritten manuscript of Hamlet contain?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Words, Words, Words: Shakespeare's Three Hamlets | Utah Shakespeare Festival)\nSecond Quarto: From the Desk of William Shakespeare?\nWhile the Folio was the first to put all the plays together, it wasn’t the first time many of the plays had been published. Nineteen of Shakespeare’s plays were published earlier, all individually, in what’s known as the quarto format (which was about the size of a modern paperback). The Second Quarto edition of Hamlet, published in 1604, was (according to some scholars) likely copied from Shakespeare’s own manuscripts. Unlike the Folio, it was published during Shakespeare’s lifetime, meaning it’s possible the Bard had some input on the printing. The Second Quarto is by far the longest of the Hamlets, containing around 200 lines that were cut from the First Folio. Many scholars consider it the most complete version. According to them, it’s the closest to Shakespeare’s original intent.\n\n[P2] (from Shakespeare's handwriting - Wikipedia)\nShakespeare's handwriting\nWilliam Shakespeare's handwriting is known from six surviving signatures, all of which appear on legal documents. It is believed by many scholars that three pages of the handwritten manuscript of the play Sir Thomas More are also in William Shakespeare's handwriting.[1][2][3] This is based on scholarly studies that considered handwriting, spelling, vocabulary, literary aspects, and other factors.[4]\nDescription\n[edit]\nShakespeare's six extant signatures were written in the style known as secretary hand. It was native and common in England at the time, and was the cursive style taught in schools. It is distinct from italic script, which was encroaching as an alternate form (and which is more familiar to readers of today).\nThe secretary hand was popular with authors of Shakespeare's time, including Christopher Marlowe and Francis Bacon. It could be written with ease and swiftness and was conducive to the use of abbreviations. As it was taught in the schools and by tutors, it allowed for great diversity—each writer could choose a style for each letter. Secretary hand can be difficult to decipher for current day readers.[6]\n\n[P3] (from Hamlet: The Texts :: Internet Shakespeare Editions)\n7Editors once assumed that the 1623 Folio text was set from a heavily annotated exemplar of Q2, but this assumption has turned out to be not the case. F's numerous departures from Q2 bespeak another manuscript source or sources. The compositors of F in the printing shop of William Jaggard and his son Isaac, identified by textual scholars as B, E, and I, may well have consulted one of the earlier quartos at times, although contamination from Q3 and Q4 appears to have been minor. More important for today's editor is to decide how to handle the many instances in which F and Q2 differ.\n8The Folio text of Hamlet omits more than two hundred lines in Q2. Conversely, F adds some shorter materials not in Q2, notably a discussion of some 26 lines between Hamlet and his friends, Rosencrantz and Guildenstern, about a theatrical rivalry between adult actors and \"an aerie of children\" who have captured the attention of audiences (2.\n\n[P4] (from Hamlet :: Internet Shakespeare Editions)\nHamlet\nEdited by David Bevington\nQuick start: Hamlet (Modern, Editor's Version)\nIntroduction\nTexts of this edition\nHamlet was published in three widely variant versions. The First Quarto (Q1, 1603) was apparently unauthorized, and differs greatly from the Second Quarto (Q2, 1604), which may have been based on Shakespeare's own papers. The Folio text (F1, 1623) was apparently based on a transcript differing in numerous details from Q2 and omitting more than two hundred lines in that quarto, along with some shorter additions. The Editor's Choice version combines the most effective passages from all three texts.\nHamlet (Editor's Choice)\nHamlet (First Quarto)\nHamlet (Second Quarto)\nHamlet (First Folio)\nSupplementary and related materials\nRelated Resources\nLinks in this section are to pages on the websites of the Internet Shakespeare Editions, Digital Renaissance Editions, Queen's Men Editions and Shakespeare in/au Québec.\n\n[P5] (from Shakespeare’s Hand in the Copy for the 1603 First Quarto of 'Hamlet' (HamS 1998))\nAnother well-known characteristic of Shakespeare is his quite frequent use of medial -y- instead of -i-, a spelling preference which was already old-fashioned by 1600. The More manuscript, though undated and apparently undatable, is commonly assigned to that period; but it nevertheless contains such words as aucthoryty, babyes, banysh, and so forth, in some profusion. This idiosyncrasy would be expected to occur in the handwritten text that Shakespeare provided for Hamlet Q2; and several examples of it, unsurprisingly in so long a play, have survived the normalisation process: auoyde, ayre, ayres, coyn-, dayly, foyle, foyles, iuyce, layd, likelyhood, loynes, Lyon, noyse, poynt, poysned, poyson, poysons, toyle(s), voyce, yce, yfaith. But the same words, in the exact same y-spellings, also occur throughout Q1.\n\n[P6] (from Are there any handwritten manuscripts from William Shakespeare in a museum anywhere? - Quora)\nHis own hand is his signature which I believe there is 3 of. His signature for his Father’s application for a family crest is still held by the College of Heraldry. His theatre actors would have copied their speeches in their own hand, since multiple copies by printing was an expense too far during the early part of his life. So his own copy would have passed from one actor to another and over time needed replacing as it got progressively dog-eared. Eventually those actor’s copies would have been assembled and kept, included in the first folio printing. So if you ever invent a time machine, something priceless is waiting for you in the past.\n\nRelated questions\n\n[How much is a manuscript (handwritten book) worth?](https://www.quora.com/unanswered/How-much-is-a-manuscript-handwritten-book-worth)\n\n[P7] (from Are there any handwritten manuscripts from William Shakespeare in a museum anywhere? - Quora)\n[What is the history of William Shakespeare's original manuscripts? Do we have any copies of them? If so, where are they kept and what do they look like (e.g., do they contain handwritten edits)?](https://www.quora.com/unanswered/What-is-the-history-of-William-Shakespeares-original-manuscripts-Do-we-have-any-copies-of-them-If-so-where-are-they-kept-and-what-do-they-look-like-e-g-do-they-contain-handwritten-edits)\n\n[Why is there no manuscripts of any of Shakespeare's works written in his hand? Even in his will there were no hand written manuscripts?](https://www.quora.com/Why-is-there-no-manuscripts-of-any-of-Shakespeares-works-written-in-his-hand-Even-in-his-will-there-were-no-hand-written-manuscripts)\n\n[Do we have any copies of Shakespeare's original manuscripts?](https://www.quora.com/Do-we-have-any-copies-of-Shakespeares-original-manuscripts)\n\n[Is it possible to publish a manuscript that is handwritten?](https://www.quora.com/Is-it-possible-to-publish-a-manuscript-that-is-handwritten)\n\n[Barrie Nigel Thurlow](https://www.quora.com/profile/Barrie-Nigel-Thurlow)\n\nFormer Civil Servant\n · \nAuthor has 6.7K answers and 2.3M answer views\n\n · \n\n\n[2y](https://www.quora.com/Are-there-any-handwritten-manuscripts-from-William-Shakespeare-in-a-museum-anywhere/answer/Barrie-Nigel-Thurlow)\n\nThank you, Steve - aye, a number of signatures are known, witnessing wills, property matters and so on. Also, I seem to recall from my reading that there’s an idea that one part of an early play, Sir Thomas More, may be in Shakespeare’s hand.\n\n[P8] (from Words, Words, Words: Shakespeare's Three Hamlets | Utah Shakespeare Festival)\nFirst Folio: The Theatrical Cut?\nIn 1623, seven years after Shakespeare’s death, two of the actors in his company finished a monumental project: a printed edition of 36 of his plays. It was the very first Complete Works of Shakespeare, instrumental in preserving his work for the entire world. The book, known by scholars as the First Folio (‘folio’ referring to the size of the paper, which was similar to an encyclopedia volume), was very possibly compiled based on the performance manuscripts; it was, after all, made by the actors of the company. This might be why some lines have been cut from this version, and a few things have been added. These changes, some scholars say, are revisions that Shakespeare (or other members of the company) added for practical, production reasons. They believe it’s the closest to what Shakespeare wanted for the stage.\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -734,16 +725,14 @@
   },
   "temperature": 0
  },
- "input_tokens": 2518,
+ "input_tokens": 2537,
  "input_tokens_system": 552,
- "input_tokens_user": 1966,
+ "input_tokens_user": 1985,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [
-  "search jina (many lines Shakespeare's own handwritten manuscript Hamlet c): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=many+lines+Shakespeare%27s+own+handwritten+manuscript+Hamlet+contain'\nFor more information check: https://developer.mozilla.org/en-US/",
-  "search wikipedia (How many lines did Shakespeare's own handwritten manuscript ): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=many+lines+Shakespeare%27s+own+handwritten+manuscript+Hamlet+contain&srlimit=6&format",
   "search wikipedia (many lines Shakespeare's own handwritten manuscript Hamlet c): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=many+lines+Shakespeare%27s+own+handwritten+manuscript+Hamlet+contain&srlimit=6&format",
-  "search jina (How many lines did Shakespeare's own handwritten manuscript ): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=How+many+lines+did+Shakespeare%27s+own+handwritten+manuscript+of+Hamlet+contain%3F'\nFor more information check: https://developer.mozi"
+  "search wikipedia (How many lines did Shakespeare's own handwritten manuscript ): HTTPStatusError Client error '429 Too Many Requests' for url 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=many+lines+Shakespeare%27s+own+handwritten+manuscript+Hamlet+contain&srlimit=6&format"
  ],
- "seconds": 6.2
+ "seconds": 12.4
 }
