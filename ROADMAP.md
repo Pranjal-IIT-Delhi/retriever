@@ -187,6 +187,18 @@ Built, each with tests:
   is read by another route (the provider's copy, open access, a browser, the archive).
 - **Tables.** A table is a passage of its own, with its header row. A row is checked as a
   sentence of named cells. Ordinals count as numbers in BM25.
+- **Figure captions and the copy test (2026-12-16).** simpleqa-1715 was lost on the PC run
+  (heldout-round-inputs) while the fixtures said it was found. The fixtures were captured in the
+  cloud container, which academia.edu refuses (403), so its Figure 5 page came from Tavily's copy,
+  caption included. The PC was let in and read the page itself: trafilatura dropped the
+  `<figure>` holding the caption (1,050 characters left), and the old copy test
+  (token_set_ratio >= 92) would have dropped it anyway, glued as it was to the paper's abstract
+  (95 against mpi.nl's abstract, with the passage ranked 5th of 37). Now captions are kept
+  (`include_images`, image addresses removed) and a passage is a copy only when every word of it
+  is in one chosen passage. Replaying the PC's pages: 1715's answer reaches the extractor (P5),
+  at 1,104 words instead of 803. Fixtures (Jina's results kept): SimpleQA 20 of 20 both ways,
+  1,143 to 1,158 words a question (+1.3%); web30 28 of 28, 1,116 to 1,110. Lesson: a page a
+  container is refused can read differently where it is not; fixtures from the cloud cannot show it.
 - **Removed after measuring:**
   - caption units (no N recovered an answer);
   - the page title in ranking;

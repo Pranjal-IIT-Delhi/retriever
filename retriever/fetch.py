@@ -1,6 +1,6 @@
 """Download pages and turn them into plain text.
 
-* HTML is extracted with trafilatura (main content only, tables kept).
+* HTML is extracted with trafilatura (main content only, tables and figure captions kept).
 * PDFs are extracted page by page with pypdfium2, so quotes can link to `#page=N`.
 * Plain text is used as is.
 
@@ -41,12 +41,20 @@ def _clean(text: str) -> str:
     return text.replace("\r\n", "\n").replace("\r", "\n").replace("\x00", "").strip()
 
 
+_IMAGE = re.compile(r"!\[[^\]\n]*\]\([^)\s]*\)")  # trafilatura's markdown for an image
+
+
 def html_to_text(html: str, url: str) -> tuple[str, str]:
     import trafilatura
 
+    # include_images keeps <figure> captions: without it trafilatura drops the whole figure, and
+    # simpleqa-1715's answer, a figure caption on academia.edu, with it (2026-12-16). It also writes
+    # each image as ![alt](address), which is markup: removed, so images stay out as before.
     text = trafilatura.extract(
-        html, url=url, include_tables=True, include_comments=False, include_links=False, output_format="txt"
+        html, url=url, include_tables=True, include_comments=False, include_links=False, output_format="txt",
+        include_images=True,
     ) or ""
+    text = _IMAGE.sub("", text)
     title = ""
     try:
         meta = trafilatura.extract_metadata(html, default_url=url)

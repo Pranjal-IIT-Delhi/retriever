@@ -156,3 +156,18 @@ async def test_each_page_step_is_timed(settings):
     extract = next(t for t in ctx.stats.timings if t["step"] == "extract")
     assert extract["kind"] == "html" and extract["chars"] > 0
     assert next(t for t in ctx.stats.timings if t["step"] == "download" and t["status"] == 403)["bytes"] >= 0
+
+
+def test_figure_captions_are_kept_as_text():
+    """trafilatura drops a whole <figure> unless asked to keep images; simpleqa-1715's answer is a
+    caption in one (academia.edu, 2026-12-16). Only the caption's text comes through, no address."""
+    from retriever.fetch import html_to_text
+
+    body = " ".join(["The paper compares proximity maps built from corpora and from grammars."] * 8)
+    html = (f"<html><head><title>Figure 5</title></head><body><article><p>{body}</p>"
+            '<figure><img alt="Figure 5" src="https://figures.example.org/figure_005.jpg">'
+            "<figcaption><p>Figure 5: A MDS solution Top: dimensions 1 and 2; bottom: dimensions 1 and 3.</p>"
+            f"</figcaption></figure><p>{body}</p></article></body></html>")
+    text, _ = html_to_text(html, "https://www.academia.edu/figures/15185332/figure-5")
+    assert "Figure 5: A MDS solution Top: dimensions 1 and 2; bottom: dimensions 1 and 3." in text
+    assert "figure_005.jpg" not in text and "https://" not in text
