@@ -3,8 +3,8 @@
 **Question:** What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress?
 
 Category: simpleqa · as_of: - · mode rounds, budget standard
-Input tokens: 2346 (system 552, user 1794; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 8.5.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 2070 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 11.1.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 8.5.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | long-stalled trade agreement South Korea came effect U.S Congress | results | 6 | 0.875 |  |
-| exa | long-stalled trade agreement South Korea came effect U.S Congress | results | 6 | 0.907 |  |
-| tavily | long-stalled trade agreement South Korea came effect U.S Congress | results | 6 | 1.094 |  |
-| wikipedia | What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress? | results | 6 | 1.36 |  |
-| tavily | What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress? | results | 6 | 1.734 |  |
-| exa | What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress? | results | 6 | 1.781 |  |
-| jina | long-stalled trade agreement South Korea came effect U.S Congress | results | 6 | 1.766 |  |
-| jina | What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress? | results | 6 | 2.922 |  |
+| wikipedia | What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress? | results | 6 | 0.969 |  |
+| exa | long-stalled trade agreement South Korea came effect U.S Congress | results | 6 | 1.125 |  |
+| exa | What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress? | results | 6 | 1.344 |  |
+| wikipedia | long-stalled trade agreement South Korea came effect U.S Congress | results | 6 | 1.515 |  |
+| jina | What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress? | results | 6 | 1.812 |  |
+| tavily | long-stalled trade agreement South Korea came effect U.S Congress | results | 6 | 2.047 |  |
+| tavily | What were the month and year when the long-stalled trade agreement with South Korea came into effect in the U.S. Congress? | results | 6 | 2.281 |  |
+| jina | long-stalled trade agreement South Korea came effect U.S Congress | results | 6 | 4.5 |  |
 
 Retries after rate limits: 0.
 
@@ -30,17 +30,18 @@ Retries after rate limits: 0.
 
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
-| 1 | read | finance.yahoo.com | Long delayed SKorea-US trade deal takes effect |  | https://finance.yahoo.com/news/long-delayed-skorea-us-trade-014811709.html |
-| 2 | read | bbc.com | Trade deal between South Korea and the US takes effect - BBC News |  | https://www.bbc.com/news/world-asia-17377444 |
-| 3 | read | today.com | S. Korea, U.S. free trade deal to take effect March 15 |  | https://www.today.com/news/s-korea-u-s-free-trade-deal-take-effect-march-wbna39960367 |
-| 4 | read | crowell.com | Long-Stalled Trade Legislation Finally Passes Congress \| Crowell & Moring LLP |  | https://www.crowell.com/en/insights/client-alerts/long-stalled-trade-legislation-finally-passes-congress |
-| 5 | read | koreauspartnership.org | KORUS FTA in the News :: Korea-U.S. Trade Partnership |  | http://koreauspartnership.org/news/index.htm |
+| 1 | read | bbc.com | US Congress votes through South Korea trade deal |  | https://www.bbc.com/news/business-15284813 |
+| 2 | read | finance.yahoo.com | Long delayed SKorea-US trade deal takes effect |  | https://finance.yahoo.com/news/long-delayed-skorea-us-trade-014811709.html |
+| 3 | read | pbs.org | Long-Stalled Trade Agreement with South Korea Sees Some Light \| PBS News |  | https://www.pbs.org/newshour/world/south-korea-trade |
+| 4 | read | bbc.com | Trade deal between South Korea and the US takes effect - BBC News |  | https://www.bbc.com/news/world-asia-17377444 |
+| 5 | read | crowell.com | Long-Stalled Trade Legislation Finally Passes Congress \| Crowell & Moring LLP |  | https://www.crowell.com/en/insights/client-alerts/long-stalled-trade-legislation-finally-passes-congress |
 | 6 | blocked | grassley.senate.gov | Grassley: U.S.-Korea Trade Agreement is Welcome, Speedy Effective Date of Concern | HTTP 403 | https://www.grassley.senate.gov/news/news-releases/grassley-us-korea-trade-agreement-welcome-speedy-effective-date-concern |
-| 7 | blocked | reuters.com | Landmark US-South Korea free trade pact takes effect \| Reuters | HTTP 401 | https://www.reuters.com/article/business/landmark-us-south-korea-free-trade-pact-takes-effect-idUSL4E8EF2RD/ |
+| 7 | read | brookings.edu | A Game of Free Trade Catch-Up |  | https://www.brookings.edu/articles/a-game-of-free-trade-catch-up/ |
 | 8 | read | en.wikipedia.org | United States–Korea Free Trade Agreement |  | https://en.wikipedia.org/wiki/United_States%E2%80%93Korea_Free_Trade_Agreement |
-| 9 | read | en.wikipedia.org | Comprehensive and Progressive Agreement for Trans-Pacific Partnership |  | https://en.wikipedia.org/wiki/Comprehensive_and_Progressive_Agreement_for_Trans-Pacific_Partnership |
+| 9 | not needed | en.wikipedia.org | Comprehensive and Progressive Agreement for Trans-Pacific Partnership |  | https://en.wikipedia.org/wiki/Comprehensive_and_Progressive_Agreement_for_Trans-Pacific_Partnership |
 | 10 | read | ustr.gov | U.S. - Korea Free Trade Agreement \| United States Trade Representative |  | https://ustr.gov/trade-agreements/free-trade-agreements/korus-fta |
-| 11 | read | ustr.gov | Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force \| United States Trade Representative |  | https://ustr.gov/about-us/policy-offices/press-office/press-releases/2012/march/us-korea-trade-agreement-enters-force-march-15-2012 |
+| 11 | read | congress.gov | The United States and South Korea originally negotiated KORUS ... |  | https://www.congress.gov/crs_external_products/IF/HTML/IF10733.web.html |
+| 12 | read | ustr.gov | Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force \| United States Trade Representative |  | https://ustr.gov/about-us/policy-offices/press-office/press-releases/2012/march/us-korea-trade-agreement-enters-force-march-15-2012 |
 
 ## Search results not picked
 
@@ -50,22 +51,51 @@ Retries after rate limits: 0.
 
 Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a model
 
-### P1: Long delayed SKorea-US trade deal takes effect (150 words)
+### P1: Long delayed SKorea-US trade deal takes effect (120 words)
 
 https://finance.yahoo.com/news/long-delayed-skorea-us-trade-014811709.html  
 
 ````text
+Long delayed SKorea-US trade deal takes effect
+
 SEOUL, South Korea (AP) -- A long-stalled free trade deal between South Korea and the United States went into effect at midnight Wednesday about five years after the two countries struck the accord aimed at slashing tariffs and other trade barriers.
 The deal, which triggered heated debate in both countries, faces lingering resistance in South Korea with the main liberal opposition party pledging to seek a renegotiation if it wins December's presidential election. Activists also say they will continue to rally for the deal's nullification.
 Proponents say it will boost trade and the half-century alliance between the U.S. and South Korea, but critics say it favors the United States over South Korean workers.
-The deal would give South Korean companies improved access to U.S. markets, widen consumers' choice of products and create 350,000 jobs over the next 10 years, the Ministry of Foreign Affairs and Trade said in a statement.
 ````
 
-### P2: Trade deal between South Korea and the US takes effect (310 words)
+### P2: Long-Stalled Trade Agreement with South Korea Sees Some Light (121 words)
+
+https://www.pbs.org/newshour/world/south-korea-trade  
+
+````text
+Share Copy URL https://www.pbs.org/newshour/world/south-korea-trade Email Facebook Twitter LinkedIn Pinterest Tumblr Share on Facebook Share on Twitter Long-Stalled Trade Agreement with South Korea Sees Some Light World Oct 4, 2011 1:53 PM EDT When I accompanied a group of editors and producers to Korea in November 2007, the big news was the pending final approval of a multi-billion free trade agreement between Washington and Seoul. Four years later, it is still pending. But there are signs of movement on the eve of the state visit to Washington of South Korean President Lee Myung-bak. On Monday, President Obama sent trade deals with South Korea, Colombia and Panama to Congress for approval. Congress has 60 days to vote them up or down without amendments.
+````
+
+### P3: A Game of Free Trade Catch-Up \| Brookings (170 words)
+
+https://www.brookings.edu/articles/a-game-of-free-trade-catch-up/  
+
+````text
+This week, the U.S. free trade agreement with South Korea, which Congress approved last fall, finally came into effect. It has been expected to increase American exports by up to $12 billion and help create much needed jobs in the U.S.
+However, Americans could have been reaping the benefits of increased trade with South Korea from as early as 2007, when the agreement was first negotiated under the George W. Bush. Why then is the deal only taking effect now?
+The final agreement was delayed until late last year because the Obama administration and Republicans were fighting over minor details, such as improved market access for certain goods and retraining programs for American workers. But, what finally pushed Congress to pass the deal was probably not a resolution of these issues. Instead, a similar agreement between South Korea and the European Union came into force just a few months prior and the specter of U.S. exports losing out to EU goods in South Korea forced the Congress to act swiftly.
+````
+
+### P4: United States–Korea Free Trade Agreement - Wikipedia (139 words)
+
+https://en.wikipedia.org/wiki/United_States%E2%80%93Korea_Free_Trade_Agreement  
+
+````text
+The United States–Korea Free Trade Agreement (officially: Free Trade Agreement Between the United States of America and the Republic of Korea),[1] also known as KORUS FTA,[2] is a trade agreement between the United States and South Korea. Negotiations were announced on February 2, 2006, and concluded on April 1, 2007. The treaty was first signed on June 30, 2007, with a renegotiated version signed in early December 2010.[3][4]
+The agreement was ratified by the United States on October 12, 2011, with the Senate passing it 83–15[5] and the House 278–151.[6] It was ratified by the National Assembly of South Korea on November 22, 2011, with a vote of 151–7, with 12 abstentions.[7] The agreement entered into effect in March 2012.[8] Another renegotiation took place from late 2017 to late March 2018, when an agreement was reached between both governments.[9]
+````
+
+### P5: Trade deal between South Korea and the US takes effect (328 words)
 
 https://www.bbc.com/news/world-asia-17377444  
 
 ````text
+Activists held a rally in Seoul asking for the Foreign Trade Agreement with the US to be scrapped
 The long-delayed free trade agreement between South Korea and the US has come into effect, amid protests in Seoul.
 The deal, signed five years ago, is the biggest such agreement for the US in 16 years and comes as Seoul is trying to open its markets to other trading partners.
 US President Barack Obama spoke with South Korean President Lee Myung-bak on the phone to mark the launch.
@@ -83,27 +113,7 @@ Aside from the US, South Korea also has a free-trade agreement with the European
   - Published13 October 2011
 ````
 
-### P3: United States–Korea Free Trade Agreement - Wikipedia (139 words)
-
-https://en.wikipedia.org/wiki/United_States%E2%80%93Korea_Free_Trade_Agreement  
-
-````text
-The United States–Korea Free Trade Agreement (officially: Free Trade Agreement Between the United States of America and the Republic of Korea),[1] also known as KORUS FTA,[2] is a trade agreement between the United States and South Korea. Negotiations were announced on February 2, 2006, and concluded on April 1, 2007. The treaty was first signed on June 30, 2007, with a renegotiated version signed in early December 2010.[3][4]
-The agreement was ratified by the United States on October 12, 2011, with the Senate passing it 83–15[5] and the House 278–151.[6] It was ratified by the National Assembly of South Korea on November 22, 2011, with a vote of 151–7, with 12 abstentions.[7] The agreement entered into effect in March 2012.[8] Another renegotiation took place from late 2017 to late March 2018, when an agreement was reached between both governments.[9]
-````
-
-### P4: S. Korea, U.S. free trade deal to take effect March 15 (152 words)
-
-https://www.today.com/news/s-korea-u-s-free-trade-deal-take-effect-march-wbna39960367  
-
-````text
-A long-delayed free trade deal between the United States and South Korea will go into effect on March 15 following months of technical-level talks, officials said on Tuesday, cheering business groups that have waited years for the day.
-The pact was signed nearly five years ago but faced tough resistance from some industry and agricultural interests in both countries. It may face still more hurdles in South Korea, where the opposition party has said it will try to repeal it.
-South Korea's Minister for Trade Park Tae-ho told reporters implementation of the deal would help South Korean exporters who have lost sales to Europe because of that continent's debt crisis that has hurt consumer and business demand.
-"Coming at a time such as this, the U.S. free trade agreement is a positive opportunity for our exports to the United States, which is the world's largest developed market, to grow significantly," he said.
-````
-
-### P5: Long-Stalled Trade Legislation Finally Passes Congress (107 words)
+### P6: Long-Stalled Trade Legislation Finally Passes Congress (107 words)
 
 https://www.crowell.com/en/insights/client-alerts/long-stalled-trade-legislation-finally-passes-congress  
 
@@ -114,33 +124,44 @@ Spurred by the visit of South Korean President Lee Myung-bak, Congress has passe
 Free Trade Agreements
 ````
 
-### P6: S. Korea, U.S. free trade deal to take effect March 15 (120 words)
+### P7: US Congress votes through South Korea trade deal (326 words)
 
-https://www.today.com/news/s-korea-u-s-free-trade-deal-take-effect-march-wbna39960367  
+https://www.bbc.com/news/business-15284813  
 
 ````text
-Meanwhile, Representative Dave Camp, Republican chairman of the House of Representatives Ways and Means Committee, urged President Barack Obama's administration to also bring two other long-delayed trade pacts with Colombia and Panama into force "as quickly as possible."
-Congress passed all three agreements in October.
-The Obama administration has said it is working to implement the two Latin American deals as soon as possible, but has not given a precise timetable for that.
-The U.S.-South Korea deal will eliminate Seoul's duties on almost 80 percent of U.S. industrial products and almost 67 percent of U.S. farm goods on its first day of entry into force.
-Commitments opening up South Korea's $580 billion services market also take effect beginning March 15.
+Lucy Williamson, in Seoul, on the US-South Korea free trade agreement.
+US lawmakers have approved a long-delayed free trade agreement with South Korea, calling it the most significant in 16 years.
+Both houses of Congress voted in quick succession on Wednesday to approve the agreement, as well as pacts with Panama and Colombia.
+It will now go to President Barack Obama to be signed into law.
+The agreement is expected to increase US exports to the Asian economy by as much as $10bn (£6.5bn).
+The free-trade deal with South Korea is the largest US trade pact since it signed the North American Free Trade Agreement in 1994.
+However, it still needs to be passed by the South Korean parliament.
+'Made in America'
+President Obama said the pacts with South Korea, Panama and Colombia were "a major win for American workers and businesses".
+"Tonight's vote, with bipartisan support, will significantly boost exports that bear the proud label 'Made in America', support tens of thousands of good-paying American jobs and protect labour rights, the environment and intellectual property," he said in a statement.
+
+The passing of the free trade deal comes as South Korean President Lee Myung-bak visits the US
+The Obama administration says that pact alone will support 70,000 American jobs.
+There was nearly $80bn in trade between the US and South Korea last year. The Asian country is the seventh largest trade partner for the US.
+The vote coincided with South Korean President Lee Myung-bak's arrival in Washington for an official visit.
+In a speech on Wednesday he said the agreement would "send a powerful message to the world that the US and South Korea stand together in rejecting protectionism and that we are open to free and fair trade".
+The pact was first agreed in 2007, but concerns in the US over tariffs imposed by South Korea on US carmakers delayed the proceedings.
+  - Published12 October 2011
+  - Published5 May 2011
+  - Published5 December 2010
 ````
 
-### P7: Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force (145 words)
+### P8: U.S. - Korea Free Trade Agreement (125 words)
 
-https://ustr.gov/about-us/policy-offices/press-office/press-releases/2012/march/us-korea-trade-agreement-enters-force-march-15-2012  
-
-````text
-In December 2010, President Obama announced the successful resolution of outstanding issues with the U.S.-Korea trade agreement, setting the stage for Congressional approval of an agreement estimated to support 70,000 American jobs from increased goods exports alone, with additional jobs potential from the further opening of Korea’s large services market to American firms and the elimination of non-tariff measures. Congress approved the pact in October 2011, with the largest-ever recorded vote of support in the U.S. Senate for a pending trade agreement.
-The U.S.-Korea trade agreement is an integral part of the President’s efforts to increase opportunities for U.S. businesses, farmers and workers through improved access for their products and services in foreign markets, and supports the President’s National Export Initiative goal of doubling of U.S. exports in 5 years. For more on this agreement and its benefits for U.S. businesses and workers, visit http://www.ustr.gov/uskoreaFTA
-````
-
-### P8: Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force (98 words)
-
-https://ustr.gov/about-us/policy-offices/press-office/press-releases/2012/march/us-korea-trade-agreement-enters-force-march-15-2012  
+https://ustr.gov/trade-agreements/free-trade-agreements/korus-fta  
 
 ````text
-Washington, D.C. – United States Trade Representative Ron Kirk today applauded the entry into force on March 15, 2012, of the U.S.-Korea trade agreement. At President Obama’s direction, the Office of the U.S. Trade Representative worked with Congress, stakeholders, and the Korean government to address outstanding issues with the agreement and win its overwhelming bipartisan approval in Congress last fall. Today, thousands of tariffs on U.S. exports to Korea will be eliminated, non-tariff barriers to U.S. goods and services will come down, and new protections will come into place for U.S. exporters, investors, and intellectual property rights holders.
+Opportunities for U.S. Exporters Under the U.S.-Korea Trade Agreement
+The U.S.-Korea Free Trade Agreement entered into force on March 15, 2012. If you’re an American exporter, here are resources to answer your questions about the U.S.-Korea trade agreement:
+- Check out the FTA Tariff Tool to find out the tariff levels for your products, and other information about market access under the agreement.
+The United States and the Republic of Korea signed the United States-Korea Free Trade Agreement (KORUS FTA) on June 30, 2007.
+U.S.-Korea Trade Facts
+U.S. goods and services trade with Korea, South totaled an estimated $168.6 billion in 2019. Exports were $80.5 billion; imports were $88.1 billion. The U.S. goods and services trade deficit with Korea, South was $7.6 billion in 2019.
 ````
 
 ## Prompt as sent
@@ -174,12 +195,26 @@ FACTS ALREADY VERIFIED:
 
 PASSAGES:
 [P1] (from Long delayed SKorea-US trade deal takes effect)
+Long delayed SKorea-US trade deal takes effect
+
 SEOUL, South Korea (AP) -- A long-stalled free trade deal between South Korea and the United States went into effect at midnight Wednesday about five years after the two countries struck the accord aimed at slashing tariffs and other trade barriers.
 The deal, which triggered heated debate in both countries, faces lingering resistance in South Korea with the main liberal opposition party pledging to seek a renegotiation if it wins December's presidential election. Activists also say they will continue to rally for the deal's nullification.
 Proponents say it will boost trade and the half-century alliance between the U.S. and South Korea, but critics say it favors the United States over South Korean workers.
-The deal would give South Korean companies improved access to U.S. markets, widen consumers' choice of products and create 350,000 jobs over the next 10 years, the Ministry of Foreign Affairs and Trade said in a statement.
 
-[P2] (from Trade deal between South Korea and the US takes effect)
+[P2] (from Long-Stalled Trade Agreement with South Korea Sees Some Light)
+Share Copy URL https://www.pbs.org/newshour/world/south-korea-trade Email Facebook Twitter LinkedIn Pinterest Tumblr Share on Facebook Share on Twitter Long-Stalled Trade Agreement with South Korea Sees Some Light World Oct 4, 2011 1:53 PM EDT When I accompanied a group of editors and producers to Korea in November 2007, the big news was the pending final approval of a multi-billion free trade agreement between Washington and Seoul. Four years later, it is still pending. But there are signs of movement on the eve of the state visit to Washington of South Korean President Lee Myung-bak. On Monday, President Obama sent trade deals with South Korea, Colombia and Panama to Congress for approval. Congress has 60 days to vote them up or down without amendments.
+
+[P3] (from A Game of Free Trade Catch-Up | Brookings)
+This week, the U.S. free trade agreement with South Korea, which Congress approved last fall, finally came into effect. It has been expected to increase American exports by up to $12 billion and help create much needed jobs in the U.S.
+However, Americans could have been reaping the benefits of increased trade with South Korea from as early as 2007, when the agreement was first negotiated under the George W. Bush. Why then is the deal only taking effect now?
+The final agreement was delayed until late last year because the Obama administration and Republicans were fighting over minor details, such as improved market access for certain goods and retraining programs for American workers. But, what finally pushed Congress to pass the deal was probably not a resolution of these issues. Instead, a similar agreement between South Korea and the European Union came into force just a few months prior and the specter of U.S. exports losing out to EU goods in South Korea forced the Congress to act swiftly.
+
+[P4] (from United States–Korea Free Trade Agreement - Wikipedia)
+The United States–Korea Free Trade Agreement (officially: Free Trade Agreement Between the United States of America and the Republic of Korea),[1] also known as KORUS FTA,[2] is a trade agreement between the United States and South Korea. Negotiations were announced on February 2, 2006, and concluded on April 1, 2007. The treaty was first signed on June 30, 2007, with a renegotiated version signed in early December 2010.[3][4]
+The agreement was ratified by the United States on October 12, 2011, with the Senate passing it 83–15[5] and the House 278–151.[6] It was ratified by the National Assembly of South Korea on November 22, 2011, with a vote of 151–7, with 12 abstentions.[7] The agreement entered into effect in March 2012.[8] Another renegotiation took place from late 2017 to late March 2018, when an agreement was reached between both governments.[9]
+
+[P5] (from Trade deal between South Korea and the US takes effect)
+Activists held a rally in Seoul asking for the Foreign Trade Agreement with the US to be scrapped
 The long-delayed free trade agreement between South Korea and the US has come into effect, amid protests in Seoul.
 The deal, signed five years ago, is the biggest such agreement for the US in 16 years and comes as Seoul is trying to open its markets to other trading partners.
 US President Barack Obama spoke with South Korean President Lee Myung-bak on the phone to mark the launch.
@@ -196,35 +231,41 @@ Aside from the US, South Korea also has a free-trade agreement with the European
   - Published22 November 2011
   - Published13 October 2011
 
-[P3] (from United States–Korea Free Trade Agreement - Wikipedia)
-The United States–Korea Free Trade Agreement (officially: Free Trade Agreement Between the United States of America and the Republic of Korea),[1] also known as KORUS FTA,[2] is a trade agreement between the United States and South Korea. Negotiations were announced on February 2, 2006, and concluded on April 1, 2007. The treaty was first signed on June 30, 2007, with a renegotiated version signed in early December 2010.[3][4]
-The agreement was ratified by the United States on October 12, 2011, with the Senate passing it 83–15[5] and the House 278–151.[6] It was ratified by the National Assembly of South Korea on November 22, 2011, with a vote of 151–7, with 12 abstentions.[7] The agreement entered into effect in March 2012.[8] Another renegotiation took place from late 2017 to late March 2018, when an agreement was reached between both governments.[9]
-
-[P4] (from S. Korea, U.S. free trade deal to take effect March 15)
-A long-delayed free trade deal between the United States and South Korea will go into effect on March 15 following months of technical-level talks, officials said on Tuesday, cheering business groups that have waited years for the day.
-The pact was signed nearly five years ago but faced tough resistance from some industry and agricultural interests in both countries. It may face still more hurdles in South Korea, where the opposition party has said it will try to repeal it.
-South Korea's Minister for Trade Park Tae-ho told reporters implementation of the deal would help South Korean exporters who have lost sales to Europe because of that continent's debt crisis that has hurt consumer and business demand.
-"Coming at a time such as this, the U.S. free trade agreement is a positive opportunity for our exports to the United States, which is the world's largest developed market, to grow significantly," he said.
-
-[P5] (from Long-Stalled Trade Legislation Finally Passes Congress)
+[P6] (from Long-Stalled Trade Legislation Finally Passes Congress)
 Long-Stalled Trade Legislation Finally Passes Congress
 Client Alert | 5 min read | 10.17.11
 Spurred by the visit of South Korean President Lee Myung-bak, Congress has passed three long-stalled Free Trade Agreements ("FTAs") with South Korea, Panama and Colombia, which now await signature on President Obama 's desk and mark the first major trade policy initiative of his administration. Congress simultaneously passed bills that retroactively extend the Generalized System of Preferences ("GSP") and the Trade Adjustment Assistance ("TAA") programs, which the White House had made a condition of its support for the FTAs. The following is a brief overview of the key legislation enacted:
 Free Trade Agreements
 
-[P6] (from S. Korea, U.S. free trade deal to take effect March 15)
-Meanwhile, Representative Dave Camp, Republican chairman of the House of Representatives Ways and Means Committee, urged President Barack Obama's administration to also bring two other long-delayed trade pacts with Colombia and Panama into force "as quickly as possible."
-Congress passed all three agreements in October.
-The Obama administration has said it is working to implement the two Latin American deals as soon as possible, but has not given a precise timetable for that.
-The U.S.-South Korea deal will eliminate Seoul's duties on almost 80 percent of U.S. industrial products and almost 67 percent of U.S. farm goods on its first day of entry into force.
-Commitments opening up South Korea's $580 billion services market also take effect beginning March 15.
+[P7] (from US Congress votes through South Korea trade deal)
+Lucy Williamson, in Seoul, on the US-South Korea free trade agreement.
+US lawmakers have approved a long-delayed free trade agreement with South Korea, calling it the most significant in 16 years.
+Both houses of Congress voted in quick succession on Wednesday to approve the agreement, as well as pacts with Panama and Colombia.
+It will now go to President Barack Obama to be signed into law.
+The agreement is expected to increase US exports to the Asian economy by as much as $10bn (£6.5bn).
+The free-trade deal with South Korea is the largest US trade pact since it signed the North American Free Trade Agreement in 1994.
+However, it still needs to be passed by the South Korean parliament.
+'Made in America'
+President Obama said the pacts with South Korea, Panama and Colombia were "a major win for American workers and businesses".
+"Tonight's vote, with bipartisan support, will significantly boost exports that bear the proud label 'Made in America', support tens of thousands of good-paying American jobs and protect labour rights, the environment and intellectual property," he said in a statement.
 
-[P7] (from Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force)
-In December 2010, President Obama announced the successful resolution of outstanding issues with the U.S.-Korea trade agreement, setting the stage for Congressional approval of an agreement estimated to support 70,000 American jobs from increased goods exports alone, with additional jobs potential from the further opening of Korea’s large services market to American firms and the elimination of non-tariff measures. Congress approved the pact in October 2011, with the largest-ever recorded vote of support in the U.S. Senate for a pending trade agreement.
-The U.S.-Korea trade agreement is an integral part of the President’s efforts to increase opportunities for U.S. businesses, farmers and workers through improved access for their products and services in foreign markets, and supports the President’s National Export Initiative goal of doubling of U.S. exports in 5 years. For more on this agreement and its benefits for U.S. businesses and workers, visit http://www.ustr.gov/uskoreaFTA
+The passing of the free trade deal comes as South Korean President Lee Myung-bak visits the US
+The Obama administration says that pact alone will support 70,000 American jobs.
+There was nearly $80bn in trade between the US and South Korea last year. The Asian country is the seventh largest trade partner for the US.
+The vote coincided with South Korean President Lee Myung-bak's arrival in Washington for an official visit.
+In a speech on Wednesday he said the agreement would "send a powerful message to the world that the US and South Korea stand together in rejecting protectionism and that we are open to free and fair trade".
+The pact was first agreed in 2007, but concerns in the US over tariffs imposed by South Korea on US carmakers delayed the proceedings.
+  - Published12 October 2011
+  - Published5 May 2011
+  - Published5 December 2010
 
-[P8] (from Jobs On The Way: U.S.-Korea Trade Agreement Enters Into Force)
-Washington, D.C. – United States Trade Representative Ron Kirk today applauded the entry into force on March 15, 2012, of the U.S.-Korea trade agreement. At President Obama’s direction, the Office of the U.S. Trade Representative worked with Congress, stakeholders, and the Korean government to address outstanding issues with the agreement and win its overwhelming bipartisan approval in Congress last fall. Today, thousands of tariffs on U.S. exports to Korea will be eliminated, non-tariff barriers to U.S. goods and services will come down, and new protections will come into place for U.S. exporters, investors, and intellectual property rights holders.
+[P8] (from U.S. - Korea Free Trade Agreement)
+Opportunities for U.S. Exporters Under the U.S.-Korea Trade Agreement
+The U.S.-Korea Free Trade Agreement entered into force on March 15, 2012. If you’re an American exporter, here are resources to answer your questions about the U.S.-Korea trade agreement:
+- Check out the FTA Tariff Tool to find out the tariff levels for your products, and other information about market access under the agreement.
+The United States and the Republic of Korea signed the United States-Korea Free Trade Agreement (KORUS FTA) on June 30, 2007.
+U.S.-Korea Trade Facts
+U.S. goods and services trade with Korea, South totaled an estimated $168.6 billion in 2019. Exports were $80.5 billion; imports were $88.1 billion. The U.S. goods and services trade deficit with Korea, South was $7.6 billion in 2019.
 
 ````
 

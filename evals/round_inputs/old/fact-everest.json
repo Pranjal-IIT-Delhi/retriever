@@ -14,38 +14,14 @@
  "search_calls": [
   {
    "provider": "wikipedia",
-   "query": "border two countries Mount Everest",
+   "query": "On the border of which two countries is Mount Everest?",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.859,
+   "seconds": 0.938,
    "error": ""
   },
   {
    "provider": "exa",
-   "query": "On the border of which two countries is Mount Everest?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.922,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "border two countries Mount Everest",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.047,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "On the border of which two countries is Mount Everest?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.078,
-   "error": ""
-  },
-  {
-   "provider": "wikipedia",
    "query": "On the border of which two countries is Mount Everest?",
    "outcome": "results",
    "results": 6,
@@ -57,7 +33,23 @@
    "query": "border two countries Mount Everest",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.891,
+   "seconds": 1.328,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "border two countries Mount Everest",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.422,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "border two countries Mount Everest",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.625,
    "error": ""
   },
   {
@@ -65,7 +57,15 @@
    "query": "On the border of which two countries is Mount Everest?",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.219,
+   "seconds": 1.641,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On the border of which two countries is Mount Everest?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.969,
    "error": ""
   },
   {
@@ -73,7 +73,7 @@
    "query": "border two countries Mount Everest",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.391,
+   "seconds": 2.235,
    "error": ""
   }
  ],
@@ -96,21 +96,21 @@
    },
    {
     "rank": 2,
-    "url": "https://testbook.com/question-answer/mount-everest-lies-on-the-border-between-which-two--6882cc38b6c570f3ab89506c",
-    "title": "[Solved] Mount Everest lies on the border between which two countries",
-    "provider": "jina"
+    "url": "https://www.britannica.com/place/Mount-Everest",
+    "title": "Mount Everest | Height, Map, Deaths, Facts, & Climbers | Britannica",
+    "provider": "tavily"
    },
    {
     "rank": 3,
-    "url": "https://kids.britannica.com/scholars/article/Mount-Everest/33358",
-    "title": "Mount Everest\n                    \n                \n                - Scholars | Britannica Kids | Encyclopedia",
-    "provider": "exa"
+    "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
+    "title": "Where is Mt Everest located? Location, Map, Country & Height",
+    "provider": "tavily"
    },
    {
     "rank": 4,
-    "url": "https://www.trexmount.com/blog/which-country-is-mount-everest-in",
-    "title": "Which Country is Mount Everest in 2026? Nepal, China, or Both?",
-    "provider": "tavily"
+    "url": "https://education.nationalgeographic.org/resource/mount-everest/",
+    "title": "Mount Everest",
+    "provider": "exa"
    },
    {
     "rank": 5,
@@ -120,8 +120,8 @@
    },
    {
     "rank": 6,
-    "url": "https://education.nationalgeographic.org/resource/mount-everest/",
-    "title": "Mount Everest",
+    "url": "https://kids.britannica.com/scholars/article/Mount-Everest/33358",
+    "title": "Mount Everest\n                    \n                \n                - Scholars | Britannica Kids | Encyclopedia",
     "provider": "exa"
    }
   ],
@@ -134,32 +134,32 @@
    },
    {
     "rank": 2,
-    "url": "https://testbook.com/question-answer/mount-everest-lies-on-the-border-between-which-two--6882cc38b6c570f3ab89506c",
-    "title": "[Solved] Mount Everest lies on the border between which two countries",
-    "provider": "exa"
-   },
-   {
-    "rank": 3,
-    "url": "https://www.majestictrailsnepal.com/blogs/does-mount-everest-belong-to-nepal-or-china",
-    "title": "What Country Is Mount Everest In? Nepal, China & the Truth",
-    "provider": "tavily"
-   },
-   {
-    "rank": 4,
-    "url": "https://en.wikipedia.org/wiki/Everest%3A_The_Other_Side",
-    "title": "Everest: The Other Side",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 5,
     "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
     "title": "Where is Mt Everest located? Location, Map, Country & Height",
     "provider": "tavily"
    },
    {
+    "rank": 3,
+    "url": "https://indexadventure.com/blog/where-is-mount-everest-located",
+    "title": "Where is Mount Everest Located? Muntele Everest",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.majestictrailsnepal.com/blogs/does-mount-everest-belong-to-nepal-or-china",
+    "title": "What Country Is Mount Everest In? Nepal, China & the Truth",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Everest%3A_The_Other_Side",
+    "title": "Everest: The Other Side",
+    "provider": "wikipedia"
+   },
+   {
     "rank": 6,
-    "url": "https://www.burningcompass.com/on-world-map/where-is-mount-everest.html",
-    "title": "Where is Mount Everest Located ? - Mount Everest on World Map",
+    "url": "https://www.inalto.org/en/points-of-interest/Everest",
+    "title": "Everest - inalto.org",
     "provider": "exa"
    }
   ]
@@ -167,26 +167,6 @@
  "pages": [
   {
    "rank": 1,
-   "url": "https://www.trexmount.com/blog/which-country-is-mount-everest-in",
-   "site": "trexmount.com",
-   "title": "Which Country is Mount Everest in 2026? Nepal, China, or Both?",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 13255
-  },
-  {
-   "rank": 2,
-   "url": "https://testbook.com/question-answer/mount-everest-lies-on-the-border-between-which-two--6882cc38b6c570f3ab89506c",
-   "site": "testbook.com",
-   "title": "[Solved] Mount Everest lies on the border between which two countries",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 2842
-  },
-  {
-   "rank": 3,
    "url": "https://www.majestictrailsnepal.com/blogs/does-mount-everest-belong-to-nepal-or-china",
    "site": "majestictrailsnepal.com",
    "title": "What Country Is Mount Everest In? Nepal, China & the Truth",
@@ -196,54 +176,74 @@
    "chars": 28612
   },
   {
-   "rank": 4,
+   "rank": 2,
    "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
    "site": "nepalhikingteam.com",
    "title": "Where is Mt Everest located? Location, Map, Country & Height",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 35357
+   "chars": 35393
   },
   {
-   "rank": 5,
-   "url": "https://en.wikipedia.org/wiki/Mount_Everest",
-   "site": "en.wikipedia.org",
-   "title": "Mount Everest",
+   "rank": 3,
+   "url": "https://indexadventure.com/blog/where-is-mount-everest-located",
+   "site": "indexadventure.com",
+   "title": "Where is Mount Everest Located? Muntele Everest",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 153619
+   "chars": 23999
   },
   {
-   "rank": 6,
-   "url": "https://www.burningcompass.com/on-world-map/where-is-mount-everest.html",
-   "site": "burningcompass.com",
-   "title": "Where is Mount Everest Located ? - Mount Everest on World Map",
-   "verdict": "blocked",
-   "note": "HTTP 403",
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+   "site": "en.wikipedia.org",
+   "title": "Mount Everest",
+   "verdict": "not needed",
+   "note": "",
    "via": "",
    "chars": 0
   },
   {
-   "rank": 7,
+   "rank": 5,
+   "url": "https://www.britannica.com/place/Mount-Everest",
+   "site": "britannica.com",
+   "title": "Mount Everest | Height, Map, Deaths, Facts, & Climbers | Britannica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7082
+  },
+  {
+   "rank": 6,
    "url": "https://en.wikipedia.org/wiki/Everest%3A_The_Other_Side",
    "site": "en.wikipedia.org",
    "title": "Everest: The Other Side",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 9889
+   "chars": 9925
   },
   {
-   "rank": 8,
+   "rank": 7,
    "url": "https://education.nationalgeographic.org/resource/mount-everest/",
    "site": "education.nationalgeographic.org",
    "title": "Mount Everest",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 4781
+   "chars": 4782
+  },
+  {
+   "rank": 8,
+   "url": "https://www.inalto.org/en/points-of-interest/Everest",
+   "site": "inalto.org",
+   "title": "Everest - inalto.org",
+   "verdict": "failed",
+   "note": "HTTP 404",
+   "via": "",
+   "chars": 0
   },
   {
    "rank": 9,
@@ -269,12 +269,12 @@
   },
   {
    "id": "P2",
-   "url": "https://www.trexmount.com/blog/which-country-is-mount-everest-in",
-   "title": "Which Country is Mount Everest in 2026? Nepal, China, or Both?",
-   "start": 0,
+   "url": "https://indexadventure.com/blog/where-is-mount-everest-located",
+   "title": "Where is Mount Everest Located? Muntele Everest",
+   "start": 2435,
    "context": "",
-   "words": 134,
-   "text": "Popular Searches\nSo, which country is Mount Everest in? Mount Everest sits on the border of two countries: Nepal and Tibet (administered by China). The southern face belongs to Nepal, while the northern face falls under Tibetan territory, which is governed by China. So, the straightforward answer is that Everest belongs to both, but Nepal is where most climbers begin their journey, and where the mountain holds its deepest cultural and commercial roots.\nMount Everest lies between Nepal and Tibet, China is a straightforward answer to the question “Which country is Mount Everest in?” The border runs directly across the summit, meaning the peak is shared. However, the Government of Nepal officially recognizes Everest as part of its territory on the southern side, and China administers the northern side through the Tibet Autonomous Region."
+   "words": 121,
+   "text": "Which Two Countries Share the Border of Mount Everest?\nNepal and China share the border of Mount Everest. The frontier runs straight across the summit, so the top of the mountain is the exact meeting point of the two nations. If you are asking which country shares mount everest border or which two countries share the border of mount everest, the pair is Nepal to the south and China (Tibet) to the north. No third country touches the peak.\nMount Everest is located on the international border between Nepal (in the south) and China (specifically the Tibet Autonomous Region in the north). The exact peak and the international boundary line run directly across the summit, meaning both countries share the mountain."
   },
   {
    "id": "P3",
@@ -296,6 +296,24 @@
   },
   {
    "id": "P5",
+   "url": "https://indexadventure.com/blog/where-is-mount-everest-located",
+   "title": "Where is Mount Everest Located? Muntele Everest",
+   "start": 0,
+   "context": "",
+   "words": 130,
+   "text": "Where is Mount Everest located? This is one of the most popular queries among trekkers and climbers around the world. Mount Everest, the highest peak on Earth, lies on the border between two Asian countries: Nepal and Tibet (China). It sits in the Mahalangur Himal sub-range of the Himalayas, above the Qing Zang Gaoyuan, the Tibetan Plateau. If you are looking for the exact location of Mount Everest, the summit rises directly on the Nepal-China border.\nOn the Nepali side, Mount Everest lies in the Solukhumbu district inside a protected area called Sagarmatha National Park. On the Tibetan side, Mount Everest lies in Tingri County in the Xigaze area. Because the international boundary runs across the summit, the southern slope belongs to Nepal and the northern slope belongs to China."
+  },
+  {
+   "id": "P6",
+   "url": "https://indexadventure.com/blog/where-is-mount-everest-located",
+   "title": "Where is Mount Everest Located? Muntele Everest",
+   "start": 3829,
+   "context": "",
+   "words": 174,
+   "text": "Mount Everest does not belong to a single country. It sits on the border between Nepal and the Tibet Autonomous Region of China. The international boundary crosses the summit, which means the southern side belongs to Nepal and the northern side belongs to China. So when people ask mount everest in which country, what country is mount everest in, or mount everest located in which country, the correct answer names both Nepal and China.\nMount Everest is located directly on the border between Nepal (in the Solukhumbu District) and Tibet (the Tibet Autonomous Region of China). Because the international boundary line runs straight across the summit, the world's highest peak is shared by both countries.\nNepal is home to Mount Everest along with seven other peaks among the ten highest on the planet, which is why it is often called the country of the Himalayas. For anyone searching mount everest which country, mount everest country, or mt everest country, the peak remains the crown of the Nepali Himalaya and the shared boundary with Tibet."
+  },
+  {
+   "id": "P7",
    "url": "https://www.majestictrailsnepal.com/blogs/does-mount-everest-belong-to-nepal-or-china",
    "title": "What Country Is Mount Everest In? Nepal, China & the Truth",
    "start": 14491,
@@ -304,31 +322,13 @@
    "text": "Important context for the Mount Everest border question:\nDespite the technical border position, Mount Everest is overwhelmingly associated with Nepal because the 1953 first ascent by Hillary and Tenzing Norgay was from the Nepal side, the Sherpa community that supports all climbing expeditions is Nepali, the iconic Everest Base Camp Trek goes entirely through Nepal, all major trekking infrastructure (Lukla, Namche Bazaar, Tengboche) is in Nepal, and Mount Everest's Nepali name \"Sagarmatha\" is more widely known than the Tibetan name \"Chomolungma.\"\nShort answer: Mount Everest sits on the border between Nepal and China (Tibet). The summit itself is exactly on this international border — making both countries the official border-sharing nations of the world's highest mountain.\nNo, Mount Everest is not located in the Alps. Mount Everest is located in the Himalayas, a completely different mountain range on a different continent. The Alps are in Europe, while the Himalayas are in Asia. These are two separate mountain systems with no geographic connection."
   },
   {
-   "id": "P6",
+   "id": "P8",
    "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
    "title": "Where is Mt Everest located? Location, Map, Country & Height",
    "start": 2681,
    "context": "",
    "words": 168,
    "text": "Wondering where Mount Everest is or which country it belongs to? You’re not alone thousands and millions of searches like \"Where is Mount Everest located?\", \"Mount Everest in which country?\", and \"Mount Everest height\" are among the most frequently asked questions online.\nTo clarify: Mount Everest is located on the border of Nepal and the Tibet Autonomous Region of China, with its most popular access route and southern face lying entirely within Nepal.\nSo if you're asking \"What country is Mount Everest in?\", the answer is Nepal and China.\nKnown locally as Sagarmatha and standing at a breathtaking height of 8,848.86 meters and in kilometres is 8.84886 km (29,031.7 feet), Everest is more than just the world’s tallest mountain it’s a cultural icon, a natural wonder, and a dream for adventurers. In this blog about Mount Everest, we’ll take you beyond just facts like \"Everest height\" or \"Mt Everest country\". We’ll explore its location, meaning, significance, and how you can experience it up close right here in Nepal."
-  },
-  {
-   "id": "P7",
-   "url": "https://www.trexmount.com/blog/which-country-is-mount-everest-in",
-   "title": "Which Country is Mount Everest in 2026? Nepal, China, or Both?",
-   "start": 11798,
-   "context": "",
-   "words": 164,
-   "text": "Under clear conditions, Mount Everest is visible from certain high vantage points in and around Kathmandu, such as Nagarkot and Chandragiri Hill. However, it is not easily visible from the city center because of the low hills in the foreground. The clearest views are typically available in the early morning during autumn and winter when the air is dry, and visibility is high.\nMount Everest is located in both Nepal and China (Tibet). The question of which country is Mount Everest in does not have a single answer, because the summit sits directly on the border between the two nations. The southern face and the most popular climbing route fall within Nepal, while the northern face lies in the Tibet Autonomous Region, governed by China. Most climbers, trekkers, and tourism operators associate Everest with Nepal due to its well-developed infrastructure, accessible trekking routes, and the cultural legacy of the Sherpa community. That said, both countries hold legal and geographical claims to this iconic peak."
-  },
-  {
-   "id": "P8",
-   "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
-   "title": "Where is Mt Everest located? Location, Map, Country & Height",
-   "start": 1433,
-   "context": "",
-   "words": 219,
-   "text": "| Everest Where is Mount Everest Located in the world? Find out in Detail |  | \n|---|---|\n| Mountain Name | Mount Everest is in which country | \n| Local Name of Mount Everest | Sagarmatha, which means \"Forehead of the Sky Chomolungma (or Qomolangma), meaning \"Goddess Mother of the World. | \n| Continent | Asia | \n| Mountain Range of Mt Everest | Himalayas | \n| Significance | Highest mountain in the world | \n| Specific Range | Mahalangur Himal (or Mahalangur Range, sub-range of the larger Himalayas) | \n| Coordinates of Highest peak | The summit is approximately 27°59′N latitude and 86°9250′E longitude | \n| Country Location of Mount Everest | Border between Nepal and the Tibet Autonomous Region of China | \n| On the Border | The peak of Mount Everest sits directly on the international border between the two countries | \n| Nepal Side (South) | In Nepal, the mountain is in the Sagarmatha National Park, within the Solukhumbu District. The park is a UNESCO World Heritage site known for its rich biodiversity. | \n| China side (North) | The northern face of Everest is in Tingri County, part of the Xigazê Prefecture in Tibet. This side is protected by the Qomolangma National Nature Preserve. | \n| Park | Sagarmatha National Park of Nepal |"
   }
  ],
  "finding": {
@@ -337,7 +337,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nOn the border of which two countries is Mount Everest?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from What Country Is Mount Everest In? Nepal, China & the Truth)\nMount Everest's border is shared between Nepal and China (Tibet). The summit of Mount Everest sits exactly on the international border between these two countries, with the southern face in Nepal and the northern face in the Tibet Autonomous Region of China.\n\n[P2] (from Which Country is Mount Everest in 2026? Nepal, China, or Both?)\nPopular Searches\nSo, which country is Mount Everest in? Mount Everest sits on the border of two countries: Nepal and Tibet (administered by China). The southern face belongs to Nepal, while the northern face falls under Tibetan territory, which is governed by China. So, the straightforward answer is that Everest belongs to both, but Nepal is where most climbers begin their journey, and where the mountain holds its deepest cultural and commercial roots.\nMount Everest lies between Nepal and Tibet, China is a straightforward answer to the question “Which country is Mount Everest in?” The border runs directly across the summit, meaning the peak is shared. However, the Government of Nepal officially recognizes Everest as part of its territory on the southern side, and China administers the northern side through the Tibet Autonomous Region.\n\n[P3] (from What Country Is Mount Everest In? Nepal, China & the Truth)\nWhy people might think Mount Everest borders Japan:\nMount Everest has only two border-sharing countries — Nepal on the southern face (which includes the standard climbing route and the Everest Base Camp Trek) and China (Tibet Autonomous Region) on the northern face (which includes the alternate climbing route via the North Col). No other country touches the Mount Everest border. Japan is in East Asia; Mount Everest is in South Asia.\nShort answer: No, Mount Everest does not border Japan. Mount Everest is on the border between Nepal and China (Tibet). Japan is approximately 4,500 km east of Mount Everest, separated by China, the East China Sea, and the Pacific Ocean.\n\n[P4] (from Where is Mt Everest located? Location, Map, Country & Height)\nMount Everest is located on the border between Nepal and Tibet (China), within the Mahalangur sub-range of the Himalayas. Mount everest is not in India & Pakistan and it is true. It stands on the Tibetan Plateau and is a shared natural wonder between these two regions, with the summit sitting precisely on the international border. On the Nepalese side, Mt Everest is located in the Solukhumbu District and Sagarmatha National Park, while on the Chinese side, it is in the Tingri County of the Tibetan Plateau.\n\n[P5] (from What Country Is Mount Everest In? Nepal, China & the Truth)\nImportant context for the Mount Everest border question:\nDespite the technical border position, Mount Everest is overwhelmingly associated with Nepal because the 1953 first ascent by Hillary and Tenzing Norgay was from the Nepal side, the Sherpa community that supports all climbing expeditions is Nepali, the iconic Everest Base Camp Trek goes entirely through Nepal, all major trekking infrastructure (Lukla, Namche Bazaar, Tengboche) is in Nepal, and Mount Everest's Nepali name \"Sagarmatha\" is more widely known than the Tibetan name \"Chomolungma.\"\nShort answer: Mount Everest sits on the border between Nepal and China (Tibet). The summit itself is exactly on this international border — making both countries the official border-sharing nations of the world's highest mountain.\nNo, Mount Everest is not located in the Alps. Mount Everest is located in the Himalayas, a completely different mountain range on a different continent. The Alps are in Europe, while the Himalayas are in Asia. These are two separate mountain systems with no geographic connection.\n\n[P6] (from Where is Mt Everest located? Location, Map, Country & Height)\nWondering where Mount Everest is or which country it belongs to? You’re not alone thousands and millions of searches like \"Where is Mount Everest located?\", \"Mount Everest in which country?\", and \"Mount Everest height\" are among the most frequently asked questions online.\nTo clarify: Mount Everest is located on the border of Nepal and the Tibet Autonomous Region of China, with its most popular access route and southern face lying entirely within Nepal.\nSo if you're asking \"What country is Mount Everest in?\", the answer is Nepal and China.\nKnown locally as Sagarmatha and standing at a breathtaking height of 8,848.86 meters and in kilometres is 8.84886 km (29,031.7 feet), Everest is more than just the world’s tallest mountain it’s a cultural icon, a natural wonder, and a dream for adventurers. In this blog about Mount Everest, we’ll take you beyond just facts like \"Everest height\" or \"Mt Everest country\". We’ll explore its location, meaning, significance, and how you can experience it up close right here in Nepal.\n\n[P7] (from Which Country is Mount Everest in 2026? Nepal, China, or Both?)\nUnder clear conditions, Mount Everest is visible from certain high vantage points in and around Kathmandu, such as Nagarkot and Chandragiri Hill. However, it is not easily visible from the city center because of the low hills in the foreground. The clearest views are typically available in the early morning during autumn and winter when the air is dry, and visibility is high.\nMount Everest is located in both Nepal and China (Tibet). The question of which country is Mount Everest in does not have a single answer, because the summit sits directly on the border between the two nations. The southern face and the most popular climbing route fall within Nepal, while the northern face lies in the Tibet Autonomous Region, governed by China. Most climbers, trekkers, and tourism operators associate Everest with Nepal due to its well-developed infrastructure, accessible trekking routes, and the cultural legacy of the Sherpa community. That said, both countries hold legal and geographical claims to this iconic peak.\n\n[P8] (from Where is Mt Everest located? Location, Map, Country & Height)\n| Everest Where is Mount Everest Located in the world? Find out in Detail |  | \n|---|---|\n| Mountain Name | Mount Everest is in which country | \n| Local Name of Mount Everest | Sagarmatha, which means \"Forehead of the Sky Chomolungma (or Qomolangma), meaning \"Goddess Mother of the World. | \n| Continent | Asia | \n| Mountain Range of Mt Everest | Himalayas | \n| Significance | Highest mountain in the world | \n| Specific Range | Mahalangur Himal (or Mahalangur Range, sub-range of the larger Himalayas) | \n| Coordinates of Highest peak | The summit is approximately 27°59′N latitude and 86°9250′E longitude | \n| Country Location of Mount Everest | Border between Nepal and the Tibet Autonomous Region of China | \n| On the Border | The peak of Mount Everest sits directly on the international border between the two countries | \n| Nepal Side (South) | In Nepal, the mountain is in the Sagarmatha National Park, within the Solukhumbu District. The park is a UNESCO World Heritage site known for its rich biodiversity. | \n| China side (North) | The northern face of Everest is in Tingri County, part of the Xigazê Prefecture in Tibet. This side is protected by the Qomolangma National Nature Preserve. | \n| Park | Sagarmatha National Park of Nepal |\n"
+  "user": "QUESTION:\nOn the border of which two countries is Mount Everest?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from What Country Is Mount Everest In? Nepal, China & the Truth)\nMount Everest's border is shared between Nepal and China (Tibet). The summit of Mount Everest sits exactly on the international border between these two countries, with the southern face in Nepal and the northern face in the Tibet Autonomous Region of China.\n\n[P2] (from Where is Mount Everest Located? Muntele Everest)\nWhich Two Countries Share the Border of Mount Everest?\nNepal and China share the border of Mount Everest. The frontier runs straight across the summit, so the top of the mountain is the exact meeting point of the two nations. If you are asking which country shares mount everest border or which two countries share the border of mount everest, the pair is Nepal to the south and China (Tibet) to the north. No third country touches the peak.\nMount Everest is located on the international border between Nepal (in the south) and China (specifically the Tibet Autonomous Region in the north). The exact peak and the international boundary line run directly across the summit, meaning both countries share the mountain.\n\n[P3] (from What Country Is Mount Everest In? Nepal, China & the Truth)\nWhy people might think Mount Everest borders Japan:\nMount Everest has only two border-sharing countries — Nepal on the southern face (which includes the standard climbing route and the Everest Base Camp Trek) and China (Tibet Autonomous Region) on the northern face (which includes the alternate climbing route via the North Col). No other country touches the Mount Everest border. Japan is in East Asia; Mount Everest is in South Asia.\nShort answer: No, Mount Everest does not border Japan. Mount Everest is on the border between Nepal and China (Tibet). Japan is approximately 4,500 km east of Mount Everest, separated by China, the East China Sea, and the Pacific Ocean.\n\n[P4] (from Where is Mt Everest located? Location, Map, Country & Height)\nMount Everest is located on the border between Nepal and Tibet (China), within the Mahalangur sub-range of the Himalayas. Mount everest is not in India & Pakistan and it is true. It stands on the Tibetan Plateau and is a shared natural wonder between these two regions, with the summit sitting precisely on the international border. On the Nepalese side, Mt Everest is located in the Solukhumbu District and Sagarmatha National Park, while on the Chinese side, it is in the Tingri County of the Tibetan Plateau.\n\n[P5] (from Where is Mount Everest Located? Muntele Everest)\nWhere is Mount Everest located? This is one of the most popular queries among trekkers and climbers around the world. Mount Everest, the highest peak on Earth, lies on the border between two Asian countries: Nepal and Tibet (China). It sits in the Mahalangur Himal sub-range of the Himalayas, above the Qing Zang Gaoyuan, the Tibetan Plateau. If you are looking for the exact location of Mount Everest, the summit rises directly on the Nepal-China border.\nOn the Nepali side, Mount Everest lies in the Solukhumbu district inside a protected area called Sagarmatha National Park. On the Tibetan side, Mount Everest lies in Tingri County in the Xigaze area. Because the international boundary runs across the summit, the southern slope belongs to Nepal and the northern slope belongs to China.\n\n[P6] (from Where is Mount Everest Located? Muntele Everest)\nMount Everest does not belong to a single country. It sits on the border between Nepal and the Tibet Autonomous Region of China. The international boundary crosses the summit, which means the southern side belongs to Nepal and the northern side belongs to China. So when people ask mount everest in which country, what country is mount everest in, or mount everest located in which country, the correct answer names both Nepal and China.\nMount Everest is located directly on the border between Nepal (in the Solukhumbu District) and Tibet (the Tibet Autonomous Region of China). Because the international boundary line runs straight across the summit, the world's highest peak is shared by both countries.\nNepal is home to Mount Everest along with seven other peaks among the ten highest on the planet, which is why it is often called the country of the Himalayas. For anyone searching mount everest which country, mount everest country, or mt everest country, the peak remains the crown of the Nepali Himalaya and the shared boundary with Tibet.\n\n[P7] (from What Country Is Mount Everest In? Nepal, China & the Truth)\nImportant context for the Mount Everest border question:\nDespite the technical border position, Mount Everest is overwhelmingly associated with Nepal because the 1953 first ascent by Hillary and Tenzing Norgay was from the Nepal side, the Sherpa community that supports all climbing expeditions is Nepali, the iconic Everest Base Camp Trek goes entirely through Nepal, all major trekking infrastructure (Lukla, Namche Bazaar, Tengboche) is in Nepal, and Mount Everest's Nepali name \"Sagarmatha\" is more widely known than the Tibetan name \"Chomolungma.\"\nShort answer: Mount Everest sits on the border between Nepal and China (Tibet). The summit itself is exactly on this international border — making both countries the official border-sharing nations of the world's highest mountain.\nNo, Mount Everest is not located in the Alps. Mount Everest is located in the Himalayas, a completely different mountain range on a different continent. The Alps are in Europe, while the Himalayas are in Asia. These are two separate mountain systems with no geographic connection.\n\n[P8] (from Where is Mt Everest located? Location, Map, Country & Height)\nWondering where Mount Everest is or which country it belongs to? You’re not alone thousands and millions of searches like \"Where is Mount Everest located?\", \"Mount Everest in which country?\", and \"Mount Everest height\" are among the most frequently asked questions online.\nTo clarify: Mount Everest is located on the border of Nepal and the Tibet Autonomous Region of China, with its most popular access route and southern face lying entirely within Nepal.\nSo if you're asking \"What country is Mount Everest in?\", the answer is Nepal and China.\nKnown locally as Sagarmatha and standing at a breathtaking height of 8,848.86 meters and in kilometres is 8.84886 km (29,031.7 feet), Everest is more than just the world’s tallest mountain it’s a cultural icon, a natural wonder, and a dream for adventurers. In this blog about Mount Everest, we’ll take you beyond just facts like \"Everest height\" or \"Mt Everest country\". We’ll explore its location, meaning, significance, and how you can experience it up close right here in Nepal.\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -727,11 +727,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2125,
+ "input_tokens": 1966,
  "input_tokens_system": 552,
- "input_tokens_user": 1573,
+ "input_tokens_user": 1414,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 7.1
+ "seconds": 17.0
 }

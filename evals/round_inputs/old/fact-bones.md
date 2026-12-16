@@ -3,8 +3,8 @@
 **Question:** How many bones are in the adult human body?
 
 Category: fact · as_of: - · mode rounds, budget standard
-Input tokens: 2188 (system 552, user 1636; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 8.3.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1615 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 9.6.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 8.3.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | many bones adult human body | results | 6 | 0.891 |  |
-| exa | many bones adult human body | results | 6 | 0.954 |  |
-| exa | How many bones are in the adult human body? | results | 6 | 1.157 |  |
-| wikipedia | How many bones are in the adult human body? | results | 6 | 1.407 |  |
-| jina | How many bones are in the adult human body? | results | 6 | 1.86 |  |
-| tavily | many bones adult human body | results | 6 | 2.141 |  |
-| tavily | How many bones are in the adult human body? | results | 6 | 2.391 |  |
-| jina | many bones adult human body | results | 6 | 3.25 |  |
+| wikipedia | How many bones are in the adult human body? | results | 6 | 0.906 |  |
+| tavily | many bones adult human body | results | 6 | 1.235 |  |
+| exa | many bones adult human body | results | 6 | 1.281 |  |
+| jina | How many bones are in the adult human body? | results | 6 | 1.375 |  |
+| wikipedia | many bones adult human body | results | 6 | 1.391 |  |
+| exa | How many bones are in the adult human body? | results | 6 | 1.828 |  |
+| tavily | How many bones are in the adult human body? | results | 6 | 1.937 |  |
+| jina | many bones adult human body | results | 6 | 2.969 |  |
 
 Retries after rate limits: 0.
 
@@ -34,8 +34,9 @@ Retries after rate limits: 0.
 | 2 | read | completeera.com | How Many Bones Are in the Entire Human Body? – CompleteEra |  (via search provider's copy) | https://completeera.com/how-many-bones-are-in-the-entire-human-body |
 | 3 | read | my.clevelandclinic.org | Bones: How Many Do Humans Have, Types, Anatomy & Function |  | https://my.clevelandclinic.org/health/body/25176-bones |
 | 4 | read | en.wikipedia.org | List of bones of the human skeleton |  | https://en.wikipedia.org/wiki/List_of_bones_of_the_human_skeleton |
-| 5 | read | training.seer.cancer.gov | Divisions of the Skeleton \| SEER Training |  | https://training.seer.cancer.gov/anatomy/skeletal/divisions/ |
-| 6 | not needed | hopkinsmedicine.org | Anatomy of the Bone \| Johns Hopkins Medicine |  | https://www.hopkinsmedicine.org/health/wellness-and-prevention/anatomy-of-the-bone |
+| 5 | read | skeletonconcept.com | How Many Bones Make Up the Adult Human Skeleton? \| Anatomy & Physiology Explained for Everyone |  | https://skeletonconcept.com/how-many-bones-make-up-the-adult-human-skeleton |
+| 6 | not needed | training.seer.cancer.gov | Divisions of the Skeleton \| SEER Training |  | https://training.seer.cancer.gov/anatomy/skeletal/divisions/ |
+| 7 | blocked | hopkinsmedicine.org | Anatomy of the Bone \| Johns Hopkins Medicine | HTTP 403 | https://www.hopkinsmedicine.org/health/wellness-and-prevention/anatomy-of-the-bone |
 
 ## Search results not picked
 
@@ -101,30 +102,15 @@ The 206 bones divide into two main groups.
 - **Appendicular skeleton (126 bones):** the bones of the arms, legs, hands, feet, and the girdles that attach them to the trunk. This group supports movement and limb function.
 ````
 
-### P5: How Many Bones Are in the Human Body? (149 words)
+### P5: How Many Bones Make Up the Adult Human Skeleton? \| Anatomy & Physiology Explained for Everyone (154 words)
 
-https://my.clevelandclinic.org/health/body/25176-bones  
-
-````text
-Adults have between 206 and 213 bones. You use all of them each day to sit, stand and move. Your bones protect your internal organs and give your body its shape. Bones can maintain themselves. But health conditions like osteoporosis can make you more likely to break bones or have other complications.
-Advertisement
-Cleveland Clinic is a non-profit academic medical center. Advertising on our site helps support our mission. We do not endorse non-Cleveland Clinic products or services. Policy
-Bones are your body’s main form of structural support. They’re made of hard, strong tissue that gives your body its shape and helps you move.
-Your bones are like the frame under the walls of your home. If you’ve ever watched a home improvement show and seen the internal structure of a house, that’s what your bones are. They’re the supports and beams that keep your body strong and stable.
-````
-
-### P6: Divisions of the Skeleton (127 words)
-
-https://training.seer.cancer.gov/anatomy/skeletal/divisions/  
+https://skeletonconcept.com/how-many-bones-make-up-the-adult-human-skeleton  
 
 ````text
-Divisions of the Skeleton
-The adult human skeleton usually consists of 206 named bones. These bones can be grouped in two divisions: axial skeleton and appendicular skeleton. The 80 bones of the axial skeleton form the vertical axis of the body. They include the bones of the head, vertebral column, ribs and breastbone or sternum. The appendicular skeleton consists of 126 bones and includes the free appendages and their attachments to the axial skeleton. The free appendages are the upper and lower extremities, or limbs, and their attachments which are called girdles. The named bones of the body are listed below by category.
-Suggested Citation
-SEER Training Modules: Divisions of the Skeleton. U.S. National Institutes of Health, National Cancer Institute. Cited 16 December 2026. Available from: https://training.seer.cancer.gov.
+When a baby is born, they possess approximately 270 bones. This higher number is largely due to the presence of soft, flexible cartilage that later ossifies, or fuses, into solid bone as the child grows. Many of these initial bones are distinct pieces in the skull and spine that merge over time. By the time a person reaches adulthood, typically around the age of 25, this number consolidates into a definitive total. The standard adult human skeleton is composed of **206 bones**. This total provides the rigid support system necessary for movement, protection, and mineral storage. It is this specific count that forms the basis of anatomical study and clinical diagnosis. However, reaching this number is not a simple subtraction; it is the result of a sophisticated biological process where separate elements unite to form larger, stronger structures. The journey from 270 to 206 is a testament to the dynamic nature of our physiology.
 ````
 
-### P7: How Many Bones Are in the Entire Human Body? – CompleteEra (122 words)
+### P6: How Many Bones Are in the Entire Human Body? – CompleteEra (122 words)
 
 https://completeera.com/how-many-bones-are-in-the-entire-human-body  
 
@@ -154,6 +140,15 @@ H
 * [Final Thoughts: Why Bone Count Matters](#conclusion)
 
 # How Many Bones Are in the Entire Human Body? 🦴💡
+````
+
+### P7: How Many Bones Make Up the Adult Human Skeleton? \| Anatomy & Physiology Explained for Everyone (105 words)
+
+https://skeletonconcept.com/how-many-bones-make-up-the-adult-human-skeleton  
+
+````text
+Yes, newborns have approximately 270 bones, and some individuals may have even more at birth. This higher number is due to the presence of small, separate bones, particularly in the skull and spine, that are connected by flexible cartilage. As a child grows, these bones undergo a process called ossification, where cartilage is gradually replaced by hard bone tissue. This process, guided by genetics and influenced by factors like nutrition, causes the separate pieces to fuse together, reducing the total count to the 206 bones characteristic of adulthood.
+FAQ 3: Which is the smallest bone in the adult human body, and what is its function?
 ````
 
 ### P8: How Many Bones Are in the Entire Human Body? – CompleteEra (35 words)
@@ -232,20 +227,10 @@ The 206 bones divide into two main groups.
 - **Axial skeleton (80 bones):** the skull, [vertebral column](https://www.zubairkhalid.com/blog/guides/vertebral-column-vertebra-anatomy-and-regions-explained), ribs, and sternum. This group forms the central axis of the body and protects the brain, spinal cord, heart, and lungs.
 - **Appendicular skeleton (126 bones):** the bones of the arms, legs, hands, feet, and the girdles that attach them to the trunk. This group supports movement and limb function.
 
-[P5] (from How Many Bones Are in the Human Body?)
-Adults have between 206 and 213 bones. You use all of them each day to sit, stand and move. Your bones protect your internal organs and give your body its shape. Bones can maintain themselves. But health conditions like osteoporosis can make you more likely to break bones or have other complications.
-Advertisement
-Cleveland Clinic is a non-profit academic medical center. Advertising on our site helps support our mission. We do not endorse non-Cleveland Clinic products or services. Policy
-Bones are your body’s main form of structural support. They’re made of hard, strong tissue that gives your body its shape and helps you move.
-Your bones are like the frame under the walls of your home. If you’ve ever watched a home improvement show and seen the internal structure of a house, that’s what your bones are. They’re the supports and beams that keep your body strong and stable.
+[P5] (from How Many Bones Make Up the Adult Human Skeleton? | Anatomy & Physiology Explained for Everyone)
+When a baby is born, they possess approximately 270 bones. This higher number is largely due to the presence of soft, flexible cartilage that later ossifies, or fuses, into solid bone as the child grows. Many of these initial bones are distinct pieces in the skull and spine that merge over time. By the time a person reaches adulthood, typically around the age of 25, this number consolidates into a definitive total. The standard adult human skeleton is composed of **206 bones**. This total provides the rigid support system necessary for movement, protection, and mineral storage. It is this specific count that forms the basis of anatomical study and clinical diagnosis. However, reaching this number is not a simple subtraction; it is the result of a sophisticated biological process where separate elements unite to form larger, stronger structures. The journey from 270 to 206 is a testament to the dynamic nature of our physiology.
 
-[P6] (from Divisions of the Skeleton)
-Divisions of the Skeleton
-The adult human skeleton usually consists of 206 named bones. These bones can be grouped in two divisions: axial skeleton and appendicular skeleton. The 80 bones of the axial skeleton form the vertical axis of the body. They include the bones of the head, vertebral column, ribs and breastbone or sternum. The appendicular skeleton consists of 126 bones and includes the free appendages and their attachments to the axial skeleton. The free appendages are the upper and lower extremities, or limbs, and their attachments which are called girdles. The named bones of the body are listed below by category.
-Suggested Citation
-SEER Training Modules: Divisions of the Skeleton. U.S. National Institutes of Health, National Cancer Institute. Cited 16 December 2026. Available from: https://training.seer.cancer.gov.
-
-[P7] (from How Many Bones Are in the Entire Human Body? – CompleteEra)
+[P6] (from How Many Bones Are in the Entire Human Body? – CompleteEra)
 #### Press ESC to close
 
 ##### Or check our Popular Categories...
@@ -271,6 +256,10 @@ H
 * [Final Thoughts: Why Bone Count Matters](#conclusion)
 
 # How Many Bones Are in the Entire Human Body? 🦴💡
+
+[P7] (from How Many Bones Make Up the Adult Human Skeleton? | Anatomy & Physiology Explained for Everyone)
+Yes, newborns have approximately 270 bones, and some individuals may have even more at birth. This higher number is due to the presence of small, separate bones, particularly in the skull and spine, that are connected by flexible cartilage. As a child grows, these bones undergo a process called ossification, where cartilage is gradually replaced by hard bone tissue. This process, guided by genetics and influenced by factors like nutrition, causes the separate pieces to fuse together, reducing the total count to the 206 bones characteristic of adulthood.
+FAQ 3: Which is the smallest bone in the adult human body, and what is its function?
 
 [P8] (from How Many Bones Are in the Entire Human Body? – CompleteEra)
 Next time you break a bone or see a skeleton, remember: those **206 bones** (or more!) are a testament to the incredible complexity of the human body. 🦴💪 Stay curious, and keep exploring!

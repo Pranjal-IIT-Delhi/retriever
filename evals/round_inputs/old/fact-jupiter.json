@@ -13,15 +13,15 @@
  ],
  "search_calls": [
   {
-   "provider": "wikipedia",
+   "provider": "exa",
    "query": "What is the largest planet in the Solar System?",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.937,
+   "seconds": 0.938,
    "error": ""
   },
   {
-   "provider": "exa",
+   "provider": "wikipedia",
    "query": "What is the largest planet in the Solar System?",
    "outcome": "results",
    "results": 6,
@@ -29,43 +29,35 @@
    "error": ""
   },
   {
-   "provider": "wikipedia",
-   "query": "largest planet Solar System",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.531,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "largest planet Solar System",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.75,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "What is the largest planet in the Solar System?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.859,
-   "error": ""
-  },
-  {
    "provider": "exa",
    "query": "largest planet Solar System",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.875,
+   "seconds": 1.094,
    "error": ""
   },
   {
-   "provider": "jina",
+   "provider": "tavily",
+   "query": "largest planet Solar System",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.156,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
    "query": "What is the largest planet in the Solar System?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.89,
+   "seconds": 1.219,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "largest planet Solar System",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.469,
    "error": ""
   },
   {
@@ -73,13 +65,21 @@
    "query": "largest planet Solar System",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.484,
+   "seconds": 2.656,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is the largest planet in the Solar System?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.156,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "wikipedia": 2,
   "exa": 2,
+  "wikipedia": 2,
   "tavily": 2,
   "jina": 2
  },
@@ -87,6 +87,44 @@
  "wikimedia_429": 0,
  "wikimedia_wait_seconds": 0.0,
  "search_results": {
+  "largest planet Solar System": [
+   {
+    "rank": 1,
+    "url": "https://science.nasa.gov/jupiter/",
+    "title": "Jupiter",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/",
+    "title": "Planet Sizes and Locations in Our Solar System",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.vhtc.org/2025/10/planet-sizes-and-locations-in-our-solar-system.html?m=1",
+    "title": "Planet Sizes and Locations in Our Solar System | Inner & Outer Planets",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System",
+    "title": "List of gravitationally rounded objects of the Solar System",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "title": "Jupiter Facts",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.worldatlas.com/articles/biggest-planets-in-our-solar-system.html",
+    "title": "What Is The Largest Planet In The Solar System?",
+    "provider": "tavily"
+   }
+  ],
   "What is the largest planet in the Solar System?": [
    {
     "rank": 1,
@@ -102,58 +140,20 @@
    },
    {
     "rank": 3,
-    "url": "https://en.wikipedia.org/wiki/Jupiter",
-    "title": "Jupiter",
+    "url": "https://vajiramandravi.com/current-affairs/solar-system",
+    "title": "Solar System, Planet, Satellite, Components, Characteristics",
     "provider": "tavily"
    },
    {
     "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System",
+    "title": "List of gravitationally rounded objects of the Solar System",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
     "url": "https://completeera.com/solar-system-objects-by-size-ranking-the-largest-celestial-bodies",
     "title": "Solar System Objects by Size: Ranking the Largest Celestial Bodies - CompleteEra",
-    "provider": "tavily"
-   },
-   {
-    "rank": 5,
-    "url": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System",
-    "title": "List of gravitationally rounded objects of the Solar System",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 6,
-    "url": "https://www.worldatlas.com/articles/biggest-planets-in-our-solar-system.html",
-    "title": "What Is The Largest Planet In The Solar System?",
-    "provider": "tavily"
-   }
-  ],
-  "largest planet Solar System": [
-   {
-    "rank": 1,
-    "url": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/",
-    "title": "Planet Sizes and Locations in Our Solar System",
-    "provider": "jina"
-   },
-   {
-    "rank": 2,
-    "url": "https://science.nasa.gov/jupiter/",
-    "title": "Jupiter",
-    "provider": "exa"
-   },
-   {
-    "rank": 3,
-    "url": "https://en.wikipedia.org/wiki/Jupiter",
-    "title": "Jupiter",
-    "provider": "tavily"
-   },
-   {
-    "rank": 4,
-    "url": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System",
-    "title": "List of gravitationally rounded objects of the Solar System",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 5,
-    "url": "https://www.worldatlas.com/articles/biggest-planets-in-our-solar-system.html",
-    "title": "What Is The Largest Planet In The Solar System?",
     "provider": "tavily"
    },
    {
@@ -173,7 +173,7 @@
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 9483
+   "chars": 9506
   },
   {
    "rank": 2,
@@ -193,40 +193,60 @@
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 3353
+   "chars": 3355
   },
   {
    "rank": 4,
-   "url": "https://completeera.com/solar-system-objects-by-size-ranking-the-largest-celestial-bodies",
-   "site": "completeera.com",
-   "title": "Solar System Objects by Size: Ranking the Largest Celestial Bodies - CompleteEra",
-   "verdict": "read",
-   "note": "",
-   "via": "search provider's copy",
-   "chars": 9922
-  },
-  {
-   "rank": 5,
-   "url": "https://en.wikipedia.org/wiki/Jupiter",
-   "site": "en.wikipedia.org",
-   "title": "Jupiter",
+   "url": "https://vajiramandravi.com/current-affairs/solar-system",
+   "site": "vajiramandravi.com",
+   "title": "Solar System, Planet, Satellite, Components, Characteristics",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 117644
+   "chars": 12414
+  },
+  {
+   "rank": 5,
+   "url": "https://www.vhtc.org/2025/10/planet-sizes-and-locations-in-our-solar-system.html?m=1",
+   "site": "vhtc.org",
+   "title": "Planet Sizes and Locations in Our Solar System | Inner & Outer Planets",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10489
   },
   {
    "rank": 6,
+   "url": "https://completeera.com/solar-system-objects-by-size-ranking-the-largest-celestial-bodies",
+   "site": "completeera.com",
+   "title": "Solar System Objects by Size: Ranking the Largest Celestial Bodies - CompleteEra",
+   "verdict": "failed",
+   "note": "HTTP 404",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+   "site": "science.nasa.gov",
+   "title": "Jupiter Facts",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11175
+  },
+  {
+   "rank": 8,
    "url": "https://science.nasa.gov/jupiter/",
    "site": "science.nasa.gov",
    "title": "Jupiter",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 1341
+   "chars": 1888
   },
   {
-   "rank": 7,
+   "rank": 9,
    "url": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System",
    "site": "en.wikipedia.org",
    "title": "List of gravitationally rounded objects of the Solar System",
@@ -249,42 +269,51 @@
   },
   {
    "id": "P2",
-   "url": "https://completeera.com/solar-system-objects-by-size-ranking-the-largest-celestial-bodies",
-   "title": "Solar System Objects by Size: Ranking the Largest Celestial Bodies - CompleteEra",
-   "start": 2830,
+   "url": "https://www.vhtc.org/2025/10/planet-sizes-and-locations-in-our-solar-system.html?m=1",
+   "title": "Planet Sizes and Locations in Our Solar System | Inner & Outer Planets",
+   "start": 2957,
    "context": "",
-   "words": 134,
-   "text": "### 🥇 The Gas Giants: Jupiter and Saturn\n\n**Jupiter** (🔵🟡) is the **largest planet** in the solar system, with a diameter **11 times wider than Earth**. It’s a **ball of hydrogen and helium**, with no solid surface—just layers of crushing gas that transition into a **metallic liquid core**. Jupiter’s **Great Red Spot**, a storm bigger than Earth, has raged for centuries, and its **magnetic field** is so powerful it could swallow Earth entirely.\n\nSaturn (🟤🔵), the **second-largest planet**, is best known for its **stunning rings**, which are made of **billions of ice and rock fragments**. Despite its iconic appearance, Saturn is **less dense than water**—if you could find a bathtub big enough, it would float! Like Jupiter, Saturn is a gas giant, but its **lower density** and **faster rotation** give it a flatter appearance."
+   "words": 174,
+   "text": "Detailed Overview of Each Planet\n1. Jupiter — The Largest Planet\nJupiter is the largest planet in our solar system, with an equatorial diameter of about 88,846 miles (142,984 kilometers). It is approximately 11 times wider than Earth and located 483.7 million miles (778 million kilometers) from the Sun. Jupiter is the fifth planet and has a powerful magnetic field, dozens of moons, and the famous Great Red Spot, a massive storm that has raged for centuries. It’s about five times farther from the Sun than Earth.\n2. Saturn — The Ringed Giant\nSaturn is the second-largest planet, recognized for its magnificent icy rings. With a diameter of 74,898 miles (120,536 kilometers), it is about nine times wider than Earth. Saturn orbits the Sun at a distance of 889.8 million miles (1.4 billion kilometers), making it the sixth planet from the Sun. Its ring system is made of ice particles and rocky debris, forming one of the most spectacular features in the solar system. Saturn lies 9.5 times farther from the Sun than Earth."
   },
   {
    "id": "P3",
-   "url": "https://www.worldatlas.com/articles/biggest-planets-in-our-solar-system.html",
-   "title": "What Is The Largest Planet In The Solar System?",
-   "start": 2922,
+   "url": "https://vajiramandravi.com/current-affairs/solar-system",
+   "title": "Solar System, Planet, Satellite, Components, Characteristics",
+   "start": 4439,
    "context": "",
-   "words": 52,
-   "text": "Uranus - Diameter Of 51,118 Km (4.0 times bigger than Earth)\nUranus is the third-largest planet in the solar system, with a diameter of 51,118 kilometers, or about four Earths across. Despite being only four times larger than Earth, Uranus is still a massive planet at 14.5 times the mass of Earth."
+   "words": 177,
+   "text": "Jupiter\nJupiter is the largest planet in the solar system, 1300 Earths could fit inside it. It rotates rapidly on its axis and is surrounded by faint rings. Jupiter takes 11.9 years to complete one revolution around the Sun and has 92 known satellites. Ganymede, the largest of them, is also the biggest satellite in the solar system. The planet’s atmospheric pressure is 10 million times higher than Earth’s. Jupiter’s Great Red Spot is a continuous high-pressure storm, creating asymmetric storms on the planet.\nSaturn\nSaturn is considered the most beautiful planet in the Solar System and is the second-largest after Jupiter. It takes 29.5 years to complete one revolution around the Sun and has a yellowish appearance. Saturn is famous for its four stunning rings, which are not visible to the naked eye. It has 147 natural satellites, with Titan being the largest, nearly the size of Mercury. Saturn is the least dense planet in the solar system, with a density lower than water, meaning it would float if placed in a large enough water body."
   },
   {
    "id": "P4",
-   "url": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/",
-   "title": "Planet Sizes and Locations in Our Solar System",
-   "start": 4029,
+   "url": "https://vajiramandravi.com/current-affairs/solar-system",
+   "title": "Solar System, Planet, Satellite, Components, Characteristics",
+   "start": 7911,
    "context": "",
-   "words": 120,
-   "text": "NASA/JPL-Caltech\n07\nMars\nMars, the red planet, is the seventh largest planet in our solar system. Mars is about half the width of Earth, and has an equatorial diameter of about 4,221 miles (6,792 kilometers). Mars is the fourth planet from the Sun, orbiting at an average distance of 141.6 million miles (227.9 million kilometers). Mars is about 49 million miles (79 million kilometers) farther from the Sun than Earth.\nThe global mosaic of Mars was created using Viking 1 Orbiter images taken in February 1980. The mosaic shows the entire Valles Marineris canyon system stretching across the center of Mars. It’s more than 2,000 miles (3,000 kilometers) long, 370 miles (600 kilometers) wide and 5 miles (8 kilometers) deep."
+   "words": 484,
+   "text": "| Facts related to Solar System |  |  | \n| Aspect | Name | Description | \n| Biggest Planet | Jupiter | Jupiter is the largest planet in the Solar System by size and mass. | \n| Biggest Satellite | Ganymede | Ganymede, a moon of Jupiter, is the largest natural satellite in the Solar System. | \n| Blue Planet | Earth | Earth is called the Blue Planet because about 71% of its surface is covered with water. | \n| Green Planet | Uranus | Uranus is popularly known as the Green Planet due to the presence of methane in its atmosphere, which gives it a greenish-blue appearance. | \n| Brightest Planet | Venus | Venus is the brightest planet visible from Earth because its thick clouds reflect most sunlight. | \n| Brightest Star Outside the Solar System | Sirius | Sirius is the brightest star in the night sky outside our Solar System. | \n| Closest Star to the Solar System | Proxima Centauri | Proxima Centauri is the nearest known star to the Solar System after the Sun. | \n| Coldest Planet | Neptune | Neptune has some of the lowest atmospheric temperatures among the planets. | \n| Evening Star | Venus | Venus is called the Evening Star when it appears in the western sky after sunset. | \n| Farthest Planet from the Sun | Neptune | Neptune is the eighth and most distant recognised planet from the Sun. | \n| Planet with Maximum Satellites | Saturn | Saturn currently has the highest number of confirmed natural satellites among all planets. | \n| Fastest Revolution in the Solar System | Mercury | Mercury completes one orbit around the Sun in about 88 Earth days. | \n| Hottest Planet | Venus | Venus is the hottest planet because its dense carbon dioxide atmosphere creates an extreme greenhouse effect. | \n| Densest Planet | Earth | Earth has the highest average density among all planets in the Solar System. | \n| Fastest Rotation in the Solar System | Jupiter | Jupiter rotates on its axis in about 10 hours, making it the fastest-spinning planet. | \n| Morning Star | Venus | Venus is known as the Morning Star when visible in the eastern sky before sunrise. | \n| Nearest Planet to Earth | Venus | Venus is generally regarded as Earth’s nearest neighbouring planet. | \n| Nearest Planet to the Sun | Mercury | Mercury is the closest planet to the Sun. | \n| Red Planet | Mars | Mars is called the Red Planet because of iron oxide (rust) on its surface. | \n| Slowest Revolution in the Solar System | Neptune | Neptune takes about 165 Earth years to complete one orbit around the Sun. | \n| Slowest Rotation in the Solar System | Venus | Venus rotates very slowly, taking about 243 Earth days to complete one rotation. |"
   },
   {
    "id": "P5",
-   "url": "https://www.worldatlas.com/articles/biggest-planets-in-our-solar-system.html",
-   "title": "What Is The Largest Planet In The Solar System?",
-   "start": 1667,
+   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+   "title": "Jupiter Facts",
+   "start": 0,
    "context": "",
-   "words": 50,
-   "text": "Saturn - Diameter Of 120,660 Km (9.5 times bigger than Earth)\nSaturn is the second-largest planet in our solar system, with a diameter of 120,660 kilometers, or about 9.5 Earths across. By volume, you could fit 764 Earths inside Saturn. By mass, Saturn is 95 times the mass of Earth."
+   "words": 138,
+   "text": "Our Solar System\nJupiter Facts\nJupiter is a world of extremes. It's the largest planet in our solar system – if it were a hollow shell, 1,000 Earths could fit inside. It's also the oldest planet, forming from the dust and gases left over from the Sun's formation 4.6 billion years ago. But it has the shortest day in the solar system, taking about 9.9 hours to spin around once on its axis.\nIntroduction\n\nJupiter's signature stripes and swirls are actually cold, windy clouds of ammonia and water, floating in an atmosphere of hydrogen and helium. The dark orange stripes are called belts, while the lighter bands are called zones, and they flow east and west in opposite directions. Jupiter’s iconic Great Red Spot is a giant storm bigger than Earth that has raged for hundreds of years."
   },
   {
    "id": "P6",
+   "url": "https://vajiramandravi.com/current-affairs/solar-system",
+   "title": "Solar System, Planet, Satellite, Components, Characteristics",
+   "start": 5487,
+   "context": "",
+   "words": 154,
+   "text": "Uranus\nUranus was discovered in 1791 by William Herschel. It is the third-largest planet in the solar system and is named after the Greek god of the sky.\nUranus takes 84 years to complete one revolution around the Sun and, like Venus, it rotates from East to West. Its bluish-green color is due to the presence of methane in its atmosphere. Through a telescope, it appears greenish. Uranus has five rings named Alpha, Beta, Gamma, Delta, and Epsilon and 27 known satellites.\nNeptune\nNeptune is named after the Roman God of the Sea and was discovered by German astronomer Johann Galle. It takes 165 years to complete one revolution around the Sun, making it the planet with the longest year in the solar system. Neptune is the 8th and farthest planet from the Sun and the 4th largest planet in the solar system. It has 14 known natural satellites, with Triton being the largest."
+  },
+  {
+   "id": "P7",
    "url": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/",
    "title": "Planet Sizes and Locations in Our Solar System",
    "start": 0,
@@ -293,22 +322,13 @@
    "text": "Our solar system has eight planets, and five officially recognized dwarf planets. Which planet is biggest? Which is smallest? What is the order of the planets as we move out from the Sun?\nThis is a simple guide to the sizes of planets based on the equatorial diameter – or width – at the equator of each planet. Each planet’s width is compared to Earth’s equatorial diameter, which is about 7,926 miles (12,756 kilometers).\nAt the bottom of the page, find a handy table that shows the order of the planets, from the Sun outward.\nSizes of Planets\n01\nJupiter\nJupiter is the largest planet in the solar system. It’s about 11 times wider than Earth with an equatorial diameter of 88,846 miles (about 142,984 kilometers). Jupiter is the fifth planet from the Sun, orbiting at an average distance of 483.7 million miles (778 million kilometers). It’s about five times farther from the Sun than Earth."
   },
   {
-   "id": "P7",
-   "url": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/",
-   "title": "Planet Sizes and Locations in Our Solar System",
-   "start": 5508,
-   "context": "",
-   "words": 171,
-   "text": "01\nPluto\nPluto is the largest dwarf planet in our solar system, just slightly larger than Eris, at number two. Pluto has an equatorial diameter of about 1,477 miles (2,377 kilometers). Pluto is about 1/5th the width of Earth. Pluto orbits the Sun at a distance of about 3.67 billion miles (5.9 billion kilometers), or about 39 times farther away than Earth from the Sun.\nPluto nearly fills the frame in this image from NASA’s New Horizons spacecraft taken on July 13, 2015, when the spacecraft was 476,000 miles (768,000 kilometers) from the surface. This is the last and most detailed image sent to Earth before the spacecraft's closest approach to Pluto on July 14, 2015.\nNASA/JHUAPL/SwRI\n02\nEris\nEris is the second largest dwarf planet with an equatorial diameter of about 1,445 miles (about 2,326 kilometers). Eris is about 1/5th the width of Earth. It orbits the Sun from an average distance of 6.3 billion miles (10 billion kilometers). Eris is about 68 times farther from the Sun than Earth."
-  },
-  {
    "id": "P8",
-   "url": "https://science.nasa.gov/jupiter/",
-   "title": "Jupiter",
-   "start": 0,
+   "url": "https://www.vhtc.org/2025/10/planet-sizes-and-locations-in-our-solar-system.html?m=1",
+   "title": "Planet Sizes and Locations in Our Solar System | Inner & Outer Planets",
+   "start": 9362,
    "context": "",
-   "words": 222,
-   "text": "Jupiter\nJupiter is the fifth planet from the Sun, and the largest in the solar system, by far — more than twice as massive as the other planets combined.\nFacts About Jupiter\nJupiter is the largest and oldest planet in our solar system.\nIf Jupiter was a hollow shell, 1,000 Earths could fit inside. But the \"King of Planets\" is no lumbering giant — Jupiter has the shortest day in the solar system, taking about 9.9 hours to spin around once on its axis.\nExploring Jupiter\nThe first detailed observations of Jupiter were made by Galileo Galilei in 1610 with a small, homemade telescope.\nMore recently, this planet has been studied by orbiters, probes, and spacecraft passing by on their way to other worlds. NASA’s Juno spacecraft currently is studying the giant planet from orbit. Europa Clipper launched on Oct. 14, 2024, to study Jupiter's icy moon, Europa.\nMoons of Jupiter\nJupiter has more than 100 moons that have been officially recognized by the International Astronomical Union.\nBut the number doesn't capture the complexity of the Jovian system of moons, rings and asteroids. The giant planet has thousands of small objects in its orbit.\nJupiter Resources\nExplore a curated collection of Jupiter resources.\nThese resources include activities that can be done at home, as well as videos, animations, posters, and online interactives."
+   "words": 124,
+   "text": "FAQ\nQ1. What are the two types of planets in our solar system?\nThe planets are divided into terrestrial (rocky) and Jovian (gas/ice giant) types based on size and composition.\nQ2. Which is the largest planet in the solar system?\nJupiter is the largest planet, about 11 times wider than Earth.\nQ3. Which planet is closest to the Sun?\nMercury is the closest planet to the Sun, orbiting at about 36 million miles.\nQ4. Why is Venus the hottest planet?\nVenus has a dense atmosphere full of carbon dioxide that traps heat through a greenhouse effect.\nQ5. Which planet is known as the Red Planet?\nMars is called the Red Planet because its surface is covered with iron oxide, giving it a reddish appearance."
   }
  ],
  "finding": {
@@ -317,7 +337,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWhat is the largest planet in the Solar System?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from What Is The Largest Planet In The Solar System?)\nWhat Is The Largest Planet In The Solar System?\nJupiter is the largest planet in our solar system by size, mass, and volume. By size, Jupiter is gigantic, having a diameter of 142,800 kilometers or about 11 Earths across. In terms of volume, you could fit every other planet inside Jupiter, and there would still be space left over. Jupiter is also more than 300 times the mass of the Earth.\nThe Gas Giant is the fifth planet from the Sun and has not always been the same size. Positioned far from the sun, Jupiter's location allowed it to accumulate vast amounts of hydrogen and helium, the lightest and most abundant elements, fostering its growth to a gigantic scale. Discover its fascinating evolution below.\n\n[P2] (from Solar System Objects by Size: Ranking the Largest Celestial Bodies - CompleteEra)\n### 🥇 The Gas Giants: Jupiter and Saturn\n\n**Jupiter** (🔵🟡) is the **largest planet** in the solar system, with a diameter **11 times wider than Earth**. It’s a **ball of hydrogen and helium**, with no solid surface—just layers of crushing gas that transition into a **metallic liquid core**. Jupiter’s **Great Red Spot**, a storm bigger than Earth, has raged for centuries, and its **magnetic field** is so powerful it could swallow Earth entirely.\n\nSaturn (🟤🔵), the **second-largest planet**, is best known for its **stunning rings**, which are made of **billions of ice and rock fragments**. Despite its iconic appearance, Saturn is **less dense than water**—if you could find a bathtub big enough, it would float! Like Jupiter, Saturn is a gas giant, but its **lower density** and **faster rotation** give it a flatter appearance.\n\n[P3] (from What Is The Largest Planet In The Solar System?)\nUranus - Diameter Of 51,118 Km (4.0 times bigger than Earth)\nUranus is the third-largest planet in the solar system, with a diameter of 51,118 kilometers, or about four Earths across. Despite being only four times larger than Earth, Uranus is still a massive planet at 14.5 times the mass of Earth.\n\n[P4] (from Planet Sizes and Locations in Our Solar System)\nNASA/JPL-Caltech\n07\nMars\nMars, the red planet, is the seventh largest planet in our solar system. Mars is about half the width of Earth, and has an equatorial diameter of about 4,221 miles (6,792 kilometers). Mars is the fourth planet from the Sun, orbiting at an average distance of 141.6 million miles (227.9 million kilometers). Mars is about 49 million miles (79 million kilometers) farther from the Sun than Earth.\nThe global mosaic of Mars was created using Viking 1 Orbiter images taken in February 1980. The mosaic shows the entire Valles Marineris canyon system stretching across the center of Mars. It’s more than 2,000 miles (3,000 kilometers) long, 370 miles (600 kilometers) wide and 5 miles (8 kilometers) deep.\n\n[P5] (from What Is The Largest Planet In The Solar System?)\nSaturn - Diameter Of 120,660 Km (9.5 times bigger than Earth)\nSaturn is the second-largest planet in our solar system, with a diameter of 120,660 kilometers, or about 9.5 Earths across. By volume, you could fit 764 Earths inside Saturn. By mass, Saturn is 95 times the mass of Earth.\n\n[P6] (from Planet Sizes and Locations in Our Solar System)\nOur solar system has eight planets, and five officially recognized dwarf planets. Which planet is biggest? Which is smallest? What is the order of the planets as we move out from the Sun?\nThis is a simple guide to the sizes of planets based on the equatorial diameter – or width – at the equator of each planet. Each planet’s width is compared to Earth’s equatorial diameter, which is about 7,926 miles (12,756 kilometers).\nAt the bottom of the page, find a handy table that shows the order of the planets, from the Sun outward.\nSizes of Planets\n01\nJupiter\nJupiter is the largest planet in the solar system. It’s about 11 times wider than Earth with an equatorial diameter of 88,846 miles (about 142,984 kilometers). Jupiter is the fifth planet from the Sun, orbiting at an average distance of 483.7 million miles (778 million kilometers). It’s about five times farther from the Sun than Earth.\n\n[P7] (from Planet Sizes and Locations in Our Solar System)\n01\nPluto\nPluto is the largest dwarf planet in our solar system, just slightly larger than Eris, at number two. Pluto has an equatorial diameter of about 1,477 miles (2,377 kilometers). Pluto is about 1/5th the width of Earth. Pluto orbits the Sun at a distance of about 3.67 billion miles (5.9 billion kilometers), or about 39 times farther away than Earth from the Sun.\nPluto nearly fills the frame in this image from NASA’s New Horizons spacecraft taken on July 13, 2015, when the spacecraft was 476,000 miles (768,000 kilometers) from the surface. This is the last and most detailed image sent to Earth before the spacecraft's closest approach to Pluto on July 14, 2015.\nNASA/JHUAPL/SwRI\n02\nEris\nEris is the second largest dwarf planet with an equatorial diameter of about 1,445 miles (about 2,326 kilometers). Eris is about 1/5th the width of Earth. It orbits the Sun from an average distance of 6.3 billion miles (10 billion kilometers). Eris is about 68 times farther from the Sun than Earth.\n\n[P8] (from Jupiter)\nJupiter\nJupiter is the fifth planet from the Sun, and the largest in the solar system, by far — more than twice as massive as the other planets combined.\nFacts About Jupiter\nJupiter is the largest and oldest planet in our solar system.\nIf Jupiter was a hollow shell, 1,000 Earths could fit inside. But the \"King of Planets\" is no lumbering giant — Jupiter has the shortest day in the solar system, taking about 9.9 hours to spin around once on its axis.\nExploring Jupiter\nThe first detailed observations of Jupiter were made by Galileo Galilei in 1610 with a small, homemade telescope.\nMore recently, this planet has been studied by orbiters, probes, and spacecraft passing by on their way to other worlds. NASA’s Juno spacecraft currently is studying the giant planet from orbit. Europa Clipper launched on Oct. 14, 2024, to study Jupiter's icy moon, Europa.\nMoons of Jupiter\nJupiter has more than 100 moons that have been officially recognized by the International Astronomical Union.\nBut the number doesn't capture the complexity of the Jovian system of moons, rings and asteroids. The giant planet has thousands of small objects in its orbit.\nJupiter Resources\nExplore a curated collection of Jupiter resources.\nThese resources include activities that can be done at home, as well as videos, animations, posters, and online interactives.\n"
+  "user": "QUESTION:\nWhat is the largest planet in the Solar System?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from What Is The Largest Planet In The Solar System?)\nWhat Is The Largest Planet In The Solar System?\nJupiter is the largest planet in our solar system by size, mass, and volume. By size, Jupiter is gigantic, having a diameter of 142,800 kilometers or about 11 Earths across. In terms of volume, you could fit every other planet inside Jupiter, and there would still be space left over. Jupiter is also more than 300 times the mass of the Earth.\nThe Gas Giant is the fifth planet from the Sun and has not always been the same size. Positioned far from the sun, Jupiter's location allowed it to accumulate vast amounts of hydrogen and helium, the lightest and most abundant elements, fostering its growth to a gigantic scale. Discover its fascinating evolution below.\n\n[P2] (from Planet Sizes and Locations in Our Solar System | Inner & Outer Planets)\nDetailed Overview of Each Planet\n1. Jupiter — The Largest Planet\nJupiter is the largest planet in our solar system, with an equatorial diameter of about 88,846 miles (142,984 kilometers). It is approximately 11 times wider than Earth and located 483.7 million miles (778 million kilometers) from the Sun. Jupiter is the fifth planet and has a powerful magnetic field, dozens of moons, and the famous Great Red Spot, a massive storm that has raged for centuries. It’s about five times farther from the Sun than Earth.\n2. Saturn — The Ringed Giant\nSaturn is the second-largest planet, recognized for its magnificent icy rings. With a diameter of 74,898 miles (120,536 kilometers), it is about nine times wider than Earth. Saturn orbits the Sun at a distance of 889.8 million miles (1.4 billion kilometers), making it the sixth planet from the Sun. Its ring system is made of ice particles and rocky debris, forming one of the most spectacular features in the solar system. Saturn lies 9.5 times farther from the Sun than Earth.\n\n[P3] (from Solar System, Planet, Satellite, Components, Characteristics)\nJupiter\nJupiter is the largest planet in the solar system, 1300 Earths could fit inside it. It rotates rapidly on its axis and is surrounded by faint rings. Jupiter takes 11.9 years to complete one revolution around the Sun and has 92 known satellites. Ganymede, the largest of them, is also the biggest satellite in the solar system. The planet’s atmospheric pressure is 10 million times higher than Earth’s. Jupiter’s Great Red Spot is a continuous high-pressure storm, creating asymmetric storms on the planet.\nSaturn\nSaturn is considered the most beautiful planet in the Solar System and is the second-largest after Jupiter. It takes 29.5 years to complete one revolution around the Sun and has a yellowish appearance. Saturn is famous for its four stunning rings, which are not visible to the naked eye. It has 147 natural satellites, with Titan being the largest, nearly the size of Mercury. Saturn is the least dense planet in the solar system, with a density lower than water, meaning it would float if placed in a large enough water body.\n\n[P4] (from Solar System, Planet, Satellite, Components, Characteristics)\n| Facts related to Solar System |  |  | \n| Aspect | Name | Description | \n| Biggest Planet | Jupiter | Jupiter is the largest planet in the Solar System by size and mass. | \n| Biggest Satellite | Ganymede | Ganymede, a moon of Jupiter, is the largest natural satellite in the Solar System. | \n| Blue Planet | Earth | Earth is called the Blue Planet because about 71% of its surface is covered with water. | \n| Green Planet | Uranus | Uranus is popularly known as the Green Planet due to the presence of methane in its atmosphere, which gives it a greenish-blue appearance. | \n| Brightest Planet | Venus | Venus is the brightest planet visible from Earth because its thick clouds reflect most sunlight. | \n| Brightest Star Outside the Solar System | Sirius | Sirius is the brightest star in the night sky outside our Solar System. | \n| Closest Star to the Solar System | Proxima Centauri | Proxima Centauri is the nearest known star to the Solar System after the Sun. | \n| Coldest Planet | Neptune | Neptune has some of the lowest atmospheric temperatures among the planets. | \n| Evening Star | Venus | Venus is called the Evening Star when it appears in the western sky after sunset. | \n| Farthest Planet from the Sun | Neptune | Neptune is the eighth and most distant recognised planet from the Sun. | \n| Planet with Maximum Satellites | Saturn | Saturn currently has the highest number of confirmed natural satellites among all planets. | \n| Fastest Revolution in the Solar System | Mercury | Mercury completes one orbit around the Sun in about 88 Earth days. | \n| Hottest Planet | Venus | Venus is the hottest planet because its dense carbon dioxide atmosphere creates an extreme greenhouse effect. | \n| Densest Planet | Earth | Earth has the highest average density among all planets in the Solar System. | \n| Fastest Rotation in the Solar System | Jupiter | Jupiter rotates on its axis in about 10 hours, making it the fastest-spinning planet. | \n| Morning Star | Venus | Venus is known as the Morning Star when visible in the eastern sky before sunrise. | \n| Nearest Planet to Earth | Venus | Venus is generally regarded as Earth’s nearest neighbouring planet. | \n| Nearest Planet to the Sun | Mercury | Mercury is the closest planet to the Sun. | \n| Red Planet | Mars | Mars is called the Red Planet because of iron oxide (rust) on its surface. | \n| Slowest Revolution in the Solar System | Neptune | Neptune takes about 165 Earth years to complete one orbit around the Sun. | \n| Slowest Rotation in the Solar System | Venus | Venus rotates very slowly, taking about 243 Earth days to complete one rotation. |\n\n[P5] (from Jupiter Facts)\nOur Solar System\nJupiter Facts\nJupiter is a world of extremes. It's the largest planet in our solar system – if it were a hollow shell, 1,000 Earths could fit inside. It's also the oldest planet, forming from the dust and gases left over from the Sun's formation 4.6 billion years ago. But it has the shortest day in the solar system, taking about 9.9 hours to spin around once on its axis.\nIntroduction\n\nJupiter's signature stripes and swirls are actually cold, windy clouds of ammonia and water, floating in an atmosphere of hydrogen and helium. The dark orange stripes are called belts, while the lighter bands are called zones, and they flow east and west in opposite directions. Jupiter’s iconic Great Red Spot is a giant storm bigger than Earth that has raged for hundreds of years.\n\n[P6] (from Solar System, Planet, Satellite, Components, Characteristics)\nUranus\nUranus was discovered in 1791 by William Herschel. It is the third-largest planet in the solar system and is named after the Greek god of the sky.\nUranus takes 84 years to complete one revolution around the Sun and, like Venus, it rotates from East to West. Its bluish-green color is due to the presence of methane in its atmosphere. Through a telescope, it appears greenish. Uranus has five rings named Alpha, Beta, Gamma, Delta, and Epsilon and 27 known satellites.\nNeptune\nNeptune is named after the Roman God of the Sea and was discovered by German astronomer Johann Galle. It takes 165 years to complete one revolution around the Sun, making it the planet with the longest year in the solar system. Neptune is the 8th and farthest planet from the Sun and the 4th largest planet in the solar system. It has 14 known natural satellites, with Triton being the largest.\n\n[P7] (from Planet Sizes and Locations in Our Solar System)\nOur solar system has eight planets, and five officially recognized dwarf planets. Which planet is biggest? Which is smallest? What is the order of the planets as we move out from the Sun?\nThis is a simple guide to the sizes of planets based on the equatorial diameter – or width – at the equator of each planet. Each planet’s width is compared to Earth’s equatorial diameter, which is about 7,926 miles (12,756 kilometers).\nAt the bottom of the page, find a handy table that shows the order of the planets, from the Sun outward.\nSizes of Planets\n01\nJupiter\nJupiter is the largest planet in the solar system. It’s about 11 times wider than Earth with an equatorial diameter of 88,846 miles (about 142,984 kilometers). Jupiter is the fifth planet from the Sun, orbiting at an average distance of 483.7 million miles (778 million kilometers). It’s about five times farther from the Sun than Earth.\n\n[P8] (from Planet Sizes and Locations in Our Solar System | Inner & Outer Planets)\nFAQ\nQ1. What are the two types of planets in our solar system?\nThe planets are divided into terrestrial (rocky) and Jovian (gas/ice giant) types based on size and composition.\nQ2. Which is the largest planet in the solar system?\nJupiter is the largest planet, about 11 times wider than Earth.\nQ3. Which planet is closest to the Sun?\nMercury is the closest planet to the Sun, orbiting at about 36 million miles.\nQ4. Why is Venus the hottest planet?\nVenus has a dense atmosphere full of carbon dioxide that traps heat through a greenhouse effect.\nQ5. Which planet is known as the Red Planet?\nMars is called the Red Planet because its surface is covered with iron oxide, giving it a reddish appearance.\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -707,11 +727,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2141,
+ "input_tokens": 2631,
  "input_tokens_system": 552,
- "input_tokens_user": 1589,
+ "input_tokens_user": 2079,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 7.5
+ "seconds": 16.8
 }

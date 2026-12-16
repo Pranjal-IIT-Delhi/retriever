@@ -3,8 +3,8 @@
 **Question:** How do mRNA vaccines work?
 
 Category: explain · as_of: - · mode rounds, budget standard
-Input tokens: 2044 (system 552, user 1492; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 5.5.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1528 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 7.7.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 5.5.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | How do mRNA vaccines work? | results | 6 | 1.031 |  |
-| exa | mRNA vaccines work | results | 6 | 1.328 |  |
-| tavily | How do mRNA vaccines work? | results | 6 | 1.39 |  |
-| wikipedia | mRNA vaccines work | results | 6 | 1.515 |  |
-| exa | How do mRNA vaccines work? | results | 6 | 1.609 |  |
-| jina | mRNA vaccines work | results | 6 | 1.687 |  |
-| tavily | mRNA vaccines work | results | 6 | 1.828 |  |
-| jina | How do mRNA vaccines work? | results | 6 | 1.937 |  |
+| wikipedia | mRNA vaccines work | results | 6 | 0.86 |  |
+| tavily | mRNA vaccines work | results | 6 | 1.094 |  |
+| tavily | How do mRNA vaccines work? | results | 6 | 1.265 |  |
+| wikipedia | How do mRNA vaccines work? | results | 6 | 1.328 |  |
+| exa | mRNA vaccines work | results | 6 | 1.64 |  |
+| exa | How do mRNA vaccines work? | results | 6 | 1.812 |  |
+| jina | How do mRNA vaccines work? | results | 6 | 2.25 |  |
+| jina | mRNA vaccines work | results | 6 | 3.829 |  |
 
 Retries after rate limits: 0.
 
@@ -32,11 +32,10 @@ Retries after rate limits: 0.
 |---|---|---|---|---|---|
 | 1 | read | seanpedersen.github.io | mRNA Vaccines: How They Work - Sean's Blog |  | https://seanpedersen.github.io/posts/mrna-vaccine |
 | 2 | read | medlineplus.gov | What are mRNA vaccines and how do they work?: MedlinePlus Genetics |  | https://medlineplus.gov/genetics/understanding/therapy/mrnavaccines/ |
-| 3 | read | cepi.net | mRNA vaccines – What they are, and what they are not |  | https://cepi.net/mrna-vaccines-what-they-are-and-what-they-are-not |
-| 4 | read | my.clevelandclinic.org | mRNA Vaccines: What They Are & How They Work |  | https://my.clevelandclinic.org/health/treatments/21898-mrna-vaccines |
-| 5 | read | en.wikipedia.org | MRNA vaccine |  | https://en.wikipedia.org/wiki/MRNA_vaccine |
-| 6 | read | genome.gov | Understanding COVID-19 mRNA Vaccines |  | https://www.genome.gov/about-genomics/fact-sheets/Understanding-COVID-19-mRNA-Vaccines |
-| 7 | blocked | cdc.gov | COVID-19 Vaccine Basics \| COVID-19 \| CDC | HTTP 403 | https://www.cdc.gov/covid/vaccines/how-they-work.html |
+| 3 | read | my.clevelandclinic.org | mRNA Vaccines: What They Are & How They Work |  | https://my.clevelandclinic.org/health/treatments/21898-mrna-vaccines |
+| 4 | read | en.wikipedia.org | MRNA vaccine |  | https://en.wikipedia.org/wiki/MRNA_vaccine |
+| 5 | read | genome.gov | Understanding COVID-19 mRNA Vaccines |  | https://www.genome.gov/about-genomics/fact-sheets/Understanding-COVID-19-mRNA-Vaccines |
+| 6 | blocked | cdc.gov | COVID-19 Vaccine Basics \| COVID-19 \| CDC | HTTP 403 | https://www.cdc.gov/covid/vaccines/how-they-work.html |
 
 ## Search results not picked
 
@@ -46,19 +45,7 @@ Retries after rate limits: 0.
 
 Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a model
 
-### P1: mRNA vaccines – What they are, and what they are not (125 words)
-
-https://cepi.net/mrna-vaccines-what-they-are-and-what-they-are-not  
-
-````text
-How do mRNA vaccines work?
-mRNA vaccines use synthetic mRNA—mRNA that is safely engineered in a laboratory to mimic natural biological processes.
-The vaccines use this mRNA to teach cells how to make a protein, or a small part of a protein, from a specific pathogen that triggers an immune response.
-This immune response, which produces antibodies, is what helps protect a vaccinated person from getting sick from that pathogen in the future.
-mRNA vaccines do not alter DNA. The mRNA in them cannot combine with or interact with DNA. mRNA does not stay in the body for very long. After it has done its job of teaching cells to make the protein, the cells break it down and it leaves the body as waste.
-````
-
-### P2: Understanding COVID-19 mRNA Vaccines (179 words)
+### P1: Understanding COVID-19 mRNA Vaccines (179 words)
 
 https://www.genome.gov/about-genomics/fact-sheets/Understanding-COVID-19-mRNA-Vaccines  
 
@@ -69,7 +56,7 @@ By injecting cells with a synthetic mRNA that encodes a viral spike protein, an 
 These viral spike proteins, or antigens, normally coat the surface of the virus and are recognized by antibodies and other immune cells that prepare and protect the body against the virus. If a person is later exposed to the virus, antibodies and other parts of the immune system can recognize and attack the virus before it can infect healthy cells or cause illness.
 ````
 
-### P3: mRNA Vaccines: How They Work (155 words)
+### P2: mRNA Vaccines: How They Work (155 words)
 
 https://seanpedersen.github.io/posts/mrna-vaccine  
 
@@ -82,27 +69,18 @@ The Blueprint Trick
 A virus survives by injecting its own genetic instructions into host cells, forcing them to manufacture viral proteins. mRNA vaccines borrow exactly this strategy. The vaccine delivers a synthetic mRNA strand encoding a target protein. Your ribosomes read it and build that protein. Your immune system sees it as foreign, mounts a defence, and stores memory cells for future protection. You are never exposed to the actual pathogen.
 ````
 
-### P4: mRNA vaccine - Wikipedia (112 words)
+### P3: mRNA vaccine - Wikipedia (112 words)
 
 https://en.wikipedia.org/wiki/MRNA_vaccine  
 
 ````text
 mRNA vaccine
+
+
 An mRNA vaccine is a type of vaccine that uses a copy of a molecule called messenger RNA (mRNA) to produce an immune response.[1] The vaccine delivers molecules of antigen-encoding mRNA into cells, which use the designed mRNA as a blueprint to build foreign protein that would normally be produced by a pathogen (such as a virus) or by a cancer cell. These protein molecules stimulate an adaptive immune response that teaches the body to identify and destroy the corresponding pathogen or cancer cells.[1] The mRNA is delivered by a co-formulation of the RNA encapsulated in lipid nanoparticles that protect the RNA strands and help their absorption into the cells.[2][3]
 ````
 
-### P5: What Are mRNA Vaccines? (141 words)
-
-https://my.clevelandclinic.org/health/treatments/21898-mrna-vaccines  
-
-````text
-Scientists are investigating other ways to use mRNA technology in vaccines for other infectious diseases and cancer.
-MRNA — or messenger ribonucleic acid — is a molecule in your cells that copies instructions from your DNA and brings them to your ribosomes (protein-making structures in your cells). Your ribosomes use the instructions on mRNA to create proteins that make your body work.
-The mRNA in vaccines carries the instructions for making a single part of a pathogen (germ) so that your immune system can recognize it. 
-Like all vaccines, mRNA vaccines work by training your body to recognize and create tools to fight something harmful (like a virus). For COVID mRNA vaccines, they do this by giving your cells the mRNA instructions they need to make the spike protein — a unique, recognizable part of SARS-CoV-2 (the virus that causes COVID-19).
-````
-
-### P6: What are mRNA vaccines and how do they work?: MedlinePlus Genetics (144 words)
+### P4: What are mRNA vaccines and how do they work?: MedlinePlus Genetics (144 words)
 
 https://medlineplus.gov/genetics/understanding/therapy/mrnavaccines/  
 
@@ -111,19 +89,33 @@ Vaccines help protect against disease by preparing the body’s immune system to
 mRNA vaccines contain a piece of mRNA that carries instructions for making a protein, or part of a protein, from a germ. mRNA vaccines do not contain the germ itself and cannot cause diseases. After vaccination, cells can use the mRNA to temporarily produce the germ protein. Cells then quickly break down and remove the mRNA. mRNA from vaccines does not enter the cell nucleus and does not alter DNA.
 ````
 
-### P7: Understanding COVID-19 mRNA Vaccines (122 words)
+### P5: Understanding COVID-19 mRNA Vaccines (122 words)
 
 https://www.genome.gov/about-genomics/fact-sheets/Understanding-COVID-19-mRNA-Vaccines  
 
 ````text
 How are mRNA vaccines different from traditional vaccines?
 Traditional vaccines work by giving a person either viral proteins or an inactivated or weakened version of a virus that triggers an immune response. mRNA vaccines do not contain viral material. Instead, these vaccines contain lipid or fat bubbles that surround a segment of mRNA, which provide cells with the instructions to make a certain viral protein.
+ 
 Can mRNA vaccines change your DNA?
 No. There is no risk of an mRNA vaccine changing your DNA because mRNA does not have the ability to alter DNA. Your cells constantly make their own mRNA. The synthetic mRNA in the vaccine acts like any other mRNA that your cells make.
+ 
 Are FDA-approved mRNA vaccines safe and effective?
 ````
 
-### P8: What Are mRNA Vaccines? (126 words)
+### P6: What Are mRNA Vaccines? (154 words)
+
+https://my.clevelandclinic.org/health/treatments/21898-mrna-vaccines  
+
+````text
+The only mRNA vaccines currently available are to protect against COVID-19. They include:
+Scientists are investigating other ways to use mRNA technology in vaccines for other infectious diseases and cancer.
+MRNA — or messenger ribonucleic acid — is a molecule in your cells that copies instructions from your DNA and brings them to your ribosomes (protein-making structures in your cells). Your ribosomes use the instructions on mRNA to create proteins that make your body work.
+The mRNA in vaccines carries the instructions for making a single part of a pathogen (germ) so that your immune system can recognize it. 
+Like all vaccines, mRNA vaccines work by training your body to recognize and create tools to fight something harmful (like a virus). For COVID mRNA vaccines, they do this by giving your cells the mRNA instructions they need to make the spike protein — a unique, recognizable part of SARS-CoV-2 (the virus that causes COVID-19).
+````
+
+### P7: What Are mRNA Vaccines? (126 words)
 
 https://my.clevelandclinic.org/health/treatments/21898-mrna-vaccines  
 
@@ -131,8 +123,19 @@ https://my.clevelandclinic.org/health/treatments/21898-mrna-vaccines
 An mRNA vaccine is a preventive treatment that trains your body to fight infectious diseases. Only COVID-19 vaccines currently use mRNA technology. They work by giving your body instructions to make a small part of the virus so your immune system can generate tools to fight an infection if it sees the virus again in the future.
 Advertisement
 Cleveland Clinic is a non-profit academic medical center. Advertising on our site helps support our mission. We do not endorse non-Cleveland Clinic products or services. Policy
+Image content: This image is available to view online.
+View image online (https://my.clevelandclinic.org/-/scassets/images/org/health/articles/21898-mrna-vaccine-2028301.jpg)
 An mRNA vaccine is a preventive treatment that helps your body learn to fight diseases. A healthcare provider gives you the vaccine in a shot or series of shots.
-The only mRNA vaccines currently available are to protect against COVID-19. They include:
+````
+
+### P8: What Are mRNA Vaccines? (121 words)
+
+https://my.clevelandclinic.org/health/treatments/21898-mrna-vaccines  
+
+````text
+Ideally, your body responds to the protein by recognizing it as an invader. Your immune system creates tools — like antibodies — to fight an infection off more quickly the next time it sees the same protein.
+Just like the mRNA your body produces for its own instructions, the mRNA from the vaccines breaks down in your body in a few days.
+The difference between mRNA vaccines and traditional vaccines is how they get your immune system to recognize a virus. Other vaccines use a deactivated (“killed”) virus, a weakened virus, or parts of the virus (protein subunit). MRNA vaccines don’t use any parts of a virus, but instead give your body instructions to make a recognizable part of the virus.
 ````
 
 ## Prompt as sent
@@ -165,20 +168,13 @@ FACTS ALREADY VERIFIED:
 (none yet)
 
 PASSAGES:
-[P1] (from mRNA vaccines – What they are, and what they are not)
-How do mRNA vaccines work?
-mRNA vaccines use synthetic mRNA—mRNA that is safely engineered in a laboratory to mimic natural biological processes.
-The vaccines use this mRNA to teach cells how to make a protein, or a small part of a protein, from a specific pathogen that triggers an immune response.
-This immune response, which produces antibodies, is what helps protect a vaccinated person from getting sick from that pathogen in the future.
-mRNA vaccines do not alter DNA. The mRNA in them cannot combine with or interact with DNA. mRNA does not stay in the body for very long. After it has done its job of teaching cells to make the protein, the cells break it down and it leaves the body as waste.
-
-[P2] (from Understanding COVID-19 mRNA Vaccines)
+[P1] (from Understanding COVID-19 mRNA Vaccines)
 How does an mRNA vaccine work?
 mRNA acts as a cellular messenger. DNA, which is stored in a cell’s nucleus, encodes the genetic information for making proteins. mRNA transfers a copy of this genetic information outside of the nucleus, to a cell’s cytoplasm, where it is translated into amino acids by ribosomes and then folded into complete proteins. mRNA is a short-lived molecule, meaning it degrades easily and does not last long inside cells.
 By injecting cells with a synthetic mRNA that encodes a viral spike protein, an mRNA vaccine can direct human cells to make a viral spike protein and evoke an immune response without a person ever having been exposed to the viral material.
 These viral spike proteins, or antigens, normally coat the surface of the virus and are recognized by antibodies and other immune cells that prepare and protect the body against the virus. If a person is later exposed to the virus, antibodies and other parts of the immune system can recognize and attack the virus before it can infect healthy cells or cause illness.
 
-[P3] (from mRNA Vaccines: How They Work)
+[P2] (from mRNA Vaccines: How They Work)
 mRNA Vaccines: How They Work
 mRNA vaccines work by mimicking a trick viruses have used for billions of years: injecting genetic instructions (mRNA) into your cells to make them produce a specific target protein.
 What is mRNA?
@@ -186,33 +182,44 @@ Messenger RNA (mRNA) is a short-lived molecule that carries a protein blueprint 
 The Blueprint Trick
 A virus survives by injecting its own genetic instructions into host cells, forcing them to manufacture viral proteins. mRNA vaccines borrow exactly this strategy. The vaccine delivers a synthetic mRNA strand encoding a target protein. Your ribosomes read it and build that protein. Your immune system sees it as foreign, mounts a defence, and stores memory cells for future protection. You are never exposed to the actual pathogen.
 
-[P4] (from mRNA vaccine - Wikipedia)
+[P3] (from mRNA vaccine - Wikipedia)
 mRNA vaccine
+
+
 An mRNA vaccine is a type of vaccine that uses a copy of a molecule called messenger RNA (mRNA) to produce an immune response.[1] The vaccine delivers molecules of antigen-encoding mRNA into cells, which use the designed mRNA as a blueprint to build foreign protein that would normally be produced by a pathogen (such as a virus) or by a cancer cell. These protein molecules stimulate an adaptive immune response that teaches the body to identify and destroy the corresponding pathogen or cancer cells.[1] The mRNA is delivered by a co-formulation of the RNA encapsulated in lipid nanoparticles that protect the RNA strands and help their absorption into the cells.[2][3]
 
-[P5] (from What Are mRNA Vaccines?)
+[P4] (from What are mRNA vaccines and how do they work?: MedlinePlus Genetics)
+Vaccines help protect against disease by preparing the body’s immune system to recognize and fight foreign substances, such as bacteria, viruses, or other germs. There are several types of vaccines, which work in different ways to help the body recognize and defend against these germs. One specific type of vaccine, the mRNA vaccine, uses a molecule called messenger RNA (mRNA). mRNA is found in nearly all living things and is necessary for protein production.
+mRNA vaccines contain a piece of mRNA that carries instructions for making a protein, or part of a protein, from a germ. mRNA vaccines do not contain the germ itself and cannot cause diseases. After vaccination, cells can use the mRNA to temporarily produce the germ protein. Cells then quickly break down and remove the mRNA. mRNA from vaccines does not enter the cell nucleus and does not alter DNA.
+
+[P5] (from Understanding COVID-19 mRNA Vaccines)
+How are mRNA vaccines different from traditional vaccines?
+Traditional vaccines work by giving a person either viral proteins or an inactivated or weakened version of a virus that triggers an immune response. mRNA vaccines do not contain viral material. Instead, these vaccines contain lipid or fat bubbles that surround a segment of mRNA, which provide cells with the instructions to make a certain viral protein.
+ 
+Can mRNA vaccines change your DNA?
+No. There is no risk of an mRNA vaccine changing your DNA because mRNA does not have the ability to alter DNA. Your cells constantly make their own mRNA. The synthetic mRNA in the vaccine acts like any other mRNA that your cells make.
+ 
+Are FDA-approved mRNA vaccines safe and effective?
+
+[P6] (from What Are mRNA Vaccines?)
+The only mRNA vaccines currently available are to protect against COVID-19. They include:
 Scientists are investigating other ways to use mRNA technology in vaccines for other infectious diseases and cancer.
 MRNA — or messenger ribonucleic acid — is a molecule in your cells that copies instructions from your DNA and brings them to your ribosomes (protein-making structures in your cells). Your ribosomes use the instructions on mRNA to create proteins that make your body work.
 The mRNA in vaccines carries the instructions for making a single part of a pathogen (germ) so that your immune system can recognize it. 
 Like all vaccines, mRNA vaccines work by training your body to recognize and create tools to fight something harmful (like a virus). For COVID mRNA vaccines, they do this by giving your cells the mRNA instructions they need to make the spike protein — a unique, recognizable part of SARS-CoV-2 (the virus that causes COVID-19).
 
-[P6] (from What are mRNA vaccines and how do they work?: MedlinePlus Genetics)
-Vaccines help protect against disease by preparing the body’s immune system to recognize and fight foreign substances, such as bacteria, viruses, or other germs. There are several types of vaccines, which work in different ways to help the body recognize and defend against these germs. One specific type of vaccine, the mRNA vaccine, uses a molecule called messenger RNA (mRNA). mRNA is found in nearly all living things and is necessary for protein production.
-mRNA vaccines contain a piece of mRNA that carries instructions for making a protein, or part of a protein, from a germ. mRNA vaccines do not contain the germ itself and cannot cause diseases. After vaccination, cells can use the mRNA to temporarily produce the germ protein. Cells then quickly break down and remove the mRNA. mRNA from vaccines does not enter the cell nucleus and does not alter DNA.
-
-[P7] (from Understanding COVID-19 mRNA Vaccines)
-How are mRNA vaccines different from traditional vaccines?
-Traditional vaccines work by giving a person either viral proteins or an inactivated or weakened version of a virus that triggers an immune response. mRNA vaccines do not contain viral material. Instead, these vaccines contain lipid or fat bubbles that surround a segment of mRNA, which provide cells with the instructions to make a certain viral protein.
-Can mRNA vaccines change your DNA?
-No. There is no risk of an mRNA vaccine changing your DNA because mRNA does not have the ability to alter DNA. Your cells constantly make their own mRNA. The synthetic mRNA in the vaccine acts like any other mRNA that your cells make.
-Are FDA-approved mRNA vaccines safe and effective?
-
-[P8] (from What Are mRNA Vaccines?)
+[P7] (from What Are mRNA Vaccines?)
 An mRNA vaccine is a preventive treatment that trains your body to fight infectious diseases. Only COVID-19 vaccines currently use mRNA technology. They work by giving your body instructions to make a small part of the virus so your immune system can generate tools to fight an infection if it sees the virus again in the future.
 Advertisement
 Cleveland Clinic is a non-profit academic medical center. Advertising on our site helps support our mission. We do not endorse non-Cleveland Clinic products or services. Policy
+Image content: This image is available to view online.
+View image online (https://my.clevelandclinic.org/-/scassets/images/org/health/articles/21898-mrna-vaccine-2028301.jpg)
 An mRNA vaccine is a preventive treatment that helps your body learn to fight diseases. A healthcare provider gives you the vaccine in a shot or series of shots.
-The only mRNA vaccines currently available are to protect against COVID-19. They include:
+
+[P8] (from What Are mRNA Vaccines?)
+Ideally, your body responds to the protein by recognizing it as an invader. Your immune system creates tools — like antibodies — to fight an infection off more quickly the next time it sees the same protein.
+Just like the mRNA your body produces for its own instructions, the mRNA from the vaccines breaks down in your body in a few days.
+The difference between mRNA vaccines and traditional vaccines is how they get your immune system to recognize a virus. Other vaccines use a deactivated (“killed”) virus, a weakened virus, or parts of the virus (protein subunit). MRNA vaccines don’t use any parts of a virus, but instead give your body instructions to make a recognizable part of the virus.
 
 ````
 

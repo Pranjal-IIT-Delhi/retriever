@@ -15,9 +15,9 @@
   {
    "provider": "wikipedia",
    "query": "In which year did Tim Berners-Lee propose the World Wide Web at CERN?",
-   "outcome": "empty",
-   "results": 0,
-   "seconds": 0.765,
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.969,
    "error": ""
   },
   {
@@ -25,7 +25,7 @@
    "query": "In which year did Tim Berners-Lee propose the World Wide Web at CERN?",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.968,
+   "seconds": 1.219,
    "error": ""
   },
   {
@@ -33,7 +33,7 @@
    "query": "Tim Berners-Lee propose World Wide Web CERN",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.047,
+   "seconds": 1.328,
    "error": ""
   },
   {
@@ -41,23 +41,7 @@
    "query": "Tim Berners-Lee propose World Wide Web CERN",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.125,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "In which year did Tim Berners-Lee propose the World Wide Web at CERN?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.265,
-   "error": ""
-  },
-  {
-   "provider": "jina",
-   "query": "In which year did Tim Berners-Lee propose the World Wide Web at CERN?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.734,
+   "seconds": 1.437,
    "error": ""
   },
   {
@@ -65,7 +49,15 @@
    "query": "Tim Berners-Lee propose World Wide Web CERN",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.984,
+   "seconds": 1.859,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In which year did Tim Berners-Lee propose the World Wide Web at CERN?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.5,
    "error": ""
   },
   {
@@ -73,7 +65,15 @@
    "query": "Tim Berners-Lee propose World Wide Web CERN",
    "outcome": "results",
    "results": 6,
-   "seconds": 4.093,
+   "seconds": 3.062,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In which year did Tim Berners-Lee propose the World Wide Web at CERN?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.219,
    "error": ""
   }
  ],
@@ -87,50 +87,50 @@
  "wikimedia_429": 0,
  "wikimedia_wait_seconds": 0.0,
  "search_results": {
-  "In which year did Tim Berners-Lee propose the World Wide Web at CERN?": [
+  "Tim Berners-Lee propose World Wide Web CERN": [
    {
     "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+    "title": "Tim Berners-Lee",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
     "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
     "title": "A short history of the Web – Home | CERN",
     "provider": "exa"
    },
    {
-    "rank": 2,
-    "url": "https://superscout.co/innovation/world-wide-web",
-    "title": "World Wide Web: an innovation from Switzerland",
+    "rank": 3,
+    "url": "https://www.w3.org/History/1989/proposal.html",
+    "title": "The original proposal of the WWW, HTMLized",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.centerconsulting.com/code-library/people/tim-berners-lee",
+    "title": "Tim Berners-Lee | CenterConsulting",
     "provider": "tavily"
    },
    {
-    "rank": 3,
+    "rank": 5,
     "url": "https://home.cern/science/computing/the-birth-of-the-web/",
     "title": "The birth of the Web",
     "provider": "jina"
    },
    {
-    "rank": 4,
-    "url": "https://web30.web.cern.ch/web-history.html",
-    "title": "Web History | Web at 30: Celebrating the 30th Anniversary of the Invention of the Web",
-    "provider": "exa"
-   },
-   {
-    "rank": 5,
-    "url": "https://the-epoch-institute.org/encyclopedia/world-wide-web",
-    "title": "World Wide Web (1989) — Encyclopedia — The Epoch Institute",
-    "provider": "tavily"
-   },
-   {
     "rank": 6,
-    "url": "https://www.w3.org/blog/2024/from-a-humble-beginning-35-years-ago-the-web-is-now-central-to-the-daily-lives-of-billions/",
-    "title": "From a humble beginning 35 years ago, the Web is now central to the daily lives of billions | 2024 | Blog | W3C",
-    "provider": "exa"
+    "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+    "title": "World Wide Web",
+    "provider": "wikipedia"
    }
   ],
-  "Tim Berners-Lee propose World Wide Web CERN": [
+  "In which year did Tim Berners-Lee propose the World Wide Web at CERN?": [
    {
     "rank": 1,
-    "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
-    "title": "A short history of the Web – Home | CERN",
-    "provider": "jina"
+    "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+    "title": "World Wide Web",
+    "provider": "tavily"
    },
    {
     "rank": 2,
@@ -140,53 +140,43 @@
    },
    {
     "rank": 3,
-    "url": "https://home.cern/world-wide-web-35",
-    "title": "World Wide Web at 35 – Home | CERN",
-    "provider": "tavily"
-   },
-   {
-    "rank": 4,
-    "url": "https://www.w3.org/History/1989/proposal.html",
-    "title": "The original proposal of the WWW, HTMLized",
+    "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+    "title": "A short history of the Web – Home | CERN",
     "provider": "exa"
    },
    {
+    "rank": 4,
+    "url": "https://www.w3.org/People/Berners-Lee/",
+    "title": "Tim Berners-Lee",
+    "provider": "jina"
+   },
+   {
     "rank": 5,
-    "url": "https://www.centerconsulting.com/code-library/people/tim-berners-lee",
-    "title": "Tim Berners-Lee | CenterConsulting",
-    "provider": "tavily"
+    "url": "https://home.cern/science/computing/the-birth-of-the-web/",
+    "title": "The birth of the Web",
+    "provider": "jina"
    },
    {
     "rank": 6,
-    "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
-    "title": "World Wide Web",
-    "provider": "wikipedia"
+    "url": "https://web30.web.cern.ch/web-history.html",
+    "title": "Web History | Web at 30: Celebrating the 30th Anniversary of the Invention of the Web",
+    "provider": "exa"
    }
   ]
  },
  "pages": [
   {
    "rank": 1,
-   "url": "https://home.cern/world-wide-web-35",
-   "site": "home.cern",
-   "title": "World Wide Web at 35 – Home | CERN",
+   "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+   "site": "en.wikipedia.org",
+   "title": "Tim Berners-Lee",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 1389
+   "chars": 30823
   },
   {
    "rank": 2,
-   "url": "https://superscout.co/innovation/world-wide-web",
-   "site": "superscout.co",
-   "title": "World Wide Web: an innovation from Switzerland",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 1800
-  },
-  {
-   "rank": 3,
    "url": "https://www.centerconsulting.com/code-library/people/tim-berners-lee",
    "site": "centerconsulting.com",
    "title": "Tim Berners-Lee | CenterConsulting",
@@ -196,57 +186,37 @@
    "chars": 1427
   },
   {
-   "rank": 4,
-   "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
-   "site": "en.wikipedia.org",
+   "rank": 3,
+   "url": "https://www.w3.org/People/Berners-Lee/",
+   "site": "w3.org",
    "title": "Tim Berners-Lee",
    "verdict": "read",
    "note": "",
-   "via": "",
-   "chars": 30778
+   "via": "search provider's copy",
+   "chars": 5880
   },
   {
-   "rank": 5,
-   "url": "https://the-epoch-institute.org/encyclopedia/world-wide-web",
-   "site": "the-epoch-institute.org",
-   "title": "World Wide Web (1989) — Encyclopedia — The Epoch Institute",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 4325
-  },
-  {
-   "rank": 6,
+   "rank": 4,
    "url": "https://www.w3.org/History/1989/proposal.html",
    "site": "w3.org",
    "title": "The original proposal of the WWW, HTMLized",
-   "verdict": "blocked",
-   "note": "HTTP 403",
-   "via": "",
-   "chars": 0
-  },
-  {
-   "rank": 7,
-   "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
-   "site": "en.wikipedia.org",
-   "title": "World Wide Web",
    "verdict": "read",
    "note": "",
-   "via": "",
-   "chars": 61050
+   "via": "search provider's copy",
+   "chars": 19999
   },
   {
-   "rank": 8,
+   "rank": 5,
    "url": "https://home.cern/science/computing/the-birth-of-the-web/",
    "site": "home.cern",
    "title": "The birth of the Web",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 1045
+   "chars": 1049
   },
   {
-   "rank": 9,
+   "rank": 6,
    "url": "https://web30.web.cern.ch/web-history.html",
    "site": "web30.web.cern.ch",
    "title": "Web History | Web at 30: Celebrating the 30th Anniversary of the Invention of the Web",
@@ -256,24 +226,24 @@
    "chars": 5599
   },
   {
-   "rank": 10,
-   "url": "https://www.w3.org/blog/2024/from-a-humble-beginning-35-years-ago-the-web-is-now-central-to-the-daily-lives-of-billions/",
-   "site": "w3.org",
-   "title": "From a humble beginning 35 years ago, the Web is now central to the daily lives of billions | 2024 | Blog | W3C",
-   "verdict": "blocked",
-   "note": "HTTP 403",
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+   "site": "en.wikipedia.org",
+   "title": "World Wide Web",
+   "verdict": "not needed",
+   "note": "",
    "via": "",
    "chars": 0
   },
   {
-   "rank": 11,
+   "rank": 8,
    "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
    "site": "home.cern",
    "title": "A short history of the Web – Home | CERN",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 7356
+   "chars": 7359
   }
  ],
  "not_picked": [],
@@ -289,15 +259,6 @@
   },
   {
    "id": "P2",
-   "url": "https://home.cern/world-wide-web-35",
-   "title": "World Wide Web at 35",
-   "start": 0,
-   "context": "",
-   "words": 220,
-   "text": "World Wide Web at 35\n—\nThirty-five years ago, a young computer expert working at CERN wrote a proposal that combined accessing information with a desire for broad connectivity and openness. This proposal went on to become the World Wide Web (WWW), whose impact on society has been profound.\nSir Tim Berners-Lee’s first proposal in March 1989 was for an internet-based hypertext system to link and access information across different computers. In November 1990, this “web of information nodes in which the user can browse at will” was formalised as a proposal, “WorldWideWeb: Proposal for a HyperText Project”, by Berners-Lee, together with a CERN colleague, Robert Cailliau. By Christmas that year, Berners-Lee had implemented key components, namely html, http and URL, and created the first Web server, browser and editor (WorldWideWeb). This server is now exhibited in the Laboratory’s new visitor centre, CERN Science Gateway.\nCERN released the WWW software into the public domain on 30 April 1993, making it freely available for anyone to use and improve. This decision encouraged the use of the Web, and society to benefit from it.\nNow, thirty-five years since his original proposal, Sir Tim Berners-Lee reflects on the web’s trajectory in an open letter and states how we, as engaged citizens, can “re-shape a digital future that prioritises human well-being, equity, and autonomy”."
-  },
-  {
-   "id": "P3",
    "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
    "title": "A short history of the Web",
    "start": 885,
@@ -306,7 +267,7 @@
    "text": "How the Web began\nTim Berners-Lee wrote the first proposal for the World Wide Web in March 1989. Together with Belgian systems engineer Robert Cailliau, it was formalised as a management proposal in November 1990. It outlined principal concepts and defined important terms behind the Web. The document described a “hypertext project” called “WorldWideWeb” in which a “web” of “hypertext documents” could be viewed by “browsers”.\nBy the end of 1990, Tim Berners-Lee had the first Web server and browser up and running at CERN, demonstrating the ideas behind the proposal. He developed code directly on the NeXT computer hosting the first web server and kept it in his office. To prevent it being accidentally switched off, the computer had a hand-written label in red ink: “This machine is a server. DO NOT POWER IT DOWN!!”"
   },
   {
-   "id": "P4",
+   "id": "P3",
    "url": "https://www.centerconsulting.com/code-library/people/tim-berners-lee",
    "title": "Tim Berners-Lee | CenterConsulting",
    "start": 0,
@@ -315,16 +276,7 @@
    "text": "Tim Berners-Lee is the British computer scientist who invented the World Wide Web. According to his own page at the World Wide Web Consortium, he “invented the World Wide Web while at CERN, the European Particle Physics Laboratory, in 1989.” He proposed the idea in a March 1989 document titled “Information Management: A Proposal,” which described a distributed hypertext system for sharing information across CERN’s many computers and people.\nHe did not stop at the idea. By 1990 he had built the first working version of the Web himself. His W3C page records that he “wrote the first web client and server in 1990,” and that his original specifications for URIs, HTTP, and HTML were refined over the following years as the Web spread. Those three pieces, a way to address documents (the URL), a way to fetch them (HTTP), and a way to write them (HTML), remain the foundation of the Web today.\nIn 1994 Berners-Lee founded the World Wide Web Consortium, the standards body that guides the Web’s open technologies. He serves as its Founder and Emeritus Director. He chose to keep the Web open and royalty-free rather than patent it, a decision that allowed anyone to build on it.\nHis invention earned him the ACM A.M. Turing Award in 2017, given, in the citation’s words, “for inventing the World Wide Web, the first web browser, and the fundamental protocols and algorithms allowing the Web to scale.” He was knighted in 2004."
   },
   {
-   "id": "P5",
-   "url": "https://superscout.co/innovation/world-wide-web",
-   "title": "World Wide Web: an innovation from Switzerland",
-   "start": 0,
-   "context": "",
-   "words": 296,
-   "text": "How it began\nTim Berners-Lee, a British scientist, invented the World Wide Web in 1989 while working at CERN, an international scientific organization based in Geneva, Switzerland. He wrote the first proposal, for a distributed information system, in March 1989. By the end of 1990 he had the first web server and browser running at CERN. The first website, info.cern.ch, was dedicated to the World Wide Web project itself and was hosted on his NeXT computer.\nBefore it existed\nAt CERN, Berners-Lee had earlier written Enquire, a program that stored information in files with links between them, a technique that became known as hypertext. His 1989 proposal aimed to let researchers share their results and techniques easily through a global hypertext system that used the Internet.\nHow it works\nA web page is a hypertext document written in HyperText Markup Language, HTML, and it has an address called a Uniform Resource Locator, URL. A server stores the files to be shared, and a client program, the browser, fetches and displays them. The two communicate through the HyperText Transfer Protocol, HTTP, which Berners-Lee and his colleagues created to standardize communication between servers and clients. Hyperlinks in a page lead to other pages.\nHow it spread\nOn April 30, 1993, CERN put the World Wide Web software in the public domain and made the source code available on a royalty-free basis, so that the Web would act as an open standard. The move had an immediate effect: by late 1993 there were more than 500 known web servers, and the Web accounted for 1 percent of Internet traffic. In October 1994 Berners-Lee founded the World Wide Web Consortium at the Massachusetts Institute of Technology, in collaboration with CERN. The Web became the leading information service of the Internet."
-  },
-  {
-   "id": "P6",
+   "id": "P4",
    "url": "https://web30.web.cern.ch/web-history.html",
    "title": "Web History",
    "start": 5000,
@@ -333,7 +285,7 @@
    "text": "By the end of 1994, the Web had 10,000 servers - of which 2000 were commercial - and 10 million users. Traffic was equivalent to shipping the collected works of Shakespeare every second.\nMarch 2019 | Celebrating the Web@30\nIn March 2019, it will be 30 years since Sir Tim Berners-Lee submitted his proposal for what would become the World Wide Web. To mark this occasion, CERN will hold an event to celebrate the Web@30. For the 29thanniversary, in March 2018, Sir Tim Berners-Lee published a letter to the world about issues facing the web today: https://webfoundation.org/2018/03/web-birthday-29/."
   },
   {
-   "id": "P7",
+   "id": "P5",
    "url": "https://web30.web.cern.ch/web-history.html",
    "title": "Web History",
    "start": 4208,
@@ -342,13 +294,31 @@
    "text": "May 1994 | First International World-Wide Web conference held at CERN\nIn May 1994, Robert Cailliau organized the world’s First International World-Wide Web Conference at CERN. It was attended by 380 users and developers, and was hailed as the “Woodstock of the Web”.\nOctober 1994 | Sir Tim Berners-Lee founds the World Wide Web Consortium\nIn October 1994, Sir Tim Berners-Lee founded the World Wide Web Consortium (W3C) - at the Massachusetts Institute of Technology laboratory for computer science - in collaboration with CERN and with support from DARPA and the European Commission. Sir Berners-Lee moved to the Massachusetts Institute of Technology (MIT), from where he remains Director of the World Wide Web Consortium (W3C).\nDecember 1994 | More than 10,000 Web servers around the world"
   },
   {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+   "title": "Tim Berners-Lee - Wikipedia",
+   "start": 4973,
+   "context": "",
+   "words": 113,
+   "text": "— Tim Berners-Lee[32]\n\nBerners-Lee wrote his proposal in March 1989 and redistributed it in 1990. It then was accepted by his manager, Mike Sendall, who called his proposals \"vague, but exciting\".[33] Robert Cailliau had independently proposed a project to develop a hypertext system at CERN, and joined Berners-Lee as a partner in his efforts to get the web off the ground.[28] They used similar ideas to those underlying the ENQUIRE system to create the World Wide Web, for which Berners-Lee designed and built the first web browser. His software also functioned as an editor (called WorldWideWeb, running on the NeXTSTEP operating system), and the first Web server, CERN httpd (Hypertext Transfer Protocol daemon)."
+  },
+  {
+   "id": "P7",
+   "url": "https://home.cern/science/computing/the-birth-of-the-web/",
+   "title": "The birth of the Web",
+   "start": 0,
+   "context": "",
+   "words": 170,
+   "text": "Tim Berners-Lee, a British scientist, invented the World Wide Web (WWW) in 1989, while working at CERN. The web was originally conceived and developed to meet the demand for automated information-sharing between scientists in universities and institutes around the world.\n\nThe first website at CERN – and in the world – was dedicated to the World Wide Web project itself and was hosted on Berners-Lee’s NeXT computer. In 2013, CERN launched a project to restore this first ever website: info.cern.ch.\nOn 30 April 1993, CERN put the World Wide Web software in the public domain. Later, CERN made a release available with an open licence, a more sure way to maximise its dissemination. These actions allowed the web to flourish.\n\nBrowse the first website\nDiscover the World Wide Web’s humble beginnings with this earliest incarnation\n\nThe WorldWideWeb browser\nSurf the Web using a recreation the first browser that was written in 1990\n\nThe line-mode browser\nThe line-mode browser, launched in 1992, was the first readily accessible browser for the Web"
+  },
+  {
    "id": "P8",
    "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
    "title": "Tim Berners-Lee - Wikipedia",
-   "start": 4933,
-   "context": "",
-   "words": 113,
-   "text": "— Tim Berners-Lee[32]\nBerners-Lee wrote his proposal in March 1989 and redistributed it in 1990. It then was accepted by his manager, Mike Sendall, who called his proposals \"vague, but exciting\".[33] Robert Cailliau had independently proposed a project to develop a hypertext system at CERN, and joined Berners-Lee as a partner in his efforts to get the web off the ground.[28] They used similar ideas to those underlying the ENQUIRE system to create the World Wide Web, for which Berners-Lee designed and built the first web browser. His software also functioned as an editor (called WorldWideWeb, running on the NeXTSTEP operating system), and the first Web server, CERN httpd (Hypertext Transfer Protocol daemon)."
+   "start": 20873,
+   "context": "References",
+   "words": 124,
+   "text": "- ↑ \"Berners-Lee's original proposal to CERN\". w3.org. World Wide Web Consortium. March 1989. Retrieved 25 May 2008.\n- 1 2 3 Stewart, Bill. \"Tim Berners-Lee, Robert Cailliau, and the World Wide Web\". Retrieved 22 July 2010.\n- 1 2 Berners-Lee, Tim. \"Frequently asked questions\". World Wide Web Consortium. Retrieved 22 July 2010.\n- ↑ Grossman, Wendy (15 July 1996). \"All you never knew about the Net ...\". The Independent.\n- ↑ Berners-Lee, Tim. \"Answers for Young People\". World Wide Web Consortium. Retrieved 25 May 2008.\n- ↑ \"Visionary of the Internet\". www.achievement.org. American Academy of Achievement. 22 June 2007.\n- ↑ \"Ten Years Public Domain for the Original Web Software\". CERN. Archived from the original on 16 November 2010. Retrieved 21 July 2010."
   }
  ],
  "finding": {
@@ -357,7 +327,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nIn which year did Tim Berners-Lee propose the World Wide Web at CERN?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Web History)\nMarch 1989 | Sir Tim Berners-Lee submitted his first proposal for what became the World Wide Web\nIn March 1989, Sir Tim Berners-Lee, while working at CERN, wrote a proposal to develop a distributed information system. He resubmitted a slightly edited version in May 1990.\nNovember 1990 | Management proposal for a World Wide Web project\nDecember 1990 | The world's first browser/editor, website and server go live at CERN\nBy Christmas 1990, Sir Berners-Lee had defined the Web’s basic concepts, the html, http and URL, and he had written the first browser/editor and server software. info.cern.ch was the address of the world's first web server, running on a NeXT computer at CERN. The world's first web page address provided information about the World Wide Web project.\n\n[P2] (from World Wide Web at 35)\nWorld Wide Web at 35\n—\nThirty-five years ago, a young computer expert working at CERN wrote a proposal that combined accessing information with a desire for broad connectivity and openness. This proposal went on to become the World Wide Web (WWW), whose impact on society has been profound.\nSir Tim Berners-Lee’s first proposal in March 1989 was for an internet-based hypertext system to link and access information across different computers. In November 1990, this “web of information nodes in which the user can browse at will” was formalised as a proposal, “WorldWideWeb: Proposal for a HyperText Project”, by Berners-Lee, together with a CERN colleague, Robert Cailliau. By Christmas that year, Berners-Lee had implemented key components, namely html, http and URL, and created the first Web server, browser and editor (WorldWideWeb). This server is now exhibited in the Laboratory’s new visitor centre, CERN Science Gateway.\nCERN released the WWW software into the public domain on 30 April 1993, making it freely available for anyone to use and improve. This decision encouraged the use of the Web, and society to benefit from it.\nNow, thirty-five years since his original proposal, Sir Tim Berners-Lee reflects on the web’s trajectory in an open letter and states how we, as engaged citizens, can “re-shape a digital future that prioritises human well-being, equity, and autonomy”.\n\n[P3] (from A short history of the Web)\nHow the Web began\nTim Berners-Lee wrote the first proposal for the World Wide Web in March 1989. Together with Belgian systems engineer Robert Cailliau, it was formalised as a management proposal in November 1990. It outlined principal concepts and defined important terms behind the Web. The document described a “hypertext project” called “WorldWideWeb” in which a “web” of “hypertext documents” could be viewed by “browsers”.\nBy the end of 1990, Tim Berners-Lee had the first Web server and browser up and running at CERN, demonstrating the ideas behind the proposal. He developed code directly on the NeXT computer hosting the first web server and kept it in his office. To prevent it being accidentally switched off, the computer had a hand-written label in red ink: “This machine is a server. DO NOT POWER IT DOWN!!”\n\n[P4] (from Tim Berners-Lee | CenterConsulting)\nTim Berners-Lee is the British computer scientist who invented the World Wide Web. According to his own page at the World Wide Web Consortium, he “invented the World Wide Web while at CERN, the European Particle Physics Laboratory, in 1989.” He proposed the idea in a March 1989 document titled “Information Management: A Proposal,” which described a distributed hypertext system for sharing information across CERN’s many computers and people.\nHe did not stop at the idea. By 1990 he had built the first working version of the Web himself. His W3C page records that he “wrote the first web client and server in 1990,” and that his original specifications for URIs, HTTP, and HTML were refined over the following years as the Web spread. Those three pieces, a way to address documents (the URL), a way to fetch them (HTTP), and a way to write them (HTML), remain the foundation of the Web today.\nIn 1994 Berners-Lee founded the World Wide Web Consortium, the standards body that guides the Web’s open technologies. He serves as its Founder and Emeritus Director. He chose to keep the Web open and royalty-free rather than patent it, a decision that allowed anyone to build on it.\nHis invention earned him the ACM A.M. Turing Award in 2017, given, in the citation’s words, “for inventing the World Wide Web, the first web browser, and the fundamental protocols and algorithms allowing the Web to scale.” He was knighted in 2004.\n\n[P5] (from World Wide Web: an innovation from Switzerland)\nHow it began\nTim Berners-Lee, a British scientist, invented the World Wide Web in 1989 while working at CERN, an international scientific organization based in Geneva, Switzerland. He wrote the first proposal, for a distributed information system, in March 1989. By the end of 1990 he had the first web server and browser running at CERN. The first website, info.cern.ch, was dedicated to the World Wide Web project itself and was hosted on his NeXT computer.\nBefore it existed\nAt CERN, Berners-Lee had earlier written Enquire, a program that stored information in files with links between them, a technique that became known as hypertext. His 1989 proposal aimed to let researchers share their results and techniques easily through a global hypertext system that used the Internet.\nHow it works\nA web page is a hypertext document written in HyperText Markup Language, HTML, and it has an address called a Uniform Resource Locator, URL. A server stores the files to be shared, and a client program, the browser, fetches and displays them. The two communicate through the HyperText Transfer Protocol, HTTP, which Berners-Lee and his colleagues created to standardize communication between servers and clients. Hyperlinks in a page lead to other pages.\nHow it spread\nOn April 30, 1993, CERN put the World Wide Web software in the public domain and made the source code available on a royalty-free basis, so that the Web would act as an open standard. The move had an immediate effect: by late 1993 there were more than 500 known web servers, and the Web accounted for 1 percent of Internet traffic. In October 1994 Berners-Lee founded the World Wide Web Consortium at the Massachusetts Institute of Technology, in collaboration with CERN. The Web became the leading information service of the Internet.\n\n[P6] (from Web History)\nBy the end of 1994, the Web had 10,000 servers - of which 2000 were commercial - and 10 million users. Traffic was equivalent to shipping the collected works of Shakespeare every second.\nMarch 2019 | Celebrating the Web@30\nIn March 2019, it will be 30 years since Sir Tim Berners-Lee submitted his proposal for what would become the World Wide Web. To mark this occasion, CERN will hold an event to celebrate the Web@30. For the 29thanniversary, in March 2018, Sir Tim Berners-Lee published a letter to the world about issues facing the web today: https://webfoundation.org/2018/03/web-birthday-29/.\n\n[P7] (from Web History)\nMay 1994 | First International World-Wide Web conference held at CERN\nIn May 1994, Robert Cailliau organized the world’s First International World-Wide Web Conference at CERN. It was attended by 380 users and developers, and was hailed as the “Woodstock of the Web”.\nOctober 1994 | Sir Tim Berners-Lee founds the World Wide Web Consortium\nIn October 1994, Sir Tim Berners-Lee founded the World Wide Web Consortium (W3C) - at the Massachusetts Institute of Technology laboratory for computer science - in collaboration with CERN and with support from DARPA and the European Commission. Sir Berners-Lee moved to the Massachusetts Institute of Technology (MIT), from where he remains Director of the World Wide Web Consortium (W3C).\nDecember 1994 | More than 10,000 Web servers around the world\n\n[P8] (from Tim Berners-Lee - Wikipedia)\n— Tim Berners-Lee[32]\nBerners-Lee wrote his proposal in March 1989 and redistributed it in 1990. It then was accepted by his manager, Mike Sendall, who called his proposals \"vague, but exciting\".[33] Robert Cailliau had independently proposed a project to develop a hypertext system at CERN, and joined Berners-Lee as a partner in his efforts to get the web off the ground.[28] They used similar ideas to those underlying the ENQUIRE system to create the World Wide Web, for which Berners-Lee designed and built the first web browser. His software also functioned as an editor (called WorldWideWeb, running on the NeXTSTEP operating system), and the first Web server, CERN httpd (Hypertext Transfer Protocol daemon).\n"
+  "user": "QUESTION:\nIn which year did Tim Berners-Lee propose the World Wide Web at CERN?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Web History)\nMarch 1989 | Sir Tim Berners-Lee submitted his first proposal for what became the World Wide Web\nIn March 1989, Sir Tim Berners-Lee, while working at CERN, wrote a proposal to develop a distributed information system. He resubmitted a slightly edited version in May 1990.\nNovember 1990 | Management proposal for a World Wide Web project\nDecember 1990 | The world's first browser/editor, website and server go live at CERN\nBy Christmas 1990, Sir Berners-Lee had defined the Web’s basic concepts, the html, http and URL, and he had written the first browser/editor and server software. info.cern.ch was the address of the world's first web server, running on a NeXT computer at CERN. The world's first web page address provided information about the World Wide Web project.\n\n[P2] (from A short history of the Web)\nHow the Web began\nTim Berners-Lee wrote the first proposal for the World Wide Web in March 1989. Together with Belgian systems engineer Robert Cailliau, it was formalised as a management proposal in November 1990. It outlined principal concepts and defined important terms behind the Web. The document described a “hypertext project” called “WorldWideWeb” in which a “web” of “hypertext documents” could be viewed by “browsers”.\nBy the end of 1990, Tim Berners-Lee had the first Web server and browser up and running at CERN, demonstrating the ideas behind the proposal. He developed code directly on the NeXT computer hosting the first web server and kept it in his office. To prevent it being accidentally switched off, the computer had a hand-written label in red ink: “This machine is a server. DO NOT POWER IT DOWN!!”\n\n[P3] (from Tim Berners-Lee | CenterConsulting)\nTim Berners-Lee is the British computer scientist who invented the World Wide Web. According to his own page at the World Wide Web Consortium, he “invented the World Wide Web while at CERN, the European Particle Physics Laboratory, in 1989.” He proposed the idea in a March 1989 document titled “Information Management: A Proposal,” which described a distributed hypertext system for sharing information across CERN’s many computers and people.\nHe did not stop at the idea. By 1990 he had built the first working version of the Web himself. His W3C page records that he “wrote the first web client and server in 1990,” and that his original specifications for URIs, HTTP, and HTML were refined over the following years as the Web spread. Those three pieces, a way to address documents (the URL), a way to fetch them (HTTP), and a way to write them (HTML), remain the foundation of the Web today.\nIn 1994 Berners-Lee founded the World Wide Web Consortium, the standards body that guides the Web’s open technologies. He serves as its Founder and Emeritus Director. He chose to keep the Web open and royalty-free rather than patent it, a decision that allowed anyone to build on it.\nHis invention earned him the ACM A.M. Turing Award in 2017, given, in the citation’s words, “for inventing the World Wide Web, the first web browser, and the fundamental protocols and algorithms allowing the Web to scale.” He was knighted in 2004.\n\n[P4] (from Web History)\nBy the end of 1994, the Web had 10,000 servers - of which 2000 were commercial - and 10 million users. Traffic was equivalent to shipping the collected works of Shakespeare every second.\nMarch 2019 | Celebrating the Web@30\nIn March 2019, it will be 30 years since Sir Tim Berners-Lee submitted his proposal for what would become the World Wide Web. To mark this occasion, CERN will hold an event to celebrate the Web@30. For the 29thanniversary, in March 2018, Sir Tim Berners-Lee published a letter to the world about issues facing the web today: https://webfoundation.org/2018/03/web-birthday-29/.\n\n[P5] (from Web History)\nMay 1994 | First International World-Wide Web conference held at CERN\nIn May 1994, Robert Cailliau organized the world’s First International World-Wide Web Conference at CERN. It was attended by 380 users and developers, and was hailed as the “Woodstock of the Web”.\nOctober 1994 | Sir Tim Berners-Lee founds the World Wide Web Consortium\nIn October 1994, Sir Tim Berners-Lee founded the World Wide Web Consortium (W3C) - at the Massachusetts Institute of Technology laboratory for computer science - in collaboration with CERN and with support from DARPA and the European Commission. Sir Berners-Lee moved to the Massachusetts Institute of Technology (MIT), from where he remains Director of the World Wide Web Consortium (W3C).\nDecember 1994 | More than 10,000 Web servers around the world\n\n[P6] (from Tim Berners-Lee - Wikipedia)\n— Tim Berners-Lee[32]\n\nBerners-Lee wrote his proposal in March 1989 and redistributed it in 1990. It then was accepted by his manager, Mike Sendall, who called his proposals \"vague, but exciting\".[33] Robert Cailliau had independently proposed a project to develop a hypertext system at CERN, and joined Berners-Lee as a partner in his efforts to get the web off the ground.[28] They used similar ideas to those underlying the ENQUIRE system to create the World Wide Web, for which Berners-Lee designed and built the first web browser. His software also functioned as an editor (called WorldWideWeb, running on the NeXTSTEP operating system), and the first Web server, CERN httpd (Hypertext Transfer Protocol daemon).\n\n[P7] (from The birth of the Web)\nTim Berners-Lee, a British scientist, invented the World Wide Web (WWW) in 1989, while working at CERN. The web was originally conceived and developed to meet the demand for automated information-sharing between scientists in universities and institutes around the world.\n\nThe first website at CERN – and in the world – was dedicated to the World Wide Web project itself and was hosted on Berners-Lee’s NeXT computer. In 2013, CERN launched a project to restore this first ever website: info.cern.ch.\nOn 30 April 1993, CERN put the World Wide Web software in the public domain. Later, CERN made a release available with an open licence, a more sure way to maximise its dissemination. These actions allowed the web to flourish.\n\nBrowse the first website\nDiscover the World Wide Web’s humble beginnings with this earliest incarnation\n\nThe WorldWideWeb browser\nSurf the Web using a recreation the first browser that was written in 1990\n\nThe line-mode browser\nThe line-mode browser, launched in 1992, was the first readily accessible browser for the Web\n\n[P8] (from Tim Berners-Lee - Wikipedia; References)\n- ↑ \"Berners-Lee's original proposal to CERN\". w3.org. World Wide Web Consortium. March 1989. Retrieved 25 May 2008.\n- 1 2 3 Stewart, Bill. \"Tim Berners-Lee, Robert Cailliau, and the World Wide Web\". Retrieved 22 July 2010.\n- 1 2 Berners-Lee, Tim. \"Frequently asked questions\". World Wide Web Consortium. Retrieved 22 July 2010.\n- ↑ Grossman, Wendy (15 July 1996). \"All you never knew about the Net ...\". The Independent.\n- ↑ Berners-Lee, Tim. \"Answers for Young People\". World Wide Web Consortium. Retrieved 25 May 2008.\n- ↑ \"Visionary of the Internet\". www.achievement.org. American Academy of Achievement. 22 June 2007.\n- ↑ \"Ten Years Public Domain for the Original Web Software\". CERN. Archived from the original on 16 November 2010. Retrieved 21 July 2010.\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -747,11 +717,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2536,
+ "input_tokens": 2295,
  "input_tokens_system": 552,
- "input_tokens_user": 1984,
+ "input_tokens_user": 1743,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 10.2
+ "seconds": 20.1
 }

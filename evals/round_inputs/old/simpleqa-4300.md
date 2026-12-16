@@ -3,8 +3,8 @@
 **Question:** In what year did Lambda Istanbul become an official organization?
 
 Category: simpleqa · as_of: - · mode rounds, budget standard
-Input tokens: 3351 (system 552, user 2799; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 8.5.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 2825 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 10.4.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 8.5.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | Lambda Istanbul become official organization | results | 6 | 1.047 |  |
-| tavily | In what year did Lambda Istanbul become an official organization? | results | 6 | 1.078 |  |
-| tavily | Lambda Istanbul become official organization | results | 6 | 1.313 |  |
-| exa | Lambda Istanbul become official organization | results | 6 | 1.375 |  |
-| exa | In what year did Lambda Istanbul become an official organization? | results | 6 | 1.391 |  |
-| wikipedia | In what year did Lambda Istanbul become an official organization? | results | 6 | 1.594 |  |
-| jina | In what year did Lambda Istanbul become an official organization? | results | 6 | 1.844 |  |
-| jina | Lambda Istanbul become official organization | results | 6 | 1.938 |  |
+| tavily | In what year did Lambda Istanbul become an official organization? | results | 6 | 0.485 |  |
+| tavily | Lambda Istanbul become official organization | results | 6 | 0.485 |  |
+| wikipedia | In what year did Lambda Istanbul become an official organization? | results | 6 | 0.86 |  |
+| exa | In what year did Lambda Istanbul become an official organization? | results | 6 | 0.875 |  |
+| wikipedia | Lambda Istanbul become official organization | results | 6 | 0.938 |  |
+| exa | Lambda Istanbul become official organization | results | 6 | 1.032 |  |
+| jina | Lambda Istanbul become official organization | results | 6 | 2.516 |  |
+| jina | In what year did Lambda Istanbul become an official organization? | results | 6 | 2.938 |  |
 
 Retries after rate limits: 0.
 
@@ -48,7 +48,19 @@ Retries after rate limits: 0.
 
 Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a model
 
-### P1: Lambda Istanbul - Wikipedia (303 words)
+### P1: History (284 words)
+
+http://lgbtinturkey.weebly.com/history.html  
+
+````text
+20th Century
+ 
+In 1993, the group Lambda Istanbul is founded. It was a cultural safe-space for LGBT community in Turkey, the first of its kind in the area. It became an official Turkish organization in 1996. Lambda works to report human rights violations against LGBTs and amend the Turkish constitution to include laws, such as the recognition of same-sex marriage and the addition of gender and sexuality to the list of groups protected from discrimination. However, after years of growing and providing an accepting community for LGBT people the group was ordered to be dissolved by the Turkish Supreme Court in 2008 on the grounds that Lambda Istanbul's goals were "against the law and morality" of Turkey. The ruling was overturned later that year after criticism from Amnesty International and Human Rights Watch. Lambda Istanbul reformed in 2009 and continues to help the LGBT community today by providing centers and hosting movie screenings.
+The first gay pride parade was held in Istanbul in 2003 with 30 people participating. Since then the parade has grown to over 10,000 participants, including refugees from countries like Iraq that have strict and deadly laws against homosexuality.
+In September of 2011 Minister of Family and Social Policy Fatma Eahin met with an LGBT organization. She said that the government will actively work together with LGBT organizations. She submitted a proposal for the acceptance of LGBT individuals in the new constitution that the parliament plans to draft in the coming year. She is calling on members of the Parliament to handle the proposal positively. She asserted that “if freedom and equality is for everybody, then sexual orientation discrimination should be eliminated and rights of these LGBT citizens should be recognized.”
+````
+
+### P2: Lambda Istanbul - Wikipedia (319 words)
 
 https://en.wikipedia.org/wiki/Lambda_Istanbul  
 
@@ -56,6 +68,7 @@ https://en.wikipedia.org/wiki/Lambda_Istanbul
 Lambda Istanbul
 | Lambda Istanbul |  | 
 |---|---|
+|  Original T-shirt designed for the first Christopher Street Day celebration march in 1993 |  | 
 | Website | lambdaistanbul.org | 
 |---|---|
 Lambda Istanbul is a Turkish LGBT organization. It was founded in 1993 as a cultural space for the LGBT community, and became an official organization in 2006. The association is organized by volunteers without a hierarchy.[1] Clandestine Pride events were held in Turkey starting in 1993, and with Lambda Istanbul participation, they became public marches.
@@ -77,17 +90,6 @@ References
 - ↑ Turkey: Respect LGBT People's Right to Freedom of Association Archived 2008-10-08 at the Wayback Machine, OUTfront! Lesbian, Gay, Bisexual and Transgender Human Rights, Amnesty International.
 - ↑ Statement Archived 2010-04-20 at the Wayback Machine, ILGA Europe, April 30, 2009.
 - ↑ World News Briefs, Gay and Lesbian Times, May 7, 2009.
-````
-
-### P2: History (284 words)
-
-http://lgbtinturkey.weebly.com/history.html  
-
-````text
-20th Century
-In 1993, the group Lambda Istanbul is founded. It was a cultural safe-space for LGBT community in Turkey, the first of its kind in the area. It became an official Turkish organization in 1996. Lambda works to report human rights violations against LGBTs and amend the Turkish constitution to include laws, such as the recognition of same-sex marriage and the addition of gender and sexuality to the list of groups protected from discrimination. However, after years of growing and providing an accepting community for LGBT people the group was ordered to be dissolved by the Turkish Supreme Court in 2008 on the grounds that Lambda Istanbul's goals were "against the law and morality" of Turkey. The ruling was overturned later that year after criticism from Amnesty International and Human Rights Watch. Lambda Istanbul reformed in 2009 and continues to help the LGBT community today by providing centers and hosting movie screenings.
-The first gay pride parade was held in Istanbul in 2003 with 30 people participating. Since then the parade has grown to over 10,000 participants, including refugees from countries like Iraq that have strict and deadly laws against homosexuality.
-In September of 2011 Minister of Family and Social Policy Fatma Eahin met with an LGBT organization. She said that the government will actively work together with LGBT organizations. She submitted a proposal for the acceptance of LGBT individuals in the new constitution that the parliament plans to draft in the coming year. She is calling on members of the Parliament to handle the proposal positively. She asserted that “if freedom and equality is for everybody, then sexual orientation discrimination should be eliminated and rights of these LGBT citizens should be recognized.”
 ````
 
 ### P3: Lambda Istanbul joins boycott campaign (210 words)
@@ -116,19 +118,33 @@ Lambda Istanbul, founded in 1993, is one of Turkey’s oldest LGBTQ+ rights orga
 SPoD (Social Policies, Gender Identity and Sexual Orientation Studies Association), based in Istanbul, works to promote equality through legal advocacy, social services, and mental health support. It also conducts training with municipalities to improve inclusion of LGBTQ individuals in public services.[26]
 ````
 
-### P5: Lambda Istanbul - Wikipedia (314 words)
+### P5: Tarihçemiz - Lambdaistanbul (158 words)
+
+https://lambdaistanbul.org/tarihce/  
+
+````text
+Home » Tarihçemiz
+Temmuz 1993 ‘Cinsel Özgürlük Etkinlikleri’ yasaklamalar ve gözaltılar İstanbul’da ‘Cinsel Özgürlük Etkinlikleri’ ismiyle bir dizi panel ve söyleşi yapılması planlanmıştı. Bilimsel ve kültürel çalışmaların yer alacağı iki günlük bu uluslararası buluşma valilik tarafından yasaklandı. Yurtdışından gelenler sınır dışı edildi, etkinlik tertip komitesine gözaltılar yapıldı.
+1993 Lambda İstanbul’un kuruluşu: Temmuz’daki buluşmayı planlayan grup toplanmaya devam etti, “Lambda İstanbul” ismini almaya karar kılarak (Uluslararası Gey ve Lezbiyen Birliği (ILGA) üyesi oldu.
+1995 ‘Övünç Haftası’ ve yasaklamalar: Lezbiyen grup Venüs’ün Kızkardeşleri ile ‘Birinci Gay ve Lezbiyen Övünç Haftası’ planlandı; ancak valilik tarafından yasaklandı.
+1996-1997 İlk radyo programı: Açık Radyo’da bir buçuk yıl boyunca gerçekleştirdiği ‘Yüzde Yüz’ isimli radyo programı yapıldı.
+1998-2004 İstanbul ve Ankara buluşmaları: ‘İstanbuluşma’ ismiyle ilk kez Türkiyeli eşcinseller bir araya geldi. Bu buluşmalar altı ay aralıklarla Lambdaistanbul’un ev sahipliğinde ‘Güztanbul’, Ankara’da ise Kaos GL’nin ev sahipliğinde ‘Baharankara’ ismiyle çekitli etkinlikler yapıldı. Türkiyeli eşcinsellerin bir araya gelmesine olanak sağladı. Bu buluşmalar 2004 yılına kadar devam etti.
+````
+
+### P6: Lambda Istanbul - Wikipedia (314 words)
 
 https://ro.wikipedia.org/wiki/Lambda_Istanbul  
 
 ````text
 Lambda Istanbul
+
 | Lambda Istanbul |  | 
 | Înființare |  | 
 |---|---|
-| Domeniu de activitate | drepturile LGBT[*] | 
-| Țara | Turcia | 
+| Domeniu de activitate | drepturile LGBT[*]  | 
+| Țara |  Turcia  | 
 | Website | site oficial | 
-| Modifică date / text |  | 
+| Modifică date / text  |  | 
 Lambda Istanbul este o organizație LGBT din Turcia. A fost fondată în 1993 ca spațiu cultural pentru comunitatea LGBT și a devenit o organizație oficială în 2006. Evenimente Pride clandestine s-au desfășurat în Turcia începând cu anul 1993, iar cu participarea Lambda Istanbul, acestea au devenit marșuri publice.
 Organizația a fost dizolvată prin ordin în mai 2008, în urma unei decizii judecătorești.[1] Procurorii au susținut că obiectivele Lambda Istanbul erau „împotriva legii și a moralei”. Ordinul a fost criticat de Human Rights Watch[2] și Amnesty International.[3] Curtea Supremă de Apel a anulat acest ordin pe 25 noiembrie 2008,[4] iar pe 30 aprilie 2009, o instanță inferioară a acordat Lambda Istanbul permisiunea de a-și continua activitatea.[5]
 Agenda Lambda include:
@@ -141,19 +157,6 @@ Note
 - ↑ Turkey: Respect LGBT Rights to Freedom of Association Arhivat în , la Wayback Machine., OUTfront! Lesbian, Gay, Bisexual and Transgender Human Rights, Amnesty International.
 - ↑ Statement by ILGA-Europe Arhivat în , la Wayback Machine., ILGA-Europe, 30 aprilie 2009.
 - ↑ World News Briefs, Gay and Lesbian Times, 7 mai 2009.
-````
-
-### P6: Tarihçemiz - Lambdaistanbul (158 words)
-
-https://lambdaistanbul.org/tarihce/  
-
-````text
-Home » Tarihçemiz
-Temmuz 1993 ‘Cinsel Özgürlük Etkinlikleri’ yasaklamalar ve gözaltılar İstanbul’da ‘Cinsel Özgürlük Etkinlikleri’ ismiyle bir dizi panel ve söyleşi yapılması planlanmıştı. Bilimsel ve kültürel çalışmaların yer alacağı iki günlük bu uluslararası buluşma valilik tarafından yasaklandı. Yurtdışından gelenler sınır dışı edildi, etkinlik tertip komitesine gözaltılar yapıldı.
-1993 Lambda İstanbul’un kuruluşu: Temmuz’daki buluşmayı planlayan grup toplanmaya devam etti, “Lambda İstanbul” ismini almaya karar kılarak (Uluslararası Gey ve Lezbiyen Birliği (ILGA) üyesi oldu.
-1995 ‘Övünç Haftası’ ve yasaklamalar: Lezbiyen grup Venüs’ün Kızkardeşleri ile ‘Birinci Gay ve Lezbiyen Övünç Haftası’ planlandı; ancak valilik tarafından yasaklandı.
-1996-1997 İlk radyo programı: Açık Radyo’da bir buçuk yıl boyunca gerçekleştirdiği ‘Yüzde Yüz’ isimli radyo programı yapıldı.
-1998-2004 İstanbul ve Ankara buluşmaları: ‘İstanbuluşma’ ismiyle ilk kez Türkiyeli eşcinseller bir araya geldi. Bu buluşmalar altı ay aralıklarla Lambdaistanbul’un ev sahipliğinde ‘Güztanbul’, Ankara’da ise Kaos GL’nin ev sahipliğinde ‘Baharankara’ ismiyle çekitli etkinlikler yapıldı. Türkiyeli eşcinsellerin bir araya gelmesine olanak sağladı. Bu buluşmalar 2004 yılına kadar devam etti.
 ````
 
 ### P7: Tarihçemiz - Lambdaistanbul (134 words)
@@ -211,10 +214,18 @@ FACTS ALREADY VERIFIED:
 (none yet)
 
 PASSAGES:
-[P1] (from Lambda Istanbul - Wikipedia)
+[P1] (from History)
+20th Century
+ 
+In 1993, the group Lambda Istanbul is founded. It was a cultural safe-space for LGBT community in Turkey, the first of its kind in the area. It became an official Turkish organization in 1996. Lambda works to report human rights violations against LGBTs and amend the Turkish constitution to include laws, such as the recognition of same-sex marriage and the addition of gender and sexuality to the list of groups protected from discrimination. However, after years of growing and providing an accepting community for LGBT people the group was ordered to be dissolved by the Turkish Supreme Court in 2008 on the grounds that Lambda Istanbul's goals were "against the law and morality" of Turkey. The ruling was overturned later that year after criticism from Amnesty International and Human Rights Watch. Lambda Istanbul reformed in 2009 and continues to help the LGBT community today by providing centers and hosting movie screenings.
+The first gay pride parade was held in Istanbul in 2003 with 30 people participating. Since then the parade has grown to over 10,000 participants, including refugees from countries like Iraq that have strict and deadly laws against homosexuality.
+In September of 2011 Minister of Family and Social Policy Fatma Eahin met with an LGBT organization. She said that the government will actively work together with LGBT organizations. She submitted a proposal for the acceptance of LGBT individuals in the new constitution that the parliament plans to draft in the coming year. She is calling on members of the Parliament to handle the proposal positively. She asserted that “if freedom and equality is for everybody, then sexual orientation discrimination should be eliminated and rights of these LGBT citizens should be recognized.”
+
+[P2] (from Lambda Istanbul - Wikipedia)
 Lambda Istanbul
 | Lambda Istanbul |  | 
 |---|---|
+|  Original T-shirt designed for the first Christopher Street Day celebration march in 1993 |  | 
 | Website | lambdaistanbul.org | 
 |---|---|
 Lambda Istanbul is a Turkish LGBT organization. It was founded in 1993 as a cultural space for the LGBT community, and became an official organization in 2006. The association is organized by volunteers without a hierarchy.[1] Clandestine Pride events were held in Turkey starting in 1993, and with Lambda Istanbul participation, they became public marches.
@@ -237,12 +248,6 @@ References
 - ↑ Statement Archived 2010-04-20 at the Wayback Machine, ILGA Europe, April 30, 2009.
 - ↑ World News Briefs, Gay and Lesbian Times, May 7, 2009.
 
-[P2] (from History)
-20th Century
-In 1993, the group Lambda Istanbul is founded. It was a cultural safe-space for LGBT community in Turkey, the first of its kind in the area. It became an official Turkish organization in 1996. Lambda works to report human rights violations against LGBTs and amend the Turkish constitution to include laws, such as the recognition of same-sex marriage and the addition of gender and sexuality to the list of groups protected from discrimination. However, after years of growing and providing an accepting community for LGBT people the group was ordered to be dissolved by the Turkish Supreme Court in 2008 on the grounds that Lambda Istanbul's goals were "against the law and morality" of Turkey. The ruling was overturned later that year after criticism from Amnesty International and Human Rights Watch. Lambda Istanbul reformed in 2009 and continues to help the LGBT community today by providing centers and hosting movie screenings.
-The first gay pride parade was held in Istanbul in 2003 with 30 people participating. Since then the parade has grown to over 10,000 participants, including refugees from countries like Iraq that have strict and deadly laws against homosexuality.
-In September of 2011 Minister of Family and Social Policy Fatma Eahin met with an LGBT organization. She said that the government will actively work together with LGBT organizations. She submitted a proposal for the acceptance of LGBT individuals in the new constitution that the parliament plans to draft in the coming year. She is calling on members of the Parliament to handle the proposal positively. She asserted that “if freedom and equality is for everybody, then sexual orientation discrimination should be eliminated and rights of these LGBT citizens should be recognized.”
-
 [P3] (from Lambda Istanbul joins boycott campaign)
 Lambda Istanbul, A Turkish lesbian, gay, bisexual, and transgender organization, says they won't vote in the constitutional referendum on 12 September. 
 "These constitutional amendments has nothing to do with abolish discrimination against different languages, religions, ethnicities or sexes" Lambda Istanbul statement said. 
@@ -259,15 +264,24 @@ Istanbul hosts a variety of organizations and businesses that support and serve 
 Lambda Istanbul, founded in 1993, is one of Turkey’s oldest LGBTQ+ rights organizations. It provides legal assistance, organizes community events, and advocates for LGBTQ+ rights nationally. The organization played a central role in organizing the Istanbul Pride marches until 2015, when official bans were introduced.[25]
 SPoD (Social Policies, Gender Identity and Sexual Orientation Studies Association), based in Istanbul, works to promote equality through legal advocacy, social services, and mental health support. It also conducts training with municipalities to improve inclusion of LGBTQ individuals in public services.[26]
 
-[P5] (from Lambda Istanbul - Wikipedia)
+[P5] (from Tarihçemiz - Lambdaistanbul)
+Home » Tarihçemiz
+Temmuz 1993 ‘Cinsel Özgürlük Etkinlikleri’ yasaklamalar ve gözaltılar İstanbul’da ‘Cinsel Özgürlük Etkinlikleri’ ismiyle bir dizi panel ve söyleşi yapılması planlanmıştı. Bilimsel ve kültürel çalışmaların yer alacağı iki günlük bu uluslararası buluşma valilik tarafından yasaklandı. Yurtdışından gelenler sınır dışı edildi, etkinlik tertip komitesine gözaltılar yapıldı.
+1993 Lambda İstanbul’un kuruluşu: Temmuz’daki buluşmayı planlayan grup toplanmaya devam etti, “Lambda İstanbul” ismini almaya karar kılarak (Uluslararası Gey ve Lezbiyen Birliği (ILGA) üyesi oldu.
+1995 ‘Övünç Haftası’ ve yasaklamalar: Lezbiyen grup Venüs’ün Kızkardeşleri ile ‘Birinci Gay ve Lezbiyen Övünç Haftası’ planlandı; ancak valilik tarafından yasaklandı.
+1996-1997 İlk radyo programı: Açık Radyo’da bir buçuk yıl boyunca gerçekleştirdiği ‘Yüzde Yüz’ isimli radyo programı yapıldı.
+1998-2004 İstanbul ve Ankara buluşmaları: ‘İstanbuluşma’ ismiyle ilk kez Türkiyeli eşcinseller bir araya geldi. Bu buluşmalar altı ay aralıklarla Lambdaistanbul’un ev sahipliğinde ‘Güztanbul’, Ankara’da ise Kaos GL’nin ev sahipliğinde ‘Baharankara’ ismiyle çekitli etkinlikler yapıldı. Türkiyeli eşcinsellerin bir araya gelmesine olanak sağladı. Bu buluşmalar 2004 yılına kadar devam etti.
+
+[P6] (from Lambda Istanbul - Wikipedia)
 Lambda Istanbul
+
 | Lambda Istanbul |  | 
 | Înființare |  | 
 |---|---|
-| Domeniu de activitate | drepturile LGBT[*] | 
-| Țara | Turcia | 
+| Domeniu de activitate | drepturile LGBT[*]  | 
+| Țara |  Turcia  | 
 | Website | site oficial | 
-| Modifică date / text |  | 
+| Modifică date / text  |  | 
 Lambda Istanbul este o organizație LGBT din Turcia. A fost fondată în 1993 ca spațiu cultural pentru comunitatea LGBT și a devenit o organizație oficială în 2006. Evenimente Pride clandestine s-au desfășurat în Turcia începând cu anul 1993, iar cu participarea Lambda Istanbul, acestea au devenit marșuri publice.
 Organizația a fost dizolvată prin ordin în mai 2008, în urma unei decizii judecătorești.[1] Procurorii au susținut că obiectivele Lambda Istanbul erau „împotriva legii și a moralei”. Ordinul a fost criticat de Human Rights Watch[2] și Amnesty International.[3] Curtea Supremă de Apel a anulat acest ordin pe 25 noiembrie 2008,[4] iar pe 30 aprilie 2009, o instanță inferioară a acordat Lambda Istanbul permisiunea de a-și continua activitatea.[5]
 Agenda Lambda include:
@@ -280,14 +294,6 @@ Note
 - ↑ Turkey: Respect LGBT Rights to Freedom of Association Arhivat în , la Wayback Machine., OUTfront! Lesbian, Gay, Bisexual and Transgender Human Rights, Amnesty International.
 - ↑ Statement by ILGA-Europe Arhivat în , la Wayback Machine., ILGA-Europe, 30 aprilie 2009.
 - ↑ World News Briefs, Gay and Lesbian Times, 7 mai 2009.
-
-[P6] (from Tarihçemiz - Lambdaistanbul)
-Home » Tarihçemiz
-Temmuz 1993 ‘Cinsel Özgürlük Etkinlikleri’ yasaklamalar ve gözaltılar İstanbul’da ‘Cinsel Özgürlük Etkinlikleri’ ismiyle bir dizi panel ve söyleşi yapılması planlanmıştı. Bilimsel ve kültürel çalışmaların yer alacağı iki günlük bu uluslararası buluşma valilik tarafından yasaklandı. Yurtdışından gelenler sınır dışı edildi, etkinlik tertip komitesine gözaltılar yapıldı.
-1993 Lambda İstanbul’un kuruluşu: Temmuz’daki buluşmayı planlayan grup toplanmaya devam etti, “Lambda İstanbul” ismini almaya karar kılarak (Uluslararası Gey ve Lezbiyen Birliği (ILGA) üyesi oldu.
-1995 ‘Övünç Haftası’ ve yasaklamalar: Lezbiyen grup Venüs’ün Kızkardeşleri ile ‘Birinci Gay ve Lezbiyen Övünç Haftası’ planlandı; ancak valilik tarafından yasaklandı.
-1996-1997 İlk radyo programı: Açık Radyo’da bir buçuk yıl boyunca gerçekleştirdiği ‘Yüzde Yüz’ isimli radyo programı yapıldı.
-1998-2004 İstanbul ve Ankara buluşmaları: ‘İstanbuluşma’ ismiyle ilk kez Türkiyeli eşcinseller bir araya geldi. Bu buluşmalar altı ay aralıklarla Lambdaistanbul’un ev sahipliğinde ‘Güztanbul’, Ankara’da ise Kaos GL’nin ev sahipliğinde ‘Baharankara’ ismiyle çekitli etkinlikler yapıldı. Türkiyeli eşcinsellerin bir araya gelmesine olanak sağladı. Bu buluşmalar 2004 yılına kadar devam etti.
 
 [P7] (from Tarihçemiz - Lambdaistanbul)
 2006 Dernek kuruldu: 2006 yılında Lambda İstanbul Lezbiyen, Gey, Biseksüel, Travesti, Transeksüel Kadın ve Erkekler Arası Dayanışma Derneği ismiyle resmi dernek statüsü kazandı.

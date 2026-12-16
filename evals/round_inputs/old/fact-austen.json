@@ -13,11 +13,19 @@
  ],
  "search_calls": [
   {
+   "provider": "wikipedia",
+   "query": "wrote novel Pride Prejudice",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
    "provider": "exa",
    "query": "Who wrote the novel Pride and Prejudice?",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.812,
+   "seconds": 1.265,
    "error": ""
   },
   {
@@ -25,7 +33,7 @@
    "query": "Who wrote the novel Pride and Prejudice?",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.859,
+   "seconds": 1.515,
    "error": ""
   },
   {
@@ -33,7 +41,7 @@
    "query": "wrote novel Pride Prejudice",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.047,
+   "seconds": 1.531,
    "error": ""
   },
   {
@@ -41,15 +49,7 @@
    "query": "Who wrote the novel Pride and Prejudice?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.297,
-   "error": ""
-  },
-  {
-   "provider": "wikipedia",
-   "query": "wrote novel Pride Prejudice",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.282,
+   "seconds": 2.14,
    "error": ""
   },
   {
@@ -57,7 +57,7 @@
    "query": "Who wrote the novel Pride and Prejudice?",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.562,
+   "seconds": 2.218,
    "error": ""
   },
   {
@@ -65,7 +65,7 @@
    "query": "wrote novel Pride Prejudice",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.766,
+   "seconds": 3.578,
    "error": ""
   },
   {
@@ -73,13 +73,13 @@
    "query": "wrote novel Pride Prejudice",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.969,
+   "seconds": 3.843,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "exa": 2,
   "wikipedia": 2,
+  "exa": 2,
   "tavily": 2,
   "jina": 2
  },
@@ -96,33 +96,33 @@
    },
    {
     "rank": 2,
+    "url": "https://janeausten.co.uk/blogs/pride-and-prejudice/pride-and-prejudice-an-overview",
+    "title": "Pride and Prejudice by Jane Austen | History, Plot & Facts - Jane Austen articles and blog",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
     "url": "https://janeaustens.house/jane-austen/novels/pride-and-prejudice/",
     "title": "Pride and Prejudice | Jane Austen's House",
     "provider": "exa"
    },
    {
-    "rank": 3,
-    "url": "https://readifyai.com/books/Pride%20and%20Prejudice",
-    "title": "Pride and Prejudice — Readipedia",
-    "provider": "tavily"
-   },
-   {
     "rank": 4,
-    "url": "https://kids.britannica.com/students/article/Pride-and-Prejudice/333733",
-    "title": "Pride and Prejudice\n                    \n                \n                - Students | Britannica Kids | Homework Help",
-    "provider": "exa"
-   },
-   {
-    "rank": 5,
-    "url": "https://asmr.education/faq/lover/who-wrote-pride-and-prejudice-jane-austen",
-    "title": "Who Wrote Pride and Prejudice? Author Jane Austen Explained · asmr.education",
-    "provider": "tavily"
-   },
-   {
-    "rank": 6,
     "url": "https://www.goodreads.com/en/book/show/129915654-pride-and-prejudice",
     "title": "Pride and Prejudice by Jane Austen",
     "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice_and_Zombies",
+    "title": "Pride and Prejudice and Zombies",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://kids.britannica.com/students/article/Pride-and-Prejudice/333733",
+    "title": "Pride and Prejudice\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+    "provider": "exa"
    }
   ],
   "wrote novel Pride Prejudice": [
@@ -134,21 +134,21 @@
    },
    {
     "rank": 2,
-    "url": "https://www.jasna.org/austen/works/pride-prejudice/",
-    "title": "Pride and Prejudice",
-    "provider": "exa"
-   },
-   {
-    "rank": 3,
     "url": "https://janeaustens.house/jane-austen/novels/pride-and-prejudice/",
     "title": "Pride and Prejudice | Jane Austen's House",
     "provider": "exa"
    },
    {
-    "rank": 4,
-    "url": "https://kids.britannica.com/students/article/Pride-and-Prejudice/333733",
-    "title": "Pride and Prejudice\n                    \n                \n                - Students | Britannica Kids | Homework Help",
+    "rank": 3,
+    "url": "https://www.jasna.org/austen/works/pride-prejudice/",
+    "title": "Pride and Prejudice",
     "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.britannica.com/topic/Pride-and-Prejudice",
+    "title": "Pride and Prejudice | Summary, Characters, Author, Book ...",
+    "provider": "jina"
    },
    {
     "rank": 5,
@@ -158,95 +158,85 @@
    },
    {
     "rank": 6,
-    "url": "https://janeausten.co.uk/blogs/pride-and-prejudice/pride-and-prejudice-an-overview?srsltid=AY6E960vgQhIKSadgDzalwMI2DEzPNl1-palMn-cuM7w1KyGQI4GVBqj",
-    "title": "Pride and Prejudice by Jane Austen | History, Plot & Facts",
-    "provider": "jina"
+    "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice_and_Zombies",
+    "title": "Pride and Prejudice and Zombies",
+    "provider": "wikipedia"
    }
   ]
  },
  "pages": [
   {
    "rank": 1,
-   "url": "https://readifyai.com/books/Pride%20and%20Prejudice",
-   "site": "readifyai.com",
-   "title": "Pride and Prejudice — Readipedia",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 2654
-  },
-  {
-   "rank": 2,
-   "url": "https://asmr.education/faq/lover/who-wrote-pride-and-prejudice-jane-austen",
-   "site": "asmr.education",
-   "title": "Who Wrote Pride and Prejudice? Author Jane Austen Explained · asmr.education",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 9556
-  },
-  {
-   "rank": 3,
    "url": "https://janeausten.co.uk/blogs/pride-and-prejudice/pride-and-prejudice-an-overview",
    "site": "janeausten.co.uk",
    "title": "Pride and Prejudice by Jane Austen | History, Plot & Facts - Jane Austen articles and blog",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 18422
+   "chars": 18424
   },
   {
-   "rank": 4,
+   "rank": 2,
    "url": "https://www.goodreads.com/en/book/show/129915654-pride-and-prejudice",
    "site": "goodreads.com",
    "title": "Pride and Prejudice by Jane Austen",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 66325
+   "chars": 66352
   },
   {
-   "rank": 5,
-   "url": "https://janeausten.co.uk/blogs/pride-and-prejudice/pride-and-prejudice-an-overview?srsltid=AY6E960vgQhIKSadgDzalwMI2DEzPNl1-palMn-cuM7w1KyGQI4GVBqj",
-   "site": "janeausten.co.uk",
-   "title": "Pride and Prejudice by Jane Austen | History, Plot & Facts",
-   "verdict": "duplicate",
-   "note": "same page as https://janeausten.co.uk/blogs/pride-and-prejudice/pride-and-prejudice-an-overview",
-   "via": "",
-   "chars": 18422
-  },
-  {
-   "rank": 6,
+   "rank": 3,
    "url": "https://www.jasna.org/austen/works/pride-prejudice/",
    "site": "jasna.org",
    "title": "Pride and Prejudice",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 3834
+   "chars": 3897
   },
   {
-   "rank": 7,
+   "rank": 4,
    "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
    "site": "en.wikipedia.org",
    "title": "Pride and Prejudice",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 88466
+   "chars": 88524
   },
   {
-   "rank": 8,
+   "rank": 5,
    "url": "https://janeaustens.house/jane-austen/novels/pride-and-prejudice/",
    "site": "janeaustens.house",
    "title": "Pride and Prejudice | Jane Austen's House",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 1496
+   "chars": 1665
   },
   {
-   "rank": 9,
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice_and_Zombies",
+   "site": "en.wikipedia.org",
+   "title": "Pride and Prejudice and Zombies",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17903
+  },
+  {
+   "rank": 7,
+   "url": "https://www.britannica.com/topic/Pride-and-Prejudice",
+   "site": "britannica.com",
+   "title": "Pride and Prejudice | Summary, Characters, Author, Book ...",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4587
+  },
+  {
+   "rank": 8,
    "url": "https://kids.britannica.com/students/article/Pride-and-Prejudice/333733",
    "site": "kids.britannica.com",
    "title": "Pride and Prejudice\n                    \n                \n                - Students | Britannica Kids | Homework Help",
@@ -260,15 +250,6 @@
  "passages": [
   {
    "id": "P1",
-   "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
-   "title": "Pride and Prejudice - Wikipedia",
-   "start": 556,
-   "context": "",
-   "words": 150,
-   "text": "Pride and Prejudice is a novel by English author Jane Austen. Written when she was aged 20–21, it was her third novel written and became the second to see print when it was published in 1813. A novel of manners, it follows the character development of Elizabeth Bennet, the protagonist of the book, who learns about the repercussions of hasty judgments and comes to appreciate the difference between superficial goodness and actual goodness.\nPride and Prejudice has consistently appeared near the top of lists of \"most-loved books\" among literary scholars and the reading public. It has become one of the most popular novels in English literature, with over 20 million copies sold, and has inspired many derivatives in modern literature.[1][2] For more than a century, dramatic adaptations, reprints, unofficial sequels, films, and TV versions of Pride and Prejudice have portrayed the characters and themes of the novel, reaching mass audiences.[3]"
-  },
-  {
-   "id": "P2",
    "url": "https://janeausten.co.uk/blogs/pride-and-prejudice/pride-and-prejudice-an-overview",
    "title": "Pride and Prejudice by Jane Austen | History, Plot & Facts - Jane Austen articles and blog",
    "start": 978,
@@ -277,16 +258,16 @@
    "text": "Who Wrote Pride and Prejudice?\nPride and Prejudice was written by Jane Austen. It was her second published novel, following Sense and Sensibility in 1811, and like all of her novels published during her lifetime it did not carry her name; the title page simply read \"By the Author of Sense and Sensibility\". Austen was just twenty when she began the story. For more on her other novels, see The Novels of Jane Austen: A Primer or Refresher.\nWhen Was Pride and Prejudice Written?\nFirst published on the 28th of January in 1813, Pride and Prejudice was Jane Austen's second novel to be printed and its manuscript was initially written between 1796 and 1797 in Steventon, Hampshire. Austen completed the manuscript when she lived in the rectory and originally titled the novel First Impressions. On 1 November 1797, Austen's father gave the draft to the London bookseller Thomas Cadell in the hopes of it being published, but Cadell rejected the novel. The unpublished manuscript was returned to Austen and stayed in her possession for some time."
   },
   {
-   "id": "P3",
-   "url": "https://asmr.education/faq/lover/who-wrote-pride-and-prejudice-jane-austen",
-   "title": "Who Wrote Pride and Prejudice? Author Jane Austen Explained",
-   "start": 0,
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
+   "title": "Pride and Prejudice - Wikipedia",
+   "start": 603,
    "context": "",
-   "words": 167,
-   "text": "Who wrote the classic novel 'Pride and Prejudice'?\nFew opening lines in English literature carry as much quiet electricity as \"It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.\" That sentence, laced with irony and social observation, has echoed through more than two centuries of reading, adaptation, and cultural conversation. The novel it belongs to, Pride and Prejudice, was written by Jane Austen and first published in January 1813. Understanding the author behind this work means stepping into the world of Regency England, a rural parsonage, and a young woman whose sharp wit reshaped the trajectory of the novel as a literary form.\nTL;DR: Pride and Prejudice was written by Jane Austen and published in 1813. Austen composed the story during her years in Hampshire, England, drawing on keen social observation and a gift for ironic prose. The novel remains one of the most widely read and adapted works in the English language."
+   "words": 150,
+   "text": "Pride and Prejudice is a novel by English author Jane Austen. Written when she was aged 20–21, it was her third novel written and became the second to see print when it was published in 1813. A novel of manners, it follows the character development of Elizabeth Bennet, the protagonist of the book, who learns about the repercussions of hasty judgments and comes to appreciate the difference between superficial goodness and actual goodness.\nPride and Prejudice has consistently appeared near the top of lists of \"most-loved books\" among literary scholars and the reading public. It has become one of the most popular novels in English literature, with over 20 million copies sold, and has inspired many derivatives in modern literature.[1][2] For more than a century, dramatic adaptations, reprints, unofficial sequels, films, and TV versions of Pride and Prejudice have portrayed the characters and themes of the novel, reaching mass audiences.[3]"
   },
   {
-   "id": "P4",
+   "id": "P3",
    "url": "https://janeausten.co.uk/blogs/pride-and-prejudice/pride-and-prejudice-an-overview",
    "title": "Pride and Prejudice by Jane Austen | History, Plot & Facts - Jane Austen articles and blog",
    "start": 4755,
@@ -295,40 +276,49 @@
    "text": "How Was the Novel Received?\nThe novel was well received, with three favourable reviews in the first months following publication. Jan Fergus calls it \"her most popular novel, both with the public and with her family and friends\", and quotes David Gilson's A Bibliography of Jane Austen (Clarendon, 1982), where it is stated that Pride and Prejudice was referred to as \"the fashionable novel\" by Anne Isabella Milbanke, later to be the wife of Lord Byron. However, others did not agree. Charlotte Brontë wrote to noted critic and reviewer George Henry Lewes after reading his review published in Fraser's Magazine in 1847. He had praised Jane Austen's work and declared that he\n\"...would rather have written Pride and Prejudice, or Tom Jones, than any of the Waverley Novels\"."
   },
   {
-   "id": "P5",
-   "url": "https://asmr.education/faq/lover/who-wrote-pride-and-prejudice-jane-austen",
-   "title": "Who Wrote Pride and Prejudice? Author Jane Austen Explained",
-   "start": 7569,
+   "id": "P4",
+   "url": "https://janeaustens.house/jane-austen/novels/pride-and-prejudice/",
+   "title": "Pride and Prejudice | Jane Austen's House",
+   "start": 0,
    "context": "",
-   "words": 126,
-   "text": "Austen's influence extends well beyond the boundaries of literary fiction. Her narrative techniques informed generations of novelists, from George Eliot to Zadie Smith. Her thematic concerns with social performance, economic pressure, and the gap between appearance and reality resonate in contemporary storytelling across media. To ask who wrote Pride and Prejudice is to open a door into one of the richest literary legacies in the Western canon, one that began in a Hampshire parsonage with a young woman, a pen, and an uncommonly sharp eye.\nKey takeaways\n- Pride and Prejudice was written by Jane Austen and first published in January 1813 by Thomas Egerton in London.\n- Austen originally drafted the novel around 1796 under the title First Impressions and revised it significantly before publication."
+   "words": 274,
+   "text": "Pride and Prejudice\nJane Austen’s second published novel was Pride & Prejudice. Set amongst the landed gentry in the South of England, it explores contemporary anxiety around courtship, reputation and social expectations for women. The story centres on the Bennet family, whose five unmarried daughters are not in line to inherit their family estate and must therefore marry to secure their livelihoods. The heroine, Elizabeth Bennet, champions the importance of marrying for mutual love and respect, rather than for wealth or status, although in the end she manages to achieve both in her own marriage to Mr Darcy.\nJane first drafted the novel in 1796 in Steventon following a visit to Rowling, her brother Edward’s home in Kent. At this time the novel was called First Impressions. Jane extensively revised her manuscript from 1811-1812 in Chawton, at which time she also gave it a new title, Pride & Prejudice.\nAfter the success of Sense & Sensibility, Egerton agreed to publish Pride & Prejudice at his own risk (rather than on commission), by purchasing the copyright. Jane had wished for £150 but accepted the negotiated £110. Pride & Prejudice was published in January 1813; building on her previous success, the title page described the novel as being ‘By the Author of “Sense & Sensibility”’. The first edition sold out quickly, followed by a second edition later that year and a third in 1817. Since Egerton had purchased the copyright, he profited from these sales whilst Jane did not.\n \nFirst edition of Pride & Prejudice in three volumes, from the Museum’s collection\n \nTitle page of the first edition of Pride & Prejudice, from the Museum’s collection"
   },
   {
-   "id": "P6",
+   "id": "P5",
    "url": "https://www.jasna.org/austen/works/pride-prejudice/",
    "title": "Pride and Prejudice",
-   "start": 1492,
+   "start": 1554,
    "context": "",
    "words": 148,
    "text": "Based on the success of her first novel, Thomas Egerton offered Jane Austen £110 for the copyright to Pride and Prejudice. In return, he would pay for printing and advertising the novel himself and keep the profits, relieving the author and her brother Henry from the onus of managing the publication process. Austen agreed to the arrangement, and the novel was announced for sale in an ad in the Morning Chronicle on January 28, 1813: a three-volume set priced at 18 shillings. The title page credited the novel to “the Author of Sense and Sensibility.”\nPride and Prejudice was so well-received that Egerton printed a second edition in the fall of 1813, and a third edition in 1817. Unfortunately, the publisher made more money on Pride and Prejudice than the author did. Even so, the release of her second novel was a joyful event for the 37-year-old author."
   },
   {
-   "id": "P7",
+   "id": "P6",
    "url": "https://janeausten.co.uk/blogs/pride-and-prejudice/pride-and-prejudice-an-overview",
    "title": "Pride and Prejudice by Jane Austen | History, Plot & Facts - Jane Austen articles and blog",
-   "start": 2022,
+   "start": 0,
    "context": "",
-   "words": 147,
-   "text": "According to a note kept by her sister Cassandra Austen, Jane began First Impressions in October 1796 and finished it in August 1797, so the first draft took her around ten months.\nFrom First Impressions to Pride and Prejudice\nAusten revised the manuscript for First Impressions, with significant revisions between 1811 and 1812, and renamed the story Pride and Prejudice. In renaming the novel, Austen probably had in mind the \"sufferings and oppositions\" summarised in the final chapter of Fanny Burney's Cecilia, called \"Pride and Prejudice\", where the phrase appears three times in block capitals. It is possible that the novel's original title was altered to avoid confusion with other works. In the years between the completion of First Impressions and its revision into Pride and Prejudice, two other works had been published under that name: a novel by Margaret Holford and a comedy by Horace Smith."
+   "words": 49,
+   "text": "Pride and Prejudice by Jane Austen: An Overview\nPride and Prejudice is Jane Austen's most popular novel. First drafted in 1796–97 as First Impressions and published on 28 January 1813, it follows Elizabeth Bennet and the proud Mr Darcy as first impressions give way to understanding and, eventually, love."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.britannica.com/topic/Pride-and-Prejudice",
+   "title": "Pride and Prejudice | Summary, Characters, Author, Book, Movie, Netflix, Quotes, & Facts | Britannica",
+   "start": 0,
+   "context": "",
+   "words": 145,
+   "text": "Pride and Prejudice\n When was Pride and Prejudice written? \n When does Pride and Prejudice take place? \n How many Pride and Prejudice movies are there? \n What is the plot of Pride and Prejudice? \n Who is the author of Pride and Prejudice? \n What is the first sentence of Pride and Prejudice? \nNews •\nPride and Prejudice, romantic novel of manners by English author Jane Austen, published anonymously in three volumes in 1813. A classic of English literature, written with incisive wit and superb character delineation, it follows Elizabeth Bennet, the daughter of a country gentleman, as she navigates social expectations, family pressures, and her shifting—and initially misjudged—relationship with the wealthy, reserved Fitzwilliam Darcy. It was Austen’s second published novel. Upon publication, Pride and Prejudice was well received by critics and readers. The first edition sold out within the first year, and it never went out of print."
   },
   {
    "id": "P8",
-   "url": "https://asmr.education/faq/lover/who-wrote-pride-and-prejudice-jane-austen",
-   "title": "Who Wrote Pride and Prejudice? Author Jane Austen Explained",
-   "start": 1685,
+   "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
+   "title": "Pride and Prejudice - Wikipedia",
+   "start": 59680,
    "context": "",
-   "words": 103,
-   "text": "Austen began drafting what would become Pride and Prejudice around 1796 or 1797, initially titling it First Impressions. Her father offered the manuscript to a London publisher, who declined it sight unseen. The novel sat unpublished for over fifteen years before Austen revised it and sold the rights to Thomas Egerton, who released it in three volumes. By that time, Austen had already published Sense and Sensibility (1811) and was gaining a modest but appreciative readership. She published all her novels anonymously, credited only as \"By a Lady\" or \"By the Author of\" a previous work.\nWhat Makes Pride and Prejudice a Classic"
+   "words": 83,
+   "text": "Walter Scott wrote in his journal, \"Read again and for the third time at least, Miss Austen's very finely written novel of Pride and Prejudice.\"[73]\n20th century\n[edit]\nYou could not shock her more than she shocks me,\nBeside her Joyce seems innocent as grass.\nIt makes me most uncomfortable to see\nAn English spinster of the middle class\nDescribe the amorous effects of 'brass',\nReveal so frankly and with such sobriety\nThe economic basis of society.\nW. H. Auden (1937) on Austen[69]"
   }
  ],
  "finding": {
@@ -337,7 +327,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWho wrote the novel Pride and Prejudice?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Pride and Prejudice - Wikipedia)\nPride and Prejudice is a novel by English author Jane Austen. Written when she was aged 20–21, it was her third novel written and became the second to see print when it was published in 1813. A novel of manners, it follows the character development of Elizabeth Bennet, the protagonist of the book, who learns about the repercussions of hasty judgments and comes to appreciate the difference between superficial goodness and actual goodness.\nPride and Prejudice has consistently appeared near the top of lists of \"most-loved books\" among literary scholars and the reading public. It has become one of the most popular novels in English literature, with over 20 million copies sold, and has inspired many derivatives in modern literature.[1][2] For more than a century, dramatic adaptations, reprints, unofficial sequels, films, and TV versions of Pride and Prejudice have portrayed the characters and themes of the novel, reaching mass audiences.[3]\n\n[P2] (from Pride and Prejudice by Jane Austen | History, Plot & Facts - Jane Austen articles and blog)\nWho Wrote Pride and Prejudice?\nPride and Prejudice was written by Jane Austen. It was her second published novel, following Sense and Sensibility in 1811, and like all of her novels published during her lifetime it did not carry her name; the title page simply read \"By the Author of Sense and Sensibility\". Austen was just twenty when she began the story. For more on her other novels, see The Novels of Jane Austen: A Primer or Refresher.\nWhen Was Pride and Prejudice Written?\nFirst published on the 28th of January in 1813, Pride and Prejudice was Jane Austen's second novel to be printed and its manuscript was initially written between 1796 and 1797 in Steventon, Hampshire. Austen completed the manuscript when she lived in the rectory and originally titled the novel First Impressions. On 1 November 1797, Austen's father gave the draft to the London bookseller Thomas Cadell in the hopes of it being published, but Cadell rejected the novel. The unpublished manuscript was returned to Austen and stayed in her possession for some time.\n\n[P3] (from Who Wrote Pride and Prejudice? Author Jane Austen Explained)\nWho wrote the classic novel 'Pride and Prejudice'?\nFew opening lines in English literature carry as much quiet electricity as \"It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.\" That sentence, laced with irony and social observation, has echoed through more than two centuries of reading, adaptation, and cultural conversation. The novel it belongs to, Pride and Prejudice, was written by Jane Austen and first published in January 1813. Understanding the author behind this work means stepping into the world of Regency England, a rural parsonage, and a young woman whose sharp wit reshaped the trajectory of the novel as a literary form.\nTL;DR: Pride and Prejudice was written by Jane Austen and published in 1813. Austen composed the story during her years in Hampshire, England, drawing on keen social observation and a gift for ironic prose. The novel remains one of the most widely read and adapted works in the English language.\n\n[P4] (from Pride and Prejudice by Jane Austen | History, Plot & Facts - Jane Austen articles and blog)\nHow Was the Novel Received?\nThe novel was well received, with three favourable reviews in the first months following publication. Jan Fergus calls it \"her most popular novel, both with the public and with her family and friends\", and quotes David Gilson's A Bibliography of Jane Austen (Clarendon, 1982), where it is stated that Pride and Prejudice was referred to as \"the fashionable novel\" by Anne Isabella Milbanke, later to be the wife of Lord Byron. However, others did not agree. Charlotte Brontë wrote to noted critic and reviewer George Henry Lewes after reading his review published in Fraser's Magazine in 1847. He had praised Jane Austen's work and declared that he\n\"...would rather have written Pride and Prejudice, or Tom Jones, than any of the Waverley Novels\".\n\n[P5] (from Who Wrote Pride and Prejudice? Author Jane Austen Explained)\nAusten's influence extends well beyond the boundaries of literary fiction. Her narrative techniques informed generations of novelists, from George Eliot to Zadie Smith. Her thematic concerns with social performance, economic pressure, and the gap between appearance and reality resonate in contemporary storytelling across media. To ask who wrote Pride and Prejudice is to open a door into one of the richest literary legacies in the Western canon, one that began in a Hampshire parsonage with a young woman, a pen, and an uncommonly sharp eye.\nKey takeaways\n- Pride and Prejudice was written by Jane Austen and first published in January 1813 by Thomas Egerton in London.\n- Austen originally drafted the novel around 1796 under the title First Impressions and revised it significantly before publication.\n\n[P6] (from Pride and Prejudice)\nBased on the success of her first novel, Thomas Egerton offered Jane Austen £110 for the copyright to Pride and Prejudice. In return, he would pay for printing and advertising the novel himself and keep the profits, relieving the author and her brother Henry from the onus of managing the publication process. Austen agreed to the arrangement, and the novel was announced for sale in an ad in the Morning Chronicle on January 28, 1813: a three-volume set priced at 18 shillings. The title page credited the novel to “the Author of Sense and Sensibility.”\nPride and Prejudice was so well-received that Egerton printed a second edition in the fall of 1813, and a third edition in 1817. Unfortunately, the publisher made more money on Pride and Prejudice than the author did. Even so, the release of her second novel was a joyful event for the 37-year-old author.\n\n[P7] (from Pride and Prejudice by Jane Austen | History, Plot & Facts - Jane Austen articles and blog)\nAccording to a note kept by her sister Cassandra Austen, Jane began First Impressions in October 1796 and finished it in August 1797, so the first draft took her around ten months.\nFrom First Impressions to Pride and Prejudice\nAusten revised the manuscript for First Impressions, with significant revisions between 1811 and 1812, and renamed the story Pride and Prejudice. In renaming the novel, Austen probably had in mind the \"sufferings and oppositions\" summarised in the final chapter of Fanny Burney's Cecilia, called \"Pride and Prejudice\", where the phrase appears three times in block capitals. It is possible that the novel's original title was altered to avoid confusion with other works. In the years between the completion of First Impressions and its revision into Pride and Prejudice, two other works had been published under that name: a novel by Margaret Holford and a comedy by Horace Smith.\n\n[P8] (from Who Wrote Pride and Prejudice? Author Jane Austen Explained)\nAusten began drafting what would become Pride and Prejudice around 1796 or 1797, initially titling it First Impressions. Her father offered the manuscript to a London publisher, who declined it sight unseen. The novel sat unpublished for over fifteen years before Austen revised it and sold the rights to Thomas Egerton, who released it in three volumes. By that time, Austen had already published Sense and Sensibility (1811) and was gaining a modest but appreciative readership. She published all her novels anonymously, credited only as \"By a Lady\" or \"By the Author of\" a previous work.\nWhat Makes Pride and Prejudice a Classic\n"
+  "user": "QUESTION:\nWho wrote the novel Pride and Prejudice?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Pride and Prejudice by Jane Austen | History, Plot & Facts - Jane Austen articles and blog)\nWho Wrote Pride and Prejudice?\nPride and Prejudice was written by Jane Austen. It was her second published novel, following Sense and Sensibility in 1811, and like all of her novels published during her lifetime it did not carry her name; the title page simply read \"By the Author of Sense and Sensibility\". Austen was just twenty when she began the story. For more on her other novels, see The Novels of Jane Austen: A Primer or Refresher.\nWhen Was Pride and Prejudice Written?\nFirst published on the 28th of January in 1813, Pride and Prejudice was Jane Austen's second novel to be printed and its manuscript was initially written between 1796 and 1797 in Steventon, Hampshire. Austen completed the manuscript when she lived in the rectory and originally titled the novel First Impressions. On 1 November 1797, Austen's father gave the draft to the London bookseller Thomas Cadell in the hopes of it being published, but Cadell rejected the novel. The unpublished manuscript was returned to Austen and stayed in her possession for some time.\n\n[P2] (from Pride and Prejudice - Wikipedia)\nPride and Prejudice is a novel by English author Jane Austen. Written when she was aged 20–21, it was her third novel written and became the second to see print when it was published in 1813. A novel of manners, it follows the character development of Elizabeth Bennet, the protagonist of the book, who learns about the repercussions of hasty judgments and comes to appreciate the difference between superficial goodness and actual goodness.\nPride and Prejudice has consistently appeared near the top of lists of \"most-loved books\" among literary scholars and the reading public. It has become one of the most popular novels in English literature, with over 20 million copies sold, and has inspired many derivatives in modern literature.[1][2] For more than a century, dramatic adaptations, reprints, unofficial sequels, films, and TV versions of Pride and Prejudice have portrayed the characters and themes of the novel, reaching mass audiences.[3]\n\n[P3] (from Pride and Prejudice by Jane Austen | History, Plot & Facts - Jane Austen articles and blog)\nHow Was the Novel Received?\nThe novel was well received, with three favourable reviews in the first months following publication. Jan Fergus calls it \"her most popular novel, both with the public and with her family and friends\", and quotes David Gilson's A Bibliography of Jane Austen (Clarendon, 1982), where it is stated that Pride and Prejudice was referred to as \"the fashionable novel\" by Anne Isabella Milbanke, later to be the wife of Lord Byron. However, others did not agree. Charlotte Brontë wrote to noted critic and reviewer George Henry Lewes after reading his review published in Fraser's Magazine in 1847. He had praised Jane Austen's work and declared that he\n\"...would rather have written Pride and Prejudice, or Tom Jones, than any of the Waverley Novels\".\n\n[P4] (from Pride and Prejudice | Jane Austen's House)\nPride and Prejudice\nJane Austen’s second published novel was Pride & Prejudice. Set amongst the landed gentry in the South of England, it explores contemporary anxiety around courtship, reputation and social expectations for women. The story centres on the Bennet family, whose five unmarried daughters are not in line to inherit their family estate and must therefore marry to secure their livelihoods. The heroine, Elizabeth Bennet, champions the importance of marrying for mutual love and respect, rather than for wealth or status, although in the end she manages to achieve both in her own marriage to Mr Darcy.\nJane first drafted the novel in 1796 in Steventon following a visit to Rowling, her brother Edward’s home in Kent. At this time the novel was called First Impressions. Jane extensively revised her manuscript from 1811-1812 in Chawton, at which time she also gave it a new title, Pride & Prejudice.\nAfter the success of Sense & Sensibility, Egerton agreed to publish Pride & Prejudice at his own risk (rather than on commission), by purchasing the copyright. Jane had wished for £150 but accepted the negotiated £110. Pride & Prejudice was published in January 1813; building on her previous success, the title page described the novel as being ‘By the Author of “Sense & Sensibility”’. The first edition sold out quickly, followed by a second edition later that year and a third in 1817. Since Egerton had purchased the copyright, he profited from these sales whilst Jane did not.\n \nFirst edition of Pride & Prejudice in three volumes, from the Museum’s collection\n \nTitle page of the first edition of Pride & Prejudice, from the Museum’s collection\n\n[P5] (from Pride and Prejudice)\nBased on the success of her first novel, Thomas Egerton offered Jane Austen £110 for the copyright to Pride and Prejudice. In return, he would pay for printing and advertising the novel himself and keep the profits, relieving the author and her brother Henry from the onus of managing the publication process. Austen agreed to the arrangement, and the novel was announced for sale in an ad in the Morning Chronicle on January 28, 1813: a three-volume set priced at 18 shillings. The title page credited the novel to “the Author of Sense and Sensibility.”\nPride and Prejudice was so well-received that Egerton printed a second edition in the fall of 1813, and a third edition in 1817. Unfortunately, the publisher made more money on Pride and Prejudice than the author did. Even so, the release of her second novel was a joyful event for the 37-year-old author.\n\n[P6] (from Pride and Prejudice by Jane Austen | History, Plot & Facts - Jane Austen articles and blog)\nPride and Prejudice by Jane Austen: An Overview\nPride and Prejudice is Jane Austen's most popular novel. First drafted in 1796–97 as First Impressions and published on 28 January 1813, it follows Elizabeth Bennet and the proud Mr Darcy as first impressions give way to understanding and, eventually, love.\n\n[P7] (from Pride and Prejudice | Summary, Characters, Author, Book, Movie, Netflix, Quotes, & Facts | Britannica)\nPride and Prejudice\n When was Pride and Prejudice written? \n When does Pride and Prejudice take place? \n How many Pride and Prejudice movies are there? \n What is the plot of Pride and Prejudice? \n Who is the author of Pride and Prejudice? \n What is the first sentence of Pride and Prejudice? \nNews •\nPride and Prejudice, romantic novel of manners by English author Jane Austen, published anonymously in three volumes in 1813. A classic of English literature, written with incisive wit and superb character delineation, it follows Elizabeth Bennet, the daughter of a country gentleman, as she navigates social expectations, family pressures, and her shifting—and initially misjudged—relationship with the wealthy, reserved Fitzwilliam Darcy. It was Austen’s second published novel. Upon publication, Pride and Prejudice was well received by critics and readers. The first edition sold out within the first year, and it never went out of print.\n\n[P8] (from Pride and Prejudice - Wikipedia)\nWalter Scott wrote in his journal, \"Read again and for the third time at least, Miss Austen's very finely written novel of Pride and Prejudice.\"[73]\n20th century\n[edit]\nYou could not shock her more than she shocks me,\nBeside her Joyce seems innocent as grass.\nIt makes me most uncomfortable to see\nAn English spinster of the middle class\nDescribe the amorous effects of 'brass',\nReveal so frankly and with such sobriety\nThe economic basis of society.\nW. H. Auden (1937) on Austen[69]\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -727,11 +717,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2205,
+ "input_tokens": 2257,
  "input_tokens_system": 552,
- "input_tokens_user": 1653,
+ "input_tokens_user": 1705,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 9.5
+ "seconds": 17.9
 }

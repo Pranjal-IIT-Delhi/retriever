@@ -3,8 +3,8 @@
 **Question:** On what day and month was the first person born in Antarctica?
 
 Category: simpleqa · as_of: - · mode rounds, budget standard
-Input tokens: 2744 (system 552, user 2192; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 6.4.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 2192 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 6.6.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 6.4.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | first person born Antarctica | results | 6 | 0.985 |  |
-| exa | On what day and month was the first person born in Antarctica? | results | 6 | 1.328 |  |
-| tavily | first person born Antarctica | results | 6 | 1.313 |  |
-| tavily | On what day and month was the first person born in Antarctica? | results | 6 | 1.344 |  |
-| wikipedia | On what day and month was the first person born in Antarctica? | results | 6 | 1.484 |  |
-| exa | first person born Antarctica | results | 6 | 1.485 |  |
-| jina | first person born Antarctica | results | 6 | 1.766 |  |
-| jina | On what day and month was the first person born in Antarctica? | results | 6 | 2.344 |  |
+| tavily | first person born Antarctica | results | 6 | 0.625 |  |
+| tavily | On what day and month was the first person born in Antarctica? | results | 6 | 0.625 |  |
+| wikipedia | On what day and month was the first person born in Antarctica? | results | 6 | 0.875 |  |
+| wikipedia | first person born Antarctica | results | 6 | 0.875 |  |
+| exa | first person born Antarctica | results | 6 | 1.344 |  |
+| exa | On what day and month was the first person born in Antarctica? | results | 6 | 1.422 |  |
+| jina | On what day and month was the first person born in Antarctica? | results | 6 | 2.047 |  |
+| jina | first person born Antarctica | results | 6 | 2.297 |  |
 
 Retries after rate limits: 0.
 
@@ -166,9 +166,11 @@ https://www.sbrhsbreeze.org/news/2017/12/24/the-first-antarctican/
 
 ````text
 The First Antarctican
+
 December 24, 2017
 On January 7, 1978 Argentinan Emilio Marcos Palma became the first person to be born in Antarctica. The story of why he was born on this desolate continent is fascinating and, maybe to some, comical.
 Antarctica was a continent that many different countries were competing for. This competition mostly ended when multiple countries (45 to be exact) signed the Antarctic Treaty of 1959, barring any one nation from taking over the icy continent. However, disputes still remained between Argentina and Chile. Both countries claimed the Antarctic Peninsula was a continuation of the Andes Mountains and therefore part of their own country. It is important to note the Antarctic Peninsula is basically a useless strip of land; it might have some coal, oil, and other minerals but mining or extracting of these resources would be illegal and the exact amount in the peninsula is unknown.
+
 This is where Emilio Palma’s parents come into the story. His father was Captain Jorge Emilio Palma, leader of the Argentine army at Esperanza Base in Antarctica. His wife, Sílvia Morella de Palma was pregnant. The idea was if Argentina could birth the first baby in Antarctica, it would have a legitimate claim to the peninsula. She was sent to Esperanza Base in late 1977 and gave birth to Emilio Palma in early 1978. After his birth, the Argentine government banned the making of maps of Argentina that did not include Antarctica.
 Chile was not about to admit defeat. After the birth of Emilio Palma, Chile sent a recently married couple to their own base to make the first baby conceived and born in Antarctica. In total, eleven children have been born in Antarctica, eight from Argentinian Esperanza Base and the other three from Chile’s Base Presidente Eduardo Frei Montalva. Ultimately, this “baby boom” ended due to the risk being too high for something with little reward.
 ````
@@ -179,6 +181,7 @@ https://www.guinnessworldrecords.com/world-records/73079-most-southerly-birth
 
 ````text
 Most southerly birth
+ 
 - Who
 - Emilio Marcos Palma
 - What
@@ -307,14 +310,17 @@ References
 
 [P7] (from The First Antarctican)
 The First Antarctican
+
 December 24, 2017
 On January 7, 1978 Argentinan Emilio Marcos Palma became the first person to be born in Antarctica. The story of why he was born on this desolate continent is fascinating and, maybe to some, comical.
 Antarctica was a continent that many different countries were competing for. This competition mostly ended when multiple countries (45 to be exact) signed the Antarctic Treaty of 1959, barring any one nation from taking over the icy continent. However, disputes still remained between Argentina and Chile. Both countries claimed the Antarctic Peninsula was a continuation of the Andes Mountains and therefore part of their own country. It is important to note the Antarctic Peninsula is basically a useless strip of land; it might have some coal, oil, and other minerals but mining or extracting of these resources would be illegal and the exact amount in the peninsula is unknown.
+
 This is where Emilio Palma’s parents come into the story. His father was Captain Jorge Emilio Palma, leader of the Argentine army at Esperanza Base in Antarctica. His wife, Sílvia Morella de Palma was pregnant. The idea was if Argentina could birth the first baby in Antarctica, it would have a legitimate claim to the peninsula. She was sent to Esperanza Base in late 1977 and gave birth to Emilio Palma in early 1978. After his birth, the Argentine government banned the making of maps of Argentina that did not include Antarctica.
 Chile was not about to admit defeat. After the birth of Emilio Palma, Chile sent a recently married couple to their own base to make the first baby conceived and born in Antarctica. In total, eleven children have been born in Antarctica, eight from Argentinian Esperanza Base and the other three from Chile’s Base Presidente Eduardo Frei Montalva. Ultimately, this “baby boom” ended due to the risk being too high for something with little reward.
 
 [P8] (from Most southerly birth)
 Most southerly birth
+ 
 - Who
 - Emilio Marcos Palma
 - What

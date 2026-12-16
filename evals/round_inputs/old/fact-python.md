@@ -3,8 +3,8 @@
 **Question:** Who created the Python programming language?
 
 Category: fact · as_of: - · mode rounds, budget standard
-Input tokens: 2667 (system 552, user 2115; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 7.8.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1595 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 13.2.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 7.8.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | Who created the Python programming language? | results | 6 | 0.859 |  |
-| exa | Who created the Python programming language? | results | 6 | 0.859 |  |
-| tavily | Who created the Python programming language? | results | 6 | 1.047 |  |
-| wikipedia | created Python programming language | results | 6 | 1.281 |  |
-| tavily | created Python programming language | results | 6 | 1.453 |  |
-| exa | created Python programming language | results | 6 | 1.469 |  |
-| jina | Who created the Python programming language? | results | 6 | 1.797 |  |
-| jina | created Python programming language | results | 6 | 1.797 |  |
+| exa | Who created the Python programming language? | results | 6 | 0.875 |  |
+| wikipedia | Who created the Python programming language? | results | 6 | 0.921 |  |
+| exa | created Python programming language | results | 6 | 1.109 |  |
+| tavily | created Python programming language | results | 6 | 1.187 |  |
+| tavily | Who created the Python programming language? | results | 6 | 1.187 |  |
+| wikipedia | created Python programming language | results | 6 | 1.469 |  |
+| jina | created Python programming language | results | 6 | 2.5 |  |
+| jina | Who created the Python programming language? | results | 6 | 2.703 |  |
 
 Retries after rate limits: 0.
 
@@ -30,16 +30,16 @@ Retries after rate limits: 0.
 
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
-| 1 | read | quora.com | Which company developed the Python programming language? |  (via search provider's copy) | https://www.quora.com/Which-company-developed-the-Python-programming-language |
-| 2 | read | ithy.com | The Origin and Evolution of the Python Programming Language \| Ithy |  | https://ithy.com/article/origin-and-history-python-m8ar8unk |
-| 3 | read | linkedin.com | Python Created by Guido van Rossum in 1989 \| H Kaur posted on the topic \| LinkedIn |  | https://www.linkedin.com/posts/h-kaur-760b26254_python-history-python-was-created-by-activity-7489865895582990336-cDhU |
-| 4 | read | tpointtech.com | History of Python Programming Language - Tpoint Tech |  | https://www.tpointtech.com/python-history |
+| 1 | read | scribd.com | Python: Creation and Development History \| PDF \| Python (Programming Language) \| Scripting Language |  (via search provider's copy) | https://www.scribd.com/document/473939474/HistoryofPython |
+| 2 | read | linkedin.com | Python Created by Guido van Rossum in 1989 \| H Kaur posted on the topic \| LinkedIn |  | https://www.linkedin.com/posts/h-kaur-760b26254_python-history-python-was-created-by-activity-7489865895582990336-cDhU |
+| 3 | read | tpointtech.com | History of Python Programming Language - Tpoint Tech |  | https://www.tpointtech.com/python-history |
+| 4 | read | en.wikipedia.org | Outline of the Python programming language |  | https://en.wikipedia.org/wiki/Outline_of_the_Python_programming_language |
 | 5 | read | en.wikipedia.org | Guido van Rossum |  | https://en.wikipedia.org/wiki/Guido_van_Rossum |
 | 6 | read | gvanrossum.github.io | Guido van Rossum - Brief Bio |  | https://gvanrossum.github.io/bio.html |
 | 7 | read | docs.python.org | History and License — Python 3.15.3 documentation |  | https://docs.python.org/3/license.html |
-| 8 | not needed | cwi.nl | 25 Years of Python at CWI |  | https://www.cwi.nl/en/news/25-years-of-python-at-cwi/ |
+| 8 | read | cwi.nl | 25 Years of Python at CWI |  | https://www.cwi.nl/en/news/25-years-of-python-at-cwi/ |
 | 9 | read | pythoninstitute.org | About Python |  | https://pythoninstitute.org/about-python |
-| 10 | read | en.wikipedia.org | Python (programming language) |  | https://en.wikipedia.org/wiki/Python_%28programming_language%29 |
+| 10 | not needed | en.wikipedia.org | Python (programming language) |  | https://en.wikipedia.org/wiki/Python_%28programming_language%29 |
 
 ## Search results not picked
 
@@ -49,7 +49,28 @@ Retries after rate limits: 0.
 
 Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a model
 
-### P1: History of Python - Tpoint Tech (136 words)
+### P1: Python: Creation and Development History \| PDF \| Python (Programming Language) \| Scripting Language (68 words)
+
+https://www.scribd.com/document/473939474/HistoryofPython  
+
+````text
+The Python programming language was created in 1989 by Guido van Rossum in the Netherlands as a successor to the ABC language. It was named Python after the BBC comedy group Monty Python. Major versions of Python were released between 1994 and 2016, and it is now overseen by the Python Software Foundation and used widely in both commercial and open source projects.
+
+Python: Creation and Development History
+````
+
+### P2: Guido van Rossum - Wikipedia (128 words)
+
+https://en.wikipedia.org/wiki/Guido_van_Rossum  
+
+````text
+Guido van Rossum (Dutch: [ˈxidoː vɑn ˈrɔsʏm]; born 31 January 1956) is a Dutch programmer. He is the creator of the Python programming language, for which he was the "benevolent dictator for life" (BDFL) until he stepped down from the position on 12 July 2018.[4][5] He remained a member of the Python Steering Council through 2019, and withdrew from nominations for the 2020 election.[6]
+Life and education
+[edit]
+Van Rossum was born and raised in the Netherlands, where he received a master's degree in mathematics and computer science from the University of Amsterdam in 1982. He received a bronze medal in 1974 in the International Mathematical Olympiad.[7] His brother, Just van Rossum, is a type designer and programmer who designed the typeface used in the "Python Powered" logo.[8]
+````
+
+### P3: History of Python - Tpoint Tech (136 words)
 
 https://www.tpointtech.com/python-history  
 
@@ -60,20 +81,7 @@ Python was created by Guido van Rossum, a Dutch programmer, in the late 1980s. H
 Guido van Rossum started developing Python in December 1989 with the aim of creating a programming language that is easy to read and simple to use. His goal was to design a language with:
 ````
 
-### P2: The Origin and Evolution of the Python Programming Language (138 words)
-
-https://ithy.com/article/origin-and-history-python-m8ar8unk  
-
-````text
-Key Highlights of Python's Origin
-- Conception: Python was conceived in the late 1980s by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands.
-- Inspiration: It was created as a successor to the ABC programming language, aiming to improve upon its strengths while addressing its limitations.
-- Name: The name "Python" was inspired by the British comedy group Monty Python's Flying Circus, reflecting Van Rossum's sense of humor and the language's approachable nature.
-The Genesis of Python
-The Python programming language emerged in the late 1980s, with its implementation beginning in December 1989. Guido van Rossum, a Dutch programmer, created Python at the Centrum Wiskunde & Informatica (CWI) in the Netherlands. His primary motivation was to develop a successor to the ABC language, incorporating exception handling and an interface with the Amoeba operating system.
-````
-
-### P3: Python Created by Guido van Rossum in 1989 \| H Kaur posted on the topic \| LinkedIn (198 words)
+### P4: Python Created by Guido van Rossum in 1989 \| H Kaur posted on the topic \| LinkedIn (198 words)
 
 https://www.linkedin.com/posts/h-kaur-760b26254_python-history-python-was-created-by-activity-7489865895582990336-cDhU  
 
@@ -81,131 +89,61 @@ https://www.linkedin.com/posts/h-kaur-760b26254_python-history-python-was-create
 PYTHON HISTORY:- Python was created by Guido van Rossum, a Dutch programmer, starting in December 1989 as a hobby project during his Christmas break at CWI (Centrum Wiskunde & Informatica) in the Netherlands. He wanted a successor to the ABC language that fixed its flaws while keeping ease of use. Key milestones: 1991 — Python 0.9.0 released publicly, already had functions, exception handling, and core data types (list, dict, str) 1994 — Python 1.0 released, added functional programming tools (lambda, map, filter, reduce) 2000 — Python 2.0 introduced list comprehensions and a cycle-detecting garbage collector 2008 — Python 3.0 released — a major, backward-incompatible overhaul (print as a function, better Unicode handling) 2020 — Python 2 officially reached end-of-life, forcing full transition to Python 3 The name comes from "Monty Python's Flying Circus," not the snake — van Rossum was a fan of the British comedy troupe. Python's design philosophy emphasizes readability and simplicity, captured in "The Zen of Python" (type import this in a Python shell to see it). This focus helped it grow from a niche scripting language into one of the most widely used languages today, especially in data science, web development, and automation.PYTHON HISTORY:-
 ````
 
-### P4: Which company developed the Python programming language? (122 words)
+### P5: Outline of the Python programming language - Wikipedia (120 words)
 
-https://www.quora.com/Which-company-developed-the-Python-programming-language  
+https://en.wikipedia.org/wiki/Outline_of_the_Python_programming_language  
 
 ````text
-[Abhay Gupta](https://www.quora.com/profile/Abhay-Gupta-22)
-
-Principal Applications Engineer at Oracle (company)
-
-·[7y](https://www.quora.com/When-was-the-Python-program-created-and-who-created-this/answer/Abhay-Gupta-22?no_redirect=1)
-
-Originally Answered: [When was the Python program created, and who created this?](https://www.quora.com/When-was-the-Python-program-created-and-who-created-this?no_redirect=1) · 
-
-Python is inspired mainly from the language ABC and was created by Guido Van Rossum while working on the project called Amoeba. Amoeba was a micro-kernel-based distributed system and he needed a new language to develop system administration tool. Originally introduced as a scripting language, Python is a mammoth today and is widely used in almost every sphere of computer science and for developing web and desktop applications.
-
-Python is so popular today because of the work done by the entire community and not just Guido. It’s an unwritten fact that a programming language is as strong as it’s co
+The following outline is provided as an overview of and topical guide to Python:
+Python is a general-purpose, interpreted, object-oriented, functional, multi-paradigm, and dynamically typed programming language known for its emphasis on code readability
+and broad standard library. Python was created by Guido van Rossum and first released in 1991. It emphasizes code readability and developer productivity.[1][2][3]
+What type of language is Python?
+[edit]
+- Programming language — artificial language designed to communicate instructions to a machine.
+- Object-oriented programming — built primarily around objects and classes.
+- Functional programming — supports functions as first-class objects.
+- Scripting language — often used for automation and small programs.
+- General-purpose programming language — designed for a wide variety of application domains.
 ````
 
-### P5: The Origin and Evolution of the Python Programming Language (126 words)
+### P6: History and License (143 words)
 
-https://ithy.com/article/origin-and-history-python-m8ar8unk  
+https://docs.python.org/3/license.html  
 
 ````text
-Guido van Rossum, the creator of Python.
-Influences and Inspirations
-Python's design was influenced by several other programming languages, including ABC, Modula-3, C, and others, resulting in a flexible and expressive syntax. Python adopted elements from functional programming languages like SETL and Haskell, such as list comprehensions.
-Python is often described as a "glue language" due to its ability to seamlessly integrate components written in other languages. Van Rossum's vision was to create a small core language with a large standard library and an easily extensible interpreter, addressing the limitations he experienced with ABC.
-Early Development and Releases
-The First Public Release
-The first public release of Python, version 0.9.0, occurred on February 20, 1991. This marked the initial introduction of Python to the programming community.
+History and License¶
+History of the software¶
+Python was created in the early 1990s by Guido van Rossum at Stichting Mathematisch Centrum (CWI, see https://www.cwi.nl) in the Netherlands as a successor of a language called ABC. Guido remains Python’s principal author, although it includes many contributions from others.
+In 1995, Guido continued his work on Python at the Corporation for National Research Initiatives (CNRI, see https://www.cnri.reston.va.us) in Reston, Virginia where he released several versions of the software.
+In May 2000, Guido and the Python core development team moved to BeOpen.com to form the BeOpen PythonLabs team. In October of the same year, the PythonLabs team moved to Digital Creations, which became Zope Corporation. In 2001, the Python Software Foundation (PSF, see https://www.python.org/psf/) was formed, a non-profit organization created specifically to own Python-related Intellectual Property. Zope Corporation was a sponsoring member of the PSF.
 ````
 
-### P6: The Origin and Evolution of the Python Programming Language (155 words)
+### P7: Guido van Rossum - Wikipedia (96 words)
 
-https://ithy.com/article/origin-and-history-python-m8ar8unk  
+https://en.wikipedia.org/wiki/Guido_van_Rossum  
 
 ````text
-Python was designed as a productivity-boosting alternative to existing programming languages. Van Rossum sought to create a language that was easy to read, write, and maintain, emphasizing code readability and simplicity.
-Guido van Rossum: The Visionary Behind Python
-Guido van Rossum, the creator of Python, began working on the language as a hobby project during the Christmas holidays in 1989. His goal was to design a language that would be more readable and efficient than its predecessors. Van Rossum's background in developing the ABC language significantly influenced Python's design.
-Van Rossum aimed to create a scripting language that was more easily programmable and readable than shell scripts, appealing to Unix and C hackers. The name "Python" was chosen as a reference to the British comedy series "Monty Python’s Flying Circus," reflecting Van Rossum's preference for a name that was "catchy, a bit edgy," and in line with the tradition of naming languages after famous people.
+Van Rossum lives in Belmont, California, with his wife, Kim Knapp,[9] and their son.[10][11][12]
+Work
+[edit]
+Centrum Wiskunde & Informatica
+[edit]
+While working at the Centrum Wiskunde & Informatica (CWI), Van Rossum wrote and contributed a glob() routine to BSD Unix in 1986[13][14] and helped develop the ABC programming language. He once stated, "I try to mention ABC's influence because I'm indebted to everything I learned during that project and to the people who worked on it."[15] He also created Grail, an early web browser written in Python, and engaged in discussions about the HTML standard.[16]
 ````
 
-### P7: Which company developed the Python programming language? (140 words)
+### P8: Guido van Rossum - Wikipedia (128 words)
 
-https://www.quora.com/Which-company-developed-the-Python-programming-language  
-
-````text
-Continue Reading
-
-It was created by Guido Van Rossum (Netherlands):
-
-![Image 3](https://qph.cf2.quoracdn.net/main-qimg-e6e695220c73d5d21abf4f0f28eba298-pjlq)
-
-In 1989 and was released to the public in 1991. He recently stepped down as the community leader of python after 30 years. Python’s an amazing language that has an emphasis on code readability and Guido specifically designed it with that purpose in mind.
-
-Upvote · 
-
-9 6
-
-9 1
-
-Explore Acrobat Studio.
-
-Unlock insights with PDF Spaces and create standout content with Adobe Express - all in one place.
-
-Learn More
-
-9 4
-
-Ad
-
-Related questions
-
-More answers below
-
-[Who developed Python?](https://www.quora.com/Who-developed-Python)
-
-[What are some good, free resources to learn Python?](https://www.quora.com/What-are-some-good-free-resources-to-learn-Python)
-
-[How do I hack a colour prediction game?](https://www.quora.com/How-do-I-hack-a-colour-prediction-game)
-
-[Is Python a real programming language?](https://www.quora.com/Is-Python-a-real-programming-language)
-
-[How many people know how to program in Python? What are some ways that people use Python? How many companies use Python?](https://www.quora.com/unanswered/How-many-people-know-how-to-program-in-Python-What-are-some-ways-that-people-use-Python-How-many-companies-use-Python)
-````
-
-### P8: Which company developed the Python programming language? (135 words)
-
-https://www.quora.com/Which-company-developed-the-Python-programming-language  
+https://en.wikipedia.org/wiki/Guido_van_Rossum  
 
 ````text
-Upvote · 
-
-9 4
-
-[![Image 6: Profile photo for Tony Flury](https://qph.cf2.quoracdn.net/main-thumb-142478503-50-xbquuqxtfugsszkupmadausypngmvzab.jpeg)](https://www.quora.com/profile/Tony-Flury)
-
-[Tony Flury](https://www.quora.com/profile/Tony-Flury)
-
-Python s/w developer since 2011 - published since 2015 · Upvoted by 
-
-[Paul McQuesten](https://www.quora.com/profile/Paul-McQuesten-1)
-
-, PhD Computer Science & Neuroevolution, The University of Texas at Austin (2002) · Author has 13.4K answers and 24M answer views
-
-·[6y](https://www.quora.com/What-is-Python-and-who-created-Python/answers/165020533?no_redirect=1)
-
-Originally Answered: [What is Python, and who created Python?](https://www.quora.com/What-is-Python-and-who-created-Python?no_redirect=1) · 
-
-Python is a General Purpose Programming language created by Guido van Rossum
-
-[Python (programming language) - Wikipedia](https://en.m.wikipedia.org/wiki/Python_(programming_language) "en.m.wikipedia.org")
-
-The above link is also the first link returned by [Google](http://google.com/ "google.com") when you type the question - ‘what is Python’
-
-You would have got the answer very much quicker.
-
-Upvote · 
-
-9 4
-
-Best Bank Switch Offers 2026.
-
-Switch to Revolut in minutes fully online to send, spend, save and budget in one app. T&Cs apply.
+He has explained that Python's predecessor, ABC, was inspired by SETL, noting that ABC co-developer Lambert Meertens had "spent a year with the SETL group at NYU before coming up with the final ABC design".[32]
+On 12 July 2018, Van Rossum announced that he would be stepping down from the position of benevolent dictator for life of the Python programming language.[33]
+"Computer Programming for Everybody" proposal
+[edit]
+In 1999, Van Rossum submitted a funding proposal to the Defense Advanced Research Projects Agency (DARPA) called "Computer Programming for Everybody", in which he further defined his goals for Python:
+- An easy and intuitive language just as powerful as major competitors
+- Open source, so anyone can contribute to its development
+- Code that is as understandable as plain English
 ````
 
 ## Prompt as sent
@@ -238,124 +176,62 @@ FACTS ALREADY VERIFIED:
 (none yet)
 
 PASSAGES:
-[P1] (from History of Python - Tpoint Tech)
+[P1] (from Python: Creation and Development History | PDF | Python (Programming Language) | Scripting Language)
+The Python programming language was created in 1989 by Guido van Rossum in the Netherlands as a successor to the ABC language. It was named Python after the BBC comedy group Monty Python. Major versions of Python were released between 1994 and 2016, and it is now overseen by the Python Software Foundation and used widely in both commercial and open source projects.
+
+Python: Creation and Development History
+
+[P2] (from Guido van Rossum - Wikipedia)
+Guido van Rossum (Dutch: [ˈxidoː vɑn ˈrɔsʏm]; born 31 January 1956) is a Dutch programmer. He is the creator of the Python programming language, for which he was the "benevolent dictator for life" (BDFL) until he stepped down from the position on 12 July 2018.[4][5] He remained a member of the Python Steering Council through 2019, and withdrew from nominations for the 2020 election.[6]
+Life and education
+[edit]
+Van Rossum was born and raised in the Netherlands, where he received a master's degree in mathematics and computer science from the University of Amsterdam in 1982. He received a bronze medal in 1974 in the International Mathematical Olympiad.[7] His brother, Just van Rossum, is a type designer and programmer who designed the typeface used in the "Python Powered" logo.[8]
+
+[P3] (from History of Python - Tpoint Tech)
 Last Updated : 13 Apr 2026
 Python is a widely used general-purpose, high-level programming language created by Guido van Rossum in 1991. It was primarily developed to improve the readability of code, allowing developers to write codes in fewer lines.
 Python was created by Guido van Rossum, a Dutch programmer, in the late 1980s. He was an employee at Centrum Wiskunde & Informatica in the Netherlands. His goal was to create an advanced scripting language based on ABC that was easy to understand and could be used and added to easily. The initial public release, Python 0.9.0, was published in February 1991.
 Guido van Rossum started developing Python in December 1989 with the aim of creating a programming language that is easy to read and simple to use. His goal was to design a language with:
 
-[P2] (from The Origin and Evolution of the Python Programming Language)
-Key Highlights of Python's Origin
-- Conception: Python was conceived in the late 1980s by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands.
-- Inspiration: It was created as a successor to the ABC programming language, aiming to improve upon its strengths while addressing its limitations.
-- Name: The name "Python" was inspired by the British comedy group Monty Python's Flying Circus, reflecting Van Rossum's sense of humor and the language's approachable nature.
-The Genesis of Python
-The Python programming language emerged in the late 1980s, with its implementation beginning in December 1989. Guido van Rossum, a Dutch programmer, created Python at the Centrum Wiskunde & Informatica (CWI) in the Netherlands. His primary motivation was to develop a successor to the ABC language, incorporating exception handling and an interface with the Amoeba operating system.
-
-[P3] (from Python Created by Guido van Rossum in 1989 | H Kaur posted on the topic | LinkedIn)
+[P4] (from Python Created by Guido van Rossum in 1989 | H Kaur posted on the topic | LinkedIn)
 PYTHON HISTORY:- Python was created by Guido van Rossum, a Dutch programmer, starting in December 1989 as a hobby project during his Christmas break at CWI (Centrum Wiskunde & Informatica) in the Netherlands. He wanted a successor to the ABC language that fixed its flaws while keeping ease of use. Key milestones: 1991 — Python 0.9.0 released publicly, already had functions, exception handling, and core data types (list, dict, str) 1994 — Python 1.0 released, added functional programming tools (lambda, map, filter, reduce) 2000 — Python 2.0 introduced list comprehensions and a cycle-detecting garbage collector 2008 — Python 3.0 released — a major, backward-incompatible overhaul (print as a function, better Unicode handling) 2020 — Python 2 officially reached end-of-life, forcing full transition to Python 3 The name comes from "Monty Python's Flying Circus," not the snake — van Rossum was a fan of the British comedy troupe. Python's design philosophy emphasizes readability and simplicity, captured in "The Zen of Python" (type import this in a Python shell to see it). This focus helped it grow from a niche scripting language into one of the most widely used languages today, especially in data science, web development, and automation.PYTHON HISTORY:-
 
-[P4] (from Which company developed the Python programming language?)
-[Abhay Gupta](https://www.quora.com/profile/Abhay-Gupta-22)
+[P5] (from Outline of the Python programming language - Wikipedia)
+The following outline is provided as an overview of and topical guide to Python:
+Python is a general-purpose, interpreted, object-oriented, functional, multi-paradigm, and dynamically typed programming language known for its emphasis on code readability
+and broad standard library. Python was created by Guido van Rossum and first released in 1991. It emphasizes code readability and developer productivity.[1][2][3]
+What type of language is Python?
+[edit]
+- Programming language — artificial language designed to communicate instructions to a machine.
+- Object-oriented programming — built primarily around objects and classes.
+- Functional programming — supports functions as first-class objects.
+- Scripting language — often used for automation and small programs.
+- General-purpose programming language — designed for a wide variety of application domains.
 
-Principal Applications Engineer at Oracle (company)
+[P6] (from History and License)
+History and License¶
+History of the software¶
+Python was created in the early 1990s by Guido van Rossum at Stichting Mathematisch Centrum (CWI, see https://www.cwi.nl) in the Netherlands as a successor of a language called ABC. Guido remains Python’s principal author, although it includes many contributions from others.
+In 1995, Guido continued his work on Python at the Corporation for National Research Initiatives (CNRI, see https://www.cnri.reston.va.us) in Reston, Virginia where he released several versions of the software.
+In May 2000, Guido and the Python core development team moved to BeOpen.com to form the BeOpen PythonLabs team. In October of the same year, the PythonLabs team moved to Digital Creations, which became Zope Corporation. In 2001, the Python Software Foundation (PSF, see https://www.python.org/psf/) was formed, a non-profit organization created specifically to own Python-related Intellectual Property. Zope Corporation was a sponsoring member of the PSF.
 
-·[7y](https://www.quora.com/When-was-the-Python-program-created-and-who-created-this/answer/Abhay-Gupta-22?no_redirect=1)
+[P7] (from Guido van Rossum - Wikipedia)
+Van Rossum lives in Belmont, California, with his wife, Kim Knapp,[9] and their son.[10][11][12]
+Work
+[edit]
+Centrum Wiskunde & Informatica
+[edit]
+While working at the Centrum Wiskunde & Informatica (CWI), Van Rossum wrote and contributed a glob() routine to BSD Unix in 1986[13][14] and helped develop the ABC programming language. He once stated, "I try to mention ABC's influence because I'm indebted to everything I learned during that project and to the people who worked on it."[15] He also created Grail, an early web browser written in Python, and engaged in discussions about the HTML standard.[16]
 
-Originally Answered: [When was the Python program created, and who created this?](https://www.quora.com/When-was-the-Python-program-created-and-who-created-this?no_redirect=1) · 
-
-Python is inspired mainly from the language ABC and was created by Guido Van Rossum while working on the project called Amoeba. Amoeba was a micro-kernel-based distributed system and he needed a new language to develop system administration tool. Originally introduced as a scripting language, Python is a mammoth today and is widely used in almost every sphere of computer science and for developing web and desktop applications.
-
-Python is so popular today because of the work done by the entire community and not just Guido. It’s an unwritten fact that a programming language is as strong as it’s co
-
-[P5] (from The Origin and Evolution of the Python Programming Language)
-Guido van Rossum, the creator of Python.
-Influences and Inspirations
-Python's design was influenced by several other programming languages, including ABC, Modula-3, C, and others, resulting in a flexible and expressive syntax. Python adopted elements from functional programming languages like SETL and Haskell, such as list comprehensions.
-Python is often described as a "glue language" due to its ability to seamlessly integrate components written in other languages. Van Rossum's vision was to create a small core language with a large standard library and an easily extensible interpreter, addressing the limitations he experienced with ABC.
-Early Development and Releases
-The First Public Release
-The first public release of Python, version 0.9.0, occurred on February 20, 1991. This marked the initial introduction of Python to the programming community.
-
-[P6] (from The Origin and Evolution of the Python Programming Language)
-Python was designed as a productivity-boosting alternative to existing programming languages. Van Rossum sought to create a language that was easy to read, write, and maintain, emphasizing code readability and simplicity.
-Guido van Rossum: The Visionary Behind Python
-Guido van Rossum, the creator of Python, began working on the language as a hobby project during the Christmas holidays in 1989. His goal was to design a language that would be more readable and efficient than its predecessors. Van Rossum's background in developing the ABC language significantly influenced Python's design.
-Van Rossum aimed to create a scripting language that was more easily programmable and readable than shell scripts, appealing to Unix and C hackers. The name "Python" was chosen as a reference to the British comedy series "Monty Python’s Flying Circus," reflecting Van Rossum's preference for a name that was "catchy, a bit edgy," and in line with the tradition of naming languages after famous people.
-
-[P7] (from Which company developed the Python programming language?)
-Continue Reading
-
-It was created by Guido Van Rossum (Netherlands):
-
-![Image 3](https://qph.cf2.quoracdn.net/main-qimg-e6e695220c73d5d21abf4f0f28eba298-pjlq)
-
-In 1989 and was released to the public in 1991. He recently stepped down as the community leader of python after 30 years. Python’s an amazing language that has an emphasis on code readability and Guido specifically designed it with that purpose in mind.
-
-Upvote · 
-
-9 6
-
-9 1
-
-Explore Acrobat Studio.
-
-Unlock insights with PDF Spaces and create standout content with Adobe Express - all in one place.
-
-Learn More
-
-9 4
-
-Ad
-
-Related questions
-
-More answers below
-
-[Who developed Python?](https://www.quora.com/Who-developed-Python)
-
-[What are some good, free resources to learn Python?](https://www.quora.com/What-are-some-good-free-resources-to-learn-Python)
-
-[How do I hack a colour prediction game?](https://www.quora.com/How-do-I-hack-a-colour-prediction-game)
-
-[Is Python a real programming language?](https://www.quora.com/Is-Python-a-real-programming-language)
-
-[How many people know how to program in Python? What are some ways that people use Python? How many companies use Python?](https://www.quora.com/unanswered/How-many-people-know-how-to-program-in-Python-What-are-some-ways-that-people-use-Python-How-many-companies-use-Python)
-
-[P8] (from Which company developed the Python programming language?)
-Upvote · 
-
-9 4
-
-[![Image 6: Profile photo for Tony Flury](https://qph.cf2.quoracdn.net/main-thumb-142478503-50-xbquuqxtfugsszkupmadausypngmvzab.jpeg)](https://www.quora.com/profile/Tony-Flury)
-
-[Tony Flury](https://www.quora.com/profile/Tony-Flury)
-
-Python s/w developer since 2011 - published since 2015 · Upvoted by 
-
-[Paul McQuesten](https://www.quora.com/profile/Paul-McQuesten-1)
-
-, PhD Computer Science & Neuroevolution, The University of Texas at Austin (2002) · Author has 13.4K answers and 24M answer views
-
-·[6y](https://www.quora.com/What-is-Python-and-who-created-Python/answers/165020533?no_redirect=1)
-
-Originally Answered: [What is Python, and who created Python?](https://www.quora.com/What-is-Python-and-who-created-Python?no_redirect=1) · 
-
-Python is a General Purpose Programming language created by Guido van Rossum
-
-[Python (programming language) - Wikipedia](https://en.m.wikipedia.org/wiki/Python_(programming_language) "en.m.wikipedia.org")
-
-The above link is also the first link returned by [Google](http://google.com/ "google.com") when you type the question - ‘what is Python’
-
-You would have got the answer very much quicker.
-
-Upvote · 
-
-9 4
-
-Best Bank Switch Offers 2026.
-
-Switch to Revolut in minutes fully online to send, spend, save and budget in one app. T&Cs apply.
+[P8] (from Guido van Rossum - Wikipedia)
+He has explained that Python's predecessor, ABC, was inspired by SETL, noting that ABC co-developer Lambert Meertens had "spent a year with the SETL group at NYU before coming up with the final ABC design".[32]
+On 12 July 2018, Van Rossum announced that he would be stepping down from the position of benevolent dictator for life of the Python programming language.[33]
+"Computer Programming for Everybody" proposal
+[edit]
+In 1999, Van Rossum submitted a funding proposal to the Defense Advanced Research Projects Agency (DARPA) called "Computer Programming for Everybody", in which he further defined his goals for Python:
+- An easy and intuitive language just as powerful as major competitors
+- Open source, so anyone can contribute to its development
+- Code that is as understandable as plain English
 
 ````
 

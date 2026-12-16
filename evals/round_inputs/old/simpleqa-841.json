@@ -13,19 +13,11 @@
  ],
  "search_calls": [
   {
-   "provider": "exa",
+   "provider": "wikipedia",
    "query": "In what year did Washington, D.C.'s Gay Pride Day first name a person of color as the Grand Marshal of its parade?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.016,
-   "error": ""
-  },
-  {
-   "provider": "wikipedia",
-   "query": "Washington D.C.'s Gay Pride first person color Grand Marshal parade",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.047,
+   "seconds": 0.922,
    "error": ""
   },
   {
@@ -33,20 +25,28 @@
    "query": "Washington D.C.'s Gay Pride first person color Grand Marshal parade",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.344,
+   "seconds": 1.188,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In what year did Washington, D.C.'s Gay Pride Day first name a person of color as the Grand Marshal of its parade?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.359,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Washington D.C.'s Gay Pride first person color Grand Marshal parade",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.484,
    "error": ""
   },
   {
    "provider": "exa",
    "query": "Washington D.C.'s Gay Pride first person color Grand Marshal parade",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.407,
-   "error": ""
-  },
-  {
-   "provider": "wikipedia",
-   "query": "In what year did Washington, D.C.'s Gay Pride Day first name a person of color as the Grand Marshal of its parade?",
    "outcome": "results",
    "results": 6,
    "seconds": 1.672,
@@ -57,15 +57,7 @@
    "query": "In what year did Washington, D.C.'s Gay Pride Day first name a person of color as the Grand Marshal of its parade?",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.282,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "In what year did Washington, D.C.'s Gay Pride Day first name a person of color as the Grand Marshal of its parade?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 2.954,
+   "seconds": 2.031,
    "error": ""
   },
   {
@@ -73,20 +65,66 @@
    "query": "Washington D.C.'s Gay Pride first person color Grand Marshal parade",
    "outcome": "results",
    "results": 6,
-   "seconds": 4.75,
+   "seconds": 2.375,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year did Washington, D.C.'s Gay Pride Day first name a person of color as the Grand Marshal of its parade?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.906,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "exa": 2,
   "wikipedia": 2,
   "tavily": 2,
+  "exa": 2,
   "jina": 2
  },
  "search_retries": 0,
  "wikimedia_429": 0,
  "wikimedia_wait_seconds": 0.0,
  "search_results": {
+  "Washington D.C.'s Gay Pride first person color Grand Marshal parade": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Capital_Pride_(Washington,_D.C.)",
+    "title": "Capital Pride (Washington, D.C.)",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.wikiwand.com/en/Capital_Pride_(Washington%2C_D.C.)",
+    "title": "Capital Pride (Washington, D.C.)",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://equality.house.gov/https%3A/lgbtequalitycaucus.hdvdevedit1.house.gov/media-center/domestic-news/weekend-pride-events-draw",
+    "title": "Weekend Pride events draw thousands",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.washingtonblade.com/2024/08/30/p-street-beach-pride/",
+    "title": "Pride’s day at the beach",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/San_Francisco_Pride",
+    "title": "San Francisco Pride",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://web.archive.org/web/20140613024058/www.rainbowhistory.org:80/html/capitalpride.html",
+    "title": "Rainbow History Project",
+    "provider": "exa"
+   }
+  ],
   "In what year did Washington, D.C.'s Gay Pride Day first name a person of color as the Grand Marshal of its parade?": [
    {
     "rank": 1,
@@ -108,46 +146,8 @@
    },
    {
     "rank": 4,
-    "url": "https://en.wikipedia.org/wiki/San_Francisco_Pride",
-    "title": "San Francisco Pride",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 5,
-    "url": "https://www.washingtonblade.com/2013/06/05/250000-expected-at-capital-pride/",
-    "title": "250,000 expected at Capital Pride",
-    "provider": "exa"
-   },
-   {
-    "rank": 6,
-    "url": "https://www.american.edu/cas/news/the-first-pride-was-a-riot.cfm",
-    "title": "The First Pride Was a Riot: The Origins of Pride Month",
-    "provider": "jina"
-   }
-  ],
-  "Washington D.C.'s Gay Pride first person color Grand Marshal parade": [
-   {
-    "rank": 1,
-    "url": "https://en.wikipedia.org/wiki/Capital_Pride_(Washington,_D.C.)",
+    "url": "https://www.wikiwand.com/en/Capital_Pride_(Washington,_D.C.)",
     "title": "Capital Pride (Washington, D.C.)",
-    "provider": "exa"
-   },
-   {
-    "rank": 2,
-    "url": "https://www.wikiwand.com/en/Capital_Pride_(Washington%2C_D.C.)",
-    "title": "Capital Pride (Washington, D.C.)",
-    "provider": "tavily"
-   },
-   {
-    "rank": 3,
-    "url": "https://www.washingtonblade.com/2024/08/30/p-street-beach-pride/",
-    "title": "Pride’s day at the beach",
-    "provider": "exa"
-   },
-   {
-    "rank": 4,
-    "url": "https://worldpridedc.org/events/parade/",
-    "title": "WorldPride Parade - WorldPride Washington, DC 2025",
     "provider": "jina"
    },
    {
@@ -158,8 +158,8 @@
    },
    {
     "rank": 6,
-    "url": "https://archives.rainbowhistory.org/items/show/1172",
-    "title": "Oral history interview with Carlene Cheatam · Rainbow History Project Digital Collections",
+    "url": "https://www.capitalpride.org/about/timeline-of-triumph/",
+    "title": "Timeline of Triumph, Struggle and Resilience - Capital Pride Alliance",
     "provider": "exa"
    }
   ]
@@ -173,7 +173,7 @@
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 26207
+   "chars": 26327
   },
   {
    "rank": 2,
@@ -183,7 +183,7 @@
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 27289
+   "chars": 27416
   },
   {
    "rank": 3,
@@ -193,76 +193,75 @@
    "verdict": "duplicate",
    "note": "same page as https://en.wikipedia.org/wiki/Capital_Pride_(Washington)",
    "via": "",
-   "chars": 27289
+   "chars": 27416
   },
   {
    "rank": 4,
-   "url": "https://www.american.edu/cas/news/the-first-pride-was-a-riot.cfm",
-   "site": "american.edu",
-   "title": "The First Pride Was a Riot: The Origins of Pride Month",
-   "verdict": "not needed",
-   "note": "trying the Jina Reader",
+   "url": "https://www.capitalpride.org/about/timeline-of-triumph/",
+   "site": "capitalpride.org",
+   "title": "Timeline of Triumph, Struggle and Resilience - Capital Pride Alliance",
+   "verdict": "read",
+   "note": "",
    "via": "",
-   "chars": 0
+   "chars": 5750
   },
   {
    "rank": 5,
-   "url": "https://www.washingtonblade.com/2013/06/05/250000-expected-at-capital-pride/",
-   "site": "washingtonblade.com",
-   "title": "250,000 expected at Capital Pride",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 3273
-  },
-  {
-   "rank": 6,
-   "url": "https://worldpridedc.org/events/parade/",
-   "site": "worldpridedc.org",
-   "title": "WorldPride Parade - WorldPride Washington, DC 2025",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 3791
-  },
-  {
-   "rank": 7,
    "url": "https://www.washingtonblade.com/2024/08/30/p-street-beach-pride/",
    "site": "washingtonblade.com",
    "title": "Pride’s day at the beach",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 4130
+   "chars": 4425
+  },
+  {
+   "rank": 6,
+   "url": "https://web.archive.org/web/20140613024058/www.rainbowhistory.org:80/html/capitalpride.html",
+   "site": "web.archive.org",
+   "title": "Rainbow History Project",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5168
+  },
+  {
+   "rank": 7,
+   "url": "https://equality.house.gov/https%3A/lgbtequalitycaucus.hdvdevedit1.house.gov/media-center/domestic-news/weekend-pride-events-draw",
+   "site": "equality.house.gov",
+   "title": "Weekend Pride events draw thousands",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
   },
   {
    "rank": 8,
    "url": "https://en.wikipedia.org/wiki/San_Francisco_Pride",
    "site": "en.wikipedia.org",
    "title": "San Francisco Pride",
-   "verdict": "read",
+   "verdict": "not needed",
    "note": "",
    "via": "",
-   "chars": 34481
-  },
-  {
-   "rank": 9,
-   "url": "https://archives.rainbowhistory.org/items/show/1172",
-   "site": "archives.rainbowhistory.org",
-   "title": "Oral history interview with Carlene Cheatam · Rainbow History Project Digital Collections",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 3262
+   "chars": 0
   }
  ],
- "not_picked": [],
+ "not_picked": [
+  {
+   "rank": 4,
+   "url": "https://www.wikiwand.com/en/Capital_Pride_(Washington,_D.C.)",
+   "title": "Capital Pride (Washington, D.C.)",
+   "provider": "jina",
+   "query": "In what year did Washington, D.C.'s Gay Pride Day first name a person of color as the Grand Marshal of its parade?",
+   "verdict": "not picked"
+  }
+ ],
  "passages": [
   {
    "id": "P1",
    "url": "https://www.wikiwand.com/en/Capital_Pride_(Washington%2C_D.C.)",
    "title": "Capital Pride (Washington, D.C.) - Wikiwand",
-   "start": 3640,
+   "start": 3738,
    "context": "",
    "words": 147,
    "text": "1983 was the year the first woman and person of color was named Grand Marshal of the Gay Pride Day parade. In 1984, festival organizers began bestowing the \"Heroes of Pride\" award to members of racial and ethnic minorities who made a difference in their communities.[2]\nAttendance at Gay Pride Day events reached 11,000 people in 1981,[7] 15,000 in 1982,[4] and 20,000 in 1983.[8] By 1984, the one-day festival had become a week-long series of meetings, speeches, dances, art exhibits, and parties.[9] At its 10th anniversary in 1985, D.C. Gay Pride Day drew an estimated 28,000 attendees to the street festival and parade.[10] But attendance began varying dramatically from year to year in the late 1980s. In 1986, only about 7,000 people watched the parade, and another 1,000 stayed for events at Francis Junior High.[11] A year later, attendance was estimated variously between 7,000 and 10,000 people.[12]"
@@ -271,64 +270,64 @@
    "id": "P2",
    "url": "https://www.wikiwand.com/en/Capital_Pride_(Washington%2C_D.C.)",
    "title": "Capital Pride (Washington, D.C.) - Wikiwand",
+   "start": 17409,
+   "context": "",
+   "words": 27,
+   "text": "Organization\n\nCapital Pride was originally called Gay Pride Day. It changed its name to Gay and Lesbian Pride Day in 1981, and to Capital Pride in 2000."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.wikiwand.com/en/Capital_Pride_(Washington%2C_D.C.)",
+   "title": "Capital Pride (Washington, D.C.) - Wikiwand",
    "start": 0,
    "context": "",
    "words": 155,
    "text": "Capital Pride (Washington, D.C.)\n Annual LGBT event in Washington, D.C. \nFrom Wikipedia, the free encyclopedia\n  \nCapital Pride is an annual LGBT pride festival held in early June each year in Washington, D.C. It was founded as Gay Pride Day, a one-day block party and street festival, in 1975. In 1980 the P Street Festival Committee formed to take over planning. It changed its name to Gay and Lesbian Pride Day in 1981. In 1991, the event moved to the week prior to Father's Day. Financial difficulties led a new organization, One In Ten, to take over planning of the festival. Whitman-Walker Clinic (WWC) joined One In Ten as co-sponsor of the event in 1997, at which time the event's name was changed to Capital Pride. Whitman-Walker became the sole sponsor in 2000. But the healthcare organization came under significant financial pressures, and in 2008 turned over producing duties to a new organization, Capital Pride Alliance."
   },
   {
-   "id": "P3",
-   "url": "https://www.wikiwand.com/en/Capital_Pride_(Washington%2C_D.C.)",
-   "title": "Capital Pride (Washington, D.C.) - Wikiwand",
-   "start": 4760,
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Capital_Pride_(Washington)",
+   "title": "Capital Pride (Washington, D.C.) - Wikipedia",
+   "start": 17437,
+   "context": "",
+   "words": 28,
+   "text": "Organization\n[edit]\n\nCapital Pride was originally called Gay Pride Day. It changed its name to Gay and Lesbian Pride Day in 1981, and to Capital Pride in 2000."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Capital_Pride_(Washington)",
+   "title": "Capital Pride (Washington, D.C.) - Wikipedia",
+   "start": 4865,
    "context": "",
    "words": 187,
    "text": "Several changes to the event occurred in 1991. The District of Columbia's African American gay community sponsored the first \"Black Lesbian and Gay Pride Day\" on May 25, 1991. The event was created not as a competitor to the June gay pride event but rather as a way of enhancing the visibility of the African American gay and lesbian community.[13] 1991 also saw the Gay Pride Day parade and festival move away from its traditional date for the first time. Organizers shifted the event to the week prior to Father's Day to give people a chance to spend the holiday with their families. 1991 was also the year that the street festival expanded to more than 200 booths, and the first year that active-duty and retired American military personnel marched in the parade. The parade made national headlines when U.S. Air Force Captain Greg Greeley, who led the active-duty group, was later questioned by military security officers and told his pending discharge was on hold because of his participation in Gay Pride day. No further action against Greeley was taken, and he eventually received an honorable discharge.[2][14][15]"
   },
   {
-   "id": "P4",
-   "url": "https://www.washingtonblade.com/2013/06/05/250000-expected-at-capital-pride/",
-   "title": "Thousands expected at Capital Pride this weekend",
-   "start": 1669,
-   "context": "",
-   "words": 173,
-   "text": "The P Street Festival Committee in 1980 took over what had become known as Gay Pride Day. It relocated the festival to Francis Junior High School, and became known as Gay and Lesbian Pride Day in 1981.\nPride of Washington succeeded the P Street Festival Committee in 1990.\nThe festival began to suffer from financial difficulties a few years later. One In Ten, the organization that produces the Reel Affirmations film festival, took over the Pride events. The group then moved the street festival to Freedom Plaza on Pennsylvania Avenue, N.W.\nCapital Pride culminates month of LGBT gatherings\nThe parade and festival will cap off a series of events over the last few weeks that celebrated the Pride season.\nThese include an immigration reform panel and a bilingual Mass that took place during the seventh annual D.C. Latino Pride on May 30 and June 2. Casa Ruby and 10 other Latino LGBT groups organized what they described as an alternative to D.C. Latino Pride with events that will take place from June 4-9."
-  },
-  {
-   "id": "P5",
-   "url": "https://en.wikipedia.org/wiki/San_Francisco_Pride",
-   "title": "San Francisco Pride - Wikipedia",
-   "start": 8103,
-   "context": "",
-   "words": 131,
-   "text": "From 1972 until 2019, the event was held each year. The name of the festival has changed over the years. The event organizers each year select a theme for the event, which is reflected in the logo and the event's publicity.\nThe original rainbow flags flew at the San Francisco Gay Freedom Day Parade (as it was called then) on June 25, 1978.[28][29]\nIn 1986 Autumn Courtney was elected co-chair of San Francisco's Lesbian Gay Freedom Day Pride Parade Committee; she was the first openly bisexual person to hold this sort of position in the United States.[30]\nFreedom Rings, designed by David Spada in 1991,[31] were originally sold as a fundraiser for the 1991 San Francisco Gay Freedom Day Parade (as it was called then) and quickly became a national trend.[32][33]"
-  },
-  {
    "id": "P6",
    "url": "https://en.wikipedia.org/wiki/Capital_Pride_(Washington)",
    "title": "Capital Pride (Washington, D.C.) - Wikipedia",
-   "start": 21099,
-   "context": "References",
-   "words": 134,
-   "text": "- ↑ Thomas, Pierre. \"Thousands Rejoice at Gay Pride Day.\" Washington Post. June 19, 1989.\n- ↑ Gaines-Carter, Patrice. \"Festival Will Celebrate the Pride of Being Black and Gay.\" Washington Post. May 24, 1991.\n- ↑ Gaines-Carter, Patrice. \"Veterans, Workers to March in D.C. Gay Pride Parade for 1st Time.\" Washington Post. June 23, 1991.\n- ↑ Air Force officials said they interrogated Greeley because he had access to classified information and they feared someone might use his homosexuality against him.\n- 1 2 3 Bates, Steve and Nguyen, Lan. \"Celebrating the Right to Celebrate.\" Washington Post. June 10, 1996.\n- ↑ Ly, Phuong. \"Annual Gay March Celebrates Its 25th Anniversary in 2000.\" Washington Post. May 18, 2000.\n- ↑ Loose, Cindy. \"Goal of Gay March Is Freedom Plaza.\" Washington Post. June 15, 1995."
+   "start": 1848,
+   "context": "",
+   "words": 170,
+   "text": "The festival was first held on Father's Day in 1975.[2] Deacon Maccubbin, owner of the LGBT bookstore Lambda Rising, organized the city's first annual gay pride event. It was a one-day community block party held on 20th Street NW between R and S Streets NW in Washington, D.C. (the same block where Lambda Rising was then located). Two vending trucks, one loaded with beer and another with soft drinks, served the crowd. About 2,000 people attended and visited about a dozen organizational booths and vendors. In a surprising political move indicative of the growing political power of gays and lesbians in the city, several candidates for the D.C. City Council also attended and shook hands for several hours.[2][3][4][5]\nIn 1981, Gay Pride Day first hosted a parade in addition to the street festival.[6] The growing festival drew more than 10,000 attendees that year.[3] Washington Mayor Marion Barry, elected the previous November, attended his first Gay Pride Day in 1979—and would for the rest of his time in office as mayor.[7]"
   },
   {
    "id": "P7",
-   "url": "https://en.wikipedia.org/wiki/Capital_Pride_(Washington)",
-   "title": "Capital Pride (Washington, D.C.) - Wikipedia",
-   "start": 15448,
+   "url": "https://www.capitalpride.org/about/timeline-of-triumph/",
+   "title": "Timeline of Triumph, Struggle and Resilience - Capital Pride Alliance",
+   "start": 1565,
    "context": "",
-   "words": 151,
-   "text": "On June 7, 2014, a United States Armed Forces color guard led the way and retired the colors in the Capital Pride parade. It was the first time in American history that an officially sanctioned United States Armed Forces color guard marched in a gay pride parade.[47][48][49] Although several gay pride parade organizers nationwide had requested a color guard since the demise of the military's \"don't ask, don't tell\" policy in 2011, none had ever been approved.[47][48] The eight-person color guard represented each branch of the United States armed forces.[47] The Military District of Washington provided the color guard, which also presents colors for the President of the United States, members of Congress, and at official state functions.[48] The 2014 parade attracted more than 100,000 people,[49] while festival organizers estimated that more than 250,000 people attended events during the entire week-long Capital Pride celebration.[50] The 2015 parade drew roughly 150,000 people.[51]"
+   "words": 132,
+   "text": "Openly gay Bayard Rustin organizes the 1963 March on Washington for Jobs and Freedom, a seminal event in the civil rights movement.\n\nEarly supporters of gay rights protest openly in front of the White House.\n\nDC’s first local civil rights magazine, The Homosexual Citizen, published by the Mattachine Society.\nDC’s first gay disco drew mixed male and female crowds. Its opening was the first opportunity for same-sex dancing in DC.\n\nViolent confrontations, between police and gay rights activists outside the Stonewall Inn, in NYC.\n\nLater renamed the Washington Blade. The local paper has been in continuous operation since its founding, focusing on civil rights, news and events.\nPhoto sourced from Washington Blade.\nPhase 1 is the oldest continually operating lesbian bar in the U.S. and the oldest operating LGBT bar in DC."
   },
   {
    "id": "P8",
-   "url": "https://en.wikipedia.org/wiki/Capital_Pride_(Washington)",
-   "title": "Capital Pride (Washington, D.C.) - Wikipedia",
-   "start": 25860,
-   "context": "References",
-   "words": 128,
-   "text": "- 1 2 3 Davis, Aaron C. (June 5, 2014). \"U.S. Armed Forces Color Guard to March in Gay Pride Parade in D.C.; Called a First Nationwide\". The Washington Post. Retrieved June 11, 2014.\n- 1 2 Schulte, Brigid (June 7, 2014). \"Capital Pride: The Protest That Has Evolved Into More of a Party\". The Washington Post. Retrieved June 11, 2014.\n- ↑ Peligri, Justin (June 9, 2014). \"Weekend Pride Events Draw Thousands\". Washington Blade. Retrieved June 13, 2014.\n- ↑ Lavers, Michael K. (June 14, 2015). \"More than 150,000 attend Capital Pride parade\". Washington Blade. Retrieved June 14, 2015.\n- ↑ Hsu, Spencer (9 June 2019). \"Man with a BB gun allegedly set off panic, evacuation from D.C. Pride event\". The Washington Post. Retrieved 10 June 2019."
+   "url": "https://www.washingtonblade.com/2024/08/30/p-street-beach-pride/",
+   "title": "Pride’s day at the beach",
+   "start": 2013,
+   "context": "",
+   "words": 154,
+   "text": "In 1983, Carlene Cheatam became the first woman and first person of color to become chief coordinator of Gay Pride Day. She sought to bring much needed diversity to an organization primarily headed by white men. One of her main goals was to “bring the Black kids out, make sure Black faces were on that stage, make sure that Black drag queens were on the stage,” she stated in a 1998 oral history interview with RHP. Cheatam was also the co-chair of the Hughes-Roosevelt Democratic Club who organized the first AIDS vigil as part of the ‘83 events.\nPride Day celebrations also grew in participation with more families, straight allies enjoying the atmosphere, and more women and people of color. Nancy Roth, vice president of Pride Day ‘84 remarked they had “the biggest turnout of women ever” and Thom Bell, chairman of Black and White Men Together, said “our people came out in force.”"
   }
  ],
  "finding": {
@@ -337,7 +336,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nIn what year did Washington, D.C.'s Gay Pride Day first name a person of color as the Grand Marshal of its parade?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Capital Pride (Washington, D.C.) - Wikiwand)\n1983 was the year the first woman and person of color was named Grand Marshal of the Gay Pride Day parade. In 1984, festival organizers began bestowing the \"Heroes of Pride\" award to members of racial and ethnic minorities who made a difference in their communities.[2]\nAttendance at Gay Pride Day events reached 11,000 people in 1981,[7] 15,000 in 1982,[4] and 20,000 in 1983.[8] By 1984, the one-day festival had become a week-long series of meetings, speeches, dances, art exhibits, and parties.[9] At its 10th anniversary in 1985, D.C. Gay Pride Day drew an estimated 28,000 attendees to the street festival and parade.[10] But attendance began varying dramatically from year to year in the late 1980s. In 1986, only about 7,000 people watched the parade, and another 1,000 stayed for events at Francis Junior High.[11] A year later, attendance was estimated variously between 7,000 and 10,000 people.[12]\n\n[P2] (from Capital Pride (Washington, D.C.) - Wikiwand)\nCapital Pride (Washington, D.C.)\n Annual LGBT event in Washington, D.C. \nFrom Wikipedia, the free encyclopedia\n  \nCapital Pride is an annual LGBT pride festival held in early June each year in Washington, D.C. It was founded as Gay Pride Day, a one-day block party and street festival, in 1975. In 1980 the P Street Festival Committee formed to take over planning. It changed its name to Gay and Lesbian Pride Day in 1981. In 1991, the event moved to the week prior to Father's Day. Financial difficulties led a new organization, One In Ten, to take over planning of the festival. Whitman-Walker Clinic (WWC) joined One In Ten as co-sponsor of the event in 1997, at which time the event's name was changed to Capital Pride. Whitman-Walker became the sole sponsor in 2000. But the healthcare organization came under significant financial pressures, and in 2008 turned over producing duties to a new organization, Capital Pride Alliance.\n\n[P3] (from Capital Pride (Washington, D.C.) - Wikiwand)\nSeveral changes to the event occurred in 1991. The District of Columbia's African American gay community sponsored the first \"Black Lesbian and Gay Pride Day\" on May 25, 1991. The event was created not as a competitor to the June gay pride event but rather as a way of enhancing the visibility of the African American gay and lesbian community.[13] 1991 also saw the Gay Pride Day parade and festival move away from its traditional date for the first time. Organizers shifted the event to the week prior to Father's Day to give people a chance to spend the holiday with their families. 1991 was also the year that the street festival expanded to more than 200 booths, and the first year that active-duty and retired American military personnel marched in the parade. The parade made national headlines when U.S. Air Force Captain Greg Greeley, who led the active-duty group, was later questioned by military security officers and told his pending discharge was on hold because of his participation in Gay Pride day. No further action against Greeley was taken, and he eventually received an honorable discharge.[2][14][15]\n\n[P4] (from Thousands expected at Capital Pride this weekend)\nThe P Street Festival Committee in 1980 took over what had become known as Gay Pride Day. It relocated the festival to Francis Junior High School, and became known as Gay and Lesbian Pride Day in 1981.\nPride of Washington succeeded the P Street Festival Committee in 1990.\nThe festival began to suffer from financial difficulties a few years later. One In Ten, the organization that produces the Reel Affirmations film festival, took over the Pride events. The group then moved the street festival to Freedom Plaza on Pennsylvania Avenue, N.W.\nCapital Pride culminates month of LGBT gatherings\nThe parade and festival will cap off a series of events over the last few weeks that celebrated the Pride season.\nThese include an immigration reform panel and a bilingual Mass that took place during the seventh annual D.C. Latino Pride on May 30 and June 2. Casa Ruby and 10 other Latino LGBT groups organized what they described as an alternative to D.C. Latino Pride with events that will take place from June 4-9.\n\n[P5] (from San Francisco Pride - Wikipedia)\nFrom 1972 until 2019, the event was held each year. The name of the festival has changed over the years. The event organizers each year select a theme for the event, which is reflected in the logo and the event's publicity.\nThe original rainbow flags flew at the San Francisco Gay Freedom Day Parade (as it was called then) on June 25, 1978.[28][29]\nIn 1986 Autumn Courtney was elected co-chair of San Francisco's Lesbian Gay Freedom Day Pride Parade Committee; she was the first openly bisexual person to hold this sort of position in the United States.[30]\nFreedom Rings, designed by David Spada in 1991,[31] were originally sold as a fundraiser for the 1991 San Francisco Gay Freedom Day Parade (as it was called then) and quickly became a national trend.[32][33]\n\n[P6] (from Capital Pride (Washington, D.C.) - Wikipedia; References)\n- ↑ Thomas, Pierre. \"Thousands Rejoice at Gay Pride Day.\" Washington Post. June 19, 1989.\n- ↑ Gaines-Carter, Patrice. \"Festival Will Celebrate the Pride of Being Black and Gay.\" Washington Post. May 24, 1991.\n- ↑ Gaines-Carter, Patrice. \"Veterans, Workers to March in D.C. Gay Pride Parade for 1st Time.\" Washington Post. June 23, 1991.\n- ↑ Air Force officials said they interrogated Greeley because he had access to classified information and they feared someone might use his homosexuality against him.\n- 1 2 3 Bates, Steve and Nguyen, Lan. \"Celebrating the Right to Celebrate.\" Washington Post. June 10, 1996.\n- ↑ Ly, Phuong. \"Annual Gay March Celebrates Its 25th Anniversary in 2000.\" Washington Post. May 18, 2000.\n- ↑ Loose, Cindy. \"Goal of Gay March Is Freedom Plaza.\" Washington Post. June 15, 1995.\n\n[P7] (from Capital Pride (Washington, D.C.) - Wikipedia)\nOn June 7, 2014, a United States Armed Forces color guard led the way and retired the colors in the Capital Pride parade. It was the first time in American history that an officially sanctioned United States Armed Forces color guard marched in a gay pride parade.[47][48][49] Although several gay pride parade organizers nationwide had requested a color guard since the demise of the military's \"don't ask, don't tell\" policy in 2011, none had ever been approved.[47][48] The eight-person color guard represented each branch of the United States armed forces.[47] The Military District of Washington provided the color guard, which also presents colors for the President of the United States, members of Congress, and at official state functions.[48] The 2014 parade attracted more than 100,000 people,[49] while festival organizers estimated that more than 250,000 people attended events during the entire week-long Capital Pride celebration.[50] The 2015 parade drew roughly 150,000 people.[51]\n\n[P8] (from Capital Pride (Washington, D.C.) - Wikipedia; References)\n- 1 2 3 Davis, Aaron C. (June 5, 2014). \"U.S. Armed Forces Color Guard to March in Gay Pride Parade in D.C.; Called a First Nationwide\". The Washington Post. Retrieved June 11, 2014.\n- 1 2 Schulte, Brigid (June 7, 2014). \"Capital Pride: The Protest That Has Evolved Into More of a Party\". The Washington Post. Retrieved June 11, 2014.\n- ↑ Peligri, Justin (June 9, 2014). \"Weekend Pride Events Draw Thousands\". Washington Blade. Retrieved June 13, 2014.\n- ↑ Lavers, Michael K. (June 14, 2015). \"More than 150,000 attend Capital Pride parade\". Washington Blade. Retrieved June 14, 2015.\n- ↑ Hsu, Spencer (9 June 2019). \"Man with a BB gun allegedly set off panic, evacuation from D.C. Pride event\". The Washington Post. Retrieved 10 June 2019.\n"
+  "user": "QUESTION:\nIn what year did Washington, D.C.'s Gay Pride Day first name a person of color as the Grand Marshal of its parade?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Capital Pride (Washington, D.C.) - Wikiwand)\n1983 was the year the first woman and person of color was named Grand Marshal of the Gay Pride Day parade. In 1984, festival organizers began bestowing the \"Heroes of Pride\" award to members of racial and ethnic minorities who made a difference in their communities.[2]\nAttendance at Gay Pride Day events reached 11,000 people in 1981,[7] 15,000 in 1982,[4] and 20,000 in 1983.[8] By 1984, the one-day festival had become a week-long series of meetings, speeches, dances, art exhibits, and parties.[9] At its 10th anniversary in 1985, D.C. Gay Pride Day drew an estimated 28,000 attendees to the street festival and parade.[10] But attendance began varying dramatically from year to year in the late 1980s. In 1986, only about 7,000 people watched the parade, and another 1,000 stayed for events at Francis Junior High.[11] A year later, attendance was estimated variously between 7,000 and 10,000 people.[12]\n\n[P2] (from Capital Pride (Washington, D.C.) - Wikiwand)\nOrganization\n\nCapital Pride was originally called Gay Pride Day. It changed its name to Gay and Lesbian Pride Day in 1981, and to Capital Pride in 2000.\n\n[P3] (from Capital Pride (Washington, D.C.) - Wikiwand)\nCapital Pride (Washington, D.C.)\n Annual LGBT event in Washington, D.C. \nFrom Wikipedia, the free encyclopedia\n  \nCapital Pride is an annual LGBT pride festival held in early June each year in Washington, D.C. It was founded as Gay Pride Day, a one-day block party and street festival, in 1975. In 1980 the P Street Festival Committee formed to take over planning. It changed its name to Gay and Lesbian Pride Day in 1981. In 1991, the event moved to the week prior to Father's Day. Financial difficulties led a new organization, One In Ten, to take over planning of the festival. Whitman-Walker Clinic (WWC) joined One In Ten as co-sponsor of the event in 1997, at which time the event's name was changed to Capital Pride. Whitman-Walker became the sole sponsor in 2000. But the healthcare organization came under significant financial pressures, and in 2008 turned over producing duties to a new organization, Capital Pride Alliance.\n\n[P4] (from Capital Pride (Washington, D.C.) - Wikipedia)\nOrganization\n[edit]\n\nCapital Pride was originally called Gay Pride Day. It changed its name to Gay and Lesbian Pride Day in 1981, and to Capital Pride in 2000.\n\n[P5] (from Capital Pride (Washington, D.C.) - Wikipedia)\nSeveral changes to the event occurred in 1991. The District of Columbia's African American gay community sponsored the first \"Black Lesbian and Gay Pride Day\" on May 25, 1991. The event was created not as a competitor to the June gay pride event but rather as a way of enhancing the visibility of the African American gay and lesbian community.[13] 1991 also saw the Gay Pride Day parade and festival move away from its traditional date for the first time. Organizers shifted the event to the week prior to Father's Day to give people a chance to spend the holiday with their families. 1991 was also the year that the street festival expanded to more than 200 booths, and the first year that active-duty and retired American military personnel marched in the parade. The parade made national headlines when U.S. Air Force Captain Greg Greeley, who led the active-duty group, was later questioned by military security officers and told his pending discharge was on hold because of his participation in Gay Pride day. No further action against Greeley was taken, and he eventually received an honorable discharge.[2][14][15]\n\n[P6] (from Capital Pride (Washington, D.C.) - Wikipedia)\nThe festival was first held on Father's Day in 1975.[2] Deacon Maccubbin, owner of the LGBT bookstore Lambda Rising, organized the city's first annual gay pride event. It was a one-day community block party held on 20th Street NW between R and S Streets NW in Washington, D.C. (the same block where Lambda Rising was then located). Two vending trucks, one loaded with beer and another with soft drinks, served the crowd. About 2,000 people attended and visited about a dozen organizational booths and vendors. In a surprising political move indicative of the growing political power of gays and lesbians in the city, several candidates for the D.C. City Council also attended and shook hands for several hours.[2][3][4][5]\nIn 1981, Gay Pride Day first hosted a parade in addition to the street festival.[6] The growing festival drew more than 10,000 attendees that year.[3] Washington Mayor Marion Barry, elected the previous November, attended his first Gay Pride Day in 1979—and would for the rest of his time in office as mayor.[7]\n\n[P7] (from Timeline of Triumph, Struggle and Resilience - Capital Pride Alliance)\nOpenly gay Bayard Rustin organizes the 1963 March on Washington for Jobs and Freedom, a seminal event in the civil rights movement.\n\nEarly supporters of gay rights protest openly in front of the White House.\n\nDC’s first local civil rights magazine, The Homosexual Citizen, published by the Mattachine Society.\nDC’s first gay disco drew mixed male and female crowds. Its opening was the first opportunity for same-sex dancing in DC.\n\nViolent confrontations, between police and gay rights activists outside the Stonewall Inn, in NYC.\n\nLater renamed the Washington Blade. The local paper has been in continuous operation since its founding, focusing on civil rights, news and events.\nPhoto sourced from Washington Blade.\nPhase 1 is the oldest continually operating lesbian bar in the U.S. and the oldest operating LGBT bar in DC.\n\n[P8] (from Pride’s day at the beach)\nIn 1983, Carlene Cheatam became the first woman and first person of color to become chief coordinator of Gay Pride Day. She sought to bring much needed diversity to an organization primarily headed by white men. One of her main goals was to “bring the Black kids out, make sure Black faces were on that stage, make sure that Black drag queens were on the stage,” she stated in a 1998 oral history interview with RHP. Cheatam was also the co-chair of the Hughes-Roosevelt Democratic Club who organized the first AIDS vigil as part of the ‘83 events.\nPride Day celebrations also grew in participation with more families, straight allies enjoying the atmosphere, and more women and people of color. Nancy Roth, vice president of Pride Day ‘84 remarked they had “the biggest turnout of women ever” and Thom Bell, chairman of Black and White Men Together, said “our people came out in force.”\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -727,11 +726,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2443,
+ "input_tokens": 2063,
  "input_tokens_system": 552,
- "input_tokens_user": 1891,
+ "input_tokens_user": 1511,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 17.4
+ "seconds": 9.4
 }

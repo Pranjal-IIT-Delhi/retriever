@@ -13,11 +13,11 @@
  ],
  "search_calls": [
   {
-   "provider": "wikipedia",
-   "query": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
+   "provider": "tavily",
+   "query": "received SIGMOD Edgar F Codd Innovations Award 1995",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.844,
+   "seconds": 0.875,
    "error": ""
   },
   {
@@ -25,31 +25,7 @@
    "query": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.032,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "received SIGMOD Edgar F Codd Innovations Award 1995",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.063,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.141,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "received SIGMOD Edgar F Codd Innovations Award 1995",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.25,
+   "seconds": 0.875,
    "error": ""
   },
   {
@@ -57,15 +33,31 @@
    "query": "received SIGMOD Edgar F Codd Innovations Award 1995",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.422,
+   "seconds": 0.953,
    "error": ""
   },
   {
-   "provider": "jina",
+   "provider": "exa",
+   "query": "received SIGMOD Edgar F Codd Innovations Award 1995",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.156,
+   "error": ""
+  },
+  {
+   "provider": "exa",
    "query": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.688,
+   "seconds": 1.375,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.453,
    "error": ""
   },
   {
@@ -73,13 +65,21 @@
    "query": "received SIGMOD Edgar F Codd Innovations Award 1995",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.922,
+   "seconds": 1.672,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.813,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "wikipedia": 2,
   "tavily": 2,
+  "wikipedia": 2,
   "exa": 2,
   "jina": 2
  },
@@ -87,54 +87,54 @@
  "wikimedia_429": 0,
  "wikimedia_wait_seconds": 0.0,
  "search_results": {
-  "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?": [
-   {
-    "rank": 1,
-    "url": "https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
-    "title": "SIGMOD Edgar F. Codd Innovations Award",
-    "provider": "tavily"
-   },
-   {
-    "rank": 2,
-    "url": "https://www.sigmod.org/sigmod-awards/sigmod-edgar-f-codd-innovations-award/",
-    "title": "SIGMOD Edgar F. Codd Innovations Award",
-    "provider": "jina"
-   },
-   {
-    "rank": 3,
-    "url": "https://www.sigmod.org/sigmod-awards/people/david-dewitt/",
-    "title": "David DeWitt — 1995 SIGMOD Edgar F. Codd Innovations Award – ACM SIGMOD",
-    "provider": "exa"
-   },
-   {
-    "rank": 4,
-    "url": "https://en.wikipedia.org/wiki/SIGMOD",
-    "title": "SIGMOD",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 5,
-    "url": "https://en.wikipedia.org/w/index.php?title=SIGMOD_Edgar_F._Codd_Innovations_Award&oldid=1301274859",
-    "title": "SIGMOD Edgar F. Codd Innovations Award - Wikipedia",
-    "provider": "tavily"
-   },
-   {
-    "rank": 6,
-    "url": "https://en.wikipedia.org/wiki/Goetz_Graefe",
-    "title": "Goetz Graefe",
-    "provider": "wikipedia"
-   }
-  ],
   "received SIGMOD Edgar F Codd Innovations Award 1995": [
    {
     "rank": 1,
-    "url": "https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
+    "url": "https://www.sigmod.org/sigmod-awards/sigmod-edgar-f-codd-innovations-award/",
     "title": "SIGMOD Edgar F. Codd Innovations Award",
-    "provider": "tavily"
+    "provider": "jina"
    },
    {
     "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
+    "title": "SIGMOD Edgar F. Codd Innovations Award",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/David_DeWitt",
+    "title": "David DeWitt",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.sigmod.org/sigmod-awards/people/david-dewitt/",
+    "title": "David DeWitt — 1995 SIGMOD Edgar F. Codd Innovations Award – ACM SIGMOD",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://sigmodrecord.org/publications/sigmodRecord/0809/p01.committees.pdf",
+    "title": "https://sigmodrecord.org/publications/sigmodRecord/0809/p01.committees.pdf",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/SIGMOD",
+    "title": "SIGMOD",
+    "provider": "wikipedia"
+   }
+  ],
+  "Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?": [
+   {
+    "rank": 1,
     "url": "https://www.sigmod.org/sigmod-awards/sigmod-edgar-f-codd-innovations-award/",
+    "title": "SIGMOD Edgar F. Codd Innovations Award",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
     "title": "SIGMOD Edgar F. Codd Innovations Award",
     "provider": "jina"
    },
@@ -146,21 +146,21 @@
    },
    {
     "rank": 4,
+    "url": "https://sigmodrecord.org/publications/sigmodRecord/0809/p01.committees.pdf",
+    "title": "https://sigmodrecord.org/publications/sigmodRecord/0809/p01.committees.pdf",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
     "url": "https://en.wikipedia.org/wiki/SIGMOD",
     "title": "SIGMOD",
     "provider": "wikipedia"
    },
    {
-    "rank": 5,
-    "url": "https://en.wikipedia.org/w/index.php?title=SIGMOD_Edgar_F._Codd_Innovations_Award&oldid=1301274859",
-    "title": "SIGMOD Edgar F. Codd Innovations Award - Wikipedia",
-    "provider": "tavily"
-   },
-   {
     "rank": 6,
-    "url": "https://en.wikipedia.org/wiki/Goetz_Graefe",
-    "title": "Goetz Graefe",
-    "provider": "wikipedia"
+    "url": "https://research.cs.wisc.edu/dbworld/messages/2013-03/1363653626.html",
+    "title": "DBWorld Message",
+    "provider": "tavily"
    }
   ]
  },
@@ -177,16 +177,6 @@
   },
   {
    "rank": 2,
-   "url": "https://www.sigmod.org/sigmod-awards/sigmod-edgar-f-codd-innovations-award/",
-   "site": "sigmod.org",
-   "title": "SIGMOD Edgar F. Codd Innovations Award",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 1988
-  },
-  {
-   "rank": 3,
    "url": "https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
    "site": "en.wikipedia.org",
    "title": "SIGMOD Edgar F. Codd Innovations Award",
@@ -196,6 +186,16 @@
    "chars": 2326
   },
   {
+   "rank": 3,
+   "url": "https://www.sigmod.org/sigmod-awards/sigmod-edgar-f-codd-innovations-award/",
+   "site": "sigmod.org",
+   "title": "SIGMOD Edgar F. Codd Innovations Award",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1988
+  },
+  {
    "rank": 4,
    "url": "https://en.wikipedia.org/wiki/SIGMOD",
    "site": "en.wikipedia.org",
@@ -203,27 +203,37 @@
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 4175
+   "chars": 4177
   },
   {
    "rank": 5,
-   "url": "https://en.wikipedia.org/w/index.php?title=SIGMOD_Edgar_F._Codd_Innovations_Award&oldid=1301274859",
-   "site": "en.wikipedia.org",
-   "title": "SIGMOD Edgar F. Codd Innovations Award - Wikipedia",
-   "verdict": "duplicate",
-   "note": "same page as https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
-   "via": "",
-   "chars": 2112
-  },
-  {
-   "rank": 6,
-   "url": "https://en.wikipedia.org/wiki/Goetz_Graefe",
-   "site": "en.wikipedia.org",
-   "title": "Goetz Graefe",
+   "url": "https://research.cs.wisc.edu/dbworld/messages/2013-03/1363653626.html",
+   "site": "research.cs.wisc.edu",
+   "title": "DBWorld Message",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 2646
+   "chars": 5395
+  },
+  {
+   "rank": 6,
+   "url": "https://sigmodrecord.org/publications/sigmodRecord/0809/p01.committees.pdf",
+   "site": "sigmodrecord.org",
+   "title": "https://sigmodrecord.org/publications/sigmodRecord/0809/p01.committees.pdf",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4997
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/David_DeWitt",
+   "site": "en.wikipedia.org",
+   "title": "David DeWitt",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15198
   }
  ],
  "not_picked": [],
@@ -239,6 +249,24 @@
   },
   {
    "id": "P2",
+   "url": "https://research.cs.wisc.edu/dbworld/messages/2013-03/1363653626.html",
+   "title": "DBWorld Message",
+   "start": 776,
+   "context": "",
+   "words": 120,
+   "text": "significant development of the database field as a scientific\ndiscipline.\nSIGMOD Edgar F. Codd Innovations Award\n=======================================\nThe SIGMOD Edgar F. Codd Innovations Award is for innovative and\nhighly significant contributions of enduring value to the development,\nunderstanding, or use of database systems and databases.\nPrevious winners of the Innovations Award are:  Michael Stonebraker\n(1992), James Gray (1993), Philip Bernstein (1994), David DeWitt\n(1995), C. Mohan (1996), David Maier (1997), Serge Abiteboul (1998),\nHector Garcia-Molina (1999), Rakesh Agrawal (2000), Rudolf Bayer\n(2001), Patricia Selinger (2002), Donald Chamberlin (2003), Ronald\nFagin (2004), Michael Carey (2005), Jeffrey Ullman (2006), Jennifer\nWidom (2007), Moshe Vardi (2008), Masaru Kitsuregawa (2009), Umeshwar\nDayal (2010), Surajit Chaudhuri (2011), and Bruce Lindsay (2012).\nSIGMOD Contributions Award\n============================"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/David_DeWitt",
+   "title": "David DeWitt - Wikipedia",
+   "start": 1366,
+   "context": "",
+   "words": 173,
+   "text": "He was elected a member of the National Academy of Engineering (1998) for the theory and construction of database systems.[3] He is also a Fellow of the Association for Computing Machinery. He received the ACM SIGMOD Innovations Award (now renamed SIGMOD Edgar F. Codd Innovations Award) in 1995 for his contributions to the database systems field.[4] In 2008, ACM recognized the seminal contributions of his Gamma parallel database system project with the ACM Software System Award.[5] In 2009, he received the IEEE Emanuel R. Piore Award for his contributions to the database systems field.[6]\nResearch contributions\n[edit]\nComputer architecture and database machines\n[edit]\nAfter joining Wisconsin, David J. DeWitt shifted his research from computer architecture to database systems. His early work focused on database machines, including DIRECT, a multiprocessor relational database system that supported both inter-query and intra-query parallelism.[7] With Haran Boral, he also explored the use of data flow for database query processing. Their work examined when added parallelism improved performance and when the cost of communication between processors offset those gains.[8]"
+  },
+  {
+   "id": "P4",
    "url": "https://www.sigmod.org/sigmod-awards/sigmod-edgar-f-codd-innovations-award/",
    "title": "SIGMOD Edgar F. Codd Innovations Award",
    "start": 0,
@@ -247,16 +275,25 @@
    "text": "Inventor of the relational data model, who was responsible for the significant development of the database field as a scientific discipline. Known until 2003 as the SIGMOD Innovations Award, the award was renamed in his honor in 2004, with the unanimous approval of ACM Council.\nBackground: The SIGMOD Edgar F. Codd Innovations Award is for innovative and highly significant innovations of enduring value to the development, understanding, or use of data systems. The award is given annually (if there is at least one qualified candidate) and consists of a plaque plus an honorarium of $10,000.\nEligibility: Anyone except the current elected officers of SIGMOD (Chair, Vice Chair, and Treasurer), and members of the SIGMOD Awards Committee. Awards should be for innovations not already honored by a major ACM Award (e.g., the Turing Award, a SIGMOD Edgar F. Codd Innovations Award, or a SIGMOD Contributions Award). A candidate can be considered for multiple awards as long as each is for a distinct innovation.\nNomination: Anyone in the field can nominate one or more persons (self-nominations are excluded). Nominations should include a CV of the nominee, a proposed citation (up to 25 words), a succinct (100-250 words) description of the innovation, and a detailed statement to justify the nomination. Along with the nomination, up to three additional supporting letters should be submitted. Such letters should not be simple endorsements of the nomination, but convey additional factual information. The Awards Committee will evaluate all nominations and decide on zero or more winners. The Awards Committee itself is free to identify candidates for the award and is not required to pick among submitted nominations. The committee will automatically re-consider previously submitted nominations from the past two years. However, nominators are welcome to revise the supporting documents for such candidates if they so wish.\nPrevious winners of the Innovations Award are listed below."
   },
   {
-   "id": "P3",
-   "url": "https://en.wikipedia.org/wiki/Goetz_Graefe",
-   "title": "Goetz Graefe - Wikipedia",
-   "start": 0,
+   "id": "P5",
+   "url": "https://sigmodrecord.org/publications/sigmodRecord/0809/p01.committees.pdf",
+   "title": "https://sigmodrecord.org/publications/sigmodRecord/0809/p01.committees.pdf",
+   "start": 2017,
    "context": "",
-   "words": 399,
-   "text": "Goetz Graefe\n| Goetz Graefe |  | \n|---|---|\n| Known for | Volcano and Cascades query-optimizer frameworks | \n| Awards | SIGMOD Edgar F. Codd Innovations Award (2017); ACM Software System Award (2008) | \n| Scientific career |  | \n| Fields | Database management systems, query optimization | \n| Workplaces | Microsoft, HP Labs, Google | \nGoetz Graefe is a computer scientist known for his work on database query processing and query optimization. The Volcano and Cascades frameworks for building query optimizers grew out of his research, and Microsoft SQL Server adopted his designs for query optimization and query execution.[1][2][3][4] In 2017 he received the SIGMOD Edgar F. Codd Innovations Award \"for his foundational contributions to the architecture and implementation of database query optimizers\".[5][4][1]\nHe earned his Ph.D. from the University of Wisconsin–Madison in 1987, taught at several universities, spent twelve years at Microsoft and about ten years as an HP Fellow at HP Labs, and is now technical lead of the F1 Query system at Google.[6] F1 Query grew out of F1, the database that The Register reported in 2013 had replaced MySQL as the distributed heart of Google's advertising platform. He was also one of the ten developers honoured with the 2008 ACM Software System Award for the Gamma parallel database machine; the news section of Communications of the ACM listed him among the recipients[7].[8]\nReferences\n[edit]\n- 1 2 \"Professor Goetz Graefe receives the 2017 SIGMOD Edgar F. Codd Innovations Award\". ACM SIGMOD. 2017. Retrieved 25 November 2026.\n- ↑ Graefe, Goetz; McKenna, William J. (1993). \"The Volcano Optimizer Generator: Extensibility and Efficient Search\". Proceedings of the 9th International Conference on Data Engineering (ICDE 1993). pp. 209–218. doi:10.1109/ICDE.1993.344061.\n- ↑ Graefe, Goetz (1995). \"The Cascades Framework for Query Optimization\" (PDF). IEEE Data Engineering Bulletin. 18 (3): 19–29.\n- 1 2 \"数据库一体机简史：从DEC到HP，硬件公司能做好数据库吗？\". Sohu (in Chinese). 22 July 2026. Retrieved 25 November 2026.\n- ↑ \"Goetz Graefe — 2017 SIGMOD Edgar F. Codd Innovations Award\". ACM SIGMOD. Retrieved 25 November 2026.\n- ↑ Winslett, Marianne; Braganholo, Vanessa (September 2020). \"Goetz Graefe Speaks Out on (Not Only) Query Optimization\" (PDF). ACM SIGMOD Record. 49 (3): 30–36. doi:10.1145/3444831.3444837.\n- ↑ Samwel, Bart; et al. (2018). \"F1 Query: Declarative Querying at Scale\" (PDF). Proceedings of the VLDB Endowment. 11 (12): 1835–1848. doi:10.14778/3229863.3229871.\n- ↑ CACM Staff (1 July 2009). \"ACM Award Winners\". Communications of the ACM. doi:10.1145/1538788.1538799. Retrieved 25 November 2026."
+   "words": 130,
+   "text": "Sister Society Liaisons: \nRaghu Ramakhrishnan (SIGKDD), Yannis Ioannidis (EDBT Endowment). \nAwards Committee: Gerhard Weikum (Chair), Max-Planck Institute of Computer Science, \n<weikum AT mpi-sb.mpg.de>, Peter Buneman, Mike Carey, Laura Haas, and David Maier. \nSIGMOD Record, September 2008 (Vol. 37, No. 3) 1\n\nSIGMOD Officers, Committees, and Awardees (continued)\nSIGMOD Edgar F. Codd Innovations Award\nFor innovative and highly significant contributions of enduring value to the development, understanding, \nor use of database systems and databases. Until 2003, this award was known as the \"SIGMOD \nInnovations Award.\" In 2004, SIGMOD, with the unanimous approval of ACM Council, decided to \nrename the award to honor Dr. E.F. (Ted) Codd (1923 - 2003) who invented the relational data model and \nwas responsible for the significant development of the database field as a scientific discipline. Recipients"
   },
   {
-   "id": "P4",
+   "id": "P6",
+   "url": "https://research.cs.wisc.edu/dbworld/messages/2013-03/1363653626.html",
+   "title": "DBWorld Message",
+   "start": 0,
+   "context": "",
+   "words": 126,
+   "text": "2013 ACM SIGMOD AWARDS Call for nominations\nDeadline April 20, 2013\nThe SIGMOD Awards Committee invites nominations for the SIGMOD Edgar\nF. Codd Innovations Award and the SIGMOD Contributions Award. In\naddition, the awards committee welcomes nominations regarding the Test\nof Time Award for the paper in the 2002 SIGMOD Conference that has had\nthe most impact since its publication. The nomination deadline for all\nawards is April 20, 2013.\nIn 1992, ACM SIGMOD started the Annual SIGMOD Innovations Award and\nSIGMOD Contributions Award as part of its Awards Program. In 2004,\nSIGMOD, with the unanimous approval of ACM Council, renamed the\nInnovations Award in honor of Dr. Edgar F. (Ted) Codd (1923 - 2003),\nwho invented the relational data model and was responsible for the"
+  },
+  {
+   "id": "P7",
    "url": "https://en.wikipedia.org/wiki/SIGMOD",
    "title": "SIGMOD - Wikipedia",
    "start": 1226,
@@ -265,31 +302,13 @@
    "text": "In association with SIGACT and SIGAI, SIGMOD also sponsors the annual ACM Symposium on Principles of Database Systems (PODS) conference on the theoretical aspects of database systems. PODS began in 1982, and has been held jointly with the SIGMOD conference since 1991.[6]\nEach year, the group gives out several awards to contributions to the field of data management. The most important of these is the SIGMOD Edgar F. Codd Innovations Award (named after the computer scientist Edgar F. Codd), which is awarded to \"innovative and highly significant contributions of enduring value to the development, understanding, or use of database systems and databases\". Additionally, SIGMOD presents a Best Paper Award[7] to recognize the highest quality paper at each conference, and Jim Gray Dissertation Award to the best Ph.D. thesis in data management."
   },
   {
-   "id": "P5",
-   "url": "https://en.wikipedia.org/wiki/SIGMOD",
-   "title": "SIGMOD - Wikipedia",
-   "start": 292,
+   "id": "P8",
+   "url": "https://research.cs.wisc.edu/dbworld/messages/2013-03/1363653626.html",
+   "title": "DBWorld Message",
+   "start": 3488,
    "context": "",
-   "words": 149,
-   "text": "SIGMOD is the Association for Computing Machinery's Special Interest Group on Management of Data, which specializes in large-scale data management problems and databases.\nThe annual ACM SIGMOD Conference, which began in 1975, is considered one of the most important in the field,[1] and received an A* ranking over all edition of the CORE Conference Ranking system.[2] While traditionally this conference had always been held within North America, it took place in Paris in 2004, Beijing in 2007, Athens in 2011, Melbourne in 2015, Amsterdam in 2019, Santiago de Chile in 2024 and Berlin in 2025. The acceptance rate of the ACM SIGMOD Conference, averaged from 1996 to 2012, was 18%, and it was 17% in 2012.[3] Important publications of database systems appear first at SIGMOD, for example, the PostgreSQL database system created by Michael Stonebraker was presented in 1986,[4] for which he received the ACM Turing Award in 2014.[5]"
-  },
-  {
-   "id": "P6",
-   "url": "https://en.wikipedia.org/wiki/SIGMOD",
-   "title": "SIGMOD - Wikipedia",
-   "start": 0,
-   "context": "",
-   "words": 55,
-   "text": "SIGMOD\n| Special Interest Group on Management of Data |  | \n|---|---|\n| Abbreviation | SIGMOD | \n| Discipline | databases and information systems | \n| Publication details |  | \n| Publisher | ACM DL | \n| History | 1975– | \n| Frequency | annual | \n|  | yes | \n| Website | https://sigmod.org |"
-  },
-  {
-   "id": "P7",
-   "url": "https://www.sigmod.org/sigmod-awards/people/david-dewitt/",
-   "title": "David DeWitt — 1995 SIGMOD Edgar F. Codd Innovations Award",
-   "start": 0,
-   "context": "",
-   "words": 53,
-   "text": "David DeWitt received his Ph.D. degree from the University of Michigan in 1976. Since then he has been on the faculty of the University of Wisconsin where he currently holds the rank of Professor and Romnes Fellow. His long term research interests include parallel database systems, object-oriented database systems, and database system performance."
+   "words": 128,
+   "text": "(the latter to be split among a group, if it is a group award). The\nrecipients will receive the awards at the annual ACM SIGMOD/PODS\nConference, at the awards session.\nEligibility: anyone except the current elected officers of SIGMOD\n(Chair, Vice Chair, and Treasurer), and members of the SIGMOD Awards\nCommittee. Awards should be for contributions not already honored by a\nmajor ACM Award (e.g., the Turing Award, SIGMOD Edgar F. Codd\nInnovations Award, or SIGMOD Contributions Award).\nNomination: Anyone in the field can nominate one or more persons or\ngroups (self nominations are excluded). Nominations should include a\nproposed citation (up to 25 words), a succinct (100-250 words)\ndescription of the innovation/contribution, and a detailed statement\nto justify the nomination; plain text is preferred. Along with the"
   }
  ],
  "finding": {
@@ -298,7 +317,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWho received the SIGMOD Edgar F. Codd Innovations Award in 1995?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from SIGMOD Edgar F. Codd Innovations Award - Wikipedia)\nSIGMOD Edgar F. Codd Innovations Award\nThe ACM SIGMOD Edgar F. Codd Innovations Award is a lifetime research achievement award given by the ACM Special Interest Group on Management of Data, at its yearly flagship conference (also called SIGMOD). According to its homepage, it is given \"for innovative and highly significant contributions of enduring value to the development, understanding, or use of database systems and databases\".[1] The award has been given since 1992.\nUntil 2003, this award was known as the “SIGMOD Innovations Award.” In 2004, SIGMOD, with the unanimous approval of ACM Council, decided to rename the award to honor Dr. E.F. (Ted) Codd (1923 – 2003) who invented the relational data model and was responsible for the significant development of the database field as a scientific discipline.\nRecipients\n[edit]\n| Year | Name | \n|---|---|\n| 2026 | H. V. Jagadish[2] | \n| 2025 | Carlo Zaniolo[3] | \n| 2024 | Samuel Madden[4] | \n| 2023 | Joseph M. Hellerstein | \n| 2022 | Dan Suciu | \n| 2021 | Alon Halevy | \n| 2020 | Beng Chin Ooi | \n| 2019 | Anastasia Ailamaki | \n| 2018 | Raghu Ramakrishnan | \n| 2017 | Goetz Graefe | \n| 2016 | Gerhard Weikum | \n| 2015 | Laura M. Haas[5] | \n| 2014 | Martin L. Kersten[6] | \n| 2013 | Stefano Ceri | \n| 2012 | Bruce Lindsay | \n| 2011 | Surajit Chaudhuri | \n| 2010 | Umeshwar Dayal Archived 2012-11-16 at the Wayback Machine | \n| 2009 | Masaru Kitsuregawa | \n| 2008 | Moshe Y. Vardi | \n| 2007 | Jennifer Widom | \n| 2006 | Jeffrey D. Ullman | \n| 2005 | Michael Carey | \n| 2004 | Ronald Fagin | \n| 2003 | Don Chamberlin | \n| 2002 | Patricia Selinger | \n| 2001 | Rudolf Bayer | \n| 2000 | Rakesh Agrawal | \n| 1999 | Hector Garcia-Molina | \n| 1998 | Serge Abiteboul | \n| 1997 | David Maier | \n| 1996 | C. Mohan | \n| 1995 | David DeWitt | \n| 1994 | Philip Bernstein | \n| 1993 | Jim Gray | \n| 1992 | Michael Stonebraker | \nSee also\n[edit]\nReferences\n[edit]\n- ↑ \"SIGMOD Awards – SIGMOD Website\".\n- ↑ \"H.V. Jagadish — 2026 SIGMOD Edgar F. Codd Innovations Award\".\n- ↑ \"Carlo Zaniolo — 2025 SIGMOD Edgar F. Codd Innovations Award\".\n- ↑ \"SIGMOD 2024 Awards\".\n- ↑ Dr. Laura Haas is the recipient of the 2015 SIGMOD Edgar F. Codd Innovation Award, SIGMOD, retrieved 2015-06-21.\n- ↑ \"International innovation award to Martin Kersten\". CWI Amsterdam. 26 June 2014. Retrieved 26 June 2014.\n\n[P2] (from SIGMOD Edgar F. Codd Innovations Award)\nInventor of the relational data model, who was responsible for the significant development of the database field as a scientific discipline. Known until 2003 as the SIGMOD Innovations Award, the award was renamed in his honor in 2004, with the unanimous approval of ACM Council.\nBackground: The SIGMOD Edgar F. Codd Innovations Award is for innovative and highly significant innovations of enduring value to the development, understanding, or use of data systems. The award is given annually (if there is at least one qualified candidate) and consists of a plaque plus an honorarium of $10,000.\nEligibility: Anyone except the current elected officers of SIGMOD (Chair, Vice Chair, and Treasurer), and members of the SIGMOD Awards Committee. Awards should be for innovations not already honored by a major ACM Award (e.g., the Turing Award, a SIGMOD Edgar F. Codd Innovations Award, or a SIGMOD Contributions Award). A candidate can be considered for multiple awards as long as each is for a distinct innovation.\nNomination: Anyone in the field can nominate one or more persons (self-nominations are excluded). Nominations should include a CV of the nominee, a proposed citation (up to 25 words), a succinct (100-250 words) description of the innovation, and a detailed statement to justify the nomination. Along with the nomination, up to three additional supporting letters should be submitted. Such letters should not be simple endorsements of the nomination, but convey additional factual information. The Awards Committee will evaluate all nominations and decide on zero or more winners. The Awards Committee itself is free to identify candidates for the award and is not required to pick among submitted nominations. The committee will automatically re-consider previously submitted nominations from the past two years. However, nominators are welcome to revise the supporting documents for such candidates if they so wish.\nPrevious winners of the Innovations Award are listed below.\n\n[P3] (from Goetz Graefe - Wikipedia)\nGoetz Graefe\n| Goetz Graefe |  | \n|---|---|\n| Known for | Volcano and Cascades query-optimizer frameworks | \n| Awards | SIGMOD Edgar F. Codd Innovations Award (2017); ACM Software System Award (2008) | \n| Scientific career |  | \n| Fields | Database management systems, query optimization | \n| Workplaces | Microsoft, HP Labs, Google | \nGoetz Graefe is a computer scientist known for his work on database query processing and query optimization. The Volcano and Cascades frameworks for building query optimizers grew out of his research, and Microsoft SQL Server adopted his designs for query optimization and query execution.[1][2][3][4] In 2017 he received the SIGMOD Edgar F. Codd Innovations Award \"for his foundational contributions to the architecture and implementation of database query optimizers\".[5][4][1]\nHe earned his Ph.D. from the University of Wisconsin–Madison in 1987, taught at several universities, spent twelve years at Microsoft and about ten years as an HP Fellow at HP Labs, and is now technical lead of the F1 Query system at Google.[6] F1 Query grew out of F1, the database that The Register reported in 2013 had replaced MySQL as the distributed heart of Google's advertising platform. He was also one of the ten developers honoured with the 2008 ACM Software System Award for the Gamma parallel database machine; the news section of Communications of the ACM listed him among the recipients[7].[8]\nReferences\n[edit]\n- 1 2 \"Professor Goetz Graefe receives the 2017 SIGMOD Edgar F. Codd Innovations Award\". ACM SIGMOD. 2017. Retrieved 25 November 2026.\n- ↑ Graefe, Goetz; McKenna, William J. (1993). \"The Volcano Optimizer Generator: Extensibility and Efficient Search\". Proceedings of the 9th International Conference on Data Engineering (ICDE 1993). pp. 209–218. doi:10.1109/ICDE.1993.344061.\n- ↑ Graefe, Goetz (1995). \"The Cascades Framework for Query Optimization\" (PDF). IEEE Data Engineering Bulletin. 18 (3): 19–29.\n- 1 2 \"数据库一体机简史：从DEC到HP，硬件公司能做好数据库吗？\". Sohu (in Chinese). 22 July 2026. Retrieved 25 November 2026.\n- ↑ \"Goetz Graefe — 2017 SIGMOD Edgar F. Codd Innovations Award\". ACM SIGMOD. Retrieved 25 November 2026.\n- ↑ Winslett, Marianne; Braganholo, Vanessa (September 2020). \"Goetz Graefe Speaks Out on (Not Only) Query Optimization\" (PDF). ACM SIGMOD Record. 49 (3): 30–36. doi:10.1145/3444831.3444837.\n- ↑ Samwel, Bart; et al. (2018). \"F1 Query: Declarative Querying at Scale\" (PDF). Proceedings of the VLDB Endowment. 11 (12): 1835–1848. doi:10.14778/3229863.3229871.\n- ↑ CACM Staff (1 July 2009). \"ACM Award Winners\". Communications of the ACM. doi:10.1145/1538788.1538799. Retrieved 25 November 2026.\n\n[P4] (from SIGMOD - Wikipedia)\nIn association with SIGACT and SIGAI, SIGMOD also sponsors the annual ACM Symposium on Principles of Database Systems (PODS) conference on the theoretical aspects of database systems. PODS began in 1982, and has been held jointly with the SIGMOD conference since 1991.[6]\nEach year, the group gives out several awards to contributions to the field of data management. The most important of these is the SIGMOD Edgar F. Codd Innovations Award (named after the computer scientist Edgar F. Codd), which is awarded to \"innovative and highly significant contributions of enduring value to the development, understanding, or use of database systems and databases\". Additionally, SIGMOD presents a Best Paper Award[7] to recognize the highest quality paper at each conference, and Jim Gray Dissertation Award to the best Ph.D. thesis in data management.\n\n[P5] (from SIGMOD - Wikipedia)\nSIGMOD is the Association for Computing Machinery's Special Interest Group on Management of Data, which specializes in large-scale data management problems and databases.\nThe annual ACM SIGMOD Conference, which began in 1975, is considered one of the most important in the field,[1] and received an A* ranking over all edition of the CORE Conference Ranking system.[2] While traditionally this conference had always been held within North America, it took place in Paris in 2004, Beijing in 2007, Athens in 2011, Melbourne in 2015, Amsterdam in 2019, Santiago de Chile in 2024 and Berlin in 2025. The acceptance rate of the ACM SIGMOD Conference, averaged from 1996 to 2012, was 18%, and it was 17% in 2012.[3] Important publications of database systems appear first at SIGMOD, for example, the PostgreSQL database system created by Michael Stonebraker was presented in 1986,[4] for which he received the ACM Turing Award in 2014.[5]\n\n[P6] (from SIGMOD - Wikipedia)\nSIGMOD\n| Special Interest Group on Management of Data |  | \n|---|---|\n| Abbreviation | SIGMOD | \n| Discipline | databases and information systems | \n| Publication details |  | \n| Publisher | ACM DL | \n| History | 1975– | \n| Frequency | annual | \n|  | yes | \n| Website | https://sigmod.org |\n\n[P7] (from David DeWitt — 1995 SIGMOD Edgar F. Codd Innovations Award)\nDavid DeWitt received his Ph.D. degree from the University of Michigan in 1976. Since then he has been on the faculty of the University of Wisconsin where he currently holds the rank of Professor and Romnes Fellow. His long term research interests include parallel database systems, object-oriented database systems, and database system performance.\n"
+  "user": "QUESTION:\nWho received the SIGMOD Edgar F. Codd Innovations Award in 1995?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from SIGMOD Edgar F. Codd Innovations Award - Wikipedia)\nSIGMOD Edgar F. Codd Innovations Award\nThe ACM SIGMOD Edgar F. Codd Innovations Award is a lifetime research achievement award given by the ACM Special Interest Group on Management of Data, at its yearly flagship conference (also called SIGMOD). According to its homepage, it is given \"for innovative and highly significant contributions of enduring value to the development, understanding, or use of database systems and databases\".[1] The award has been given since 1992.\nUntil 2003, this award was known as the “SIGMOD Innovations Award.” In 2004, SIGMOD, with the unanimous approval of ACM Council, decided to rename the award to honor Dr. E.F. (Ted) Codd (1923 – 2003) who invented the relational data model and was responsible for the significant development of the database field as a scientific discipline.\nRecipients\n[edit]\n| Year | Name | \n|---|---|\n| 2026 | H. V. Jagadish[2] | \n| 2025 | Carlo Zaniolo[3] | \n| 2024 | Samuel Madden[4] | \n| 2023 | Joseph M. Hellerstein | \n| 2022 | Dan Suciu | \n| 2021 | Alon Halevy | \n| 2020 | Beng Chin Ooi | \n| 2019 | Anastasia Ailamaki | \n| 2018 | Raghu Ramakrishnan | \n| 2017 | Goetz Graefe | \n| 2016 | Gerhard Weikum | \n| 2015 | Laura M. Haas[5] | \n| 2014 | Martin L. Kersten[6] | \n| 2013 | Stefano Ceri | \n| 2012 | Bruce Lindsay | \n| 2011 | Surajit Chaudhuri | \n| 2010 | Umeshwar Dayal Archived 2012-11-16 at the Wayback Machine | \n| 2009 | Masaru Kitsuregawa | \n| 2008 | Moshe Y. Vardi | \n| 2007 | Jennifer Widom | \n| 2006 | Jeffrey D. Ullman | \n| 2005 | Michael Carey | \n| 2004 | Ronald Fagin | \n| 2003 | Don Chamberlin | \n| 2002 | Patricia Selinger | \n| 2001 | Rudolf Bayer | \n| 2000 | Rakesh Agrawal | \n| 1999 | Hector Garcia-Molina | \n| 1998 | Serge Abiteboul | \n| 1997 | David Maier | \n| 1996 | C. Mohan | \n| 1995 | David DeWitt | \n| 1994 | Philip Bernstein | \n| 1993 | Jim Gray | \n| 1992 | Michael Stonebraker | \nSee also\n[edit]\nReferences\n[edit]\n- ↑ \"SIGMOD Awards – SIGMOD Website\".\n- ↑ \"H.V. Jagadish — 2026 SIGMOD Edgar F. Codd Innovations Award\".\n- ↑ \"Carlo Zaniolo — 2025 SIGMOD Edgar F. Codd Innovations Award\".\n- ↑ \"SIGMOD 2024 Awards\".\n- ↑ Dr. Laura Haas is the recipient of the 2015 SIGMOD Edgar F. Codd Innovation Award, SIGMOD, retrieved 2015-06-21.\n- ↑ \"International innovation award to Martin Kersten\". CWI Amsterdam. 26 June 2014. Retrieved 26 June 2014.\n\n[P2] (from DBWorld Message)\nsignificant development of the database field as a scientific\ndiscipline.\nSIGMOD Edgar F. Codd Innovations Award\n=======================================\nThe SIGMOD Edgar F. Codd Innovations Award is for innovative and\nhighly significant contributions of enduring value to the development,\nunderstanding, or use of database systems and databases.\nPrevious winners of the Innovations Award are:  Michael Stonebraker\n(1992), James Gray (1993), Philip Bernstein (1994), David DeWitt\n(1995), C. Mohan (1996), David Maier (1997), Serge Abiteboul (1998),\nHector Garcia-Molina (1999), Rakesh Agrawal (2000), Rudolf Bayer\n(2001), Patricia Selinger (2002), Donald Chamberlin (2003), Ronald\nFagin (2004), Michael Carey (2005), Jeffrey Ullman (2006), Jennifer\nWidom (2007), Moshe Vardi (2008), Masaru Kitsuregawa (2009), Umeshwar\nDayal (2010), Surajit Chaudhuri (2011), and Bruce Lindsay (2012).\nSIGMOD Contributions Award\n============================\n\n[P3] (from David DeWitt - Wikipedia)\nHe was elected a member of the National Academy of Engineering (1998) for the theory and construction of database systems.[3] He is also a Fellow of the Association for Computing Machinery. He received the ACM SIGMOD Innovations Award (now renamed SIGMOD Edgar F. Codd Innovations Award) in 1995 for his contributions to the database systems field.[4] In 2008, ACM recognized the seminal contributions of his Gamma parallel database system project with the ACM Software System Award.[5] In 2009, he received the IEEE Emanuel R. Piore Award for his contributions to the database systems field.[6]\nResearch contributions\n[edit]\nComputer architecture and database machines\n[edit]\nAfter joining Wisconsin, David J. DeWitt shifted his research from computer architecture to database systems. His early work focused on database machines, including DIRECT, a multiprocessor relational database system that supported both inter-query and intra-query parallelism.[7] With Haran Boral, he also explored the use of data flow for database query processing. Their work examined when added parallelism improved performance and when the cost of communication between processors offset those gains.[8]\n\n[P4] (from SIGMOD Edgar F. Codd Innovations Award)\nInventor of the relational data model, who was responsible for the significant development of the database field as a scientific discipline. Known until 2003 as the SIGMOD Innovations Award, the award was renamed in his honor in 2004, with the unanimous approval of ACM Council.\nBackground: The SIGMOD Edgar F. Codd Innovations Award is for innovative and highly significant innovations of enduring value to the development, understanding, or use of data systems. The award is given annually (if there is at least one qualified candidate) and consists of a plaque plus an honorarium of $10,000.\nEligibility: Anyone except the current elected officers of SIGMOD (Chair, Vice Chair, and Treasurer), and members of the SIGMOD Awards Committee. Awards should be for innovations not already honored by a major ACM Award (e.g., the Turing Award, a SIGMOD Edgar F. Codd Innovations Award, or a SIGMOD Contributions Award). A candidate can be considered for multiple awards as long as each is for a distinct innovation.\nNomination: Anyone in the field can nominate one or more persons (self-nominations are excluded). Nominations should include a CV of the nominee, a proposed citation (up to 25 words), a succinct (100-250 words) description of the innovation, and a detailed statement to justify the nomination. Along with the nomination, up to three additional supporting letters should be submitted. Such letters should not be simple endorsements of the nomination, but convey additional factual information. The Awards Committee will evaluate all nominations and decide on zero or more winners. The Awards Committee itself is free to identify candidates for the award and is not required to pick among submitted nominations. The committee will automatically re-consider previously submitted nominations from the past two years. However, nominators are welcome to revise the supporting documents for such candidates if they so wish.\nPrevious winners of the Innovations Award are listed below.\n\n[P5] (from https://sigmodrecord.org/publications/sigmodRecord/0809/p01.committees.pdf)\nSister Society Liaisons: \nRaghu Ramakhrishnan (SIGKDD), Yannis Ioannidis (EDBT Endowment). \nAwards Committee: Gerhard Weikum (Chair), Max-Planck Institute of Computer Science, \n<weikum AT mpi-sb.mpg.de>, Peter Buneman, Mike Carey, Laura Haas, and David Maier. \nSIGMOD Record, September 2008 (Vol. 37, No. 3) 1\n\nSIGMOD Officers, Committees, and Awardees (continued)\nSIGMOD Edgar F. Codd Innovations Award\nFor innovative and highly significant contributions of enduring value to the development, understanding, \nor use of database systems and databases. Until 2003, this award was known as the \"SIGMOD \nInnovations Award.\" In 2004, SIGMOD, with the unanimous approval of ACM Council, decided to \nrename the award to honor Dr. E.F. (Ted) Codd (1923 - 2003) who invented the relational data model and \nwas responsible for the significant development of the database field as a scientific discipline. Recipients\n\n[P6] (from DBWorld Message)\n2013 ACM SIGMOD AWARDS Call for nominations\nDeadline April 20, 2013\nThe SIGMOD Awards Committee invites nominations for the SIGMOD Edgar\nF. Codd Innovations Award and the SIGMOD Contributions Award. In\naddition, the awards committee welcomes nominations regarding the Test\nof Time Award for the paper in the 2002 SIGMOD Conference that has had\nthe most impact since its publication. The nomination deadline for all\nawards is April 20, 2013.\nIn 1992, ACM SIGMOD started the Annual SIGMOD Innovations Award and\nSIGMOD Contributions Award as part of its Awards Program. In 2004,\nSIGMOD, with the unanimous approval of ACM Council, renamed the\nInnovations Award in honor of Dr. Edgar F. (Ted) Codd (1923 - 2003),\nwho invented the relational data model and was responsible for the\n\n[P7] (from SIGMOD - Wikipedia)\nIn association with SIGACT and SIGAI, SIGMOD also sponsors the annual ACM Symposium on Principles of Database Systems (PODS) conference on the theoretical aspects of database systems. PODS began in 1982, and has been held jointly with the SIGMOD conference since 1991.[6]\nEach year, the group gives out several awards to contributions to the field of data management. The most important of these is the SIGMOD Edgar F. Codd Innovations Award (named after the computer scientist Edgar F. Codd), which is awarded to \"innovative and highly significant contributions of enduring value to the development, understanding, or use of database systems and databases\". Additionally, SIGMOD presents a Best Paper Award[7] to recognize the highest quality paper at each conference, and Jim Gray Dissertation Award to the best Ph.D. thesis in data management.\n\n[P8] (from DBWorld Message)\n(the latter to be split among a group, if it is a group award). The\nrecipients will receive the awards at the annual ACM SIGMOD/PODS\nConference, at the awards session.\nEligibility: anyone except the current elected officers of SIGMOD\n(Chair, Vice Chair, and Treasurer), and members of the SIGMOD Awards\nCommittee. Awards should be for contributions not already honored by a\nmajor ACM Award (e.g., the Turing Award, SIGMOD Edgar F. Codd\nInnovations Award, or SIGMOD Contributions Award).\nNomination: Anyone in the field can nominate one or more persons or\ngroups (self nominations are excluded). Nominations should include a\nproposed citation (up to 25 words), a succinct (100-250 words)\ndescription of the innovation/contribution, and a detailed statement\nto justify the nomination; plain text is preferred. Along with the\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -688,11 +707,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 3095,
+ "input_tokens": 3087,
  "input_tokens_system": 552,
- "input_tokens_user": 2543,
+ "input_tokens_user": 2535,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 8.7
+ "seconds": 9.2
 }

@@ -3,8 +3,8 @@
 **Question:** What month, day, and year did Briana Scurry marry Chryssa Zizos?
 
 Category: simpleqa · as_of: - · mode rounds, budget standard
-Input tokens: 2276 (system 552, user 1724; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 16.4.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1884 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 16.2.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 16.4.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | What month, day, and year did Briana Scurry marry Chryssa Zizos? | empty | 0 | 0.938 |  |
-| exa | What month, day, and year did Briana Scurry marry Chryssa Zizos? | results | 6 | 1.25 |  |
-| exa | Briana Scurry marry Chryssa Zizos | results | 6 | 1.266 |  |
-| wikipedia | Briana Scurry marry Chryssa Zizos | empty | 0 | 1.297 |  |
-| tavily | What month, day, and year did Briana Scurry marry Chryssa Zizos? | results | 6 | 1.563 |  |
-| jina | Briana Scurry marry Chryssa Zizos | results | 6 | 1.859 |  |
-| tavily | Briana Scurry marry Chryssa Zizos | results | 6 | 2.203 |  |
-| jina | What month, day, and year did Briana Scurry marry Chryssa Zizos? | results | 6 | 4.141 |  |
+| wikipedia | Briana Scurry marry Chryssa Zizos | empty | 0 | 0.875 |  |
+| wikipedia | What month, day, and year did Briana Scurry marry Chryssa Zizos? | empty | 0 | 1.188 |  |
+| tavily | Briana Scurry marry Chryssa Zizos | results | 6 | 1.235 |  |
+| exa | Briana Scurry marry Chryssa Zizos | results | 6 | 1.485 |  |
+| exa | What month, day, and year did Briana Scurry marry Chryssa Zizos? | results | 6 | 1.531 |  |
+| tavily | What month, day, and year did Briana Scurry marry Chryssa Zizos? | results | 6 | 2.141 |  |
+| jina | Briana Scurry marry Chryssa Zizos | results | 6 | 2.641 |  |
+| jina | What month, day, and year did Briana Scurry marry Chryssa Zizos? | results | 6 | 2.953 |  |
 
 Retries after rate limits: 0.
 
@@ -30,13 +30,13 @@ Retries after rate limits: 0.
 
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
-| 1 | read | athletesaga.com | Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig |  (via search provider's copy) | https://athletesaga.com/briana-scurry-wife-chryssa-zizos/ |
-| 2 | read | brand.org | Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry&#039;s &#039;Wife&#039; - Brand |  (via search provider's copy) | https://www.brand.org/meet-chryssa-zizos-the-insurance-company-employee-mistaken-for-briana-.html |
-| 3 | read | storage.uk.cloud.ovh.net | Heres The Truth We Know About Briana Scurrys Wife, Chryssa Zizos |  | https://storage.uk.cloud.ovh.net/v1/AUTH_e8a470eb774e42d399f2582fca8786dc/das/46088-here-s-the-truth-we-know-about-briana-scurry-s-wife-chryssa-zizos-46088.html |
+| 1 | read | en.wikipedia.org | Briana Scurry |  | https://en.wikipedia.org/wiki/Briana_Scurry |
+| 2 | read | athletesaga.com | Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig |  (via search provider's copy) | https://athletesaga.com/briana-scurry-wife-chryssa-zizos/ |
+| 3 | read | brand.org | Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry&#039;s &#039;Wife&#039; - Brand |  (via search provider's copy) | https://www.brand.org/meet-chryssa-zizos-the-insurance-company-employee-mistaken-for-briana-.html |
 | 4 | not needed | singkong.ijero.mlga.ek.gov.ng | Briana Scurry Doesn't Have A Husband- Meet Wife Chryssa Zizos - Pop Gossip News |  | https://singkong.ijero.mlga.ek.gov.ng/briana-scurry-doesn-039-t-have-a-husband-meet-wife-chryssa-zizos.html |
 | 5 | read | hotwags.com | https://www.hotwags.com/sports/briana-scurry-wiki-net-worth-dating-partner-age/ |  (via search provider's copy) | https://www.hotwags.com/sports/briana-scurry-wiki-net-worth-dating-partner-age |
-| 6 | not needed | celebwags.com | Briana Scurry Wiki, Net Worth, Bio, Dating, Partner, Spouse, and Age - CelebWAGs |  | https://celebwags.com/briana-scurry-wiki-net-worth-dating-partner-age |
-| 7 | read | en.wikipedia.org | Briana Scurry |  | https://en.wikipedia.org/wiki/Briana_Scurry |
+| 6 | read | storage.uk.cloud.ovh.net | Heres The Truth We Know About Briana Scurrys Wife, Chryssa Zizos |  | https://storage.uk.cloud.ovh.net/v1/AUTH_e8a470eb774e42d399f2582fca8786dc/das/46088-here-s-the-truth-we-know-about-briana-scurry-s-wife-chryssa-zizos-46088.html |
+| 7 | read | playerswiki.com | Briana Scurry: Assistant coach of the Washington Spirit, She is Lesbian, Is she married? |  | https://www.playerswiki.com/briana-scurry |
 | 8 | read | washingtonblade.com | Couple’s love of soccer leads to Washington Spirit investment |  | https://www.washingtonblade.com/2021/04/01/couples-love-of-soccer-leads-to-washington-spirit-investment/ |
 | 9 | read | brainhealth.com | Olympic soccer goalie Briana Scurry opens up about her brain injury |  | https://www.brainhealth.com/voices/celebrity-profiles/olympic-soccer-goalie-briana-scurry-brain-injury/ |
 
@@ -48,39 +48,27 @@ Retries after rate limits: 0.
 
 Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a model
 
-### P1: Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig (141 words)
+### P1: Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry&#039;s &#039;Wife&#039; - Brand (145 words)
 
-https://athletesaga.com/briana-scurry-wife-chryssa-zizos/  
-
-````text
-### Briana Scurry Married Chryssa Zizos on June 1, 2018
-
-The former soccer player, Briana Scurry married her love, Chryssa Zizos on June 1, 2018. The Olympic Gold medalist, Briana doesn’t have a husband.
-
-The lady, Briana found the love and happiness with whom she could spend her entire life. She is none other than a gorgeous diva, Chryssa Zizos. Both of them exchanged their wedding rings in the year 2018.
-
-Scurry and Zizos had a private wedding ceremony with the presence of very few close family members and friends. Briana and Chryssa have been together for five years.
-
-## Does Briana Scurry Have a Child?
-
-Briana Scurry has two children from Chryssa Zizos. Briana Scurry is known to be the stepfather of his children. Chryssa became the mother of a lovely daughter and an adorable son from her previous marriage.
-````
-
-### P2: Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig (82 words)
-
-https://athletesaga.com/briana-scurry-wife-chryssa-zizos/  
+https://www.brand.org/meet-chryssa-zizos-the-insurance-company-employee-mistaken-for-briana-.html  
 
 ````text
-Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig - AthleteSaga.com
+Briana Scurry is married to her beautiful wife, Chryssa Zizos. 
 
-Contents
+The couple tied the knot among close friends and family on June 1, 2018, in Saint Lucia. The pair have a four-year age difference.
 
-Chryssa Zizos: BiographyHow Did Chryssa Zizos and Briana Scurry Meet?Briana Scurry Married Chryssa Zizos on June 1, 2018Does Briana Scurry Have a Child?Age, Height, and Body MeasurementsReligion and EthnicityWho Is Briana Scurry?Chryssa Zizos Instagram
+[image-2]
 
-Briana Scurry wife is Chryssa Zizos. The former soccer player, Briana’s wife, Chryssa Zizos is the founder and CEO of Live Wire Strategic Communications in Washington, D.C. Recently, she established Live Wire Sports & Entertainment, LLC.
+The gorgeous wife of a coach, Chryssa, is the creator of Live Wire Strategic Communication in Washington, DC. The businesswoman has created some of the country's most recognizable ads.
+
+She has a degree in cybersecurity from American University.
+
+The company of Zizos, Live Wire, has been designated one of Washington's top 25 public relations firms for the previous 12 years by the Washington Business Journal.
+
+The entrepreneurial woman has also been named among the top 25 "Women Who Mean Business." Her business expertise extends beyond public relations and introductions to client board rooms, where she leads strategic planning with firms such as The Carlyle Group, Bechtel Corp., Raytheon, and CSC.
 ````
 
-### P3: Heres The Truth We Know About Briana Scurrys Wife, Chryssa Zizos (125 words)
+### P2: Heres The Truth We Know About Briana Scurrys Wife, Chryssa Zizos (125 words)
 
 https://storage.uk.cloud.ovh.net/v1/AUTH_e8a470eb774e42d399f2582fca8786dc/das/46088-here-s-the-truth-we-know-about-briana-scurry-s-wife-chryssa-zizos-46088.html  
 
@@ -93,6 +81,26 @@ According to sources, Brianna and Chryssa have two teenage step-children whose d
 What Is Briana Scurry’s Net Worth In 2022?
 According to popularbio, Braina’s net worth ranges from $ 5 million to $ 8 million as of 2022.
 However, the pioneer American retired soccer goalkeeper and assistant coach of the Washington Spirit has not revealed her earnings in the media.
+````
+
+### P3: Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry&#039;s &#039;Wife&#039; - Brand (132 words)
+
+https://www.brand.org/meet-chryssa-zizos-the-insurance-company-employee-mistaken-for-briana-.html  
+
+````text
+Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife' - Brand
+
+# Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife'
+
+ Mia Ramsey | March 30, 2026 
+
+Briana Collette Scurry is a US-based retired soccer goalkeeper who serves as an assistant coach with the Washington Spirit.
+
+She was part of the American women's national soccer team in the 1995 World Cup, where she secured three positions with her teammates.
+
+She earned the gold medal in the United States Summer Olympics in 1996 and was also the World Cup champion in 1999.
+
+From 2001 to 2003, the elegant athlete was a founding member of the WUSA, starting goalie for the Atlanta Beat for three seasons. She has also run track and played floor hockey, softball, and goalkeeping.
 ````
 
 ### P4: https://www.hotwags.com/sports/briana-scurry-wiki-net-worth-dating-partner-age/ (124 words)
@@ -115,41 +123,27 @@ Talking about her own life Briana did not want to open up her relationship publi
 Moreover, Zizos has majored in Journalism/Business from Eastern Kentucky University. Furthermore, she also majored in Public Communication from Crisis Management at American University. Now, she is the CEO at Live Wire Strategic Communications.
 ````
 
-### P5: Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig (138 words)
+### P5: https://athletesaga.com/briana-scurry-wife-chryssa-zizos/ (86 words)
 
 https://athletesaga.com/briana-scurry-wife-chryssa-zizos/  
 
 ````text
-Briana Scurry, a trailblazer in women’s soccer, has not only made her mark on the field but also in her personal life. Behind the scenes, Briana shares her life with her wife, who has been a constant source of support and love. In this post, we’ll explore the story of Briana Scurry’s wife, delving into their relationship, how they met, and the strong bond they share. Whether you’re a fan of Briana’s athletic achievements or interested in the inspiring love story behind the soccer star, this introduction offers a glimpse into the partnership that plays a pivotal role in her life
+Last updated: 2024/08/09 at 7:18 AM
 
-Furthermore, Chryssa Zizos wife, Briana is an American retired soccer goalkeeper and an assistant coach of the Washington Spirit. Out of 173 International Appearances, Briana made her name by recording the second position among female soccer goalkeepers.
+[Admin](https://athletesaga.com/author/athletesaga/)
+
+7 Min Read
+
+![Image 16: Briana Scurry Wife](https://athletesaga.com/wp-content/uploads/2024/07/Briana-Scurry-Wife-Chryssa-Zizos.jpg)
+
+Contents
+
+[Chryssa Zizos: Biography](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#chryssa-zizos-biography)[How Did Chryssa Zizos and Briana Scurry Meet?](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#how-did-chryssa-zizos-and-briana-scurry-meet)[Briana Scurry Married Chryssa Zizos on June 1, 2018](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#briana-scurry-married-chryssa-zizos-on-june-1-2018)[Does Briana Scurry Have a Child?](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#does-briana-scurry-have-a-child)[Age, Height, and Body Measurements](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#age-height-and-body-measurements)[Religion and Ethnicity](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#religion-and-ethnicity)[Who Is Briana Scurry?](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#who-is-briana-scurry)[Chryssa Zizos Instagram](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#chryssa-zizos-instagram)
+
+**Briana Scurry** wife is **Chryssa Zizos.** The former soccer player, Briana’s wife, Chryssa Zizos is the founder and CEO of Live Wire Strategic Communications in Washington, D.C. Recently, she established Live Wire Sports & Entertainment, LLC.
 ````
 
-### P6: Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife' - Brand (129 words)
-
-https://www.brand.org/meet-chryssa-zizos-the-insurance-company-employee-mistaken-for-briana-.html  
-
-````text
-[Home](/) / updates
-
-# Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife'
-
-[Mia Ramsey](#) |
-
-![]()
-
-Briana Collette Scurry is a US-based retired soccer goalkeeper who serves as an assistant coach with the Washington Spirit.
-
-She was part of the American women's national soccer team in the 1995 World Cup, where she secured three positions with her teammates.
-
-She earned the gold medal in the United States Summer Olympics in 1996 and was also the World Cup champion in 1999.
-
-From 2001 to 2003, the elegant athlete was a founding member of the WUSA, starting goalie for the Atlanta Beat for three seasons. She has also run track and played floor hockey, softball, and goalkeeping.
-
-Briana Scurry is married to her beautiful wife, **Chryssa Zizos.**
-````
-
-### P7: Briana Scurry - Wikipedia (155 words)
+### P6: Briana Scurry - Wikipedia (155 words)
 
 https://en.wikipedia.org/wiki/Briana_Scurry  
 
@@ -160,6 +154,19 @@ Early life
 [edit]
 Scurry was born in Minneapolis, Minnesota[6] to Ernest and Robbie Scurry. She is the youngest of nine children, with three brothers and five sisters.[7]
 She played goalie for the Anoka High School Tornadoes for four years and was instrumental in their Minnesota State Championship win in 1989 which ended in a shootout victory. In high school, Scurry ran track and played floor hockey and softball, but basketball was her first and deepest love.[8]
+````
+
+### P7: https://athletesaga.com/briana-scurry-wife-chryssa-zizos/ (27 words)
+
+https://athletesaga.com/briana-scurry-wife-chryssa-zizos/  
+
+````text
+In the following article, today we will be covering all the aspects of Briana Scurry wife bio, age, marriage, and many more.
+
+[ez-toc]
+
+Chryssa Zizos: Biography
+----------------------
 ````
 
 ### P8: Couple’s love of soccer leads to Washington Spirit investment (124 words)
@@ -202,29 +209,22 @@ FACTS ALREADY VERIFIED:
 (none yet)
 
 PASSAGES:
-[P1] (from Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig)
-### Briana Scurry Married Chryssa Zizos on June 1, 2018
+[P1] (from Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry&#039;s &#039;Wife&#039; - Brand)
+Briana Scurry is married to her beautiful wife, Chryssa Zizos. 
 
-The former soccer player, Briana Scurry married her love, Chryssa Zizos on June 1, 2018. The Olympic Gold medalist, Briana doesn’t have a husband.
+The couple tied the knot among close friends and family on June 1, 2018, in Saint Lucia. The pair have a four-year age difference.
 
-The lady, Briana found the love and happiness with whom she could spend her entire life. She is none other than a gorgeous diva, Chryssa Zizos. Both of them exchanged their wedding rings in the year 2018.
+[image-2]
 
-Scurry and Zizos had a private wedding ceremony with the presence of very few close family members and friends. Briana and Chryssa have been together for five years.
+The gorgeous wife of a coach, Chryssa, is the creator of Live Wire Strategic Communication in Washington, DC. The businesswoman has created some of the country's most recognizable ads.
 
-## Does Briana Scurry Have a Child?
+She has a degree in cybersecurity from American University.
 
-Briana Scurry has two children from Chryssa Zizos. Briana Scurry is known to be the stepfather of his children. Chryssa became the mother of a lovely daughter and an adorable son from her previous marriage.
+The company of Zizos, Live Wire, has been designated one of Washington's top 25 public relations firms for the previous 12 years by the Washington Business Journal.
 
-[P2] (from Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig)
-Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig - AthleteSaga.com
+The entrepreneurial woman has also been named among the top 25 "Women Who Mean Business." Her business expertise extends beyond public relations and introductions to client board rooms, where she leads strategic planning with firms such as The Carlyle Group, Bechtel Corp., Raytheon, and CSC.
 
-Contents
-
-Chryssa Zizos: BiographyHow Did Chryssa Zizos and Briana Scurry Meet?Briana Scurry Married Chryssa Zizos on June 1, 2018Does Briana Scurry Have a Child?Age, Height, and Body MeasurementsReligion and EthnicityWho Is Briana Scurry?Chryssa Zizos Instagram
-
-Briana Scurry wife is Chryssa Zizos. The former soccer player, Briana’s wife, Chryssa Zizos is the founder and CEO of Live Wire Strategic Communications in Washington, D.C. Recently, she established Live Wire Sports & Entertainment, LLC.
-
-[P3] (from Heres The Truth We Know About Briana Scurrys Wife, Chryssa Zizos)
+[P2] (from Heres The Truth We Know About Briana Scurrys Wife, Chryssa Zizos)
 Who Is Briana Scurry’s Wife?
 Briana Scurry’s wife is Chryssa Zizos, founder of Live Wire Strategic Communication.
 Briana married Chryssa Zizos on June 1, 2018, in an intimate wedding in Saint Lucia.
@@ -233,6 +233,21 @@ According to sources, Brianna and Chryssa have two teenage step-children whose d
 What Is Briana Scurry’s Net Worth In 2022?
 According to popularbio, Braina’s net worth ranges from $ 5 million to $ 8 million as of 2022.
 However, the pioneer American retired soccer goalkeeper and assistant coach of the Washington Spirit has not revealed her earnings in the media.
+
+[P3] (from Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry&#039;s &#039;Wife&#039; - Brand)
+Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife' - Brand
+
+# Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife'
+
+ Mia Ramsey | March 30, 2026 
+
+Briana Collette Scurry is a US-based retired soccer goalkeeper who serves as an assistant coach with the Washington Spirit.
+
+She was part of the American women's national soccer team in the 1995 World Cup, where she secured three positions with her teammates.
+
+She earned the gold medal in the United States Summer Olympics in 1996 and was also the World Cup champion in 1999.
+
+From 2001 to 2003, the elegant athlete was a founding member of the WUSA, starting goalie for the Atlanta Beat for three seasons. She has also run track and played floor hockey, softball, and goalkeeping.
 
 [P4] (from https://www.hotwags.com/sports/briana-scurry-wiki-net-worth-dating-partner-age/)
 Also Read: [Chan Sung Jung Biography](https://celebwags.com/chan-sung-jung-wiki-net-worth-married-wife-age/)
@@ -249,37 +264,36 @@ Talking about her own life Briana did not want to open up her relationship publi
 
 Moreover, Zizos has majored in Journalism/Business from Eastern Kentucky University. Furthermore, she also majored in Public Communication from Crisis Management at American University. Now, she is the CEO at Live Wire Strategic Communications.
 
-[P5] (from Briana Scurry Wife Chryssa Zizos Age, Marriage, Children, Ig)
-Briana Scurry, a trailblazer in women’s soccer, has not only made her mark on the field but also in her personal life. Behind the scenes, Briana shares her life with her wife, who has been a constant source of support and love. In this post, we’ll explore the story of Briana Scurry’s wife, delving into their relationship, how they met, and the strong bond they share. Whether you’re a fan of Briana’s athletic achievements or interested in the inspiring love story behind the soccer star, this introduction offers a glimpse into the partnership that plays a pivotal role in her life
+[P5] (from https://athletesaga.com/briana-scurry-wife-chryssa-zizos/)
+Last updated: 2024/08/09 at 7:18 AM
 
-Furthermore, Chryssa Zizos wife, Briana is an American retired soccer goalkeeper and an assistant coach of the Washington Spirit. Out of 173 International Appearances, Briana made her name by recording the second position among female soccer goalkeepers.
+[Admin](https://athletesaga.com/author/athletesaga/)
 
-[P6] (from Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife' - Brand)
-[Home](/) / updates
+7 Min Read
 
-# Meet Chryssa Zizos, The Insurance Company Employee Mistaken For Briana Scurry's 'Wife'
+![Image 16: Briana Scurry Wife](https://athletesaga.com/wp-content/uploads/2024/07/Briana-Scurry-Wife-Chryssa-Zizos.jpg)
 
-[Mia Ramsey](#) |
+Contents
 
-![]()
+[Chryssa Zizos: Biography](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#chryssa-zizos-biography)[How Did Chryssa Zizos and Briana Scurry Meet?](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#how-did-chryssa-zizos-and-briana-scurry-meet)[Briana Scurry Married Chryssa Zizos on June 1, 2018](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#briana-scurry-married-chryssa-zizos-on-june-1-2018)[Does Briana Scurry Have a Child?](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#does-briana-scurry-have-a-child)[Age, Height, and Body Measurements](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#age-height-and-body-measurements)[Religion and Ethnicity](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#religion-and-ethnicity)[Who Is Briana Scurry?](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#who-is-briana-scurry)[Chryssa Zizos Instagram](https://athletesaga.com/briana-scurry-wife-chryssa-zizos/#chryssa-zizos-instagram)
 
-Briana Collette Scurry is a US-based retired soccer goalkeeper who serves as an assistant coach with the Washington Spirit.
+**Briana Scurry** wife is **Chryssa Zizos.** The former soccer player, Briana’s wife, Chryssa Zizos is the founder and CEO of Live Wire Strategic Communications in Washington, D.C. Recently, she established Live Wire Sports & Entertainment, LLC.
 
-She was part of the American women's national soccer team in the 1995 World Cup, where she secured three positions with her teammates.
-
-She earned the gold medal in the United States Summer Olympics in 1996 and was also the World Cup champion in 1999.
-
-From 2001 to 2003, the elegant athlete was a founding member of the WUSA, starting goalie for the Atlanta Beat for three seasons. She has also run track and played floor hockey, softball, and goalkeeping.
-
-Briana Scurry is married to her beautiful wife, **Chryssa Zizos.**
-
-[P7] (from Briana Scurry - Wikipedia)
+[P6] (from Briana Scurry - Wikipedia)
 Scurry was elected to the National Soccer Hall of Fame on August 3, 2017. She was the first woman goalkeeper and first black woman to be awarded the honor.[2][3][4] She is openly gay, and on June 1, 2018, she married Chryssa Zizos, CEO of Live Wire Strategic Communications, LLC.
 In 2022, Scurry released her best-selling memoir, My Greatest Save.[5] Scurry was also the subject of The Only, a CBS feature-length documentary chronicling her life that was released in 2022.
 Early life
 [edit]
 Scurry was born in Minneapolis, Minnesota[6] to Ernest and Robbie Scurry. She is the youngest of nine children, with three brothers and five sisters.[7]
 She played goalie for the Anoka High School Tornadoes for four years and was instrumental in their Minnesota State Championship win in 1989 which ended in a shootout victory. In high school, Scurry ran track and played floor hockey and softball, but basketball was her first and deepest love.[8]
+
+[P7] (from https://athletesaga.com/briana-scurry-wife-chryssa-zizos/)
+In the following article, today we will be covering all the aspects of Briana Scurry wife bio, age, marriage, and many more.
+
+[ez-toc]
+
+Chryssa Zizos: Biography
+----------------------
 
 [P8] (from Couple’s love of soccer leads to Washington Spirit investment)
 Enter Chryssa Zizos, the founder of Live Wire Strategic Communications. An award-winning local PR firm that specializes in media relations, training programs, video production, and social media.

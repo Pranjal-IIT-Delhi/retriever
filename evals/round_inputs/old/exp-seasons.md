@@ -3,8 +3,8 @@
 **Question:** What causes the seasons on Earth?
 
 Category: explain · as_of: - · mode rounds, budget standard
-Input tokens: 2073 (system 552, user 1521; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 5.4.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1529 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 8.6.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 5.4.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| exa | What causes the seasons on Earth? | results | 6 | 1.0 |  |
-| wikipedia | What causes the seasons on Earth? | results | 6 | 1.0 |  |
-| tavily | causes seasons Earth | results | 6 | 1.047 |  |
-| tavily | What causes the seasons on Earth? | results | 6 | 1.407 |  |
-| exa | causes seasons Earth | results | 6 | 1.407 |  |
-| wikipedia | causes seasons Earth | results | 6 | 1.453 |  |
-| jina | What causes the seasons on Earth? | results | 6 | 1.625 |  |
-| jina | causes seasons Earth | results | 6 | 2.016 |  |
+| wikipedia | What causes the seasons on Earth? | results | 6 | 0.953 |  |
+| tavily | What causes the seasons on Earth? | results | 6 | 1.063 |  |
+| tavily | causes seasons Earth | results | 6 | 1.078 |  |
+| exa | What causes the seasons on Earth? | results | 6 | 1.25 |  |
+| exa | causes seasons Earth | results | 6 | 1.391 |  |
+| wikipedia | causes seasons Earth | results | 6 | 1.438 |  |
+| jina | What causes the seasons on Earth? | results | 6 | 4.407 |  |
+| jina | causes seasons Earth | results | 6 | 5.188 |  |
 
 Retries after rate limits: 0.
 
@@ -64,23 +64,11 @@ Causes and effects
 [edit]
 Axial parallelism
 [edit]
+
 The Earth's orbit exhibits approximate axial parallelism, maintaining its direction toward Polaris (the "North Star") year-round. This is one of the primary reasons for the Earth's seasons, as illustrated by the diagram to the right.[6][7][8][9] Minor variation in the direction of the axis, known as axial precession, takes place over the course of 26,000 years, and therefore is not noticeable to modern human civilization.
 ````
 
-### P3: What Causes the Seasons? (151 words)
-
-https://spaceplace.nasa.gov/seasons/  
-
-````text
-There is a different reason for Earth's seasons.
-Earth's axis is an imaginary pole going right through the center of Earth from "top" to "bottom." Earth spins around this pole, making one complete turn each day. That is why we have day and night, and why every part of Earth's surface gets some of each.
-Earth has seasons because its axis doesn't stand up straight.
-But what caused Earth to tilt?
-Long, long ago, when Earth was young, it is thought that something big hit Earth and knocked it off-kilter. So instead of rotating with its axis straight up and down, it leans over a bit.
-By the way, that big thing that hit Earth is called Theia. It also blasted a big hole in the surface. That big hit sent a huge amount of dust and rubble into orbit. Most scientists think that that rubble, in time, became our Moon.
-````
-
-### P4: The four seasons (123 words)
+### P3: The four seasons (123 words)
 
 https://weather.metoffice.gov.uk/learn-about/weather/seasons  
 
@@ -92,6 +80,15 @@ The seasons are a result of the 23.5 degrees of tilt of Earth's rotational axis 
 This creates a difference in the amount of solar radiation (or sunlight) that reaches different parts of the Earth, therefore creating the global cycle of fluctuations that we know as the seasons.
 ````
 
+### P4: The Reason for the Seasons (232 words)
+
+https://education.nationalgeographic.org/resource/the-reason-for-the-seasons/  
+
+````text
+2. Build background about what causes seasons.
+Use a globe and gesture to introduce the vocabulary terms tilt and axis, the imaginary line between the North and South Poles. Then explain the following to students: The Earth rotates on an axis that is tilted. In other words, our planet never stands upright—it is always leaning to the side. The direction of this lean does not change significantly over the course of a year, but it does shift gradually over millennia. As the Earth travels along its orbit, it sometimes leans toward the sun and sometimes away from the sun. Display the diagram “Seasons” for students, and point to the parts of the diagram as you explain the following: If you live in the Northern Hemisphere, you live on the part of the Earth that is north of the Equator. When the Northern Hemisphere is tilted toward the sun, you experience summer. When the Northern Hemisphere is tilted away from the sun, you experience winter. Ask: How would this change if you lived in the Southern Hemisphere? (The opposite would happen. When the Earth's axis is tilted toward the sun for the Northern Hemisphere, the people in the Northern Hemisphere experience summer, while at the same time, the Southern Hemisphere is tilted away from the sun and the people there experience winter. When the Northern Hemisphere experiences winter, the Southern Hemisphere experiences summer.)
+````
+
 ### P5: The Reason for the Seasons (133 words)
 
 https://education.nationalgeographic.org/resource/the-reason-for-the-seasons/  
@@ -101,16 +98,7 @@ Overview
 One common misconception that students have about seasons is that seasons are due to how close or far the Earth is to the sun. The changing position of the Earth’s tilt is the reason for the differences in temperature and length of daylight that distinguish the seasons. When the Northern Hemisphere of the Earth is leaning toward the sun, it receives direct sunlight. The warmth of direct rays causes spring and then summer in that part of the globe. When the Northern Hemisphere of the Earth is leaning away from the sun, it receives more indirect sunlight. The cooling effects of more indirect sunlight cause autumn and winter. Because of the Earth’s approximately 23.5º tilt, the seasons in the Northern and Southern Hemispheres are reversed, about six months apart from each other.
 ````
 
-### P6: The Reason for the Seasons (232 words)
-
-https://education.nationalgeographic.org/resource/the-reason-for-the-seasons/  
-
-````text
-2. Build background about what causes seasons.
-Use a globe and gesture to introduce the vocabulary terms tilt and axis, the imaginary line between the North and South Poles. Then explain the following to students: The Earth rotates on an axis that is tilted. In other words, our planet never stands upright—it is always leaning to the side. The direction of this lean does not change significantly over the course of a year, but it does shift gradually over millennia. As the Earth travels along its orbit, it sometimes leans toward the sun and sometimes away from the sun. Display the diagram “Seasons” for students, and point to the parts of the diagram as you explain the following: If you live in the Northern Hemisphere, you live on the part of the Earth that is north of the Equator. When the Northern Hemisphere is tilted toward the sun, you experience summer. When the Northern Hemisphere is tilted away from the sun, you experience winter. Ask: How would this change if you lived in the Southern Hemisphere? (The opposite would happen. When the Earth's axis is tilted toward the sun for the Northern Hemisphere, the people in the Northern Hemisphere experience summer, while at the same time, the Southern Hemisphere is tilted away from the sun and the people there experience winter. When the Northern Hemisphere experiences winter, the Southern Hemisphere experiences summer.)
-````
-
-### P7: The Reason for the Seasons (168 words)
+### P6: The Reason for the Seasons (168 words)
 
 https://education.nationalgeographic.org/resource/the-reason-for-the-seasons/  
 
@@ -121,7 +109,7 @@ Extending the Learning
 Explain to students that every planet in our solar system has seasons. But the seasons that occur on other planets are extremely different from the traditional spring, summer, autumn, and winter that we experience on Earth. Remind students that the two reasons seasons occur are the tilt of a planet’s axis and its orbit around the sun. Ask: A planet’s axis might have a smaller or larger tilt than Earth’s. Which would cause more extreme seasons—a smaller or larger tilt? (larger) A planet’s orbit might be closer to or farther away from the sun than Earth. Which would cause more extreme seasons—being closer or farther away? (closer) Have students explain their answers using evidence from the hands-on activity.
 ````
 
-### P8: What Causes Seasons? Earth's Tilt & Orbit Explained \| Geography Worlds (118 words)
+### P7: What Causes Seasons? Earth's Tilt & Orbit Explained \| Geography Worlds (118 words)
 
 https://geographyworlds.com/blog/seasons-earth-tilt  
 
@@ -132,6 +120,19 @@ Earth's climate varies dramatically from the equator to the poles. Discover the 
 5 min read
 Seasons aren't caused by Earth's distance from the sun—they're created by our planet's tilted axis.
 Earth has seasons because its axis is tilted about 23.5 degrees relative to its orbit around the Sun. As the planet travels its year-long orbit, this tilt points each hemisphere toward the Sun for part of the year and away from it for the other part — changing how directly sunlight strikes the ground and how long days last. Seasons are caused by the tilt, not by Earth's distance from the Sun.
+````
+
+### P8: Season - Wikipedia (140 words)
+
+https://en.wikipedia.org/wiki/Season  
+
+````text
+- Animation of Earth as seen daily from the Sun looking at UTC+02:00, showing the solstice and changing seasons
+-  Two images showing the amount of reflected sunlight at southern and northern summer solstices respectively (watts / m2)
+Elliptical Earth orbit
+[edit]
+
+Compared to axial parallelism and axial tilt, other factors contribute little to seasonal temperature changes.[5] The seasons are not the result of the variation in Earth's distance to the Sun because of its elliptical orbit.[11] In fact, Earth reaches perihelion (the point in its orbit closest to the Sun) in January, and it reaches aphelion (the point farthest from the Sun) in July, so the slight contribution of orbital eccentricity opposes the temperature trends of the seasons in the Northern Hemisphere.[12] In general, the effect of orbital eccentricity on Earth's seasons is a 7% variation in sunlight received.
 ````
 
 ## Prompt as sent
@@ -173,44 +174,45 @@ Causes and effects
 [edit]
 Axial parallelism
 [edit]
+
 The Earth's orbit exhibits approximate axial parallelism, maintaining its direction toward Polaris (the "North Star") year-round. This is one of the primary reasons for the Earth's seasons, as illustrated by the diagram to the right.[6][7][8][9] Minor variation in the direction of the axis, known as axial precession, takes place over the course of 26,000 years, and therefore is not noticeable to modern human civilization.
 
-[P3] (from What Causes the Seasons?)
-There is a different reason for Earth's seasons.
-Earth's axis is an imaginary pole going right through the center of Earth from "top" to "bottom." Earth spins around this pole, making one complete turn each day. That is why we have day and night, and why every part of Earth's surface gets some of each.
-Earth has seasons because its axis doesn't stand up straight.
-But what caused Earth to tilt?
-Long, long ago, when Earth was young, it is thought that something big hit Earth and knocked it off-kilter. So instead of rotating with its axis straight up and down, it leans over a bit.
-By the way, that big thing that hit Earth is called Theia. It also blasted a big hole in the surface. That big hit sent a huge amount of dust and rubble into orbit. Most scientists think that that rubble, in time, became our Moon.
-
-[P4] (from The four seasons)
+[P3] (from The four seasons)
 The four seasons
 We often talk about the seasons - spring, summer, autumn and winter - and the weather that they bring, but what causes them and when do they begin and end?
 What causes the seasons?
 The seasons are a result of the 23.5 degrees of tilt of Earth's rotational axis in relation to its orbit around the Sun. This tilt means that throughout Earth's orbit around the Sun (our calendar year) certain areas of the globe are tilted towards the Sun, while other areas are tilted away from it.
 This creates a difference in the amount of solar radiation (or sunlight) that reaches different parts of the Earth, therefore creating the global cycle of fluctuations that we know as the seasons.
 
+[P4] (from The Reason for the Seasons)
+2. Build background about what causes seasons.
+Use a globe and gesture to introduce the vocabulary terms tilt and axis, the imaginary line between the North and South Poles. Then explain the following to students: The Earth rotates on an axis that is tilted. In other words, our planet never stands upright—it is always leaning to the side. The direction of this lean does not change significantly over the course of a year, but it does shift gradually over millennia. As the Earth travels along its orbit, it sometimes leans toward the sun and sometimes away from the sun. Display the diagram “Seasons” for students, and point to the parts of the diagram as you explain the following: If you live in the Northern Hemisphere, you live on the part of the Earth that is north of the Equator. When the Northern Hemisphere is tilted toward the sun, you experience summer. When the Northern Hemisphere is tilted away from the sun, you experience winter. Ask: How would this change if you lived in the Southern Hemisphere? (The opposite would happen. When the Earth's axis is tilted toward the sun for the Northern Hemisphere, the people in the Northern Hemisphere experience summer, while at the same time, the Southern Hemisphere is tilted away from the sun and the people there experience winter. When the Northern Hemisphere experiences winter, the Southern Hemisphere experiences summer.)
+
 [P5] (from The Reason for the Seasons)
 Overview
 One common misconception that students have about seasons is that seasons are due to how close or far the Earth is to the sun. The changing position of the Earth’s tilt is the reason for the differences in temperature and length of daylight that distinguish the seasons. When the Northern Hemisphere of the Earth is leaning toward the sun, it receives direct sunlight. The warmth of direct rays causes spring and then summer in that part of the globe. When the Northern Hemisphere of the Earth is leaning away from the sun, it receives more indirect sunlight. The cooling effects of more indirect sunlight cause autumn and winter. Because of the Earth’s approximately 23.5º tilt, the seasons in the Northern and Southern Hemispheres are reversed, about six months apart from each other.
 
 [P6] (from The Reason for the Seasons)
-2. Build background about what causes seasons.
-Use a globe and gesture to introduce the vocabulary terms tilt and axis, the imaginary line between the North and South Poles. Then explain the following to students: The Earth rotates on an axis that is tilted. In other words, our planet never stands upright—it is always leaning to the side. The direction of this lean does not change significantly over the course of a year, but it does shift gradually over millennia. As the Earth travels along its orbit, it sometimes leans toward the sun and sometimes away from the sun. Display the diagram “Seasons” for students, and point to the parts of the diagram as you explain the following: If you live in the Northern Hemisphere, you live on the part of the Earth that is north of the Equator. When the Northern Hemisphere is tilted toward the sun, you experience summer. When the Northern Hemisphere is tilted away from the sun, you experience winter. Ask: How would this change if you lived in the Southern Hemisphere? (The opposite would happen. When the Earth's axis is tilted toward the sun for the Northern Hemisphere, the people in the Northern Hemisphere experience summer, while at the same time, the Southern Hemisphere is tilted away from the sun and the people there experience winter. When the Northern Hemisphere experiences winter, the Southern Hemisphere experiences summer.)
-
-[P7] (from The Reason for the Seasons)
 Informal Assessment
 Ask students to orally explain how the interaction between the sun and Earth affects seasons here on Earth, and what happens with the sun's rays during the different seasons. Encourage them to use vocabulary terms axis, tilt, direct sunlight, and indirect sunlight in their responses.
 Extending the Learning
 Explain to students that every planet in our solar system has seasons. But the seasons that occur on other planets are extremely different from the traditional spring, summer, autumn, and winter that we experience on Earth. Remind students that the two reasons seasons occur are the tilt of a planet’s axis and its orbit around the sun. Ask: A planet’s axis might have a smaller or larger tilt than Earth’s. Which would cause more extreme seasons—a smaller or larger tilt? (larger) A planet’s orbit might be closer to or farther away from the sun than Earth. Which would cause more extreme seasons—being closer or farther away? (closer) Have students explain their answers using evidence from the hands-on activity.
 
-[P8] (from What Causes Seasons? Earth's Tilt & Orbit Explained | Geography Worlds)
+[P7] (from What Causes Seasons? Earth's Tilt & Orbit Explained | Geography Worlds)
 Geography Concepts
 Climate Zones: Understanding Earth's Major Climate Regions
 Earth's climate varies dramatically from the equator to the poles. Discover the major climate zones and what defines them.
 5 min read
 Seasons aren't caused by Earth's distance from the sun—they're created by our planet's tilted axis.
 Earth has seasons because its axis is tilted about 23.5 degrees relative to its orbit around the Sun. As the planet travels its year-long orbit, this tilt points each hemisphere toward the Sun for part of the year and away from it for the other part — changing how directly sunlight strikes the ground and how long days last. Seasons are caused by the tilt, not by Earth's distance from the Sun.
+
+[P8] (from Season - Wikipedia)
+- Animation of Earth as seen daily from the Sun looking at UTC+02:00, showing the solstice and changing seasons
+-  Two images showing the amount of reflected sunlight at southern and northern summer solstices respectively (watts / m2)
+Elliptical Earth orbit
+[edit]
+
+Compared to axial parallelism and axial tilt, other factors contribute little to seasonal temperature changes.[5] The seasons are not the result of the variation in Earth's distance to the Sun because of its elliptical orbit.[11] In fact, Earth reaches perihelion (the point in its orbit closest to the Sun) in January, and it reaches aphelion (the point farthest from the Sun) in July, so the slight contribution of orbital eccentricity opposes the temperature trends of the seasons in the Northern Hemisphere.[12] In general, the effect of orbital eccentricity on Earth's seasons is a 7% variation in sunlight received.
 
 ````
 

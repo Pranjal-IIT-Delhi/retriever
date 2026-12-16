@@ -17,15 +17,7 @@
    "query": "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?",
    "outcome": "results",
    "results": 2,
-   "seconds": 0.859,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.234,
+   "seconds": 0.891,
    "error": ""
   },
   {
@@ -33,7 +25,23 @@
    "query": "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.234,
+   "seconds": 1.031,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.141,
    "error": ""
   },
   {
@@ -49,15 +57,7 @@
    "query": "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.781,
-   "error": ""
-  },
-  {
-   "provider": "jina",
-   "query": "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 2.171,
+   "seconds": 4.016,
    "error": ""
   },
   {
@@ -65,15 +65,15 @@
    "query": "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.359,
+   "seconds": 4.141,
    "error": ""
   },
   {
-   "provider": "tavily",
+   "provider": "jina",
    "query": "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.671,
+   "seconds": 4.906,
    "error": ""
   }
  ],
@@ -90,76 +90,76 @@
   "To whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?": [
    {
     "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/The_Baptism_of_Christ_(Verrocchio_and_Leonardo)",
+    "title": "The Baptism of Christ (Verrocchio and Leonardo)",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
     "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
     "title": "The Baptism of Christ by Verrocchio and Leonardo",
     "provider": "exa"
    },
    {
-    "rank": 2,
-    "url": "https://www.pilgrimstays.com/art/baptism-of-christ-verrocchio-and-leonardo",
-    "title": "Baptism of Christ by Verrocchio and Leonardo, Uffizi",
-    "provider": "tavily"
-   },
-   {
     "rank": 3,
-    "url": "https://en.wikipedia.org/wiki/The_Baptism_of_Christ_(Verrocchio_and_Leonardo)",
-    "title": "The Baptism of Christ (Verrocchio and Leonardo)",
-    "provider": "jina"
-   },
-   {
-    "rank": 4,
-    "url": "https://bymuseum.com/blog/da-vinci-baptism-of-christ",
-    "title": "The Baptism of Christ: Verrocchio, Leonardo and the Angel",
-    "provider": "tavily"
-   },
-   {
-    "rank": 5,
     "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
     "title": "Leonardo da Vinci",
     "provider": "wikipedia"
    },
    {
-    "rank": 6,
+    "rank": 4,
     "url": "https://www.uffizi.it/en/online-exhibitions/in-the-light-of-angels",
     "title": "In the Light of Angels | Uffizi Galleries",
     "provider": "exa"
-   }
-  ],
-  "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong": [
-   {
-    "rank": 1,
-    "url": "https://en.wikipedia.org/wiki/The_Baptism_of_Christ_(Verrocchio_and_Leonardo)",
-    "title": "The Baptism of Christ (Verrocchio and Leonardo)",
-    "provider": "tavily"
    },
    {
-    "rank": 2,
-    "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
-    "title": "The Baptism of Christ by Verrocchio and Leonardo",
-    "provider": "exa"
-   },
-   {
-    "rank": 3,
+    "rank": 5,
     "url": "https://www.christiancentury.org/art/baptism-christ-andrea-del-verrocchio",
     "title": "Baptism of Christ, by Andrea del Verrocchio | The Christian Century",
     "provider": "tavily"
    },
    {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/God_in_Christianity",
+    "title": "God in Christianity",
+    "provider": "wikipedia"
+   }
+  ],
+  "garment held one angels Baptism Christ Andrea del Verrocchio Leonardo da Vinci belong": [
+   {
+    "rank": 1,
+    "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
+    "title": "The Baptism of Christ by Verrocchio and Leonardo",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.christiancentury.org/art/baptism-christ-andrea-del-verrocchio",
+    "title": "Baptism of Christ, by Andrea del Verrocchio | The Christian Century",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/The_Baptism_of_Christ_(Verrocchio_and_Leonardo)",
+    "title": "The Baptism of Christ (Verrocchio and Leonardo)",
+    "provider": "exa"
+   },
+   {
     "rank": 4,
+    "url": "https://thewallartboutique.com/blogs/art-insights/the-divine-dance-exploring-the-baptism-of-christ-by-da-vinci-verrocchio",
+    "title": "Baptism of Christ: Which Angel Did Leonardo Paint? – The Wall Art Boutique",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
     "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
     "title": "Leonardo da Vinci",
     "provider": "wikipedia"
    },
    {
-    "rank": 5,
-    "url": "https://en.wikipedia.org/wiki/God_in_Christianity",
-    "title": "God in Christianity",
-    "provider": "wikipedia"
-   },
-   {
     "rank": 6,
-    "url": "https://www.thehistoryofart.org/leonardo-da-vinci/the-baptism-of-christ",
-    "title": "The Baptism of Christ by Verrocchio and Leonardo",
+    "url": "https://catchlight.blog/baptism-of-christ",
+    "title": "Baptism of Christ | C A T C H L I G H T",
     "provider": "tavily"
    }
   ]
@@ -167,13 +167,13 @@
  "pages": [
   {
    "rank": 1,
-   "url": "https://www.pilgrimstays.com/art/baptism-of-christ-verrocchio-and-leonardo",
-   "site": "pilgrimstays.com",
-   "title": "Baptism of Christ by Verrocchio and Leonardo, Uffizi",
+   "url": "https://catchlight.blog/baptism-of-christ",
+   "site": "catchlight.blog",
+   "title": "Baptism of Christ | C A T C H L I G H T",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 3454
+   "chars": 9071
   },
   {
    "rank": 2,
@@ -183,60 +183,50 @@
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 7780
+   "chars": 7789
   },
   {
    "rank": 3,
-   "url": "https://www.thehistoryofart.org/leonardo-da-vinci/the-baptism-of-christ",
-   "site": "thehistoryofart.org",
-   "title": "The Baptism of Christ by Verrocchio and Leonardo",
+   "url": "https://thewallartboutique.com/blogs/art-insights/the-divine-dance-exploring-the-baptism-of-christ-by-da-vinci-verrocchio",
+   "site": "thewallartboutique.com",
+   "title": "Baptism of Christ: Which Angel Did Leonardo Paint? – The Wall Art Boutique",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 29975
+   "chars": 2818
   },
   {
    "rank": 4,
-   "url": "https://bymuseum.com/blog/da-vinci-baptism-of-christ",
-   "site": "bymuseum.com",
-   "title": "The Baptism of Christ: Verrocchio, Leonardo and the Angel",
-   "verdict": "read",
-   "note": "",
-   "via": "search provider's copy",
-   "chars": 8275
-  },
-  {
-   "rank": 5,
    "url": "https://www.christiancentury.org/art/baptism-christ-andrea-del-verrocchio",
    "site": "christiancentury.org",
    "title": "Baptism of Christ, by Andrea del Verrocchio | The Christian Century",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 761
+   "chars": 930
   },
   {
-   "rank": 6,
+   "rank": 5,
    "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
    "site": "uffizi.it",
    "title": "The Baptism of Christ by Verrocchio and Leonardo",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 1978
   },
   {
-   "rank": 7,
+   "rank": 6,
    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
    "site": "en.wikipedia.org",
    "title": "Leonardo da Vinci",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 93541
   },
   {
-   "rank": 8,
+   "rank": 7,
    "url": "https://en.wikipedia.org/wiki/God_in_Christianity",
    "site": "en.wikipedia.org",
    "title": "God in Christianity",
@@ -246,89 +236,89 @@
    "chars": 0
   },
   {
-   "rank": 9,
+   "rank": 8,
    "url": "https://www.uffizi.it/en/online-exhibitions/in-the-light-of-angels",
    "site": "uffizi.it",
    "title": "In the Light of Angels | Uffizi Galleries",
-   "verdict": "not needed",
+   "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 0
+   "chars": 25207
   }
  ],
  "not_picked": [],
  "passages": [
   {
    "id": "P1",
-   "url": "https://www.pilgrimstays.com/art/baptism-of-christ-verrocchio-and-leonardo",
-   "title": "Baptism of Christ (Verrocchio and Leonardo) — Andrea del Verrocchio and Leonardo da Vinci",
+   "url": "https://thewallartboutique.com/blogs/art-insights/the-divine-dance-exploring-the-baptism-of-christ-by-da-vinci-verrocchio",
+   "title": "Baptism of Christ: Which Angel Did Leonardo Paint?",
    "start": 0,
    "context": "",
-   "words": 128,
-   "text": "The Baptism of Christ by Verrocchio and Leonardo\nBaptism of Christ — Verrocchio and Leonardo, c.1470-1475\nAndrea del Verrocchio / Leonardo da Vinci, Public domain, via Wikimedia Commons\nThe Baptism of Christ: in brief\nWho painted the Baptism of Christ in the Uffizi?\nAndrea del Verrocchio and his workshop, with the young Leonardo da Vinci, around 1470–1475.\nWhich parts did Leonardo paint?\nThe angel at the far left. The Uffizi also credits him, following current studies, with the riverside landscape, the golden light and the figure of Christ.\nWhose garment does the angel hold?\nChrist's. The angel holds his clothes ready for when he comes out of the Jordan.\nWhere is the Baptism of Christ?\nIn the Uffizi Gallery, Florence, room A35, with other early works by Leonardo."
+   "words": 163,
+   "text": "The Baptism of Christ is a panel painting from Andrea del Verrocchio's workshop in Florence, dated by the Uffizi to about 1470 to 1475 and painted in tempera and oil on wood. It shows John the Baptist pouring water over Christ in the river Jordan, with two kneeling angels at the left. The angel on the far left was painted by the young Leonardo da Vinci, Verrocchio's pupil. Our print of the Baptism of Christ shows a detail of those two angels.\nWhich angel did Leonardo paint?\nThe one on the far left, seen almost from behind, with his head turned in profile and long curling hair. He holds Christ's garment over his arm. The angel next to him, who looks up with his hands folded, was added by Verrocchio. The difference is easy to see in the detail: Leonardo's angel turns in space and his face is lit softly from the side, while Verrocchio's is seen from the front, with firmer outlines."
   },
   {
    "id": "P2",
+   "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
+   "title": "The Baptism of Christ by Verrocchio and Leonardo",
+   "start": 0,
+   "context": "",
+   "words": 339,
+   "text": "The Baptism of Christ\nAndrea del Verrocchio (Florence 1435- Venice 1488) and Leonardo da Vinci (Vinci 1452 – Amboise 1519)\nECCE AGNUS DEI [QUI TOLLIT PECCATA MUNDI]\nOn the banks of the River Jordan in Palestine, Jesus is being baptised by St John, who is wetting Christ’s head with water. St John the Baptist is holding a slender cross and a scroll inscribed with the announcement of the Saviour’s advent: ECCE AGNUS DEI [QUI TOLLIT PECCATA MUNDI] (\"Behold the Lamb of God who takes away the sin of the world.\" Gospel according to John 1, 29). Also present at the event are two kneeling angels, one of whom is holding Jesus’ clothes.\nIn the mid-16th century, historian, Giorgio Vasari narrates that for the execution of the painting, Andrea del Verrocchio was helped by a young pupil, Leonardo, who painted the figure of the angel on the left with such skill that he upset the older Verrocchio. Current studies are orientated towards considering Leonardo’s interventions to be more extensive, including the charming riparian landscape, golden light and the figure of Christ. It was usual, in 15th-century artist’s studios, for the studio head to design the piece, leaving the secondary parts to be painted by pupils and collaborators. It is likely that on the panel with the Baptism of Christ, as well as Verrocchio and Leonardo, another, older painter also worked on the piece. This is suggested by the less developed nature of some detail, such as the hands of God and the dove of the Holy Spirit, above. Leonardo’s angel stands out for the articulated pose of its body, where it is possible to see the shoulders and the young face, as if it were turning round, together with the natural drapes of the light blue robe.\nThe panel comes from the church of the Vallombrosan monastery of San Salvi in Florence. In 1730 it was taken to another Vallombrosan monastery in Florence, Santa Verdiana, and from there, it joined the Florentine Galleries in 1810. In the Uffizi since 1919."
+  },
+  {
+   "id": "P3",
+   "url": "https://catchlight.blog/baptism-of-christ",
+   "title": "Baptism of Christ",
+   "start": 0,
+   "context": "",
+   "words": 120,
+   "text": "NOTES ON ANDREA DEL VERROCCHIO’S BAPTISM OF CHRIST\nUPDATE: March 02, 2024\nThe Michelangelo connection\n• The Baptism of Christ is attributed to Andrea del Verrocchio and partly to a young Leonardo da Vinci who worked in Verrecchio’s studio at the time when the painting was produced around 1475. It depicts Jesus being baptised in the Jordan by John the Baptist. Two young angels kneel on the bank of the river, one holding Christ’s garments. It was said by Francesco Alberti in a guidebook published in 1510 that this figure was painted by Leonardo. Some art historians suggest that he had a hand in other parts of the painting, notably the background scene and perhaps even the figure of Christ"
+  },
+  {
+   "id": "P4",
    "url": "https://www.christiancentury.org/art/baptism-christ-andrea-del-verrocchio",
    "title": "Baptism of Christ, by Andrea del Verrocchio",
    "start": 0,
    "context": "",
-   "words": 122,
-   "text": "Andrea del Verrocchio (1435–1488), created Baptism of Christ in Florence between 1470 and 1475, on the cusp of the High Renaissance. Verrocchio, whose name means “true eye,” was known for his ability to observe nature and render lifelike figures. One of his students was Leonardo da Vinci, who was asked to do a portion of this painting. The leftmost angel, holding Christ’s drapery, is attributed to Leonardo. By comparing that angel to Verrocchio’s next to it, one sees Leonardo’s ability to convey transcendence and softness. This otherworldliness comes to represent the divine and is a distinctive feature of the religious figures Leonardo created in the 1490s.\nBaptism of Christ, by Andrea del Verrocchio\nThis artwork appears in the January 31, 2018 issue."
-  },
-  {
-   "id": "P3",
-   "url": "https://www.thehistoryofart.org/leonardo-da-vinci/the-baptism-of-christ",
-   "title": "The Baptism of Christ by Verrocchio and Leonardo",
-   "start": 0,
-   "context": "",
-   "words": 136,
-   "text": "The Baptism of Christ\nThe Baptism of Christ in the Uffizi is a collaborative painting by Andrea del Verrocchio and Leonardo da Vinci, with evidence that at least one additional workshop painter may also have participated. Its importance does not rest only on the famous angel associated with the young Leonardo. The panel preserves different moments of design, tempera painting, interruption and later oil revision, making it an unusually rich record of how a leading Florentine workshop could operate.\nAt the centre, Christ stands in the River Jordan with his hands joined while John the Baptist pours water over his head. Two angels kneel at the left. Above, the dove of the Holy Spirit descends beneath the hands of God the Father. Rocks and vegetation frame the figures, while a river landscape opens into golden distance."
-  },
-  {
-   "id": "P4",
-   "url": "https://bymuseum.com/blog/da-vinci-baptism-of-christ",
-   "title": "The Baptism of Christ: Verrocchio, Leonardo and the Angel",
-   "start": 1076,
-   "context": "",
-   "words": 122,
-   "text": "Several hands worked on it. Verrocchio designed the composition and painted much of it in tempera. His young pupil Leonardo da Vinci, then around twenty, painted parts in the new technique of oil.\n\n## Leonardo’s angel\n\n![Two kneeling angels, the left one in profile with golden curls](https://bymuseum.com/wp-content/uploads/2026/04/baptism-angels.jpg)\n\nAt the lower left kneel two angels holding Christ’s garments. The one on the left, seen in profile with soft golden curls, is traditionally given to Leonardo. Giorgio Vasari wrote in the sixteenth century that Verrocchio, seeing how much better his pupil’s angel was, decided never to paint again.\n\nThat story is almost certainly exaggerated, but the difference is visible. Leonardo’s angel is softer, more three-dimensional and more alive than the stiffer angel beside it."
+   "words": 151,
+   "text": "Andrea del Verrocchio (1435–1488), created Baptism of Christ in Florence between 1470 and 1475, on the cusp of the High Renaissance. Verrocchio, whose name means “true eye,” was known for his ability to observe nature and render lifelike figures. One of his students was Leonardo da Vinci, who was asked to do a portion of this painting. The leftmost angel, holding Christ’s drapery, is attributed to Leonardo. By comparing that angel to Verrocchio’s next to it, one sees Leonardo’s ability to convey transcendence and softness. This otherworldliness comes to represent the divine and is a distinctive feature of the religious figures Leonardo created in the 1490s.\nBaptism of Christ, by Andrea del Verrocchio\n \nBaptism of Christ, by Andrea del Verrocchio, in collaboration with Leonardo da Vinci. Photo © Scala / Ministero per i Beni e le Attività Culturali / Art Resource, NY.\nThis artwork appears in the January 31, 2018 issue."
   },
   {
    "id": "P5",
-   "url": "https://www.thehistoryofart.org/leonardo-da-vinci/the-baptism-of-christ",
-   "title": "The Baptism of Christ by Verrocchio and Leonardo",
-   "start": 13285,
-   "context": "",
-   "words": 151,
-   "text": "The Uffizi credits this angel to Leonardo and contrasts its articulated pose and natural drapery with other parts of the panel.[1] The figure is a convincing marker of his participation, but technical evidence makes “Leonardo’s angel” a useful shorthand rather than a complete account of its manufacture.\nDunkerton’s study argues that the garment held by the angel belongs to the first tempera campaign. Flaking also reveals green-earth or verdaccio underpaint in the hair, which the author considers more likely to derive from Verrocchio’s earlier painting. In this interpretation, the head was already substantially developed before the work was set aside.[3]\nLeonardo’s later interventions remain significant. Dunkerton attributes the soft final hair and blue ribbons to him, along with oil passages in the mouth and nearer eye and the angel’s final draperies. The robes’ triangular folds are related to Leonardo’s emerging drapery style, even if an earlier drawing or modelling lay below.[3]"
-  },
-  {
-   "id": "P6",
-   "url": "https://bymuseum.com/blog/da-vinci-baptism-of-christ",
-   "title": "The Baptism of Christ: Verrocchio, Leonardo and the Angel",
-   "start": 5113,
-   "context": "",
-   "words": 139,
-   "text": "## The subject\n\nThe painting shows John the Baptist pouring water over the head of Christ in the river Jordan. Above, the hands of God release the dove of the Holy Spirit, as described in the Gospels. The two angels at the left hold Christ’s clothes, ready for him when he leaves the water.\n\nJohn’s thin, sinewy body reflects his life in the wilderness, while Christ stands calmly, hands joined in prayer. The figures are solid and sculptural, reflecting Verrocchio’s work as a sculptor.\n\n## Verrocchio’s workshop\n\nAndrea del Verrocchio ran one of the most important workshops in Florence. Sculpture, painting and metalwork were all produced there. Several future masters trained or worked with him, including Leonardo, Perugino and probably Botticelli. The Baptism shows how a workshop picture could combine the hands of a master and his talented pupils."
-  },
-  {
-   "id": "P7",
    "url": "https://en.wikipedia.org/wiki/The_Baptism_of_Christ_(Verrocchio_and_Leonardo)",
    "title": "The Baptism of Christ (Verrocchio and Leonardo) - Wikipedia",
-   "start": 260,
+   "start": 269,
    "context": "",
    "words": 143,
    "text": "The Baptism of Christ is an oil-on-panel painting finished around 1475 in the studio of the Italian Renaissance painter Andrea del Verrocchio and generally ascribed to him and his pupil Leonardo da Vinci. Some art historians discern the hands of other members of Verrocchio's workshop in the painting as well.\nThe picture depicts the Baptism of Jesus by John the Baptist as recorded in the Biblical Gospels of Matthew, Mark and Luke. The angel to the left is recorded as having been painted by the youthful Leonardo, a fact which has excited so much special comment and mythology, that the importance and value of the picture as a whole and within the œuvre of Verrocchio is often overlooked. Modern critics also attribute much of the landscape in the background to Leonardo as well.[1] The painting is housed in the Uffizi Gallery in Florence."
   },
   {
-   "id": "P8",
-   "url": "https://www.pilgrimstays.com/art/baptism-of-christ-verrocchio-and-leonardo",
-   "title": "Baptism of Christ (Verrocchio and Leonardo) — Andrea del Verrocchio and Leonardo da Vinci",
-   "start": 774,
+   "id": "P6",
+   "url": "https://www.uffizi.it/en/online-exhibitions/in-the-light-of-angels",
+   "title": "In the Light of Angels",
+   "start": 15679,
    "context": "",
-   "words": 135,
-   "text": "Did Verrocchio really stop painting because of Leonardo?\nThat is Vasari's story, written decades later. It is not supported by other evidence and is best treated as legend.\nThe Baptism of Christ, painted in Andrea del Verrocchio's Florentine workshop around 1470–1475, is famous as one of the first works in which the hand of the young Leonardo da Vinci can be seen. It shows John the Baptist pouring water over Christ in the Jordan, the dove of the Holy Spirit and the hands of God above, and two kneeling angels at the left, one of them holding Christ's clothes.\nIt was painted for the Vallombrosan monks of San Salvi in Florence. It later moved to the convent of Santa Verdiana (1730) and to the Florentine galleries (1810), and has been in the Uffizi since 1919."
+   "words": 102,
+   "text": "- Zoom image14/25Andrea del Verrocchio e Leonardo da Vinci The Baptism of Christ 1475 ca. Tempera and oil on wood, 177 x 151 cm Uffizi Galleries, Gallery of Statues and Paintings, Room 35 Inv. 1890 n. 8358 Two kneeling angels watch the scene of the Baptism of Christ. Of the various students said to have collaborated in the making of this work in the workshop of the Master Verrocchio, sources point in particular to a young Leonardo da Vinci, who provided extraordinary and precocious proof of his talent in the angel on the left. The Baptism of ChristPainting | The UffiziArtwork details"
+  },
+  {
+   "id": "P7",
+   "url": "https://catchlight.blog/baptism-of-christ",
+   "title": "Baptism of Christ",
+   "start": 5560,
+   "context": "",
+   "words": 154,
+   "text": "The niche, or tabernacle, where Christ and St Thomas was displayed (it still is, but a copy), was previously occupied by Donatello’s gilded bronze sculpture of St Louis of Toulouse, completed in 1425. However, in 1459 the niche was sold to the Merchant’s Guild and Verrochio was commissioned to fill the gap with his bronze. The niche itself is said to have been sculpted by Donatello. Verrochio paid tribute to his former master by referencing some its features for his Baptism of Christ, as well as linking his painting to a legend attributed to St Louis.\nThe stance of Christ and St Thomas in the bronze commissioned by the Merchant’s Guild echoes the two standing figures in the Baptism painting. Donatello’s predella supporting the tabenacle area features two winged-angels carrying a wreath crown. These are the two ‘angels’ portrayed by Verrocchio. One carrying Christ’s garments and kneeling on the rock shelf by the waterside."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.uffizi.it/en/online-exhibitions/in-the-light-of-angels",
+   "title": "In the Light of Angels",
+   "start": 16270,
+   "context": "",
+   "words": 159,
+   "text": "- Zoom image15/25Andrea del Verrocchio e Leonardo da Vinci The figure is depicted in its vibrant essence as it is constructed from several viewpoints with a refined use of the sfumato technique. The angel is wearing a light blue mantle animated in an extraordinary effect created by the folds, but outlines the anatomy of his adolescent body; he is facing towards the right, contemplating Christ as the future Savior while holding his gown. In his face, with its exceptionally soft, bright complexion and his soft, blond, vaporous hair, slightly swayed by a subtle breeze, Leonardo truly anticipates those “motions of the soul” that would characterize his production so deeply and mark many painters after him. This creature truly embodies the spiritual and divine dimension, in contrast with the earthly one, represented by the angel on the right: another very sweet young boy, gazing at his friend beside him with brotherly love. The Baptism of ChristPainting | The UffiziArtwork details"
   }
  ],
  "finding": {
@@ -337,7 +327,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nTo whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Baptism of Christ (Verrocchio and Leonardo) — Andrea del Verrocchio and Leonardo da Vinci)\nThe Baptism of Christ by Verrocchio and Leonardo\nBaptism of Christ — Verrocchio and Leonardo, c.1470-1475\nAndrea del Verrocchio / Leonardo da Vinci, Public domain, via Wikimedia Commons\nThe Baptism of Christ: in brief\nWho painted the Baptism of Christ in the Uffizi?\nAndrea del Verrocchio and his workshop, with the young Leonardo da Vinci, around 1470–1475.\nWhich parts did Leonardo paint?\nThe angel at the far left. The Uffizi also credits him, following current studies, with the riverside landscape, the golden light and the figure of Christ.\nWhose garment does the angel hold?\nChrist's. The angel holds his clothes ready for when he comes out of the Jordan.\nWhere is the Baptism of Christ?\nIn the Uffizi Gallery, Florence, room A35, with other early works by Leonardo.\n\n[P2] (from Baptism of Christ, by Andrea del Verrocchio)\nAndrea del Verrocchio (1435–1488), created Baptism of Christ in Florence between 1470 and 1475, on the cusp of the High Renaissance. Verrocchio, whose name means “true eye,” was known for his ability to observe nature and render lifelike figures. One of his students was Leonardo da Vinci, who was asked to do a portion of this painting. The leftmost angel, holding Christ’s drapery, is attributed to Leonardo. By comparing that angel to Verrocchio’s next to it, one sees Leonardo’s ability to convey transcendence and softness. This otherworldliness comes to represent the divine and is a distinctive feature of the religious figures Leonardo created in the 1490s.\nBaptism of Christ, by Andrea del Verrocchio\nThis artwork appears in the January 31, 2018 issue.\n\n[P3] (from The Baptism of Christ by Verrocchio and Leonardo)\nThe Baptism of Christ\nThe Baptism of Christ in the Uffizi is a collaborative painting by Andrea del Verrocchio and Leonardo da Vinci, with evidence that at least one additional workshop painter may also have participated. Its importance does not rest only on the famous angel associated with the young Leonardo. The panel preserves different moments of design, tempera painting, interruption and later oil revision, making it an unusually rich record of how a leading Florentine workshop could operate.\nAt the centre, Christ stands in the River Jordan with his hands joined while John the Baptist pours water over his head. Two angels kneel at the left. Above, the dove of the Holy Spirit descends beneath the hands of God the Father. Rocks and vegetation frame the figures, while a river landscape opens into golden distance.\n\n[P4] (from The Baptism of Christ: Verrocchio, Leonardo and the Angel)\nSeveral hands worked on it. Verrocchio designed the composition and painted much of it in tempera. His young pupil Leonardo da Vinci, then around twenty, painted parts in the new technique of oil.\n\n## Leonardo’s angel\n\n![Two kneeling angels, the left one in profile with golden curls](https://bymuseum.com/wp-content/uploads/2026/04/baptism-angels.jpg)\n\nAt the lower left kneel two angels holding Christ’s garments. The one on the left, seen in profile with soft golden curls, is traditionally given to Leonardo. Giorgio Vasari wrote in the sixteenth century that Verrocchio, seeing how much better his pupil’s angel was, decided never to paint again.\n\nThat story is almost certainly exaggerated, but the difference is visible. Leonardo’s angel is softer, more three-dimensional and more alive than the stiffer angel beside it.\n\n[P5] (from The Baptism of Christ by Verrocchio and Leonardo)\nThe Uffizi credits this angel to Leonardo and contrasts its articulated pose and natural drapery with other parts of the panel.[1] The figure is a convincing marker of his participation, but technical evidence makes “Leonardo’s angel” a useful shorthand rather than a complete account of its manufacture.\nDunkerton’s study argues that the garment held by the angel belongs to the first tempera campaign. Flaking also reveals green-earth or verdaccio underpaint in the hair, which the author considers more likely to derive from Verrocchio’s earlier painting. In this interpretation, the head was already substantially developed before the work was set aside.[3]\nLeonardo’s later interventions remain significant. Dunkerton attributes the soft final hair and blue ribbons to him, along with oil passages in the mouth and nearer eye and the angel’s final draperies. The robes’ triangular folds are related to Leonardo’s emerging drapery style, even if an earlier drawing or modelling lay below.[3]\n\n[P6] (from The Baptism of Christ: Verrocchio, Leonardo and the Angel)\n## The subject\n\nThe painting shows John the Baptist pouring water over the head of Christ in the river Jordan. Above, the hands of God release the dove of the Holy Spirit, as described in the Gospels. The two angels at the left hold Christ’s clothes, ready for him when he leaves the water.\n\nJohn’s thin, sinewy body reflects his life in the wilderness, while Christ stands calmly, hands joined in prayer. The figures are solid and sculptural, reflecting Verrocchio’s work as a sculptor.\n\n## Verrocchio’s workshop\n\nAndrea del Verrocchio ran one of the most important workshops in Florence. Sculpture, painting and metalwork were all produced there. Several future masters trained or worked with him, including Leonardo, Perugino and probably Botticelli. The Baptism shows how a workshop picture could combine the hands of a master and his talented pupils.\n\n[P7] (from The Baptism of Christ (Verrocchio and Leonardo) - Wikipedia)\nThe Baptism of Christ is an oil-on-panel painting finished around 1475 in the studio of the Italian Renaissance painter Andrea del Verrocchio and generally ascribed to him and his pupil Leonardo da Vinci. Some art historians discern the hands of other members of Verrocchio's workshop in the painting as well.\nThe picture depicts the Baptism of Jesus by John the Baptist as recorded in the Biblical Gospels of Matthew, Mark and Luke. The angel to the left is recorded as having been painted by the youthful Leonardo, a fact which has excited so much special comment and mythology, that the importance and value of the picture as a whole and within the œuvre of Verrocchio is often overlooked. Modern critics also attribute much of the landscape in the background to Leonardo as well.[1] The painting is housed in the Uffizi Gallery in Florence.\n\n[P8] (from Baptism of Christ (Verrocchio and Leonardo) — Andrea del Verrocchio and Leonardo da Vinci)\nDid Verrocchio really stop painting because of Leonardo?\nThat is Vasari's story, written decades later. It is not supported by other evidence and is best treated as legend.\nThe Baptism of Christ, painted in Andrea del Verrocchio's Florentine workshop around 1470–1475, is famous as one of the first works in which the hand of the young Leonardo da Vinci can be seen. It shows John the Baptist pouring water over Christ in the Jordan, the dove of the Holy Spirit and the hands of God above, and two kneeling angels at the left, one of them holding Christ's clothes.\nIt was painted for the Vallombrosan monks of San Salvi in Florence. It later moved to the convent of Santa Verdiana (1730) and to the Florentine galleries (1810), and has been in the Uffizi since 1919.\n"
+  "user": "QUESTION:\nTo whom does the garment held by one of the angels in \"The Baptism of Christ\" by Andrea del Verrocchio and Leonardo da Vinci belong?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Baptism of Christ: Which Angel Did Leonardo Paint?)\nThe Baptism of Christ is a panel painting from Andrea del Verrocchio's workshop in Florence, dated by the Uffizi to about 1470 to 1475 and painted in tempera and oil on wood. It shows John the Baptist pouring water over Christ in the river Jordan, with two kneeling angels at the left. The angel on the far left was painted by the young Leonardo da Vinci, Verrocchio's pupil. Our print of the Baptism of Christ shows a detail of those two angels.\nWhich angel did Leonardo paint?\nThe one on the far left, seen almost from behind, with his head turned in profile and long curling hair. He holds Christ's garment over his arm. The angel next to him, who looks up with his hands folded, was added by Verrocchio. The difference is easy to see in the detail: Leonardo's angel turns in space and his face is lit softly from the side, while Verrocchio's is seen from the front, with firmer outlines.\n\n[P2] (from The Baptism of Christ by Verrocchio and Leonardo)\nThe Baptism of Christ\nAndrea del Verrocchio (Florence 1435- Venice 1488) and Leonardo da Vinci (Vinci 1452 – Amboise 1519)\nECCE AGNUS DEI [QUI TOLLIT PECCATA MUNDI]\nOn the banks of the River Jordan in Palestine, Jesus is being baptised by St John, who is wetting Christ’s head with water. St John the Baptist is holding a slender cross and a scroll inscribed with the announcement of the Saviour’s advent: ECCE AGNUS DEI [QUI TOLLIT PECCATA MUNDI] (\"Behold the Lamb of God who takes away the sin of the world.\" Gospel according to John 1, 29). Also present at the event are two kneeling angels, one of whom is holding Jesus’ clothes.\nIn the mid-16th century, historian, Giorgio Vasari narrates that for the execution of the painting, Andrea del Verrocchio was helped by a young pupil, Leonardo, who painted the figure of the angel on the left with such skill that he upset the older Verrocchio. Current studies are orientated towards considering Leonardo’s interventions to be more extensive, including the charming riparian landscape, golden light and the figure of Christ. It was usual, in 15th-century artist’s studios, for the studio head to design the piece, leaving the secondary parts to be painted by pupils and collaborators. It is likely that on the panel with the Baptism of Christ, as well as Verrocchio and Leonardo, another, older painter also worked on the piece. This is suggested by the less developed nature of some detail, such as the hands of God and the dove of the Holy Spirit, above. Leonardo’s angel stands out for the articulated pose of its body, where it is possible to see the shoulders and the young face, as if it were turning round, together with the natural drapes of the light blue robe.\nThe panel comes from the church of the Vallombrosan monastery of San Salvi in Florence. In 1730 it was taken to another Vallombrosan monastery in Florence, Santa Verdiana, and from there, it joined the Florentine Galleries in 1810. In the Uffizi since 1919.\n\n[P3] (from Baptism of Christ)\nNOTES ON ANDREA DEL VERROCCHIO’S BAPTISM OF CHRIST\nUPDATE: March 02, 2024\nThe Michelangelo connection\n• The Baptism of Christ is attributed to Andrea del Verrocchio and partly to a young Leonardo da Vinci who worked in Verrecchio’s studio at the time when the painting was produced around 1475. It depicts Jesus being baptised in the Jordan by John the Baptist. Two young angels kneel on the bank of the river, one holding Christ’s garments. It was said by Francesco Alberti in a guidebook published in 1510 that this figure was painted by Leonardo. Some art historians suggest that he had a hand in other parts of the painting, notably the background scene and perhaps even the figure of Christ\n\n[P4] (from Baptism of Christ, by Andrea del Verrocchio)\nAndrea del Verrocchio (1435–1488), created Baptism of Christ in Florence between 1470 and 1475, on the cusp of the High Renaissance. Verrocchio, whose name means “true eye,” was known for his ability to observe nature and render lifelike figures. One of his students was Leonardo da Vinci, who was asked to do a portion of this painting. The leftmost angel, holding Christ’s drapery, is attributed to Leonardo. By comparing that angel to Verrocchio’s next to it, one sees Leonardo’s ability to convey transcendence and softness. This otherworldliness comes to represent the divine and is a distinctive feature of the religious figures Leonardo created in the 1490s.\nBaptism of Christ, by Andrea del Verrocchio\n \nBaptism of Christ, by Andrea del Verrocchio, in collaboration with Leonardo da Vinci. Photo © Scala / Ministero per i Beni e le Attività Culturali / Art Resource, NY.\nThis artwork appears in the January 31, 2018 issue.\n\n[P5] (from The Baptism of Christ (Verrocchio and Leonardo) - Wikipedia)\nThe Baptism of Christ is an oil-on-panel painting finished around 1475 in the studio of the Italian Renaissance painter Andrea del Verrocchio and generally ascribed to him and his pupil Leonardo da Vinci. Some art historians discern the hands of other members of Verrocchio's workshop in the painting as well.\nThe picture depicts the Baptism of Jesus by John the Baptist as recorded in the Biblical Gospels of Matthew, Mark and Luke. The angel to the left is recorded as having been painted by the youthful Leonardo, a fact which has excited so much special comment and mythology, that the importance and value of the picture as a whole and within the œuvre of Verrocchio is often overlooked. Modern critics also attribute much of the landscape in the background to Leonardo as well.[1] The painting is housed in the Uffizi Gallery in Florence.\n\n[P6] (from In the Light of Angels)\n- Zoom image14/25Andrea del Verrocchio e Leonardo da Vinci The Baptism of Christ 1475 ca. Tempera and oil on wood, 177 x 151 cm Uffizi Galleries, Gallery of Statues and Paintings, Room 35 Inv. 1890 n. 8358 Two kneeling angels watch the scene of the Baptism of Christ. Of the various students said to have collaborated in the making of this work in the workshop of the Master Verrocchio, sources point in particular to a young Leonardo da Vinci, who provided extraordinary and precocious proof of his talent in the angel on the left. The Baptism of ChristPainting | The UffiziArtwork details\n\n[P7] (from Baptism of Christ)\nThe niche, or tabernacle, where Christ and St Thomas was displayed (it still is, but a copy), was previously occupied by Donatello’s gilded bronze sculpture of St Louis of Toulouse, completed in 1425. However, in 1459 the niche was sold to the Merchant’s Guild and Verrochio was commissioned to fill the gap with his bronze. The niche itself is said to have been sculpted by Donatello. Verrochio paid tribute to his former master by referencing some its features for his Baptism of Christ, as well as linking his painting to a legend attributed to St Louis.\nThe stance of Christ and St Thomas in the bronze commissioned by the Merchant’s Guild echoes the two standing figures in the Baptism painting. Donatello’s predella supporting the tabenacle area features two winged-angels carrying a wreath crown. These are the two ‘angels’ portrayed by Verrocchio. One carrying Christ’s garments and kneeling on the rock shelf by the waterside.\n\n[P8] (from In the Light of Angels)\n- Zoom image15/25Andrea del Verrocchio e Leonardo da Vinci The figure is depicted in its vibrant essence as it is constructed from several viewpoints with a refined use of the sfumato technique. The angel is wearing a light blue mantle animated in an extraordinary effect created by the folds, but outlines the anatomy of his adolescent body; he is facing towards the right, contemplating Christ as the future Savior while holding his gown. In his face, with its exceptionally soft, bright complexion and his soft, blond, vaporous hair, slightly swayed by a subtle breeze, Leonardo truly anticipates those “motions of the soul” that would characterize his production so deeply and mark many painters after him. This creature truly embodies the spiritual and divine dimension, in contrast with the earthly one, represented by the angel on the right: another very sweet young boy, gazing at his friend beside him with brotherly love. The Baptism of ChristPainting | The UffiziArtwork details\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -727,11 +717,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2206,
+ "input_tokens": 2497,
  "input_tokens_system": 552,
- "input_tokens_user": 1654,
+ "input_tokens_user": 1945,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 8.6
+ "seconds": 12.9
 }

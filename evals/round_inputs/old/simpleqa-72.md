@@ -3,8 +3,8 @@
 **Question:** In Season 3 of the American version of "The Circle," in which episode did Vince enter the game?
 
 Category: simpleqa · as_of: - · mode rounds, budget standard
-Input tokens: 3071 (system 552, user 2519; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 10.8.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 2588 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 20.4.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 10.8.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | Season 3 American version Circle episode Vince enter game | results | 6 | 1.109 |  |
-| exa | Season 3 American version Circle episode Vince enter game | results | 6 | 1.109 |  |
-| exa | In Season 3 of the American version of "The Circle," in which episode did Vince enter the game? | results | 6 | 1.14 |  |
-| tavily | Season 3 American version Circle episode Vince enter game | results | 6 | 1.328 |  |
-| tavily | In Season 3 of the American version of "The Circle," in which episode did Vince enter the game? | results | 6 | 1.406 |  |
-| wikipedia | In Season 3 of the American version of "The Circle," in which episode did Vince enter the game? | results | 6 | 1.515 |  |
-| jina | Season 3 American version Circle episode Vince enter game | results | 6 | 1.562 |  |
-| jina | In Season 3 of the American version of "The Circle," in which episode did Vince enter the game? | results | 6 | 3.984 |  |
+| wikipedia | Season 3 American version Circle episode Vince enter game | results | 6 | 1.016 |  |
+| exa | In Season 3 of the American version of "The Circle," in which episode did Vince enter the game? | results | 6 | 1.079 |  |
+| exa | Season 3 American version Circle episode Vince enter game | results | 6 | 1.25 |  |
+| tavily | In Season 3 of the American version of "The Circle," in which episode did Vince enter the game? | results | 6 | 1.485 |  |
+| wikipedia | In Season 3 of the American version of "The Circle," in which episode did Vince enter the game? | results | 6 | 1.579 |  |
+| tavily | Season 3 American version Circle episode Vince enter game | results | 6 | 1.954 |  |
+| jina | In Season 3 of the American version of "The Circle," in which episode did Vince enter the game? | results | 6 | 2.86 |  |
+| jina | Season 3 American version Circle episode Vince enter game | results | 6 | 4.297 |  |
 
 Retries after rate limits: 0.
 
@@ -30,24 +30,37 @@ Retries after rate limits: 0.
 
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
-| 1 | read | en.wikipedia.org | The Circle (American TV series) season 3 - Wikipedia |  | https://en.wikipedia.org/wiki/The_Circle_(American_season_3) |
-| 2 | duplicate | en.wikipedia.org | The Circle (American TV series) season 3 - Wikipedia | same page as https://en.wikipedia.org/wiki/The_Circle_(American_season_3) | https://en.wikipedia.org/wiki/The_Circle_(American_TV_series)_season_3#ep35 |
-| 3 | read | culturess.com | The Circle season 3: Why the Vince twist was such a flop |  | https://culturess.com/2021/09/24/circle-season-3-vince-twist-flop/ |
-| 4 | read | vulture.com | ‘The Circle’ Season 3, Week 2, Episodes 5-8 Recap |  | https://www.vulture.com/article/the-circle-season-3-week-2-episodes-5-8-recap.html |
+| 1 | read | en.wikipedia.org | The Circle (American TV series) season 3 |  | https://en.wikipedia.org/wiki/The_Circle_(American_TV_series)_season_3 |
+| 2 | read | culturess.com | The Circle season 3: Why the Vince twist was such a flop |  | https://culturess.com/2021/09/24/circle-season-3-vince-twist-flop/ |
+| 3 | not needed | reddit.com | The Circle (USA) S03E07 \| Episode Discussion : r/TheCircleTV | trying the Jina Reader | https://www.reddit.com/r/TheCircleTV/comments/polm71/the_circle_usa_s03e07_episode_discussion/ |
+| 4 | read | etonline.com | 'The Circle': Daniel and Ruksana React to Nick's 'Terrifying' Ghost Hunter Vince Profile (Exclusive) \| Entertainment Tonight |  | https://www.etonline.com/the-circle-daniel-and-ruksana-react-to-nicks-terrifying-ghost-hunter-vince-profile-exclusive-171500 |
 | 5 | read | transcripts.foreverdreaming.org | 03x08 - Full Out w*r - Transcripts - Forever Dreaming |  (via search provider's copy) | https://transcripts.foreverdreaming.org/viewtopic.php?t=156544 |
 | 6 | read | en.wikipedia.org | The Pitt |  | https://en.wikipedia.org/wiki/The_Pitt |
 | 7 | read | springfieldspringfield.co.uk | The Circle (2020) s03e07 Episode Script \| SS |  | https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e07&tv-show=the-circle-2020 |
-| 8 | read | huggingface.co |  |  | https://huggingface.co/api/resolve-cache/datasets/LightningCreeper/MIA/7a8c6aff9b8b026de3cfeb148aa68a35ac21cd69/Test%2Ftext-only%2Fsimple_qa.jsonl?download=true&etag=%22dea991e0884e425d8f78822c8f18ac64c1e9efdb%22 |
+| 8 | read | en.wikipedia.org | List of Bewitched episodes |  | https://en.wikipedia.org/wiki/List_of_Bewitched_episodes |
+| 9 | read | huggingface.co |  |  | https://huggingface.co/api/resolve-cache/datasets/LightningCreeper/MIA/7a8c6aff9b8b026de3cfeb148aa68a35ac21cd69/Test%2Ftext-only%2Fsimple_qa.jsonl?download=true&etag=%22dea991e0884e425d8f78822c8f18ac64c1e9efdb%22 |
 
 ## Search results not picked
 
-- The Circle (American TV series) season 3: https://en.wikipedia.org/wiki/The_Circle_(American_TV_series)_season_3
+(none)
 
 ## Passages selected
 
 Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a model
 
-### P1:  (125 words)
+### P1: 'The Circle' Cast on Nick's 'Terrifying' Vince Profile (Exclusive) (161 words)
+
+https://www.etonline.com/the-circle-daniel-and-ruksana-react-to-nicks-terrifying-ghost-hunter-vince-profile-exclusive-171500  
+
+````text
+The cast speaks to ET about the season's shocking twists and turns -- including the scariest profile to ever hit 'The Circle!'
+Warning: spoilers ahead! Do not proceed unless you've finished the first eight episodes of season 3 of The Circle.
+It's officially #SpookySeason on The Circle, all thanks to Nick's eerie burner profile, Vince!
+Following the epic shocker of Ava and Chanel's clone profile for Michelle, Netflix turned up the notch even further by giving "drummer" Nick from Seattle a second profile to use in the game. The jaw-dropping twist had the other players losing their minds, with some (looking at you, Daniel!) hiding for their safety.
+It all began during episode seven, when Calvin was blocked from The Circle and was told he could give the "gift of popularity" to one of the remaining players. He chose Nick, who couldn't be more stoked about the news and what he could do with it to help out his influencer ranking.
+````
+
+### P2:  (125 words)
 
 https://huggingface.co/api/resolve-cache/datasets/LightningCreeper/MIA/7a8c6aff9b8b026de3cfeb148aa68a35ac21cd69/Test%2Ftext-only%2Fsimple_qa.jsonl?download=true&etag=%22dea991e0884e425d8f78822c8f18ac64c1e9efdb%22  
 
@@ -61,9 +74,9 @@ https://huggingface.co/api/resolve-cache/datasets/LightningCreeper/MIA/7a8c6aff9
 {"answer": "390 metres", "question": "What is the length in meters of Abdullah Bridge in Srinagar?"}
 ````
 
-### P2: The Circle (American TV series) season 3 - Wikipedia (126 words)
+### P3: The Circle (American TV series) season 3 - Wikipedia (126 words)
 
-https://en.wikipedia.org/wiki/The_Circle_(American_season_3)  
+https://en.wikipedia.org/wiki/The_Circle_(American_TV_series)_season_3  
 Context: Notes
 
 ````text
@@ -77,9 +90,9 @@ References
 - ↑ White, Peter (August 9, 2021). "'The Circle', 'Indian Matchmaking' & 'The American Barbecue Showdown' Renewed At Netflix". Deadline Hollywood.
 ````
 
-### P3: The Circle (American TV series) season 3 - Wikipedia (550 words)
+### P4: The Circle (American TV series) season 3 - Wikipedia (550 words)
 
-https://en.wikipedia.org/wiki/The_Circle_(American_season_3)  
+https://en.wikipedia.org/wiki/The_Circle_(American_TV_series)_season_3  
 Context: Episodes; \| No. overall \| No. in season \| Title \| Day(s) \| Original release date [1] \| Prod. code [7] \| Ref. \| \| \| \| \| \| \|
 
 ````text
@@ -96,7 +109,7 @@ Context: Episodes; \| No. overall \| No. in season \| Title \| Day(s) \| Origina
 | James brings Jacki up to speed on what has happened in The Circle in the time he has been there. The two main alliances left in The Circle (James, Kai and Daniel on one side; Nick, Ashley and Isabella on the other) each try to bring Jacki to their side before the other alliance does, resulting in her receiving simultaneous group chat invites from the two trios and choosing James's group over Nick's. Jacki later explains the situation to Nick to clear the air with him. After being the top two players in the latest ratings, James and Nick become influencers, having to choose one player to block. |  |  |  |  |  |  |  |  |  |  |  |  |
 ````
 
-### P4:  (123 words)
+### P5:  (123 words)
 
 https://huggingface.co/api/resolve-cache/datasets/LightningCreeper/MIA/7a8c6aff9b8b026de3cfeb148aa68a35ac21cd69/Test%2Ftext-only%2Fsimple_qa.jsonl?download=true&etag=%22dea991e0884e425d8f78822c8f18ac64c1e9efdb%22  
 
@@ -107,16 +120,6 @@ https://huggingface.co/api/resolve-cache/datasets/LightningCreeper/MIA/7a8c6aff9
 {"answer": "Rached Ghannouchi", "question": "Which Tunisian politician received the \"Jamnalal Bajaj Award\" for the year 2016?"}
 {"answer": "Chris Brown", "question": "Who originally played keyboards for the Band of Joy?"}
 {"answer": "34", "question": "How old was the American mathematician Josiah Willard Gibbs when he published his first work?"}
-````
-
-### P5: The Circle (American TV series) season 3 - Wikipedia (153 words)
-
-https://en.wikipedia.org/wiki/The_Circle_(American_season_3)  
-
-````text
-The third season of the American reality competition streaming series The Circle began on Netflix on September 8, 2021, and concluded on September 29, 2021.[1] The season was announced in March 2020 when Netflix renewed The Circle for a second and third season. Michelle Buteau returned as host.
-Like the previous seasons, players compete against each other to become the most popular, but do not actually meet their competitors. Instead, they communicate through a specially designed app and are able to portray themselves in any way they choose.[2] In August 2021 ahead of the season premiere, the series was renewed for a fourth and fifth season.[3]
-On September 29, 2021, the season was won by James Andre Jefferson Jr., who had played the game as himself, and won the US$100,000 prize that came along with it. Matthew Pappadia as "Ashley" was the runner-up. Keisha "Kai" Ghost won the Fan Favorite award and US$10,000.
 ````
 
 ### P6: The Circle (2020) s03e07 Episode Script \| SS (121 words)
@@ -149,21 +152,23 @@ Circle, message, "I'm in the same boat
 as you are, so hell yeah."
 ````
 
-### P7: The Circle season 3: Why the Vince twist was such a flop (112 words)
+### P7: The Circle (American TV series) season 3 - Wikipedia (153 words)
+
+https://en.wikipedia.org/wiki/The_Circle_(American_TV_series)_season_3  
+
+````text
+The third season of the American reality competition streaming series The Circle began on Netflix on September 8, 2021, and concluded on September 29, 2021.[1] The season was announced in March 2020 when Netflix renewed The Circle for a second and third season. Michelle Buteau returned as host.
+Like the previous seasons, players compete against each other to become the most popular, but do not actually meet their competitors. Instead, they communicate through a specially designed app and are able to portray themselves in any way they choose.[2] In August 2021 ahead of the season premiere, the series was renewed for a fourth and fifth season.[3]
+On September 29, 2021, the season was won by James Andre Jefferson Jr., who had played the game as himself, and won the US$100,000 prize that came along with it. Matthew Pappadia as "Ashley" was the runner-up. Keisha "Kai" Ghost won the Fan Favorite award and US$10,000.
+````
+
+### P8: The Circle season 3: Why the Vince twist was such a flop (112 words)
 
 https://culturess.com/2021/09/24/circle-season-3-vince-twist-flop/  
 
 ````text
 As The Circle season 3 rockets toward an ending that feels pretty entertaining but fairly predictable — I mean, is there really any chance Daddy Nick isn’t going to be the player taking home the grand prize? — it’s time, again, to wonder why this show keeps introducing such weird, supposedly “outlandish” twists that don’t really end up impacting the game that much
 There was last season’s “Joker” twist and this season’s decision to have a blocked player clone a fellow contestant for a shot at remaining in the game. And there’s “Vince” a secret second profile gifted to a contestant by a formerly blocked player on the way out the door.
-````
-
-### P8: 03x08 - Full Out w*r - Transcripts - Forever Dreaming (89 words)
-
-https://transcripts.foreverdreaming.org/viewtopic.php?t=156544  
-
-````text
-Circle, message, "Yes! Three exclamation points. What a squad!" "How have you all been feeling in The Circle so far? #NewGuys." Send. [James] I'm curious to see what Vince will say about this message. I was only the new guy for like 45 minutes until you came in. [chuckles] Okay, okay, okay. Vince, let's be quick with it. Circle, message, "Thanks for the invite, James." "This is a great trio." "So far, The Circle is overwhelming." "Is there anyone I should get to know better?" As Nick, I a
 ````
 
 ## Prompt as sent
@@ -196,7 +201,14 @@ FACTS ALREADY VERIFIED:
 (none yet)
 
 PASSAGES:
-[P1] (from https://huggingface.co/api/resolve-cache/datasets/LightningCreeper/MIA/7a8c6aff9b8b026de3cfeb148aa68a35ac21cd69/Test%2Ftext-only%2Fsimple_qa.jsonl?download=true&etag=%22dea991e0884e425d8f78822c8f18ac64c1e9efdb%22)
+[P1] (from 'The Circle' Cast on Nick's 'Terrifying' Vince Profile (Exclusive))
+The cast speaks to ET about the season's shocking twists and turns -- including the scariest profile to ever hit 'The Circle!'
+Warning: spoilers ahead! Do not proceed unless you've finished the first eight episodes of season 3 of The Circle.
+It's officially #SpookySeason on The Circle, all thanks to Nick's eerie burner profile, Vince!
+Following the epic shocker of Ava and Chanel's clone profile for Michelle, Netflix turned up the notch even further by giving "drummer" Nick from Seattle a second profile to use in the game. The jaw-dropping twist had the other players losing their minds, with some (looking at you, Daniel!) hiding for their safety.
+It all began during episode seven, when Calvin was blocked from The Circle and was told he could give the "gift of popularity" to one of the remaining players. He chose Nick, who couldn't be more stoked about the news and what he could do with it to help out his influencer ranking.
+
+[P2] (from https://huggingface.co/api/resolve-cache/datasets/LightningCreeper/MIA/7a8c6aff9b8b026de3cfeb148aa68a35ac21cd69/Test%2Ftext-only%2Fsimple_qa.jsonl?download=true&etag=%22dea991e0884e425d8f78822c8f18ac64c1e9efdb%22)
 {"answer": "Frankfurter Engel", "question": "What is the name of the statue that Rosemarie Trockel made for the city of Frankfurt in 1994?"}
 {"answer": "Leeds United", "question": "What team finished with 38 points at the end of the 2021-2022 Premier League season?"}
 {"answer": "15th place", "question": "What position was Everton in when Rafael Benítez was sacked in the 2021-22 Premier League season?"}
@@ -205,7 +217,7 @@ PASSAGES:
 {"answer": "7", "question": "In Season 3 of the American version of \"The Circle,\" in which episode did Vince enter the game?"}
 {"answer": "390 metres", "question": "What is the length in meters of Abdullah Bridge in Srinagar?"}
 
-[P2] (from The Circle (American TV series) season 3 - Wikipedia; Notes)
+[P3] (from The Circle (American TV series) season 3 - Wikipedia; Notes)
 - ^Note 5: In Episode 9, "Vince" was revealed to be the second profile of an existing player and removed from the game.
 - ^Note 6: The players' ratings were not revealed, instead the top two players would become secret influencers. James & Nick both placed the highest.
 - ^Note 7: The players made their final ratings.
@@ -215,7 +227,7 @@ References
 - ↑ Thorne, Will (March 24, 2020). "Netflix Orders More 'Love Is Blind,' 'The Circle,' 'Rhythm + Flow' and Marie Kondo". variety.com. Variety. Retrieved March 24, 2020.
 - ↑ White, Peter (August 9, 2021). "'The Circle', 'Indian Matchmaking' & 'The American Barbecue Showdown' Renewed At Netflix". Deadline Hollywood.
 
-[P3] (from The Circle (American TV series) season 3 - Wikipedia; Episodes; | No. overall | No. in season | Title | Day(s) | Original release date [1] | Prod. code [7] | Ref. |  |  |  |  |  |  |)
+[P4] (from The Circle (American TV series) season 3 - Wikipedia; Episodes; | No. overall | No. in season | Title | Day(s) | Original release date [1] | Prod. code [7] | Ref. |  |  |  |  |  |  |)
 | 31 | 6 | "A New Member of the Wolfpack" | Days 5-7 | September 15, 2021 | TC-306 | [9] |  |  |  |  |  |  | 
 |  New player James enters The Circle. He is tasked with inviting the other players to a chat one by one: his first pick is Kai, while his last pick is Nick. Later, the players are tasked to rate each other, James can rate but cannot be rated. Isabella and Ashley become influencers. |  |  |  |  |  |  |  |  |  |  |  |  | 
 | 32 | 7 | "Shock Blocking" | Days 7-8 | September 15, 2021 | TC-307 | [9] |  |  |  |  |  |  | 
@@ -228,18 +240,13 @@ References
 | 35 | 10 | "A Circle Divided" | Days 10-11 | September 22, 2021 | TC-310 | [10] |  |  |  |  |  |  | 
 | James brings Jacki up to speed on what has happened in The Circle in the time he has been there. The two main alliances left in The Circle (James, Kai and Daniel on one side; Nick, Ashley and Isabella on the other) each try to bring Jacki to their side before the other alliance does, resulting in her receiving simultaneous group chat invites from the two trios and choosing James's group over Nick's. Jacki later explains the situation to Nick to clear the air with him. After being the top two players in the latest ratings, James and Nick become influencers, having to choose one player to block. |  |  |  |  |  |  |  |  |  |  |  |  |
 
-[P4] (from https://huggingface.co/api/resolve-cache/datasets/LightningCreeper/MIA/7a8c6aff9b8b026de3cfeb148aa68a35ac21cd69/Test%2Ftext-only%2Fsimple_qa.jsonl?download=true&etag=%22dea991e0884e425d8f78822c8f18ac64c1e9efdb%22)
+[P5] (from https://huggingface.co/api/resolve-cache/datasets/LightningCreeper/MIA/7a8c6aff9b8b026de3cfeb148aa68a35ac21cd69/Test%2Ftext-only%2Fsimple_qa.jsonl?download=true&etag=%22dea991e0884e425d8f78822c8f18ac64c1e9efdb%22)
 {"answer": "1944", "question": "In what year did the Harry Stone Gallery in New York City mount an exhibition of sixty-seven \"American Primitive\" paintings that featured twenty of Willson's surviving watercolors?"}
 {"answer": "Interstate 694", "question": "Which interstate is located near Ramby Avenue, where the KTCZ-FM transmitter on the KMSP Tower is located?"}
 {"answer": "Circle Yearbook", "question": "What was the title of the game played in Episode 11 of Season 3 of the American version of \"The Circle\"?"}
 {"answer": "Rached Ghannouchi", "question": "Which Tunisian politician received the \"Jamnalal Bajaj Award\" for the year 2016?"}
 {"answer": "Chris Brown", "question": "Who originally played keyboards for the Band of Joy?"}
 {"answer": "34", "question": "How old was the American mathematician Josiah Willard Gibbs when he published his first work?"}
-
-[P5] (from The Circle (American TV series) season 3 - Wikipedia)
-The third season of the American reality competition streaming series The Circle began on Netflix on September 8, 2021, and concluded on September 29, 2021.[1] The season was announced in March 2020 when Netflix renewed The Circle for a second and third season. Michelle Buteau returned as host.
-Like the previous seasons, players compete against each other to become the most popular, but do not actually meet their competitors. Instead, they communicate through a specially designed app and are able to portray themselves in any way they choose.[2] In August 2021 ahead of the season premiere, the series was renewed for a fourth and fifth season.[3]
-On September 29, 2021, the season was won by James Andre Jefferson Jr., who had played the game as himself, and won the US$100,000 prize that came along with it. Matthew Pappadia as "Ashley" was the runner-up. Keisha "Kai" Ghost won the Fan Favorite award and US$10,000.
 
 [P6] (from The Circle (2020) s03e07 Episode Script | SS)
 by how low he was getting rated.
@@ -266,12 +273,14 @@ Circle, message,
 Circle, message, "I'm in the same boat
 as you are, so hell yeah."
 
-[P7] (from The Circle season 3: Why the Vince twist was such a flop)
+[P7] (from The Circle (American TV series) season 3 - Wikipedia)
+The third season of the American reality competition streaming series The Circle began on Netflix on September 8, 2021, and concluded on September 29, 2021.[1] The season was announced in March 2020 when Netflix renewed The Circle for a second and third season. Michelle Buteau returned as host.
+Like the previous seasons, players compete against each other to become the most popular, but do not actually meet their competitors. Instead, they communicate through a specially designed app and are able to portray themselves in any way they choose.[2] In August 2021 ahead of the season premiere, the series was renewed for a fourth and fifth season.[3]
+On September 29, 2021, the season was won by James Andre Jefferson Jr., who had played the game as himself, and won the US$100,000 prize that came along with it. Matthew Pappadia as "Ashley" was the runner-up. Keisha "Kai" Ghost won the Fan Favorite award and US$10,000.
+
+[P8] (from The Circle season 3: Why the Vince twist was such a flop)
 As The Circle season 3 rockets toward an ending that feels pretty entertaining but fairly predictable — I mean, is there really any chance Daddy Nick isn’t going to be the player taking home the grand prize? — it’s time, again, to wonder why this show keeps introducing such weird, supposedly “outlandish” twists that don’t really end up impacting the game that much
 There was last season’s “Joker” twist and this season’s decision to have a blocked player clone a fellow contestant for a shot at remaining in the game. And there’s “Vince” a secret second profile gifted to a contestant by a formerly blocked player on the way out the door.
-
-[P8] (from 03x08 - Full Out w*r - Transcripts - Forever Dreaming)
-Circle, message, "Yes! Three exclamation points. What a squad!" "How have you all been feeling in The Circle so far? #NewGuys." Send. [James] I'm curious to see what Vince will say about this message. I was only the new guy for like 45 minutes until you came in. [chuckles] Okay, okay, okay. Vince, let's be quick with it. Circle, message, "Thanks for the invite, James." "This is a great trio." "So far, The Circle is overwhelming." "Is there anyone I should get to know better?" As Nick, I a
 
 ````
 

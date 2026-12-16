@@ -3,8 +3,8 @@
 **Question:** What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker?
 
 Category: simpleqa · as_of: - · mode rounds, budget standard
-Input tokens: 2230 (system 552, user 1678; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 7.9.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1678 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 9.1.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 7.9.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker? | results | 5 | 1.047 |  |
-| exa | singer actress Vanessa Hudgens marry Cole Tucker | results | 6 | 1.063 |  |
-| tavily | What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker? | results | 6 | 1.141 |  |
-| exa | What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker? | results | 6 | 1.266 |  |
-| wikipedia | singer actress Vanessa Hudgens marry Cole Tucker | results | 5 | 1.485 |  |
-| tavily | singer actress Vanessa Hudgens marry Cole Tucker | results | 6 | 2.063 |  |
-| jina | What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker? | results | 6 | 2.203 |  |
-| jina | singer actress Vanessa Hudgens marry Cole Tucker | results | 6 | 3.531 |  |
+| wikipedia | singer actress Vanessa Hudgens marry Cole Tucker | results | 5 | 0.906 |  |
+| exa | What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker? | results | 6 | 1.14 |  |
+| wikipedia | What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker? | results | 5 | 1.39 |  |
+| tavily | singer actress Vanessa Hudgens marry Cole Tucker | results | 6 | 1.703 |  |
+| tavily | What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker? | results | 6 | 1.859 |  |
+| exa | singer actress Vanessa Hudgens marry Cole Tucker | results | 6 | 1.953 |  |
+| jina | What day, month, and year did the singer and actress Vanessa Hudgens marry Cole Tucker? | results | 6 | 2.765 |  |
+| jina | singer actress Vanessa Hudgens marry Cole Tucker | results | 6 | 3.015 |  |
 
 Retries after rate limits: 0.
 
@@ -31,14 +31,14 @@ Retries after rate limits: 0.
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
 | 1 | read | theknot.com | Vanessa Hudgens & Cole Tucker Are Married: Wedding Details |  (via search provider's copy) | https://www.theknot.com/content/vanessa-hudgens-relationship |
-| 2 | read | usatoday.com | Vanessa Hudgens, Cole Tucker married in Mexico wedding |  (via search provider's copy) | https://www.usatoday.com/story/entertainment/celebrities/2023/12/06/vanessa-hudgens-married-cole-tucker/71801773007/ |
-| 3 | read | usmagazine.com | Vanessa Hudgens, Cole Tucker Are Married: Wedding Details - Us |  | https://www.usmagazine.com/celebrity-news/news/vanessa-hudgens-cole-tucker-are-married-wedding-details/ |
-| 4 | read | vogue.com | Inside Vanessa Hudgens and Cole Tucker’s Wedding in the Heart of the Mayan Jungle \| Vogue |  | https://www.vogue.com/slideshow/vanessa-hudgens-and-cole-tucker-wedding |
-| 5 | read | elle.com | Who is Cole Tucker? - Meet Vanessa Hudgens' Husband |  | https://www.elle.com/culture/celebrities/a35130875/who-is-cole-tucker-vanessa-hudgens-boyfriend |
-| 6 | read | today.com | Vanessa Hudgens Marries Baseball Player Cole Tucker. See The Photos |  | https://www.today.com/popculture/vanessa-hudgens-marries-cole-tucker-wedding-rcna128385 |
-| 7 | read | en.wikipedia.org | Vanessa Hudgens |  | https://en.wikipedia.org/wiki/Vanessa_Hudgens |
-| 8 | read | people.com | Vanessa Hudgens Marries Baseball Player Cole Tucker in Mexico: Sources |  | https://people.com/vanessa-hudgens-marries-cole-tucker-in-mexico-7511190 |
-| 9 | read | people.com | Vanessa Hudgens and Cole Tucker's Relationship Timeline |  | https://people.com/tv/vanessa-hudgens-and-cole-tucker-relationship-timeline/ |
+| 2 | read | en.wikipedia.org | Vanessa Hudgens |  | https://en.wikipedia.org/wiki/Vanessa_Hudgens |
+| 3 | read | usatoday.com | Vanessa Hudgens, Cole Tucker married in Mexico wedding |  (via search provider's copy) | https://www.usatoday.com/story/entertainment/celebrities/2023/12/06/vanessa-hudgens-married-cole-tucker/71801773007/ |
+| 4 | read | usmagazine.com | Vanessa Hudgens, Cole Tucker Are Married: Wedding Details - Us |  | https://www.usmagazine.com/celebrity-news/news/vanessa-hudgens-cole-tucker-are-married-wedding-details/ |
+| 5 | read | vogue.com | Inside Vanessa Hudgens and Cole Tucker’s Wedding in the Heart of the Mayan Jungle \| Vogue |  | https://www.vogue.com/slideshow/vanessa-hudgens-and-cole-tucker-wedding |
+| 6 | read | wayz.com | Vanessa Hudgens marries MLB Player Cole Tucker after three years together \| WAYZ - Harrisburg, PA |  | https://www.wayz.com/vanessa-hudgens-marries-mlb-player-cole-tucker-after-three-years-together |
+| 7 | read | people.com | Vanessa Hudgens Marries Baseball Player Cole Tucker in Mexico: Sources |  | https://people.com/vanessa-hudgens-marries-cole-tucker-in-mexico-7511190 |
+| 8 | read | people.com | Vanessa Hudgens and Cole Tucker's Relationship Timeline |  | https://people.com/tv/vanessa-hudgens-and-cole-tucker-relationship-timeline/ |
+| 9 | not needed | en.wikipedia.org | 2006 in music |  | https://en.wikipedia.org/wiki/2006_in_music |
 
 ## Search results not picked
 
@@ -54,6 +54,7 @@ https://www.vogue.com/slideshow/vanessa-hudgens-and-cole-tucker-wedding
 
 ````text
 Vanessa Hudgens Wore Vera Wang to Marry Cole Tucker in the Heart of the Mayan Jungle
+
 This past weekend, Vanessa Hudgens married professional baseball player Cole Tucker in Tulum, Mexico. The actress and entrepreneur met the shortstop and outfielder over a Zoom meditation led by Jay Shetty, a former monk turned British author and lifestyle guru, back in October 2020. “I was literally on the Zoom with my girlfriend, and I started hitting her asking who he was, and she had never seen him before,” Vanessa recalls. “So I proceeded to look on the Zoom square to find out his name and found him on Instagram—and he sent a DM the next day.”
 ````
 
@@ -89,20 +90,20 @@ https://people.com/tv/vanessa-hudgens-and-cole-tucker-relationship-timeline/
 She was all smiles when he hit a double during his first at-bat with the Denver-based team. November 2, 2023: Vanessa Hudgens reveals she'll take Cole Tucker's last name During an appearance on Today with Hoda & Jenna, Hudgens shared that she's "probably" going to take Tucker's last name once they're married. "Like, professionally it's obviously going to stay the same. But, yeah, Mrs. T!" she said. December 2, 2023: Vanessa Hudgens and Cole Tucker get married The couple tied the knot in Tulum, Mexico, at the Azulik City of Arts. Hudgens walked down the aisle in a Vera Wang wedding dress and a custom embroidered veil that read: "Mrs. T December 2nd, 2023.” "[My advice to others is] don’t do first looks, because seeing each other at the altar for the first time is the most emotional moment of my life,” the actress told Vogue.
 ````
 
-### P5: Vanessa Hudgens and Cole Tucker's Relationship Timeline (135 words)
-
-https://people.com/tv/vanessa-hudgens-and-cole-tucker-relationship-timeline/  
-
-````text
-February 9, 2023: Vanessa Hudgens announces that she and Cole Tucker are engaged Vanessa Hudgens/ Instagram In a joint Instagram post, the couple announced that Tucker popped the question with a stunning emerald-cut engagement ring in Paris. "YES. We couldn't be happier," the caption said alongside images of Hudgens showing off her new bling. February 14, 2023: Vanessa Hudgens celebrates her "real magnetic love" with Cole Tucker Hudgens celebrated Valentine's Day with a sweet post about Tucker on Instagram. "Real magnetic love is out there. What a journey it was to get here but so worth it to get to my forever @cotuck 🥰 Happy Valentine's Day ❤️," she captioned a photo of the newly-engaged couple. The image showed Tucker kissing the actress on the cheek, and behind them were gold balloons that said: "Mr.
-````
-
-### P6: Vanessa Hudgens Marries Professional Baseball Player Cole Tucker in Mexico: Sources (127 words)
+### P5: Vanessa Hudgens Marries Professional Baseball Player Cole Tucker in Mexico: Sources (127 words)
 
 https://people.com/vanessa-hudgens-marries-cole-tucker-in-mexico-7511190  
 
 ````text
 Further fueling speculation that the actress celebrated her wedding, her former HSM costar Monique Coleman posted a video on her Instagram Story showing footage of a tropical setting in Tulum. Reps for both Hudgens and Tucker, 27, didn't respond to PEOPLE's requests for comment. The pair first sparked dating rumors in November 2020, when they were seen holding hands in Los Angeles. They shared the happy news of their engagement in February. Never miss a story — sign up for PEOPLE's free daily newsletter to stay up-to-date on the best of what PEOPLE has to offer, from juicy celebrity news to compelling human-interest stories. Vanessa Hudgens Reveals She'll Take Fiancé Cole Tucker's Last Name: 'I'm Probably Going to Take It' Cole Tucker and Vanessa Hudgens on Feb.
+````
+
+### P6: Vanessa Hudgens and Cole Tucker's Relationship Timeline (135 words)
+
+https://people.com/tv/vanessa-hudgens-and-cole-tucker-relationship-timeline/  
+
+````text
+February 9, 2023: Vanessa Hudgens announces that she and Cole Tucker are engaged Vanessa Hudgens/ Instagram In a joint Instagram post, the couple announced that Tucker popped the question with a stunning emerald-cut engagement ring in Paris. "YES. We couldn't be happier," the caption said alongside images of Hudgens showing off her new bling. February 14, 2023: Vanessa Hudgens celebrates her "real magnetic love" with Cole Tucker Hudgens celebrated Valentine's Day with a sweet post about Tucker on Instagram. "Real magnetic love is out there. What a journey it was to get here but so worth it to get to my forever @cotuck 🥰 Happy Valentine's Day ❤️," she captioned a photo of the newly-engaged couple. The image showed Tucker kissing the actress on the cheek, and behind them were gold balloons that said: "Mr.
 ````
 
 ### P7: Vanessa Hudgens Marries Professional Baseball Player Cole Tucker in Mexico: Sources (127 words)
@@ -159,6 +160,7 @@ FACTS ALREADY VERIFIED:
 PASSAGES:
 [P1] (from Inside Vanessa Hudgens and Cole Tucker’s Wedding in the Heart of the Mayan Jungle)
 Vanessa Hudgens Wore Vera Wang to Marry Cole Tucker in the Heart of the Mayan Jungle
+
 This past weekend, Vanessa Hudgens married professional baseball player Cole Tucker in Tulum, Mexico. The actress and entrepreneur met the shortstop and outfielder over a Zoom meditation led by Jay Shetty, a former monk turned British author and lifestyle guru, back in October 2020. “I was literally on the Zoom with my girlfriend, and I started hitting her asking who he was, and she had never seen him before,” Vanessa recalls. “So I proceeded to look on the Zoom square to find out his name and found him on Instagram—and he sent a DM the next day.”
 
 [P2] (from Vanessa Hudgens and Cole Tucker's Relationship Timeline)
@@ -178,11 +180,11 @@ The 34-year-old singer and actress announced her engagement to the MLB shortstop
 [P4] (from Vanessa Hudgens and Cole Tucker's Relationship Timeline)
 She was all smiles when he hit a double during his first at-bat with the Denver-based team. November 2, 2023: Vanessa Hudgens reveals she'll take Cole Tucker's last name During an appearance on Today with Hoda & Jenna, Hudgens shared that she's "probably" going to take Tucker's last name once they're married. "Like, professionally it's obviously going to stay the same. But, yeah, Mrs. T!" she said. December 2, 2023: Vanessa Hudgens and Cole Tucker get married The couple tied the knot in Tulum, Mexico, at the Azulik City of Arts. Hudgens walked down the aisle in a Vera Wang wedding dress and a custom embroidered veil that read: "Mrs. T December 2nd, 2023.” "[My advice to others is] don’t do first looks, because seeing each other at the altar for the first time is the most emotional moment of my life,” the actress told Vogue.
 
-[P5] (from Vanessa Hudgens and Cole Tucker's Relationship Timeline)
-February 9, 2023: Vanessa Hudgens announces that she and Cole Tucker are engaged Vanessa Hudgens/ Instagram In a joint Instagram post, the couple announced that Tucker popped the question with a stunning emerald-cut engagement ring in Paris. "YES. We couldn't be happier," the caption said alongside images of Hudgens showing off her new bling. February 14, 2023: Vanessa Hudgens celebrates her "real magnetic love" with Cole Tucker Hudgens celebrated Valentine's Day with a sweet post about Tucker on Instagram. "Real magnetic love is out there. What a journey it was to get here but so worth it to get to my forever @cotuck 🥰 Happy Valentine's Day ❤️," she captioned a photo of the newly-engaged couple. The image showed Tucker kissing the actress on the cheek, and behind them were gold balloons that said: "Mr.
-
-[P6] (from Vanessa Hudgens Marries Professional Baseball Player Cole Tucker in Mexico: Sources)
+[P5] (from Vanessa Hudgens Marries Professional Baseball Player Cole Tucker in Mexico: Sources)
 Further fueling speculation that the actress celebrated her wedding, her former HSM costar Monique Coleman posted a video on her Instagram Story showing footage of a tropical setting in Tulum. Reps for both Hudgens and Tucker, 27, didn't respond to PEOPLE's requests for comment. The pair first sparked dating rumors in November 2020, when they were seen holding hands in Los Angeles. They shared the happy news of their engagement in February. Never miss a story — sign up for PEOPLE's free daily newsletter to stay up-to-date on the best of what PEOPLE has to offer, from juicy celebrity news to compelling human-interest stories. Vanessa Hudgens Reveals She'll Take Fiancé Cole Tucker's Last Name: 'I'm Probably Going to Take It' Cole Tucker and Vanessa Hudgens on Feb.
+
+[P6] (from Vanessa Hudgens and Cole Tucker's Relationship Timeline)
+February 9, 2023: Vanessa Hudgens announces that she and Cole Tucker are engaged Vanessa Hudgens/ Instagram In a joint Instagram post, the couple announced that Tucker popped the question with a stunning emerald-cut engagement ring in Paris. "YES. We couldn't be happier," the caption said alongside images of Hudgens showing off her new bling. February 14, 2023: Vanessa Hudgens celebrates her "real magnetic love" with Cole Tucker Hudgens celebrated Valentine's Day with a sweet post about Tucker on Instagram. "Real magnetic love is out there. What a journey it was to get here but so worth it to get to my forever @cotuck 🥰 Happy Valentine's Day ❤️," she captioned a photo of the newly-engaged couple. The image showed Tucker kissing the actress on the cheek, and behind them were gold balloons that said: "Mr.
 
 [P7] (from Vanessa Hudgens Marries Professional Baseball Player Cole Tucker in Mexico: Sources)
 9, 2022. Mike Coppola/Getty As for wedding planning, the singer and actress previously called the whole process "hard" in her conversation with Drew Barrymore. Hudgens admitted at the time that she was struggling to figure out where to hold the ceremony. "I don't know, finding a venue is tough," she said, adding, "I kind of just want to elope. I really, I'm lost." When asked about Tucker's thoughts, Hudgens replied, "I mean, he just wants to get married to me. He's like, 'Whatever you want, babe.' " Vanessa Hudgens and Cole Tucker in West Hollywood, California, on Oct. 8, 2022. Araya Doheny/Getty All the Celebrity Weddings of 2023 Hudgens told PEOPLE in March that her engagement left her surprised, although she knew the moment would eventually come.

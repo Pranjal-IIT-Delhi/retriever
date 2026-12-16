@@ -3,8 +3,8 @@
 **Question:** What is the capital of Australia?
 
 Category: fact · as_of: - · mode rounds, budget standard
-Input tokens: 1971 (system 552, user 1419; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 8.4.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1798 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 18.8.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 8.4.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | What is the capital of Australia? | results | 6 | 0.828 |  |
-| exa | capital Australia | results | 6 | 0.969 |  |
-| exa | What is the capital of Australia? | results | 6 | 0.985 |  |
-| tavily | capital Australia | results | 6 | 1.11 |  |
-| wikipedia | capital Australia | results | 6 | 1.328 |  |
-| tavily | What is the capital of Australia? | results | 6 | 1.516 |  |
-| jina | What is the capital of Australia? | results | 6 | 2.203 |  |
-| jina | capital Australia | results | 6 | 2.36 |  |
+| wikipedia | What is the capital of Australia? | results | 6 | 0.937 |  |
+| exa | What is the capital of Australia? | results | 6 | 1.0 |  |
+| tavily | What is the capital of Australia? | results | 6 | 1.047 |  |
+| tavily | capital Australia | results | 6 | 1.125 |  |
+| exa | capital Australia | results | 6 | 1.203 |  |
+| wikipedia | capital Australia | results | 6 | 1.437 |  |
+| jina | What is the capital of Australia? | results | 6 | 1.437 |  |
+| jina | capital Australia | results | 6 | 1.812 |  |
 
 Retries after rate limits: 0.
 
@@ -30,16 +30,16 @@ Retries after rate limits: 0.
 
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
-| 1 | read | britannica.com | What is the capital of Australia? \| Britannica |  | https://www.britannica.com/question/What-is-the-capital-of-Australia |
-| 2 | read | worldatlas.com | What Is The Capital Of Australia? |  | https://www.worldatlas.com/articles/what-is-the-capital-of-australia.html |
-| 3 | read | capitalle.app | Capital of Australia: Canberra — Capitalle |  | https://capitalle.app/capitals/australia |
-| 4 | read | en.wikipedia.org | Australian Capital Territory |  | https://en.wikipedia.org/wiki/Australian_Capital_Territory |
+| 1 | read | capitalle.app | Capital of Australia: Canberra — Capitalle |  | https://capitalle.app/capitals/australia |
+| 2 | read | flagdex.net | What Is the Capital of Australia? Canberra, Flag & Facts \| Flagdex |  | https://flagdex.net/capital/australia |
+| 3 | not needed | en.wikipedia.org | Australian Capital Territory |  | https://en.wikipedia.org/wiki/Australian_Capital_Territory |
+| 4 | read | ebsco.com | Canberra, Australia \| Geography and Cartography \| Research Starters \| EBSCOhost |  | https://www.ebsco.com/research-starters/geography-and-cartography/canberra-australia |
 | 5 | read | oquevisitarondeviajar.com.br | ▷ Qual é a capital da Austrália? \| OqueVisitarOndeViajar.com.br |  | https://oquevisitarondeviajar.com.br/qual-e-a-capital-da-australia |
 | 6 | not needed | en.wikipedia.org | Canberra |  | https://en.wikipedia.org/wiki/Canberra |
 | 7 | read | canberra.com.au | Where is Canberra \| Canberra |  | https://canberra.com.au/other/where-is-canberra |
 | 8 | not needed | nca.gov.au | Canberra, the Seat of Government \| National Capital Authority |  | https://www.nca.gov.au/education/canberras-history/canberra-seat-government |
-| 9 | not needed | dfat.gov.au | Australia in Brief |  | https://www.dfat.gov.au/sites/default/files/australia-in-brief-2021.pdf |
-| 10 | not needed | immi.homeaffairs.gov.au | Australian Citizenship - Our Common Bond \| TESTABLE |  | https://immi.homeaffairs.gov.au/citizenship-subsite/files/our-common-bond-testable.pdf |
+| 9 | not needed | immi.homeaffairs.gov.au | Transcript - Episode 2 |  | https://immi.homeaffairs.gov.au/citizenship/test-and-interview/listen-to-podcast/transcript-episode-2 |
+| 10 | failed | immi.homeaffairs.gov.au | Australian Citizenship - Our Common Bond \| TESTABLE | PDF too large | https://immi.homeaffairs.gov.au/citizenship-subsite/files/our-common-bond-testable.pdf |
 
 ## Search results not picked
 
@@ -49,15 +49,20 @@ Retries after rate limits: 0.
 
 Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a model
 
-### P1: What Is The Capital Of Australia? (125 words)
+### P1: What Is the Capital of Australia? Canberra, Flag & Facts \| Flagdex (144 words)
 
-https://www.worldatlas.com/articles/what-is-the-capital-of-australia.html  
+https://flagdex.net/capital/australia  
 
 ````text
-What Is The Capital Of Australia?
-Australia is both a sub-continent and a country. The Australian continent is made up of the mainland and the other smaller islands. Canberra is the capital of the Federation of Australia and has been in place since 1913. The 100th anniversary of Canberra as the capital was held on May 12, 2013, celebrating the developments of the city. Initially, the capital was Melbourne until 1927 when it was transferred to Canberra.
-Australia is the smallest continent and the sixth largest country in the world located in the southeast between the Indian Ocean and the Pacific Ocean. Australia is bordered by Papua New Guinea, Indonesia, East Timor, Solomon Islands, Vanuatu, and New Zealand,
-What Type Of Government Does Australia Have?
+What is the capital of Australia?
+The capital of Australia is CanberraCurrency: Australian dollar (AUD) · Calling code: +61
+Flag of Australia
+PNG sizes in pixels
+Flag artwork: public domain, free for any use.
+Testing yourself on flags as well as capitals? Play the daily flag quiz, or print the printable flag quiz for Oceania, answer key included.
+Canberra is a planned inland city about 150 kilometres from Australia's east coast, laid out around Lake Burley Griffin, an artificial lake formed by damming the Molonglo River, at an elevation of roughly 580 metres.
+Canberra is the capital and seat of government of Australia, a role it has held since 1913. Australia itself has an estimated population of 27,614,411 (2025).
+Canberra is not the largest city in Australia. That is Sydney, which makes Australia one of the countries whose capital is not their biggest city.
 ````
 
 ### P2: Capital of Australia: Canberra (307 words)
@@ -89,53 +94,64 @@ More World Capitals
 Explore all 195 world capitals on Capitalle, or browse by region:
 ````
 
-### P3: What Is The Capital Of Australia? (59 words)
+### P3: Canberra, Australia \| Geography and Cartography \| Research Starters \| EBSCOhost (154 words)
 
-https://www.worldatlas.com/articles/what-is-the-capital-of-australia.html  
+https://www.ebsco.com/research-starters/geography-and-cartography/canberra-australia  
 
 ````text
-What Is The Capital Of Australia And Where Is It Located?
-Canberra is Australia’s capital and the largest inland city. Canberra the only major city in the Australian Territory in South-western Wales state. The city is located between Australia’s largest cities Melbourne (northwest) and Sydney (southwest) and 150km from the Pacific Ocean.
-History Of The Capital City Of Australia
+RESEARCH STARTER
+Canberra, Australia
+Canberra, the capital of Australia and the Australian Capital Territory (ACT), is a uniquely planned city established to serve as the nation's administrative center. Developed after the ACT's formation in 1908, Canberra spans approximately 805.6 square kilometers (311 square miles) and is located between Sydney and Melbourne, surrounded by natural landscapes, including bushlands and the Brindabella mountain range. The city features a continental climate with distinct seasons, and its population is estimated at 472,000 as of 2023, reflecting a diverse cultural tapestry with significant immigrant communities.
+Canberra is organized into seven districts, each with its own town center, and includes notable landmarks within the Parliamentary Triangle, such as Parliament House and Lake Burley Griffin. The city is home to a robust government-based economy, with significant employment in sectors like central administration and defense, while also promoting research and development through institutions like the Commonwealth Scientific and Industrial Research Organisation (CSIRO).
 ````
 
-### P4: What is the capital of Australia? \| Britannica (111 words)
+### P4: What Is the Capital of Australia? Canberra, Flag & Facts \| Flagdex (164 words)
 
-https://www.britannica.com/question/What-is-the-capital-of-Australia  
+https://flagdex.net/capital/australia  
 
 ````text
-The capital of Australia is Canberra, located in the southeast between the larger cities of Sydney and Melbourne. Canberra occupies part of the Australian Capital Territory (ACT), in southeastern Australia, and lies astride the Molonglo River, which is a tributary of the Murrumbidgee River. The city lies on a plain at the foot of 6,200-foot (1,900-metre) spurs of the Australian Alps, enjoying warm summers and cool winters and receiving considerably less rainfall than the surrounding highlands.
-			verifiedCite
-		
-			While every effort has been made to follow citation style rules, there may be some discrepancies.
-			Please refer to the appropriate style manual or other sources if you have any questions.
-		
-Select Citation Style
+Melbourne was the seat of the Australian federal government from Federation in 1901 until Parliament moved to the newly built Canberra in 1927.
+Canberra is Australia's largest inland city, but only the eighth-largest Australian city overall: Sydney and Melbourne are far bigger.
+It was built specifically to be the capital, which is why the much larger Sydney and Melbourne are not the seat of government.
+City facts sourced from Wikipedia: Canberra.
+Frequently asked questions
+- What is the capital of Australia? The capital of Australia is Canberra.
+- Is Canberra the largest city in Australia? No. The capital of Australia is Canberra, but the largest city is Sydney. Canberra is a purpose-built capital and only Australia's eighth-largest city, so it is not close either way. Sydney and Melbourne are the two largest, and they are near enough that the boundary decides it: Sydney leads on the Australian Bureau of Statistics Greater Capital City Statistical Area, while Melbourne leads on the Significant Urban Area measure.
 ````
 
-### P5: Australian Capital Territory - Wikipedia (113 words)
+### P5: What Is the Capital of Australia? Canberra, Flag & Facts \| Flagdex (122 words)
 
-https://en.wikipedia.org/wiki/Australian_Capital_Territory  
+https://flagdex.net/capital/australia  
+Context: Frequently asked questions
 
 ````text
-The Australian Capital Territory (ACT), known as the Federal Capital Territory until 1938, is an internal territory of Australia. Canberra, the capital city of Australia, is situated within the territory and is the territory's primate city. The Australian Capital Territory is located in southeastern Australia as an enclave surrounded by the state of New South Wales. The territory was excised from New South Wales in 1911 to serve as the seat of government for the Commonwealth, in accordance with Section 125 of the Australian Constitution. Today, the ACT hosts important institutions, such as the Parliament of Australia and High Court of Australia, as well as the headquarters of many federal departments and agencies.
+- What was the capital of Australia before Canberra? Melbourne was the seat of the Australian federal government from Federation in 1901 until Parliament moved to the newly built Canberra in 1927.
+- What time zone is Canberra in? Canberra uses UTC+10:00 (AEST).
+- What currency is used in Canberra? Canberra, like the rest of Australia, uses the Australian dollar (AUD, symbol $).
+See the full profile of Australia on its country page, or browse every capital city.
+Capital and country data from open datasets; city and metropolitan populations are hand-curated per city and cited where they are shown. Populations of countries come from the World Bank (SP.POP.TOTL). Full sources and vintage on the data page. Last updated . Report a correction.
 ````
 
-### P6: What Is The Capital Of Australia? (72 words)
+### P6: Canberra, Australia \| Geography and Cartography \| Research Starters \| EBSCOhost (120 words)
 
-https://www.worldatlas.com/articles/what-is-the-capital-of-australia.html  
+https://www.ebsco.com/research-starters/geography-and-cartography/canberra-australia  
 
 ````text
-Present-Day Role Of The City As The Capital Of Australia
-Being the first capital of the Federation of Australia, Canberra is an important symbol of independence and democracy. Canberra serves as the central administrative center of the federation where major government offices as located. The city has well-developed infrastructure regarding buildings which are used for conferences both local and international, transport systems as well as academic institutions like the University of Canberra
+To placate Sydney and Melbourne, each of which had campaigned bitterly to be the national capital, the Commonwealth of Australia stipulated that the Federal Capital Territory (renamed the ACT in 1938) would not be located less than one hundred miles from Sydney and that Melbourne would be the temporary seat of government until completion of the national capital city. New South Wales ceded its land in 1910, and the Federal Capital Territory was formally established in 1911.
+In 1912, American architect Walter Burley Griffin won a competition held by the Commonwealth to find a designer for its national capital city. His proposal involved unifying infrastructure with natural landscape. Construction began on the city, which was officially named Canberra, in 1913.
 ````
 
-### P7: Australian Capital Territory - Wikipedia (111 words)
+### P7: Canberra, Australia \| Geography and Cartography \| Research Starters \| EBSCOhost (128 words)
 
-https://en.wikipedia.org/wiki/Australian_Capital_Territory  
+https://www.ebsco.com/research-starters/geography-and-cartography/canberra-australia  
 
 ````text
-On 1 January 1901, the self-governing Australian colonies federated to form the Commonwealth of Australia. Section 125 of the Australian Constitution provided that a tract of land, situated in New South Wales and not less than 100 miles (160 km) from Sydney, would be ceded to the new federal government. Following discussion and exploration of various sites within New South Wales, the Seat of Government Act 1908 was passed in 1908, and specified a capital in the Yass-Canberra region. The territory was transferred to the federal government by New South Wales on 1 January 1911, and on 12 March 1913, the city of Canberra was officially proclaimed as the nation's capital.
+Historically, the area has been inhabited by the Ngunnawal people for thousands of years before European settlement. Following its establishment, Canberra underwent slow growth but expanded significantly in the latter half of the 20th century. Today, it hosts various multicultural events and festivals, embracing its diverse population, although challenges remain for its small Aboriginal and Torres Strait Islander community.
+Authored by: Aronson, Jamie 1 of 4
+Published in: 2022 2 of 4
+3 of 4
+Full article
+Canberra is the capital of Australia and the Australian Capital Territory (ACT). Medium-sized and modern, with a strong government-industry-based economy, Canberra was a completely planned city. It was created after the formation of the ACT in 1908 to house the nation's government, and the city's entire layout was designed by architects.
 ````
 
 ### P8: Where is Canberra \| Canberra (137 words)
@@ -181,11 +197,16 @@ FACTS ALREADY VERIFIED:
 (none yet)
 
 PASSAGES:
-[P1] (from What Is The Capital Of Australia?)
-What Is The Capital Of Australia?
-Australia is both a sub-continent and a country. The Australian continent is made up of the mainland and the other smaller islands. Canberra is the capital of the Federation of Australia and has been in place since 1913. The 100th anniversary of Canberra as the capital was held on May 12, 2013, celebrating the developments of the city. Initially, the capital was Melbourne until 1927 when it was transferred to Canberra.
-Australia is the smallest continent and the sixth largest country in the world located in the southeast between the Indian Ocean and the Pacific Ocean. Australia is bordered by Papua New Guinea, Indonesia, East Timor, Solomon Islands, Vanuatu, and New Zealand,
-What Type Of Government Does Australia Have?
+[P1] (from What Is the Capital of Australia? Canberra, Flag & Facts | Flagdex)
+What is the capital of Australia?
+The capital of Australia is CanberraCurrency: Australian dollar (AUD) · Calling code: +61
+Flag of Australia
+PNG sizes in pixels
+Flag artwork: public domain, free for any use.
+Testing yourself on flags as well as capitals? Play the daily flag quiz, or print the printable flag quiz for Oceania, answer key included.
+Canberra is a planned inland city about 150 kilometres from Australia's east coast, laid out around Lake Burley Griffin, an artificial lake formed by damming the Molonglo River, at an elevation of roughly 580 metres.
+Canberra is the capital and seat of government of Australia, a role it has held since 1913. Australia itself has an estimated population of 27,614,411 (2025).
+Canberra is not the largest city in Australia. That is Sydney, which makes Australia one of the countries whose capital is not their biggest city.
 
 [P2] (from Capital of Australia: Canberra)
 What is the Capital of Australia?
@@ -211,29 +232,39 @@ Play today's Capitalle →
 More World Capitals
 Explore all 195 world capitals on Capitalle, or browse by region:
 
-[P3] (from What Is The Capital Of Australia?)
-What Is The Capital Of Australia And Where Is It Located?
-Canberra is Australia’s capital and the largest inland city. Canberra the only major city in the Australian Territory in South-western Wales state. The city is located between Australia’s largest cities Melbourne (northwest) and Sydney (southwest) and 150km from the Pacific Ocean.
-History Of The Capital City Of Australia
+[P3] (from Canberra, Australia | Geography and Cartography | Research Starters | EBSCOhost)
+RESEARCH STARTER
+Canberra, Australia
+Canberra, the capital of Australia and the Australian Capital Territory (ACT), is a uniquely planned city established to serve as the nation's administrative center. Developed after the ACT's formation in 1908, Canberra spans approximately 805.6 square kilometers (311 square miles) and is located between Sydney and Melbourne, surrounded by natural landscapes, including bushlands and the Brindabella mountain range. The city features a continental climate with distinct seasons, and its population is estimated at 472,000 as of 2023, reflecting a diverse cultural tapestry with significant immigrant communities.
+Canberra is organized into seven districts, each with its own town center, and includes notable landmarks within the Parliamentary Triangle, such as Parliament House and Lake Burley Griffin. The city is home to a robust government-based economy, with significant employment in sectors like central administration and defense, while also promoting research and development through institutions like the Commonwealth Scientific and Industrial Research Organisation (CSIRO).
 
-[P4] (from What is the capital of Australia? | Britannica)
-The capital of Australia is Canberra, located in the southeast between the larger cities of Sydney and Melbourne. Canberra occupies part of the Australian Capital Territory (ACT), in southeastern Australia, and lies astride the Molonglo River, which is a tributary of the Murrumbidgee River. The city lies on a plain at the foot of 6,200-foot (1,900-metre) spurs of the Australian Alps, enjoying warm summers and cool winters and receiving considerably less rainfall than the surrounding highlands.
-			verifiedCite
-		
-			While every effort has been made to follow citation style rules, there may be some discrepancies.
-			Please refer to the appropriate style manual or other sources if you have any questions.
-		
-Select Citation Style
+[P4] (from What Is the Capital of Australia? Canberra, Flag & Facts | Flagdex)
+Melbourne was the seat of the Australian federal government from Federation in 1901 until Parliament moved to the newly built Canberra in 1927.
+Canberra is Australia's largest inland city, but only the eighth-largest Australian city overall: Sydney and Melbourne are far bigger.
+It was built specifically to be the capital, which is why the much larger Sydney and Melbourne are not the seat of government.
+City facts sourced from Wikipedia: Canberra.
+Frequently asked questions
+- What is the capital of Australia? The capital of Australia is Canberra.
+- Is Canberra the largest city in Australia? No. The capital of Australia is Canberra, but the largest city is Sydney. Canberra is a purpose-built capital and only Australia's eighth-largest city, so it is not close either way. Sydney and Melbourne are the two largest, and they are near enough that the boundary decides it: Sydney leads on the Australian Bureau of Statistics Greater Capital City Statistical Area, while Melbourne leads on the Significant Urban Area measure.
 
-[P5] (from Australian Capital Territory - Wikipedia)
-The Australian Capital Territory (ACT), known as the Federal Capital Territory until 1938, is an internal territory of Australia. Canberra, the capital city of Australia, is situated within the territory and is the territory's primate city. The Australian Capital Territory is located in southeastern Australia as an enclave surrounded by the state of New South Wales. The territory was excised from New South Wales in 1911 to serve as the seat of government for the Commonwealth, in accordance with Section 125 of the Australian Constitution. Today, the ACT hosts important institutions, such as the Parliament of Australia and High Court of Australia, as well as the headquarters of many federal departments and agencies.
+[P5] (from What Is the Capital of Australia? Canberra, Flag & Facts | Flagdex; Frequently asked questions)
+- What was the capital of Australia before Canberra? Melbourne was the seat of the Australian federal government from Federation in 1901 until Parliament moved to the newly built Canberra in 1927.
+- What time zone is Canberra in? Canberra uses UTC+10:00 (AEST).
+- What currency is used in Canberra? Canberra, like the rest of Australia, uses the Australian dollar (AUD, symbol $).
+See the full profile of Australia on its country page, or browse every capital city.
+Capital and country data from open datasets; city and metropolitan populations are hand-curated per city and cited where they are shown. Populations of countries come from the World Bank (SP.POP.TOTL). Full sources and vintage on the data page. Last updated . Report a correction.
 
-[P6] (from What Is The Capital Of Australia?)
-Present-Day Role Of The City As The Capital Of Australia
-Being the first capital of the Federation of Australia, Canberra is an important symbol of independence and democracy. Canberra serves as the central administrative center of the federation where major government offices as located. The city has well-developed infrastructure regarding buildings which are used for conferences both local and international, transport systems as well as academic institutions like the University of Canberra
+[P6] (from Canberra, Australia | Geography and Cartography | Research Starters | EBSCOhost)
+To placate Sydney and Melbourne, each of which had campaigned bitterly to be the national capital, the Commonwealth of Australia stipulated that the Federal Capital Territory (renamed the ACT in 1938) would not be located less than one hundred miles from Sydney and that Melbourne would be the temporary seat of government until completion of the national capital city. New South Wales ceded its land in 1910, and the Federal Capital Territory was formally established in 1911.
+In 1912, American architect Walter Burley Griffin won a competition held by the Commonwealth to find a designer for its national capital city. His proposal involved unifying infrastructure with natural landscape. Construction began on the city, which was officially named Canberra, in 1913.
 
-[P7] (from Australian Capital Territory - Wikipedia)
-On 1 January 1901, the self-governing Australian colonies federated to form the Commonwealth of Australia. Section 125 of the Australian Constitution provided that a tract of land, situated in New South Wales and not less than 100 miles (160 km) from Sydney, would be ceded to the new federal government. Following discussion and exploration of various sites within New South Wales, the Seat of Government Act 1908 was passed in 1908, and specified a capital in the Yass-Canberra region. The territory was transferred to the federal government by New South Wales on 1 January 1911, and on 12 March 1913, the city of Canberra was officially proclaimed as the nation's capital.
+[P7] (from Canberra, Australia | Geography and Cartography | Research Starters | EBSCOhost)
+Historically, the area has been inhabited by the Ngunnawal people for thousands of years before European settlement. Following its establishment, Canberra underwent slow growth but expanded significantly in the latter half of the 20th century. Today, it hosts various multicultural events and festivals, embracing its diverse population, although challenges remain for its small Aboriginal and Torres Strait Islander community.
+Authored by: Aronson, Jamie 1 of 4
+Published in: 2022 2 of 4
+3 of 4
+Full article
+Canberra is the capital of Australia and the Australian Capital Territory (ACT). Medium-sized and modern, with a strong government-industry-based economy, Canberra was a completely planned city. It was created after the formation of the ACT in 1908 to house the nation's government, and the city's entire layout was designed by architects.
 
 [P8] (from Where is Canberra | Canberra)
 Canberra is Australia’s capital city. A place of new ideas and social change, of community and connection.

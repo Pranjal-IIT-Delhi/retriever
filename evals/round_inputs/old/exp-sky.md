@@ -3,8 +3,8 @@
 **Question:** Why is the sky blue?
 
 Category: explain · as_of: - · mode rounds, budget standard
-Input tokens: 1894 (system 552, user 1342; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 9.1.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1315 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 13.0.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 9.1.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | sky blue | results | 6 | 0.781 |  |
-| exa | Why is the sky blue? | results | 6 | 1.047 |  |
+| wikipedia | Why is the sky blue? | results | 6 | 0.844 |  |
 | exa | sky blue | results | 6 | 1.062 |  |
-| tavily | Why is the sky blue? | results | 6 | 1.125 |  |
-| wikipedia | Why is the sky blue? | results | 6 | 1.187 |  |
-| tavily | sky blue | results | 6 | 1.469 |  |
-| jina | sky blue | results | 6 | 2.953 |  |
-| jina | Why is the sky blue? | results | 6 | 4.469 |  |
+| tavily | Why is the sky blue? | results | 6 | 1.11 |  |
+| exa | Why is the sky blue? | results | 6 | 1.266 |  |
+| wikipedia | sky blue | results | 6 | 1.265 |  |
+| jina | Why is the sky blue? | results | 6 | 1.688 |  |
+| jina | sky blue | results | 6 | 3.39 |  |
+| tavily | sky blue | results | 6 | 3.39 |  |
 
 Retries after rate limits: 0.
 
@@ -32,14 +32,14 @@ Retries after rate limits: 0.
 |---|---|---|---|---|---|
 | 1 | read | spaceplace.nasa.gov | Why Is the Sky Blue? \| NASA Space Place – NASA Science for Kids |  | https://spaceplace.nasa.gov/blue-sky |
 | 2 | read | rmg.co.uk | Why is the sky blue? \| Royal Observatory |  | https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue |
-| 3 | read | stellarhistory.com | Why is the Sky Blue? Simple Explanation & Science Behind It |  | https://www.stellarhistory.com/why-is-the-sky-blue |
-| 4 | read | nesdis.noaa.gov | Why Is the Sky Blue? \| NESDIS - NOAA |  | https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue |
-| 5 | duplicate | spaceplace.nasa.gov | Why Is the Sky Blue? \| NASA Space Place – NASA Science for Kids | same page as https://spaceplace.nasa.gov/blue-sky | https://spaceplace.nasa.gov/blue-sky/en/ |
-| 6 | read | whyverse.app | Why Does the Sky Appear Blue? |  | https://whyverse.app/nature/atmospheric/why-does-the-sky-appear-blue |
-| 7 | read | color.adobe.com | Sky Blue Color Meaning \| Adobe Express |  | https://color.adobe.com/meanings/sky-blue |
-| 8 | read | en.wikipedia.org | Sky blue |  | https://en.wikipedia.org/wiki/Sky_blue |
+| 3 | duplicate | spaceplace.nasa.gov | Why Is the Sky Blue? \| NASA Space Place – NASA Science for Kids | same page as https://spaceplace.nasa.gov/blue-sky | https://spaceplace.nasa.gov/blue-sky/en/ |
+| 4 | read | nesdis.noaa.gov | Why Is the Sky Blue? - NESDIS - NOAA |  | https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue |
+| 5 | read | whyverse.app | Why Does the Sky Appear Blue? |  | https://whyverse.app/nature/atmospheric/why-does-the-sky-appear-blue |
+| 6 | read | color.adobe.com | Sky Blue Color Meaning \| Adobe Express |  | https://color.adobe.com/meanings/sky-blue |
+| 7 | read | en.wikipedia.org | Sky blue |  | https://en.wikipedia.org/wiki/Sky_blue |
+| 8 | not needed | figma.com | Sky Blue Color: Hex Code, Palettes & Meaning |  | https://www.figma.com/colors/sky-blue/ |
 | 9 | blocked | dictionary.cambridge.org | SKY BLUE \| definition in the Cambridge English Dictionary | HTTP 403 | https://dictionary.cambridge.org/us/dictionary/english/sky-blue |
-| 10 | read | dazepuzzle.com | Sky-blue NYT Crossword Clue - November 2 2025 |  | https://dazepuzzle.com/sky-blue-nyt-crossword-clue/ |
+| 10 | not needed | en.wikipedia.org | Sky Blue Sky |  | https://en.wikipedia.org/wiki/Sky_Blue_Sky |
 
 ## Search results not picked
 
@@ -60,19 +60,7 @@ The sky appears blue because gas molecules in Earth's atmosphere scatter the sho
 Sunlight traveling through space represents electromagnetic radiation composed of all visible colors mixed together, appearing nearly pure white to the human eye. Optics research conducted by NASA demonstrates that this white light spans a continuous spectrum ranging from long red wavelengths at seven hundred nanometers to short violet wavelengths near four hundred nanometers.
 ````
 
-### P2: Why is the Sky Blue? Simple Explanation & Science Behind It (168 words)
-
-https://www.stellarhistory.com/why-is-the-sky-blue  
-
-````text
-Why is the sky blue? The short answer
-The quick answer: Sunlight scatters as it passes through Earth's atmosphere, and blue light, which has a shorter wavelength, scatters more than other colors. This scattering of light is called Rayleigh scattering, and it's why we see the sky as blue.
-Why is the sky blue? The long answer
-The sun emits white light, which is actually a mix of all the colors of the rainbow. When this light reaches Earth, it encounters the atmosphere, filled with tiny gas molecules and particles. As light hits these particles, it scatters in different directions, a process known as Rayleigh scattering.
-Why blue? The reason we see blue has to do with the wavelength of light. Blue light has a shorter wavelength than colors like red or yellow. Because of this, it gets scattered in all directions much more easily. Meanwhile, colors with longer wavelengths, like red and orange, pass through the atmosphere with less scattering. This makes blue light dominate the sky.
-````
-
-### P3: Why is the sky blue? (120 words)
+### P2: Why is the sky blue? (120 words)
 
 https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue  
 
@@ -88,6 +76,15 @@ Violet and blue light have the shortest wavelengths and red light has the longes
 Therefore, blue light is scattered more than red light and the sky appears blue during the day.
 ````
 
+### P3: Sky blue - Wikipedia (21 words)
+
+https://en.wikipedia.org/wiki/Sky_blue  
+
+````text
+Displayed at right is the web colour light sky blue. It is close in shade to baby blue.
+Medium sky blue
+````
+
 ### P4: Sky blue - Wikipedia (12 words)
 
 https://en.wikipedia.org/wiki/Sky_blue  
@@ -97,13 +94,18 @@ Displayed at right is the colour vivid sky blue.
 Deep sky blue
 ````
 
-### P5: Sky blue - Wikipedia (21 words)
+### P5: Why Is the Sky Blue? (142 words)
 
-https://en.wikipedia.org/wiki/Sky_blue  
+https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue  
 
 ````text
-Displayed at right is the web colour light sky blue. It is close in shade to baby blue.
-Medium sky blue
+The Short Answer
+Gases and particles in Earth's atmosphere scatter sunlight in all directions. Blue light is scattered more than other colors because it travels as shorter, smaller waves. This is why we see a blue sky most of the time.
+Like most curious people, you have probably asked at some time, “Why is the sky blue?” Or if you saw a beautiful sunset or sunrise, you might have asked, “Why is the sky red?”
+It’s so obvious that the sky is blue, you might think the reasons would be just as obvious. They aren’t! Of all the colors of the rainbow, why blue?
+ 
+Credit: NOAA/JPL-Caltech
+Couldn’t the sky just as easily be green? Or yellow? When we see a rainbow, we do see green and yellow in the sky, as well as blue, violet, orange, yellow, red, and everything in between.
 ````
 
 ### P6: Sky Blue Color Meaning \| Adobe Express (263 words)
@@ -127,36 +129,40 @@ The color blue (in general) is one of the most popular colors, and the color sky
 Get inspired with sky blue design templates.
 The color sky blue brings serenity and security everywhere it’s applied.
 Do more with color.
+ 
 Contrast checker
+ 
 Extract color gradient
+ 
 Extract palette
+ 
 Explore palettes
+ 
 Color Wheel
 ````
 
-### P7: Why Is the Sky Blue? (163 words)
+### P7: Why Is the Sky Blue? (138 words)
 
 https://spaceplace.nasa.gov/blue-sky  
 
 ````text
-All light travels in a straight line unless something gets in the way and does one of these things:—
-- reflect it (like a mirror)
-- bend it (like a prism)
-- or scatter it (like molecules of the gases in the atmosphere)
-Sunlight reaches Earth's atmosphere and is scattered in all directions by all the gases and particles in the air. Blue light is scattered in all directions by the tiny molecules of air in Earth's atmosphere. Blue is scattered more than other colors because it travels as shorter, smaller waves. This is why we see a blue sky most of the time.
-Closer to the horizon, the sky fades to a lighter blue or white. The sunlight reaching us from low in the sky has passed through even more air than the sunlight reaching us from overhead. As the sunlight has passed through all this air, the air molecules have scattered and rescattered the blue light many times in many directions.
+Click above to watch this video about why the sky is blue! Voiceover provided by NASA scientist Dr. Moogega Stricker. Click here to download this video (1920x1080, 87 MB, video/mp4).
+It's easy to see that the sky is blue. Have you ever wondered why?
+A lot of other smart people have, too. And it took a long time to figure it out!
+ 
+The light from the Sun looks white. But it is really made up of all the colors of the rainbow.
+ 
+When white light shines through a prism, the light is separated into all its colors. A prism is a specially shaped crystal.
+If you visited The Land of the Magic Windows, you learned that the light you see is just one tiny bit of all the kinds of light energy beaming around the universe--and around you!
 ````
 
-### P8: Why Is the Sky Blue? (140 words)
+### P8: Sky blue - Wikipedia (138 words)
 
-https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-the-sky-blue  
+https://en.wikipedia.org/wiki/Sky_blue  
 
 ````text
-The Short Answer
-Gases and particles in Earth's atmosphere scatter sunlight in all directions. Blue light is scattered more than other colors because it travels as shorter, smaller waves. This is why we see a blue sky most of the time.
-Like most curious people, you have probably asked at some time, “Why is the sky blue?” Or if you saw a beautiful sunset or sunrise, you might have asked, “Why is the sky red?”
-It’s so obvious that the sky is blue, you might think the reasons would be just as obvious. They aren’t! Of all the colors of the rainbow, why blue?
-Couldn’t the sky just as easily be green? Or yellow? When we see a rainbow, we do see green and yellow in the sky, as well as blue, violet, orange, yellow, red, and everything in between.
+Being the gradation of near-perfectly sunny and clear sky, the colour of an ideal sky, it is difficult to see pure celeste, especially during the coldest or most unstable seasons; instead, generically the sky shows the colour of the other conventional celeste with 100% of blue, recalling a light zenithal blue and the next other types of sky blue;[13][14] this is not surprising due to the best diffusion of the blue because of the Raylegh scattering.
+Bleu celeste ("sky blue") is a rarely occurring tincture in heraldry (not being one of the seven main colours or metals or the three "staynard colours"). This tincture is sometimes also called ciel or simply celeste. It is depicted in a lighter shade than the range of shades of the more traditional tincture azure, which is the standard blue used in heraldry.[32]
 ````
 
 ## Prompt as sent
@@ -195,14 +201,7 @@ The Short AnswerThe sky appears blue because molecules in Earth's atmosphere sca
 The sky appears blue because gas molecules in Earth's atmosphere scatter the shorter blue wavelengths of incoming sunlight in all directions far more efficiently than longer red wavelengths through a process known as Rayleigh scattering. This preferential dispersion distributes blue photons across the celestial sphere, illuminating the sky with its characteristic azure hue.
 Sunlight traveling through space represents electromagnetic radiation composed of all visible colors mixed together, appearing nearly pure white to the human eye. Optics research conducted by NASA demonstrates that this white light spans a continuous spectrum ranging from long red wavelengths at seven hundred nanometers to short violet wavelengths near four hundred nanometers.
 
-[P2] (from Why is the Sky Blue? Simple Explanation & Science Behind It)
-Why is the sky blue? The short answer
-The quick answer: Sunlight scatters as it passes through Earth's atmosphere, and blue light, which has a shorter wavelength, scatters more than other colors. This scattering of light is called Rayleigh scattering, and it's why we see the sky as blue.
-Why is the sky blue? The long answer
-The sun emits white light, which is actually a mix of all the colors of the rainbow. When this light reaches Earth, it encounters the atmosphere, filled with tiny gas molecules and particles. As light hits these particles, it scatters in different directions, a process known as Rayleigh scattering.
-Why blue? The reason we see blue has to do with the wavelength of light. Blue light has a shorter wavelength than colors like red or yellow. Because of this, it gets scattered in all directions much more easily. Meanwhile, colors with longer wavelengths, like red and orange, pass through the atmosphere with less scattering. This makes blue light dominate the sky.
-
-[P3] (from Why is the sky blue?)
+[P2] (from Why is the sky blue?)
 It’s a common misconception that the sky is blue because it reflects the blue of the seas and oceans.
 In fact, it’s the Earth's atmosphere, and a process known as 'scattering', that causes our skies to be blue.
 Learn more with astronomers at the Royal Observatory Greenwich.
@@ -213,13 +212,22 @@ The scattering caused by these tiny air molecules (known as Rayleigh scattering)
 Violet and blue light have the shortest wavelengths and red light has the longest.
 Therefore, blue light is scattered more than red light and the sky appears blue during the day.
 
+[P3] (from Sky blue - Wikipedia)
+Displayed at right is the web colour light sky blue. It is close in shade to baby blue.
+Medium sky blue
+
 [P4] (from Sky blue - Wikipedia)
 Displayed at right is the colour vivid sky blue.
 Deep sky blue
 
-[P5] (from Sky blue - Wikipedia)
-Displayed at right is the web colour light sky blue. It is close in shade to baby blue.
-Medium sky blue
+[P5] (from Why Is the Sky Blue?)
+The Short Answer
+Gases and particles in Earth's atmosphere scatter sunlight in all directions. Blue light is scattered more than other colors because it travels as shorter, smaller waves. This is why we see a blue sky most of the time.
+Like most curious people, you have probably asked at some time, “Why is the sky blue?” Or if you saw a beautiful sunset or sunrise, you might have asked, “Why is the sky red?”
+It’s so obvious that the sky is blue, you might think the reasons would be just as obvious. They aren’t! Of all the colors of the rainbow, why blue?
+ 
+Credit: NOAA/JPL-Caltech
+Couldn’t the sky just as easily be green? Or yellow? When we see a rainbow, we do see green and yellow in the sky, as well as blue, violet, orange, yellow, red, and everything in between.
 
 [P6] (from Sky Blue Color Meaning | Adobe Express)
 Inspiration in the color sky blue.
@@ -238,26 +246,30 @@ The color blue (in general) is one of the most popular colors, and the color sky
 Get inspired with sky blue design templates.
 The color sky blue brings serenity and security everywhere it’s applied.
 Do more with color.
+ 
 Contrast checker
+ 
 Extract color gradient
+ 
 Extract palette
+ 
 Explore palettes
+ 
 Color Wheel
 
 [P7] (from Why Is the Sky Blue?)
-All light travels in a straight line unless something gets in the way and does one of these things:—
-- reflect it (like a mirror)
-- bend it (like a prism)
-- or scatter it (like molecules of the gases in the atmosphere)
-Sunlight reaches Earth's atmosphere and is scattered in all directions by all the gases and particles in the air. Blue light is scattered in all directions by the tiny molecules of air in Earth's atmosphere. Blue is scattered more than other colors because it travels as shorter, smaller waves. This is why we see a blue sky most of the time.
-Closer to the horizon, the sky fades to a lighter blue or white. The sunlight reaching us from low in the sky has passed through even more air than the sunlight reaching us from overhead. As the sunlight has passed through all this air, the air molecules have scattered and rescattered the blue light many times in many directions.
+Click above to watch this video about why the sky is blue! Voiceover provided by NASA scientist Dr. Moogega Stricker. Click here to download this video (1920x1080, 87 MB, video/mp4).
+It's easy to see that the sky is blue. Have you ever wondered why?
+A lot of other smart people have, too. And it took a long time to figure it out!
+ 
+The light from the Sun looks white. But it is really made up of all the colors of the rainbow.
+ 
+When white light shines through a prism, the light is separated into all its colors. A prism is a specially shaped crystal.
+If you visited The Land of the Magic Windows, you learned that the light you see is just one tiny bit of all the kinds of light energy beaming around the universe--and around you!
 
-[P8] (from Why Is the Sky Blue?)
-The Short Answer
-Gases and particles in Earth's atmosphere scatter sunlight in all directions. Blue light is scattered more than other colors because it travels as shorter, smaller waves. This is why we see a blue sky most of the time.
-Like most curious people, you have probably asked at some time, “Why is the sky blue?” Or if you saw a beautiful sunset or sunrise, you might have asked, “Why is the sky red?”
-It’s so obvious that the sky is blue, you might think the reasons would be just as obvious. They aren’t! Of all the colors of the rainbow, why blue?
-Couldn’t the sky just as easily be green? Or yellow? When we see a rainbow, we do see green and yellow in the sky, as well as blue, violet, orange, yellow, red, and everything in between.
+[P8] (from Sky blue - Wikipedia)
+Being the gradation of near-perfectly sunny and clear sky, the colour of an ideal sky, it is difficult to see pure celeste, especially during the coldest or most unstable seasons; instead, generically the sky shows the colour of the other conventional celeste with 100% of blue, recalling a light zenithal blue and the next other types of sky blue;[13][14] this is not surprising due to the best diffusion of the blue because of the Raylegh scattering.
+Bleu celeste ("sky blue") is a rarely occurring tincture in heraldry (not being one of the seven main colours or metals or the three "staynard colours"). This tincture is sometimes also called ciel or simply celeste. It is depicted in a lighter shade than the range of shades of the more traditional tincture azure, which is the standard blue used in heraldry.[32]
 
 ````
 

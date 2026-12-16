@@ -14,10 +14,18 @@
  "search_calls": [
   {
    "provider": "wikipedia",
-   "query": "How do I undo my last git commit but keep the changes?",
+   "query": "undo last git commit keep changes",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.016,
+   "seconds": 0.954,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "undo last git commit keep changes",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.125,
    "error": ""
   },
   {
@@ -25,39 +33,31 @@
    "query": "How do I undo my last git commit but keep the changes?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.219,
+   "seconds": 1.125,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "How do I undo my last git commit but keep the changes?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.157,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "undo last git commit keep changes",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.329,
    "error": ""
   },
   {
    "provider": "wikipedia",
-   "query": "undo last git commit keep changes",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.328,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "undo last git commit keep changes",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.344,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
    "query": "How do I undo my last git commit but keep the changes?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.485,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "undo last git commit keep changes",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.688,
+   "seconds": 1.532,
    "error": ""
   },
   {
@@ -65,7 +65,7 @@
    "query": "How do I undo my last git commit but keep the changes?",
    "outcome": "results",
    "results": 6,
-   "seconds": 2.61,
+   "seconds": 1.61,
    "error": ""
   },
   {
@@ -73,7 +73,7 @@
    "query": "undo last git commit keep changes",
    "outcome": "results",
    "results": 6,
-   "seconds": 3.328,
+   "seconds": 2.438,
    "error": ""
   }
  ],
@@ -128,55 +128,45 @@
   "undo last git commit keep changes": [
    {
     "rank": 1,
-    "url": "https://coddy.tech/git-commands/git-undo-last-commit",
-    "title": "Git Undo Last Commit - Keep or Discard Changes",
-    "provider": "jina"
-   },
-   {
-    "rank": 2,
     "url": "https://git-scm.com/docs/git-reset",
     "title": "Git - git-reset Documentation",
     "provider": "exa"
    },
    {
-    "rank": 3,
-    "url": "https://dev.to/mrsaynothing/git-undo-last-commit-keep-changes-stay-safe-449c",
-    "title": "Git Undo Last Commit: Keep Changes, Stay Safe - DEV Community",
+    "rank": 2,
+    "url": "https://www.devopsness.com/blog/git-undo-last-commit",
+    "title": "How to Undo the Last Git Commit (Every Case) | DevOpsNess",
     "provider": "tavily"
    },
    {
-    "rank": 4,
+    "rank": 3,
     "url": "https://stackoverflow.com/questions/15772134/can-i-delete-or-undo-a-git-commit-but-keep-the-changes",
     "title": "Can I delete (or undo) a git commit but keep the changes?",
     "provider": "jina"
    },
    {
-    "rank": 5,
+    "rank": 4,
     "url": "https://en.wikipedia.org/wiki/Version_control",
     "title": "Version control",
     "provider": "wikipedia"
    },
    {
-    "rank": 6,
+    "rank": 5,
     "url": "https://stackoverflow.com/questions/19859486/how-to-un-commit-last-un-pushed-git-commit-without-losing-the-changes",
     "title": "How to un-commit last un-pushed git commit without losing the changes",
     "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://oneonic.com/how-to-undo-the-most-recent-commits-in-git-a-complete-guide",
+    "title": "How to Undo Recent Commits in Git: Complete Guide for Developers",
+    "provider": "tavily"
    }
   ]
  },
  "pages": [
   {
    "rank": 1,
-   "url": "https://dev.to/mrsaynothing/git-undo-last-commit-keep-changes-stay-safe-449c",
-   "site": "dev.to",
-   "title": "Git Undo Last Commit: Keep Changes, Stay Safe - DEV Community",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 5428
-  },
-  {
-   "rank": 2,
    "url": "https://www.devopsness.com/blog/git-undo-last-commit",
    "site": "devopsness.com",
    "title": "How to Undo the Last Git Commit (Every Case) | DevOpsNess",
@@ -186,27 +176,17 @@
    "chars": 8912
   },
   {
-   "rank": 3,
-   "url": "https://coddy.tech/git-commands/git-undo-last-commit",
-   "site": "coddy.tech",
-   "title": "Git Undo Last Commit - Keep or Discard Changes",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 2490
-  },
-  {
-   "rank": 4,
+   "rank": 2,
    "url": "https://stackoverflow.com/questions/15772134/can-i-delete-or-undo-a-git-commit-but-keep-the-changes",
    "site": "stackoverflow.com",
    "title": "Can I delete (or undo) a git commit but keep the changes?",
    "verdict": "not needed",
-   "note": "trying the Jina Reader",
+   "note": "trying the Internet Archive copy",
    "via": "",
    "chars": 0
   },
   {
-   "rank": 5,
+   "rank": 3,
    "url": "https://oneonic.com/how-to-undo-the-most-recent-commits-in-git-a-complete-guide",
    "site": "oneonic.com",
    "title": "How to Undo Recent Commits in Git: Complete Guide for Developers",
@@ -216,49 +196,40 @@
    "chars": 599
   },
   {
-   "rank": 6,
+   "rank": 4,
    "url": "https://stackoverflow.com/questions/19859486/how-to-un-commit-last-un-pushed-git-commit-without-losing-the-changes",
    "site": "stackoverflow.com",
    "title": "How to un-commit last un-pushed git commit without losing the changes",
-   "verdict": "blocked",
-   "note": "HTTP 403",
-   "via": "",
-   "chars": 0
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 6468
   },
   {
-   "rank": 7,
+   "rank": 5,
    "url": "https://en.wikipedia.org/wiki/Version_control",
    "site": "en.wikipedia.org",
    "title": "Version control",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 41427
+   "chars": 41428
   },
   {
-   "rank": 8,
+   "rank": 6,
    "url": "https://git-scm.com/docs/git-reset",
    "site": "git-scm.com",
    "title": "Git - git-reset Documentation",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 19106
+   "chars": 20124
   }
  ],
  "not_picked": [],
  "passages": [
   {
    "id": "P1",
-   "url": "https://coddy.tech/git-commands/git-undo-last-commit",
-   "title": "Git Undo Last Commit - Keep or Discard Changes | Coddy",
-   "start": 1194,
-   "context": "",
-   "words": 145,
-   "text": "Git undo last commit FAQ\nHow do I undo the last commit but keep the changes?\ngit reset --soft HEAD~1. This removes the last commit but leaves its changes staged, so you can re-commit them right away. For the changes to sit unstaged in your working tree instead, use git reset HEAD~1 (the default mode).\nHow do I undo the last commit and delete the changes?\ngit reset --hard HEAD~1. This removes the commit and discards its changes from your working tree. It's destructive - if you might need the work, use --soft instead, or recover later via git reflog.\nWhat if I only need to fix the commit message?\ngit commit --amend. It reopens the last commit so you can edit its message (and re-stage files if needed) without creating a separate commit. Avoid amending a commit you've already pushed, since it rewrites history."
-  },
-  {
-   "id": "P2",
    "url": "https://www.devopsness.com/blog/git-undo-last-commit",
    "title": "How to Undo the Last Git Commit (Every Case)",
    "start": 6381,
@@ -267,16 +238,7 @@
    "text": "Questions people ask\nHow do I undo the last commit but keep my changes?\nRun git reset --soft HEAD~1 to keep the changes staged, or git reset HEAD~1 to keep them as unstaged modifications. Both remove only the commit; your files are untouched. Use the soft form when you just want to re-commit with a different message or grouping, and the mixed form when you want to split the work into several smaller commits.\nHow do I undo a commit that is already pushed?\nOn a shared branch, run git revert HEAD and push the result. It adds a new commit that reverses the bad one, so nobody else's history breaks. Only on a branch nobody else uses should you git reset and then git push --force-with-lease, which refuses to overwrite the remote if someone pushed in the meantime."
   },
   {
-   "id": "P3",
-   "url": "https://coddy.tech/git-commands/git-undo-last-commit",
-   "title": "Git Undo Last Commit - Keep or Discard Changes | Coddy",
-   "start": 0,
-   "context": "",
-   "words": 102,
-   "text": "Git: Undo the Last Commit\nLast updated\nTo undo the most recent commit, decide what should happen to its changes. Keep them staged with git reset --soft HEAD~1, keep them unstaged with a plain git reset HEAD~1, or throw them away with git reset --hard HEAD~1. If the commit is only slightly wrong, git commit --amend fixes it in place. If it's already pushed, use git revert instead of rewriting history. To undo an older commit or several at once, see the git undo commit page.\nTry these in the terminal playground - a real shell in your browser, nothing to install."
-  },
-  {
-   "id": "P4",
+   "id": "P2",
    "url": "https://www.devopsness.com/blog/git-undo-last-commit",
    "title": "How to Undo the Last Git Commit (Every Case)",
    "start": 0,
@@ -285,40 +247,58 @@
    "text": "How to Undo the Last Git Commit (Every Case)\nYou committed too early, wrote a bad message, or included the wrong file. Here's the decision tree for undoing a Git commit safely, by what you actually want to keep.\nKey takeaways\n- To undo the last Git commit and keep the work staged, run git reset --soft HEAD~1; use git reset HEAD~1 to keep it unstaged, and git reset --hard HEAD~1 only to delete it.\n- If the commit is already pushed to a shared branch, run git revert HEAD instead. git reflog recovers commits you reset away.\nOn this page\nTo undo the last commit and keep your changes, run git reset --soft HEAD~1 (changes stay staged) or git reset HEAD~1 (changes stay unstaged). To throw the work away, git reset --hard HEAD~1. If the commit is already pushed to a shared branch, use git revert HEAD instead."
   },
   {
-   "id": "P5",
-   "url": "https://dev.to/mrsaynothing/git-undo-last-commit-keep-changes-stay-safe-449c",
-   "title": "Git Undo Last Commit: Keep Changes, Stay Safe",
-   "start": 0,
+   "id": "P3",
+   "url": "https://stackoverflow.com/questions/19859486/how-to-un-commit-last-un-pushed-git-commit-without-losing-the-changes",
+   "title": "How to un-commit last un-pushed git commit without losing the changes",
+   "start": 1415,
    "context": "",
    "words": 129,
-   "text": "Related on the site: Git Revert vs Reset: Which One Saves Your History?.\nTL;DR: to undo the last commit but keep the changes, run git reset --soft HEAD~1 (changes stay staged) or git reset HEAD~1 (changes stay in your working tree). If the commit is already pushed, run git revert HEAD instead — it creates a new commit that undoes it without rewriting history. Those three commands cover almost every \"I committed too early\" moment. The rest of this guide walks through each case with copy-paste commands, explains the difference between --soft, --mixed and --hard, and shows how to recover if something goes wrong. Every command below works on any recent Git install on Linux, macOS or Windows.\nHow do I undo the last commit but keep the changes?"
+   "text": "git push origin master\n\nnow if you want to have those changes as you local changes in your working copy (\"so that your local copy keeps the changes made in that commit\") - just revert the revert commit with --no-commit option:\n\ngit revert --no-commit 86b48ba (hash of the revert commit).\n\nI've crafted a small example: https://github.com/Isantipov/git-revert/commits/master\n\n### Answer by Sanka Sanjeeva (score: 56)\n\nThe easiest way to undo the last Git commit is to execute the git reset command with one of the below options\n\nsoft\nhard\nmixed\n\nLet's assume you have added two commits and you want to undo the last commit\n$ git log --oneline\n\n45e6e13 (HEAD -> master) Second commit\neb14168 Initial commit\n\n–soft option undo the last commit and preserve changes done to your files"
   },
   {
-   "id": "P6",
-   "url": "https://coddy.tech/git-commands/git-undo-last-commit",
-   "title": "Git Undo Last Commit - Keep or Discard Changes | Coddy",
-   "start": 2012,
-   "context": "",
-   "words": 82,
-   "text": "How do I undo the last commit after pushing it?\ngit revert HEAD. Revert creates a new commit that reverses the last one, leaving history intact - the safe choice for shared branches. Resetting a pushed commit forces everyone else to reconcile a rewritten branch.\nCan I practice this online?\nYes. Open the terminal playground to run these commands in a real shell in your browser - nothing to install. Coddy's free interactive Git course also covers undoing changes step by step."
-  },
-  {
-   "id": "P7",
-   "url": "https://dev.to/mrsaynothing/git-undo-last-commit-keep-changes-stay-safe-449c",
-   "title": "Git Undo Last Commit: Keep Changes, Stay Safe",
-   "start": 3141,
-   "context": "",
-   "words": 137,
-   "text": "git revert HEAD\ngit push\nEveryone who pulls simply gets a new commit that removes the old one's changes. No force-push, no broken colleagues. If you need to undo a run of commits, revert a range: git revert --no-commit HEAD~3..HEAD && git commit.\nThe alternative — git reset --hard HEAD~1 && git push --force-with-lease — is only acceptable on a branch nobody else builds on, and --force-with-lease (never plain --force) is the only safe form because it refuses if someone pushed in the meantime. Force-pushing shared branches is how teams lose commits and CI logs mysteriously stop matching anyone's checkout.\nHow do I undo the last commit but keep it around for later?\nSometimes the commit is good work at the wrong address — on the wrong branch, or too early. Instead of undoing it, move it:"
-  },
-  {
-   "id": "P8",
+   "id": "P4",
    "url": "https://www.devopsness.com/blog/git-undo-last-commit",
    "title": "How to Undo the Last Git Commit (Every Case)",
    "start": 4812,
    "context": "",
    "words": 144,
    "text": "git reset --soft HEAD~3    # undo last 3 commits, keep all their changes staged\ngit reset --hard HEAD~3    # undo last 3 commits and delete their changes\nFor pushed commits, revert a range instead:\ngit revert --no-commit HEAD~3..HEAD\ngit commit -m \"revert the last three commits\"\nHEAD~3..HEAD covers the last three commits (the range excludes HEAD~3 itself). --no-commit stacks the reversals so you get one clean commit instead of three.\nYou reset too far and lost a commit\nThis is the part nobody tells you, and it's the reason reset is less scary than it looks. Git keeps a log of everywhere HEAD has been, even after a hard reset.\ngit reflog\nYou'll get a list like a1b2c3d HEAD@{1}: commit: the thing you thought you nuked. Find the hash of the commit you want back and either check it out or reset to it:"
+  },
+  {
+   "id": "P5",
+   "url": "https://stackoverflow.com/questions/19859486/how-to-un-commit-last-un-pushed-git-commit-without-losing-the-changes",
+   "title": "How to un-commit last un-pushed git commit without losing the changes",
+   "start": 2195,
+   "context": "",
+   "words": 128,
+   "text": "$ git reset --soft HEAD~1\n\n$ git status\n\nOn branch master\nChanges to be committed:\n (use \"git restore --staged <file>...\" to unstage)\n modified: file.html\n\n$ git log --oneline\n\neb14168 (HEAD -> master) Initial commit\n\n–hard option undo the last commit and discard all changes in the working directory and index\n$ git reset --hard HEAD~1\n\n$ git status\n\nnothing to commit, working tree clean\n\n$ git log --oneline\n\neb14168 (HEAD -> master) Initial commit\n\n--mixed option undo the last commit and keep changes in the working directory but NOT in the index\n$ git reset --mixed HEAD~1\n\n$ git status\n\nOn branch master\nChanges not staged for commit:\n (use \"git add <file>...\" to update what will be committed)\n (use \"git restore <file>...\" to discard changes in working directory)"
+  },
+  {
+   "id": "P6",
+   "url": "https://stackoverflow.com/questions/19859486/how-to-un-commit-last-un-pushed-git-commit-without-losing-the-changes",
+   "title": "How to un-commit last un-pushed git commit without losing the changes",
+   "start": 0,
+   "context": "",
+   "words": 126,
+   "text": "# How to un-commit last un-pushed git commit without losing the changes\n\nTags: git\n\n- Score: 1053\n- Views: 735528\n- Answers: 9\n- Answered: yes\n- Asked by: Mr. Boy (64822 rep)\n- Asked: 2013-11-08\n- Edited: 2017-05-31\n- Site: stackoverflow\n\n## Question\n\nIs there a way to revert a commit so that my local copy keeps the changes made in that commit, but they become non-committed changes in my working copy? Rolling back a commit takes you to the previous commit - I want to keep the changes made but I committed them to the wrong branch.\n\nThis has not been pushed, only committed.\n\n## Answers\n\n### Answer by Isantipov (score: 1780 [ACCEPTED])\n\nThere are a lot of ways to do so, for example:"
+  },
+  {
+   "id": "P7",
+   "url": "https://git-scm.com/docs/git-reset",
+   "title": "Git",
+   "start": 8168,
+   "context": "index changes for these two files.  Your changes in working tree",
+   "words": 131,
+   "text": "- Undo a commit and redo\n- $ git commit ... $ git reset --soft HEAD^ (1) $ edit (2) $ git commit -a -c ORIG_HEAD (3) \n  - This is most often done when you remembered what you just committed is incomplete, or you misspelled your commit message, or both. Leaves working tree as it was before \"reset\".\n  - Make corrections to working tree files.\n  - \"reset\" copies the old head to .git/ORIG_HEAD; redo the\ncommit by starting with its log message.  If you do not need to\nedit the message further, you can give -C option instead.\nSee also the --amend option to git-commit[1].\n- Undo a commit, making it a topic branch\n- $ git branch topic/wip (1) $ git reset --hard HEAD~3 (2) $ git switch topic/wip (3)"
+  },
+  {
+   "id": "P8",
+   "url": "https://git-scm.com/docs/git-reset",
+   "title": "Git",
+   "start": 8870,
+   "context": "",
+   "words": 121,
+   "text": "- You have made some commits, but realize they were premature\nto be in the master branch.  You want to continue polishing\nthem in a topic branch, so create topic/wip branch off of the\ncurrent HEAD.\n  - Rewind the master branch to get rid of those three commits.\n  - Switch to topic/wip branch and keep working.\n- Undo commits permanently\n- $ git commit ... $ git reset --hard HEAD~3 (1) \n  - The last three commits (HEAD, HEAD^, and HEAD~2) were bad\nand you do not want to ever see them again.  Do not do this if\nyou have already given these commits to somebody else.  (See the\n\"RECOVERING FROM UPSTREAM REBASE\" section in git-rebase[1]\nfor the implications of doing so.)"
   }
  ],
  "finding": {
@@ -327,7 +307,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nHow do I undo my last git commit but keep the changes?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Git Undo Last Commit - Keep or Discard Changes | Coddy)\nGit undo last commit FAQ\nHow do I undo the last commit but keep the changes?\ngit reset --soft HEAD~1. This removes the last commit but leaves its changes staged, so you can re-commit them right away. For the changes to sit unstaged in your working tree instead, use git reset HEAD~1 (the default mode).\nHow do I undo the last commit and delete the changes?\ngit reset --hard HEAD~1. This removes the commit and discards its changes from your working tree. It's destructive - if you might need the work, use --soft instead, or recover later via git reflog.\nWhat if I only need to fix the commit message?\ngit commit --amend. It reopens the last commit so you can edit its message (and re-stage files if needed) without creating a separate commit. Avoid amending a commit you've already pushed, since it rewrites history.\n\n[P2] (from How to Undo the Last Git Commit (Every Case))\nQuestions people ask\nHow do I undo the last commit but keep my changes?\nRun git reset --soft HEAD~1 to keep the changes staged, or git reset HEAD~1 to keep them as unstaged modifications. Both remove only the commit; your files are untouched. Use the soft form when you just want to re-commit with a different message or grouping, and the mixed form when you want to split the work into several smaller commits.\nHow do I undo a commit that is already pushed?\nOn a shared branch, run git revert HEAD and push the result. It adds a new commit that reverses the bad one, so nobody else's history breaks. Only on a branch nobody else uses should you git reset and then git push --force-with-lease, which refuses to overwrite the remote if someone pushed in the meantime.\n\n[P3] (from Git Undo Last Commit - Keep or Discard Changes | Coddy)\nGit: Undo the Last Commit\nLast updated\nTo undo the most recent commit, decide what should happen to its changes. Keep them staged with git reset --soft HEAD~1, keep them unstaged with a plain git reset HEAD~1, or throw them away with git reset --hard HEAD~1. If the commit is only slightly wrong, git commit --amend fixes it in place. If it's already pushed, use git revert instead of rewriting history. To undo an older commit or several at once, see the git undo commit page.\nTry these in the terminal playground - a real shell in your browser, nothing to install.\n\n[P4] (from How to Undo the Last Git Commit (Every Case))\nHow to Undo the Last Git Commit (Every Case)\nYou committed too early, wrote a bad message, or included the wrong file. Here's the decision tree for undoing a Git commit safely, by what you actually want to keep.\nKey takeaways\n- To undo the last Git commit and keep the work staged, run git reset --soft HEAD~1; use git reset HEAD~1 to keep it unstaged, and git reset --hard HEAD~1 only to delete it.\n- If the commit is already pushed to a shared branch, run git revert HEAD instead. git reflog recovers commits you reset away.\nOn this page\nTo undo the last commit and keep your changes, run git reset --soft HEAD~1 (changes stay staged) or git reset HEAD~1 (changes stay unstaged). To throw the work away, git reset --hard HEAD~1. If the commit is already pushed to a shared branch, use git revert HEAD instead.\n\n[P5] (from Git Undo Last Commit: Keep Changes, Stay Safe)\nRelated on the site: Git Revert vs Reset: Which One Saves Your History?.\nTL;DR: to undo the last commit but keep the changes, run git reset --soft HEAD~1 (changes stay staged) or git reset HEAD~1 (changes stay in your working tree). If the commit is already pushed, run git revert HEAD instead — it creates a new commit that undoes it without rewriting history. Those three commands cover almost every \"I committed too early\" moment. The rest of this guide walks through each case with copy-paste commands, explains the difference between --soft, --mixed and --hard, and shows how to recover if something goes wrong. Every command below works on any recent Git install on Linux, macOS or Windows.\nHow do I undo the last commit but keep the changes?\n\n[P6] (from Git Undo Last Commit - Keep or Discard Changes | Coddy)\nHow do I undo the last commit after pushing it?\ngit revert HEAD. Revert creates a new commit that reverses the last one, leaving history intact - the safe choice for shared branches. Resetting a pushed commit forces everyone else to reconcile a rewritten branch.\nCan I practice this online?\nYes. Open the terminal playground to run these commands in a real shell in your browser - nothing to install. Coddy's free interactive Git course also covers undoing changes step by step.\n\n[P7] (from Git Undo Last Commit: Keep Changes, Stay Safe)\ngit revert HEAD\ngit push\nEveryone who pulls simply gets a new commit that removes the old one's changes. No force-push, no broken colleagues. If you need to undo a run of commits, revert a range: git revert --no-commit HEAD~3..HEAD && git commit.\nThe alternative — git reset --hard HEAD~1 && git push --force-with-lease — is only acceptable on a branch nobody else builds on, and --force-with-lease (never plain --force) is the only safe form because it refuses if someone pushed in the meantime. Force-pushing shared branches is how teams lose commits and CI logs mysteriously stop matching anyone's checkout.\nHow do I undo the last commit but keep it around for later?\nSometimes the commit is good work at the wrong address — on the wrong branch, or too early. Instead of undoing it, move it:\n\n[P8] (from How to Undo the Last Git Commit (Every Case))\ngit reset --soft HEAD~3    # undo last 3 commits, keep all their changes staged\ngit reset --hard HEAD~3    # undo last 3 commits and delete their changes\nFor pushed commits, revert a range instead:\ngit revert --no-commit HEAD~3..HEAD\ngit commit -m \"revert the last three commits\"\nHEAD~3..HEAD covers the last three commits (the range excludes HEAD~3 itself). --no-commit stacks the reversals so you get one clean commit instead of three.\nYou reset too far and lost a commit\nThis is the part nobody tells you, and it's the reason reset is less scary than it looks. Git keeps a log of everywhere HEAD has been, even after a hard reset.\ngit reflog\nYou'll get a list like a1b2c3d HEAD@{1}: commit: the thing you thought you nuked. Find the hash of the commit you want back and either check it out or reset to it:\n"
+  "user": "QUESTION:\nHow do I undo my last git commit but keep the changes?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from How to Undo the Last Git Commit (Every Case))\nQuestions people ask\nHow do I undo the last commit but keep my changes?\nRun git reset --soft HEAD~1 to keep the changes staged, or git reset HEAD~1 to keep them as unstaged modifications. Both remove only the commit; your files are untouched. Use the soft form when you just want to re-commit with a different message or grouping, and the mixed form when you want to split the work into several smaller commits.\nHow do I undo a commit that is already pushed?\nOn a shared branch, run git revert HEAD and push the result. It adds a new commit that reverses the bad one, so nobody else's history breaks. Only on a branch nobody else uses should you git reset and then git push --force-with-lease, which refuses to overwrite the remote if someone pushed in the meantime.\n\n[P2] (from How to Undo the Last Git Commit (Every Case))\nHow to Undo the Last Git Commit (Every Case)\nYou committed too early, wrote a bad message, or included the wrong file. Here's the decision tree for undoing a Git commit safely, by what you actually want to keep.\nKey takeaways\n- To undo the last Git commit and keep the work staged, run git reset --soft HEAD~1; use git reset HEAD~1 to keep it unstaged, and git reset --hard HEAD~1 only to delete it.\n- If the commit is already pushed to a shared branch, run git revert HEAD instead. git reflog recovers commits you reset away.\nOn this page\nTo undo the last commit and keep your changes, run git reset --soft HEAD~1 (changes stay staged) or git reset HEAD~1 (changes stay unstaged). To throw the work away, git reset --hard HEAD~1. If the commit is already pushed to a shared branch, use git revert HEAD instead.\n\n[P3] (from How to un-commit last un-pushed git commit without losing the changes)\ngit push origin master\n\nnow if you want to have those changes as you local changes in your working copy (\"so that your local copy keeps the changes made in that commit\") - just revert the revert commit with --no-commit option:\n\ngit revert --no-commit 86b48ba (hash of the revert commit).\n\nI've crafted a small example: https://github.com/Isantipov/git-revert/commits/master\n\n### Answer by Sanka Sanjeeva (score: 56)\n\nThe easiest way to undo the last Git commit is to execute the git reset command with one of the below options\n\nsoft\nhard\nmixed\n\nLet's assume you have added two commits and you want to undo the last commit\n$ git log --oneline\n\n45e6e13 (HEAD -> master) Second commit\neb14168 Initial commit\n\n–soft option undo the last commit and preserve changes done to your files\n\n[P4] (from How to Undo the Last Git Commit (Every Case))\ngit reset --soft HEAD~3    # undo last 3 commits, keep all their changes staged\ngit reset --hard HEAD~3    # undo last 3 commits and delete their changes\nFor pushed commits, revert a range instead:\ngit revert --no-commit HEAD~3..HEAD\ngit commit -m \"revert the last three commits\"\nHEAD~3..HEAD covers the last three commits (the range excludes HEAD~3 itself). --no-commit stacks the reversals so you get one clean commit instead of three.\nYou reset too far and lost a commit\nThis is the part nobody tells you, and it's the reason reset is less scary than it looks. Git keeps a log of everywhere HEAD has been, even after a hard reset.\ngit reflog\nYou'll get a list like a1b2c3d HEAD@{1}: commit: the thing you thought you nuked. Find the hash of the commit you want back and either check it out or reset to it:\n\n[P5] (from How to un-commit last un-pushed git commit without losing the changes)\n$ git reset --soft HEAD~1\n\n$ git status\n\nOn branch master\nChanges to be committed:\n (use \"git restore --staged <file>...\" to unstage)\n modified: file.html\n\n$ git log --oneline\n\neb14168 (HEAD -> master) Initial commit\n\n–hard option undo the last commit and discard all changes in the working directory and index\n$ git reset --hard HEAD~1\n\n$ git status\n\nnothing to commit, working tree clean\n\n$ git log --oneline\n\neb14168 (HEAD -> master) Initial commit\n\n--mixed option undo the last commit and keep changes in the working directory but NOT in the index\n$ git reset --mixed HEAD~1\n\n$ git status\n\nOn branch master\nChanges not staged for commit:\n (use \"git add <file>...\" to update what will be committed)\n (use \"git restore <file>...\" to discard changes in working directory)\n\n[P6] (from How to un-commit last un-pushed git commit without losing the changes)\n# How to un-commit last un-pushed git commit without losing the changes\n\nTags: git\n\n- Score: 1053\n- Views: 735528\n- Answers: 9\n- Answered: yes\n- Asked by: Mr. Boy (64822 rep)\n- Asked: 2013-11-08\n- Edited: 2017-05-31\n- Site: stackoverflow\n\n## Question\n\nIs there a way to revert a commit so that my local copy keeps the changes made in that commit, but they become non-committed changes in my working copy? Rolling back a commit takes you to the previous commit - I want to keep the changes made but I committed them to the wrong branch.\n\nThis has not been pushed, only committed.\n\n## Answers\n\n### Answer by Isantipov (score: 1780 [ACCEPTED])\n\nThere are a lot of ways to do so, for example:\n\n[P7] (from Git; index changes for these two files.  Your changes in working tree)\n- Undo a commit and redo\n- $ git commit ... $ git reset --soft HEAD^ (1) $ edit (2) $ git commit -a -c ORIG_HEAD (3) \n  - This is most often done when you remembered what you just committed is incomplete, or you misspelled your commit message, or both. Leaves working tree as it was before \"reset\".\n  - Make corrections to working tree files.\n  - \"reset\" copies the old head to .git/ORIG_HEAD; redo the\ncommit by starting with its log message.  If you do not need to\nedit the message further, you can give -C option instead.\nSee also the --amend option to git-commit[1].\n- Undo a commit, making it a topic branch\n- $ git branch topic/wip (1) $ git reset --hard HEAD~3 (2) $ git switch topic/wip (3)\n\n[P8] (from Git)\n- You have made some commits, but realize they were premature\nto be in the master branch.  You want to continue polishing\nthem in a topic branch, so create topic/wip branch off of the\ncurrent HEAD.\n  - Rewind the master branch to get rid of those three commits.\n  - Switch to topic/wip branch and keep working.\n- Undo commits permanently\n- $ git commit ... $ git reset --hard HEAD~3 (1) \n  - The last three commits (HEAD, HEAD^, and HEAD~2) were bad\nand you do not want to ever see them again.  Do not do this if\nyou have already given these commits to somebody else.  (See the\n\"RECOVERING FROM UPSTREAM REBASE\" section in git-rebase[1]\nfor the implications of doing so.)\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -717,11 +697,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2051,
+ "input_tokens": 2237,
  "input_tokens_system": 552,
- "input_tokens_user": 1499,
+ "input_tokens_user": 1685,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 15.5
+ "seconds": 14.7
 }

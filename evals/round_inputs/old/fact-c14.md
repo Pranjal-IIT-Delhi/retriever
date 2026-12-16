@@ -3,8 +3,8 @@
 **Question:** What is the half-life of carbon-14?
 
 Category: fact · as_of: - · mode rounds, budget standard
-Input tokens: 2357 (system 552, user 1805; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 6.9.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1840 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 14.4.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 6.9.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | What is the half-life of carbon-14? | results | 6 | 0.813 |  |
-| tavily | half-life carbon-14 | results | 6 | 1.11 |  |
-| exa | half-life carbon-14 | results | 6 | 1.11 |  |
-| exa | What is the half-life of carbon-14? | results | 6 | 1.219 |  |
-| wikipedia | half-life carbon-14 | results | 6 | 1.266 |  |
-| tavily | What is the half-life of carbon-14? | results | 6 | 1.5 |  |
-| jina | half-life carbon-14 | results | 6 | 1.844 |  |
-| jina | What is the half-life of carbon-14? | results | 6 | 1.969 |  |
+| wikipedia | half-life carbon-14 | results | 6 | 0.938 |  |
+| tavily | What is the half-life of carbon-14? | results | 6 | 1.188 |  |
+| exa | half-life carbon-14 | results | 6 | 1.203 |  |
+| wikipedia | What is the half-life of carbon-14? | results | 6 | 1.469 |  |
+| exa | What is the half-life of carbon-14? | results | 6 | 1.5 |  |
+| jina | What is the half-life of carbon-14? | results | 6 | 1.891 |  |
+| tavily | half-life carbon-14 | results | 6 | 2.969 |  |
+| jina | half-life carbon-14 | results | 6 | 5.656 |  |
 
 Retries after rate limits: 0.
 
@@ -30,13 +30,15 @@ Retries after rate limits: 0.
 
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
-| 1 | read | news.uchicago.edu | Carbon-14 dating, explained - UChicago News |  | https://news.uchicago.edu/explainer/what-is-carbon-14-dating |
-| 2 | read | britannica.com | Carbon-14 \| Dating, Mass, & Half-life \| Britannica |  | https://www.britannica.com/print/article/94828 |
-| 3 | read | vedantu.com | Carbon 14 Dating Method and Half Life Explained |  | https://www.vedantu.com/chemistry/carbon-14-dating |
-| 4 | read | en.wikipedia.org | Carbon-14 |  | https://en.wikipedia.org/wiki/Carbon-14 |
-| 5 | read | physics.purdue.edu | Carbon-14 (14C): Purdue Rare Isotope Measurement Laboratory: Purdue University |  | https://www.physics.purdue.edu/ams/ams/14C.php |
-| 6 | read | gml.noaa.gov | Education - Stable Isotopes NOAA GML |  | https://gml.noaa.gov/education/isotopes/decay.html |
-| 7 | read | nist.gov | How Do You Know the Age of Fossils and Other Old Things? \| NIST |  | https://www.nist.gov/how-do-you-measure-it/how-do-you-know-age-fossils-and-other-old-things |
+| 1 | read | britannica.com | Carbon-14 \| Dating, Mass, & Half-life \| Britannica |  | https://www.britannica.com/print/article/94828 |
+| 2 | read | news.uchicago.edu | Carbon-14 dating, explained - UChicago News |  | https://news.uchicago.edu/explainer/what-is-carbon-14-dating |
+| 3 | duplicate | britannica.com | Carbon-14 \| Dating, Mass, & Half-life \| Britannica | same page as https://www.britannica.com/print/article/94828 | https://www.britannica.com/science/carbon-14/0 |
+| 4 | read | vedantu.com | Carbon 14 Dating Method and Half Life Explained |  | https://www.vedantu.com/chemistry/carbon-14-dating |
+| 5 | duplicate | britannica.com | Carbon-14 \| Dating, Mass, & Half-life \| Britannica | same page as https://www.britannica.com/print/article/94828 | https://www.britannica.com/science/carbon-14 |
+| 6 | read | en.wikipedia.org | Carbon-14 |  | https://en.wikipedia.org/wiki/Carbon-14 |
+| 7 | read | physics.purdue.edu | Carbon-14 (14C): Purdue Rare Isotope Measurement Laboratory: Purdue University |  | https://www.physics.purdue.edu/ams/ams/14C.php |
+| 8 | duplicate | physics.purdue.edu | Carbon-14 (14C): Purdue Rare Isotope Measurement Laboratory: Purdue University | same page as https://www.physics.purdue.edu/ams/ams/14C.php | https://www.physics.purdue.edu/primelab/ams/14C.php |
+| 9 | not needed | nist.gov | How Do You Know the Age of Fossils and Other Old Things? \| NIST |  | https://www.nist.gov/how-do-you-measure-it/how-do-you-know-age-fossils-and-other-old-things |
 
 ## Search results not picked
 
@@ -94,6 +96,7 @@ https://en.wikipedia.org/wiki/Carbon-14
 
 ````text
 Carbon-14, C-14, 14C or radiocarbon, is a radioactive isotope of carbon with an atomic nucleus containing 6 protons and 8 neutrons.
+
 Carbon-14 was discovered on February 27, 1940, by Martin Kamen and Sam Ruben at the University of California Radiation Laboratory in Berkeley, California. Its existence had been suggested by Franz Kurie in 1934. Its presence in organic matter is the basis of the radiocarbon dating method pioneered by Willard Libby and colleagues (1949) to date archaeological, geological and hydrogeological samples.[4]
 There are three naturally occurring isotopes of carbon on Earth: carbon-12 (12C), which makes up 99% of all carbon on Earth; carbon-13 (13C), which makes up 1%; and carbon-14 (14C), which occurs in trace amounts, making up about 1.2[5] atoms per 1012 atoms of carbon in the atmosphere. 12C and 13C are both stable; 14C is unstable, with half-life 5700±30 years, decaying into nitrogen-14 (14
 ````
@@ -132,13 +135,21 @@ e + 0.1565 MeV
 By emitting an electron and an electron antineutrino, one of the neutrons in carbon-14 decays to a proton and the carbon-14 (half-life of 5700±30 years[1]) decays into the stable (non-radioactive) isotope nitrogen-14.
 ````
 
-### P8: How Do You Know the Age of Fossils and Other Old Things? (96 words)
+### P8: Carbon-14 - Wikipedia (125 words)
 
-https://www.nist.gov/how-do-you-measure-it/how-do-you-know-age-fossils-and-other-old-things  
+https://en.wikipedia.org/wiki/Carbon-14  
 
 ````text
-Geologists use the radiometric dating of uranium and the isotopes of other radioactive elements, combined with observations of fossils and sediment layers, to chart the course of Earth’s natural history and the evolution of life.
-To measure the age of plant and animal remains from the more recent past, scientists use a radioactive isotope of carbon, called carbon-14, as their clock. As carbon-14 decays, with a half-life of about 5,730 years, it becomes nitrogen-14. Using this clock, they have dated bones, campfires and other objects as old as 60,000 years, and in some cases even older.
+Occurrence
+[edit]
+Dispersion in the environment
+[edit]
+After production in the upper atmosphere, the carbon-14 reacts rapidly to form mostly (about 93%) 14CO (carbon monoxide), which subsequently oxidizes at a slower rate to form 14
+CO
+2, radioactive carbon dioxide. The gas mixes rapidly and becomes evenly distributed throughout the atmosphere (the mixing timescale on the order of weeks). Carbon dioxide also dissolves in water and thus permeates the oceans, but at a slower rate.[22] The atmospheric half-life for removal of 14
+CO
+2 has been estimated at roughly 12 to 16 years in the Northern Hemisphere. The transfer between the ocean shallow layer and the large reservoir of bicarbonates in the ocean depths occurs at a limited rate.[31]
+In 2009 the activity of 14
 ````
 
 ## Prompt as sent
@@ -200,6 +211,7 @@ Carbon-14 (14C) is a long-lived radio-isotope of Carbon. Carbon-14 is called a c
 
 [P4] (from Carbon-14 - Wikipedia)
 Carbon-14, C-14, 14C or radiocarbon, is a radioactive isotope of carbon with an atomic nucleus containing 6 protons and 8 neutrons.
+
 Carbon-14 was discovered on February 27, 1940, by Martin Kamen and Sam Ruben at the University of California Radiation Laboratory in Berkeley, California. Its existence had been suggested by Franz Kurie in 1934. Its presence in organic matter is the basis of the radiocarbon dating method pioneered by Willard Libby and colleagues (1949) to date archaeological, geological and hydrogeological samples.[4]
 There are three naturally occurring isotopes of carbon on Earth: carbon-12 (12C), which makes up 99% of all carbon on Earth; carbon-13 (13C), which makes up 1%; and carbon-14 (14C), which occurs in trace amounts, making up about 1.2[5] atoms per 1012 atoms of carbon in the atmosphere. 12C and 13C are both stable; 14C is unstable, with half-life 5700±30 years, decaying into nitrogen-14 (14
 
@@ -222,9 +234,17 @@ Carbon-14 is continuously formed in nature through an interaction of cosmic rays
 e + 0.1565 MeV
 By emitting an electron and an electron antineutrino, one of the neutrons in carbon-14 decays to a proton and the carbon-14 (half-life of 5700±30 years[1]) decays into the stable (non-radioactive) isotope nitrogen-14.
 
-[P8] (from How Do You Know the Age of Fossils and Other Old Things?)
-Geologists use the radiometric dating of uranium and the isotopes of other radioactive elements, combined with observations of fossils and sediment layers, to chart the course of Earth’s natural history and the evolution of life.
-To measure the age of plant and animal remains from the more recent past, scientists use a radioactive isotope of carbon, called carbon-14, as their clock. As carbon-14 decays, with a half-life of about 5,730 years, it becomes nitrogen-14. Using this clock, they have dated bones, campfires and other objects as old as 60,000 years, and in some cases even older.
+[P8] (from Carbon-14 - Wikipedia)
+Occurrence
+[edit]
+Dispersion in the environment
+[edit]
+After production in the upper atmosphere, the carbon-14 reacts rapidly to form mostly (about 93%) 14CO (carbon monoxide), which subsequently oxidizes at a slower rate to form 14
+CO
+2, radioactive carbon dioxide. The gas mixes rapidly and becomes evenly distributed throughout the atmosphere (the mixing timescale on the order of weeks). Carbon dioxide also dissolves in water and thus permeates the oceans, but at a slower rate.[22] The atmospheric half-life for removal of 14
+CO
+2 has been estimated at roughly 12 to 16 years in the Northern Hemisphere. The transfer between the ocean shallow layer and the large reservoir of bicarbonates in the ocean depths occurs at a limited rate.[31]
+In 2009 the activity of 14
 
 ````
 

@@ -17,15 +17,7 @@
    "query": "Python vs Go for a high-concurrency network service: what are the key differences?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.312,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "Python vs Go for a high-concurrency network service: what are the key differences?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.312,
+   "seconds": 1.109,
    "error": ""
   },
   {
@@ -33,7 +25,15 @@
    "query": "Python vs Go high-concurrency network service key differences",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.296,
+   "seconds": 1.141,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Python vs Go for a high-concurrency network service: what are the key differences?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.359,
    "error": ""
   },
   {
@@ -45,11 +45,19 @@
    "error": ""
   },
   {
+   "provider": "wikipedia",
+   "query": "Python vs Go high-concurrency network service key differences",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.609,
+   "error": ""
+  },
+  {
    "provider": "tavily",
    "query": "Python vs Go high-concurrency network service key differences",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.531,
+   "seconds": 1.828,
    "error": ""
   },
   {
@@ -57,15 +65,7 @@
    "query": "Python vs Go for a high-concurrency network service: what are the key differences?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.656,
-   "error": ""
-  },
-  {
-   "provider": "wikipedia",
-   "query": "Python vs Go high-concurrency network service key differences",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.625,
+   "seconds": 2.016,
    "error": ""
   },
   {
@@ -73,7 +73,7 @@
    "query": "Python vs Go high-concurrency network service key differences",
    "outcome": "results",
    "results": 6,
-   "seconds": 4.141,
+   "seconds": 2.953,
    "error": ""
   }
  ],
@@ -92,12 +92,50 @@
     "rank": 1,
     "url": "https://www.devopsness.com/blog/go-vs-python-performance",
     "title": "Go vs Python Performance Compared | DevOpsNess",
-    "provider": "exa"
+    "provider": "tavily"
    },
    {
     "rank": 2,
     "url": "https://blog.jetbrains.com/go/2026/10/13/python-vs-go/",
     "title": "Python vs Go: A Practical Comparison for Developers - The JetBrains Blog",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://uvik.net/blog/go-vs-python#:~:text=Go%20is%20much%20faster%20in,the%20programming%20code%20more%20robust.",
+    "title": "Go vs Python (2026): Speed, Concurrency & Use Cases | Uvik Software",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.serveracademy.com/blog/python-vs-go-which-to-learn",
+    "title": "Python vs Go: Which Should You Learn in 2026? Blog",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Graph_database",
+    "title": "Graph database",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://kismetlabs.xyz/blog/go-and-python/",
+    "title": "The foundations: Go vs Python - Kevin Pham",
+    "provider": "exa"
+   }
+  ],
+  "Python vs Go high-concurrency network service key differences": [
+   {
+    "rank": 1,
+    "url": "https://www.monterail.com/blog/go-vs-python",
+    "title": "Go or Python? Key Differences Explained",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://kismetlabs.xyz/blog/go-and-python/",
+    "title": "The foundations: Go vs Python - Kevin Pham",
     "provider": "exa"
    },
    {
@@ -120,47 +158,9 @@
    },
    {
     "rank": 6,
-    "url": "https://kismetlabs.xyz/blog/go-and-python/",
-    "title": "The foundations: Go vs Python - Kevin Pham",
-    "provider": "exa"
-   }
-  ],
-  "Python vs Go high-concurrency network service key differences": [
-   {
-    "rank": 1,
-    "url": "https://uvik.net/blog/go-vs-python#:~:text=Go%20is%20much%20faster%20in,the%20programming%20code%20more%20robust.",
-    "title": "Go vs Python (2026): Speed, Concurrency & Use Cases | Uvik Software",
-    "provider": "tavily"
-   },
-   {
-    "rank": 2,
-    "url": "https://cloudinsight.cc/en/blog/python-golang-high-concurrency",
-    "title": "Python vs Golang High Concurrency: FastAPI, asyncio and ...",
-    "provider": "jina"
-   },
-   {
-    "rank": 3,
-    "url": "https://kismetlabs.xyz/blog/go-and-python/",
-    "title": "The foundations: Go vs Python - Kevin Pham",
-    "provider": "exa"
-   },
-   {
-    "rank": 4,
-    "url": "https://en.wikipedia.org/wiki/Apache_CouchDB",
-    "title": "Apache CouchDB",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 5,
     "url": "https://www.highcircl.com/en/blog/go-vs-python",
     "title": "Go vs Python in 2026: which to pick for your backend team",
     "provider": "exa"
-   },
-   {
-    "rank": 6,
-    "url": "https://www.devopsness.com/blog/go-vs-python-performance",
-    "title": "Go vs Python Performance Compared | DevOpsNess",
-    "provider": "tavily"
    }
   ]
  },
@@ -177,23 +177,23 @@
   },
   {
    "rank": 2,
-   "url": "https://cloudinsight.cc/en/blog/python-golang-high-concurrency",
-   "site": "cloudinsight.cc",
-   "title": "Python vs Golang High Concurrency: FastAPI, asyncio and ...",
+   "url": "https://www.devopsness.com/blog/go-vs-python-performance",
+   "site": "devopsness.com",
+   "title": "Go vs Python Performance Compared | DevOpsNess",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 20862
+   "chars": 11054
   },
   {
    "rank": 3,
-   "url": "https://www.highcircl.com/en/blog/go-vs-python",
-   "site": "highcircl.com",
-   "title": "Go vs Python in 2026: which to pick for your backend team",
+   "url": "https://www.monterail.com/blog/go-vs-python",
+   "site": "monterail.com",
+   "title": "Go or Python? Key Differences Explained",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 11446
+   "chars": 12237
   },
   {
    "rank": 4,
@@ -203,17 +203,17 @@
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 654
+   "chars": 655
   },
   {
    "rank": 5,
-   "url": "https://www.devopsness.com/blog/go-vs-python-performance",
-   "site": "devopsness.com",
-   "title": "Go vs Python Performance Compared | DevOpsNess",
+   "url": "https://www.highcircl.com/en/blog/go-vs-python",
+   "site": "highcircl.com",
+   "title": "Go vs Python in 2026: which to pick for your backend team",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 11054
+   "chars": 11446
   },
   {
    "rank": 6,
@@ -230,10 +230,10 @@
    "url": "https://blog.jetbrains.com/go/2026/10/13/python-vs-go/",
    "site": "blog.jetbrains.com",
    "title": "Python vs Go: A Practical Comparison for Developers - The JetBrains Blog",
-   "verdict": "read",
+   "verdict": "not needed",
    "note": "",
    "via": "",
-   "chars": 43039
+   "chars": 0
   },
   {
    "rank": 8,
@@ -243,7 +243,17 @@
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 14341
+   "chars": 14445
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Graph_database",
+   "site": "en.wikipedia.org",
+   "title": "Graph database",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
   }
  ],
  "not_picked": [],
@@ -268,6 +278,15 @@
   },
   {
    "id": "P3",
+   "url": "https://www.monterail.com/blog/go-vs-python",
+   "title": "Go or Python? Key Differences Explained | Monterail blog",
+   "start": 0,
+   "context": "",
+   "words": 129,
+   "text": "The New Default. Your hub for building smart, fast, and sustainable AI software\nGo vs. Python comes down to one trade-off: Go gives you compiled speed, cheap concurrency and single-binary deployment, while Python gives you a far larger library ecosystem, especially for AI and data work.\nFor a backend, that choice shapes your hiring pool, your infrastructure bill and how expensive it is to change course later. Python is the default choice for AI work, while much of the cloud infrastructure underneath it, including Docker and Kubernetes, is written in Go.\nBelow, we compare the two on talent, readability, concurrency and performance, and show where each one wins.\nExecutive Summary\nChoose Go for high-concurrency backend services, cloud infrastructure and DevOps tooling, where compiled performance and simple deployment pay off."
+  },
+  {
+   "id": "P4",
    "url": "https://uvik.net/blog/go-vs-python#:~:text=Go%20is%20much%20faster%20in,the%20programming%20code%20more%20robust.",
    "title": "Go vs Python (2026): Speed, Concurrency & Use Cases | Uvik Software",
    "start": 0,
@@ -276,7 +295,16 @@
    "text": "Summary\nKey takeaways\n- Python is usually the better fit for AI, machine learning, data science, analytics, automation, and rapid product prototyping because of its large ecosystem and lower development friction.\n- Go is usually the stronger choice for high-throughput backend services, microservices, infrastructure tooling, networking, and concurrency-heavy systems.\n- The comparison is use-case driven rather than winner-takes-all: both languages are strong, but they optimize for different engineering priorities.\n- Go generally delivers much higher raw execution performance and lower memory overhead, while Python prioritizes developer productivity and ecosystem breadth.\n- Python is easier to use for MVPs and experimentation because frameworks and libraries reduce the amount of infrastructure developers need to build themselves.\n- Go’s goroutines and built-in concurrency model make it a strong option for systems that must handle many simultaneous connections efficiently."
   },
   {
-   "id": "P4",
+   "id": "P5",
+   "url": "https://www.monterail.com/blog/go-vs-python",
+   "title": "Go or Python? Key Differences Explained | Monterail blog",
+   "start": 5594,
+   "context": "",
+   "words": 155,
+   "text": "How Does Concurrency Differ in Go and Python?\nConcurrency is built into Go's core. Goroutines are lightweight functions managed by the Go runtime: each starts with only a few kilobytes of stack, so a single service can run hundreds of thousands of them, and channels give them a structured way to communicate. That makes concurrent code simpler to write, though not automatically safe. Data races are still possible, which is why Go ships a race detector.\nPython provides concurrency in its standard library through threading, multiprocessing and asyncio. Historically, the Global Interpreter Lock (GIL) stopped threads from running Python code on several cores at once, so CPU-heavy work needed multiple processes. Python 3.14, released in October 2025, made the GIL-free, free-threaded build officially supported, but it is still optional, and not every C-extension library supports it yet. For a deeper look, see our post on why Python's speed may not be the bottleneck you expect."
+  },
+  {
+   "id": "P6",
    "url": "https://uvik.net/blog/go-vs-python#:~:text=Go%20is%20much%20faster%20in,the%20programming%20code%20more%20robust.",
    "title": "Go vs Python (2026): Speed, Concurrency & Use Cases | Uvik Software",
    "start": 17949,
@@ -285,40 +313,22 @@
    "text": "Python is a strong choice when development speed, data work and a broad library ecosystem matter most. Go is a strong choice for efficient, concurrent and scalable backend services.\nGo vs Python: Which Is Better in the End?\nHaving covered the essential aspects of both programming languages, it’s time to decide which is better: Python vs Golang in 2026. Depending on the project’s specifics, technical requirements and functionality, either option can be the right choice. Python and Golang have different strengths, and each can optimize the development process when applied to the right workload.\nGo is a strong option when runtime performance, concurrency and scalability are central requirements. Its compiled model, relatively small language and built-in concurrency make it a good fit for system programming, infrastructure and high-throughput backend services."
   },
   {
-   "id": "P5",
-   "url": "https://cloudinsight.cc/en/blog/python-golang-high-concurrency",
-   "title": "Python vs Golang High Concurrency: FastAPI, asyncio and Goroutine Practical Comparison | 2027",
-   "start": 0,
-   "context": "",
-   "words": 128,
-   "text": "Python vs Golang High Concurrency: FastAPI, asyncio and Goroutine Practical Comparison | 2027\nPython vs Golang High Concurrency: FastAPI, asyncio and Goroutine Practical Comparison\nIntroduction: Language Choice Affects System Ceiling\n\"Python is too slow, not suitable for high concurrency.\" \"Go is great at everything, just hard to write.\"\nYou've definitely heard both statements. But which is true?\nLanguage choice does affect system performance limits. Python is flexible with a rich ecosystem, but has GIL limitations. Go natively supports high concurrency, but has a steeper learning curve.\nThis article uses public benchmark data to compare Python and Go performance in high concurrency scenarios, helping you make the right technology choice.\nIf you're not familiar with basic high concurrency concepts, we recommend first reading What is High Concurrency? Complete Guide."
-  },
-  {
-   "id": "P6",
-   "url": "https://cloudinsight.cc/en/blog/python-golang-high-concurrency",
-   "title": "Python vs Golang High Concurrency: FastAPI, asyncio and Goroutine Practical Comparison | 2027",
-   "start": 14438,
-   "context": "",
-   "words": 120,
-   "text": "6. Hybrid Architecture Recommendations\nYou don't have to pick sides. Many companies use both.\n6.1 Architecture Patterns\nPattern 1: Python for Business Layer, Go for Gateway\nUser → Go API Gateway → Python Business Service\n                      → Python Business Service\n                      → Python Business Service\nGo Gateway handles high concurrency connections and routing, Python handles complex business logic.\nPattern 2: Python for CRUD, Go for Computation\nWeb Requests → Python FastAPI (CRUD operations)\nComputation Tasks → Go Service (high-performance processing)\nExtract CPU-intensive parts and implement in Go.\nPattern 3: Assign by Team Capability\nTeam A (Python background) → User Service, Order Service\nTeam B (Go background) → Real-time Communication, Push Service\nLet teams use familiar languages, use Go for critical performance paths."
-  },
-  {
    "id": "P7",
-   "url": "https://blog.jetbrains.com/go/2026/10/13/python-vs-go/",
-   "title": "Python vs Go: A Practical Comparison for Developers - The JetBrains Blog",
-   "start": 901,
-   "context": "",
-   "words": 131,
-   "text": "TL;DR\n- The article compares Python and Go across language design, performance, tooling, developer profiles, and migration experiences.\n- Python favors expressive code and rapid iteration; Go favors explicit, standardized code that is easy to maintain across teams.\n- Go excels in raw performance and concurrency, and is widely used in cloud infrastructure. Python remains stronger for machine learning, data science, and scientific computing.\n- Go developers are typically more infrastructure-focused and more senior. Go is rarely someone’s first language, whereas Python is very beginner-friendly.\n- Python leads in building AI models, yet Go developers create AI integrations at nearly the same rate: 46% vs 44%.\n- Moving to Go rarely means abandoning Python. Most teams use both, with Go for services and infrastructure and Python for AI and data workloads."
-  },
-  {
-   "id": "P8",
    "url": "https://www.devopsness.com/blog/go-vs-python-performance",
    "title": "Go vs Python Performance Compared",
    "start": 0,
    "context": "",
    "words": 153,
    "text": "Go vs Python Performance: What the Difference Really Is\nA practical look at why Go usually outruns Python at runtime, where Python holds its own, and how to pick per workload.\nKey takeaways\n- Go is usually much faster than Python for CPU-bound code because it compiles to native machine code, uses static types and runs goroutines across every core.\n- Python stays competitive for I/O-bound services and for data work where NumPy or PyTorch run the hot loops in native code.\n- Choose by workload, and many teams run both.\nOn this page\nGo is faster than Python for CPU-bound work, often by one to two orders of magnitude, because it compiles to native code, knows every type at compile time, and schedules goroutines across all cores. For I/O-bound services, or data work where NumPy and PyTorch run the hot loop in native code, Python is usually fast enough. Pick by workload."
+  },
+  {
+   "id": "P8",
+   "url": "https://kismetlabs.xyz/blog/go-and-python/",
+   "title": "Kevin Pham – Hardware Engineering Lead • High-density Compute & Power • Consumer Electronics",
+   "start": 22772,
+   "context": "",
+   "words": 130,
+   "text": "Differences with a production setup\n- Scale. One pipeline on one VM does not show how either language behaves in a service with thousands of connections, which is where Go’s concurrency model is usually argued from.\n- Languages in the hot path. In a real ML stack the heavy math runs in C++ or on the GPU and Python is the glue, so a Python-versus-Go speed comparison of a regular expression says little about it.\n- Free-threaded Python. I used processes for parallel work.\n- Build and release. A real fleet builds binaries and images in a pipeline for each architecture, signs them, and keeps old versions available. I built one binary by hand.\nWhat to keep\nChoose the language for where the code runs and how often it changes"
   }
  ],
  "finding": {
@@ -327,7 +337,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nPython vs Go for a high-concurrency network service: what are the key differences?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Go vs Python (2026): Speed, Concurrency & Use Cases | Uvik Software)\nKey Differences Between Go and Python\nAbove, we discussed the basic use cases and web development specifics of each language and reviewed a comprehensive Golang Python comparison. Now, let’s summarize the key differences between Go and Python.\n- Python normally runs through an interpreter, while Go compiles to a native binary.\n- Go has a built-in concurrency model based on goroutines and channels, which fits high-concurrency services.\n- Python syntax is generally easier for beginners to understand, which supports readability and rapid development.\n- Python has a much larger ecosystem of specialized libraries, particularly for AI, machine learning and data science.\n- Go can be more verbose than Python for the same functionality, but it enforces stricter conventions.\n- Go is statically typed, while Python is dynamically typed with optional type hints.\n\n[P2] (from Go vs Python Performance Compared)\nGo wins on runtime performance, concurrency, and operational simplicity. It handles high-throughput services, proxies, and infrastructure tooling with predictable latency and modest memory, and it deploys as one binary. If you are running many instances under load, the resource savings compound into real money. Our walkthrough on Go concurrency explained digs into the goroutine model that makes this hold.\nGuidance: choose by workload\nPick by the job in front of you rather than by tribe.\nReach for Go when: you are building network services at scale, latency-sensitive APIs, infrastructure and CLI tooling, or anything CPU-bound and concurrent where per-request cost matters across a fleet.\nReach for Python when: you are doing data engineering, machine learning, scientific work, scripting and automation, or I/O-bound web services where the network dominates and developer velocity is the constraint.\n\n[P3] (from Go vs Python (2026): Speed, Concurrency & Use Cases | Uvik Software)\nSummary\nKey takeaways\n- Python is usually the better fit for AI, machine learning, data science, analytics, automation, and rapid product prototyping because of its large ecosystem and lower development friction.\n- Go is usually the stronger choice for high-throughput backend services, microservices, infrastructure tooling, networking, and concurrency-heavy systems.\n- The comparison is use-case driven rather than winner-takes-all: both languages are strong, but they optimize for different engineering priorities.\n- Go generally delivers much higher raw execution performance and lower memory overhead, while Python prioritizes developer productivity and ecosystem breadth.\n- Python is easier to use for MVPs and experimentation because frameworks and libraries reduce the amount of infrastructure developers need to build themselves.\n- Go’s goroutines and built-in concurrency model make it a strong option for systems that must handle many simultaneous connections efficiently.\n\n[P4] (from Go vs Python (2026): Speed, Concurrency & Use Cases | Uvik Software)\nPython is a strong choice when development speed, data work and a broad library ecosystem matter most. Go is a strong choice for efficient, concurrent and scalable backend services.\nGo vs Python: Which Is Better in the End?\nHaving covered the essential aspects of both programming languages, it’s time to decide which is better: Python vs Golang in 2026. Depending on the project’s specifics, technical requirements and functionality, either option can be the right choice. Python and Golang have different strengths, and each can optimize the development process when applied to the right workload.\nGo is a strong option when runtime performance, concurrency and scalability are central requirements. Its compiled model, relatively small language and built-in concurrency make it a good fit for system programming, infrastructure and high-throughput backend services.\n\n[P5] (from Python vs Golang High Concurrency: FastAPI, asyncio and Goroutine Practical Comparison | 2027)\nPython vs Golang High Concurrency: FastAPI, asyncio and Goroutine Practical Comparison | 2027\nPython vs Golang High Concurrency: FastAPI, asyncio and Goroutine Practical Comparison\nIntroduction: Language Choice Affects System Ceiling\n\"Python is too slow, not suitable for high concurrency.\" \"Go is great at everything, just hard to write.\"\nYou've definitely heard both statements. But which is true?\nLanguage choice does affect system performance limits. Python is flexible with a rich ecosystem, but has GIL limitations. Go natively supports high concurrency, but has a steeper learning curve.\nThis article uses public benchmark data to compare Python and Go performance in high concurrency scenarios, helping you make the right technology choice.\nIf you're not familiar with basic high concurrency concepts, we recommend first reading What is High Concurrency? Complete Guide.\n\n[P6] (from Python vs Golang High Concurrency: FastAPI, asyncio and Goroutine Practical Comparison | 2027)\n6. Hybrid Architecture Recommendations\nYou don't have to pick sides. Many companies use both.\n6.1 Architecture Patterns\nPattern 1: Python for Business Layer, Go for Gateway\nUser → Go API Gateway → Python Business Service\n                      → Python Business Service\n                      → Python Business Service\nGo Gateway handles high concurrency connections and routing, Python handles complex business logic.\nPattern 2: Python for CRUD, Go for Computation\nWeb Requests → Python FastAPI (CRUD operations)\nComputation Tasks → Go Service (high-performance processing)\nExtract CPU-intensive parts and implement in Go.\nPattern 3: Assign by Team Capability\nTeam A (Python background) → User Service, Order Service\nTeam B (Go background) → Real-time Communication, Push Service\nLet teams use familiar languages, use Go for critical performance paths.\n\n[P7] (from Python vs Go: A Practical Comparison for Developers - The JetBrains Blog)\nTL;DR\n- The article compares Python and Go across language design, performance, tooling, developer profiles, and migration experiences.\n- Python favors expressive code and rapid iteration; Go favors explicit, standardized code that is easy to maintain across teams.\n- Go excels in raw performance and concurrency, and is widely used in cloud infrastructure. Python remains stronger for machine learning, data science, and scientific computing.\n- Go developers are typically more infrastructure-focused and more senior. Go is rarely someone’s first language, whereas Python is very beginner-friendly.\n- Python leads in building AI models, yet Go developers create AI integrations at nearly the same rate: 46% vs 44%.\n- Moving to Go rarely means abandoning Python. Most teams use both, with Go for services and infrastructure and Python for AI and data workloads.\n\n[P8] (from Go vs Python Performance Compared)\nGo vs Python Performance: What the Difference Really Is\nA practical look at why Go usually outruns Python at runtime, where Python holds its own, and how to pick per workload.\nKey takeaways\n- Go is usually much faster than Python for CPU-bound code because it compiles to native machine code, uses static types and runs goroutines across every core.\n- Python stays competitive for I/O-bound services and for data work where NumPy or PyTorch run the hot loops in native code.\n- Choose by workload, and many teams run both.\nOn this page\nGo is faster than Python for CPU-bound work, often by one to two orders of magnitude, because it compiles to native code, knows every type at compile time, and schedules goroutines across all cores. For I/O-bound services, or data work where NumPy and PyTorch run the hot loop in native code, Python is usually fast enough. Pick by workload.\n"
+  "user": "QUESTION:\nPython vs Go for a high-concurrency network service: what are the key differences?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Go vs Python (2026): Speed, Concurrency & Use Cases | Uvik Software)\nKey Differences Between Go and Python\nAbove, we discussed the basic use cases and web development specifics of each language and reviewed a comprehensive Golang Python comparison. Now, let’s summarize the key differences between Go and Python.\n- Python normally runs through an interpreter, while Go compiles to a native binary.\n- Go has a built-in concurrency model based on goroutines and channels, which fits high-concurrency services.\n- Python syntax is generally easier for beginners to understand, which supports readability and rapid development.\n- Python has a much larger ecosystem of specialized libraries, particularly for AI, machine learning and data science.\n- Go can be more verbose than Python for the same functionality, but it enforces stricter conventions.\n- Go is statically typed, while Python is dynamically typed with optional type hints.\n\n[P2] (from Go vs Python Performance Compared)\nGo wins on runtime performance, concurrency, and operational simplicity. It handles high-throughput services, proxies, and infrastructure tooling with predictable latency and modest memory, and it deploys as one binary. If you are running many instances under load, the resource savings compound into real money. Our walkthrough on Go concurrency explained digs into the goroutine model that makes this hold.\nGuidance: choose by workload\nPick by the job in front of you rather than by tribe.\nReach for Go when: you are building network services at scale, latency-sensitive APIs, infrastructure and CLI tooling, or anything CPU-bound and concurrent where per-request cost matters across a fleet.\nReach for Python when: you are doing data engineering, machine learning, scientific work, scripting and automation, or I/O-bound web services where the network dominates and developer velocity is the constraint.\n\n[P3] (from Go or Python? Key Differences Explained | Monterail blog)\nThe New Default. Your hub for building smart, fast, and sustainable AI software\nGo vs. Python comes down to one trade-off: Go gives you compiled speed, cheap concurrency and single-binary deployment, while Python gives you a far larger library ecosystem, especially for AI and data work.\nFor a backend, that choice shapes your hiring pool, your infrastructure bill and how expensive it is to change course later. Python is the default choice for AI work, while much of the cloud infrastructure underneath it, including Docker and Kubernetes, is written in Go.\nBelow, we compare the two on talent, readability, concurrency and performance, and show where each one wins.\nExecutive Summary\nChoose Go for high-concurrency backend services, cloud infrastructure and DevOps tooling, where compiled performance and simple deployment pay off.\n\n[P4] (from Go vs Python (2026): Speed, Concurrency & Use Cases | Uvik Software)\nSummary\nKey takeaways\n- Python is usually the better fit for AI, machine learning, data science, analytics, automation, and rapid product prototyping because of its large ecosystem and lower development friction.\n- Go is usually the stronger choice for high-throughput backend services, microservices, infrastructure tooling, networking, and concurrency-heavy systems.\n- The comparison is use-case driven rather than winner-takes-all: both languages are strong, but they optimize for different engineering priorities.\n- Go generally delivers much higher raw execution performance and lower memory overhead, while Python prioritizes developer productivity and ecosystem breadth.\n- Python is easier to use for MVPs and experimentation because frameworks and libraries reduce the amount of infrastructure developers need to build themselves.\n- Go’s goroutines and built-in concurrency model make it a strong option for systems that must handle many simultaneous connections efficiently.\n\n[P5] (from Go or Python? Key Differences Explained | Monterail blog)\nHow Does Concurrency Differ in Go and Python?\nConcurrency is built into Go's core. Goroutines are lightweight functions managed by the Go runtime: each starts with only a few kilobytes of stack, so a single service can run hundreds of thousands of them, and channels give them a structured way to communicate. That makes concurrent code simpler to write, though not automatically safe. Data races are still possible, which is why Go ships a race detector.\nPython provides concurrency in its standard library through threading, multiprocessing and asyncio. Historically, the Global Interpreter Lock (GIL) stopped threads from running Python code on several cores at once, so CPU-heavy work needed multiple processes. Python 3.14, released in October 2025, made the GIL-free, free-threaded build officially supported, but it is still optional, and not every C-extension library supports it yet. For a deeper look, see our post on why Python's speed may not be the bottleneck you expect.\n\n[P6] (from Go vs Python (2026): Speed, Concurrency & Use Cases | Uvik Software)\nPython is a strong choice when development speed, data work and a broad library ecosystem matter most. Go is a strong choice for efficient, concurrent and scalable backend services.\nGo vs Python: Which Is Better in the End?\nHaving covered the essential aspects of both programming languages, it’s time to decide which is better: Python vs Golang in 2026. Depending on the project’s specifics, technical requirements and functionality, either option can be the right choice. Python and Golang have different strengths, and each can optimize the development process when applied to the right workload.\nGo is a strong option when runtime performance, concurrency and scalability are central requirements. Its compiled model, relatively small language and built-in concurrency make it a good fit for system programming, infrastructure and high-throughput backend services.\n\n[P7] (from Go vs Python Performance Compared)\nGo vs Python Performance: What the Difference Really Is\nA practical look at why Go usually outruns Python at runtime, where Python holds its own, and how to pick per workload.\nKey takeaways\n- Go is usually much faster than Python for CPU-bound code because it compiles to native machine code, uses static types and runs goroutines across every core.\n- Python stays competitive for I/O-bound services and for data work where NumPy or PyTorch run the hot loops in native code.\n- Choose by workload, and many teams run both.\nOn this page\nGo is faster than Python for CPU-bound work, often by one to two orders of magnitude, because it compiles to native code, knows every type at compile time, and schedules goroutines across all cores. For I/O-bound services, or data work where NumPy and PyTorch run the hot loop in native code, Python is usually fast enough. Pick by workload.\n\n[P8] (from Kevin Pham – Hardware Engineering Lead • High-density Compute & Power • Consumer Electronics)\nDifferences with a production setup\n- Scale. One pipeline on one VM does not show how either language behaves in a service with thousands of connections, which is where Go’s concurrency model is usually argued from.\n- Languages in the hot path. In a real ML stack the heavy math runs in C++ or on the GPU and Python is the glue, so a Python-versus-Go speed comparison of a regular expression says little about it.\n- Free-threaded Python. I used processes for parallel work.\n- Build and release. A real fleet builds binaries and images in a pipeline for each architecture, signs them, and keeps old versions available. I built one binary by hand.\nWhat to keep\nChoose the language for where the code runs and how often it changes\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -717,11 +727,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 2103,
+ "input_tokens": 2102,
  "input_tokens_system": 552,
- "input_tokens_user": 1551,
+ "input_tokens_user": 1550,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 8.4
+ "seconds": 15.8
 }

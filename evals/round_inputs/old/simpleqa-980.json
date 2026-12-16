@@ -13,43 +13,11 @@
  ],
  "search_calls": [
   {
-   "provider": "wikipedia",
-   "query": "Who was Raúl Alfonsín's first Minister of Defense?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 0.86,
-   "error": ""
-  },
-  {
    "provider": "exa",
    "query": "Raúl Alfonsín's first Minister Defense",
    "outcome": "results",
    "results": 6,
-   "seconds": 0.891,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "Who was Raúl Alfonsín's first Minister of Defense?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.125,
-   "error": ""
-  },
-  {
-   "provider": "tavily",
-   "query": "Raúl Alfonsín's first Minister Defense",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.157,
-   "error": ""
-  },
-  {
-   "provider": "exa",
-   "query": "Who was Raúl Alfonsín's first Minister of Defense?",
-   "outcome": "results",
-   "results": 6,
-   "seconds": 1.329,
+   "seconds": 0.937,
    "error": ""
   },
   {
@@ -57,15 +25,31 @@
    "query": "Raúl Alfonsín's first Minister Defense",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.469,
+   "seconds": 0.938,
    "error": ""
   },
   {
-   "provider": "jina",
-   "query": "Raúl Alfonsín's first Minister Defense",
+   "provider": "exa",
+   "query": "Who was Raúl Alfonsín's first Minister of Defense?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.672,
+   "seconds": 1.203,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Who was Raúl Alfonsín's first Minister of Defense?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.437,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Who was Raúl Alfonsín's first Minister of Defense?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.734,
    "error": ""
   },
   {
@@ -73,13 +57,29 @@
    "query": "Who was Raúl Alfonsín's first Minister of Defense?",
    "outcome": "results",
    "results": 6,
-   "seconds": 1.672,
+   "seconds": 2.015,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Raúl Alfonsín's first Minister Defense",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.14,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Raúl Alfonsín's first Minister Defense",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.234,
    "error": ""
   }
  ],
  "search_calls_by_provider": {
-  "wikipedia": 2,
   "exa": 2,
+  "wikipedia": 2,
   "tavily": 2,
   "jina": 2
  },
@@ -87,6 +87,44 @@
  "wikimedia_429": 0,
  "wikimedia_wait_seconds": 0.0,
  "search_results": {
+  "Who was Raúl Alfonsín's first Minister of Defense?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Presidency_of_Ra%C3%BAl_Alfons%C3%ADn",
+    "title": "Presidency of Raúl Alfonsín",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Borr%C3%A1s",
+    "title": "Raúl Borrás",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Alfons%C3%ADn",
+    "title": "Raúl Alfonsín - Wikipedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://elpais.com/diario/1987/04/20/internacional/545868011_850215.html",
+    "title": "Una política militar debilitada por el destino | Internacional | EL PAÍS",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://es.wikipedia.org/wiki/Ra%C3%BAl_Borr%C3%A1s",
+    "title": "Raúl Borrás",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.argentina.gob.ar/defensa/nomina-de-presidentes-y-ministros",
+    "title": "Nómina de presidentes y ministros | Argentina.gob.ar",
+    "provider": "exa"
+   }
+  ],
   "Raúl Alfonsín's first Minister Defense": [
    {
     "rank": 1,
@@ -103,52 +141,14 @@
    {
     "rank": 3,
     "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Alfons%C3%ADn",
-    "title": "Raúl Alfonsín",
-    "provider": "jina"
-   },
-   {
-    "rank": 4,
-    "url": "https://www.minutouno.com/raul-alfonsin-a5128096",
-    "title": "Raúl Alfonsín - Minutouno.com",
+    "title": "Raúl Alfonsín - Wikipedia",
     "provider": "tavily"
    },
    {
-    "rank": 5,
+    "rank": 4,
     "url": "https://elpais.com/diario/1987/04/20/internacional/545868011_850215.html",
     "title": "Una política militar debilitada por el destino | Internacional | EL PAÍS",
     "provider": "exa"
-   },
-   {
-    "rank": 6,
-    "url": "https://www.casarosada.gob.ar/93-nuestro-pais/presidentes/47093-raul-ricardo-alfonsin-1983-1989",
-    "title": "RAÚL RICARDO ALFONSÍN (1983 - 1989)",
-    "provider": "tavily"
-   }
-  ],
-  "Who was Raúl Alfonsín's first Minister of Defense?": [
-   {
-    "rank": 1,
-    "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Borr%C3%A1s",
-    "title": "Raúl Borrás",
-    "provider": "exa"
-   },
-   {
-    "rank": 2,
-    "url": "https://en.wikipedia.org/wiki/Presidency_of_Ra%C3%BAl_Alfons%C3%ADn",
-    "title": "Presidency of Raúl Alfonsín",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 3,
-    "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Alfons%C3%ADn",
-    "title": "Raúl Alfonsín",
-    "provider": "wikipedia"
-   },
-   {
-    "rank": 4,
-    "url": "https://a.osmarks.net/content/wikipedia_en_all_maxi_2020-08/A/Antonio_Mucci",
-    "title": "Antonio Mucci",
-    "provider": "tavily"
    },
    {
     "rank": 5,
@@ -158,9 +158,9 @@
    },
    {
     "rank": 6,
-    "url": "https://www.clarin.com/sociedad/como-se-compuso-el-gabinete-de-raul-alfonsin-vice-y-ministros_0_aVdbLmTwfF.html",
-    "title": "Cómo se compuso el gabinete de Raúl Alfonsín: vice y ministros",
-    "provider": "tavily"
+    "url": "https://www.argentina.gob.ar/defensa/nomina-de-presidentes-y-ministros",
+    "title": "Nómina de presidentes y ministros | Argentina.gob.ar",
+    "provider": "exa"
    }
   ]
  },
@@ -173,80 +173,40 @@
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 313
+   "chars": 314
   },
   {
    "rank": 2,
    "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Alfons%C3%ADn",
    "site": "en.wikipedia.org",
-   "title": "Raúl Alfonsín",
+   "title": "Raúl Alfonsín - Wikipedia",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 49079
+   "chars": 49129
   },
   {
    "rank": 3,
-   "url": "https://www.minutouno.com/raul-alfonsin-a5128096",
-   "site": "minutouno.com",
-   "title": "Raúl Alfonsín - Minutouno.com",
-   "verdict": "read",
-   "note": "",
-   "via": "search provider's copy",
-   "chars": 7741
-  },
-  {
-   "rank": 4,
-   "url": "https://a.osmarks.net/content/wikipedia_en_all_maxi_2020-08/A/Antonio_Mucci",
-   "site": "a.osmarks.net",
-   "title": "Antonio Mucci",
-   "verdict": "read",
-   "note": "",
-   "via": "search provider's copy",
-   "chars": 3691
-  },
-  {
-   "rank": 5,
-   "url": "https://www.casarosada.gob.ar/93-nuestro-pais/presidentes/47093-raul-ricardo-alfonsin-1983-1989",
-   "site": "casarosada.gob.ar",
-   "title": "RAÚL RICARDO ALFONSÍN (1983 - 1989)",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 2611
-  },
-  {
-   "rank": 6,
    "url": "https://en.wikipedia.org/wiki/Presidency_of_Ra%C3%BAl_Alfons%C3%ADn",
    "site": "en.wikipedia.org",
    "title": "Presidency of Raúl Alfonsín",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 21032
+   "chars": 21068
   },
   {
-   "rank": 7,
-   "url": "https://www.clarin.com/sociedad/como-se-compuso-el-gabinete-de-raul-alfonsin-vice-y-ministros_0_aVdbLmTwfF.html",
-   "site": "clarin.com",
-   "title": "Cómo se compuso el gabinete de Raúl Alfonsín: vice y ministros",
-   "verdict": "read",
-   "note": "",
-   "via": "",
-   "chars": 6644
-  },
-  {
-   "rank": 8,
+   "rank": 4,
    "url": "https://es.wikipedia.org/wiki/Ra%C3%BAl_Borr%C3%A1s",
    "site": "es.wikipedia.org",
    "title": "Raúl Borrás",
    "verdict": "read",
    "note": "",
    "via": "",
-   "chars": 3976
+   "chars": 3990
   },
   {
-   "rank": 9,
+   "rank": 5,
    "url": "https://elpais.com/diario/1987/04/20/internacional/545868011_850215.html",
    "site": "elpais.com",
    "title": "Una política militar debilitada por el destino | Internacional | EL PAÍS",
@@ -254,6 +214,16 @@
    "note": "",
    "via": "",
    "chars": 3871
+  },
+  {
+   "rank": 6,
+   "url": "https://www.argentina.gob.ar/defensa/nomina-de-presidentes-y-ministros",
+   "site": "argentina.gob.ar",
+   "title": "Nómina de presidentes y ministros | Argentina.gob.ar",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6741
   }
  ],
  "not_picked": [],
@@ -265,13 +235,13 @@
    "start": 0,
    "context": "",
    "words": 50,
-   "text": "Raúl Borrás\nAppearance\nRaúl Borrás (1933–1985) was an Argentine politician, who served as minister of defense during the first years of the presidency of Raúl Alfonsín. He served as minister from December 10, 1983 till May 25, 1985.[1]\nReferences\n[edit]\n- ↑ Raúl Borras, ministro de Defensa argentino (in Spanish)"
+   "text": "Raúl Borrás\nAppearance\n\nRaúl Borrás (1933–1985) was an Argentine politician, who served as minister of defense during the first years of the presidency of Raúl Alfonsín. He served as minister from December 10, 1983 till May 25, 1985.[1]\nReferences\n[edit]\n- ↑ Raúl Borras, ministro de Defensa argentino (in Spanish)"
   },
   {
    "id": "P2",
    "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Alfons%C3%ADn",
    "title": "Raúl Alfonsín - Wikipedia",
-   "start": 1541,
+   "start": 1576,
    "context": "",
    "words": 88,
    "text": "Raúl Ricardo Alfonsín (Spanish pronunciation: [raˈul riˈkaɾðo alfonˈsin] ⓘ; 12 March 1927 – 31 March 2009) was an Argentine lawyer and statesman who served as president of Argentina from 10 December 1983 to 8 July 1989. He was the first democratically elected president after the National Reorganization Process. Ideologically, he identified as a radical and a social democrat, serving as the leader of the Radical Civic Union from 1983 to 1991, 1993 to 1995, 1999 to 2001 [not verified in body]. His political approach was known as \"Alfonsinism\"."
@@ -280,7 +250,7 @@
    "id": "P3",
    "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Alfons%C3%ADn",
    "title": "Raúl Alfonsín - Wikipedia",
-   "start": 4696,
+   "start": 4732,
    "context": "",
    "words": 220,
    "text": "Raúl Alfonsín was born on 12 March 1927, in the city of Chascomús, 123 km (76 mi) south of Buenos Aires. His parents, who worked as shopkeepers, were Serafín Raúl Alfonsín Ochoa and Ana María Foulkes. His father was of Galician and German descent,[1] and his mother was the daughter of Welsh immigrant Ricardo Foulkes and Falkland Islander María Elena Ford.[2] Following his elementary schooling, Raúl Alfonsín enrolled at the General San Martín Military Lyceum. Although his father disliked the military, he thought that a military high school would have a similar quality to a private school without being as expensive. Alfonsín disliked the military as well, but this education helped him to understand the military mindset.[3] He graduated after five years as a second lieutenant. He did not pursue a military career and began studying law instead. He began his studies at the National University of La Plata, and completed them at the University of Buenos Aires, graduating at the age of 23. He was not a successful lawyer: he was usually absent from his workplace and frequently in debt.[3] He married María Lorenza Barreneche, whom he met in 1949 at a masquerade ball.[4] They moved to Mendoza, La Plata, and returned to Chascomús. They had six sons, of whom only Ricardo Alfonsín would also follow a political career.[5]"
@@ -289,7 +259,7 @@
    "id": "P4",
    "url": "https://en.wikipedia.org/wiki/Presidency_of_Ra%C3%BAl_Alfons%C3%ADn",
    "title": "Presidency of Raúl Alfonsín - Wikipedia",
-   "start": 564,
+   "start": 599,
    "context": "",
    "words": 200,
    "text": "Chief among Alfonsín's inherited problems was an economic depression stemming from the 1981–82 financial collapse and its resulting US$43 billion foreign debt, with interest payments that swallowed all of Argentina's US$3 billion trade surplus. The economy recovered modestly in 1983 as a result of Bignone's lifting of wage freezes and crushing interest rates imposed by the Central Bank's \"Circular 1050;\" but inflation raged at 400%, GDP per capita remained at its lowest level since 1968 and fixed investment was 40% lower than in 1980.[1] Naming a generally center-left cabinet led by Foreign Minister Dante Caputo and Economy Minister Bernardo Grinspun (his campaign manager), Alfonsín began his administration with high approval ratings and with the fulfillment of campaign promises such as a nutritional assistance program for the 27% of Argentines under the poverty line at the time, as well as the recission of Bignone's April 1983 blanket amnesty for those guilty of human rights abuses and his September decree authorizing warrantless wiretapping. Defense Minister Raúl Borrás advised Alfonsín to remove Fabricaciones Militares, then Argentina's leading defense contractor, from the Armed Forces' control, ordering the retirement of 70 generals and admirals known for their opposition to the transfer of the lucrative contractor."
@@ -298,7 +268,7 @@
    "id": "P5",
    "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Alfons%C3%ADn",
    "title": "Raúl Alfonsín - Wikipedia",
-   "start": 16683,
+   "start": 16722,
    "context": "",
    "words": 144,
    "text": "Most of the first cabinet, organized in Chascomús, was composed of trusted colleagues of Alfonsín. Alfonsín appointed as minister of labor Antonio Mucci, who belonged to a faction of the UCR that sought to reduce the influence of Peronism among labor unions, and promptly sent a bill to Congress designed to promote independent unions.[26] Facing an economic crisis, he appointed Bernardo Grinspun as minister of the economy.[27] He appointed Aldo Neri minister of health, Dante Caputo minister of foreign relations, Antonio Tróccoli minister of interior affairs, Roque Carranza minister of public works, Carlos Alconada Aramburu minister of education, and Raúl Borrás minister of defense. Juan Carlos Pugliese led the Chamber of Deputies, and Edison Otero was the provisional President of the Senate. Many presidential negotiations took place at the Quinta de Olivos, the official residence of the president, rather than at the Casa Rosada.[28]"
@@ -307,28 +277,28 @@
    "id": "P6",
    "url": "https://en.wikipedia.org/wiki/Presidency_of_Ra%C3%BAl_Alfons%C3%ADn",
    "title": "Presidency of Raúl Alfonsín - Wikipedia",
-   "start": 9863,
+   "start": 9899,
    "context": "",
    "words": 190,
    "text": "His subsequent appointment of General Dante Caridi as Army Chief of Staff further strained relations with the military and in June, Congress passed Alfonsín's Law of Due Obedience, granting immunity to officers implicated in crimes against humanity on the basis of \"due obedience.\" This law, condemned by Amnesty International, among others, effectively halted most remaining prosecutions of Dirty War criminals. The climate of tension between those on either side of the issue was aggravated by the suspicious death in 1986 of Defense Minister Roque Carranza while at the Campo de Mayo military base[7] and by the September 1987 discovery of the body of prominent banker Osvaldo Sivak, the victim of a police-orchestrated kidnapping for a ransom of over a million US dollars.[8] During this political turn to the right, Alfonsín did manage the passage of the legalization of divorce, helping resolve the legal status of 3 million adults (1 in 6) who were separated from their spouses. He also passed the Antidiscrimination Law of 1987, a bill supported by Argentina's sizable Jewish and Gypsy communities. He was awarded the Moisés (Moses) Prize by the Argentine Jewish community for the accomplishment."
   },
   {
    "id": "P7",
-   "url": "https://a.osmarks.net/content/wikipedia_en_all_maxi_2020-08/A/Antonio_Mucci",
-   "title": "Antonio Mucci",
-   "start": 0,
-   "context": "",
-   "words": 405,
-   "text": "# Antonio Mucci\n\n**Antonio Mucci** was an Argentine politician, and Minister of Labor during the presidency of [Raúl Alfonsín](Ra%C3%BAl_Alfons%C3%ADn \"Raúl Alfonsín\"). He promoted a reduction of the influence of [Peronism](Peronism \"Peronism\") over the Argentine unions, and helped the President draft a bill for the Congress for that purpose. He resigned when the bill was rejected.\n\nNot to be confused with [Antonio Meucci](Antonio_Meucci \"Antonio Meucci\").\n\n \n\n## Bibliography\n\n* Tedesco, Laura (1999). [*Democracy in Argentina: Hope and Disillusion*](https://books.google.com/books?id=iTuzAQAAQBAJ&printsec=frontcover#v=onepage&q&f=false). United States: Frank Cass Publishers. p. 73. ISBN 978-0-714-64978-8.\n\n| Cabinet of [President](President_of_Argentina \"President of Argentina\") [Raúl Alfonsín](Ra%C3%BAl_Alfons%C3%ADn \"Raúl Alfonsín\") (1983-1989) |\n| --- |\n| [President](President_of_Argentina \"President of Argentina\") | [Raúl Alfonsín](Ra%C3%BAl_Alfons%C3%ADn \"Raúl Alfonsín\") |\n| Vice president | [Víctor Hipólito Martínez](V%C3%ADctor_Hip%C3%B3lito_Mart%C3%ADnez \"Víctor Hipólito Martínez\") |\n| Ministry of Interior | * [Antonio Tróccoli](Antonio_Tr%C3%B3ccoli \"Antonio Tróccoli\") (1983-1987) * [Enrique Nosiglia](Enrique_Nosiglia \"Enrique Nosiglia\") (1987-1989) * [Juan Carlos Pugliese](Juan_Carlos_Pugliese \"Juan Carlos Pugliese\") (1989) |\n| [Ministry of Foreign Affairs and Worship](Ministry_of_Foreign_Affairs_and_Worship \"Ministry of Foreign Affairs and Worship\") | * [Dante Caputo](Dante_Caputo \"Dante Caputo\") (1983-1989) * [Susana Ruiz Cerutti](Susana_Ruiz_Cerutti \"Susana Ruiz Cerutti\") (1989) |\n| [Ministry of Defense](Ministry_of_Defense_(Argentina) \"Ministry of Defense (Argentina)\") | * [Raúl Borrás](Ra%C3%BAl_Borr%C3%A1s \"Raúl Borrás\") (1983-1985) * [Roque Carranza](Roque_Carranza \"Roque Carranza\") (1985-1986) * [Germán López](Germ%C3%A1n_L%C3%B3pez_(politician) \"Germán López (politician)\") (1986) * [Horacio Jaunarena](Horacio_Jaunarena \"Horacio Jaunarena\") (1986-1989) |\n| Ministry of Economy | * [Bernardo Grinspun](Bernardo_Grinspun \"Bernardo Grinspun\") (1983-1985) * [Juan Vital Sourrouille](Juan_Vital_Sourrouille \"Juan Vital Sourrouille\") (1985-1989) * [Juan Carlos Pugliese](Juan_Carlos_Pugliese \"Juan Carlos Pugliese\") (1989) * Jesús Rodríguez (1989) |\n| [Ministry of Education](Ministry_of_Education_(Argentina) \"Ministry of Education (Argentina)\") | * Carlos Román Santiago Alconada Aramburu (1983-1986) * Julio Raúl Rajneri (1986-1987) * Jorge Federico Sábato (1987-1989) * José Gabriel Dumón (1989) |\n| Minister of public works | * [Roque Carranza](Roque_Carranza \"Roque Carranza\") (1983-1985) * [Roberto Tomassini](Roberto_Tomassini \"Roberto Tomassini\") (1985-1986) * Pedro Trucco (1986-1987) * [Rodolfo Terragno](Rodolfo_Terragno \"Rodolfo Terragno\") (1987-1989) * Roberto Pedro Echarte (1989) |\n| [Ministry of Labour](Ministry_of_Labour%2C_Employment_and_Social_Security_(Argentina) \"Ministry of Labour, Employment and Social Security (Argentina)\") | * [Antonio Mucci](Antonio_Mucci \"Antonio Mucci\") (1983-1984) * Juan Manuel Casella (1984) * Hugo Barrionuevo (1984-1987) * Carlos Alderete (1987) * [Ideler Tonelli](Ideler_Tonelli \"Ideler Tonelli\") (1987-1989) |\n| Ministry of Health and Social Development | * Aldo Neri (1983-1986) * Conrado Storani (1986-1987) * Ricardo Barrios Arrechea (1987-1989) * Enrique Beveraggi (1989) |\n\n  \n\nThis article is issued from [Wikipedia](https://en.wikipedia.org/wiki/?title=Antonio_Mucci&oldid=911435294 \"Last edited on 2019-08-18\"). The text is licensed under [Creative Commons - Attribution - Sharealike](https://creativecommons.org/licenses/by-sa/4.0/). Additional terms may apply for the media files."
-  },
-  {
-   "id": "P8",
    "url": "https://en.wikipedia.org/wiki/Presidency_of_Ra%C3%BAl_Alfons%C3%ADn",
    "title": "Presidency of Raúl Alfonsín - Wikipedia",
-   "start": 2885,
+   "start": 2920,
    "context": "",
    "words": 176,
    "text": "Alfonsín had leading members of leftist groups prosecuted, leading to jail sentences for, among others, Montoneros leader Mario Firmenich. He sought to improve relations with Peronists by pardoning former President Isabel Perón in May 1984 for her prominent role in the early stages of the Dirty War against dissidents and for her alleged embezzlement of public funds, though his introduction of legislation providing for secret ballot labor union elections led to opposition by the CGT, Argentina's largest, and handed his administration its first defeat when the Senate struck it down by one vote.\nRelations with the United States suffered when Alfonsín terminated the previous regime's support for the Contras. Two meetings with U.S. President Ronald Reagan failed to bring economic concessions towards Argentina. Alfonsín initiated the first diplomatic contact with the United Kingdom since the Falklands War two years earlier, resulting in the lifting of British trade sanctions. Proposing a Treaty with Chile ending a border dispute over the Beagle Channel, he put the issue before voters in a referendum and won its approval with 82%.[2]"
+  },
+  {
+   "id": "P8",
+   "url": "https://es.wikipedia.org/wiki/Ra%C3%BAl_Borr%C3%A1s",
+   "title": "Raúl Borrás - Wikipedia, la enciclopedia libre",
+   "start": 3423,
+   "context": "",
+   "words": 97,
+   "text": "Familia\n[editar]\nSu hijo Raúl Borrás fue candidato a diputado provincial por la Unión Cívica Radical y jefe de campaña de Ricardo Alfonsín (hijo del presidente Alfonsín) en 2011.\nReferencias\n[editar]\n- ↑ Diccionario biográfico radical.\n- ↑ «Raúl Borras: 25.º aniversario de su fallecimiento», artículo en el sitio web Ahora Info.\n- ↑ «Raúl Alfonsín: el símbolo de la democracia (II)», artículo de María Seoane, en el diario Clarín del 1 de abril de 2009.\n- ↑ «Raúl Borras, ministro de Defensa argentino», artículo en el diario El País (Madrid) del 28 de mayo de 1985."
   }
  ],
  "finding": {
@@ -337,7 +307,7 @@
  },
  "prompt": {
   "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-16. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
-  "user": "QUESTION:\nWho was Raúl Alfonsín's first Minister of Defense?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Raúl Borrás - Wikipedia)\nRaúl Borrás\nAppearance\nRaúl Borrás (1933–1985) was an Argentine politician, who served as minister of defense during the first years of the presidency of Raúl Alfonsín. He served as minister from December 10, 1983 till May 25, 1985.[1]\nReferences\n[edit]\n- ↑ Raúl Borras, ministro de Defensa argentino (in Spanish)\n\n[P2] (from Raúl Alfonsín - Wikipedia)\nRaúl Ricardo Alfonsín (Spanish pronunciation: [raˈul riˈkaɾðo alfonˈsin] ⓘ; 12 March 1927 – 31 March 2009) was an Argentine lawyer and statesman who served as president of Argentina from 10 December 1983 to 8 July 1989. He was the first democratically elected president after the National Reorganization Process. Ideologically, he identified as a radical and a social democrat, serving as the leader of the Radical Civic Union from 1983 to 1991, 1993 to 1995, 1999 to 2001 [not verified in body]. His political approach was known as \"Alfonsinism\".\n\n[P3] (from Raúl Alfonsín - Wikipedia)\nRaúl Alfonsín was born on 12 March 1927, in the city of Chascomús, 123 km (76 mi) south of Buenos Aires. His parents, who worked as shopkeepers, were Serafín Raúl Alfonsín Ochoa and Ana María Foulkes. His father was of Galician and German descent,[1] and his mother was the daughter of Welsh immigrant Ricardo Foulkes and Falkland Islander María Elena Ford.[2] Following his elementary schooling, Raúl Alfonsín enrolled at the General San Martín Military Lyceum. Although his father disliked the military, he thought that a military high school would have a similar quality to a private school without being as expensive. Alfonsín disliked the military as well, but this education helped him to understand the military mindset.[3] He graduated after five years as a second lieutenant. He did not pursue a military career and began studying law instead. He began his studies at the National University of La Plata, and completed them at the University of Buenos Aires, graduating at the age of 23. He was not a successful lawyer: he was usually absent from his workplace and frequently in debt.[3] He married María Lorenza Barreneche, whom he met in 1949 at a masquerade ball.[4] They moved to Mendoza, La Plata, and returned to Chascomús. They had six sons, of whom only Ricardo Alfonsín would also follow a political career.[5]\n\n[P4] (from Presidency of Raúl Alfonsín - Wikipedia)\nChief among Alfonsín's inherited problems was an economic depression stemming from the 1981–82 financial collapse and its resulting US$43 billion foreign debt, with interest payments that swallowed all of Argentina's US$3 billion trade surplus. The economy recovered modestly in 1983 as a result of Bignone's lifting of wage freezes and crushing interest rates imposed by the Central Bank's \"Circular 1050;\" but inflation raged at 400%, GDP per capita remained at its lowest level since 1968 and fixed investment was 40% lower than in 1980.[1] Naming a generally center-left cabinet led by Foreign Minister Dante Caputo and Economy Minister Bernardo Grinspun (his campaign manager), Alfonsín began his administration with high approval ratings and with the fulfillment of campaign promises such as a nutritional assistance program for the 27% of Argentines under the poverty line at the time, as well as the recission of Bignone's April 1983 blanket amnesty for those guilty of human rights abuses and his September decree authorizing warrantless wiretapping. Defense Minister Raúl Borrás advised Alfonsín to remove Fabricaciones Militares, then Argentina's leading defense contractor, from the Armed Forces' control, ordering the retirement of 70 generals and admirals known for their opposition to the transfer of the lucrative contractor.\n\n[P5] (from Raúl Alfonsín - Wikipedia)\nMost of the first cabinet, organized in Chascomús, was composed of trusted colleagues of Alfonsín. Alfonsín appointed as minister of labor Antonio Mucci, who belonged to a faction of the UCR that sought to reduce the influence of Peronism among labor unions, and promptly sent a bill to Congress designed to promote independent unions.[26] Facing an economic crisis, he appointed Bernardo Grinspun as minister of the economy.[27] He appointed Aldo Neri minister of health, Dante Caputo minister of foreign relations, Antonio Tróccoli minister of interior affairs, Roque Carranza minister of public works, Carlos Alconada Aramburu minister of education, and Raúl Borrás minister of defense. Juan Carlos Pugliese led the Chamber of Deputies, and Edison Otero was the provisional President of the Senate. Many presidential negotiations took place at the Quinta de Olivos, the official residence of the president, rather than at the Casa Rosada.[28]\n\n[P6] (from Presidency of Raúl Alfonsín - Wikipedia)\nHis subsequent appointment of General Dante Caridi as Army Chief of Staff further strained relations with the military and in June, Congress passed Alfonsín's Law of Due Obedience, granting immunity to officers implicated in crimes against humanity on the basis of \"due obedience.\" This law, condemned by Amnesty International, among others, effectively halted most remaining prosecutions of Dirty War criminals. The climate of tension between those on either side of the issue was aggravated by the suspicious death in 1986 of Defense Minister Roque Carranza while at the Campo de Mayo military base[7] and by the September 1987 discovery of the body of prominent banker Osvaldo Sivak, the victim of a police-orchestrated kidnapping for a ransom of over a million US dollars.[8] During this political turn to the right, Alfonsín did manage the passage of the legalization of divorce, helping resolve the legal status of 3 million adults (1 in 6) who were separated from their spouses. He also passed the Antidiscrimination Law of 1987, a bill supported by Argentina's sizable Jewish and Gypsy communities. He was awarded the Moisés (Moses) Prize by the Argentine Jewish community for the accomplishment.\n\n[P7] (from Antonio Mucci)\n# Antonio Mucci\n\n**Antonio Mucci** was an Argentine politician, and Minister of Labor during the presidency of [Raúl Alfonsín](Ra%C3%BAl_Alfons%C3%ADn \"Raúl Alfonsín\"). He promoted a reduction of the influence of [Peronism](Peronism \"Peronism\") over the Argentine unions, and helped the President draft a bill for the Congress for that purpose. He resigned when the bill was rejected.\n\nNot to be confused with [Antonio Meucci](Antonio_Meucci \"Antonio Meucci\").\n\n \n\n## Bibliography\n\n* Tedesco, Laura (1999). [*Democracy in Argentina: Hope and Disillusion*](https://books.google.com/books?id=iTuzAQAAQBAJ&printsec=frontcover#v=onepage&q&f=false). United States: Frank Cass Publishers. p. 73. ISBN 978-0-714-64978-8.\n\n| Cabinet of [President](President_of_Argentina \"President of Argentina\") [Raúl Alfonsín](Ra%C3%BAl_Alfons%C3%ADn \"Raúl Alfonsín\") (1983-1989) |\n| --- |\n| [President](President_of_Argentina \"President of Argentina\") | [Raúl Alfonsín](Ra%C3%BAl_Alfons%C3%ADn \"Raúl Alfonsín\") |\n| Vice president | [Víctor Hipólito Martínez](V%C3%ADctor_Hip%C3%B3lito_Mart%C3%ADnez \"Víctor Hipólito Martínez\") |\n| Ministry of Interior | * [Antonio Tróccoli](Antonio_Tr%C3%B3ccoli \"Antonio Tróccoli\") (1983-1987) * [Enrique Nosiglia](Enrique_Nosiglia \"Enrique Nosiglia\") (1987-1989) * [Juan Carlos Pugliese](Juan_Carlos_Pugliese \"Juan Carlos Pugliese\") (1989) |\n| [Ministry of Foreign Affairs and Worship](Ministry_of_Foreign_Affairs_and_Worship \"Ministry of Foreign Affairs and Worship\") | * [Dante Caputo](Dante_Caputo \"Dante Caputo\") (1983-1989) * [Susana Ruiz Cerutti](Susana_Ruiz_Cerutti \"Susana Ruiz Cerutti\") (1989) |\n| [Ministry of Defense](Ministry_of_Defense_(Argentina) \"Ministry of Defense (Argentina)\") | * [Raúl Borrás](Ra%C3%BAl_Borr%C3%A1s \"Raúl Borrás\") (1983-1985) * [Roque Carranza](Roque_Carranza \"Roque Carranza\") (1985-1986) * [Germán López](Germ%C3%A1n_L%C3%B3pez_(politician) \"Germán López (politician)\") (1986) * [Horacio Jaunarena](Horacio_Jaunarena \"Horacio Jaunarena\") (1986-1989) |\n| Ministry of Economy | * [Bernardo Grinspun](Bernardo_Grinspun \"Bernardo Grinspun\") (1983-1985) * [Juan Vital Sourrouille](Juan_Vital_Sourrouille \"Juan Vital Sourrouille\") (1985-1989) * [Juan Carlos Pugliese](Juan_Carlos_Pugliese \"Juan Carlos Pugliese\") (1989) * Jesús Rodríguez (1989) |\n| [Ministry of Education](Ministry_of_Education_(Argentina) \"Ministry of Education (Argentina)\") | * Carlos Román Santiago Alconada Aramburu (1983-1986) * Julio Raúl Rajneri (1986-1987) * Jorge Federico Sábato (1987-1989) * José Gabriel Dumón (1989) |\n| Minister of public works | * [Roque Carranza](Roque_Carranza \"Roque Carranza\") (1983-1985) * [Roberto Tomassini](Roberto_Tomassini \"Roberto Tomassini\") (1985-1986) * Pedro Trucco (1986-1987) * [Rodolfo Terragno](Rodolfo_Terragno \"Rodolfo Terragno\") (1987-1989) * Roberto Pedro Echarte (1989) |\n| [Ministry of Labour](Ministry_of_Labour%2C_Employment_and_Social_Security_(Argentina) \"Ministry of Labour, Employment and Social Security (Argentina)\") | * [Antonio Mucci](Antonio_Mucci \"Antonio Mucci\") (1983-1984) * Juan Manuel Casella (1984) * Hugo Barrionuevo (1984-1987) * Carlos Alderete (1987) * [Ideler Tonelli](Ideler_Tonelli \"Ideler Tonelli\") (1987-1989) |\n| Ministry of Health and Social Development | * Aldo Neri (1983-1986) * Conrado Storani (1986-1987) * Ricardo Barrios Arrechea (1987-1989) * Enrique Beveraggi (1989) |\n\n  \n\nThis article is issued from [Wikipedia](https://en.wikipedia.org/wiki/?title=Antonio_Mucci&oldid=911435294 \"Last edited on 2019-08-18\"). The text is licensed under [Creative Commons - Attribution - Sharealike](https://creativecommons.org/licenses/by-sa/4.0/). Additional terms may apply for the media files.\n\n[P8] (from Presidency of Raúl Alfonsín - Wikipedia)\nAlfonsín had leading members of leftist groups prosecuted, leading to jail sentences for, among others, Montoneros leader Mario Firmenich. He sought to improve relations with Peronists by pardoning former President Isabel Perón in May 1984 for her prominent role in the early stages of the Dirty War against dissidents and for her alleged embezzlement of public funds, though his introduction of legislation providing for secret ballot labor union elections led to opposition by the CGT, Argentina's largest, and handed his administration its first defeat when the Senate struck it down by one vote.\nRelations with the United States suffered when Alfonsín terminated the previous regime's support for the Contras. Two meetings with U.S. President Ronald Reagan failed to bring economic concessions towards Argentina. Alfonsín initiated the first diplomatic contact with the United Kingdom since the Falklands War two years earlier, resulting in the lifting of British trade sanctions. Proposing a Treaty with Chile ending a border dispute over the Beagle Channel, he put the issue before voters in a referendum and won its approval with 82%.[2]\n"
+  "user": "QUESTION:\nWho was Raúl Alfonsín's first Minister of Defense?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Raúl Borrás - Wikipedia)\nRaúl Borrás\nAppearance\n\nRaúl Borrás (1933–1985) was an Argentine politician, who served as minister of defense during the first years of the presidency of Raúl Alfonsín. He served as minister from December 10, 1983 till May 25, 1985.[1]\nReferences\n[edit]\n- ↑ Raúl Borras, ministro de Defensa argentino (in Spanish)\n\n[P2] (from Raúl Alfonsín - Wikipedia)\nRaúl Ricardo Alfonsín (Spanish pronunciation: [raˈul riˈkaɾðo alfonˈsin] ⓘ; 12 March 1927 – 31 March 2009) was an Argentine lawyer and statesman who served as president of Argentina from 10 December 1983 to 8 July 1989. He was the first democratically elected president after the National Reorganization Process. Ideologically, he identified as a radical and a social democrat, serving as the leader of the Radical Civic Union from 1983 to 1991, 1993 to 1995, 1999 to 2001 [not verified in body]. His political approach was known as \"Alfonsinism\".\n\n[P3] (from Raúl Alfonsín - Wikipedia)\nRaúl Alfonsín was born on 12 March 1927, in the city of Chascomús, 123 km (76 mi) south of Buenos Aires. His parents, who worked as shopkeepers, were Serafín Raúl Alfonsín Ochoa and Ana María Foulkes. His father was of Galician and German descent,[1] and his mother was the daughter of Welsh immigrant Ricardo Foulkes and Falkland Islander María Elena Ford.[2] Following his elementary schooling, Raúl Alfonsín enrolled at the General San Martín Military Lyceum. Although his father disliked the military, he thought that a military high school would have a similar quality to a private school without being as expensive. Alfonsín disliked the military as well, but this education helped him to understand the military mindset.[3] He graduated after five years as a second lieutenant. He did not pursue a military career and began studying law instead. He began his studies at the National University of La Plata, and completed them at the University of Buenos Aires, graduating at the age of 23. He was not a successful lawyer: he was usually absent from his workplace and frequently in debt.[3] He married María Lorenza Barreneche, whom he met in 1949 at a masquerade ball.[4] They moved to Mendoza, La Plata, and returned to Chascomús. They had six sons, of whom only Ricardo Alfonsín would also follow a political career.[5]\n\n[P4] (from Presidency of Raúl Alfonsín - Wikipedia)\nChief among Alfonsín's inherited problems was an economic depression stemming from the 1981–82 financial collapse and its resulting US$43 billion foreign debt, with interest payments that swallowed all of Argentina's US$3 billion trade surplus. The economy recovered modestly in 1983 as a result of Bignone's lifting of wage freezes and crushing interest rates imposed by the Central Bank's \"Circular 1050;\" but inflation raged at 400%, GDP per capita remained at its lowest level since 1968 and fixed investment was 40% lower than in 1980.[1] Naming a generally center-left cabinet led by Foreign Minister Dante Caputo and Economy Minister Bernardo Grinspun (his campaign manager), Alfonsín began his administration with high approval ratings and with the fulfillment of campaign promises such as a nutritional assistance program for the 27% of Argentines under the poverty line at the time, as well as the recission of Bignone's April 1983 blanket amnesty for those guilty of human rights abuses and his September decree authorizing warrantless wiretapping. Defense Minister Raúl Borrás advised Alfonsín to remove Fabricaciones Militares, then Argentina's leading defense contractor, from the Armed Forces' control, ordering the retirement of 70 generals and admirals known for their opposition to the transfer of the lucrative contractor.\n\n[P5] (from Raúl Alfonsín - Wikipedia)\nMost of the first cabinet, organized in Chascomús, was composed of trusted colleagues of Alfonsín. Alfonsín appointed as minister of labor Antonio Mucci, who belonged to a faction of the UCR that sought to reduce the influence of Peronism among labor unions, and promptly sent a bill to Congress designed to promote independent unions.[26] Facing an economic crisis, he appointed Bernardo Grinspun as minister of the economy.[27] He appointed Aldo Neri minister of health, Dante Caputo minister of foreign relations, Antonio Tróccoli minister of interior affairs, Roque Carranza minister of public works, Carlos Alconada Aramburu minister of education, and Raúl Borrás minister of defense. Juan Carlos Pugliese led the Chamber of Deputies, and Edison Otero was the provisional President of the Senate. Many presidential negotiations took place at the Quinta de Olivos, the official residence of the president, rather than at the Casa Rosada.[28]\n\n[P6] (from Presidency of Raúl Alfonsín - Wikipedia)\nHis subsequent appointment of General Dante Caridi as Army Chief of Staff further strained relations with the military and in June, Congress passed Alfonsín's Law of Due Obedience, granting immunity to officers implicated in crimes against humanity on the basis of \"due obedience.\" This law, condemned by Amnesty International, among others, effectively halted most remaining prosecutions of Dirty War criminals. The climate of tension between those on either side of the issue was aggravated by the suspicious death in 1986 of Defense Minister Roque Carranza while at the Campo de Mayo military base[7] and by the September 1987 discovery of the body of prominent banker Osvaldo Sivak, the victim of a police-orchestrated kidnapping for a ransom of over a million US dollars.[8] During this political turn to the right, Alfonsín did manage the passage of the legalization of divorce, helping resolve the legal status of 3 million adults (1 in 6) who were separated from their spouses. He also passed the Antidiscrimination Law of 1987, a bill supported by Argentina's sizable Jewish and Gypsy communities. He was awarded the Moisés (Moses) Prize by the Argentine Jewish community for the accomplishment.\n\n[P7] (from Presidency of Raúl Alfonsín - Wikipedia)\nAlfonsín had leading members of leftist groups prosecuted, leading to jail sentences for, among others, Montoneros leader Mario Firmenich. He sought to improve relations with Peronists by pardoning former President Isabel Perón in May 1984 for her prominent role in the early stages of the Dirty War against dissidents and for her alleged embezzlement of public funds, though his introduction of legislation providing for secret ballot labor union elections led to opposition by the CGT, Argentina's largest, and handed his administration its first defeat when the Senate struck it down by one vote.\nRelations with the United States suffered when Alfonsín terminated the previous regime's support for the Contras. Two meetings with U.S. President Ronald Reagan failed to bring economic concessions towards Argentina. Alfonsín initiated the first diplomatic contact with the United Kingdom since the Falklands War two years earlier, resulting in the lifting of British trade sanctions. Proposing a Treaty with Chile ending a border dispute over the Beagle Channel, he put the issue before voters in a referendum and won its approval with 82%.[2]\n\n[P8] (from Raúl Borrás - Wikipedia, la enciclopedia libre)\nFamilia\n[editar]\nSu hijo Raúl Borrás fue candidato a diputado provincial por la Unión Cívica Radical y jefe de campaña de Ricardo Alfonsín (hijo del presidente Alfonsín) en 2011.\nReferencias\n[editar]\n- ↑ Diccionario biográfico radical.\n- ↑ «Raúl Borras: 25.º aniversario de su fallecimiento», artículo en el sitio web Ahora Info.\n- ↑ «Raúl Alfonsín: el símbolo de la democracia (II)», artículo de María Seoane, en el diario Clarín del 1 de abril de 2009.\n- ↑ «Raúl Borras, ministro de Defensa argentino», artículo en el diario El País (Madrid) del 28 de mayo de 1985.\n"
  },
  "request": {
   "model": "openai/gpt-oss-120b",
@@ -727,11 +697,11 @@
   },
   "temperature": 0
  },
- "input_tokens": 3381,
+ "input_tokens": 2359,
  "input_tokens_system": 552,
- "input_tokens_user": 2829,
+ "input_tokens_user": 1807,
  "schema_tokens": 1782,
  "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
  "errors": [],
- "seconds": 10.9
+ "seconds": 7.3
 }

@@ -3,8 +3,8 @@
 **Question:** What is the boiling point of water at sea level in degrees Fahrenheit?
 
 Category: fact · as_of: - · mode rounds, budget standard
-Input tokens: 2225 (system 552, user 1673; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 8.7.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1792 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 13.2.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 8.7.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | boiling point water sea level degrees Fahrenheit | results | 6 | 1.047 |  |
-| exa | boiling point water sea level degrees Fahrenheit | results | 6 | 1.047 |  |
-| exa | What is the boiling point of water at sea level in degrees Fahrenheit? | results | 6 | 1.047 |  |
-| tavily | What is the boiling point of water at sea level in degrees Fahrenheit? | results | 6 | 1.109 |  |
-| jina | What is the boiling point of water at sea level in degrees Fahrenheit? | results | 6 | 1.469 |  |
-| wikipedia | What is the boiling point of water at sea level in degrees Fahrenheit? | results | 6 | 1.5 |  |
-| tavily | boiling point water sea level degrees Fahrenheit | results | 6 | 1.672 |  |
-| jina | boiling point water sea level degrees Fahrenheit | results | 6 | 3.5 |  |
+| exa | What is the boiling point of water at sea level in degrees Fahrenheit? | results | 6 | 1.0 |  |
+| wikipedia | boiling point water sea level degrees Fahrenheit | results | 6 | 1.016 |  |
+| exa | boiling point water sea level degrees Fahrenheit | results | 6 | 1.11 |  |
+| tavily | What is the boiling point of water at sea level in degrees Fahrenheit? | results | 6 | 1.235 |  |
+| wikipedia | What is the boiling point of water at sea level in degrees Fahrenheit? | results | 6 | 1.532 |  |
+| tavily | boiling point water sea level degrees Fahrenheit | results | 6 | 2.063 |  |
+| jina | boiling point water sea level degrees Fahrenheit | results | 6 | 3.375 |  |
+| jina | What is the boiling point of water at sea level in degrees Fahrenheit? | results | 6 | 3.453 |  |
 
 Retries after rate limits: 0.
 
@@ -31,13 +31,13 @@ Retries after rate limits: 0.
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
 | 1 | read | completewaterguide.com | What Is the Boiling Point of Water? (°F, °C and Altitude) |  | https://completewaterguide.com/what-is-the-boiling-point-of-water |
-| 2 | read | en.wikipedia.org | Boiling point |  | https://en.wikipedia.org/wiki/Boiling_point |
-| 3 | read | en.wikipedia.org | Fahrenheit |  | https://en.wikipedia.org/wiki/Fahrenheit |
-| 4 | read | ebsco.com | Boiling points \| Science \| Research Starters \| EBSCOhost |  | https://www.ebsco.com/research-starters/science/boiling-points#:~:text=For%20instance%2C%20water%2C%20a%20common,molecular%20structure%20and%20vapor%20pressures. |
-| 5 | read | whatscookingamerica.net | How To Boil Water, Boiling Points Of Water, Whats Cooking America |  | https://whatscookingamerica.net/boilpoint.htm |
-| 6 | blocked | glossary.ametsoc.org | boiling point - Glossary of Meteorology | HTTP 403 | https://glossary.ametsoc.org/wiki/boiling-point/ |
+| 2 | read | kitchenfact.com | At What Temperature Does Water Boil at Sea Level Explained |  (via search provider's copy) | https://kitchenfact.com/at-what-temperature-does-water-boil-at-sea-level |
+| 3 | read | en.wikipedia.org | Boiling point |  | https://en.wikipedia.org/wiki/Boiling_point |
+| 4 | read | en.wikipedia.org | Fahrenheit |  | https://en.wikipedia.org/wiki/Fahrenheit |
+| 5 | read | ebsco.com | Boiling points \| Science \| Research Starters \| EBSCOhost |  | https://www.ebsco.com/research-starters/science/boiling-points#:~:text=For%20instance%2C%20water%2C%20a%20common,molecular%20structure%20and%20vapor%20pressures. |
+| 6 | blocked | sciencenotes.org | Boiling Point of Water - What Temperature Does Water Boil? | HTTP 403 | https://sciencenotes.org/boiling-point-of-water-what-temperature-does-water-boil/ |
 | 7 | read | nchfp.uga.edu | Temperatures at which Water Boils at Different Elevations - National Center for Home Food Preservation |  | https://nchfp.uga.edu/how/can/general-information/temperatures-at-which-water-boils-at-different-elevations |
-| 8 | read | pubs.usgs.gov | gip219.pdf - Water Science School [Bookmark] |  | https://pubs.usgs.gov/gip/219/gip219.pdf |
+| 8 | not needed | pubs.usgs.gov | gip219.pdf - Water Science School [Bookmark] |  | https://pubs.usgs.gov/gip/219/gip219.pdf |
 
 ## Search results not picked
 
@@ -85,28 +85,31 @@ Boiling Point of Water
 At sea level, water boils at 212 degrees Fahrenheit(212°F) or 100 degrees Celsius (100°C). Water’s boiling point changes as altitude is increased or decreased. For example, at 1,000 feet below sea level, water boils at 213.9°F (101.1°C). At 1,000 feet above sea level, water’s boiling point is 210.1°F (98.9°C). At 10,000 feet above sea level, water boils at 193.2°F (89.6°C).
 ````
 
-### P4: How To Boil Water, Boiling Points Of Water, Whats Cooking America (132 words)
-
-https://whatscookingamerica.net/boilpoint.htm  
-
-````text
-Sea Level:  Water boils at 212 degrees F.  and simmers at 190 degrees F.
-Tepid Water – 85 to 105 degrees F. – The water is comparable to the temperature of the human body.
-Warm Water – 115 to 120 degrees F. – The water is touchable but not hot.
-Hot Water – 130 to 135 degrees F. – The water is too hot to touch without injury.
-Poach – 160 to 180 degrees F. – The water is beginning to move, to shiver.
-Simmer – 185 to 200 degrees F. – There is movement, and little bubbles appear in the water.
-Slow Boil – 205 degrees F. – There is more movement and noticeably larger bubbles.
-Real Boil – 212 degrees F. – The water is rolling, vigorously bubbling, and steaming.
-````
-
-### P5: Fahrenheit - Wikipedia (170 words)
+### P4: Fahrenheit - Wikipedia (170 words)
 
 https://en.wikipedia.org/wiki/Fahrenheit  
 
 ````text
 The Fahrenheit scale (/ˈfærənhaɪt, ˈfɑːr-/) is a temperature scale based on one proposed in 1724 by Daniel Gabriel Fahrenheit (1686–1736).[1] It uses the degree Fahrenheit (symbol: °F) as the unit. Several accounts of how he originally defined his scale exist, but the original paper suggests the lower defining point, 0 °F, was established as the freezing temperature of a solution of brine made from a mixture of water, ice, and ammonium chloride (a salt).[2][3] The other limit established was his best estimate of the average human body temperature, originally set at 90 °F, then 96 °F (about 2.6 °F less than the modern value because the scale was later redefined).[2]
 For much of the 20th century, the Fahrenheit scale was defined by two fixed points with a 180 °F separation: the temperature at which pure water freezes was defined as 32 °F and the boiling point of water was defined to be 212 °F, both at sea level and under standard atmospheric pressure. It is now formally defined using kelvins.[4][5]
+````
+
+### P5: At What Temperature Does Water Boil at Sea Level Explained (137 words)
+
+https://kitchenfact.com/at-what-temperature-does-water-boil-at-sea-level  
+
+````text
+**Meta Title:** At What Temperature Does Water Boil at Sea Level?  
+ **URL Slug:** at-what-temperature-does-water-boil-at-sea-level
+
+## Key Takeaways
+
+* **Standard Boiling Point:** Water boils at 100 degrees Celsius (212 degrees Fahrenheit) at sea level under standard atmospheric pressure.
+* **Atmospheric Pressure Matters:** The weight of the air pushing down on water determines when it reaches its boiling temperature.
+* **Altitude Changes Everything:** At higher elevations, lower pressure means water boils at a lower temperature, which affects cooking times significantly.
+* **Boiling Is a Phase Transition:** Water molecules gain enough thermal energy to escape the liquid state and become steam vapor.
+* **Practical Cooking Impact:** Knowing the boiling point helps you adjust recipes, cooking times, and water temperatures for better results.
+* **Vapor Pressure Is Key:** Boiling occurs when the vapor pressure of water equals the surrounding atmospheric pressure.
 ````
 
 ### P6: What Is the Boiling Point of Water? (°F, °C and Altitude) (154 words)
@@ -132,13 +135,15 @@ The boiling point is the specific temperature at which a liquid transitions to g
 Different liquids have varying boiling points based on their molecular structure and vapor pressures. For example, ethanol has a boiling point of 173°F (78.4°C), while sulfuric acid reaches boiling at 590°F (310°C). Additionally, the phenomenon of boiling-point elevation occurs when a nonvolatile solute is added to a liquid, raising its boiling point, as seen when salt is dissolved in water. Understanding boiling points is essential in fields like chemistry and cooking, as it influences both scientific experiments and everyday practices.
 ````
 
-### P8: How To Boil Water, Boiling Points Of Water, Whats Cooking America (120 words)
+### P8: Boiling points \| Science \| Research Starters \| EBSCOhost (165 words)
 
-https://whatscookingamerica.net/boilpoint.htm  
+https://www.ebsco.com/research-starters/science/boiling-points#:~:text=For%20instance%2C%20water%2C%20a%20common,molecular%20structure%20and%20vapor%20pressures.  
 
 ````text
-Water will boil at high altitudes, but it is not as hot as boiling water at sea level. This is because the air pressure is lower at high elevations. Boiling occurs when the water is hot enough to have the same pressure as the surrounding air, so that it can form bubbles. At high altitudes, air pressure is lower than at sea level, so the water does not have to get so hot to get to boiling.
-Because the temperature of the boiling water is lower at high elevations than at sea level, it takes longer to cook at higher altitudes than at sea level. The speed that food cooks is not related to the time it takes to boil.
+A liquid’s boiling point also changes with boiling-point elevation, a phenomenon in which adding a nonvolatile solute to a liquid will increase the boiling point of the liquid. This means that impurities in the liquid increase its boiling point. For example, salted water has a higher boiling point than plain water. The boiling-point elevation is dependent on the number of particles that are in the liquid. The Clausius-Clapeyron equation, as well as Raoult’s law, can be used to compute the boiling-point elevation.
+Once a liquid is boiling, its temperature remains the same. Adding more heat will not increase the liquid’s temperature.
+Boiling Point of Water
+At sea level, water boils at 212 degrees Fahrenheit(212°F) or 100 degrees Celsius (100°C). Water’s boiling point changes as altitude is increased or decreased. For example, at 1,000 feet below sea level, water boils at 213.9°F (101.1°C). At 1,000 feet above sea level, water’s boiling point is 210.1°F (98.9°C). At 10,000 feet above sea level, water boils at 193.2°F (89.6°C).
 ````
 
 ## Prompt as sent
@@ -194,19 +199,22 @@ Once a liquid is boiling, its temperature remains the same. Adding more heat wil
 Boiling Point of Water
 At sea level, water boils at 212 degrees Fahrenheit(212°F) or 100 degrees Celsius (100°C). Water’s boiling point changes as altitude is increased or decreased. For example, at 1,000 feet below sea level, water boils at 213.9°F (101.1°C). At 1,000 feet above sea level, water’s boiling point is 210.1°F (98.9°C). At 10,000 feet above sea level, water boils at 193.2°F (89.6°C).
 
-[P4] (from How To Boil Water, Boiling Points Of Water, Whats Cooking America)
-Sea Level:  Water boils at 212 degrees F.  and simmers at 190 degrees F.
-Tepid Water – 85 to 105 degrees F. – The water is comparable to the temperature of the human body.
-Warm Water – 115 to 120 degrees F. – The water is touchable but not hot.
-Hot Water – 130 to 135 degrees F. – The water is too hot to touch without injury.
-Poach – 160 to 180 degrees F. – The water is beginning to move, to shiver.
-Simmer – 185 to 200 degrees F. – There is movement, and little bubbles appear in the water.
-Slow Boil – 205 degrees F. – There is more movement and noticeably larger bubbles.
-Real Boil – 212 degrees F. – The water is rolling, vigorously bubbling, and steaming.
-
-[P5] (from Fahrenheit - Wikipedia)
+[P4] (from Fahrenheit - Wikipedia)
 The Fahrenheit scale (/ˈfærənhaɪt, ˈfɑːr-/) is a temperature scale based on one proposed in 1724 by Daniel Gabriel Fahrenheit (1686–1736).[1] It uses the degree Fahrenheit (symbol: °F) as the unit. Several accounts of how he originally defined his scale exist, but the original paper suggests the lower defining point, 0 °F, was established as the freezing temperature of a solution of brine made from a mixture of water, ice, and ammonium chloride (a salt).[2][3] The other limit established was his best estimate of the average human body temperature, originally set at 90 °F, then 96 °F (about 2.6 °F less than the modern value because the scale was later redefined).[2]
 For much of the 20th century, the Fahrenheit scale was defined by two fixed points with a 180 °F separation: the temperature at which pure water freezes was defined as 32 °F and the boiling point of water was defined to be 212 °F, both at sea level and under standard atmospheric pressure. It is now formally defined using kelvins.[4][5]
+
+[P5] (from At What Temperature Does Water Boil at Sea Level Explained)
+**Meta Title:** At What Temperature Does Water Boil at Sea Level?  
+ **URL Slug:** at-what-temperature-does-water-boil-at-sea-level
+
+## Key Takeaways
+
+* **Standard Boiling Point:** Water boils at 100 degrees Celsius (212 degrees Fahrenheit) at sea level under standard atmospheric pressure.
+* **Atmospheric Pressure Matters:** The weight of the air pushing down on water determines when it reaches its boiling temperature.
+* **Altitude Changes Everything:** At higher elevations, lower pressure means water boils at a lower temperature, which affects cooking times significantly.
+* **Boiling Is a Phase Transition:** Water molecules gain enough thermal energy to escape the liquid state and become steam vapor.
+* **Practical Cooking Impact:** Knowing the boiling point helps you adjust recipes, cooking times, and water temperatures for better results.
+* **Vapor Pressure Is Key:** Boiling occurs when the vapor pressure of water equals the surrounding atmospheric pressure.
 
 [P6] (from What Is the Boiling Point of Water? (°F, °C and Altitude))
 212°F, which is 100°C, at sea level. The Celsius scale was built around water: 0°C is where it freezes and 100°C is where it boils at normal sea-level pressure. The USGS gives the matching freezing point as “32° Fahrenheit (°F) (0° Celsius).”
@@ -221,9 +229,11 @@ Boiling points
 The boiling point is the specific temperature at which a liquid transitions to gas, occurring when its vapor pressure matches the external atmospheric pressure. This process, known as vaporization, is influenced by several factors, including the nature of the liquid's molecules, their intermolecular forces, and the surrounding environmental pressure. For instance, water, a common reference point, boils at 212°F (100°C) at sea level, but this temperature decreases with increasing altitude due to lower atmospheric pressure.
 Different liquids have varying boiling points based on their molecular structure and vapor pressures. For example, ethanol has a boiling point of 173°F (78.4°C), while sulfuric acid reaches boiling at 590°F (310°C). Additionally, the phenomenon of boiling-point elevation occurs when a nonvolatile solute is added to a liquid, raising its boiling point, as seen when salt is dissolved in water. Understanding boiling points is essential in fields like chemistry and cooking, as it influences both scientific experiments and everyday practices.
 
-[P8] (from How To Boil Water, Boiling Points Of Water, Whats Cooking America)
-Water will boil at high altitudes, but it is not as hot as boiling water at sea level. This is because the air pressure is lower at high elevations. Boiling occurs when the water is hot enough to have the same pressure as the surrounding air, so that it can form bubbles. At high altitudes, air pressure is lower than at sea level, so the water does not have to get so hot to get to boiling.
-Because the temperature of the boiling water is lower at high elevations than at sea level, it takes longer to cook at higher altitudes than at sea level. The speed that food cooks is not related to the time it takes to boil.
+[P8] (from Boiling points | Science | Research Starters | EBSCOhost)
+A liquid’s boiling point also changes with boiling-point elevation, a phenomenon in which adding a nonvolatile solute to a liquid will increase the boiling point of the liquid. This means that impurities in the liquid increase its boiling point. For example, salted water has a higher boiling point than plain water. The boiling-point elevation is dependent on the number of particles that are in the liquid. The Clausius-Clapeyron equation, as well as Raoult’s law, can be used to compute the boiling-point elevation.
+Once a liquid is boiling, its temperature remains the same. Adding more heat will not increase the liquid’s temperature.
+Boiling Point of Water
+At sea level, water boils at 212 degrees Fahrenheit(212°F) or 100 degrees Celsius (100°C). Water’s boiling point changes as altitude is increased or decreased. For example, at 1,000 feet below sea level, water boils at 213.9°F (101.1°C). At 1,000 feet above sea level, water’s boiling point is 210.1°F (98.9°C). At 10,000 feet above sea level, water boils at 193.2°F (89.6°C).
 
 ````
 

@@ -3,8 +3,8 @@
 **Question:** How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022?
 
 Category: simpleqa · as_of: - · mode rounds, budget standard
-Input tokens: 3037 (system 552, user 2485; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 7.6.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 2479 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 8.2.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 7.6.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| exa | How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022? | results | 6 | 0.875 |  |
-| wikipedia | How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022? | results | 3 | 0.875 |  |
-| exa | many mountaineers killed avalanche Uttarkashi 4 October 2022 | results | 6 | 0.922 |  |
-| wikipedia | many mountaineers killed avalanche Uttarkashi 4 October 2022 | results | 3 | 1.359 |  |
-| tavily | many mountaineers killed avalanche Uttarkashi 4 October 2022 | results | 6 | 1.468 |  |
-| tavily | How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022? | results | 6 | 1.531 |  |
-| jina | many mountaineers killed avalanche Uttarkashi 4 October 2022 | results | 6 | 2.468 |  |
-| jina | How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022? | results | 6 | 2.984 |  |
+| wikipedia | many mountaineers killed avalanche Uttarkashi 4 October 2022 | results | 3 | 1.016 |  |
+| exa | How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022? | results | 6 | 1.078 |  |
+| exa | many mountaineers killed avalanche Uttarkashi 4 October 2022 | results | 6 | 1.25 |  |
+| tavily | How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022? | results | 6 | 1.297 |  |
+| wikipedia | How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022? | results | 3 | 1.469 |  |
+| jina | How many mountaineers were killed in the avalanche in Uttarkashi on 4 October 2022? | results | 6 | 1.797 |  |
+| tavily | many mountaineers killed avalanche Uttarkashi 4 October 2022 | results | 6 | 1.797 |  |
+| jina | many mountaineers killed avalanche Uttarkashi 4 October 2022 | results | 6 | 3.203 |  |
 
 Retries after rate limits: 0.
 
@@ -31,14 +31,13 @@ Retries after rate limits: 0.
 | rank | verdict | site | title | note | url |
 |---|---|---|---|---|---|
 | 1 | read | en.wikipedia.org | 2022 Uttarakhand avalanche |  | https://en.wikipedia.org/wiki/2022_Uttarakhand_avalanche |
-| 2 | read | cnbctv18.com | 9 mountaineers dead, 29 stranded after avalanche in Uttarkashi, rescue operations intensified - CNBC TV18 |  | https://www.cnbctv18.com/india/uttarkashi-avalanche-9-nim-mountaineers-dead-rescue-operations-intensified-14881521.htm |
-| 3 | read | etvbharat.com | Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims |  | https://www.etvbharat.com/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774 |
-| 4 | read | outdoorjournal.com | UPDATE: 27 Mountaineers on a Training Climb Killed by Massive ... |  | https://www.outdoorjournal.com/at-least-16-mountaineers-on-a-training-climb-killed-by-massive-avalanche-in-the-indian-himalaya/ |
+| 2 | read | etvbharat.com | Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims |  | https://www.etvbharat.com/amp/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774 |
+| 3 | duplicate | etvbharat.com | Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims | same page as https://www.etvbharat.com/amp/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774 | https://www.etvbharat.com/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774 |
+| 4 | read | outdoorjournal.com | UPDATE: 27 Mountaineers on a Training Climb Killed by Massive Avalanche in the Indian Himalaya – The Outdoor Journal |  | https://www.outdoorjournal.com/at-least-16-mountaineers-on-a-training-climb-killed-by-massive-avalanche-in-the-indian-himalaya/ |
 | 5 | read | apnews.com | 10 mountaineers killed after avalanche in northern India \| AP News |  | https://apnews.com/article/sports-india-glaciers-avalanches-climate-and-environment-0801e721cfa7da75391854eeea0dc83f |
 | 6 | read | thehindu.com | Uttarkashi avalanche toll hits 26, search on for 3 missing persons - The Hindu |  | https://www.thehindu.com/news/national/other-states/uttarkashi-avalanche-more-bodies-recovered-toll-climbs/article65980153.ece |
 | 7 | blocked | telegraphindia.com | avalanche \| Uttarakhand: One more body of mountaineer retrieved from avalanche site, death toll rises to 27 - Telegraph India | HTTP 403 | https://www.telegraphindia.com/india/uttarakhand-one-more-body-of-mountaineer-retrieved-from-avalanche-site-death-toll-rises-to-27/cid/1890909 |
-| 8 | read | outsideonline.com | 29 People Died in One of the Worst Mountaineering Accidents in History ... |  | https://www.outsideonline.com/outdoor-adventure/exploration-survival/avalanche-mountaineering-accident-draupadi-ka-danda-2/ |
-| 9 | read | en.wikipedia.org | Indo-Tibetan Border Police |  | https://en.wikipedia.org/wiki/Indo-Tibetan_Border_Police |
+| 8 | read | en.wikipedia.org | Indo-Tibetan Border Police |  | https://en.wikipedia.org/wiki/Indo-Tibetan_Border_Police |
 
 ## Search results not picked
 
@@ -48,7 +47,21 @@ Retries after rate limits: 0.
 
 Finding: error APIStatusError: Error code: 418 - round input dump: not sent to a model
 
-### P1: 2022 Uttarakhand avalanche - Wikipedia (298 words)
+### P1: Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims (130 words)
+
+https://www.etvbharat.com/amp/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774  
+
+````text
+Uttarkashi:On October 4, 2022, twenty nine trainees and instructors from the Nehru Institute of Mountaineering Advanced Course were swept away by an avalanche while returning from a successful summit. All the 29 climbers were killed in the avalanche.
+Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims
+NIM's resilient spirit: commemorating the 2022 avalanche tragedy and mountaineering feats
+
+Published : October 7, 2025 at 5:37 PM IST
+On the anniversary of the incident this year, Colonel Hemchandra Singh, Principal of the Jawahar Institute of Mountaineering and Allied Sports, and NIM's Captains Santosh Kumar, Vinod Gusain, Saurav Singh, Azad Rana, Anshul Galta, and six advanced course trainees successfully summited Draupadi's Danda-II peak.
+The team dedicated the successful summit climb as a tribute to the martyred climbers of 2022.
+````
+
+### P2: 2022 Uttarakhand avalanche - Wikipedia (301 words)
 
 https://en.wikipedia.org/wiki/2022_Uttarakhand_avalanche  
 
@@ -56,6 +69,7 @@ https://en.wikipedia.org/wiki/2022_Uttarakhand_avalanche
 2022 Uttarakhand avalanche
 | 2022 Uttarakhand avalanche |  | 
 |---|---|
+|  |  | 
 | Date | 4 October 2022 | 
 |---|---|
 | Location |  | 
@@ -75,43 +89,7 @@ References
 - ↑ Griffin, Lindsay. "Uttarakhand Peak Access, Avalanche Disaster". The American Alpine Club. Retrieved 7 August 2026.
 ````
 
-### P2: 9 mountaineers dead, 29 stranded after avalanche in Uttarkashi, rescue operations intensified - CNBC TV18 (126 words)
-
-https://www.cnbctv18.com/india/uttarkashi-avalanche-9-nim-mountaineers-dead-rescue-operations-intensified-14881521.htm  
-
-````text
-Uttarkashi avalanche disaster | A total of 9 bodies have been recovered, including four that were brought down on Oct 4 & 5 that were retrieved today. As many as 29 trainees are still stranded: Nehru Institute of Mountaineering pic.twitter.com/aFUeAcxK28
-— ANI UP/Uttarakhand (@ANINewsUP) October 6, 2022
-Meanwhile, trekking and mountaineering activities have been banned in Uttarkashi district for the next three days due to the meteorological department's rain and snow alert, the district magistrate said.
-Another 14 injured mountaineers were brought to safety to the ITBP camp at Matli. However, it is still unclear whether the 14 injured mountaineers rescued on Wednesday were part of the 41-member team that had gone to summit the Draupadi ka Danda-II peak or waiting at the NIM base camp.
-````
-
-### P3: 9 mountaineers dead, 29 stranded after avalanche in Uttarkashi, rescue operations intensified - CNBC TV18 (125 words)
-
-https://www.cnbctv18.com/india/uttarkashi-avalanche-9-nim-mountaineers-dead-rescue-operations-intensified-14881521.htm  
-
-````text
-Uttarkashi avalanche: 9 mountaineers dead and 29 stranded, rescue operations intensified
-- Published OnOct 6, 2022 | 16:21 IST
-- Last Updated OnOct 6, 2022 | 16:21 IST
-According to the NIM, the team which was caught in the avalanche consisted of 34 trainee mountaineers and seven instructors only. A search is on to find the rest of the 41-member team of mountaineers who are said to be stuck in the crevasse in Dokriani Bamak glacier where the avalanche struck.
-Nine mountaineers died and 29 others were still stranded, two days day after an avalanche hit Draupadi Ka Danda II peak at a height of 17,000 feet in Uttarkashi, Uttarakhand. The deceased included two instructors and seven trainees from the Nehru Institute Of Mountaineering (NIM).
-````
-
-### P4: Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims (131 words)
-
-https://www.etvbharat.com/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774  
-
-````text
-Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims
-NIM's resilient spirit: commemorating the 2022 avalanche tragedy and mountaineering feats
-Published : October 7, 2025 at 5:37 PM IST
-Uttarkashi: On October 4, 2022, twenty nine trainees and instructors from the Nehru Institute of Mountaineering Advanced Course were swept away by an avalanche while returning from a successful summit. All the 29 climbers were killed in the avalanche.
-On the anniversary of the incident this year, Colonel Hemchandra Singh, Principal of the Jawahar Institute of Mountaineering and Allied Sports, and NIM's Captains Santosh Kumar, Vinod Gusain, Saurav Singh, Azad Rana, Anshul Galta, and six advanced course trainees successfully summited Draupadi's Danda-II peak.
-The team dedicated the successful summit climb as a tribute to the martyred climbers of 2022.
-````
-
-### P5: 10 mountaineers killed after avalanche in northern India (265 words)
+### P3: 10 mountaineers killed after avalanche in northern India (265 words)
 
 https://apnews.com/article/sports-india-glaciers-avalanches-climate-and-environment-0801e721cfa7da75391854eeea0dc83f  
 
@@ -128,18 +106,19 @@ Defense Minister Rajnath Singh said he was “deeply anguished” by the loss of
 Avalanches are common in the mountainous areas of Uttarakhand. Last year, a glacier burst in the state resulted in a flash flood that left more than 200 people dead.
 ````
 
-### P6: UPDATE: 27 Mountaineers on a Training Climb Killed by Massive Avalanche in the Indian Himalaya (160 words)
+### P4: UPDATE: 27 Mountaineers on a Training Climb Killed by Massive Avalanche in the Indian Himalaya (160 words)
 
 https://www.outdoorjournal.com/at-least-16-mountaineers-on-a-training-climb-killed-by-massive-avalanche-in-the-indian-himalaya/  
 
 ````text
 According to the latest bulletins, a total of 27 bodies have been recovered between 4th to 8th October. Of these, 16 were trainees, and two were instructors at NIM. Two students are still missing, while 13 have been rescued alive.
+
 The inclement weather is hindering accessibility and rescue operations, as well as the comparative remoteness of the region. Of the two instructors who died, one was the 26-year-old Savita Kanswal, who had climbed Everest and Makalu over 16 days this year.
 One of the rescued trainees defined the incident as horrific, and they had no time to react when the avalanche slab hit them, he said.
 The region where the incident occurred is about 22 kilometres from the road-head with no network connectivity. The ITBP plans to set up a communication centre at the base camp. Trekking and mountaineering activities have been banned in Uttarkashi district for the next three days due to the meteorological department's rain and snow alert.
 ````
 
-### P7: Uttarkashi avalanche toll hits 26, search on for 3 missing persons (282 words)
+### P5: Uttarkashi avalanche toll hits 26, search on for 3 missing persons (282 words)
 
 https://www.thehindu.com/news/national/other-states/uttarkashi-avalanche-more-bodies-recovered-toll-climbs/article65980153.ece  
 
@@ -147,20 +126,43 @@ https://www.thehindu.com/news/national/other-states/uttarkashi-avalanche-more-bo
 With the recovery of seven more bodies on Friday, the toll in the Uttarkashi avalanche reached 26. This has turned out to be one of the highest number of casualties in any mountaineering training/summit in the country. Three people who fell in a crevasse during the training course are still missing.
 The army, ITBP, SDRF and air force teams who were engaged in rescue operations recovered four bodies on Wednesday, 15 on Thursday and seven more on Friday.
 “Apart from finding 26 bodies, we airlifted 13 mountaineers from the spot and 17 mountaineers were rescued on foot. Search will continue for rest of the three-missing people,” said Devendra Patwal, disaster management officer Uttarkashi, who added that search and rescue operation will continue even on Saturday but the success will depend on the weather conditions.
+
 “Heavy snowfall is taking place in the mountain which has affected the rescue even on Friday. Warning of adverse weather is there for next 48 hours,” he said.
 The people who were caught in the avalanche were taking part in the Advance Mountaineering Course organised by the Nehru Institute Of Mountaineering at the Draupadi Ka Danda Mountain peak earlier this week. Starting on September 14, a total of 61 people, including trainees, instructors and a nursing assistant, were participating in the exercise.
 As per training programme, the participants went for high-altitude training at Camp-1. As per training schedule on October 4, the course moved for High Altitude Navigation and height gain to Mount Draupadi ka Danda-II (5670m). While returning back from the mountain peak, the participants were met with an avalanche; 34 trainees and 7 instructors were caught under it.
 Published - October 07, 2022 03:49 pm IST
 ````
 
-### P8: 9 mountaineers dead, 29 stranded after avalanche in Uttarkashi, rescue operations intensified - CNBC TV18 (152 words)
+### P6: UPDATE: 27 Mountaineers on a Training Climb Killed by Massive Avalanche in the Indian Himalaya (124 words)
 
-https://www.cnbctv18.com/india/uttarkashi-avalanche-9-nim-mountaineers-dead-rescue-operations-intensified-14881521.htm  
+https://www.outdoorjournal.com/at-least-16-mountaineers-on-a-training-climb-killed-by-massive-avalanche-in-the-indian-himalaya/  
 
 ````text
-According to the NIM, the team which was caught in the avalanche consisted of 34 trainee mountaineers and seven instructors only. A search is on to find the rest of the 41-member team of mountaineers who are said to be stuck in the crevasse in Dokriani Bamak glacier where the avalanche struck.
-Rescue operations have been intensified and more teams have been sent to advance base camp from ITBP Matli. An expert team from Gulmarg, Jammu and Kashmir, has also started operations along with a team of High Altitude Warfare School, SDRF, and NIM to rescue trainee mountaineers. An advance helicopter landing ground is prepared at 16,000 feet and a trial landing was successful today morning.
-"A total of nine bodies have been recovered, including four that were brought down on October 4 and 5 that were retrieved today. As many as 29 trainees are still stranded," said Nehru Institute of Mountaineering.
+Note: This is a developing news story with reporting by journalist Yogesh Kumar in India, and will be updated with the latest information available. Main image credit Central Command, Indian Army (via Twitter). Updated October 9, 2022.
+A group of student mountaineers and instructors from India's famed Nehru Institute of Mountaineering (NIM) were hit by an avalanche on Oct 4 at 08:45 am when descending from the summit of Draupadi ka Danda 2 (5,670 meters), a peak in the Gangotri range of the Garhwal Himalayas in Uttarakhand, India.
+Based on official reports, there were 34 students, 7 instructors, and 1 medical assistant on the peak at the time. Some survivors made it back to camp while most were trapped up high on the glacier.
+````
+
+### P7: Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims (154 words)
+
+https://www.etvbharat.com/amp/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774  
+
+````text
+Trainees, instructors, and officials from the Nehru Institute of Mountaineering (NIM) Mixed Advanced Course paid tribute to the climbers who died in the avalanche accident during the Draupadi Ka Danda II summit by successfully summiting the peak three years later.
+Every year, NIM concludes the Advanced Course after the Basic Course with the ascent of Draupadi Ka Danda II, located at an altitude of approximately 5,670 meters above sea level.
+According to information received from NIM, the institute commenced an advanced mountaineering course on September 11, which will conclude in October. During this course, trainees were taught the intricacies of mountaineering in the high Himalayan regions and were also given information on living in the surrounding environment.
+India had lost Everest conquerors Savita and Naumi in the 2022 accident. Savita Kanswal was a trainer on that expedition. Savita had made a name for herself in the field of mountaineering in a very short time.
+````
+
+### P8: Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims (132 words)
+
+https://www.etvbharat.com/amp/en/!bharat/tribute-on-draupadis-danda-2-honouring-the-2022-uttarkashi-avalanche-victims-enn25100703774  
+
+````text
+In May 2022, Savita set a national record by successfully climbing Mount Everest and Mount Makalu within 15 days. Last year, Savita was posthumously awarded the Tenzing Norgay National Adventure Award for her outstanding achievements in mountaineering, which was received by her father, Radheshyam Kanswal.
+Naomi Rawat, from Bhukki village in the Bhatwadi block, was also a victim of the accident. She was a budding mountaineer who had joined NIM as a trainer.
+To pay tribute to the 11 Uttarakhand climbers who died in the 2022 avalanche, NIM successfully climbed 11 unclimbed peaks located in Mana, Chamoli, in the Garhwal Himalayas last year.
+Seven of these peaks were over 6,000 meters in height and four were up to 6,000 meters in height. Proposals were submitted to name them after the deceased climbers.
 ````
 
 ## Prompt as sent
@@ -193,10 +195,20 @@ FACTS ALREADY VERIFIED:
 (none yet)
 
 PASSAGES:
-[P1] (from 2022 Uttarakhand avalanche - Wikipedia)
+[P1] (from Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims)
+Uttarkashi:On October 4, 2022, twenty nine trainees and instructors from the Nehru Institute of Mountaineering Advanced Course were swept away by an avalanche while returning from a successful summit. All the 29 climbers were killed in the avalanche.
+Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims
+NIM's resilient spirit: commemorating the 2022 avalanche tragedy and mountaineering feats
+
+Published : October 7, 2025 at 5:37 PM IST
+On the anniversary of the incident this year, Colonel Hemchandra Singh, Principal of the Jawahar Institute of Mountaineering and Allied Sports, and NIM's Captains Santosh Kumar, Vinod Gusain, Saurav Singh, Azad Rana, Anshul Galta, and six advanced course trainees successfully summited Draupadi's Danda-II peak.
+The team dedicated the successful summit climb as a tribute to the martyred climbers of 2022.
+
+[P2] (from 2022 Uttarakhand avalanche - Wikipedia)
 2022 Uttarakhand avalanche
 | 2022 Uttarakhand avalanche |  | 
 |---|---|
+|  |  | 
 | Date | 4 October 2022 | 
 |---|---|
 | Location |  | 
@@ -215,28 +227,7 @@ References
 - ↑ "Statement on Climate of India during 2022". ReliefWeb. Government of India. Retrieved 7 August 2026.
 - ↑ Griffin, Lindsay. "Uttarakhand Peak Access, Avalanche Disaster". The American Alpine Club. Retrieved 7 August 2026.
 
-[P2] (from 9 mountaineers dead, 29 stranded after avalanche in Uttarkashi, rescue operations intensified - CNBC TV18)
-Uttarkashi avalanche disaster | A total of 9 bodies have been recovered, including four that were brought down on Oct 4 & 5 that were retrieved today. As many as 29 trainees are still stranded: Nehru Institute of Mountaineering pic.twitter.com/aFUeAcxK28
-— ANI UP/Uttarakhand (@ANINewsUP) October 6, 2022
-Meanwhile, trekking and mountaineering activities have been banned in Uttarkashi district for the next three days due to the meteorological department's rain and snow alert, the district magistrate said.
-Another 14 injured mountaineers were brought to safety to the ITBP camp at Matli. However, it is still unclear whether the 14 injured mountaineers rescued on Wednesday were part of the 41-member team that had gone to summit the Draupadi ka Danda-II peak or waiting at the NIM base camp.
-
-[P3] (from 9 mountaineers dead, 29 stranded after avalanche in Uttarkashi, rescue operations intensified - CNBC TV18)
-Uttarkashi avalanche: 9 mountaineers dead and 29 stranded, rescue operations intensified
-- Published OnOct 6, 2022 | 16:21 IST
-- Last Updated OnOct 6, 2022 | 16:21 IST
-According to the NIM, the team which was caught in the avalanche consisted of 34 trainee mountaineers and seven instructors only. A search is on to find the rest of the 41-member team of mountaineers who are said to be stuck in the crevasse in Dokriani Bamak glacier where the avalanche struck.
-Nine mountaineers died and 29 others were still stranded, two days day after an avalanche hit Draupadi Ka Danda II peak at a height of 17,000 feet in Uttarkashi, Uttarakhand. The deceased included two instructors and seven trainees from the Nehru Institute Of Mountaineering (NIM).
-
-[P4] (from Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims)
-Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims
-NIM's resilient spirit: commemorating the 2022 avalanche tragedy and mountaineering feats
-Published : October 7, 2025 at 5:37 PM IST
-Uttarkashi: On October 4, 2022, twenty nine trainees and instructors from the Nehru Institute of Mountaineering Advanced Course were swept away by an avalanche while returning from a successful summit. All the 29 climbers were killed in the avalanche.
-On the anniversary of the incident this year, Colonel Hemchandra Singh, Principal of the Jawahar Institute of Mountaineering and Allied Sports, and NIM's Captains Santosh Kumar, Vinod Gusain, Saurav Singh, Azad Rana, Anshul Galta, and six advanced course trainees successfully summited Draupadi's Danda-II peak.
-The team dedicated the successful summit climb as a tribute to the martyred climbers of 2022.
-
-[P5] (from 10 mountaineers killed after avalanche in northern India)
+[P3] (from 10 mountaineers killed after avalanche in northern India)
 10 mountaineers killed after avalanche in northern India
 NEW DELHI (AP) — At least 10 trainee mountaineers died Tuesday after being swept away by an avalanche in the Himalayas in northern India, media reports said, as rescuers searched for 11 others missing.
 A group of 29 people was hit by an avalanche on a mountain peak located in the Gangotri range of the Garhwal Himalayas on Tuesday morning, said Uttarakhand state police chief Ashok Kumar. He said rescuers pulled eight survivors from the snow and took them to a local hospital for treatment.
@@ -248,25 +239,39 @@ Defense Minister Rajnath Singh said he was “deeply anguished” by the loss of
 “My condolences to the bereaved families who have lost their loved ones,” Singh tweeted.
 Avalanches are common in the mountainous areas of Uttarakhand. Last year, a glacier burst in the state resulted in a flash flood that left more than 200 people dead.
 
-[P6] (from UPDATE: 27 Mountaineers on a Training Climb Killed by Massive Avalanche in the Indian Himalaya)
+[P4] (from UPDATE: 27 Mountaineers on a Training Climb Killed by Massive Avalanche in the Indian Himalaya)
 According to the latest bulletins, a total of 27 bodies have been recovered between 4th to 8th October. Of these, 16 were trainees, and two were instructors at NIM. Two students are still missing, while 13 have been rescued alive.
+
 The inclement weather is hindering accessibility and rescue operations, as well as the comparative remoteness of the region. Of the two instructors who died, one was the 26-year-old Savita Kanswal, who had climbed Everest and Makalu over 16 days this year.
 One of the rescued trainees defined the incident as horrific, and they had no time to react when the avalanche slab hit them, he said.
 The region where the incident occurred is about 22 kilometres from the road-head with no network connectivity. The ITBP plans to set up a communication centre at the base camp. Trekking and mountaineering activities have been banned in Uttarkashi district for the next three days due to the meteorological department's rain and snow alert.
 
-[P7] (from Uttarkashi avalanche toll hits 26, search on for 3 missing persons)
+[P5] (from Uttarkashi avalanche toll hits 26, search on for 3 missing persons)
 With the recovery of seven more bodies on Friday, the toll in the Uttarkashi avalanche reached 26. This has turned out to be one of the highest number of casualties in any mountaineering training/summit in the country. Three people who fell in a crevasse during the training course are still missing.
 The army, ITBP, SDRF and air force teams who were engaged in rescue operations recovered four bodies on Wednesday, 15 on Thursday and seven more on Friday.
 “Apart from finding 26 bodies, we airlifted 13 mountaineers from the spot and 17 mountaineers were rescued on foot. Search will continue for rest of the three-missing people,” said Devendra Patwal, disaster management officer Uttarkashi, who added that search and rescue operation will continue even on Saturday but the success will depend on the weather conditions.
+
 “Heavy snowfall is taking place in the mountain which has affected the rescue even on Friday. Warning of adverse weather is there for next 48 hours,” he said.
 The people who were caught in the avalanche were taking part in the Advance Mountaineering Course organised by the Nehru Institute Of Mountaineering at the Draupadi Ka Danda Mountain peak earlier this week. Starting on September 14, a total of 61 people, including trainees, instructors and a nursing assistant, were participating in the exercise.
 As per training programme, the participants went for high-altitude training at Camp-1. As per training schedule on October 4, the course moved for High Altitude Navigation and height gain to Mount Draupadi ka Danda-II (5670m). While returning back from the mountain peak, the participants were met with an avalanche; 34 trainees and 7 instructors were caught under it.
 Published - October 07, 2022 03:49 pm IST
 
-[P8] (from 9 mountaineers dead, 29 stranded after avalanche in Uttarkashi, rescue operations intensified - CNBC TV18)
-According to the NIM, the team which was caught in the avalanche consisted of 34 trainee mountaineers and seven instructors only. A search is on to find the rest of the 41-member team of mountaineers who are said to be stuck in the crevasse in Dokriani Bamak glacier where the avalanche struck.
-Rescue operations have been intensified and more teams have been sent to advance base camp from ITBP Matli. An expert team from Gulmarg, Jammu and Kashmir, has also started operations along with a team of High Altitude Warfare School, SDRF, and NIM to rescue trainee mountaineers. An advance helicopter landing ground is prepared at 16,000 feet and a trial landing was successful today morning.
-"A total of nine bodies have been recovered, including four that were brought down on October 4 and 5 that were retrieved today. As many as 29 trainees are still stranded," said Nehru Institute of Mountaineering.
+[P6] (from UPDATE: 27 Mountaineers on a Training Climb Killed by Massive Avalanche in the Indian Himalaya)
+Note: This is a developing news story with reporting by journalist Yogesh Kumar in India, and will be updated with the latest information available. Main image credit Central Command, Indian Army (via Twitter). Updated October 9, 2022.
+A group of student mountaineers and instructors from India's famed Nehru Institute of Mountaineering (NIM) were hit by an avalanche on Oct 4 at 08:45 am when descending from the summit of Draupadi ka Danda 2 (5,670 meters), a peak in the Gangotri range of the Garhwal Himalayas in Uttarakhand, India.
+Based on official reports, there were 34 students, 7 instructors, and 1 medical assistant on the peak at the time. Some survivors made it back to camp while most were trapped up high on the glacier.
+
+[P7] (from Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims)
+Trainees, instructors, and officials from the Nehru Institute of Mountaineering (NIM) Mixed Advanced Course paid tribute to the climbers who died in the avalanche accident during the Draupadi Ka Danda II summit by successfully summiting the peak three years later.
+Every year, NIM concludes the Advanced Course after the Basic Course with the ascent of Draupadi Ka Danda II, located at an altitude of approximately 5,670 meters above sea level.
+According to information received from NIM, the institute commenced an advanced mountaineering course on September 11, which will conclude in October. During this course, trainees were taught the intricacies of mountaineering in the high Himalayan regions and were also given information on living in the surrounding environment.
+India had lost Everest conquerors Savita and Naumi in the 2022 accident. Savita Kanswal was a trainer on that expedition. Savita had made a name for herself in the field of mountaineering in a very short time.
+
+[P8] (from Tribute On Draupadi's Danda II : Honouring The 2022 Uttarkashi Avalanche Victims)
+In May 2022, Savita set a national record by successfully climbing Mount Everest and Mount Makalu within 15 days. Last year, Savita was posthumously awarded the Tenzing Norgay National Adventure Award for her outstanding achievements in mountaineering, which was received by her father, Radheshyam Kanswal.
+Naomi Rawat, from Bhukki village in the Bhatwadi block, was also a victim of the accident. She was a budding mountaineer who had joined NIM as a trainer.
+To pay tribute to the 11 Uttarakhand climbers who died in the 2022 avalanche, NIM successfully climbed 11 unclimbed peaks located in Mana, Chamoli, in the Garhwal Himalayas last year.
+Seven of these peaks were over 6,000 meters in height and four were up to 6,000 meters in height. Proposals were submitted to name them after the deceased climbers.
 
 ````
 

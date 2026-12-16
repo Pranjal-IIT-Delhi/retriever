@@ -3,8 +3,8 @@
 **Question:** How do you calculate compound interest?
 
 Category: howto · as_of: - · mode rounds, budget standard
-Input tokens: 1986 (system 552, user 1434; tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)). Schema in the request: 1782 tokens.
-Model requests stopped before sending: 1. Seconds: 8.0.
+The system assumes you cache the prompt and schema where you host the model. Tokens: 1486 of question material; fixed apart, not in that count: system prompt 552 + schema 1782 (tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)).
+Model requests stopped before sending: 1. Seconds: 9.2.
 
 ## Queries
 
@@ -15,14 +15,14 @@ Model requests stopped before sending: 1. Seconds: 8.0.
 
 | provider | query | outcome | results | seconds | error |
 |---|---|---|---|---|---|
-| wikipedia | calculate compound interest | results | 6 | 0.828 |  |
-| exa | How do you calculate compound interest? | results | 6 | 0.875 |  |
-| exa | calculate compound interest | results | 6 | 0.984 |  |
-| wikipedia | How do you calculate compound interest? | results | 6 | 1.25 |  |
-| jina | calculate compound interest | results | 6 | 1.406 |  |
-| tavily | calculate compound interest | results | 6 | 1.688 |  |
-| tavily | How do you calculate compound interest? | results | 6 | 1.859 |  |
-| jina | How do you calculate compound interest? | results | 6 | 2.875 |  |
+| wikipedia | calculate compound interest | results | 6 | 0.859 |  |
+| exa | How do you calculate compound interest? | results | 6 | 0.891 |  |
+| exa | calculate compound interest | results | 6 | 1.047 |  |
+| wikipedia | How do you calculate compound interest? | results | 6 | 1.344 |  |
+| jina | calculate compound interest | results | 6 | 1.781 |  |
+| jina | How do you calculate compound interest? | results | 6 | 1.954 |  |
+| tavily | How do you calculate compound interest? | results | 6 | 2.235 |  |
+| tavily | calculate compound interest | results | 6 | 2.281 |  |
 
 Retries after rate limits: 0.
 
@@ -144,6 +144,7 @@ https://www.fortunebuilders.com/p/how-compound-interest-works
 
 ````text
 [ Thinking about investing in real estate? Register to attend a FREE online real estate class and learn how to get started investing in real estate. ]
+
 How To Calculate Compound Interest
 Compound interest is your total principal plus its future value, minus its present value. It’s calculated by taking the initial principal and multiplying it by one plus the annual interest rate, raised to the number of compound periods minus one. This sounds complicated, but is much easier to understand how compound interest works by looking at the formula:
 Compound Interest = P[(1+r)^n – 1]
@@ -163,17 +164,25 @@ A = ending amount. P = original balance. r = interest rate (as a decimal). n = n
 » Learn more about how to calculate interest in a savings account
 ````
 
-### P8: How Does Compound Interest Work & How Do You Calculate It? (95 words)
+### P8: Compound Interest Calculator (120 words)
 
-https://www.fortunebuilders.com/p/how-compound-interest-works  
+https://www.thecalculatorsite.com/finance/calculators/compoundinterestcalculator.php  
 
 ````text
-Key Takeaways
-- What is compound interest?
-- How does compound interest work?
-- How to calculate compound interest
-- Benefits of compound interest
-When it comes to having an accurate snapshot of your finances, compound interest is bound to be mentioned at some point or another. Especially for real estate investors that have potentially taken out numerous loans to assist in property business traffic, compound interest is a topic that should be well understood. Compound interest is a double-edged sword. It can be your best friend or your worst enemy, depending on your situation.
+Compound Interest Calculator
+Use our popular calculator to see how compounding can grow your savings or investments over time, with options for regular deposits and withdrawals. Our calculator has been hand-coded since 2010 and refined through user feedback.
+- Compound Interest
+- Simple Interest
+- Daily Compound
+- Forex Compound
+Interest calculation for 5 years
+$6,416.79 Total interest earned
+$1,416.79 Initial balance
+$5,000.00
+28.34% The RoR represents an illustrative return percentage over the entire investment term. Learn more.
+13 years, 11 months
+Note: This calculator is for informational purposes only and does not constitute financial advice. We do not offer investment opportunities or promise returns. Please consult a qualified professional before making financial decisions. Terms & conditions.
+Interest rate:5% yearly
 ````
 
 ## Prompt as sent
@@ -272,6 +281,7 @@ For example, if you want to calculate monthly compound interest, simply divide t
 
 [P6] (from How Does Compound Interest Work & How Do You Calculate It?)
 [ Thinking about investing in real estate? Register to attend a FREE online real estate class and learn how to get started investing in real estate. ]
+
 How To Calculate Compound Interest
 Compound interest is your total principal plus its future value, minus its present value. It’s calculated by taking the initial principal and multiplying it by one plus the annual interest rate, raised to the number of compound periods minus one. This sounds complicated, but is much easier to understand how compound interest works by looking at the formula:
 Compound Interest = P[(1+r)^n – 1]
@@ -285,13 +295,21 @@ A=P(1+r/n)nt, where:
 A = ending amount. P = original balance. r = interest rate (as a decimal). n = number of times interest is compounded in a specific time frame. t = time frame.
 » Learn more about how to calculate interest in a savings account
 
-[P8] (from How Does Compound Interest Work & How Do You Calculate It?)
-Key Takeaways
-- What is compound interest?
-- How does compound interest work?
-- How to calculate compound interest
-- Benefits of compound interest
-When it comes to having an accurate snapshot of your finances, compound interest is bound to be mentioned at some point or another. Especially for real estate investors that have potentially taken out numerous loans to assist in property business traffic, compound interest is a topic that should be well understood. Compound interest is a double-edged sword. It can be your best friend or your worst enemy, depending on your situation.
+[P8] (from Compound Interest Calculator)
+Compound Interest Calculator
+Use our popular calculator to see how compounding can grow your savings or investments over time, with options for regular deposits and withdrawals. Our calculator has been hand-coded since 2010 and refined through user feedback.
+- Compound Interest
+- Simple Interest
+- Daily Compound
+- Forex Compound
+Interest calculation for 5 years
+$6,416.79 Total interest earned
+$1,416.79 Initial balance
+$5,000.00
+28.34% The RoR represents an illustrative return percentage over the entire investment term. Learn more.
+13 years, 11 months
+Note: This calculator is for informational purposes only and does not constitute financial advice. We do not offer investment opportunities or promise returns. Please consult a qualified professional before making financial decisions. Terms & conditions.
+Interest rate:5% yearly
 
 ````
 
