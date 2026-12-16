@@ -496,27 +496,20 @@ async def rerank(query: str, passages: list[Passage], settings: Settings) -> lis
 
 def diversify(passages: list[Passage], limit: int, per_source: int) -> list[Passage]:
     """Up to `limit` passages, best first, at most `per_source` from one page and no near copies.
-    Slots still empty after that go to the next best passages over the per-page cap (still no
-    near copies): the cap spreads the slots over pages, it must not leave them empty. simpleqa-1715
-    (2026-12-15): 4 of 8 slots were filled, while the answer waited further down one page."""
+    Slots left empty by the cap stay empty: refilling them past the cap (2026-12-15, for
+    simpleqa-1715) gained no answer on the fixtures and added words, so it was removed (2026-12-16)."""
     chosen: list[Passage] = []
     per_url: dict[str, int] = {}
-
-    def take(p: Passage, capped: bool) -> None:
-        if (capped and per_url.get(p.url, 0) >= per_source) or any(p is c for c in chosen):
-            return
+    for p in passages:
+        if len(chosen) >= limit:
+            break
+        if per_url.get(p.url, 0) >= per_source:
+            continue
         if any(fuzz.token_set_ratio(p.text, c.text) >= 92 for c in chosen):
-            return
+            continue
         chosen.append(p)
         per_url[p.url] = per_url.get(p.url, 0) + 1
-
-    for capped in (True, False):
-        for p in passages:
-            if len(chosen) >= limit:
-                break
-            take(p, capped)
-    rank = {id(p): i for i, p in enumerate(passages)}
-    return sorted(chosen, key=lambda p: rank[id(p)])  # best first, as ranked
+    return chosen
 
 
 async def select_passages(

@@ -200,6 +200,29 @@ async def test_the_round_limit_stops_the_follow_ups(rounds):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(("score", "note"), [(0.9, False), (0.2, True)])
+async def test_one_source_is_said_only_when_no_other_cited_site_supports_the_answer(rounds, monkeypatch, score, note):
+    """simpleqa-2904's shape: the direct answer cites one site, and a quote from another site that
+    names the same answer is cited by a key point. HHEM decides whether it supports the answer."""
+    question = "Who was the first person to walk on the Moon?"
+    rounds.answer_check, rounds.hhem_model = "hhem", "fake"
+    monkeypatch.setattr("retriever.hhem.load_hhem", lambda *args: FakeHHEM(score=score))
+    pages = {"https://mars.org/explore": PAGES["https://mars.org/explore"],
+             "https://space.net/crewed": PAGES["https://space.net/crewed"]}
+
+    def handler(user):
+        return reply(facts=[("F1", pid(user, "Astronauts"), "Astronauts have walked on the Moon"),
+                            ("F2", pid(user, "No human"), "only robotic rovers have explored its surface")],
+                     tldr="Astronauts have walked on the Moon.", tldr_claims=["F1"],
+                     key_points=[("Mars", "Only rovers have explored Mars.", ["F2"])])
+
+    report, _, _, _ = await run(rounds, handler, {question: hits(*pages)}, question)
+    assert report.stats.answer_sites == (1 if note else 2)
+    assert report.draft.tldr.claims == (["C1"] if note else ["C1", "C2"])
+    assert ("Only one source says this (space.net)" in report.markdown) is note
+
+
+@pytest.mark.asyncio
 async def test_a_follow_up_that_finds_nothing_new_ends_the_rounds(rounds):
     question = "When was the Alpha Engine released?"
 

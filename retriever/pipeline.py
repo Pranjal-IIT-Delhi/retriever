@@ -50,6 +50,7 @@ from .trust import (
     assumption_notice,
     check_assumption,
     check_subject,
+    cite_other_sites,
     single_source_prefix,
     subject_notice,
     subject_question,
@@ -207,6 +208,11 @@ class ResearchPipeline:
                 note += f", {s.statements_agent_claim} shown as the agent's claim"
         ctx.checklist.update("check", state="done", note=note)
         if draft.tldr.claims and draft.tldr.text != NO_DIRECT_ANSWER:
+            if self.settings.single_source == "note":
+                try:
+                    await cite_other_sites(ctx, draft)
+                except Exception as exc:
+                    logger.warning("could not check the answer's other sites: %s", exc)
             sites = answer_sites(ctx, draft.tldr.claims)
             ctx.stats.answer_sites = None if sites is None else len(sites)
             if self.settings.single_source == "note":

@@ -846,6 +846,42 @@ fetch, passage selection or extraction.
        - For comparison, the baseline used a median of 5,399 (simpleqa) and 5,495 (web30) tokens
          a question, prompt and reply, over a median of 3 calls.
        - Not measured: the reply's size, and a real run. Validating needs the model.
+   - Smaller fixes (TO DO step 5, 2026-12-16), each with tests.
+     - The `diversify` slot fill is removed. The rule, written before measuring: drop it, unless
+       dropping it loses an answer the fill keeps; then keep it only when fewer than half the
+       slots are filled. Measured offline on the cloud fixtures (Jina left out), with the fill
+       always on (the code before), off, and on only under half. The table gives answers
+       reaching the passages and the words sent per question:
+
+       | Set, query set | fill always | no fill | fill under half |
+       |---|---|---|---|
+       | simpleqa, question+keywords | 20 of 20, 1,140 | 20 of 20, 1,125 | 20 of 20, 1,125 |
+       | simpleqa, both | 20 of 20, 1,126 | 20 of 20, 1,103 | 20 of 20, 1,103 |
+       | web30, question+keywords | 28 of 28, 1,116 | 28 of 28, 1,116 | 28 of 28, 1,116 |
+       | web30, both | 28 of 28, 1,158 | 28 of 28, 1,158 | 28 of 28, 1,158 |
+
+       No answer depends on the fill, so it is dropped. Words fall 1.3% and 2.0% on simpleqa
+       and are unchanged on web30. Fill under half equals no fill here.
+     - The single-source note counts every site that supports the direct answer, not only the
+       ones it cites (`trust.cite_other_sites`). simpleqa-2904 is the case: the reference.org
+       table row naming the answer was cited by another statement, so the answer said "Only one
+       source says this".
+       - When the direct answer cites one site, HHEM scores each verified quote that another
+         site gives and that the answer cites elsewhere. Each is scored alone, with the
+         question, a table row read as its row sentence.
+       - A quote at or above `hhem_threshold` is added to the direct answer's citations, so the
+         note, the "(1 source)" mark and the reader all see the second site. A direct answer
+         shown as the agent's claim becomes sourced by it.
+       - Nothing is scored without HHEM (`answer_check` off or the model not loaded), when the
+         direct answer holds a calculation, or when no other site is cited.
+       - Only quotes cited elsewhere in the answer are scored, not every verified quote, to
+         keep HHEM's work small. A supporting quote the writer never cited is still missed.
+       - Real HHEM on 2904's captured rows (fp16), each read as the code reads it, against "The
+         13th Deputy Speaker of the National Assembly of Pakistan was Mohammad Nawaz Khokhar.":
+         reference.org 0.934, so it would now be added; en.wikipedia.org 0.937; vshyne.org 0.941;
+         na.gov.pk 0.548 to 0.749. **Plainly:** pakinformation.com's row, which numbers him 11th,
+         also scores 0.725 and would be added if the answer cited it elsewhere. This is the same
+         near miss the step 3 benchmark found (a wrong value beside the right one).
    - LATER, from the TO DO list (1715 dropped: its loss was the replay's):
      - read further when no passage answers: the extractive reader as a fallback ranker. On its
        own merits: its top 8 alone held the answer on 18 of the 19 questions the baseline

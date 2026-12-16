@@ -81,21 +81,18 @@ def test_diversify_limits_per_source_and_drops_near_duplicates():
     assert "https://c.org" in urls
 
 
-def test_diversify_fills_empty_slots_past_the_per_page_cap_without_near_copies():
-    """simpleqa-1715 (2026-12-15): the cap and the copy filter left 4 of 8 slots empty, while the
-    answer waited further down one page. Empty slots now go to the next best passages."""
+def test_diversify_leaves_slots_empty_rather_than_go_past_the_per_page_cap():
+    """The refill past the cap (2026-12-15) gained no answer on the fixtures and added words; it
+    was removed (2026-12-16). Passages stay in rank order."""
     topics = ["apples ripen in autumn orchards", "bees pollinate spring blossoms", "frost damages young buds",
               "pruning happens during winter dormancy", "cider presses run in October"]
     a = [Passage(url="https://a.org", text=f"Growers note that {t}.", start=i) for i, t in enumerate(topics)]
     dup = Passage(url="https://b.org", text=a[0].text, start=0)
     other = Passage(url="https://c.org", text="A completely different statement about rivers and boats.", start=0)
-    ranked = a[:2] + [dup, other] + a[2:]
-    chosen = diversify(ranked, limit=8, per_source=2)
-    assert [p.text for p in chosen] == [p.text for p in a[:2] + [other] + a[2:]]  # in rank order
-    assert all(p.url != "https://b.org" for p in chosen)  # a near copy never fills a slot
-    assert len(diversify(ranked, limit=4, per_source=2)) == 4
-    copies = [Passage(url="https://d.org", text="The same sentence about kites.", start=i) for i in range(5)]
-    assert len(diversify(copies, limit=8, per_source=2)) == 1  # nothing new left: the slots stay empty
+    chosen = diversify(a[:2] + [dup, other] + a[2:], limit=8, per_source=2)
+    assert [p.text for p in chosen] == [p.text for p in [*a[:2], other]]  # 3 of 8 slots: the cap holds
+    copies = [Passage(url=f"https://d{i}.org", text="The same sentence about kites.", start=0) for i in range(5)]
+    assert len(diversify(copies, limit=8, per_source=2)) == 1  # near copies never fill a slot
 
 
 @pytest.mark.asyncio
@@ -331,9 +328,9 @@ def test_a_row_sentence_skips_an_empty_row_and_an_edit_link_as_heading_and_works
         "Former officers of the house. 11.; Haji Muhammad Nawaz Khokhar; 04-11-1990.")
 
 
-async def test_select_passages_fills_every_slot_when_few_pages_were_read(settings):
-    """simpleqa-1715 (2026-12-15): two pages, 3 passages each at most, left 2 of 8 slots empty; the
-    answer passage ranked below them on one page never reached the extractor."""
+async def test_select_passages_keeps_the_per_page_cap_when_few_pages_were_read(settings):
+    """Two pages, 3 passages each at most: 6 of 8 slots. The refill past the cap was removed
+    (2026-12-16): on the fixtures it gained no answer and added words."""
     settings.embedding_model, settings.whole_page_words = "", 0
     settings.passages_per_subquestion, settings.max_passages_per_source, settings.passage_words = 8, 3, 12
     things = ["harbour", "orchard", "glacier", "library", "stadium", "meadow", "canyon", "bakery", "lighthouse",
@@ -344,4 +341,4 @@ async def test_select_passages_fills_every_slot_when_few_pages_were_read(setting
         for i, t in enumerate(things[k * 8 : k * 8 + 8]))) for k, s in enumerate(("a", "b"))]
     assert all(len(split_passages(d, 12)) == 8 for d in docs)
     chosen = await select_passages("how many kites were counted at the festival", docs, settings)
-    assert len(chosen) == 8 and {p.url for p in chosen} == {"https://a.org", "https://b.org"}
+    assert len(chosen) == 6 and [p.url for p in chosen].count("https://a.org") == 3

@@ -318,6 +318,43 @@ def answer_sites(ctx: RunContext, claim_ids: list[str]) -> list[str] | None:
     return independent_sites(items)
 
 
+async def cite_other_sites(ctx: RunContext, draft) -> list[str]:
+    """When the direct answer cites one site, the verified quotes from other sites that the answer
+    cites elsewhere are scored by HHEM against it, each alone (with the question, as the answer
+    check reads a quote); those at or above `hhem_threshold` are added to its citations, so the
+    note, the citation marks and the reader see every site behind it. simpleqa-2904: the
+    reference.org table row that also names the answer was cited by another statement, and the
+    answer said "Only one source says this". Returns the claim ids added; none without HHEM, and
+    none when the direct answer holds a calculation (HHEM would judge a number no quote states)."""
+    from .grounding import PLACEHOLDER, _source_text, statements
+    from .hhem import load_hhem
+
+    s, tldr = ctx.settings, draft.tldr
+    sites = answer_sites(ctx, tldr.claims)
+    if s.answer_check == "off" or sites is None or len(sites) != 1 or tldr.calc or PLACEHOLDER in tldr.text:
+        return []
+    cited = [c for st in statements(draft) for c in st.claims]
+    others = [ctx.claims[c] for c in dict.fromkeys(cited)
+              if c in ctx.claims and c not in tldr.claims and site_of(ctx.claims[c].domain) not in sites]
+    if not others:
+        return []
+    model = await asyncio.to_thread(load_hhem, s.hhem_model, s.hhem_file, s.hhem_tokenizer)
+    if model is None:
+        return []
+    question = f"Question: {ctx.question}\n\n" if ctx.question.strip() else ""
+    scores = await asyncio.to_thread(model.score, [(question + _source_text(c), tldr.text) for c in others])
+    added = [c.id for c, score in zip(others, scores, strict=True) if score >= s.hhem_threshold]
+    for c, score in zip(others, scores, strict=True):
+        logger.debug("other site %.3f %s", score, c.url)
+    if added:
+        tldr.claims = [*tldr.claims, *added]
+        best = max(float(score) for score in scores if score >= s.hhem_threshold)
+        if tldr.support == "agent_claim":  # a cited quote now supports it
+            tldr.support, tldr.support_score = "source", round(best, 3)
+            ctx.stats.statements_agent_claim -= 1
+    return added
+
+
 def single_source_prefix(sites: list[str] | None) -> str:
     if sites is None or len(sites) != 1:
         return ""
