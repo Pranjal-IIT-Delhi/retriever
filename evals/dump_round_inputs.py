@@ -377,8 +377,8 @@ def to_markdown(r: dict) -> str:
 
 def write_record(r: dict, out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"{r['id']}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-    (out / f"{r['id']}.md").write_text(to_markdown(r), encoding="utf-8")
+    (out / f"{r['id']}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    (out / f"{r['id']}.md").write_text(to_markdown(r), encoding="utf-8", newline="\n")
 
 
 def spread(values: list[int]) -> tuple[int, float, int] | None:
@@ -427,7 +427,7 @@ def summary(records: list[dict]) -> str:
 def write_summary(out: Path) -> str:
     records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("*.json"))]
     text = summary(records)
-    (out / "summary.md").write_text(text, encoding="utf-8")
+    (out / "summary.md").write_text(text, encoding="utf-8", newline="\n")
     return text
 
 
@@ -466,7 +466,9 @@ async def dump_all(items: list[dict], out: Path, model: str, counter: TokenCount
     async def one(item: dict) -> None:
         record = await dump(item, round_settings(), model, counter)
         write_record(record, out)
-        print(f"{record['id']}: {record['input_tokens']} tokens, {len(record['search_calls'])} search calls, "
+        by_provider = ", ".join(f"{k} {v}" for k, v in sorted(record.get("search_calls_by_provider", {}).items()))
+        print(f"{record['id']}: {record['input_tokens']} tokens, {len(record['search_calls'])} search calls "
+              f"({by_provider or 'none'}), "
               f"{len(record['passages'])} passages, {len(record['errors'])} errors, "
               f"Wikimedia 429 {record.get('wikimedia_429', 0)} (waited {record.get('wikimedia_wait_seconds', 0)}s), "
               f"{record['seconds']}s", flush=True)

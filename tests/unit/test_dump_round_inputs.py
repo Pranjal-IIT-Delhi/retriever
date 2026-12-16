@@ -340,3 +340,13 @@ async def test_no_pause_keeps_questions_running_side_by_side(tmp_path, monkeypat
     await dump.dump_all(items, tmp_path, "m", None, concurrency=2, dump=fake_dump, sleep=fake_sleep)
     assert log[:2] == [("start", "q0"), ("start", "q1")]
     assert not any(e[0] == "pause" for e in log)
+
+
+@pytest.mark.asyncio
+async def test_each_question_prints_its_search_calls_by_provider(tmp_path, monkeypatch, capsys):
+    dump = load()
+    monkeypatch.setattr(dump, "write_record", lambda r, out: None)
+    log: list = []
+    fake_dump, fake_sleep = _fake_run(log)
+    await dump.dump_all([{"id": "q0", "question": "?"}], tmp_path, "m", None, dump=fake_dump, sleep=fake_sleep)
+    assert "q0: 100 tokens, 2 search calls (exa 2)," in capsys.readouterr().out
