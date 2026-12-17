@@ -1,0 +1,735 @@
+{
+ "id": "gen-049",
+ "question": "Which South Korean group was founded first, Samsung or LG, and in what year did each start?",
+ "category": "comparison",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which South Korean group was founded first, Samsung or LG, and in what year did each start?",
+  "South Korean group founded first Samsung LG each start"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "South Korean group founded first Samsung LG each start",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.047,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Which South Korean group was founded first, Samsung or LG, and in what year did each start?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "South Korean group founded first Samsung LG each start",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.047,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which South Korean group was founded first, Samsung or LG, and in what year did each start?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.344,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "South Korean group founded first Samsung LG each start",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.734,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which South Korean group was founded first, Samsung or LG, and in what year did each start?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.156,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which South Korean group was founded first, Samsung or LG, and in what year did each start?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 12.344,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "South Korean group founded first Samsung LG each start",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 18.312,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "Which South Korean group was founded first, Samsung or LG, and in what year did each start?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Samsung",
+    "title": "Samsung - Wikipedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.whobrands.com/blog/south-korean-conglomerates-samsung-lg-and-beyond",
+    "title": "South Korean Conglomerates: Samsung, LG and Beyond | Who Brands",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.cfr.org/backgrounders/south-koreas-chaebol-challenge",
+    "title": "South Korea’s Chaebol Challenge | Council on Foreign Relations",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://sgsg.samsung.com/newpage/samsung_history.html",
+    "title": "Samsung Global Strategy Group",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.lg.com/global/about-lg/company-history/",
+    "title": "Company history | LG Global",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/LG_Electronics",
+    "title": "LG Electronics",
+    "provider": "wikipedia"
+   }
+  ],
+  "South Korean group founded first Samsung LG each start": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Samsung",
+    "title": "Samsung - Wikipedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.cnet.com/tech/tech-industry/the-chaebols-samsung-and-lgs-50-year-star-wars/",
+    "title": "The chaebols: Samsung and LG's 50-year 'star wars'",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://sgsg.samsung.com/newpage/samsung_history.html",
+    "title": "Samsung Global Strategy Group",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://encykorea.aks.ac.kr/Article/E0026652",
+    "title": "삼성그룹 - 한국민족문화대백과사전",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.whobrands.com/blog/south-korean-conglomerates-samsung-lg-and-beyond",
+    "title": "South Korean Conglomerates: Samsung, LG and Beyond | Who Brands",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/LG_Electronics",
+    "title": "LG Electronics",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.whobrands.com/blog/south-korean-conglomerates-samsung-lg-and-beyond",
+   "site": "whobrands.com",
+   "title": "South Korean Conglomerates: Samsung, LG and Beyond | Who Brands",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10240
+  },
+  {
+   "rank": 2,
+   "url": "https://www.lg.com/global/about-lg/company-history/",
+   "site": "lg.com",
+   "title": "Company history | LG Global",
+   "verdict": "read",
+   "note": "",
+   "via": "Jina Reader",
+   "chars": 9440
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/LG_Electronics",
+   "site": "en.wikipedia.org",
+   "title": "LG Electronics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 80031
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Samsung",
+   "site": "en.wikipedia.org",
+   "title": "Samsung - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 81070
+  },
+  {
+   "rank": 5,
+   "url": "https://www.cnet.com/tech/tech-industry/the-chaebols-samsung-and-lgs-50-year-star-wars/",
+   "site": "cnet.com",
+   "title": "The chaebols: Samsung and LG's 50-year 'star wars'",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17372
+  },
+  {
+   "rank": 6,
+   "url": "https://encykorea.aks.ac.kr/Article/E0026652",
+   "site": "encykorea.aks.ac.kr",
+   "title": "삼성그룹 - 한국민족문화대백과사전",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4744
+  },
+  {
+   "rank": 7,
+   "url": "https://sgsg.samsung.com/newpage/samsung_history.html",
+   "site": "sgsg.samsung.com",
+   "title": "Samsung Global Strategy Group",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4722
+  },
+  {
+   "rank": 8,
+   "url": "https://www.cfr.org/backgrounders/south-koreas-chaebol-challenge",
+   "site": "cfr.org",
+   "title": "South Korea’s Chaebol Challenge | Council on Foreign Relations",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14485
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Samsung",
+   "title": "Samsung - Wikipedia",
+   "start": 731,
+   "context": "",
+   "header": "",
+   "words": 137,
+   "text": "Samsung Group ⓘ[1] (Korean: 삼성; pronounced [sʰamsɔŋ]; stylised as SΛMSUNG) is a South Korean multinational manufacturing conglomerate headquartered in the Samsung Town office complex in Seoul. The group consists of numerous affiliated businesses,[2] most of which operate under the Samsung brand, and is the largest chaebol (family-controlled conglomerates in South Korea). As of 2024,[update] Samsung has the world's fifth-highest brand value.[3]\nFounded in 1938 by Lee Byung-chul as a trading company, Samsung diversified into various sectors, including food processing, textiles, insurance, securities, and retail, over the next three decades. In the late 1960s, Samsung entered the electronics industry, followed by the construction and shipbuilding sectors in the mid-1970s—areas that would fuel its future growth. After Lee died in 1987, Samsung was divided into five business groups: Samsung Group, Shinsegae Group, CJ Group, Hansol Group, and JoongAng Group."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.cnet.com/tech/tech-industry/the-chaebols-samsung-and-lgs-50-year-star-wars/",
+   "title": "The chaebols: Samsung and LG's 50-year 'star wars' - CNET",
+   "start": 7789,
+   "context": "",
+   "header": "",
+   "words": 172,
+   "text": "In 1993, two Samsung employees were caught entering LG’s refrigerator factory without permission. Samsung apologized for the gaffe, but didn’t miss the opportunity to blast LG, accusing their rival of sending spies to Samsung’s semiconductor plant.\nSamsung Chairman Lee Kun-hee famously called the act a “moral hazard,” and was furious at his company’s employees. Behind closed doors, however, many Samsung and LG employees were friends from the same universities and high schools, and would tell each other their company’s plan over a cigarette or beer.\nUnder new management\nLG’s Koo In-hwoi died on December 31, 1969 — the year the fight between Samsung and LG began — and his son Koo Cha-kyung took the helm of the LG empire. LG’s new chairman worked to build on his father’s legacy. His father had the advantage in electronics and chemicals as the first mover, but increased competition from other chaebols meant LG needed to differentiate itself. Koo the younger began preaching the need for quality over quantity before any other chairman in South Korea."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.cnet.com/tech/tech-industry/the-chaebols-samsung-and-lgs-50-year-star-wars/",
+   "title": "The chaebols: Samsung and LG's 50-year 'star wars' - CNET",
+   "start": 1866,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "And despite Samsung and LG’s diverse and extensive portfolios, it all comes down to Samsung Electronics and LG Electronics. These are not only their respective chaebols’ flagship subsidiaries, but they are also the companies best-loved by the chaebols’ founders.\nIt’s also how the rivalry began. Samsung’s founder, Lee Byung-chull, and LG’s founder, Koo In-hwoi, were in-laws who deeply respected each other — that is, until the former started a competing electronics company turned that flipped that mutual respect on its head.\nSugar and cream\nSamsung is not merely the largest chaebol in South Korea: it is a political, economic, cultural and social institution. Samsung Group posted revenue of 334 trillion won ($304 billion) in 2013 — almost 25 percent of South Korea’s entire GDP [Korean], according to statistics from the Fair Trade Commission."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.whobrands.com/blog/south-korean-conglomerates-samsung-lg-and-beyond",
+   "title": "South Korean Conglomerates: Samsung, LG and Beyond | Who Brands",
+   "start": 4526,
+   "context": "",
+   "header": "",
+   "words": 154,
+   "text": "- **Samsung Life Insurance** (Korea's largest life insurer)\n- **Samsung Heavy Industries** (shipbuilding)\n- **Samsung Biologics** (contract pharmaceutical manufacturing)\n- **The Shilla** (luxury hotel chain operated by Hotel Shilla, a Samsung affiliate)\n- **Everland** (South Korea's largest theme park, operated by Samsung C&T Resort)\n\n## LG Group: Electronics, Chemicals, and Life Sciences\n\n[LG Group](https://www.whobrands.com/companies/lg) was founded in 1947 by Koo In-hwoi as Lucky Chemical Industrial Co, initially manufacturing cosmetics and plastics. The conglomerate adopted the LG name (from Lucky Goldstar) in 1995. Today, LG is controlled by the Koo family through LG Corporation, the holding company.\n\n**\\[LG Electronics](/companies/lg-electronics)** (KRX: 066570) is the most internationally visible entity, manufacturing televisions, home appliances (under the LG brand), and HVAC systems. LG Electronics reported revenue of approximately 87 trillion Korean won in FY2024. In 2021, LG exited the smartphone market after years of losses, ending its mobile handset business to focus on vehicle components, appliances, and business-to-business solutions."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.cnet.com/tech/tech-industry/the-chaebols-samsung-and-lgs-50-year-star-wars/",
+   "title": "The chaebols: Samsung and LG's 50-year 'star wars' - CNET",
+   "start": 2717,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "The conglomerate traces its origins back to 1938, during the Japanese occupation of Korea, when Lee Byung-chull founded a trading company in his home province of Gyeongsang, calling it Samsung — meaning “three stars” in Korean.\nHe lost almost everything during the Korean War, but he started a sugar refinery with what little capital he had left — earning the nickname “Sugar BC” from officials of US Aid stationed in South Korea.\nLG Group, though the perennial Pepsi to Samsung’s Coca Cola, has rarely fallen out of the top five largest chaebols in South Korea. In 2014, the group marked 116 trillion won ($104 billion) in revenue [Korean], driven by its three core business areas: electronics, chemicals and telecommunications, according to statistics from the Fair Trade Commission. A LG Group spokesman said it posted 150 trillion won ($136 billion) last year."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.cfr.org/backgrounders/south-koreas-chaebol-challenge",
+   "title": "South Korea’s Chaebol Challenge | Council on Foreign Relations",
+   "start": 3717,
+   "context": "",
+   "header": "",
+   "words": 164,
+   "text": "LG. LG Corporation, which derives its name from the merger of Lucky with GoldStar, got its start in 1947 in the chemical and plastics industries. Since the 1960s, the company, under the direction of the Koo family, has heavily invested in the development of consumer electronics, telecommunications networks, and power generation, as well as its chemical business, which includes cosmetics and household goods. In 2005, LG split, spinning off a separate entity called GS, a chaebol whose core businesses are in energy, retail, sports, and construction.\nLotte. Shin Kyuk-ho founded Lotte Group in Tokyo in 1948 and brought the chewing gum company to South Korea in 1967. The conglomerate’s main businesses are concentrated in food products, discount and department stores, hotels, and theme parks and entertainment, as well as finance, construction, energy, and electronics. Lotte Confectionery is the third-largest gum manufacturer in the world. In 2017, the company opened the Lotte World Tower in Seoul, the tallest building in South Korea, with 123 stories."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/LG_Electronics",
+   "title": "LG Electronics - Wikipedia",
+   "start": 2242,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "In 1958, LG Electronics was founded as GoldStar (Korean: 금성). It was established in the aftermath of the Korean War to provide the rebuilding nation with domestically produced consumer electronics and home appliances. The start of the country's national broadcasting that created a booming electronics market and a close relationship it quickly forged with Hitachi helped GoldStar to produce South Korea's first radios, televisions, refrigerators, washing machines, and air conditioners.[6] GoldStar was the electronics division of Lak-Hui (pronounced \"Lucky\") Chemical Industrial Corp. which is now LG Chem and LG Household & Health Care. GoldStar merged with Lucky Chemical and GoldStar Cable on 28 February 1995, changing the corporate name to Lucky-Goldstar and then finally to LG Electronics. Goldstar first went public in 1970; by 1976, it was producing one million televisions annually.[7]"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.lg.com/global/about-lg/company-history/",
+   "title": "Company history | LG Global",
+   "start": 1656,
+   "context": "",
+   "header": "",
+   "words": 168,
+   "text": "Since its founding in 1958, LG has built its technological foundation through home appliances, radios, and televisions, growing from a pioneer of new technology into a global brand for the future. Today, as a leader in the advanced digital era, LG continues to introduce new products and breakthrough technologies across across home, commercial, platforms, mobility, and business infrastructure evolving into a Smart Life Solution Company.\n\nEra of Korea's Firsts\n\n1958: Established Goldstar (now LG Electronics)\n\n1959: Produced Korea's first radio\n\n1965: Produced Korea's first refrigerator\n\n1966: Produced Korea's first TV\n\nLG brand identity history\nName of LG — Lucky Goldstar turns into LG\n\nOn January 1, 1995, LG unveiled its new corporate identity to the Korean public through national newspaper advertisements featuring the iconic winking red smiley face and a simple message: \"Happy New Year.\" The ad sparked widespread curiosity. Four days later, on January 4, LG confirmed the transformation with a full-page announcement: \"Lucky Goldstar turns into LG.\" This marked LG's first official greeting to the world."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich South Korean group was founded first, Samsung or LG, and in what year did each start?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Samsung - Wikipedia)\nSamsung Group ⓘ[1] (Korean: 삼성; pronounced [sʰamsɔŋ]; stylised as SΛMSUNG) is a South Korean multinational manufacturing conglomerate headquartered in the Samsung Town office complex in Seoul. The group consists of numerous affiliated businesses,[2] most of which operate under the Samsung brand, and is the largest chaebol (family-controlled conglomerates in South Korea). As of 2024,[update] Samsung has the world's fifth-highest brand value.[3]\nFounded in 1938 by Lee Byung-chul as a trading company, Samsung diversified into various sectors, including food processing, textiles, insurance, securities, and retail, over the next three decades. In the late 1960s, Samsung entered the electronics industry, followed by the construction and shipbuilding sectors in the mid-1970s—areas that would fuel its future growth. After Lee died in 1987, Samsung was divided into five business groups: Samsung Group, Shinsegae Group, CJ Group, Hansol Group, and JoongAng Group.\n\n[P2] (from The chaebols: Samsung and LG's 50-year 'star wars' - CNET)\nIn 1993, two Samsung employees were caught entering LG’s refrigerator factory without permission. Samsung apologized for the gaffe, but didn’t miss the opportunity to blast LG, accusing their rival of sending spies to Samsung’s semiconductor plant.\nSamsung Chairman Lee Kun-hee famously called the act a “moral hazard,” and was furious at his company’s employees. Behind closed doors, however, many Samsung and LG employees were friends from the same universities and high schools, and would tell each other their company’s plan over a cigarette or beer.\nUnder new management\nLG’s Koo In-hwoi died on December 31, 1969 — the year the fight between Samsung and LG began — and his son Koo Cha-kyung took the helm of the LG empire. LG’s new chairman worked to build on his father’s legacy. His father had the advantage in electronics and chemicals as the first mover, but increased competition from other chaebols meant LG needed to differentiate itself. Koo the younger began preaching the need for quality over quantity before any other chairman in South Korea.\n\n[P3] (from The chaebols: Samsung and LG's 50-year 'star wars' - CNET)\nAnd despite Samsung and LG’s diverse and extensive portfolios, it all comes down to Samsung Electronics and LG Electronics. These are not only their respective chaebols’ flagship subsidiaries, but they are also the companies best-loved by the chaebols’ founders.\nIt’s also how the rivalry began. Samsung’s founder, Lee Byung-chull, and LG’s founder, Koo In-hwoi, were in-laws who deeply respected each other — that is, until the former started a competing electronics company turned that flipped that mutual respect on its head.\nSugar and cream\nSamsung is not merely the largest chaebol in South Korea: it is a political, economic, cultural and social institution. Samsung Group posted revenue of 334 trillion won ($304 billion) in 2013 — almost 25 percent of South Korea’s entire GDP [Korean], according to statistics from the Fair Trade Commission.\n\n[P4] (from South Korean Conglomerates: Samsung, LG and Beyond | Who Brands)\n- **Samsung Life Insurance** (Korea's largest life insurer)\n- **Samsung Heavy Industries** (shipbuilding)\n- **Samsung Biologics** (contract pharmaceutical manufacturing)\n- **The Shilla** (luxury hotel chain operated by Hotel Shilla, a Samsung affiliate)\n- **Everland** (South Korea's largest theme park, operated by Samsung C&T Resort)\n\n## LG Group: Electronics, Chemicals, and Life Sciences\n\n[LG Group](https://www.whobrands.com/companies/lg) was founded in 1947 by Koo In-hwoi as Lucky Chemical Industrial Co, initially manufacturing cosmetics and plastics. The conglomerate adopted the LG name (from Lucky Goldstar) in 1995. Today, LG is controlled by the Koo family through LG Corporation, the holding company.\n\n**\\[LG Electronics](/companies/lg-electronics)** (KRX: 066570) is the most internationally visible entity, manufacturing televisions, home appliances (under the LG brand), and HVAC systems. LG Electronics reported revenue of approximately 87 trillion Korean won in FY2024. In 2021, LG exited the smartphone market after years of losses, ending its mobile handset business to focus on vehicle components, appliances, and business-to-business solutions.\n\n[P5] (from The chaebols: Samsung and LG's 50-year 'star wars' - CNET)\nThe conglomerate traces its origins back to 1938, during the Japanese occupation of Korea, when Lee Byung-chull founded a trading company in his home province of Gyeongsang, calling it Samsung — meaning “three stars” in Korean.\nHe lost almost everything during the Korean War, but he started a sugar refinery with what little capital he had left — earning the nickname “Sugar BC” from officials of US Aid stationed in South Korea.\nLG Group, though the perennial Pepsi to Samsung’s Coca Cola, has rarely fallen out of the top five largest chaebols in South Korea. In 2014, the group marked 116 trillion won ($104 billion) in revenue [Korean], driven by its three core business areas: electronics, chemicals and telecommunications, according to statistics from the Fair Trade Commission. A LG Group spokesman said it posted 150 trillion won ($136 billion) last year.\n\n[P6] (from South Korea’s Chaebol Challenge | Council on Foreign Relations)\nLG. LG Corporation, which derives its name from the merger of Lucky with GoldStar, got its start in 1947 in the chemical and plastics industries. Since the 1960s, the company, under the direction of the Koo family, has heavily invested in the development of consumer electronics, telecommunications networks, and power generation, as well as its chemical business, which includes cosmetics and household goods. In 2005, LG split, spinning off a separate entity called GS, a chaebol whose core businesses are in energy, retail, sports, and construction.\nLotte. Shin Kyuk-ho founded Lotte Group in Tokyo in 1948 and brought the chewing gum company to South Korea in 1967. The conglomerate’s main businesses are concentrated in food products, discount and department stores, hotels, and theme parks and entertainment, as well as finance, construction, energy, and electronics. Lotte Confectionery is the third-largest gum manufacturer in the world. In 2017, the company opened the Lotte World Tower in Seoul, the tallest building in South Korea, with 123 stories.\n\n[P7] (from LG Electronics - Wikipedia)\nIn 1958, LG Electronics was founded as GoldStar (Korean: 금성). It was established in the aftermath of the Korean War to provide the rebuilding nation with domestically produced consumer electronics and home appliances. The start of the country's national broadcasting that created a booming electronics market and a close relationship it quickly forged with Hitachi helped GoldStar to produce South Korea's first radios, televisions, refrigerators, washing machines, and air conditioners.[6] GoldStar was the electronics division of Lak-Hui (pronounced \"Lucky\") Chemical Industrial Corp. which is now LG Chem and LG Household & Health Care. GoldStar merged with Lucky Chemical and GoldStar Cable on 28 February 1995, changing the corporate name to Lucky-Goldstar and then finally to LG Electronics. Goldstar first went public in 1970; by 1976, it was producing one million televisions annually.[7]\n\n[P8] (from Company history | LG Global)\nSince its founding in 1958, LG has built its technological foundation through home appliances, radios, and televisions, growing from a pioneer of new technology into a global brand for the future. Today, as a leader in the advanced digital era, LG continues to introduce new products and breakthrough technologies across across home, commercial, platforms, mobility, and business infrastructure evolving into a Smart Life Solution Company.\n\nEra of Korea's Firsts\n\n1958: Established Goldstar (now LG Electronics)\n\n1959: Produced Korea's first radio\n\n1965: Produced Korea's first refrigerator\n\n1966: Produced Korea's first TV\n\nLG brand identity history\nName of LG — Lucky Goldstar turns into LG\n\nOn January 1, 1995, LG unveiled its new corporate identity to the Korean public through national newspaper advertisements featuring the iconic winking red smiley face and a simple message: \"Happy New Year.\" The ad sparked widespread curiosity. Four days later, on January 4, LG confirmed the transformation with a full-page announcement: \"Lucky Goldstar turns into LG.\" This marked LG's first official greeting to the world.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2428,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1876,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 27.8
+}

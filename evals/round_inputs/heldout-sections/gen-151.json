@@ -1,0 +1,748 @@
+{
+ "id": "gen-151",
+ "question": "Who finished runner-up in the men's race at the 2025 Boston Marathon?",
+ "category": "recent",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Who finished runner-up in the men's race at the 2025 Boston Marathon?",
+  "finished runner-up men's race 2025 Boston Marathon"
+ ],
+ "search_calls": [
+  {
+   "provider": "jina",
+   "query": "finished runner-up men's race 2025 Boston Marathon",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 1.063,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=finished+runner-up+men%27s+race+2025+Boston+Marathon'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St"
+  },
+  {
+   "provider": "exa",
+   "query": "Who finished runner-up in the men's race at the 2025 Boston Marathon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Who finished runner-up in the men's race at the 2025 Boston Marathon?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 1.141,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Who+finished+runner-up+in+the+men%27s+race+at+the+2025+Boston+Marathon%3F'\nFor more information check: https://developer.mozilla.org/e"
+  },
+  {
+   "provider": "exa",
+   "query": "finished runner-up men's race 2025 Boston Marathon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.313,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "finished runner-up men's race 2025 Boston Marathon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.313,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Who finished runner-up in the men's race at the 2025 Boston Marathon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.907,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Who finished runner-up in the men's race at the 2025 Boston Marathon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 10.266,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "finished runner-up men's race 2025 Boston Marathon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 16.282,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "jina": 2,
+  "exa": 2,
+  "tavily": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "Who finished runner-up in the men's race at the 2025 Boston Marathon?": [
+   {
+    "rank": 1,
+    "url": "https://www.runnersworld.com/news/a64524260/boston-marathon-2025-results/",
+    "title": "2025 Boston Marathon: Results for Women, Men, Wheelchair, Nonbinary Races",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://worldathletics.org/competitions/world-athletics-label-road-races/calendar-results/7219838/result",
+    "title": "Boston Marathon | World Athletics Label Road Races | World Athletics",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://bleacherreport.com/articles/25188842-boston-marathon-2025-results-men-and-womens-top-finishers-patriots-day",
+    "title": "Boston Marathon 2025 Results for Men and Women's Top Finishers on Patriots' Day",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Boston_Marathon",
+    "title": "Boston Marathon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.athleticskenya.or.ke/korir-lokedi-create-history-at-boston-marathon/",
+    "title": "Korir, Lokedi create history at Boston Marathon – Athletics Kenya",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.cbsnews.com/amp/boston/news/top-americans-boston-marathon-2025",
+    "title": "Top American finishers at the 2025 Boston Marathon - CBS Boston",
+    "provider": "tavily"
+   }
+  ],
+  "finished runner-up men's race 2025 Boston Marathon": [
+   {
+    "rank": 1,
+    "url": "https://bleacherreport.com/articles/25188842-boston-marathon-2025-results-men-and-womens-top-finishers-patriots-day",
+    "title": "Boston Marathon 2025 Results for Men and Women's Top Finishers on Patriots' Day",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://worldathletics.org/competitions/world-athletics-label-road-races/calendar-results/7219838/result",
+    "title": "Boston Marathon | World Athletics Label Road Races | World Athletics",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Boston_Marathon",
+    "title": "Boston Marathon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.letsrun.com/news/2025/04/2025-boston-marathon-mens-results-top-100/",
+    "title": "2025 Boston Marathon Men's Results - Top 100 - LetsRun.com",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://therunningchannel.com/boston-marathon-2025-things-you-missed",
+    "title": "Boston Marathon 2025: Things You May Have Missed - The Running Channel",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Marathon",
+    "title": "Marathon",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.cbsnews.com/amp/boston/news/top-americans-boston-marathon-2025",
+   "site": "cbsnews.com",
+   "title": "Top American finishers at the 2025 Boston Marathon - CBS Boston",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2140
+  },
+  {
+   "rank": 2,
+   "url": "https://www.runnersworld.com/news/a64524260/boston-marathon-2025-results/",
+   "site": "runnersworld.com",
+   "title": "2025 Boston Marathon: Results for Women, Men, Wheelchair, Nonbinary Races",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2769
+  },
+  {
+   "rank": 3,
+   "url": "https://bleacherreport.com/articles/25188842-boston-marathon-2025-results-men-and-womens-top-finishers-patriots-day",
+   "site": "bleacherreport.com",
+   "title": "Boston Marathon 2025 Results for Men and Women's Top Finishers on Patriots' Day",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2904
+  },
+  {
+   "rank": 4,
+   "url": "https://therunningchannel.com/boston-marathon-2025-things-you-missed",
+   "site": "therunningchannel.com",
+   "title": "Boston Marathon 2025: Things You May Have Missed - The Running Channel",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6132
+  },
+  {
+   "rank": 5,
+   "url": "https://www.letsrun.com/news/2025/04/2025-boston-marathon-mens-results-top-100/",
+   "site": "letsrun.com",
+   "title": "2025 Boston Marathon Men's Results - Top 100 - LetsRun.com",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 5038
+  },
+  {
+   "rank": 6,
+   "url": "https://www.athleticskenya.or.ke/korir-lokedi-create-history-at-boston-marathon/",
+   "site": "athleticskenya.or.ke",
+   "title": "Korir, Lokedi create history at Boston Marathon – Athletics Kenya",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Marathon",
+   "site": "en.wikipedia.org",
+   "title": "Marathon",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://worldathletics.org/competitions/world-athletics-label-road-races/calendar-results/7219838/result",
+   "site": "worldathletics.org",
+   "title": "Boston Marathon | World Athletics Label Road Races | World Athletics",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 442
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Boston_Marathon",
+   "site": "en.wikipedia.org",
+   "title": "Boston Marathon",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.cbsnews.com/amp/boston/news/top-americans-boston-marathon-2025",
+   "title": "Top American finishers at the 2025 Boston Marathon",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 341,
+   "text": "Top American finishers at the 2025 Boston Marathon\nIt was a good day for American runners and wheelchair competitors in the 2025 Boston Marathon. Utah's Conner Mantz finished fourth in the men's race, while Washington's Susannah Scaroni won her second Boston crown in the women's wheelchair division.\nTake a look at the top American finishers below. Click here for more winners and results.\nTop American men in the 2025 Boston Marathon\nThere were three American men finishing in the top 10 after champion John Korir. Mantz, 28, ran just seconds behind Ryan Hall's U.S. course record of 2:04:58. Coming in seventh was Clayton Young. He and Mantz are training partners who both ran for Brigham Young University in Utah. Ryan Ford, an Alabama native, finished 10th.\nFastest American men runners\n4. Conner Mantz 2:05:08\n7. Clayton Young 2:07:04\n10. Ryan Ford 2:08:00\nIn the men's wheelchair division, Daniel Romanchuk from Illinois was the runner-up to Switzerland's Marcel Hug. Romanchuk, who was born with spina bifida, previously won Boston in 2019 and 2022.\nFastest American men's wheelchair competitors\n2. Daniel Romanchuk 1:25:58\n6. Evan Correll 1:33:35\n12. Dustin Stallberg 1:39:47\nTop American women in the 2025 Boston Marathon\nArizona's Jess McClain was the top American runner in the women's race, finishing seventh. Right behind her was Wisconsin native Annie Frisbie in eighth. Minnesota's Emma Bates, who ran the second-fastest Boston Marathon for an American woman in 2023, finished 13th.\nDes Linden, who in 2018 became the first American woman to win the race since 1985, ran her final marathon as a professional on Monday. She finished in 17th place.\nFastest American women runners\n7. Jess McClain 2:22:43\n8. Annie Frisbie 2:23:21\n13. Emma Bates 2:25:10\nAn American won the women's wheelchair division. Susannah Scaroni from Washington pulled away from the pack and won comfortably for her second Boston title. She was the champion in 2023 but was forced to withdraw last year because of injury.\nFastest American women's wheelchair competitors\n1. Susannah Scaroni 1:35:20\n5. Tatyana McFadden 1:48:52\n12. Michelle Wheeler 1:58:23"
+  },
+  {
+   "id": "P2",
+   "url": "https://therunningchannel.com/boston-marathon-2025-things-you-missed",
+   "title": "Boston Marathon 2025: Things You May Have Missed",
+   "start": 4979,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "BOSTON MARATHON PARTICIPANTS\nThere were 28,384 finishers at the 2025 Boston Marathon, with 16,103 men, 12,210 women and 71 non-binary runners. A total of 98.4% of runners completed the race.\nThe youngest finisher was 18 years old (28 18-year-olds completed the race) and the oldest finisher was 84-years-old. A total of 10 octagenarians finished this year’s Boston Marathon, with five of them running under five hours, and one of them finishing in 3:58:17! In total, 3,115 people aged 60 and over completed the Boston Marathon.\nThere were runners from all 56 US states, federal district and territories, and there were runners from 125 different countries. The top five countries represented after the US were: Canada, UK, Mexico, China and Brazil."
+  },
+  {
+   "id": "P3",
+   "url": "https://bleacherreport.com/articles/25188842-boston-marathon-2025-results-men-and-womens-top-finishers-patriots-day",
+   "title": "Boston Marathon 2025 Results for Men and Women's Top Finishers on Patriots' Day",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 139,
+   "text": "John Korir won the men's race in the 2025 Boston Marathon on Monday, while Sharon Lokedi held off 2024 winner Hellen Obiri to win the women's race.\nKorir became the second member of his family to stand atop the podium following the Boston Marathon. His older brother, Wesley, previously emerged victorious at the marathon in 2012.\nTOP NEWS\n.jpg?w=2560>)\nAaron Gordon Trade Grades 🔠\n\nNuggets, Clippers Make Trade\n\nReport: 4 Teams Eyeing Naz Reid\nFelix Simbu finished No. 2 in the men's race, while Cybrian Kotut crossed the finish line third.\nTop Men's Finishers\nJohn Korir, 2:04:45\nFelix Simbu, 2:05:04\nCybrian Kotut, 2:05:04\nConner Mantz, 2:05:08\nMuktar Edris, 2:05:59\nKorir cruised to the win after he built a minute cushion between himself and the rest of the field with two miles to go, via the Associated Press (h/t ESPN)."
+  },
+  {
+   "id": "P4",
+   "url": "https://therunningchannel.com/boston-marathon-2025-things-you-missed",
+   "title": "Boston Marathon 2025: Things You May Have Missed",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 164,
+   "text": "Boston Marathon 2025: Things You May Have Missed\n \nThe 2025 Boston Marathon was run on 21 April, with over 28,000 runners heading from Hopkinton to downtown Boston. The men’s race was won by Kenya’s John Korir and in the women’s race, Kenya’s Sharon Lokedi broke the course record to win.\nRead our race report here, and below are the other stories you may have missed from the 2025 Boston Marathon including a fast octogenarian, a former world record holder winning their age group, the fastest shoes and the average finish times in the race.\n\nNEW WOMEN’S COURSE RECORD (AND NEW PERSONAL BESTS)\nThe women’s course record at the Boston Marathon had stood since Ethiopia’s Buzunesh Deba ran 2:19:59 in 2004. Sharon Lokedi’s winning time of 2:17:22 was 2:37 inside of the previous record, marking a huge leap forward for the course record. The top three women were all inside the previous course record, so their times become the fastest three ever run at Boston."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.letsrun.com/news/2025/04/2025-boston-marathon-mens-results-top-100/",
+   "title": "2025 Boston Marathon Men's Results - Top 100 - LetsRun.com",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 54,
+   "text": "2025 Boston Marathon Men's Results - Top 100 - LetsRun.com\n\n# 2025 Boston Marathon Men’s Results – Top 100\n\n By LetsRun.com \n\n April 21, 2025 \n\n \n\n### 2025 Boston Marathon\n\nJohn Korir got the win after breaking away on the hills as Alphonce Simbu won the sprint for 2nd over Cybrian Kotut and American Conner Mantz."
+  },
+  {
+   "id": "P6",
+   "url": "https://bleacherreport.com/articles/25188842-boston-marathon-2025-results-men-and-womens-top-finishers-patriots-day",
+   "title": "Boston Marathon 2025 Results for Men and Women's Top Finishers on Patriots' Day",
+   "start": 1656,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "He finished No. 4 in the Boston Marathon a year earlier, improving upon his 2024 time by nearly three minutes.\nWhile Mantz missed a spot on the podium by losing a late sprint to Simbu and Kotut, he still put together the second-fastest finish by an American male in the competition.\n“I was happy to be there, fighting for second with about a quarter-mile to go,” Mantz said, per Zaccardi. “But the harder I tried, the slower I started to run at the end.”\nThe 2025 Boston Marathon featured broken records and tight finishes, with Korir and Lokedi winning their respective races.\nTOP NEWS\n.jpg?w=2560>)\nAaron Gordon Trade Grades 🔠\n\nNuggets, Clippers Make Trade\n\nReport: 4 Teams Eyeing Naz Reid"
+  },
+  {
+   "id": "P7",
+   "url": "https://therunningchannel.com/boston-marathon-2025-things-you-missed",
+   "title": "Boston Marathon 2025: Things You May Have Missed",
+   "start": 3311,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "THREE AMERICAN MEN IN THE TOP 10\nAlongside Mantz, Clayton Young (2:07:04) and Ryan Ford (2:08:00) made it three men finishing the Boston Marathon in 2:08 or faster – it was the first time three American men had run under 2:08 in the same race.\nAll three are now in the top 10 all time (all condition) marathons by American men.\nPAULA RADCLIFFE WINS HER AGE CATEGORY & COLLECTS HER SIX STAR MEDAL\nFormer marathon world record holder Paula Radcliffe finished the 2025 Boston Marathon in 2:53:44. Having run the Tokyo Marathon in March of this year, she is now an Abbott World Marathon Major Six Star finisher.\nRunning in bib 215 in reference to her world record (2:15:25), Radcliffe’s time was good enough to place her as the 117th woman overall, and first in the 50-54 age category out of 1,304 finishers."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.runnersworld.com/news/a64524260/boston-marathon-2025-results/",
+   "title": "Results from the 2025 Boston Marathon",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "Athletes took to the streets for the 129th Boston Marathon on Monday, April 21. Temperatures were in the low 50s at the start of the races under sunny skies with mild wind. It was a super fast course on Patriots’ Day as the course record went down in the women’s race.\n🏃🏻♀️ Find your finish! On race day, you can check out finish line video from the Boston Marathon. Watch every finisher cross the finish line on Boylston Street through WCVB with Runner’s World’s Find Your Finish. Check it out here!\nThe elites have finished up on the course. Check out the top ten in each race below.\nResults from the 2025 Boston Marathon\nMen’s top 10\n- John Korir (KEN), 2:04:45"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWho finished runner-up in the men's race at the 2025 Boston Marathon?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Top American finishers at the 2025 Boston Marathon)\nTop American finishers at the 2025 Boston Marathon\nIt was a good day for American runners and wheelchair competitors in the 2025 Boston Marathon. Utah's Conner Mantz finished fourth in the men's race, while Washington's Susannah Scaroni won her second Boston crown in the women's wheelchair division.\nTake a look at the top American finishers below. Click here for more winners and results.\nTop American men in the 2025 Boston Marathon\nThere were three American men finishing in the top 10 after champion John Korir. Mantz, 28, ran just seconds behind Ryan Hall's U.S. course record of 2:04:58. Coming in seventh was Clayton Young. He and Mantz are training partners who both ran for Brigham Young University in Utah. Ryan Ford, an Alabama native, finished 10th.\nFastest American men runners\n4. Conner Mantz 2:05:08\n7. Clayton Young 2:07:04\n10. Ryan Ford 2:08:00\nIn the men's wheelchair division, Daniel Romanchuk from Illinois was the runner-up to Switzerland's Marcel Hug. Romanchuk, who was born with spina bifida, previously won Boston in 2019 and 2022.\nFastest American men's wheelchair competitors\n2. Daniel Romanchuk 1:25:58\n6. Evan Correll 1:33:35\n12. Dustin Stallberg 1:39:47\nTop American women in the 2025 Boston Marathon\nArizona's Jess McClain was the top American runner in the women's race, finishing seventh. Right behind her was Wisconsin native Annie Frisbie in eighth. Minnesota's Emma Bates, who ran the second-fastest Boston Marathon for an American woman in 2023, finished 13th.\nDes Linden, who in 2018 became the first American woman to win the race since 1985, ran her final marathon as a professional on Monday. She finished in 17th place.\nFastest American women runners\n7. Jess McClain 2:22:43\n8. Annie Frisbie 2:23:21\n13. Emma Bates 2:25:10\nAn American won the women's wheelchair division. Susannah Scaroni from Washington pulled away from the pack and won comfortably for her second Boston title. She was the champion in 2023 but was forced to withdraw last year because of injury.\nFastest American women's wheelchair competitors\n1. Susannah Scaroni 1:35:20\n5. Tatyana McFadden 1:48:52\n12. Michelle Wheeler 1:58:23\n\n[P2] (from Boston Marathon 2025: Things You May Have Missed)\nBOSTON MARATHON PARTICIPANTS\nThere were 28,384 finishers at the 2025 Boston Marathon, with 16,103 men, 12,210 women and 71 non-binary runners. A total of 98.4% of runners completed the race.\nThe youngest finisher was 18 years old (28 18-year-olds completed the race) and the oldest finisher was 84-years-old. A total of 10 octagenarians finished this year’s Boston Marathon, with five of them running under five hours, and one of them finishing in 3:58:17! In total, 3,115 people aged 60 and over completed the Boston Marathon.\nThere were runners from all 56 US states, federal district and territories, and there were runners from 125 different countries. The top five countries represented after the US were: Canada, UK, Mexico, China and Brazil.\n\n[P3] (from Boston Marathon 2025 Results for Men and Women's Top Finishers on Patriots' Day)\nJohn Korir won the men's race in the 2025 Boston Marathon on Monday, while Sharon Lokedi held off 2024 winner Hellen Obiri to win the women's race.\nKorir became the second member of his family to stand atop the podium following the Boston Marathon. His older brother, Wesley, previously emerged victorious at the marathon in 2012.\nTOP NEWS\n.jpg?w=2560>)\nAaron Gordon Trade Grades 🔠\n\nNuggets, Clippers Make Trade\n\nReport: 4 Teams Eyeing Naz Reid\nFelix Simbu finished No. 2 in the men's race, while Cybrian Kotut crossed the finish line third.\nTop Men's Finishers\nJohn Korir, 2:04:45\nFelix Simbu, 2:05:04\nCybrian Kotut, 2:05:04\nConner Mantz, 2:05:08\nMuktar Edris, 2:05:59\nKorir cruised to the win after he built a minute cushion between himself and the rest of the field with two miles to go, via the Associated Press (h/t ESPN).\n\n[P4] (from Boston Marathon 2025: Things You May Have Missed)\nBoston Marathon 2025: Things You May Have Missed\n \nThe 2025 Boston Marathon was run on 21 April, with over 28,000 runners heading from Hopkinton to downtown Boston. The men’s race was won by Kenya’s John Korir and in the women’s race, Kenya’s Sharon Lokedi broke the course record to win.\nRead our race report here, and below are the other stories you may have missed from the 2025 Boston Marathon including a fast octogenarian, a former world record holder winning their age group, the fastest shoes and the average finish times in the race.\n\nNEW WOMEN’S COURSE RECORD (AND NEW PERSONAL BESTS)\nThe women’s course record at the Boston Marathon had stood since Ethiopia’s Buzunesh Deba ran 2:19:59 in 2004. Sharon Lokedi’s winning time of 2:17:22 was 2:37 inside of the previous record, marking a huge leap forward for the course record. The top three women were all inside the previous course record, so their times become the fastest three ever run at Boston.\n\n[P5] (from 2025 Boston Marathon Men's Results - Top 100 - LetsRun.com)\n2025 Boston Marathon Men's Results - Top 100 - LetsRun.com\n\n# 2025 Boston Marathon Men’s Results – Top 100\n\n By LetsRun.com \n\n April 21, 2025 \n\n \n\n### 2025 Boston Marathon\n\nJohn Korir got the win after breaking away on the hills as Alphonce Simbu won the sprint for 2nd over Cybrian Kotut and American Conner Mantz.\n\n[P6] (from Boston Marathon 2025 Results for Men and Women's Top Finishers on Patriots' Day)\nHe finished No. 4 in the Boston Marathon a year earlier, improving upon his 2024 time by nearly three minutes.\nWhile Mantz missed a spot on the podium by losing a late sprint to Simbu and Kotut, he still put together the second-fastest finish by an American male in the competition.\n“I was happy to be there, fighting for second with about a quarter-mile to go,” Mantz said, per Zaccardi. “But the harder I tried, the slower I started to run at the end.”\nThe 2025 Boston Marathon featured broken records and tight finishes, with Korir and Lokedi winning their respective races.\nTOP NEWS\n.jpg?w=2560>)\nAaron Gordon Trade Grades 🔠\n\nNuggets, Clippers Make Trade\n\nReport: 4 Teams Eyeing Naz Reid\n\n[P7] (from Boston Marathon 2025: Things You May Have Missed)\nTHREE AMERICAN MEN IN THE TOP 10\nAlongside Mantz, Clayton Young (2:07:04) and Ryan Ford (2:08:00) made it three men finishing the Boston Marathon in 2:08 or faster – it was the first time three American men had run under 2:08 in the same race.\nAll three are now in the top 10 all time (all condition) marathons by American men.\nPAULA RADCLIFFE WINS HER AGE CATEGORY & COLLECTS HER SIX STAR MEDAL\nFormer marathon world record holder Paula Radcliffe finished the 2025 Boston Marathon in 2:53:44. Having run the Tokyo Marathon in March of this year, she is now an Abbott World Marathon Major Six Star finisher.\nRunning in bib 215 in reference to her world record (2:15:25), Radcliffe’s time was good enough to place her as the 117th woman overall, and first in the 50-54 age category out of 1,304 finishers.\n\n[P8] (from Results from the 2025 Boston Marathon)\nAthletes took to the streets for the 129th Boston Marathon on Monday, April 21. Temperatures were in the low 50s at the start of the races under sunny skies with mild wind. It was a super fast course on Patriots’ Day as the course record went down in the women’s race.\n🏃🏻♀️ Find your finish! On race day, you can check out finish line video from the Boston Marathon. Watch every finisher cross the finish line on Boylston Street through WCVB with Runner’s World’s Find Your Finish. Check it out here!\nThe elites have finished up on the course. Check out the top ten in each race below.\nResults from the 2025 Boston Marathon\nMen’s top 10\n- John Korir (KEN), 2:04:45\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2580,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2028,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search jina (finished runner-up men's race 2025 Boston Marathon): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=finished+runner-up+men%27s+race+2025+Boston+Marathon'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St",
+  "search jina (Who finished runner-up in the men's race at the 2025 Boston ): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Who+finished+runner-up+in+the+men%27s+race+at+the+2025+Boston+Marathon%3F'\nFor more information check: https://developer.mozilla.org/e"
+ ],
+ "seconds": 24.2
+}

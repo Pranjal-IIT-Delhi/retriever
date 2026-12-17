@@ -1,0 +1,745 @@
+{
+ "id": "gen-062",
+ "question": "In which present-day country was the person born after whom the SI unit of magnetic flux density is named?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which present-day country was the person born after whom the SI unit of magnetic flux density is named?",
+  "present-day country person born after SI unit magnetic flux density"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "present-day country person born after SI unit magnetic flux density",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "In which present-day country was the person born after whom the SI unit of magnetic flux density is named?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "present-day country person born after SI unit magnetic flux density",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.656,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In which present-day country was the person born after whom the SI unit of magnetic flux density is named?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.969,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In which present-day country was the person born after whom the SI unit of magnetic flux density is named?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.031,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "present-day country person born after SI unit magnetic flux density",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.047,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In which present-day country was the person born after whom the SI unit of magnetic flux density is named?",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 10.375,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "present-day country person born after SI unit magnetic flux density",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 16.266,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "In which present-day country was the person born after whom the SI unit of magnetic flux density is named?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+    "title": "Nikola Tesla",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.maeckes.nl/Magnetische%20fluxdichtheid%20GB.html",
+    "title": "Magnetic flux density - Maeckes",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Tesla_(unit)",
+    "title": "Tesla (unit)",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://id.loc.gov/authorities/names/n78086404.html",
+    "title": "Tesla, Nikola, 1856-1943",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.danword.com/crossword/Serbian_born_US_electrical_engineer_and_inventor_1856_c1y5",
+    "title": "Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named - crossword puzzle clues & answers - Dan Word",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.reddit.com/r/dataisbeautiful/comments/8oqy68/si_units_by_the_nationality_of_the_scientists/",
+    "title": "SI units by the nationality of the scientists they're named for [OC]",
+    "provider": "jina"
+   }
+  ],
+  "present-day country person born after SI unit magnetic flux density": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+    "title": "Nikola Tesla",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Tesla_(unit)",
+    "title": "Tesla (unit)",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.danword.com/crossword/Serbian_born_US_electrical_engineer_and_inventor_1856_c1y5",
+    "title": "Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named - crossword puzzle clues & answers - Dan Word",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://hmd.hr/qr/4/",
+    "title": "TESLA AND METROLOGY – FROM COILS TO A UNIT OF MEASUREMENT - Hrvatsko mjeriteljsko društvo | HMD",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://simplestudy.com/ie/leaving-cert/physics/revision-notes/magnets-magnetic-fields/current-in-a-magnetic-field/magnetic-flux-density",
+    "title": "Magnetic Flux Density Revision Notes for Leaving Cert Physics | SimpleStudy Ireland",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.nist.gov/blogs/taking-measure/whats-name-tesla",
+    "title": "What's in a Name? The Tesla",
+    "provider": "jina"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.reddit.com/r/dataisbeautiful/comments/8oqy68/si_units_by_the_nationality_of_the_scientists/",
+   "site": "reddit.com",
+   "title": "SI units by the nationality of the scientists they're named for [OC]",
+   "verdict": "not needed",
+   "note": "trying the Jina Reader",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.danword.com/crossword/Serbian_born_US_electrical_engineer_and_inventor_1856_c1y5",
+   "site": "danword.com",
+   "title": "Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named - crossword puzzle clues & answers - Dan Word",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1578
+  },
+  {
+   "rank": 3,
+   "url": "https://simplestudy.com/ie/leaving-cert/physics/revision-notes/magnets-magnetic-fields/current-in-a-magnetic-field/magnetic-flux-density",
+   "site": "simplestudy.com",
+   "title": "Magnetic Flux Density Revision Notes for Leaving Cert Physics | SimpleStudy Ireland",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5924
+  },
+  {
+   "rank": 4,
+   "url": "https://www.nist.gov/blogs/taking-measure/whats-name-tesla",
+   "site": "nist.gov",
+   "title": "What's in a Name? The Tesla",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3455
+  },
+  {
+   "rank": 5,
+   "url": "https://www.maeckes.nl/Magnetische%20fluxdichtheid%20GB.html",
+   "site": "maeckes.nl",
+   "title": "Magnetic flux density - Maeckes",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 848
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Tesla_(unit)",
+   "site": "en.wikipedia.org",
+   "title": "Tesla (unit)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8455
+  },
+  {
+   "rank": 7,
+   "url": "https://hmd.hr/qr/4/",
+   "site": "hmd.hr",
+   "title": "TESLA AND METROLOGY – FROM COILS TO A UNIT OF MEASUREMENT - Hrvatsko mjeriteljsko društvo | HMD",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2396
+  },
+  {
+   "rank": 8,
+   "url": "https://id.loc.gov/authorities/names/n78086404.html",
+   "site": "id.loc.gov",
+   "title": "Tesla, Nikola, 1856-1943",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+   "site": "en.wikipedia.org",
+   "title": "Nikola Tesla",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 86139
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.maeckes.nl/Magnetische%20fluxdichtheid%20GB.html",
+   "title": "Magnetic flux density",
+   "start": 696,
+   "context": "where",
+   "header": "",
+   "words": 25,
+   "text": "| History The unit of magnetic flux density is expressed in tesla, and is named after the Serbo-Croatian-American inventor Nikola Tesla (1856 - 1943). |"
+  },
+  {
+   "id": "P2",
+   "url": "https://www.danword.com/crossword/Serbian_born_US_electrical_engineer_and_inventor_1856_c1y5",
+   "title": "Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 269,
+   "text": "«Let me solve it for you»\nToday's crossword puzzle clue is a general knowledge one: Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named. We will try to find the right answer to this particular crossword clue. Here are the possible solutions for \"Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named\" clue. It was last seen in British general knowledge crossword. We have 1 possible answer in our database.\nHopefully you found the right answer here. If this solution does not solve the clue or if there is another solution to Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named crossword clue, please email it to us with the source and the date of publication. We will review as soon as possible. Your help would be much appreciated.\nTry our search engine if you would like to solve other crossword clues. It will return better results by searching on our website only.\nType your query in the box and press the Search/Enter/Return or → key on your keyboard to start the search:\nWe provide the likeliest answers for every crossword clue. Undoubtedly, there may be other solutions for Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named. If you discover one of these, please send it to us, and we'll add it to our database of clues and answers, so others can benefit from your research.\nDan Word © All rights reserved."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Tesla_(unit)",
+   "title": "Tesla (unit) - Wikipedia",
+   "start": 256,
+   "context": "",
+   "header": "",
+   "words": 162,
+   "text": "The tesla (symbol: T) is the unit of magnetic flux density (B) (also called magnetic B-field) in the International System of Units (SI).\nOne tesla is equal to one weber per square metre. The unit was announced during the General Conference on Weights and Measures in 1960 and is named[2] in honour of Serbian-American electrical and mechanical engineer Nikola Tesla, upon the proposal of the Slovenian electrical engineer France Avčin. As with every SI unit named after a person, its symbol is upper case (T) but the name of the unit is written in sentence case (tesla).\nDefinition\n[edit]\n\nA particle, carrying a charge of one coulomb (C), and moving perpendicularly through a magnetic field of one tesla, at a speed of one metre per second (m/s), experiences a force with magnitude one newton (N), according to the Lorentz force law. That is, Expressed in SI base units, 1 tesla is: where A is ampere, kg is kilogram, and s is second.[3]"
+  },
+  {
+   "id": "P4",
+   "url": "https://simplestudy.com/ie/leaving-cert/physics/revision-notes/magnets-magnetic-fields/current-in-a-magnetic-field/magnetic-flux-density",
+   "title": "Magnetic Flux Density Revision Notes for Leaving Cert Physics | SimpleStudy Ireland",
+   "start": 765,
+   "context": "",
+   "header": "",
+   "words": 142,
+   "text": "Formal Definition of Magnetic Flux Density\nMagnetic flux density (B) at a point in a magnetic field is a vector quantity whose magnitude equals the force experienced by a conductor of length 1 metre carrying a current of 1 ampere when placed at right angles to the field at that point.\nSince magnetic flux density is a vector quantity, it has both magnitude and direction. The direction of the magnetic flux density is determined by the direction of force that would act on a north magnetic pole if placed at that point in the field.\nThe tesla unit\nThe SI unit for measuring magnetic flux density is the tesla, symbolised as T. This unit is named after Nikola Tesla (1856-1943), a Serbian-American engineer and inventor who made groundbreaking contributions to the design of AC power supply systems and invented the Tesla coil."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Tesla_(unit)",
+   "title": "Tesla (unit) - Wikipedia",
+   "start": 59,
+   "context": "Tesla (unit)",
+   "header": "| tesla |  | \n|---|---|\n| Unit system | SI |",
+   "words": 50,
+   "text": "| Unit of | magnetic flux density | \n| Symbol | T | \n| Named after | Nikola Tesla | \n| In SI base units |  | \n| 1 T | = 1 kg⋅s−2⋅A−1 | \n| In Gaussian units |  | \n| 1 T | corresponds to[1] 104 G |"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+   "title": "Nikola Tesla - Wikipedia",
+   "start": 2686,
+   "context": "",
+   "header": "",
+   "words": 173,
+   "text": "After Wardenclyffe, Tesla experimented with a series of inventions in the 1910s and 1920s with varying degrees of success. Having spent most of his money, Tesla lived in a series of New York hotels, leaving behind unpaid bills. He died in New York City in January 1943.[3] Tesla's work fell into relative obscurity following his death, until 1960, when the General Conference on Weights and Measures named the International System of Units (SI) measurement of magnetic flux density the tesla in his honor. There has been a resurgence in popular interest in Tesla since the 1990s.[4] In 2013, Time magazine named him one of the 100 most significant figures of all time.[5]\nEarly years\nChildhood\n\nTesla was born into a family of ethnic Serbs on 10 July 1856 in Smiljan, then part of the Austrian Empire's Military Frontier and now part of Croatia.[7] His father, Milutin Tesla (1819–1879), was a priest of the Eastern Orthodox Church.[8][9] His father's brother Josif was a lecturer at a military academy who wrote several textbooks on mathematics.[10]"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.nist.gov/blogs/taking-measure/whats-name-tesla",
+   "title": "What’s in a Name? The Tesla",
+   "start": 940,
+   "context": "",
+   "header": "",
+   "words": 148,
+   "text": "Like many early inventors and scientists, Tesla has a unit of measure named after him.\nThe “tesla” is the unit for magnetic flux density. Think of magnetic flux density as a measure of magnetic strength. Imagine you are holding a sugar cube in your hand; it’s fairly light and not very dense. Now, imagine the cube turns into lead. It’s now heavy and quite dense. The tesla is a measure of that density, but for the strength of a magnetic field instead of the mass of an object.\nThat tesla is not just an abstract physics term; it’s actually used every day.\nOne particularly important area is when it comes to MRI machines that are widely used in medicine. When you get an MRI, you’re placed in a large magnet. The tesla is a measure of the strength of that magnetic field that surrounds you in the machine."
+  },
+  {
+   "id": "P8",
+   "url": "https://simplestudy.com/ie/leaving-cert/physics/revision-notes/magnets-magnetic-fields/current-in-a-magnetic-field/magnetic-flux-density",
+   "title": "Magnetic Flux Density Revision Notes for Leaving Cert Physics | SimpleStudy Ireland",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "Magnetic Flux Density (Leaving Cert Physics): Revision Notes\nMagnetic Flux Density\nUnderstanding magnetic flux density\nMagnetic flux density is a fundamental concept that helps us understand how magnetic fields interact with electric currents. When physicists want to describe the strength of a magnetic field and its effect on current-carrying conductors, they use a quantity called magnetic flux density, represented by the symbol B.\nThe magnetic flux density at any point in a magnetic field tells us exactly how strong the magnetic effect is at that location. Think of it as a way to measure the \"intensity\" of the magnetic field. More specifically, magnetic flux density is defined as the force that would act on a standard test conductor placed in the field."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which present-day country was the person born after whom the SI unit of magnetic flux density is named?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Magnetic flux density; where)\n| History The unit of magnetic flux density is expressed in tesla, and is named after the Serbo-Croatian-American inventor Nikola Tesla (1856 - 1943). |\n\n[P2] (from Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named)\n«Let me solve it for you»\nToday's crossword puzzle clue is a general knowledge one: Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named. We will try to find the right answer to this particular crossword clue. Here are the possible solutions for \"Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named\" clue. It was last seen in British general knowledge crossword. We have 1 possible answer in our database.\nHopefully you found the right answer here. If this solution does not solve the clue or if there is another solution to Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named crossword clue, please email it to us with the source and the date of publication. We will review as soon as possible. Your help would be much appreciated.\nTry our search engine if you would like to solve other crossword clues. It will return better results by searching on our website only.\nType your query in the box and press the Search/Enter/Return or → key on your keyboard to start the search:\nWe provide the likeliest answers for every crossword clue. Undoubtedly, there may be other solutions for Serbian-born US electrical engineer and inventor (1856-1943) after whom the SI unit of magnetic flux density is named. If you discover one of these, please send it to us, and we'll add it to our database of clues and answers, so others can benefit from your research.\nDan Word © All rights reserved.\n\n[P3] (from Tesla (unit) - Wikipedia)\nThe tesla (symbol: T) is the unit of magnetic flux density (B) (also called magnetic B-field) in the International System of Units (SI).\nOne tesla is equal to one weber per square metre. The unit was announced during the General Conference on Weights and Measures in 1960 and is named[2] in honour of Serbian-American electrical and mechanical engineer Nikola Tesla, upon the proposal of the Slovenian electrical engineer France Avčin. As with every SI unit named after a person, its symbol is upper case (T) but the name of the unit is written in sentence case (tesla).\nDefinition\n[edit]\n\nA particle, carrying a charge of one coulomb (C), and moving perpendicularly through a magnetic field of one tesla, at a speed of one metre per second (m/s), experiences a force with magnitude one newton (N), according to the Lorentz force law. That is, Expressed in SI base units, 1 tesla is: where A is ampere, kg is kilogram, and s is second.[3]\n\n[P4] (from Magnetic Flux Density Revision Notes for Leaving Cert Physics | SimpleStudy Ireland)\nFormal Definition of Magnetic Flux Density\nMagnetic flux density (B) at a point in a magnetic field is a vector quantity whose magnitude equals the force experienced by a conductor of length 1 metre carrying a current of 1 ampere when placed at right angles to the field at that point.\nSince magnetic flux density is a vector quantity, it has both magnitude and direction. The direction of the magnetic flux density is determined by the direction of force that would act on a north magnetic pole if placed at that point in the field.\nThe tesla unit\nThe SI unit for measuring magnetic flux density is the tesla, symbolised as T. This unit is named after Nikola Tesla (1856-1943), a Serbian-American engineer and inventor who made groundbreaking contributions to the design of AC power supply systems and invented the Tesla coil.\n\n[P5] (from Tesla (unit) - Wikipedia; Tesla (unit))\n| tesla |  | \n|---|---|\n| Unit system | SI |\n| Unit of | magnetic flux density | \n| Symbol | T | \n| Named after | Nikola Tesla | \n| In SI base units |  | \n| 1 T | = 1 kg⋅s−2⋅A−1 | \n| In Gaussian units |  | \n| 1 T | corresponds to[1] 104 G |\n\n[P6] (from Nikola Tesla - Wikipedia)\nAfter Wardenclyffe, Tesla experimented with a series of inventions in the 1910s and 1920s with varying degrees of success. Having spent most of his money, Tesla lived in a series of New York hotels, leaving behind unpaid bills. He died in New York City in January 1943.[3] Tesla's work fell into relative obscurity following his death, until 1960, when the General Conference on Weights and Measures named the International System of Units (SI) measurement of magnetic flux density the tesla in his honor. There has been a resurgence in popular interest in Tesla since the 1990s.[4] In 2013, Time magazine named him one of the 100 most significant figures of all time.[5]\nEarly years\nChildhood\n\nTesla was born into a family of ethnic Serbs on 10 July 1856 in Smiljan, then part of the Austrian Empire's Military Frontier and now part of Croatia.[7] His father, Milutin Tesla (1819–1879), was a priest of the Eastern Orthodox Church.[8][9] His father's brother Josif was a lecturer at a military academy who wrote several textbooks on mathematics.[10]\n\n[P7] (from What’s in a Name? The Tesla)\nLike many early inventors and scientists, Tesla has a unit of measure named after him.\nThe “tesla” is the unit for magnetic flux density. Think of magnetic flux density as a measure of magnetic strength. Imagine you are holding a sugar cube in your hand; it’s fairly light and not very dense. Now, imagine the cube turns into lead. It’s now heavy and quite dense. The tesla is a measure of that density, but for the strength of a magnetic field instead of the mass of an object.\nThat tesla is not just an abstract physics term; it’s actually used every day.\nOne particularly important area is when it comes to MRI machines that are widely used in medicine. When you get an MRI, you’re placed in a large magnet. The tesla is a measure of the strength of that magnetic field that surrounds you in the machine.\n\n[P8] (from Magnetic Flux Density Revision Notes for Leaving Cert Physics | SimpleStudy Ireland)\nMagnetic Flux Density (Leaving Cert Physics): Revision Notes\nMagnetic Flux Density\nUnderstanding magnetic flux density\nMagnetic flux density is a fundamental concept that helps us understand how magnetic fields interact with electric currents. When physicists want to describe the strength of a magnetic field and its effect on current-carrying conductors, they use a quantity called magnetic flux density, represented by the symbol B.\nThe magnetic flux density at any point in a magnetic field tells us exactly how strong the magnetic effect is at that location. Think of it as a way to measure the \"intensity\" of the magnetic field. More specifically, magnetic flux density is defined as the force that would act on a standard test conductor placed in the field.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2150,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1598,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 29.9
+}

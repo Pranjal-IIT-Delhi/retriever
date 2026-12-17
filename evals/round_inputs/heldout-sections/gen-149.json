@@ -1,0 +1,738 @@
+{
+ "id": "gen-149",
+ "question": "On what date did the Kolkata Metro, India's first metro railway, begin service?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date did the Kolkata Metro, India's first metro railway, begin service?",
+  "Kolkata Metro India's first metro railway begin service"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "On what date did the Kolkata Metro, India's first metro railway, begin service?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.485,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Kolkata Metro India's first metro railway begin service",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.485,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Kolkata Metro India's first metro railway begin service",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 1.563,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Kolkata+Metro+India%27s+first+metro+railway+begin+service'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HT"
+  },
+  {
+   "provider": "tavily",
+   "query": "On what date did the Kolkata Metro, India's first metro railway, begin service?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.563,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On what date did the Kolkata Metro, India's first metro railway, begin service?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 1.766,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=On+what+date+did+the+Kolkata+Metro%2C+India%27s+first+metro+railway%2C+begin+service%3F'\nFor more information check: https://developer"
+  },
+  {
+   "provider": "tavily",
+   "query": "Kolkata Metro India's first metro railway begin service",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.047,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date did the Kolkata Metro, India's first metro railway, begin service?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 11.313,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Kolkata Metro India's first metro railway begin service",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 17.375,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "On what date did the Kolkata Metro, India's first metro railway, begin service?": [
+   {
+    "rank": 1,
+    "url": "https://www.kmrc.in/overview.php",
+    "title": "Kolkata Metro Rail Corporation Ltd.",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://metrorailtoday.com/article/kolkata-metro-from-indias-first-metro-to-a-7342-km-multi-corridor-metro-rail-network",
+    "title": "Kolkata Metro: From India’s First Metro to a 73.42-km Multi-Corridor Metro Rail Network |Metro Rail Today",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Green_Line_%28Kolkata_Metro%29",
+    "title": "Green Line (Kolkata Metro)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://mtp.indianrailways.gov.in/view_section.jsp?id=0%2C1%2C334&lang=0",
+    "title": "Metro Railway Kolkata / Indian Railways Portal",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.linkedin.com/posts/sa-news-sikkim_sanewssikkim-firstmetroinindia-kolkatametro-activity-7519606127521710080-r42O",
+    "title": "India's First Metro Train Begins in Kolkata 24 October 1984 | SA News Sikkim posted on the topic | LinkedIn",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Purple_Line_%28Kolkata_Metro%29",
+    "title": "Purple Line (Kolkata Metro)",
+    "provider": "wikipedia"
+   }
+  ],
+  "Kolkata Metro India's first metro railway begin service": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Kolkata_Metro",
+    "title": "Kolkata Metro",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://mtp.indianrailways.gov.in/view_section.jsp?id=0%2C1%2C334&lang=0",
+    "title": "Metro Railway Kolkata / Indian Railways Portal",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://metrorailtoday.com/article/kolkata-metro-marks-41-years-of-service-to-the-city-of-joy",
+    "title": "Kolkata Metro Marks 41 Years of Service to the City of Joy |Metro Rail Today",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Purple_Line_%28Kolkata_Metro%29",
+    "title": "Purple Line (Kolkata Metro)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.kmrc.in/overview.php",
+    "title": "Kolkata Metro Rail Corporation Ltd.",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Green_Line_%28Kolkata_Metro%29",
+    "title": "Green Line (Kolkata Metro)",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://metrorailtoday.com/article/kolkata-metro-from-indias-first-metro-to-a-7342-km-multi-corridor-metro-rail-network",
+   "site": "metrorailtoday.com",
+   "title": "Kolkata Metro: From India’s First Metro to a 73.42-km Multi-Corridor Metro Rail Network |Metro Rail Today",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6509
+  },
+  {
+   "rank": 2,
+   "url": "https://www.linkedin.com/posts/sa-news-sikkim_sanewssikkim-firstmetroinindia-kolkatametro-activity-7519606127521710080-r42O",
+   "site": "linkedin.com",
+   "title": "India's First Metro Train Begins in Kolkata 24 October 1984 | SA News Sikkim posted on the topic | LinkedIn",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9067
+  },
+  {
+   "rank": 3,
+   "url": "https://metrorailtoday.com/article/kolkata-metro-marks-41-years-of-service-to-the-city-of-joy",
+   "site": "metrorailtoday.com",
+   "title": "Kolkata Metro Marks 41 Years of Service to the City of Joy |Metro Rail Today",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7816
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Kolkata_Metro",
+   "site": "en.wikipedia.org",
+   "title": "Kolkata Metro",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 81580
+  },
+  {
+   "rank": 5,
+   "url": "https://mtp.indianrailways.gov.in/view_section.jsp?id=0%2C1%2C334&lang=0",
+   "site": "mtp.indianrailways.gov.in",
+   "title": "Metro Railway Kolkata / Indian Railways Portal",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 4038
+  },
+  {
+   "rank": 6,
+   "url": "https://www.kmrc.in/overview.php",
+   "site": "kmrc.in",
+   "title": "Kolkata Metro Rail Corporation Ltd.",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5703
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Green_Line_%28Kolkata_Metro%29",
+   "site": "en.wikipedia.org",
+   "title": "Green Line (Kolkata Metro)",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Purple_Line_%28Kolkata_Metro%29",
+   "site": "en.wikipedia.org",
+   "title": "Purple Line (Kolkata Metro)",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://metrorailtoday.com/article/kolkata-metro-from-indias-first-metro-to-a-7342-km-multi-corridor-metro-rail-network",
+   "title": "Kolkata Metro: From India’s First Metro to a 73.42-km Multi-Corridor Metro Rail Network | Metro Rail Today",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 153,
+   "text": "Kolkata Metro, India's first Metro railway system, has evolved over more than four decades from a modest 3.4-km corridor into a multi-corridor urban rapid transit network serving different parts of the city and its metropolitan region. The system, whose construction began in 1972, entered commercial service on October 24, 1984, marking the beginning of India's modern Metro rail era.\nThe first operational stretch covered 3.4 km between Esplanade and Bhowanipore, now Netaji Bhavan, with three intermediate stations. Since then, Kolkata Metro has steadily expanded through multiple corridors, engineering-intensive underground works and extensions towards major residential, commercial and transport hubs.\nBy 2025, the network had grown to five colour-coded lines, 58 stations and 73.42 km of route length.\nKolkata Metro's expansion has accelerated considerably over the past decade. According to the information provided, around 28 km of Metro was commissioned between 1972 and 2014, while approximately 45 km was commissioned between 2014 and 2025."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.linkedin.com/posts/sa-news-sikkim_sanewssikkim-firstmetroinindia-kolkatametro-activity-7519606127521710080-r42O",
+   "title": "India's First Metro Train Begins in Kolkata 24 October 1984 | SA News Sikkim posted on the topic | LinkedIn",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "24 October 1984: India’s First Metro Train Begins Its Journey in Kolkata On 24 October 1984, India’s first metro railway service began operations in Kolkata, marking a historic milestone in the country’s urban transport system. The inaugural service ran between Esplanade and Bhowanipore (now Netaji Bhavan), introducing underground rapid transit to India. This pioneering project laid the foundation for modern metro transportation in the country, helping make urban travel faster and more convenient. #SANewsSikkim #FirstMetroInIndia #KolkataMetro #24October1984 #IndianMetro #MetroHistory #OnThisDay #TodayInHistory #1984History #EsplanadeToBhowanipore #NetajiBhavan #UndergroundMetro #UrbanTransport #Kolkata #CityOfJoy #IndianRailways #MetroRail #PublicTransport #Milestone #MakeInIndia #TransportHistory\nIndia's First Metro Train Begins in Kolkata 24 October 1984\nMore Relevant Posts\n- India’s First Goods Train Begins Its Journey from Roorkee On 22 December 1851, a historic milestone in India’s transport history was achieved with the operation of the country’s first goods train, which ran from Roorkee."
+  },
+  {
+   "id": "P3",
+   "url": "https://metrorailtoday.com/article/kolkata-metro-marks-41-years-of-service-to-the-city-of-joy",
+   "title": "Kolkata Metro Marks 41 Years of Service to the City of Joy | Metro Rail Today",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 145,
+   "text": "October 24, 1984, marked a quiet revolution in Indian urban transport with the inauguration of the Kolkata Metro. As India’s first and oldest operational rapid transit system, the initial 3.4-kilometer stretch between Esplanade and Bhowanipur (now Netaji Bhawan) was not just an engineering feat; it was a foundational step toward solving the chronic traffic congestion of one of the world's most densely populated cities. Over the last 41 years, the Kolkata Metro has grown from a single, pioneering line to an extensive, multi-corridor network, profoundly changing the city's urban landscape and the daily lives of its commuters.\nThe dream of an underground railway in Kolkata dates back to the 1920s, but serious construction didn't begin until the 1970s. The process was a distinctly indigenous, trial-and-error affair, facing challenges from insufficient funds to shifting underground utilities. However, sheer persistence—often led by political will—saw the project through."
+  },
+  {
+   "id": "P4",
+   "url": "https://metrorailtoday.com/article/kolkata-metro-marks-41-years-of-service-to-the-city-of-joy",
+   "title": "Kolkata Metro Marks 41 Years of Service to the City of Joy | Metro Rail Today",
+   "start": 1238,
+   "context": "",
+   "header": "",
+   "words": 162,
+   "text": "The idea for a subterranean railway in Kolkata (then Calcutta) emerged as early as 1919 when a proposal for a metro line, including an audacious tunnel under the Hooghly River, was presented to the Imperial Legislative Council. This plan was unfortunately shelved in 1923 due to funding shortages. The concept resurfaced in 1969 with the formation of the Metropolitan Transport Project (MTP), which, with Soviet and East German assistance, prepared a comprehensive master plan. On December 29, 1972, Prime Minister Indira Gandhi laid the foundation stone for the North-South Corridor (Line 1), marking the official start of construction. The project, which was India's first underground railway, was highly challenging, characterized by decades of slow, difficult work due to the city's densely populated nature, shifting utilities, and financial hurdles. Finally, on October 24, 1984, India's first metro service was inaugurated on a short, 3.4 km stretch between Esplanade and Bhowanipur (now Netaji Bhavan), cementing Kolkata's place in the history of Indian mass transit."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Kolkata_Metro",
+   "title": "Kolkata Metro - Wikipedia",
+   "start": 62906,
+   "context": "References",
+   "header": "",
+   "words": 122,
+   "text": "- ↑ \"First underwater metro to begin services in Kolkata from February 13\". The Hindu. 4 February 2020. ISSN 0971-751X. Archived from the original on 26 February 2020. Retrieved 29 July 2020.\n- ↑ \"Kolkata to get first underground metro station in 25 years\". livemint. 4 October 2020. Archived from the original on 4 October 2020. Retrieved 4 October 2020.\n- ↑ \"Piyush Goyal inaugurates Phoolbagan Station of Kolkata's East West Metro corridor\". The Hindu. PTI. 4 October 2020. ISSN 0971-751X. Archived from the original on 7 October 2020. Retrieved 4 October 2020.\n- ↑ \"ইস্ট-ওয়েস্ট মেট্রো: বিধাননগরের সঙ্গে জুড়ে গেল ফুলবাগান\". www.anandabazar.com (in Bengali). Anandabazar Patrika. 4 October 2020. Archived from the original on 29 May 2021. Retrieved 8 October 2020."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Kolkata_Metro",
+   "title": "Kolkata Metro - Wikipedia",
+   "start": 1050,
+   "context": "",
+   "header": "",
+   "words": 98,
+   "text": "The Kolkata Metro is a rapid transit system serving the city of Kolkata and the Kolkata Metropolitan Region in West Bengal, India. Opened in 1984, it is the first rapid transit system in South Asia. It has 5 colour-coded lines with 55 operational stations[a] with a total length of 73.42 km (45.62 mi),[2][3] making it India's fourth largest and fourth busiest metro rail system. The system has a mix of underground, at-grade, and elevated stations using both broad-gauge and standard-gauge tracks. It operates on a 750 V DC Third rail system. Trains operate between 06:30 and 22:44 IST."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Kolkata_Metro",
+   "title": "Kolkata Metro - Wikipedia",
+   "start": 8042,
+   "context": "",
+   "header": "",
+   "words": 181,
+   "text": "Despite all the hurdles, services began on 24 October 1984, with the commissioning of a partial commercial service covering a distance of 3.40 km (2.11 mi) with five stations served between Esplanade and Bhowanipur (currently Netaji Bhavan).[10] The first metro was driven by Tapan Kumar Nath and Sanjoy Kumar Sil.[18] The service was quickly followed by commuter services on another 2.15 km (1.34 mi) stretch in the north between Dum Dum and Belgachhia on 12 November 1984. The commuter service was extended to Tollygunge on 29 April 1986, covering a further distance of 4.24 km (2.63 mi), making the service available over a distance of 9.79 km (6.08 mi) and covering 11 stations. However, the services on the north section were suspended starting 26 October 1992, as this small, isolated section was little used.[16] The Blue Line was almost entirely built by cut and cover method, while a small 1.09 km stretch between Belgachia and Shyambazar was built using shield tunneling with compressed air and air locks, since the alignment crossed a railway yard (now Kolkata railway station) and Circular Canal.[15][19][20]"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.kmrc.in/overview.php",
+   "title": "kolkata - The City of Joy",
+   "start": 4064,
+   "context": "",
+   "header": "",
+   "words": 151,
+   "text": "The initiative had to wait for 2 decades when in 1969 the Metropolitan Transport Project was initiated. The master plan prepared by them in 1971 envisaged a network of 97.50 km consisting of three North-South corridors of which three were selected for detailed planning. These three lines were Dumdum – Tollygunge, Bidhannager – Ramrajatala and Dakshineswar – Thakurpukur. Based on traffic studies, the Dumdum – Tollygunge corridor was first selected for implementation and work started on 29th December, 1972. On 24th October 1984,the first stretch, a length of about 3.4 km between Esplanade and Bhowanipur was completed, the first metro line in India. Over the years, others stretches on the corridor were gradually completed and some extensions were also made. This corridor was extended to New Garia as late as 2010. The people of Kolkata, enjoyed benefits of a modern metro system. In today carries about 5 lakh passengers a day."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date did the Kolkata Metro, India's first metro railway, begin service?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Kolkata Metro: From India’s First Metro to a 73.42-km Multi-Corridor Metro Rail Network | Metro Rail Today)\nKolkata Metro, India's first Metro railway system, has evolved over more than four decades from a modest 3.4-km corridor into a multi-corridor urban rapid transit network serving different parts of the city and its metropolitan region. The system, whose construction began in 1972, entered commercial service on October 24, 1984, marking the beginning of India's modern Metro rail era.\nThe first operational stretch covered 3.4 km between Esplanade and Bhowanipore, now Netaji Bhavan, with three intermediate stations. Since then, Kolkata Metro has steadily expanded through multiple corridors, engineering-intensive underground works and extensions towards major residential, commercial and transport hubs.\nBy 2025, the network had grown to five colour-coded lines, 58 stations and 73.42 km of route length.\nKolkata Metro's expansion has accelerated considerably over the past decade. According to the information provided, around 28 km of Metro was commissioned between 1972 and 2014, while approximately 45 km was commissioned between 2014 and 2025.\n\n[P2] (from India's First Metro Train Begins in Kolkata 24 October 1984 | SA News Sikkim posted on the topic | LinkedIn)\n24 October 1984: India’s First Metro Train Begins Its Journey in Kolkata On 24 October 1984, India’s first metro railway service began operations in Kolkata, marking a historic milestone in the country’s urban transport system. The inaugural service ran between Esplanade and Bhowanipore (now Netaji Bhavan), introducing underground rapid transit to India. This pioneering project laid the foundation for modern metro transportation in the country, helping make urban travel faster and more convenient. #SANewsSikkim #FirstMetroInIndia #KolkataMetro #24October1984 #IndianMetro #MetroHistory #OnThisDay #TodayInHistory #1984History #EsplanadeToBhowanipore #NetajiBhavan #UndergroundMetro #UrbanTransport #Kolkata #CityOfJoy #IndianRailways #MetroRail #PublicTransport #Milestone #MakeInIndia #TransportHistory\nIndia's First Metro Train Begins in Kolkata 24 October 1984\nMore Relevant Posts\n- India’s First Goods Train Begins Its Journey from Roorkee On 22 December 1851, a historic milestone in India’s transport history was achieved with the operation of the country’s first goods train, which ran from Roorkee.\n\n[P3] (from Kolkata Metro Marks 41 Years of Service to the City of Joy | Metro Rail Today)\nOctober 24, 1984, marked a quiet revolution in Indian urban transport with the inauguration of the Kolkata Metro. As India’s first and oldest operational rapid transit system, the initial 3.4-kilometer stretch between Esplanade and Bhowanipur (now Netaji Bhawan) was not just an engineering feat; it was a foundational step toward solving the chronic traffic congestion of one of the world's most densely populated cities. Over the last 41 years, the Kolkata Metro has grown from a single, pioneering line to an extensive, multi-corridor network, profoundly changing the city's urban landscape and the daily lives of its commuters.\nThe dream of an underground railway in Kolkata dates back to the 1920s, but serious construction didn't begin until the 1970s. The process was a distinctly indigenous, trial-and-error affair, facing challenges from insufficient funds to shifting underground utilities. However, sheer persistence—often led by political will—saw the project through.\n\n[P4] (from Kolkata Metro Marks 41 Years of Service to the City of Joy | Metro Rail Today)\nThe idea for a subterranean railway in Kolkata (then Calcutta) emerged as early as 1919 when a proposal for a metro line, including an audacious tunnel under the Hooghly River, was presented to the Imperial Legislative Council. This plan was unfortunately shelved in 1923 due to funding shortages. The concept resurfaced in 1969 with the formation of the Metropolitan Transport Project (MTP), which, with Soviet and East German assistance, prepared a comprehensive master plan. On December 29, 1972, Prime Minister Indira Gandhi laid the foundation stone for the North-South Corridor (Line 1), marking the official start of construction. The project, which was India's first underground railway, was highly challenging, characterized by decades of slow, difficult work due to the city's densely populated nature, shifting utilities, and financial hurdles. Finally, on October 24, 1984, India's first metro service was inaugurated on a short, 3.4 km stretch between Esplanade and Bhowanipur (now Netaji Bhavan), cementing Kolkata's place in the history of Indian mass transit.\n\n[P5] (from Kolkata Metro - Wikipedia; References)\n- ↑ \"First underwater metro to begin services in Kolkata from February 13\". The Hindu. 4 February 2020. ISSN 0971-751X. Archived from the original on 26 February 2020. Retrieved 29 July 2020.\n- ↑ \"Kolkata to get first underground metro station in 25 years\". livemint. 4 October 2020. Archived from the original on 4 October 2020. Retrieved 4 October 2020.\n- ↑ \"Piyush Goyal inaugurates Phoolbagan Station of Kolkata's East West Metro corridor\". The Hindu. PTI. 4 October 2020. ISSN 0971-751X. Archived from the original on 7 October 2020. Retrieved 4 October 2020.\n- ↑ \"ইস্ট-ওয়েস্ট মেট্রো: বিধাননগরের সঙ্গে জুড়ে গেল ফুলবাগান\". www.anandabazar.com (in Bengali). Anandabazar Patrika. 4 October 2020. Archived from the original on 29 May 2021. Retrieved 8 October 2020.\n\n[P6] (from Kolkata Metro - Wikipedia)\nThe Kolkata Metro is a rapid transit system serving the city of Kolkata and the Kolkata Metropolitan Region in West Bengal, India. Opened in 1984, it is the first rapid transit system in South Asia. It has 5 colour-coded lines with 55 operational stations[a] with a total length of 73.42 km (45.62 mi),[2][3] making it India's fourth largest and fourth busiest metro rail system. The system has a mix of underground, at-grade, and elevated stations using both broad-gauge and standard-gauge tracks. It operates on a 750 V DC Third rail system. Trains operate between 06:30 and 22:44 IST.\n\n[P7] (from Kolkata Metro - Wikipedia)\nDespite all the hurdles, services began on 24 October 1984, with the commissioning of a partial commercial service covering a distance of 3.40 km (2.11 mi) with five stations served between Esplanade and Bhowanipur (currently Netaji Bhavan).[10] The first metro was driven by Tapan Kumar Nath and Sanjoy Kumar Sil.[18] The service was quickly followed by commuter services on another 2.15 km (1.34 mi) stretch in the north between Dum Dum and Belgachhia on 12 November 1984. The commuter service was extended to Tollygunge on 29 April 1986, covering a further distance of 4.24 km (2.63 mi), making the service available over a distance of 9.79 km (6.08 mi) and covering 11 stations. However, the services on the north section were suspended starting 26 October 1992, as this small, isolated section was little used.[16] The Blue Line was almost entirely built by cut and cover method, while a small 1.09 km stretch between Belgachia and Shyambazar was built using shield tunneling with compressed air and air locks, since the alignment crossed a railway yard (now Kolkata railway station) and Circular Canal.[15][19][20]\n\n[P8] (from kolkata - The City of Joy)\nThe initiative had to wait for 2 decades when in 1969 the Metropolitan Transport Project was initiated. The master plan prepared by them in 1971 envisaged a network of 97.50 km consisting of three North-South corridors of which three were selected for detailed planning. These three lines were Dumdum – Tollygunge, Bidhannager – Ramrajatala and Dakshineswar – Thakurpukur. Based on traffic studies, the Dumdum – Tollygunge corridor was first selected for implementation and work started on 29th December, 1972. On 24th October 1984,the first stretch, a length of about 3.4 km between Esplanade and Bhowanipur was completed, the first metro line in India. Over the years, others stretches on the corridor were gradually completed and some extensions were also made. This corridor was extended to New Garia as late as 2010. The people of Kolkata, enjoyed benefits of a modern metro system. In today carries about 5 lakh passengers a day.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2525,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1973,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search jina (Kolkata Metro India's first metro railway begin service): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Kolkata+Metro+India%27s+first+metro+railway+begin+service'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HT",
+  "search jina (On what date did the Kolkata Metro, India's first metro rail): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=On+what+date+did+the+Kolkata+Metro%2C+India%27s+first+metro+railway%2C+begin+service%3F'\nFor more information check: https://developer"
+ ],
+ "seconds": 25.2
+}

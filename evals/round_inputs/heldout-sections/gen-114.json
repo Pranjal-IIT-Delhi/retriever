@@ -1,0 +1,745 @@
+{
+ "id": "gen-114",
+ "question": "Which IUCN Red List category is abbreviated EW?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which IUCN Red List category is abbreviated EW?",
+  "IUCN Red List category abbreviated EW"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Which IUCN Red List category is abbreviated EW?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.875,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which IUCN Red List category is abbreviated EW?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.141,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "IUCN Red List category abbreviated EW",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.25,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which IUCN Red List category is abbreviated EW?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.516,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "IUCN Red List category abbreviated EW",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.75,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "IUCN Red List category abbreviated EW",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.407,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which IUCN Red List category is abbreviated EW?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 5.922,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "IUCN Red List category abbreviated EW",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 12.125,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 11.1,
+ "search_results": {
+  "Which IUCN Red List category is abbreviated EW?": [
+   {
+    "rank": 1,
+    "url": "https://environment.nt.gov.au/consultations-decisions-policies/nt-threatened-species-review-2020/iucn-categories",
+    "title": "IUCN categories",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://padapt.eu/info/iucn-category.html",
+    "title": "IUCN category",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.iucnredlist.org/",
+    "title": "IUCN Red List of Threatened Species",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Conservation_status",
+    "title": "Conservation status",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.hai.swiss/en/database/red-list/categories",
+    "title": "The IUCN Red List categories and criteria",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://quizlet.com/study-guides/overview-of-the-iucn-red-list-and-its-categories-7760c827-2260-40db-925b-757f55251160",
+    "title": "Overview of the IUCN Red List and Its Categories Study Guide | Quizlet",
+    "provider": "tavily"
+   }
+  ],
+  "IUCN Red List category abbreviated EW": [
+   {
+    "rank": 1,
+    "url": "https://portals.iucn.org/library/sites/library/files/documents/RL-2001-001-2nd.pdf",
+    "title": "IUCN RED LIST CATEGORIES AND CRITERIA",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/IUCN_Red_List",
+    "title": "IUCN Red List",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://environment.nt.gov.au/consultations-decisions-policies/nt-threatened-species-review-2020/iucn-categories",
+    "title": "IUCN categories",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.iucnredlist.org/",
+    "title": "IUCN Red List of Threatened Species",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Conservation_status",
+    "title": "Conservation status",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.biodiversitya-z.org/content/extinct-in-the-wild-ew",
+    "title": "Extinct in the Wild (EW) definition | Biodiversity A-Z",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://quizlet.com/study-guides/overview-of-the-iucn-red-list-and-its-categories-7760c827-2260-40db-925b-757f55251160",
+   "site": "quizlet.com",
+   "title": "Overview of the IUCN Red List and Its Categories Study Guide | Quizlet",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 7129
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/IUCN_Red_List",
+   "site": "en.wikipedia.org",
+   "title": "IUCN Red List",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17091
+  },
+  {
+   "rank": 3,
+   "url": "https://padapt.eu/info/iucn-category.html",
+   "site": "padapt.eu",
+   "title": "IUCN category",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3054
+  },
+  {
+   "rank": 4,
+   "url": "https://portals.iucn.org/library/sites/library/files/documents/RL-2001-001-2nd.pdf",
+   "site": "portals.iucn.org",
+   "title": "IUCN RED LIST CATEGORIES AND CRITERIA",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 72380
+  },
+  {
+   "rank": 5,
+   "url": "https://www.iucnredlist.org/",
+   "site": "iucnredlist.org",
+   "title": "IUCN Red List of Threatened Species",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3151
+  },
+  {
+   "rank": 6,
+   "url": "https://environment.nt.gov.au/consultations-decisions-policies/nt-threatened-species-review-2020/iucn-categories",
+   "site": "environment.nt.gov.au",
+   "title": "IUCN categories",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Conservation_status",
+   "site": "en.wikipedia.org",
+   "title": "Conservation status",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11138
+  },
+  {
+   "rank": 8,
+   "url": "https://www.hai.swiss/en/database/red-list/categories",
+   "site": "hai.swiss",
+   "title": "The IUCN Red List categories and criteria",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.biodiversitya-z.org/content/extinct-in-the-wild-ew",
+   "site": "biodiversitya-z.org",
+   "title": "Extinct in the Wild (EW) definition | Biodiversity A-Z",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 581
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://padapt.eu/info/iucn-category.html",
+   "title": "IUCN category",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "IUCN Red List category\nThe International Union for Conservation of Nature and Natural Resources (IUCN) is an international organisation for the conservation for natural values, whose main task is to encourage and promote the conservation of biodiversity and the sustainable use of nature's resources and the maintenance of ecosystems.\nIUCN founded the Red List of Threatened Species in 1964, which has since become the most comprehensive global inventory of the conservation status of animal, plant, and fungi species.\nCategories of the IUCN Red List:\nEX – Extinct\nEW – Extinct in the Wild\nCR – Critically Endangered\nEN – Endangered\nVU – Vulnerable\nNT – Near Threatened\nLC – Least Concern\nDD – Data Deficient\nNE – Not Evaluated\nHungarian Red List category"
+  },
+  {
+   "id": "P2",
+   "url": "https://quizlet.com/study-guides/overview-of-the-iucn-red-list-and-its-categories-7760c827-2260-40db-925b-757f55251160",
+   "title": "Overview of the IUCN Red List and Its Categories Study Guide | Quizlet",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 135,
+   "text": "# Overview of the IUCN Red List and Its Categories\n\nCreated 7/20/25\n\nOutline\n\nQuick reference\n\n# Overview of the IUCN Red List\n\n### Introduction to the IUCN Red List\n\n- The IUCN Red List was established in 1984 by the International Union for Conservation of Nature (IUCN).\n- It serves as a comprehensive inventory of the global conservation status of biological species.\n- The list is a critical tool for assessing the risk of extinction faced by various species.\n- It provides a standardized system for classifying species based on their population status and geographical range.\n- The Red List is updated regularly to reflect changes in species' status and conservation efforts.\n\n### Purpose and Importance\n\n- The primary purpose of the IUCN Red List is to monitor biodiversity and assess the health of ecosystems."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/IUCN_Red_List",
+   "title": "IUCN Red List - Wikipedia",
+   "start": 608,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "The International Union for Conservation of Nature (IUCN) Red List of Threatened Species, also known as the IUCN Red List or Red Data Book, founded in 1964, is an inventory of the global conservation status and extinction risk of biological species.[1] A series of Regional Red Lists, which assess the risk of extinction to species within a political management unit, are also produced by countries and organizations.\nThe goals of the Red List are to provide scientifically based information on the status of species and subspecies at a global level, to draw attention to the magnitude and importance of threatened biodiversity, to influence national and international policy and decision-making, and to provide information to guide actions to conserve biological diversity.[2]"
+  },
+  {
+   "id": "P4",
+   "url": "https://portals.iucn.org/library/sites/library/files/documents/RL-2001-001-2nd.pdf",
+   "title": "IUCN RED LIST CATEGORIES AND CRITERIA",
+   "start": 2423,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "of IUCN Red List Criteria at Regional and National Levels (IUCN 2003, 2012), by many \ncountries around the world as a standard system for national Red List assessments.\nOver the last decade, the IUCN Red List Categories and Criteria have been used to \nassess an increasingly diverse range of taxa occurring in a wide variety of habitats. In \naddition, ongoing technological advances continue to provide more scope for improving \ndata analysis. Therefore it is necessary for the IUCN Red List to adapt to maintain and \nfurther develop its usefulness as a conservation tool. However, it is also essential that the \ncentral rules for assessing extinction risk for the IUCN Red List remain stable to be able \nto compare changes in Red List status over time."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/IUCN_Red_List",
+   "title": "IUCN Red List - Wikipedia",
+   "start": 3864,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "On 12 September 2007, the World Conservation Union (IUCN) released the 2007 IUCN Red List of Threatened Species. In this release, they have raised their classification of both the western lowland gorilla (Gorilla gorilla gorilla) and the Cross River gorilla (Gorilla gorilla diehli) from endangered to critically endangered, which is the last category before extinct in the wild, due to Ebola virus and poaching, along with other factors. Russ Mittermeier, chief of Swiss-based IUCN's Primate Specialist Group, stated that 16,306 species are endangered with extinction, 188 more than in 2006 (total of 41,415 species on the Red List). The Red List includes the Sumatran orangutan (Pongo abelii) in the Critically Endangered category and the Bornean orangutan (Pongo pygmaeus) in the Endangered category.[15]"
+  },
+  {
+   "id": "P6",
+   "url": "https://portals.iucn.org/library/sites/library/files/documents/RL-2001-001-2nd.pdf",
+   "title": "IUCN RED LIST CATEGORIES AND CRITERIA",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "IUCN RED LIST CATEGORIES AND \nCRITERIA\nVersion 3.1 Second edition\nThe IUCN Red List of Threatened Species™\n\nIUCN RED LIST\nCATEGORIES AND CRITERIA\nVersion 3.1\nSecond edition\nPrepared by the IUCN Species Survival Commission\nAs approved by the\n51st meeting of the IUCN Council\nGland, Switzerland\n9 February 2000\nIUCN (International Union for Conservation of Nature)\n2012\n\nThe designation of geographical entities in this book, and the presentation of the material, do not imply \nthe expression of any opinion whatsoever on the part of IUCN concerning the legal status of any country, \nterritory, or area, or of its authorities, or concerning the delimitation of its frontiers or boundaries.\nThe views expressed in this publication do not necessarily reflect those of IUCN."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Conservation_status",
+   "title": "Conservation status - Wikipedia",
+   "start": 1004,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "International systems\n[edit]\nIUCN Red List of Threatened Species\n[edit]\nThe IUCN Red List of Threatened Species by the International Union for Conservation of Nature is the best known worldwide conservation status listing and ranking system. Species are classified by the IUCN Red List into nine groups set through criteria such as rate of decline, population size, area of geographic distribution, and degree of population and distribution fragmentation.[1][2]\nAlso included are species that have gone extinct since 1500 CE.[3] When discussing the IUCN Red List, the official term \"threatened\" is a grouping of three categories: critically endangered, endangered, and vulnerable.\n- Extinct (EX) – There are no known living individuals\n- Extinct in the wild (EW) – Known only to survive in captivity, or as a naturalized population outside its historic range"
+  },
+  {
+   "id": "P8",
+   "url": "https://portals.iucn.org/library/sites/library/files/documents/RL-2001-001-2nd.pdf",
+   "title": "IUCN RED LIST CATEGORIES AND CRITERIA",
+   "start": 7445,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "Publications Services (www.iucn.org/knowledge/publications_doc/publications/). \nThey are also available to download from the IUCN Red List website in English, French and \nSpanish, at: http://www.iucnredlist.org/technical-documents/categories-and-criteria.\n\n1\nI. INTRODUCTION\n1. The IUCN Red List Categories and Criteria are intended to be an easily and widely \nunderstood system for classifying species at high risk of global extinction. The general \naim of the system is to provide an explicit, objective framework for the classification of \nthe broadest range of species according to their extinction risk. However, while the \nRed List may focus attention on those taxa at the highest risk, it is not the sole means \nof setting priorities for conservation measures for their protection.\nExtensive consultation and testing in the development of the system strongly suggest"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich IUCN Red List category is abbreviated EW?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from IUCN category)\nIUCN Red List category\nThe International Union for Conservation of Nature and Natural Resources (IUCN) is an international organisation for the conservation for natural values, whose main task is to encourage and promote the conservation of biodiversity and the sustainable use of nature's resources and the maintenance of ecosystems.\nIUCN founded the Red List of Threatened Species in 1964, which has since become the most comprehensive global inventory of the conservation status of animal, plant, and fungi species.\nCategories of the IUCN Red List:\nEX – Extinct\nEW – Extinct in the Wild\nCR – Critically Endangered\nEN – Endangered\nVU – Vulnerable\nNT – Near Threatened\nLC – Least Concern\nDD – Data Deficient\nNE – Not Evaluated\nHungarian Red List category\n\n[P2] (from Overview of the IUCN Red List and Its Categories Study Guide | Quizlet)\n# Overview of the IUCN Red List and Its Categories\n\nCreated 7/20/25\n\nOutline\n\nQuick reference\n\n# Overview of the IUCN Red List\n\n### Introduction to the IUCN Red List\n\n- The IUCN Red List was established in 1984 by the International Union for Conservation of Nature (IUCN).\n- It serves as a comprehensive inventory of the global conservation status of biological species.\n- The list is a critical tool for assessing the risk of extinction faced by various species.\n- It provides a standardized system for classifying species based on their population status and geographical range.\n- The Red List is updated regularly to reflect changes in species' status and conservation efforts.\n\n### Purpose and Importance\n\n- The primary purpose of the IUCN Red List is to monitor biodiversity and assess the health of ecosystems.\n\n[P3] (from IUCN Red List - Wikipedia)\nThe International Union for Conservation of Nature (IUCN) Red List of Threatened Species, also known as the IUCN Red List or Red Data Book, founded in 1964, is an inventory of the global conservation status and extinction risk of biological species.[1] A series of Regional Red Lists, which assess the risk of extinction to species within a political management unit, are also produced by countries and organizations.\nThe goals of the Red List are to provide scientifically based information on the status of species and subspecies at a global level, to draw attention to the magnitude and importance of threatened biodiversity, to influence national and international policy and decision-making, and to provide information to guide actions to conserve biological diversity.[2]\n\n[P4] (from IUCN RED LIST CATEGORIES AND CRITERIA)\nof IUCN Red List Criteria at Regional and National Levels (IUCN 2003, 2012), by many \ncountries around the world as a standard system for national Red List assessments.\nOver the last decade, the IUCN Red List Categories and Criteria have been used to \nassess an increasingly diverse range of taxa occurring in a wide variety of habitats. In \naddition, ongoing technological advances continue to provide more scope for improving \ndata analysis. Therefore it is necessary for the IUCN Red List to adapt to maintain and \nfurther develop its usefulness as a conservation tool. However, it is also essential that the \ncentral rules for assessing extinction risk for the IUCN Red List remain stable to be able \nto compare changes in Red List status over time.\n\n[P5] (from IUCN Red List - Wikipedia)\nOn 12 September 2007, the World Conservation Union (IUCN) released the 2007 IUCN Red List of Threatened Species. In this release, they have raised their classification of both the western lowland gorilla (Gorilla gorilla gorilla) and the Cross River gorilla (Gorilla gorilla diehli) from endangered to critically endangered, which is the last category before extinct in the wild, due to Ebola virus and poaching, along with other factors. Russ Mittermeier, chief of Swiss-based IUCN's Primate Specialist Group, stated that 16,306 species are endangered with extinction, 188 more than in 2006 (total of 41,415 species on the Red List). The Red List includes the Sumatran orangutan (Pongo abelii) in the Critically Endangered category and the Bornean orangutan (Pongo pygmaeus) in the Endangered category.[15]\n\n[P6] (from IUCN RED LIST CATEGORIES AND CRITERIA)\nIUCN RED LIST CATEGORIES AND \nCRITERIA\nVersion 3.1 Second edition\nThe IUCN Red List of Threatened Species™\n\nIUCN RED LIST\nCATEGORIES AND CRITERIA\nVersion 3.1\nSecond edition\nPrepared by the IUCN Species Survival Commission\nAs approved by the\n51st meeting of the IUCN Council\nGland, Switzerland\n9 February 2000\nIUCN (International Union for Conservation of Nature)\n2012\n\nThe designation of geographical entities in this book, and the presentation of the material, do not imply \nthe expression of any opinion whatsoever on the part of IUCN concerning the legal status of any country, \nterritory, or area, or of its authorities, or concerning the delimitation of its frontiers or boundaries.\nThe views expressed in this publication do not necessarily reflect those of IUCN.\n\n[P7] (from Conservation status - Wikipedia)\nInternational systems\n[edit]\nIUCN Red List of Threatened Species\n[edit]\nThe IUCN Red List of Threatened Species by the International Union for Conservation of Nature is the best known worldwide conservation status listing and ranking system. Species are classified by the IUCN Red List into nine groups set through criteria such as rate of decline, population size, area of geographic distribution, and degree of population and distribution fragmentation.[1][2]\nAlso included are species that have gone extinct since 1500 CE.[3] When discussing the IUCN Red List, the official term \"threatened\" is a grouping of three categories: critically endangered, endangered, and vulnerable.\n- Extinct (EX) – There are no known living individuals\n- Extinct in the wild (EW) – Known only to survive in captivity, or as a naturalized population outside its historic range\n\n[P8] (from IUCN RED LIST CATEGORIES AND CRITERIA)\nPublications Services (www.iucn.org/knowledge/publications_doc/publications/). \nThey are also available to download from the IUCN Red List website in English, French and \nSpanish, at: http://www.iucnredlist.org/technical-documents/categories-and-criteria.\n\n1\nI. INTRODUCTION\n1. The IUCN Red List Categories and Criteria are intended to be an easily and widely \nunderstood system for classifying species at high risk of global extinction. The general \naim of the system is to provide an explicit, objective framework for the classification of \nthe broadest range of species according to their extinction risk. However, while the \nRed List may focus attention on those taxa at the highest risk, it is not the sole means \nof setting priorities for conservation measures for their protection.\nExtensive consultation and testing in the development of the system strongly suggest\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2095,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1543,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 16.0
+}

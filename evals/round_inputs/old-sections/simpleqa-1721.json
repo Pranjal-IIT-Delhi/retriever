@@ -1,0 +1,755 @@
+{
+ "id": "simpleqa-1721",
+ "question": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
+ "category": "simpleqa",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
+  "Bessie Smith dismissed Black Swan Records during auditions"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Bessie Smith dismissed Black Swan Records during auditions",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Bessie Smith dismissed Black Swan Records during auditions",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.25,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.531,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.656,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.656,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Bessie Smith dismissed Black Swan Records during auditions",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.906,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why was Bessie Smith dismissed from Black Swan Records during auditions?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 8.234,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Bessie Smith dismissed Black Swan Records during auditions",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 14.234,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "Why was Bessie Smith dismissed from Black Swan Records during auditions?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Bessie_Smith",
+    "title": "Bessie Smith",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.gpb.org/news/2021/07/01/radio-diaries-harry-pace-and-the-rise-and-fall-of-black-swan-records",
+    "title": "Radio Diaries: Harry Pace And The Rise And Fall Of Black Swan Records",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.neh.gov/humanities/2010/novemberdecember/feature/black-swan-rising",
+    "title": "Black Swan Rising | National Endowment for the Humanities",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://musicenthusiast.net/2018/12/07/bessie-smith-empress-of-the-blues-part-1",
+    "title": "Bessie Smith, Empress of the Blues (Part 1) – Music Enthusiast – At the junction of rock, blues, R&B, jazz, pop,and soul",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://nmaahc.si.edu/lgbtq/bessie-smith",
+    "title": "Bessie Smith",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/The_Beatles",
+    "title": "The Beatles",
+    "provider": "wikipedia"
+   }
+  ],
+  "Bessie Smith dismissed Black Swan Records during auditions": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Bessie_Smith",
+    "title": "Bessie Smith",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.ebsco.com/research-starters/womens-studies-and-feminism/bessie-smith-records-downhearted-blues",
+    "title": "Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://syncopatedtimes.com/bessie-smith/",
+    "title": "Bessie Smith",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.tumblr.com/blackkudos/615403226253099008/bessie-smith",
+    "title": "Bessie Smith – @blackkudos on Tumblr",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.gpb.org/news/2021/07/01/radio-diaries-harry-pace-and-the-rise-and-fall-of-black-swan-records",
+    "title": "Radio Diaries: Harry Pace And The Rise And Fall Of Black Swan Records",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Whitney_Houston",
+    "title": "Whitney Houston",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.tumblr.com/blackkudos/615403226253099008/bessie-smith",
+   "site": "tumblr.com",
+   "title": "Bessie Smith – @blackkudos on Tumblr",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19474
+  },
+  {
+   "rank": 2,
+   "url": "https://musicenthusiast.net/2018/12/07/bessie-smith-empress-of-the-blues-part-1",
+   "site": "musicenthusiast.net",
+   "title": "Bessie Smith, Empress of the Blues (Part 1) – Music Enthusiast – At the junction of rock, blues, R&B, jazz, pop,and soul",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11919
+  },
+  {
+   "rank": 3,
+   "url": "https://www.ebsco.com/research-starters/womens-studies-and-feminism/bessie-smith-records-downhearted-blues",
+   "site": "ebsco.com",
+   "title": "Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27529
+  },
+  {
+   "rank": 4,
+   "url": "https://syncopatedtimes.com/bessie-smith/",
+   "site": "syncopatedtimes.com",
+   "title": "Bessie Smith",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3030
+  },
+  {
+   "rank": 5,
+   "url": "https://nmaahc.si.edu/lgbtq/bessie-smith",
+   "site": "nmaahc.si.edu",
+   "title": "Bessie Smith",
+   "verdict": "not needed",
+   "note": "trying the Internet Archive copy",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.neh.gov/humanities/2010/novemberdecember/feature/black-swan-rising",
+   "site": "neh.gov",
+   "title": "Black Swan Rising | National Endowment for the Humanities",
+   "verdict": "failed",
+   "note": "ConnectError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.gpb.org/news/2021/07/01/radio-diaries-harry-pace-and-the-rise-and-fall-of-black-swan-records",
+   "site": "gpb.org",
+   "title": "Radio Diaries: Harry Pace And The Rise And Fall Of Black Swan Records",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9084
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Bessie_Smith",
+   "site": "en.wikipedia.org",
+   "title": "Bessie Smith",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 42867
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/The_Beatles",
+   "site": "en.wikipedia.org",
+   "title": "The Beatles",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 151165
+  },
+  {
+   "rank": 10,
+   "url": "https://en.wikipedia.org/wiki/Whitney_Houston",
+   "site": "en.wikipedia.org",
+   "title": "Whitney Houston",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 184201
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.tumblr.com/blackkudos/615403226253099008/bessie-smith",
+   "title": "Post by @blackkudos · 1 image",
+   "start": 2528,
+   "context": "",
+   "header": "",
+   "words": 189,
+   "text": "Smith's recording career began in 1923. Despite her success, neither she nor her music was accepted in all circles. She once auditioned for Black Swan records (W. E. B. Du Bois was on its board of directors) and was dismissed because she was considered too rough, she supposedly stopped singing to spit. In fact, even her admirers, white and black, considered her a \"rough\" (i.e., working class or even \"low class\") woman. She was then living in Philadelphia, when she met Jack Gee, a security guard, whom she married on June 7, 1923, just as her first record was being released. During the marriage Smith became the highest-paid black entertainer of the day, heading her own shows, which sometimes featured as many as 40 troupers, and touring in her own custom-built railroad car. Their marriage was stormy with infidelity on both sides, including numerous female lovers for Bessie. Gee was impressed by the money but never adjusted to show business life or to Smith's bisexuality. In 1929, when she learned of his affair with another singer, Gertrude Saunders, Smith ended the relationship, although neither of them sought a divorce."
+  },
+  {
+   "id": "P2",
+   "url": "https://musicenthusiast.net/2018/12/07/bessie-smith-empress-of-the-blues-part-1",
+   "title": "Bessie Smith, Empress of the Blues (Part 1)",
+   "start": 2466,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "Smith’s recording career began in 1923 with Columbia Records. Wikipedia: She once auditioned for Black Swan records (W. E. B. Du Bois was on its board of directors) and was dismissed because she was considered too rough, supposedly stopping singing to spit. (My kind of woman -ME). In fact, even her admirers, white and black, considered her a “rough” (i.e., working class or even “low class”) woman.”\nMarrying at the then-ancient age of 29, she was living in Philadelphia when her first record was released. This early part of the Twentieth Century was a fertile time for the blues, especially for black female blues singers. A song called “Crazy Blues” by an unrelated singer named Mamie Smith sold over 100,000 copies, leading record execs on a frantic search for the next hot ticket."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.ebsco.com/research-starters/womens-studies-and-feminism/bessie-smith-records-downhearted-blues",
+   "title": "Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost",
+   "start": 3554,
+   "context": "",
+   "header": "",
+   "words": 101,
+   "text": "Bessie Smith had two auditions with OKeh, but she was turned down each time because her voice was judged too rough to have general appeal. Black Swan Records, founded by blues composer W. C. Handy, also turned her down, choosing instead to promote the less strident singing of Ethel Waters, Smith’s principal competitor in the 1920’s. Smith’s chance finally came when Frank Walker, a producer of “race records” for Columbia Records, decided to give her an opportunity. Walker dispatched pianist Clarence Williams to Philadelphia to bring Smith to New York City for a recording session that began on February 15, 1923."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Bessie_Smith",
+   "title": "Bessie Smith - Wikipedia",
+   "start": 5509,
+   "context": "",
+   "header": "",
+   "words": 89,
+   "text": "Despite her success, neither she nor her music was accepted in all circles. She once auditioned for Black Swan Records (W. E. B. Du Bois was on its board of directors) and was dismissed because she was considered too rough as she supposedly stopped singing to spit.[15] The businessmen involved with Black Swan Records were surprised when she became the most successful diva because her style was rougher and coarser than Mamie Smith.[16] Even her admirers—white and black—considered her a \"rough\" woman (i.e., working class or even \"low class\")."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.ebsco.com/research-starters/womens-studies-and-feminism/bessie-smith-records-downhearted-blues",
+   "title": "Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost",
+   "start": 14832,
+   "context": "",
+   "header": "",
+   "words": 151,
+   "text": "Long before her first recording session in 1923, Bessie Smith had sung for audiences in cities throughout the American Southeast and Midwest. She began to sing publicly in 1903, when, at age nine, she stood on street corners in her hometown of Chattanooga, Tennessee, and shouted out Baptist hymns she learned from her father, a part-time preacher. In 1912, she joined a traveling vaudeville show, where she met Ma Rainey, a singer whose powerful, lusty voice influenced the style of singing Smith eventually followed. Moving from city to city appealed to Smith, because Chattanooga had become for her a virtual prison of poverty. She suffered indignities as part of the traveling show, however: She was considered too fat, too tall, and too black for featured roles. Smith greatly resented the preferential treatment that light-skinned black female performers received, but she channeled her hostility toward a positive goal—she was determined to succeed."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.tumblr.com/blackkudos/615403226253099008/bessie-smith",
+   "title": "Post by @blackkudos · 1 image",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 160,
+   "text": "Bessie Smith\nBessie Smith (April 15, 1894 – September 26, 1937) was an American blues singer. Nicknamed the Empress of the Blues, she was the most popular female blues singer of the 1920s and 1930s. Bessie did not have access to an education because her parents had died and her elder sister was taking care of her. She is often regarded as one of the greatest singers of her era and was a major influence on fellow blues singers, as well as jazz vocalists.\nLife\nThe 1900 census indicates that her family reported that Bessie Smith was born in Chattanooga, Tennessee, in July 1892. The 1910 census gives her age as 16, and a birth date of April 15, 1894 which appears on subsequent documents and was observed as her birthday by the Smith family. The 1870 and 1880 censuses report three older half-siblings, but later interviews with Smith's family and contemporaries contain no mention of them against her siblings."
+  },
+  {
+   "id": "P7",
+   "url": "https://syncopatedtimes.com/bessie-smith/",
+   "title": "Bessie Smith - The Syncopated Times",
+   "start": 882,
+   "context": "",
+   "header": "",
+   "words": 174,
+   "text": "Bessie Smith developed a solo act as early as 1913, at Atlanta’s “81” Theater. In the next ten years she came to rival her friend Rainey, with success touring as a vocalist on the T.O.B.A. vaudeville circuit, though the “81” remained her home base. After Mamie Smith (no relation) recorded and sold a hundred thousand copies of “Crazy Blues” on Okeh, Bessie auditioned for various record companies including Black Swan, Okeh, and Edison. All proclaimed her sound “too rough.”\nIn 1923 she was signed by Columbia, where she cut two sides: “Downhearted Blues” (written by Alberta Hunter and Lovie Austin), and Clarence Williams’ “Gulf Coast Blues.” The disc sold upwards of three-quarters of a million copies. Bessie’s contralto voice, far from being too rough, recorded beautifully on Columbia’s acoustic apparatus. With the advent of electrical recording in 1925, the power of her voice on record was even more effective. In those years she recorded with the finest jazz musicians available: Fletcher Henderson, Louis Armstrong, James P. Johnson, Tommy Ladnier, Coleman Hawkins, and many others."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Bessie_Smith",
+   "title": "Bessie Smith - Wikipedia",
+   "start": 372,
+   "context": "",
+   "header": "",
+   "words": 152,
+   "text": "Bessie Smith (April 15, 1892 – September 26, 1937) was an American blues singer widely renowned during the Jazz Age. Nicknamed the \"Empress of the Blues\" and formerly Queen of the Blues, she was the most popular female blues singer of the 1930s. Inducted into the Rock and Roll Hall of Fame in 1989, she is often regarded as one of the greatest singers of her era and was a major influence on fellow blues singers, as well as jazz vocalists.[1]\nBorn in Chattanooga, Tennessee, Smith was young when her parents died, and she and her six siblings survived by performing on street corners. She began touring and performed in a group that included Ma Rainey, and then went out on her own. Her successful recording career with Columbia Records began in 1923, but her performing career was cut short by a car crash that killed her at the age of 45."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy was Bessie Smith dismissed from Black Swan Records during auditions?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Post by @blackkudos · 1 image)\nSmith's recording career began in 1923. Despite her success, neither she nor her music was accepted in all circles. She once auditioned for Black Swan records (W. E. B. Du Bois was on its board of directors) and was dismissed because she was considered too rough, she supposedly stopped singing to spit. In fact, even her admirers, white and black, considered her a \"rough\" (i.e., working class or even \"low class\") woman. She was then living in Philadelphia, when she met Jack Gee, a security guard, whom she married on June 7, 1923, just as her first record was being released. During the marriage Smith became the highest-paid black entertainer of the day, heading her own shows, which sometimes featured as many as 40 troupers, and touring in her own custom-built railroad car. Their marriage was stormy with infidelity on both sides, including numerous female lovers for Bessie. Gee was impressed by the money but never adjusted to show business life or to Smith's bisexuality. In 1929, when she learned of his affair with another singer, Gertrude Saunders, Smith ended the relationship, although neither of them sought a divorce.\n\n[P2] (from Bessie Smith, Empress of the Blues (Part 1))\nSmith’s recording career began in 1923 with Columbia Records. Wikipedia: She once auditioned for Black Swan records (W. E. B. Du Bois was on its board of directors) and was dismissed because she was considered too rough, supposedly stopping singing to spit. (My kind of woman -ME). In fact, even her admirers, white and black, considered her a “rough” (i.e., working class or even “low class”) woman.”\nMarrying at the then-ancient age of 29, she was living in Philadelphia when her first record was released. This early part of the Twentieth Century was a fertile time for the blues, especially for black female blues singers. A song called “Crazy Blues” by an unrelated singer named Mamie Smith sold over 100,000 copies, leading record execs on a frantic search for the next hot ticket.\n\n[P3] (from Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost)\nBessie Smith had two auditions with OKeh, but she was turned down each time because her voice was judged too rough to have general appeal. Black Swan Records, founded by blues composer W. C. Handy, also turned her down, choosing instead to promote the less strident singing of Ethel Waters, Smith’s principal competitor in the 1920’s. Smith’s chance finally came when Frank Walker, a producer of “race records” for Columbia Records, decided to give her an opportunity. Walker dispatched pianist Clarence Williams to Philadelphia to bring Smith to New York City for a recording session that began on February 15, 1923.\n\n[P4] (from Bessie Smith - Wikipedia)\nDespite her success, neither she nor her music was accepted in all circles. She once auditioned for Black Swan Records (W. E. B. Du Bois was on its board of directors) and was dismissed because she was considered too rough as she supposedly stopped singing to spit.[15] The businessmen involved with Black Swan Records were surprised when she became the most successful diva because her style was rougher and coarser than Mamie Smith.[16] Even her admirers—white and black—considered her a \"rough\" woman (i.e., working class or even \"low class\").\n\n[P5] (from Bessie Smith Records \"Downhearted Blues\" | Women's Studies and Feminism | Research Starters | EBSCOhost)\nLong before her first recording session in 1923, Bessie Smith had sung for audiences in cities throughout the American Southeast and Midwest. She began to sing publicly in 1903, when, at age nine, she stood on street corners in her hometown of Chattanooga, Tennessee, and shouted out Baptist hymns she learned from her father, a part-time preacher. In 1912, she joined a traveling vaudeville show, where she met Ma Rainey, a singer whose powerful, lusty voice influenced the style of singing Smith eventually followed. Moving from city to city appealed to Smith, because Chattanooga had become for her a virtual prison of poverty. She suffered indignities as part of the traveling show, however: She was considered too fat, too tall, and too black for featured roles. Smith greatly resented the preferential treatment that light-skinned black female performers received, but she channeled her hostility toward a positive goal—she was determined to succeed.\n\n[P6] (from Post by @blackkudos · 1 image)\nBessie Smith\nBessie Smith (April 15, 1894 – September 26, 1937) was an American blues singer. Nicknamed the Empress of the Blues, she was the most popular female blues singer of the 1920s and 1930s. Bessie did not have access to an education because her parents had died and her elder sister was taking care of her. She is often regarded as one of the greatest singers of her era and was a major influence on fellow blues singers, as well as jazz vocalists.\nLife\nThe 1900 census indicates that her family reported that Bessie Smith was born in Chattanooga, Tennessee, in July 1892. The 1910 census gives her age as 16, and a birth date of April 15, 1894 which appears on subsequent documents and was observed as her birthday by the Smith family. The 1870 and 1880 censuses report three older half-siblings, but later interviews with Smith's family and contemporaries contain no mention of them against her siblings.\n\n[P7] (from Bessie Smith - The Syncopated Times)\nBessie Smith developed a solo act as early as 1913, at Atlanta’s “81” Theater. In the next ten years she came to rival her friend Rainey, with success touring as a vocalist on the T.O.B.A. vaudeville circuit, though the “81” remained her home base. After Mamie Smith (no relation) recorded and sold a hundred thousand copies of “Crazy Blues” on Okeh, Bessie auditioned for various record companies including Black Swan, Okeh, and Edison. All proclaimed her sound “too rough.”\nIn 1923 she was signed by Columbia, where she cut two sides: “Downhearted Blues” (written by Alberta Hunter and Lovie Austin), and Clarence Williams’ “Gulf Coast Blues.” The disc sold upwards of three-quarters of a million copies. Bessie’s contralto voice, far from being too rough, recorded beautifully on Columbia’s acoustic apparatus. With the advent of electrical recording in 1925, the power of her voice on record was even more effective. In those years she recorded with the finest jazz musicians available: Fletcher Henderson, Louis Armstrong, James P. Johnson, Tommy Ladnier, Coleman Hawkins, and many others.\n\n[P8] (from Bessie Smith - Wikipedia)\nBessie Smith (April 15, 1892 – September 26, 1937) was an American blues singer widely renowned during the Jazz Age. Nicknamed the \"Empress of the Blues\" and formerly Queen of the Blues, she was the most popular female blues singer of the 1930s. Inducted into the Rock and Roll Hall of Fame in 1989, she is often regarded as one of the greatest singers of her era and was a major influence on fellow blues singers, as well as jazz vocalists.[1]\nBorn in Chattanooga, Tennessee, Smith was young when her parents died, and she and her six siblings survived by performing on street corners. She began touring and performed in a group that included Ma Rainey, and then went out on her own. Her successful recording career with Columbia Records began in 1923, but her performing career was cut short by a car crash that killed her at the age of 45.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2272,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1720,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 27.9
+}

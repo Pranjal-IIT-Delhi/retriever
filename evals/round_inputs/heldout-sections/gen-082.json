@@ -1,0 +1,745 @@
+{
+ "id": "gen-082",
+ "question": "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?",
+  "Kaiser Wilhelm Canal now Kiel Canal open"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.0,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Kaiser Wilhelm Canal now Kiel Canal open",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.235,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Kaiser Wilhelm Canal now Kiel Canal open",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.641,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.844,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Kaiser Wilhelm Canal now Kiel Canal open",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.391,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.906,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.578,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Kaiser Wilhelm Canal now Kiel Canal open",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 11.516,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 10.7,
+ "search_results": {
+  "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Kiel_Canal",
+    "title": "Kiel Canal",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://initiative-kiel-canal.de/en/history/",
+    "title": "History | Initiative Kiel Canal e.V.",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.picture-alliance.com/en/webseries/north-sea-baltic-canal-kaiser-wilhelm-canal-w194380",
+    "title": "North Sea-Baltic Canal (Kaiser-Wilhelm Canal)",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Eider_Canal",
+    "title": "Eider Canal",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.gdws.wsv.bund.de/SharedDocs/Downloads/DE/Publikationen/_GDWS/Wasserstrassen/NOK_englisch.pdf?__blob=publicationFile&v=18",
+    "title": "The Kiel Canal",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.gdws.wsv.bund.de/SharedDocs/Downloads/DE/Publikationen/_GDWS/Wasserstrassen/NOK_englisch.pdf?__blob=publicationFile&v=2",
+    "title": "The Kiel Canal",
+    "provider": "tavily"
+   }
+  ],
+  "Kaiser Wilhelm Canal now Kiel Canal open": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Kiel_Canal",
+    "title": "Kiel Canal",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.hafen-hamburg.de/en/portofhamburg/kiel-canal/",
+    "title": "portofhamburg.com | Kiel Canal",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://welovekiel.com/en/lexicon/kiel-canal",
+    "title": "Kiel Canal | We love Kiel",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Eider_Canal",
+    "title": "Eider Canal",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.wsa-nord-ostsee-kanal.wsv.de/Webs/WSA/WSA-Nord-Ostsee-Kanal/DE/1_Wasserstrasse/1_Nord-Ostsee-Kanal/Nord-Ostsee-Kanal_node.html",
+    "title": "WSA-Nord-Ostsee-Kanal  -  Nord-Ostsee-Kanal",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.gdws.wsv.bund.de/SharedDocs/Downloads/DE/Publikationen/_GDWS/Wasserstrassen/NOK_englisch.pdf?__blob=publicationFile&v=2",
+    "title": "The Kiel Canal",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Kiel_Canal",
+   "site": "en.wikipedia.org",
+   "title": "Kiel Canal",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11243
+  },
+  {
+   "rank": 2,
+   "url": "https://welovekiel.com/en/lexicon/kiel-canal",
+   "site": "welovekiel.com",
+   "title": "Kiel Canal | We love Kiel",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10227
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Eider_Canal",
+   "site": "en.wikipedia.org",
+   "title": "Eider Canal",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10933
+  },
+  {
+   "rank": 4,
+   "url": "https://www.gdws.wsv.bund.de/SharedDocs/Downloads/DE/Publikationen/_GDWS/Wasserstrassen/NOK_englisch.pdf?__blob=publicationFile&v=2",
+   "site": "gdws.wsv.bund.de",
+   "title": "The Kiel Canal",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 50111
+  },
+  {
+   "rank": 5,
+   "url": "https://www.picture-alliance.com/en/webseries/north-sea-baltic-canal-kaiser-wilhelm-canal-w194380",
+   "site": "picture-alliance.com",
+   "title": "North Sea-Baltic Canal (Kaiser-Wilhelm Canal)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15546
+  },
+  {
+   "rank": 6,
+   "url": "https://initiative-kiel-canal.de/en/history/",
+   "site": "initiative-kiel-canal.de",
+   "title": "History | Initiative Kiel Canal e.V.",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3679
+  },
+  {
+   "rank": 7,
+   "url": "https://www.hafen-hamburg.de/en/portofhamburg/kiel-canal/",
+   "site": "hafen-hamburg.de",
+   "title": "portofhamburg.com | Kiel Canal",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4026
+  },
+  {
+   "rank": 8,
+   "url": "https://www.gdws.wsv.bund.de/SharedDocs/Downloads/DE/Publikationen/_GDWS/Wasserstrassen/NOK_englisch.pdf?__blob=publicationFile&v=18",
+   "site": "gdws.wsv.bund.de",
+   "title": "The Kiel Canal",
+   "verdict": "duplicate",
+   "note": "same page as https://www.gdws.wsv.bund.de/SharedDocs/Downloads/DE/Publikationen/_GDWS/Wasserstrassen/NOK_englisch.pdf?__blob=publicationFile&v=2",
+   "via": "",
+   "chars": 50111
+  },
+  {
+   "rank": 9,
+   "url": "https://www.wsa-nord-ostsee-kanal.wsv.de/Webs/WSA/WSA-Nord-Ostsee-Kanal/DE/1_Wasserstrasse/1_Nord-Ostsee-Kanal/Nord-Ostsee-Kanal_node.html",
+   "site": "wsa-nord-ostsee-kanal.wsv.de",
+   "title": "WSA-Nord-Ostsee-Kanal  -  Nord-Ostsee-Kanal",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5432
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.picture-alliance.com/en/webseries/north-sea-baltic-canal-kaiser-wilhelm-canal-w194380",
+   "title": "North Sea-Baltic Canal (Kaiser-Wilhelm Canal)",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "North Sea-Baltic Canal (Kaiser-Wilhelm Canal)\nOn June 21, 1895, Emperor Wilhelm II opened the nearly 100-kilometer-long waterway in Schleswig-Holstein, which saved ships from having to make long detours between the North Sea and the Baltic. In honor of his grandfather, Wilhelm I, the new waterway was named the Kaiser Wilhelm Canal. Only later (1948) was it given the name Kiel Canal. Since then, it has been expanded several times and is now one of the busiest artificial waterways, with around 30,000 ships passing through every year.\n\n20.03.2013 - Karte: Nord-Ostsee-Kanal mit seinen Schleusen; Querformat 180 x 90 mm, Redaktion: K. Klink; Grafik: Bökelmann\n38123869\n\n21.06.1895 - Emperor Wilhelm II. baptises the \"Nord-Ostsee Canal\" as \"Kaiser-Wilhelm-Canals\", named after his grandfather on the 21st of June in 1895 during the three-day festivities  from the..."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.hafen-hamburg.de/en/portofhamburg/kiel-canal/",
+   "title": "portofhamburg.com | Kiel Canal",
+   "start": 1227,
+   "context": "",
+   "header": "",
+   "words": 176,
+   "text": "As many as 9.000 workers from all over Europe completed construction within eight years, so that the canal could be opened on June 21, 1895. Emperor Wilhelm II, who was in office at the time, initially named it \"Kaiser-Wilhelm-Kanal\" in honor of his grandfather. A good 10 years after completion, however, the vessels of the Imperial Navy had become too large for the canal that was only 67 meters wide. Consequently, the width of the fairway was adjusted between 1907 and 1914. After the Second World War, the canal quickly developed into a major international transport artery. In 1948 it was finally renamed “Kiel Canal”.\nHowever, due to the increasing size of cargo and cruise ships, in 1966 the Kiel Canal faced the same problem as it had almost 50 years earlier - it was too small. The following second adjustment ultimately led to the canal we know now. The fairway was widened to 90 meters and the canal itself to 162 meters, making it about three times bigger than the original “Kaiser-Wilhelm-Kanal” 125 years prior."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Kiel_Canal",
+   "title": "Kiel Canal - Wikipedia",
+   "start": 610,
+   "context": "",
+   "header": "",
+   "words": 135,
+   "text": "The Kiel Canal (German: Nord-Ostsee-Kanal, formerly Kaiser-Wilhelm-Kanal) is a 98-kilometer-long (61 mi) freshwater canal that links the North Sea to the Baltic Sea. It runs through the German state of Schleswig-Holstein, from Brunsbüttel, at the mouth of the Elbe, to Holtenau, on the Kiel Fjord. It was constructed between 1887 and 1895 and widened between 1907 and 1914. In addition to the two sea entrances, the canal is linked at Oldenbüttel to the navigable River Eider by the short Gieselau Canal.[1]\nThe canal reduces the journey between the North and Baltic Seas by 460 km (290 mi) by allowing ships to bypass the Jutland peninsula and the Danish Straits. It is one of the world's most frequented artificial waterways, with an annual average of 32,000 ships (90 daily), transporting approximately 100 million tonnes of goods.[2]"
+  },
+  {
+   "id": "P4",
+   "url": "https://initiative-kiel-canal.de/en/history/",
+   "title": "History",
+   "start": 922,
+   "context": "",
+   "header": "",
+   "words": 208,
+   "text": "During the 19th century, after Schleswig-Holstein had come under the government of Prussia (from 1871 the German Empire) following the Second Schleswig War in 1864. A combination of naval interests and commercial pressure eventually encouraged the development of a new canal. In June 1887 construction works started at Holtenau, near Kiel. The canal took over 9,000 workers eight years to build. On June 20, 1895 it was officially opened by Kaiser Wilhelm II for transiting from Brunsbüttel to Holtenau. The next day, a ceremony was held in Holtenau where Wilhelm II named it the Kaiser Wilhelm Kanal (after Kaiser Wilhelm I), and laid the final stone. As a waterway for naval and civil purposes Kiel Canal turned into an instant success. Planning of a major upgrade therefore started only ten years after the Canal had become operational, again with size requirements of the German Navy in mind. Between 1907 and 1914 the Canal was widened and its lock capacity significantly increased. The widening allowed the passage of a Dreadnought-sized battleship. This meant that these battleships could travel from the Baltic Sea to the North Sea without having to go around Denmark. The enlargement projects were completed by the installation of two larger canal locks in Brunsbüttel and Holtenau."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Kiel_Canal",
+   "title": "Kiel Canal - Wikipedia",
+   "start": 2301,
+   "context": "",
+   "header": "",
+   "words": 196,
+   "text": "Construction and expansion\n[edit]\n\nIn June 1887, construction started at Holtenau, near Kiel. The canal took over 9,000 workers eight years to build. The first vessel to pass through the canal was the aviso SMS Jagd, sent through in late April (before the canal officially opened) to determine if it was ready for use. In May, the tender Otter also passed through the canal. On 20 June 1895, Kaiser Wilhelm II officially opened the canal for transiting from Brunsbüttel to Holtenau. The next day a ceremony took place in Holtenau, where Wilhelm II named the waterway the Kaiser Wilhelm Kanal (after his grandfather, Kaiser Wilhelm I), and laid the final stone.[4] British director Birt Acres filmed the opening of the canal; the Science Museum in London preserves surviving footage of this early film.[5] To cope with the increasing traffic and the demands of the Imperial German Navy, between 1907 and 1914 the canal was widened by Germany to allow dreadnought battleships to pass through, allowing them to travel between the Baltic Sea and the North Sea without having to go around Denmark. Two larger canal locks in Brunsbüttel and Holtenau were installed to complete the enlargement.[6]"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.gdws.wsv.bund.de/SharedDocs/Downloads/DE/Publikationen/_GDWS/Wasserstrassen/NOK_englisch.pdf?__blob=publicationFile&v=2",
+   "title": "The Kiel Canal",
+   "start": 3228,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "Kiel Canal, for example, this reduces the CO2 emissions \nfrom an average ship by around 40 tonnes. Therefore, \nmaintaining the Kiel Canal as an efficient and safe \nwaterway that relieves environmental pressure is of \nkey national and European importance.\nSafe passage of shipping is also possible in bad \nweather. \nCanal data \nLength: 98.6 km\nWater depth: 11 m\nConstruction period: 1887–1895\nBridges: 10\nTunnels: 2\nFerries: 16\nConstruction costs: 156 million German Reichsmark\nSoil movement \nduring construction: more than 80 million m³\nOpening: on 21 June 1895 by Emperor Wilhelm II as “Kaiser Wilhelm Canal”\nName change: renamed “Kiel Canal” in 1948\nDirect predecessor: Eider Canal, opened in 1784\nUpgrading: first, from 1907–1914; second, from 1965–2002\nSidings: 12 (enabling large ships to pass each other)"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Eider_Canal",
+   "title": "Eider Canal - Wikipedia",
+   "start": 4389,
+   "context": "",
+   "header": "",
+   "words": 177,
+   "text": "The Eider Canal soon carried a considerable volume of shipping, and as decades passed the growing number and size of the ships wanting to make the crossing strained the canal's capacity. The winding course of the Eider and the need to navigate through the Frisian Islands at the canal's west end added to the travel time, and the drafts of late-nineteenth-century warships precluded their using the canal. In 1866 the Second Schleswig War resulted in Schleswig-Holstein's becoming part of Prussia, after which the German government explored a number of options for renovating or replacing the canal to improve commercial and military access to the Baltic.[9]\nIn 1887 Kaiser Wilhelm I inaugurated construction on a new canal through Schleswig-Holstein called the Kiel Canal. Though the new canal's western end is farther south (at the mouth of the Elbe), much of the Eider Canal's watercourse was reused for the new waterway. Many sections were deepened, and some were straightened, cutting off bends that still exist as oxbow lakes. The new canal was opened by Kaiser Wilhelm II in 1895.[10]"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.hafen-hamburg.de/en/portofhamburg/kiel-canal/",
+   "title": "portofhamburg.com | Kiel Canal",
+   "start": 444,
+   "context": "",
+   "header": "",
+   "words": 129,
+   "text": "Today, the Kiel Canal is one of the most important artificial waterways in the world. Around 27.000 vessels pass it every year, including many feeder and cruise ships as well as barges. The canal has also become a popular destination for tourists and pleasure crafts. All of this was unimaginable just 125 years ago, when the so-called “Eider Canal” was still a labyrinth of various rivers and streams, making it unnavigable. In order to enable the imperial fleet to sail between North Sea and Baltic Sea without having to cross Danish territorial waters, German Emperor Wilhelm I and Imperial Chancellor Otto von Bismarck first decided to break through the isthmus between Brunsbüttel and Kiel-Holtenau and finally gave the go-ahead for the construction of a canal on June 3, 1887."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from North Sea-Baltic Canal (Kaiser-Wilhelm Canal))\nNorth Sea-Baltic Canal (Kaiser-Wilhelm Canal)\nOn June 21, 1895, Emperor Wilhelm II opened the nearly 100-kilometer-long waterway in Schleswig-Holstein, which saved ships from having to make long detours between the North Sea and the Baltic. In honor of his grandfather, Wilhelm I, the new waterway was named the Kaiser Wilhelm Canal. Only later (1948) was it given the name Kiel Canal. Since then, it has been expanded several times and is now one of the busiest artificial waterways, with around 30,000 ships passing through every year.\n\n20.03.2013 - Karte: Nord-Ostsee-Kanal mit seinen Schleusen; Querformat 180 x 90 mm, Redaktion: K. Klink; Grafik: Bökelmann\n38123869\n\n21.06.1895 - Emperor Wilhelm II. baptises the \"Nord-Ostsee Canal\" as \"Kaiser-Wilhelm-Canals\", named after his grandfather on the 21st of June in 1895 during the three-day festivities  from the...\n\n[P2] (from portofhamburg.com | Kiel Canal)\nAs many as 9.000 workers from all over Europe completed construction within eight years, so that the canal could be opened on June 21, 1895. Emperor Wilhelm II, who was in office at the time, initially named it \"Kaiser-Wilhelm-Kanal\" in honor of his grandfather. A good 10 years after completion, however, the vessels of the Imperial Navy had become too large for the canal that was only 67 meters wide. Consequently, the width of the fairway was adjusted between 1907 and 1914. After the Second World War, the canal quickly developed into a major international transport artery. In 1948 it was finally renamed “Kiel Canal”.\nHowever, due to the increasing size of cargo and cruise ships, in 1966 the Kiel Canal faced the same problem as it had almost 50 years earlier - it was too small. The following second adjustment ultimately led to the canal we know now. The fairway was widened to 90 meters and the canal itself to 162 meters, making it about three times bigger than the original “Kaiser-Wilhelm-Kanal” 125 years prior.\n\n[P3] (from Kiel Canal - Wikipedia)\nThe Kiel Canal (German: Nord-Ostsee-Kanal, formerly Kaiser-Wilhelm-Kanal) is a 98-kilometer-long (61 mi) freshwater canal that links the North Sea to the Baltic Sea. It runs through the German state of Schleswig-Holstein, from Brunsbüttel, at the mouth of the Elbe, to Holtenau, on the Kiel Fjord. It was constructed between 1887 and 1895 and widened between 1907 and 1914. In addition to the two sea entrances, the canal is linked at Oldenbüttel to the navigable River Eider by the short Gieselau Canal.[1]\nThe canal reduces the journey between the North and Baltic Seas by 460 km (290 mi) by allowing ships to bypass the Jutland peninsula and the Danish Straits. It is one of the world's most frequented artificial waterways, with an annual average of 32,000 ships (90 daily), transporting approximately 100 million tonnes of goods.[2]\n\n[P4] (from History)\nDuring the 19th century, after Schleswig-Holstein had come under the government of Prussia (from 1871 the German Empire) following the Second Schleswig War in 1864. A combination of naval interests and commercial pressure eventually encouraged the development of a new canal. In June 1887 construction works started at Holtenau, near Kiel. The canal took over 9,000 workers eight years to build. On June 20, 1895 it was officially opened by Kaiser Wilhelm II for transiting from Brunsbüttel to Holtenau. The next day, a ceremony was held in Holtenau where Wilhelm II named it the Kaiser Wilhelm Kanal (after Kaiser Wilhelm I), and laid the final stone. As a waterway for naval and civil purposes Kiel Canal turned into an instant success. Planning of a major upgrade therefore started only ten years after the Canal had become operational, again with size requirements of the German Navy in mind. Between 1907 and 1914 the Canal was widened and its lock capacity significantly increased. The widening allowed the passage of a Dreadnought-sized battleship. This meant that these battleships could travel from the Baltic Sea to the North Sea without having to go around Denmark. The enlargement projects were completed by the installation of two larger canal locks in Brunsbüttel and Holtenau.\n\n[P5] (from Kiel Canal - Wikipedia)\nConstruction and expansion\n[edit]\n\nIn June 1887, construction started at Holtenau, near Kiel. The canal took over 9,000 workers eight years to build. The first vessel to pass through the canal was the aviso SMS Jagd, sent through in late April (before the canal officially opened) to determine if it was ready for use. In May, the tender Otter also passed through the canal. On 20 June 1895, Kaiser Wilhelm II officially opened the canal for transiting from Brunsbüttel to Holtenau. The next day a ceremony took place in Holtenau, where Wilhelm II named the waterway the Kaiser Wilhelm Kanal (after his grandfather, Kaiser Wilhelm I), and laid the final stone.[4] British director Birt Acres filmed the opening of the canal; the Science Museum in London preserves surviving footage of this early film.[5] To cope with the increasing traffic and the demands of the Imperial German Navy, between 1907 and 1914 the canal was widened by Germany to allow dreadnought battleships to pass through, allowing them to travel between the Baltic Sea and the North Sea without having to go around Denmark. Two larger canal locks in Brunsbüttel and Holtenau were installed to complete the enlargement.[6]\n\n[P6] (from The Kiel Canal)\nKiel Canal, for example, this reduces the CO2 emissions \nfrom an average ship by around 40 tonnes. Therefore, \nmaintaining the Kiel Canal as an efficient and safe \nwaterway that relieves environmental pressure is of \nkey national and European importance.\nSafe passage of shipping is also possible in bad \nweather. \nCanal data \nLength: 98.6 km\nWater depth: 11 m\nConstruction period: 1887–1895\nBridges: 10\nTunnels: 2\nFerries: 16\nConstruction costs: 156 million German Reichsmark\nSoil movement \nduring construction: more than 80 million m³\nOpening: on 21 June 1895 by Emperor Wilhelm II as “Kaiser Wilhelm Canal”\nName change: renamed “Kiel Canal” in 1948\nDirect predecessor: Eider Canal, opened in 1784\nUpgrading: first, from 1907–1914; second, from 1965–2002\nSidings: 12 (enabling large ships to pass each other)\n\n[P7] (from Eider Canal - Wikipedia)\nThe Eider Canal soon carried a considerable volume of shipping, and as decades passed the growing number and size of the ships wanting to make the crossing strained the canal's capacity. The winding course of the Eider and the need to navigate through the Frisian Islands at the canal's west end added to the travel time, and the drafts of late-nineteenth-century warships precluded their using the canal. In 1866 the Second Schleswig War resulted in Schleswig-Holstein's becoming part of Prussia, after which the German government explored a number of options for renovating or replacing the canal to improve commercial and military access to the Baltic.[9]\nIn 1887 Kaiser Wilhelm I inaugurated construction on a new canal through Schleswig-Holstein called the Kiel Canal. Though the new canal's western end is farther south (at the mouth of the Elbe), much of the Eider Canal's watercourse was reused for the new waterway. Many sections were deepened, and some were straightened, cutting off bends that still exist as oxbow lakes. The new canal was opened by Kaiser Wilhelm II in 1895.[10]\n\n[P8] (from portofhamburg.com | Kiel Canal)\nToday, the Kiel Canal is one of the most important artificial waterways in the world. Around 27.000 vessels pass it every year, including many feeder and cruise ships as well as barges. The canal has also become a popular destination for tourists and pleasure crafts. All of this was unimaginable just 125 years ago, when the so-called “Eider Canal” was still a labyrinth of various rivers and streams, making it unnavigable. In order to enable the imperial fleet to sail between North Sea and Baltic Sea without having to cross Danish territorial waters, German Emperor Wilhelm I and Imperial Chancellor Otto von Bismarck first decided to break through the isthmus between Brunsbüttel and Kiel-Holtenau and finally gave the go-ahead for the construction of a canal on June 3, 1887.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2512,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1960,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 24.5
+}

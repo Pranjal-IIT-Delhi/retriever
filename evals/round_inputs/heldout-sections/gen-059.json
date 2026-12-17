@@ -1,0 +1,735 @@
+{
+ "id": "gen-059",
+ "question": "In what year was construction of the Gateway of India in Mumbai completed?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was construction of the Gateway of India in Mumbai completed?",
+  "construction Gateway India Mumbai completed"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "In what year was construction of the Gateway of India in Mumbai completed?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.797,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "construction Gateway India Mumbai completed",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.985,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year was construction of the Gateway of India in Mumbai completed?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.079,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "construction Gateway India Mumbai completed",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.672,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "construction Gateway India Mumbai completed",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.235,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In what year was construction of the Gateway of India in Mumbai completed?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.625,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year was construction of the Gateway of India in Mumbai completed?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 12.954,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "construction Gateway India Mumbai completed",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 19.0,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "In what year was construction of the Gateway of India in Mumbai completed?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Gateway_of_India",
+    "title": "Gateway of India",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://mumbaicity.gov.in/en/tourist-place/gateway-of-india/",
+    "title": "Gateway of India | Mumbai City | India",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://theory.tifr.res.in/bombay/architecture/building/gateway",
+    "title": "The Gateway of India: Mumbai/Bombay pages",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.ndtv.com/travel/6-facts-about-mumbais-gateway-of-india-that-make-it-a-jewel-crown-of-the-city-8680741",
+    "title": "6 Facts About Mumbai's Gateway of India That Make It A Jewel Crown Of The City",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.mapsofworld.com/travel/destinations/india/gateway-of-india",
+    "title": "Gateway of India, Mumbai - Map, Facts, Architecture, Tour, Information",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_India",
+    "title": "List of tallest buildings in India",
+    "provider": "wikipedia"
+   }
+  ],
+  "construction Gateway India Mumbai completed": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Gateway_of_India",
+    "title": "Gateway of India",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://mumbaicity.gov.in/en/tourist-place/gateway-of-india/",
+    "title": "Gateway of India | Mumbai City | India",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://commons.wikimedia.org/wiki/File:Great_Gateway_of_India_Mumbai.jpg",
+    "title": "File:Great Gateway of India Mumbai.jpg - Wikimedia Commons",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://theory.tifr.res.in/bombay/architecture/building/gateway",
+    "title": "The Gateway of India: Mumbai/Bombay pages",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.britannica.com/topic/Gateway-of-India",
+    "title": "Gateway of India | History, Design, Architecture, & Facts",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_India",
+    "title": "List of tallest buildings in India",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Gateway_of_India",
+   "site": "en.wikipedia.org",
+   "title": "Gateway of India",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 41093
+  },
+  {
+   "rank": 2,
+   "url": "https://mumbaicity.gov.in/en/tourist-place/gateway-of-india/",
+   "site": "mumbaicity.gov.in",
+   "title": "Gateway of India | Mumbai City | India",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2412
+  },
+  {
+   "rank": 3,
+   "url": "https://www.mapsofworld.com/travel/destinations/india/gateway-of-india",
+   "site": "mapsofworld.com",
+   "title": "Gateway of India, Mumbai - Map, Facts, Architecture, Tour, Information",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2905
+  },
+  {
+   "rank": 4,
+   "url": "https://theory.tifr.res.in/bombay/architecture/building/gateway",
+   "site": "theory.tifr.res.in",
+   "title": "The Gateway of India: Mumbai/Bombay pages",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1243
+  },
+  {
+   "rank": 5,
+   "url": "https://www.britannica.com/topic/Gateway-of-India",
+   "site": "britannica.com",
+   "title": "Gateway of India | History, Design, Architecture, & Facts",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8823
+  },
+  {
+   "rank": 6,
+   "url": "https://commons.wikimedia.org/wiki/File:Great_Gateway_of_India_Mumbai.jpg",
+   "site": "commons.wikimedia.org",
+   "title": "File:Great Gateway of India Mumbai.jpg - Wikimedia Commons",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5794
+  },
+  {
+   "rank": 7,
+   "url": "https://www.ndtv.com/travel/6-facts-about-mumbais-gateway-of-india-that-make-it-a-jewel-crown-of-the-city-8680741",
+   "site": "ndtv.com",
+   "title": "6 Facts About Mumbai's Gateway of India That Make It A Jewel Crown Of The City",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_India",
+   "site": "en.wikipedia.org",
+   "title": "List of tallest buildings in India",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 46865
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.mapsofworld.com/travel/destinations/india/gateway-of-india",
+   "title": "Gateway of India, Mumbai - Map, Facts, Architecture, Tour, Information",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 161,
+   "text": "Gateway of India at Mumbai is a popular memorial and a must visit tourist attraction\nA fine example of the Indo-Saracenic style of architecture, the Gateway of India is the second landmark of Mumbai, after the ‘Film City’. The construction of the Gateway of India began on March 31, 1913. In August 1914, George Wittet’s design got approval for construction. From the years 1915 to 1919, the renewal work at Apollo Pier took place and a new sea wall was built. The foundation work of the colossal structure was completed in 1920.\nThe Gateway of India, Mumbai, is built from yellow Kharodi basalt and strengthened concrete. The central dome of the monument features a diameter of 48 feet and is 83 feet above ground at its highest point. It features intricate latticework. The stairs behind the arch of the Gateway lead to the sea. The construction was completed in 1924. The Viceroy of India inaugurated the Gateway on December 4, 1924."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.britannica.com/topic/Gateway-of-India",
+   "title": "Gateway of India | History, Design, Architecture, & Facts | Britannica",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "Gateway of India\n- \n                    What is the Gateway of India? The Gateway of India, located in Mumbai, is an arch monument built in the early 20th century to commemorate the arrival of King George V and Queen Mary in India in December 1911. However, the structure wasn't completed until 1924. Designed in the Indo-Saracenic style, the Gateway of India blends Indian and Islamic architecture with British design. The 85-foot-tall structure is made of yellow basalt stones and features a central dome surrounded by four turrets. It was once the entry and exit point for British viceroys and personnel. The last British troops to leave India departed through the Gateway in 1948. Today, the Gateway of India remains a popular tourist attraction and a symbol of Mumbai. 1 Britannica SourceCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles."
+  },
+  {
+   "id": "P3",
+   "url": "https://commons.wikimedia.org/wiki/File:Great_Gateway_of_India_Mumbai.jpg",
+   "title": "File:Great Gateway of India Mumbai.jpg - Wikimedia Commons",
+   "start": 73,
+   "context": "Summary",
+   "header": "",
+   "words": 310,
+   "text": "| DescriptionGreat Gateway of India Mumbai.jpg | English:  Gateway of India is located in Mumbai Gateway of India Location within Mumbai Construction started : 31 March 1911 Completed: 1924 Inaugurated: 4 December 1924 Cost ₹ 2.1 million (1911) Owner :Archaeological Survey of India Height :26 m (85 ft) Diameter 15 metres (49 feet) Design and construction Architect George Wittet The Gateway of India is a monument built during the 20th century in Mumbai City of Maharashtra state in Western India. It is located on the waterfront in the Apollo Bunder area in South Mumbai and overlooks the Arabian Sea.The structure is a basalt arch, 26 metres (85 feet) high. It lies at the end of Chhatrapati Shivaji Marg at the water's edge in Mumbai Harbour.[5] It was a crude jetty used by the fishing community which was later renovated and used as a landing place for British governors and other prominent people. In earlier times, it would have been the first structure that visitors arriving by boat in Mumbai would have seen. The Gateway has also been referred to as the Taj Mahal of Mumbai, and is the city's top tourist attraction. The India Gate in New Delhi is similar to the Gateway of India in Mumbai. The structure was erected to commemorate the landing of King George V and Queen Mary at Apollo Bunder, when they visited India in 1911. Built in Indo-Saracenic style, the foundation stone for the Gateway of India was laid on 31 March 1911. The final design of George Wittet was sanctioned in 1914 and the construction of the monument was completed in 1924. The Gateway was later the ceremonial entrance to India for Viceroys and the new Governors of Bombay.It served to allow entry and access to India. | \n| Date |  | \n| Source | Own work | \n| Author | Boffin1992 |"
+  },
+  {
+   "id": "P4",
+   "url": "https://www.britannica.com/topic/Gateway-of-India",
+   "title": "Gateway of India | History, Design, Architecture, & Facts | Britannica",
+   "start": 4917,
+   "context": "",
+   "header": "",
+   "words": 103,
+   "text": "Gateway of India, an arch monument built in the early 20th century in Mumbai to commemorate the December 2, 1911, landing of King George V and Queen Mary at Apollo Bunder (now Wellington Pier) on the Arabian Sea, on their way to the Delhi Durbar. It is believed that the royal couple saw just a cardboard model of the structure as they landed in India, as the construction of the Gateway of India was completed much later, in 1924. The Gateway of India is not only an iconic landmark in Mumbai but also one of India’s most popular tourist sites.\nDesign and architecture"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Gateway_of_India",
+   "title": "Gateway of India - Wikipedia",
+   "start": 850,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "The Gateway of India is an arch-monument, completed in 1924, on the waterfront of Mumbai, Maharashtra, India. It was erected to commemorate the landing of King George V of the United Kingdom for his coronation as the Emperor of India in December 1911 at Strand Road near Wellington Fountain. He was the first British monarch to visit India.\nThe foundation stone was laid in March 1913 for a monument built in the Indo-Saracenic style, inspired by elements of 16th-century Gujarati architecture. The final design of the monument by architect George Wittet was sanctioned only in 1914, and construction was completed in 1924. The structure is a memorial arch made of basalt, which is 26 metres (85 feet) high, with an architectural resemblance to a triumphial arch as well as Gujarati architecture of the time.[A]"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.britannica.com/topic/Gateway-of-India",
+   "title": "Gateway of India | History, Design, Architecture, & Facts | Britannica",
+   "start": 1637,
+   "context": "",
+   "header": "",
+   "words": 113,
+   "text": "When was the Gateway of India built and why? The Gateway of India is an arch monument in Mumbai built in the early 20th century to commemorate the arrival of King George V and Queen Mary in India on December 2, 1911. However, the actual structure was completed in 1924. George Wittet, a Scottish architect, designed it in the Indo-Saracenic style, which incorporates Indian and Islamic architecture with British elements. The monument was meant to be a fitting welcome for the British monarch. The last British troops departed through the Gateway on February 28, 1948. 1 Britannica SourceCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles.\n-"
+  },
+  {
+   "id": "P7",
+   "url": "https://mumbaicity.gov.in/en/tourist-place/gateway-of-india/",
+   "title": "Gateway of India",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "Gateway of India\n \n \nThe Gateway of India is an arch monument built during the 20th century in Bombay, India. The monument was erected to commemorate the landing of King George V and Queen Mary at Apollo Bunder on their visit to India in 1911.\nBuilt in Indo-Saracenic style, the foundation stone for the Gateway of India was laid on 31 March 1911. The structure is an arch made of basalt, 26 metres (85 feet) high. The final design of George Wittet was sanctioned in 1914 and the construction of the monument was completed in 1924. The Gateway was later used as a symbolic ceremonial entrance to India for Viceroys and the new Governors of Bombay. It served to allow entry and access to India."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.mapsofworld.com/travel/destinations/india/gateway-of-india",
+   "title": "Gateway of India, Mumbai - Map, Facts, Architecture, Tour, Information",
+   "start": 1654,
+   "context": "",
+   "header": "",
+   "words": 148,
+   "text": "Gateway of India Map\n\nLocation map of Gateway of India\nFacts about Gateway of India\n- The Gateway of India was built to commemorate the visit of King George V and Queen Mary to Bombay, just before the Darbar in Delhi that was held in December 1911.\n- The construction of the monument was done by J C Gammon (Bombay).\nWhere is Gateway of India?\nThe Gateway of India is located at a distance of 2.5 km from Chhatrapati Shivaji Terminal and 2.4 km from Church gate. During the night as the traffic is less, you can reach the Gateway of India in around 40 minutes from the airport, else it takes around 90 minutes. There are good transportation facilities in Mumbai, so you won’t face any trouble in reaching the monument. You can either hire a taxi, or choose to travel in a bus or local train."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was construction of the Gateway of India in Mumbai completed?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Gateway of India, Mumbai - Map, Facts, Architecture, Tour, Information)\nGateway of India at Mumbai is a popular memorial and a must visit tourist attraction\nA fine example of the Indo-Saracenic style of architecture, the Gateway of India is the second landmark of Mumbai, after the ‘Film City’. The construction of the Gateway of India began on March 31, 1913. In August 1914, George Wittet’s design got approval for construction. From the years 1915 to 1919, the renewal work at Apollo Pier took place and a new sea wall was built. The foundation work of the colossal structure was completed in 1920.\nThe Gateway of India, Mumbai, is built from yellow Kharodi basalt and strengthened concrete. The central dome of the monument features a diameter of 48 feet and is 83 feet above ground at its highest point. It features intricate latticework. The stairs behind the arch of the Gateway lead to the sea. The construction was completed in 1924. The Viceroy of India inaugurated the Gateway on December 4, 1924.\n\n[P2] (from Gateway of India | History, Design, Architecture, & Facts | Britannica)\nGateway of India\n- \n                    What is the Gateway of India? The Gateway of India, located in Mumbai, is an arch monument built in the early 20th century to commemorate the arrival of King George V and Queen Mary in India in December 1911. However, the structure wasn't completed until 1924. Designed in the Indo-Saracenic style, the Gateway of India blends Indian and Islamic architecture with British design. The 85-foot-tall structure is made of yellow basalt stones and features a central dome surrounded by four turrets. It was once the entry and exit point for British viceroys and personnel. The last British troops to leave India departed through the Gateway in 1948. Today, the Gateway of India remains a popular tourist attraction and a symbol of Mumbai. 1 Britannica SourceCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles.\n\n[P3] (from File:Great Gateway of India Mumbai.jpg - Wikimedia Commons; Summary)\n| DescriptionGreat Gateway of India Mumbai.jpg | English:  Gateway of India is located in Mumbai Gateway of India Location within Mumbai Construction started : 31 March 1911 Completed: 1924 Inaugurated: 4 December 1924 Cost ₹ 2.1 million (1911) Owner :Archaeological Survey of India Height :26 m (85 ft) Diameter 15 metres (49 feet) Design and construction Architect George Wittet The Gateway of India is a monument built during the 20th century in Mumbai City of Maharashtra state in Western India. It is located on the waterfront in the Apollo Bunder area in South Mumbai and overlooks the Arabian Sea.The structure is a basalt arch, 26 metres (85 feet) high. It lies at the end of Chhatrapati Shivaji Marg at the water's edge in Mumbai Harbour.[5] It was a crude jetty used by the fishing community which was later renovated and used as a landing place for British governors and other prominent people. In earlier times, it would have been the first structure that visitors arriving by boat in Mumbai would have seen. The Gateway has also been referred to as the Taj Mahal of Mumbai, and is the city's top tourist attraction. The India Gate in New Delhi is similar to the Gateway of India in Mumbai. The structure was erected to commemorate the landing of King George V and Queen Mary at Apollo Bunder, when they visited India in 1911. Built in Indo-Saracenic style, the foundation stone for the Gateway of India was laid on 31 March 1911. The final design of George Wittet was sanctioned in 1914 and the construction of the monument was completed in 1924. The Gateway was later the ceremonial entrance to India for Viceroys and the new Governors of Bombay.It served to allow entry and access to India. | \n| Date |  | \n| Source | Own work | \n| Author | Boffin1992 |\n\n[P4] (from Gateway of India | History, Design, Architecture, & Facts | Britannica)\nGateway of India, an arch monument built in the early 20th century in Mumbai to commemorate the December 2, 1911, landing of King George V and Queen Mary at Apollo Bunder (now Wellington Pier) on the Arabian Sea, on their way to the Delhi Durbar. It is believed that the royal couple saw just a cardboard model of the structure as they landed in India, as the construction of the Gateway of India was completed much later, in 1924. The Gateway of India is not only an iconic landmark in Mumbai but also one of India’s most popular tourist sites.\nDesign and architecture\n\n[P5] (from Gateway of India - Wikipedia)\nThe Gateway of India is an arch-monument, completed in 1924, on the waterfront of Mumbai, Maharashtra, India. It was erected to commemorate the landing of King George V of the United Kingdom for his coronation as the Emperor of India in December 1911 at Strand Road near Wellington Fountain. He was the first British monarch to visit India.\nThe foundation stone was laid in March 1913 for a monument built in the Indo-Saracenic style, inspired by elements of 16th-century Gujarati architecture. The final design of the monument by architect George Wittet was sanctioned only in 1914, and construction was completed in 1924. The structure is a memorial arch made of basalt, which is 26 metres (85 feet) high, with an architectural resemblance to a triumphial arch as well as Gujarati architecture of the time.[A]\n\n[P6] (from Gateway of India | History, Design, Architecture, & Facts | Britannica)\nWhen was the Gateway of India built and why? The Gateway of India is an arch monument in Mumbai built in the early 20th century to commemorate the arrival of King George V and Queen Mary in India on December 2, 1911. However, the actual structure was completed in 1924. George Wittet, a Scottish architect, designed it in the Indo-Saracenic style, which incorporates Indian and Islamic architecture with British elements. The monument was meant to be a fitting welcome for the British monarch. The last British troops departed through the Gateway on February 28, 1948. 1 Britannica SourceCreated from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles.\n-\n\n[P7] (from Gateway of India)\nGateway of India\n \n \nThe Gateway of India is an arch monument built during the 20th century in Bombay, India. The monument was erected to commemorate the landing of King George V and Queen Mary at Apollo Bunder on their visit to India in 1911.\nBuilt in Indo-Saracenic style, the foundation stone for the Gateway of India was laid on 31 March 1911. The structure is an arch made of basalt, 26 metres (85 feet) high. The final design of George Wittet was sanctioned in 1914 and the construction of the monument was completed in 1924. The Gateway was later used as a symbolic ceremonial entrance to India for Viceroys and the new Governors of Bombay. It served to allow entry and access to India.\n\n[P8] (from Gateway of India, Mumbai - Map, Facts, Architecture, Tour, Information)\nGateway of India Map\n\nLocation map of Gateway of India\nFacts about Gateway of India\n- The Gateway of India was built to commemorate the visit of King George V and Queen Mary to Bombay, just before the Darbar in Delhi that was held in December 1911.\n- The construction of the monument was done by J C Gammon (Bombay).\nWhere is Gateway of India?\nThe Gateway of India is located at a distance of 2.5 km from Chhatrapati Shivaji Terminal and 2.4 km from Church gate. During the night as the traffic is less, you can reach the Gateway of India in around 40 minutes from the airport, else it takes around 90 minutes. There are good transportation facilities in Mumbai, so you won’t face any trouble in reaching the monument. You can either hire a taxi, or choose to travel in a bus or local train.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2309,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1757,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 26.5
+}

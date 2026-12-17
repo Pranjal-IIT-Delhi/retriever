@@ -1,0 +1,745 @@
+{
+ "id": "gen-050",
+ "question": "On what date did climbers first reach the summit of K2?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date did climbers first reach the summit of K2?",
+  "climbers first reach summit K2"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "On what date did climbers first reach the summit of K2?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.937,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On what date did climbers first reach the summit of K2?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.125,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "climbers first reach summit K2",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.656,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "climbers first reach summit K2",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.797,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On what date did climbers first reach the summit of K2?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.859,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "climbers first reach summit K2",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.578,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date did climbers first reach the summit of K2?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.812,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "climbers first reach summit K2",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 11.813,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 11.0,
+ "search_results": {
+  "On what date did climbers first reach the summit of K2?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/K2",
+    "title": "K2",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/1954_Italian_expedition_to_K2",
+    "title": "1954 Italian expedition to K2",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.guinnessworldrecords.com/world-records/first-ascent-of-k2",
+    "title": "First ascent of K2 (male) | Guinness World Records",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://skardutrekkers.com/k2-summit-records-climbers-statistics-historic-first-ascents",
+    "title": "K2 Summit Records: Climbers, Statistics & Historic First Ascents - SKARDU TREKKERS",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://americanalpineclub.org/publications/aaj/ascent-of-k2/",
+    "title": "Ascent of K2 - American Alpine Club",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.reddit.com/r/Mountaineering/comments/1acasz0/was_the_k2_1954_summit_a_much_more_amazing_feat/",
+    "title": "Was the K2 1954 summit a much more amazing feat than the 1953 Everest ...",
+    "provider": "jina"
+   }
+  ],
+  "climbers first reach summit K2": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/K2",
+    "title": "K2",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/1954_Italian_expedition_to_K2",
+    "title": "1954 Italian expedition to K2",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.guinnessworldrecords.com/world-records/first-ascent-of-k2",
+    "title": "First ascent of K2 (male) | Guinness World Records",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/w/index.php?title=K2&oldid=1010525624",
+    "title": "K2 - Wikipedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "http://news.bbc.co.uk/2/hi/south_asia/3937137.stm",
+    "title": "BBC NEWS | South Asia | Recalling epic K2 first ascent",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Nirmal_Purja",
+    "title": "Nirmal Purja",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/K2",
+   "site": "en.wikipedia.org",
+   "title": "K2",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 51408
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/w/index.php?title=K2&oldid=1010525624",
+   "site": "en.wikipedia.org",
+   "title": "K2 - Wikipedia",
+   "verdict": "duplicate",
+   "note": "same page as https://en.wikipedia.org/wiki/K2",
+   "via": "",
+   "chars": 47591
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/1954_Italian_expedition_to_K2",
+   "site": "en.wikipedia.org",
+   "title": "1954 Italian expedition to K2",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 38057
+  },
+  {
+   "rank": 4,
+   "url": "https://skardutrekkers.com/k2-summit-records-climbers-statistics-historic-first-ascents",
+   "site": "skardutrekkers.com",
+   "title": "K2 Summit Records: Climbers, Statistics & Historic First Ascents - SKARDU TREKKERS",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13401
+  },
+  {
+   "rank": 5,
+   "url": "https://www.reddit.com/r/Mountaineering/comments/1acasz0/was_the_k2_1954_summit_a_much_more_amazing_feat/",
+   "site": "reddit.com",
+   "title": "Was the K2 1954 summit a much more amazing feat than the 1953 Everest ...",
+   "verdict": "read",
+   "note": "",
+   "via": "Jina Reader",
+   "chars": 8554
+  },
+  {
+   "rank": 6,
+   "url": "http://news.bbc.co.uk/2/hi/south_asia/3937137.stm",
+   "site": "news.bbc.co.uk",
+   "title": "BBC NEWS | South Asia | Recalling epic K2 first ascent",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4616
+  },
+  {
+   "rank": 7,
+   "url": "https://www.guinnessworldrecords.com/world-records/first-ascent-of-k2",
+   "site": "guinnessworldrecords.com",
+   "title": "First ascent of K2 (male) | Guinness World Records",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 470
+  },
+  {
+   "rank": 8,
+   "url": "https://americanalpineclub.org/publications/aaj/ascent-of-k2/",
+   "site": "americanalpineclub.org",
+   "title": "Ascent of K2 - American Alpine Club",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3735
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Nirmal_Purja",
+   "site": "en.wikipedia.org",
+   "title": "Nirmal Purja",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 37312
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://skardutrekkers.com/k2-summit-records-climbers-statistics-historic-first-ascents",
+   "title": "K2 Summit Records: Climbers, Statistics & Historic First Ascents",
+   "start": 1861,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "Who First Summited K2?\nThe first successful ascent of K2 was completed on 31 July 1954 by Italian climbers Achille Compagnoni and Lino Lacedelli.\nThey were members of an Italian expedition led by Ardito Desio, who organized the historic attempt after several previous expeditions failed to conquer the mountain.The team reached the summit through the Abruzzi Spur, a route that remains the most popular climbing route on K2 today.\nThe first ascent of K2 came 11 years after the first successful climb of Mount Everest in 1953. However, many climbers believe K2 is technically more difficult because of its steep terrain, unpredictable storms, and limited opportunities for reaching the summit.\nThe 1954 expedition became one of the greatest achievements in mountaineering history and opened the door for future climbers attempting the world’s second-highest mountain."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/1954_Italian_expedition_to_K2",
+   "title": "1954 Italian expedition to K2 - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 73,
+   "text": "1954 Italian expedition to K2\n\nOn the 1954 Italian expedition to K2 (led by Ardito Desio), Achille Compagnoni and Lino Lacedelli became the first people to reach the summit of K2, 8,611 metres (28,251 ft), the second-highest mountain in the world. They reached the summit on 31 July 1954. K2 is more difficult to climb than Mount Everest, 8,849 metres (29,032 ft), which had first been climbed by a British expedition in 1953."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.guinnessworldrecords.com/world-records/first-ascent-of-k2",
+   "title": "First ascent of K2 (male)",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 84,
+   "text": "First ascent of K2 (male)\n \n- Who\n- Achille Campagnoni, Lino Lacedelli\n- What\n- First\n- Where\n- Pakistan (Karakoram)\n- When\n- 31 July 1954\nThe first successful ascent of K2, which at 8,611 m (28,251 ft) is the world's second highest mountain, was achieved by Achille Compagnoni and Lino Lacedelli (both Italy) on 31 July 1954. They were members of an Italian expedition led by Ardito Desio. K2 is situated in the Karakoram range on the border between Pakistan and China."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/1954_Italian_expedition_to_K2",
+   "title": "1954 Italian expedition to K2 - Wikipedia",
+   "start": 2729,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "The first serious attempt to climb the mountain was in 1902 by a party including Aleister Crowley, who later became notorious as \"the Wickedest Man in the World\". The expedition examined ascent routes both north and south of the mountain and made best progress up the north-east ridge before they were forced to abandon their efforts.[8] Since that time, K2 has developed the reputation of being a more difficult mountain to climb than Mount Everest – every route to the summit is tough.[9][note 5] K2 is farther north than the Himalayan mountains so the climate is colder; the Karakoram range is wider than the Himalayan so more ice and snow is trapped there.[12]\nBefore the successful Italian ascent, the expedition that had previously climbed highest on K2 had been the 1939 American Karakoram expedition which reached 8,370 metres (27,450 ft).[13]"
+  },
+  {
+   "id": "P5",
+   "url": "http://news.bbc.co.uk/2/hi/south_asia/3937137.stm",
+   "title": "Recalling epic K2 first ascent",
+   "start": 422,
+   "context": "Recalling epic K2 first ascent",
+   "header": "",
+   "words": 594,
+   "text": "|  Over the years it has been called the mountain of mountains, the savage mountain and in more contemporary parlance, a death trap. So perilous is K2, that Hollywood movies have been made that dramatically chronicle its perils. Fifty years ago on 31 July, two Italian climbers, Lino Lacedelli and Achille Compagnoni, braved wind, rain and storm to climb the second highest - and arguably most dangerous - mountain in the world. Their ascent was every bit as heroic as the conquest of Everest by Edmund Hillary and Tenzing Norgay in 1953. Close run thing At 8,150 metres, immediately below a 200m steep wall leading to the summit, four members of the Italian team faced an agonising decision. Their oxygen had run out, so should they carry on or do the sensible thing and descend? In the event, Lino Lacedelli and Achille Compagnoni decided to go on and make history, while two others opted for the safer alternative. But it was a close-run thing. The difficulties of breathing at such a high altitude and the fact that the weather was closing in made it a tough struggle for the exhausted pair. They did not even have that much time to savour the experience. With visibility fast deteriorating, they were unable to stay on the summit for long. Their descent resembles a cliff-hanging Boy's Own adventure story. 'Great experience' One of the partners fell but saved himself falling thousands of metres by clinging on to the mountain-side with his ice axe. The pair worked together to extricate themselves from their predicament and returned to base camp where members of their party greeted them with a mug of tea. As part of the 50th anniversary celebrations, Mr Compagnoni returned to Pakistan. \"It was a great experience,\" he said. \"We left Italy with a dream of conquering K2 and had lots of enthusiasm combined with a sense of foreboding over the dangers we might face. \"We knew it would not be easy, yet we were determined to see the challenge through to the bitter end. \"We stayed 70 days at base camp and of those at least 40 days were in bad weather. \"Although it was very hard not to lose hope at times, such was the high morale in our team we never stopped believing that eventually we would do it. Collaboration and teamwork were the keys to our success.\" Fatality rates For Mr Compagnoni, there was an additional source of pride at the 50th anniversary. His nephew, Michele Compagnoni, successfully scaled K2 on 26 July this year. The scale of their achievement can easily be put in perspective. Just 198 people have climbed the world's second highest peak, which stands 8,611 metres above sea level. Of those, it's estimated that around 53 have died, making K-2's overall fatality rate over 26%. Compare that to Mount Everest, which has been climbed close to 2,000 times. Of those around 179 people have perished - a fatality rate of around 9.3%. The two Italian climbers succeeded in 1954 above all because they were well organised, fit and experienced. The 10 Italians in the party all had to pass a strenuous medical test before going to Pakistan, which included time spent in a pressure chamber to see how they reacted physically and mentally to high altitudes. It was obviously time well spent: such is the reputation of the mountain that it's arguable that climbers fear it more today than they did 50 years ago. During the three years prior to the anniversary, it has not been climbed. |  |"
+  },
+  {
+   "id": "P6",
+   "url": "https://skardutrekkers.com/k2-summit-records-climbers-statistics-historic-first-ascents",
+   "title": "K2 Summit Records: Climbers, Statistics & Historic First Ascents",
+   "start": 6828,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "He also climbed Broad Peak at age 17, which earned him the nickname “The Broad Boy.”\nBefore Shehroze Kashif, the record belonged to Pakistani climber Sajid Ali Sadpara, who summited K2 in 2019 at the age of 20.\nHas Anyone Climbed K2 in Winter?\nYes. K2 received its first winter ascent on 16 January 2021.\nBefore this achievement, K2 was the only mountain among the world’s fourteen 8,000-meter peaks that had never been climbed during winter.\nA team of 10 Nepali climbers successfully reached the summit, including famous mountaineer Nirmal “Nims” Purja.\nThe climbers were:\n- Nirmal Purja\n- Mingma Gyalje Sherpa\n- Mingma David Sherpa\n- Mingma Tenzi Sherpa\n- Gelje Sherpa\n- Pem Chhiri Sherpa\n- Dawa Temba Sherpa"
+  },
+  {
+   "id": "P7",
+   "url": "https://skardutrekkers.com/k2-summit-records-climbers-statistics-historic-first-ascents",
+   "title": "K2 Summit Records: Climbers, Statistics & Historic First Ascents",
+   "start": 11655,
+   "context": "",
+   "header": "",
+   "words": 129,
+   "text": "Frequently Asked Questions About K2 Summits\nHow many people have summited K2?\nAround 800 to 850 climbers have successfully reached the summit of K2 since the first ascent in 1954.\nWho was the first person to climb K2?\nAchille Compagnoni and Lino Lacedelli from Italy made the first successful ascent of K2 on 31 July 1954.\nHas anyone climbed K2 in winter?\nYes. A team of 10 Nepali climbers completed the first winter ascent of K2 on 16 January 2021.\nWho is the youngest person to summit K2?\nShehroze Kashif from Pakistan became the youngest K2 summiter at age 19 in 2021.\nHow many people summit K2 every year?\nThe number changes every year. Some seasons have zero successful climbs, while the record year 2022 saw around 200 summits."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/K2",
+   "title": "K2 - Wikipedia",
+   "start": 9692,
+   "context": "",
+   "header": "",
+   "words": 149,
+   "text": "The first serious attempt to climb K2 was undertaken in 1902 by Oscar Eckenstein, Aleister Crowley, Jules Jacot-Guillarmod, Heinrich Pfannl, Victor Wessely, and Guy Knowles via the Northeast Ridge. In the early 1900s, modern transportation did not exist in the region: it took \"fourteen days just to reach the foot of the mountain\".[41] After five serious and costly attempts, the team reached 6,525 metres (21,407 ft)[42]—although considering the difficulty of the challenge, and the lack of modern climbing equipment or weatherproof fabrics, Crowley's statement that \"neither man nor beast was injured\" highlights the relative skill of the ascent. The failures were also attributed to sickness (Crowley was suffering the residual effects of malaria), a combination of questionable physical training, personality conflicts, and poor weather conditions—of 68 days spent on K2 (at the time, the record for the longest time spent at such an altitude) only eight provided clear weather.[43]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date did climbers first reach the summit of K2?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from K2 Summit Records: Climbers, Statistics & Historic First Ascents)\nWho First Summited K2?\nThe first successful ascent of K2 was completed on 31 July 1954 by Italian climbers Achille Compagnoni and Lino Lacedelli.\nThey were members of an Italian expedition led by Ardito Desio, who organized the historic attempt after several previous expeditions failed to conquer the mountain.The team reached the summit through the Abruzzi Spur, a route that remains the most popular climbing route on K2 today.\nThe first ascent of K2 came 11 years after the first successful climb of Mount Everest in 1953. However, many climbers believe K2 is technically more difficult because of its steep terrain, unpredictable storms, and limited opportunities for reaching the summit.\nThe 1954 expedition became one of the greatest achievements in mountaineering history and opened the door for future climbers attempting the world’s second-highest mountain.\n\n[P2] (from 1954 Italian expedition to K2 - Wikipedia)\n1954 Italian expedition to K2\n\nOn the 1954 Italian expedition to K2 (led by Ardito Desio), Achille Compagnoni and Lino Lacedelli became the first people to reach the summit of K2, 8,611 metres (28,251 ft), the second-highest mountain in the world. They reached the summit on 31 July 1954. K2 is more difficult to climb than Mount Everest, 8,849 metres (29,032 ft), which had first been climbed by a British expedition in 1953.\n\n[P3] (from First ascent of K2 (male))\nFirst ascent of K2 (male)\n \n- Who\n- Achille Campagnoni, Lino Lacedelli\n- What\n- First\n- Where\n- Pakistan (Karakoram)\n- When\n- 31 July 1954\nThe first successful ascent of K2, which at 8,611 m (28,251 ft) is the world's second highest mountain, was achieved by Achille Compagnoni and Lino Lacedelli (both Italy) on 31 July 1954. They were members of an Italian expedition led by Ardito Desio. K2 is situated in the Karakoram range on the border between Pakistan and China.\n\n[P4] (from 1954 Italian expedition to K2 - Wikipedia)\nThe first serious attempt to climb the mountain was in 1902 by a party including Aleister Crowley, who later became notorious as \"the Wickedest Man in the World\". The expedition examined ascent routes both north and south of the mountain and made best progress up the north-east ridge before they were forced to abandon their efforts.[8] Since that time, K2 has developed the reputation of being a more difficult mountain to climb than Mount Everest – every route to the summit is tough.[9][note 5] K2 is farther north than the Himalayan mountains so the climate is colder; the Karakoram range is wider than the Himalayan so more ice and snow is trapped there.[12]\nBefore the successful Italian ascent, the expedition that had previously climbed highest on K2 had been the 1939 American Karakoram expedition which reached 8,370 metres (27,450 ft).[13]\n\n[P5] (from Recalling epic K2 first ascent; Recalling epic K2 first ascent)\n|  Over the years it has been called the mountain of mountains, the savage mountain and in more contemporary parlance, a death trap. So perilous is K2, that Hollywood movies have been made that dramatically chronicle its perils. Fifty years ago on 31 July, two Italian climbers, Lino Lacedelli and Achille Compagnoni, braved wind, rain and storm to climb the second highest - and arguably most dangerous - mountain in the world. Their ascent was every bit as heroic as the conquest of Everest by Edmund Hillary and Tenzing Norgay in 1953. Close run thing At 8,150 metres, immediately below a 200m steep wall leading to the summit, four members of the Italian team faced an agonising decision. Their oxygen had run out, so should they carry on or do the sensible thing and descend? In the event, Lino Lacedelli and Achille Compagnoni decided to go on and make history, while two others opted for the safer alternative. But it was a close-run thing. The difficulties of breathing at such a high altitude and the fact that the weather was closing in made it a tough struggle for the exhausted pair. They did not even have that much time to savour the experience. With visibility fast deteriorating, they were unable to stay on the summit for long. Their descent resembles a cliff-hanging Boy's Own adventure story. 'Great experience' One of the partners fell but saved himself falling thousands of metres by clinging on to the mountain-side with his ice axe. The pair worked together to extricate themselves from their predicament and returned to base camp where members of their party greeted them with a mug of tea. As part of the 50th anniversary celebrations, Mr Compagnoni returned to Pakistan. \"It was a great experience,\" he said. \"We left Italy with a dream of conquering K2 and had lots of enthusiasm combined with a sense of foreboding over the dangers we might face. \"We knew it would not be easy, yet we were determined to see the challenge through to the bitter end. \"We stayed 70 days at base camp and of those at least 40 days were in bad weather. \"Although it was very hard not to lose hope at times, such was the high morale in our team we never stopped believing that eventually we would do it. Collaboration and teamwork were the keys to our success.\" Fatality rates For Mr Compagnoni, there was an additional source of pride at the 50th anniversary. His nephew, Michele Compagnoni, successfully scaled K2 on 26 July this year. The scale of their achievement can easily be put in perspective. Just 198 people have climbed the world's second highest peak, which stands 8,611 metres above sea level. Of those, it's estimated that around 53 have died, making K-2's overall fatality rate over 26%. Compare that to Mount Everest, which has been climbed close to 2,000 times. Of those around 179 people have perished - a fatality rate of around 9.3%. The two Italian climbers succeeded in 1954 above all because they were well organised, fit and experienced. The 10 Italians in the party all had to pass a strenuous medical test before going to Pakistan, which included time spent in a pressure chamber to see how they reacted physically and mentally to high altitudes. It was obviously time well spent: such is the reputation of the mountain that it's arguable that climbers fear it more today than they did 50 years ago. During the three years prior to the anniversary, it has not been climbed. |  |\n\n[P6] (from K2 Summit Records: Climbers, Statistics & Historic First Ascents)\nHe also climbed Broad Peak at age 17, which earned him the nickname “The Broad Boy.”\nBefore Shehroze Kashif, the record belonged to Pakistani climber Sajid Ali Sadpara, who summited K2 in 2019 at the age of 20.\nHas Anyone Climbed K2 in Winter?\nYes. K2 received its first winter ascent on 16 January 2021.\nBefore this achievement, K2 was the only mountain among the world’s fourteen 8,000-meter peaks that had never been climbed during winter.\nA team of 10 Nepali climbers successfully reached the summit, including famous mountaineer Nirmal “Nims” Purja.\nThe climbers were:\n- Nirmal Purja\n- Mingma Gyalje Sherpa\n- Mingma David Sherpa\n- Mingma Tenzi Sherpa\n- Gelje Sherpa\n- Pem Chhiri Sherpa\n- Dawa Temba Sherpa\n\n[P7] (from K2 Summit Records: Climbers, Statistics & Historic First Ascents)\nFrequently Asked Questions About K2 Summits\nHow many people have summited K2?\nAround 800 to 850 climbers have successfully reached the summit of K2 since the first ascent in 1954.\nWho was the first person to climb K2?\nAchille Compagnoni and Lino Lacedelli from Italy made the first successful ascent of K2 on 31 July 1954.\nHas anyone climbed K2 in winter?\nYes. A team of 10 Nepali climbers completed the first winter ascent of K2 on 16 January 2021.\nWho is the youngest person to summit K2?\nShehroze Kashif from Pakistan became the youngest K2 summiter at age 19 in 2021.\nHow many people summit K2 every year?\nThe number changes every year. Some seasons have zero successful climbs, while the record year 2022 saw around 200 summits.\n\n[P8] (from K2 - Wikipedia)\nThe first serious attempt to climb K2 was undertaken in 1902 by Oscar Eckenstein, Aleister Crowley, Jules Jacot-Guillarmod, Heinrich Pfannl, Victor Wessely, and Guy Knowles via the Northeast Ridge. In the early 1900s, modern transportation did not exist in the region: it took \"fourteen days just to reach the foot of the mountain\".[41] After five serious and costly attempts, the team reached 6,525 metres (21,407 ft)[42]—although considering the difficulty of the challenge, and the lack of modern climbing equipment or weatherproof fabrics, Crowley's statement that \"neither man nor beast was injured\" highlights the relative skill of the ascent. The failures were also attributed to sickness (Crowley was suffering the residual effects of malaria), a combination of questionable physical training, personality conflicts, and poor weather conditions—of 68 days spent on K2 (at the time, the record for the longest time spent at such an altitude) only eight provided clear weather.[43]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2694,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2142,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 21.2
+}

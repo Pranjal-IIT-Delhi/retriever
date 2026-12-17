@@ -1,0 +1,735 @@
+{
+ "id": "gen-086",
+ "question": "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+  "Switzerland's ISO 3166-1 alpha-3 country code"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Switzerland's ISO 3166-1 alpha-3 country code",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.125,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.172,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Switzerland's ISO 3166-1 alpha-3 country code",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.718,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.906,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Switzerland's ISO 3166-1 alpha-3 country code",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.015,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.375,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "What is Switzerland's ISO 3166-1 alpha-3 country code?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 9.953,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Switzerland's ISO 3166-1 alpha-3 country code",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 15.968,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "What is Switzerland's ISO 3166-1 alpha-3 country code?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3",
+    "title": "ISO 3166-1 alpha-3",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://ref-science.ird.fr/unesco-ird-country-groupings/en/page/756",
+    "title": "Référentiels scientifiques de l'IRD: unesco-ird-country-groupings: Switzerland",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://casrai.org/guides/iso-3166-1-country-code",
+    "title": "ISO 3166-1 Country Code: Guide for Research Data — CASRAI",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.iban.com/country-codes",
+    "title": "List of country codes by alpha-2, alpha-3 code (ISO 3166)",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.worldometers.info/country-codes/switzerland-country-code/",
+    "title": "Switzerland Country Code 41 - Worldometer",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://codes-pays-iso3166.aliasdmc.fr/codes-pays/suisse.html",
+    "title": "Code pays Suisse 🇨🇭 - CH - CHE - 756, Codes pays ISO 3166-1 Suisse - Codes pays INSEE Suisse | Zone Codes pays",
+    "provider": "tavily"
+   }
+  ],
+  "Switzerland's ISO 3166-1 alpha-3 country code": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3",
+    "title": "ISO 3166-1 alpha-3",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://ref-science.ird.fr/unesco-ird-country-groupings/en/page/756",
+    "title": "Référentiels scientifiques de l'IRD: unesco-ird-country-groupings: Switzerland",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://casrai.org/guides/iso-3166-1-country-code",
+    "title": "ISO 3166-1 Country Code: Guide for Research Data — CASRAI",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.iban.com/country-codes",
+    "title": "List of country codes by alpha-2, alpha-3 code (ISO 3166)",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://boostlingo.com/resources/iso-3166-1-country-code-list",
+    "title": "ISO 3166-1 Country Code List | Boostlingo",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2",
+    "title": "ISO 3166-1 alpha-2",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://casrai.org/guides/iso-3166-1-country-code",
+   "site": "casrai.org",
+   "title": "ISO 3166-1 Country Code: Guide for Research Data — CASRAI",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10183
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3",
+   "site": "en.wikipedia.org",
+   "title": "ISO 3166-1 alpha-3",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 16526
+  },
+  {
+   "rank": 3,
+   "url": "https://www.worldometers.info/country-codes/switzerland-country-code/",
+   "site": "worldometers.info",
+   "title": "Switzerland Country Code 41 - Worldometer",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1142
+  },
+  {
+   "rank": 4,
+   "url": "https://www.iban.com/country-codes",
+   "site": "iban.com",
+   "title": "List of country codes by alpha-2, alpha-3 code (ISO 3166)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9312
+  },
+  {
+   "rank": 5,
+   "url": "https://codes-pays-iso3166.aliasdmc.fr/codes-pays/suisse.html",
+   "site": "codes-pays-iso3166.aliasdmc.fr",
+   "title": "Code pays Suisse 🇨🇭 - CH - CHE - 756, Codes pays ISO 3166-1 Suisse - Codes pays INSEE Suisse | Zone Codes pays",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6248
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2",
+   "site": "en.wikipedia.org",
+   "title": "ISO 3166-1 alpha-2",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 43375
+  },
+  {
+   "rank": 7,
+   "url": "https://ref-science.ird.fr/unesco-ird-country-groupings/en/page/756",
+   "site": "ref-science.ird.fr",
+   "title": "Référentiels scientifiques de l'IRD: unesco-ird-country-groupings: Switzerland",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 888
+  },
+  {
+   "rank": 8,
+   "url": "https://boostlingo.com/resources/iso-3166-1-country-code-list",
+   "site": "boostlingo.com",
+   "title": "ISO 3166-1 Country Code List | Boostlingo",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://casrai.org/guides/iso-3166-1-country-code",
+   "title": "ISO 3166-1 Country Code: Guide for Research Data — CASRAI",
+   "start": 7661,
+   "context": "",
+   "header": "",
+   "words": 179,
+   "text": "Frequently asked questions\nWhich country has the country code “CH” in ISO 3166?\nIn ISO 3166-1, the alpha-2 code CH represents Switzerland. The letters derive from the country’s official Latin name, Confoederatio Helvetica (Swiss Confederation). Switzerland’s corresponding ISO 3166-1 alpha-3 code is CHE, and its numeric code is 756.\nWhat are the international country codes for different countries?\nInternational country codes under ISO 3166-1 provide authoritative representations for every recognized nation and autonomous territory. Each entity is assigned three coordinated identifiers: a two-letter alpha-2 code (e.g., CA for Canada, FR for France, JP for Japan), a three-letter alpha-3 code (e.g., CAN, FRA, JPN), and a three-digit numeric code (e.g., 124, 250, 392).\nWhat country is ISO code GB from?\nThe ISO 3166-1 code GB represents the United Kingdom of Great Britain and Northern Ireland (officially listed in the standard as United Kingdom). Its corresponding alpha-3 code is GBR and its numeric code is 826. Although “UK” is widely used in popular discourse and as a domain extension, GB is the sole official alpha-2 country code assigned under ISO 3166-1."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3",
+   "title": "ISO 3166-1 alpha-3 - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "ISO 3166-1 alpha-3\nISO 3166-1 alpha-3 codes are three-letter country codes defined in ISO 3166-1, part of the ISO 3166 standard published by the International Organization for Standardization (ISO), to represent countries, dependent territories, and special areas of geographical interest. They allow a better visual association between the codes and the country names than the two-letter alpha-2 codes (the third set of codes is numeric and hence offers no visual association).[1] They were first included as part of the ISO 3166 standard in its first edition in 1974.\nUses and applications\n[edit]\nThe ISO 3166-1 alpha-3 codes are used most prominently in ISO/IEC 7501-1 for machine-readable passports, as standardized by the International Civil Aviation Organization, with a number of additional codes for special passports; some of these codes are currently reserved and not used at the present stage in ISO 3166-1.[2]"
+  },
+  {
+   "id": "P3",
+   "url": "https://casrai.org/guides/iso-3166-1-country-code",
+   "title": "ISO 3166-1 Country Code: Guide for Research Data — CASRAI",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "Written and maintained by CASRAI Editorial Board\nPublished\nOn this page\nShort answer\nAn ISO 3166-1 country code is a standardized two-letter (alpha-2), three-letter (alpha-3), or three-digit numeric code that uniquely represents a sovereign nation, dependent territory, or special geographical entity. Maintained by the International Organization for Standardization (ISO), these codes provide language-neutral, machine-actionable geographic identifiers for dataset documentation, institutional affiliations, and research repositories.\nDefinition and scope\nThe ISO 3166-1 standard, titled Codes for the representation of names of countries and their subdivisions — Part 1: Country code, was first published in 1974 and is maintained by the ISO 3166 Maintenance Agency (ISO 3166/MA). Within the ISO 3166 family, Part 1 defines codes strictly for top-level national entities and territories."
+  },
+  {
+   "id": "P4",
+   "url": "https://casrai.org/guides/iso-3166-1-country-code",
+   "title": "ISO 3166-1 Country Code: Guide for Research Data — CASRAI",
+   "start": 8832,
+   "context": "",
+   "header": "",
+   "words": 130,
+   "text": "What is the ISO region code?\nAn ISO region or subdivision code is defined under ISO 3166-2, the second part of the ISO 3166 standard. ISO 3166-2 codes represent the principal administrative divisions of a country—such as states, provinces, cantons, prefectures, or departments. The format consists of the country’s ISO 3166-1 alpha-2 code, followed by a hyphen and up to three alphanumeric characters (for example, US-CA for California, CH-ZH for the Canton of Zurich, or GB-ENG for England).\nSources\n- International Organization for Standardization (ISO). (2020). ISO 3166-1:2020 — Codes for the representation of names of countries and their subdivisions — Part 1: Country code. ISO 3166 Maintenance Agency. URL: https://www.iso.org/iso-3166-country-codes.html (Checked 2026-11-07).\n- Research Organization Registry (ROR). (2024). ROR Metadata Schema v2.0 Specification. ROR Community. URL: https://github.com/ror-community/ror-schema (Checked 2026-11-07)."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2",
+   "title": "ISO 3166-1 alpha-2 - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "ISO 3166-1 alpha-2\n\n\nISO 3166-1 alpha-2 codes are two-letter country codes defined in ISO 3166-1, part of the ISO 3166 standard[1] published by the International Organization for Standardization (ISO), to represent countries, dependent territories, and special areas of geographical interest. They are the most widely used of the country codes published by ISO (the others being alpha-3 and numeric), and are used most prominently for the Internet's country code top-level domains (with a few exceptions). They were first included as part of the ISO 3166 standard in its first edition in 1974.\nUses and applications\n[edit | edit source]\nThe ISO 3166-1 alpha-2 codes are used in different environments and are also part of other standards. In some cases they are not perfectly implemented."
+  },
+  {
+   "id": "P6",
+   "url": "https://ref-science.ird.fr/unesco-ird-country-groupings/en/page/756",
+   "title": "Référentiels scientifiques de l'IRD: unesco-ird-country-groupings: Switzerland",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 79,
+   "text": "Concept information\nPreferred term\nSwitzerland\n                         \n        \nBroader concept\nBelongs to group\nISO 3166-1 alpha2\n- CH\nISO 3166-1 alpha3\n- CHE\nISO 3166-1 num\n- 756\nOfficial long Name\n- Swiss Confederation\nOfficial short Name\n- Switzerland\nIn other languages\n- French\nURI\n                    https://uri.ird.fr/so/kos/unesco-ird-country-groupings/756\n                    \n                \n{{label}}\n            {{#each values }} {{! loop through ConceptPropertyValue objects }}\n            {{#if prefLabel }}\n            \n                \n                    {{#if notation }}{{ notation }} {{/if}}{{ prefLabel }}\n                    {{#ifDifferentLabelLang lang }} ({{ lang }}){{/ifDifferentLabelLang}}\n                \n                {{#if vocabName }}\n                    {{ vocabName }}\n                {{/if}}\n            \n            {{/if}}\n            {{/each}}"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3",
+   "title": "ISO 3166-1 alpha-3 - Wikipedia",
+   "start": 15620,
+   "context": "",
+   "header": "",
+   "words": 138,
+   "text": "Sources\n[edit]\n- ISO 3166 Maintenance Agency, International Organization for Standardization (ISO)\n  - Reserved code elements under ISO 3166-1 \"Codes for the representation of names of countries and their subdivisions – Part 1: Country codes\", available on request from ISO 3166/MA\n- Standard Country or Area Codes for Statistical Use, United Nations Statistics Division\n  - Countries or areas, codes and abbreviations – list of alpha-3 and numeric codes (a few territories officially assigned codes in ISO 3166-1 are not included in this list)\n- The World Factbook (public domain), Central Intelligence Agency\n  - Appendix D – Country Data Codes – comparison of FIPS 10, ISO 3166, and STANAG 1059 country codes\n- Administrative Divisions of Countries (\"Statoids\"), Statoids.com\n  - Country codes – comparison of ISO 3166-1 country codes with other country codes\n  - ISO 3166-1 Change History, Statoids.com"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3",
+   "title": "ISO 3166-1 alpha-3 - Wikipedia",
+   "start": 7542,
+   "context": "",
+   "header": "",
+   "words": 169,
+   "text": "Reserved code elements\n[edit]\nReserved code elements are codes which have become obsolete, or are required in order to enable a particular user application of the standard but do not qualify for inclusion in ISO 3166-1. To avoid transitional application problems and to aid users who require specific additional code elements for the functioning of their coding systems, the ISO 3166/MA, when justified, reserves these codes which it undertakes not to use for other than specified purposes during a limited or indeterminate period of time.\nThe reserved alpha-3 codes are divided into the following three categories: exceptional reservations, transitional reservations, and indeterminate reservations.[5]\nExceptional reservations\n[edit]\nExceptionally reserved code elements are codes reserved at the request of national ISO member bodies, governments and international organizations, which are required in order to support a particular application, as specified by the requesting body and limited to such use; any further use of such code elements is subject to approval by the ISO 3166/MA. The following alpha-3 codes are currently exceptionally reserved:"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is Switzerland's ISO 3166-1 alpha-3 country code?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from ISO 3166-1 Country Code: Guide for Research Data — CASRAI)\nFrequently asked questions\nWhich country has the country code “CH” in ISO 3166?\nIn ISO 3166-1, the alpha-2 code CH represents Switzerland. The letters derive from the country’s official Latin name, Confoederatio Helvetica (Swiss Confederation). Switzerland’s corresponding ISO 3166-1 alpha-3 code is CHE, and its numeric code is 756.\nWhat are the international country codes for different countries?\nInternational country codes under ISO 3166-1 provide authoritative representations for every recognized nation and autonomous territory. Each entity is assigned three coordinated identifiers: a two-letter alpha-2 code (e.g., CA for Canada, FR for France, JP for Japan), a three-letter alpha-3 code (e.g., CAN, FRA, JPN), and a three-digit numeric code (e.g., 124, 250, 392).\nWhat country is ISO code GB from?\nThe ISO 3166-1 code GB represents the United Kingdom of Great Britain and Northern Ireland (officially listed in the standard as United Kingdom). Its corresponding alpha-3 code is GBR and its numeric code is 826. Although “UK” is widely used in popular discourse and as a domain extension, GB is the sole official alpha-2 country code assigned under ISO 3166-1.\n\n[P2] (from ISO 3166-1 alpha-3 - Wikipedia)\nISO 3166-1 alpha-3\nISO 3166-1 alpha-3 codes are three-letter country codes defined in ISO 3166-1, part of the ISO 3166 standard published by the International Organization for Standardization (ISO), to represent countries, dependent territories, and special areas of geographical interest. They allow a better visual association between the codes and the country names than the two-letter alpha-2 codes (the third set of codes is numeric and hence offers no visual association).[1] They were first included as part of the ISO 3166 standard in its first edition in 1974.\nUses and applications\n[edit]\nThe ISO 3166-1 alpha-3 codes are used most prominently in ISO/IEC 7501-1 for machine-readable passports, as standardized by the International Civil Aviation Organization, with a number of additional codes for special passports; some of these codes are currently reserved and not used at the present stage in ISO 3166-1.[2]\n\n[P3] (from ISO 3166-1 Country Code: Guide for Research Data — CASRAI)\nWritten and maintained by CASRAI Editorial Board\nPublished\nOn this page\nShort answer\nAn ISO 3166-1 country code is a standardized two-letter (alpha-2), three-letter (alpha-3), or three-digit numeric code that uniquely represents a sovereign nation, dependent territory, or special geographical entity. Maintained by the International Organization for Standardization (ISO), these codes provide language-neutral, machine-actionable geographic identifiers for dataset documentation, institutional affiliations, and research repositories.\nDefinition and scope\nThe ISO 3166-1 standard, titled Codes for the representation of names of countries and their subdivisions — Part 1: Country code, was first published in 1974 and is maintained by the ISO 3166 Maintenance Agency (ISO 3166/MA). Within the ISO 3166 family, Part 1 defines codes strictly for top-level national entities and territories.\n\n[P4] (from ISO 3166-1 Country Code: Guide for Research Data — CASRAI)\nWhat is the ISO region code?\nAn ISO region or subdivision code is defined under ISO 3166-2, the second part of the ISO 3166 standard. ISO 3166-2 codes represent the principal administrative divisions of a country—such as states, provinces, cantons, prefectures, or departments. The format consists of the country’s ISO 3166-1 alpha-2 code, followed by a hyphen and up to three alphanumeric characters (for example, US-CA for California, CH-ZH for the Canton of Zurich, or GB-ENG for England).\nSources\n- International Organization for Standardization (ISO). (2020). ISO 3166-1:2020 — Codes for the representation of names of countries and their subdivisions — Part 1: Country code. ISO 3166 Maintenance Agency. URL: https://www.iso.org/iso-3166-country-codes.html (Checked 2026-11-07).\n- Research Organization Registry (ROR). (2024). ROR Metadata Schema v2.0 Specification. ROR Community. URL: https://github.com/ror-community/ror-schema (Checked 2026-11-07).\n\n[P5] (from ISO 3166-1 alpha-2 - Wikipedia)\nISO 3166-1 alpha-2\n\n\nISO 3166-1 alpha-2 codes are two-letter country codes defined in ISO 3166-1, part of the ISO 3166 standard[1] published by the International Organization for Standardization (ISO), to represent countries, dependent territories, and special areas of geographical interest. They are the most widely used of the country codes published by ISO (the others being alpha-3 and numeric), and are used most prominently for the Internet's country code top-level domains (with a few exceptions). They were first included as part of the ISO 3166 standard in its first edition in 1974.\nUses and applications\n[edit | edit source]\nThe ISO 3166-1 alpha-2 codes are used in different environments and are also part of other standards. In some cases they are not perfectly implemented.\n\n[P6] (from Référentiels scientifiques de l'IRD: unesco-ird-country-groupings: Switzerland)\nConcept information\nPreferred term\nSwitzerland\n                         \n        \nBroader concept\nBelongs to group\nISO 3166-1 alpha2\n- CH\nISO 3166-1 alpha3\n- CHE\nISO 3166-1 num\n- 756\nOfficial long Name\n- Swiss Confederation\nOfficial short Name\n- Switzerland\nIn other languages\n- French\nURI\n                    https://uri.ird.fr/so/kos/unesco-ird-country-groupings/756\n                    \n                \n{{label}}\n            {{#each values }} {{! loop through ConceptPropertyValue objects }}\n            {{#if prefLabel }}\n            \n                \n                    {{#if notation }}{{ notation }} {{/if}}{{ prefLabel }}\n                    {{#ifDifferentLabelLang lang }} ({{ lang }}){{/ifDifferentLabelLang}}\n                \n                {{#if vocabName }}\n                    {{ vocabName }}\n                {{/if}}\n            \n            {{/if}}\n            {{/each}}\n\n[P7] (from ISO 3166-1 alpha-3 - Wikipedia)\nSources\n[edit]\n- ISO 3166 Maintenance Agency, International Organization for Standardization (ISO)\n  - Reserved code elements under ISO 3166-1 \"Codes for the representation of names of countries and their subdivisions – Part 1: Country codes\", available on request from ISO 3166/MA\n- Standard Country or Area Codes for Statistical Use, United Nations Statistics Division\n  - Countries or areas, codes and abbreviations – list of alpha-3 and numeric codes (a few territories officially assigned codes in ISO 3166-1 are not included in this list)\n- The World Factbook (public domain), Central Intelligence Agency\n  - Appendix D – Country Data Codes – comparison of FIPS 10, ISO 3166, and STANAG 1059 country codes\n- Administrative Divisions of Countries (\"Statoids\"), Statoids.com\n  - Country codes – comparison of ISO 3166-1 country codes with other country codes\n  - ISO 3166-1 Change History, Statoids.com\n\n[P8] (from ISO 3166-1 alpha-3 - Wikipedia)\nReserved code elements\n[edit]\nReserved code elements are codes which have become obsolete, or are required in order to enable a particular user application of the standard but do not qualify for inclusion in ISO 3166-1. To avoid transitional application problems and to aid users who require specific additional code elements for the functioning of their coding systems, the ISO 3166/MA, when justified, reserves these codes which it undertakes not to use for other than specified purposes during a limited or indeterminate period of time.\nThe reserved alpha-3 codes are divided into the following three categories: exceptional reservations, transitional reservations, and indeterminate reservations.[5]\nExceptional reservations\n[edit]\nExceptionally reserved code elements are codes reserved at the request of national ISO member bodies, governments and international organizations, which are required in order to support a particular application, as specified by the requesting body and limited to such use; any further use of such code elements is subject to approval by the ISO 3166/MA. The following alpha-3 codes are currently exceptionally reserved:\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2455,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1903,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 22.5
+}

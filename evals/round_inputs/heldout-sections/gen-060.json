@@ -1,0 +1,735 @@
+{
+ "id": "gen-060",
+ "question": "Why did Viking warriors wear horned helmets into battle?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why did Viking warriors wear horned helmets into battle?",
+  "Viking warriors wear horned helmets battle"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "Why did Viking warriors wear horned helmets into battle?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Why did Viking warriors wear horned helmets into battle?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.141,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Viking warriors wear horned helmets battle",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.5,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Viking warriors wear horned helmets battle",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.125,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Viking warriors wear horned helmets battle",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.375,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why did Viking warriors wear horned helmets into battle?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.563,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why did Viking warriors wear horned helmets into battle?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.734,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Viking warriors wear horned helmets battle",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 11.609,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 10.8,
+ "search_results": {
+  "Why did Viking warriors wear horned helmets into battle?": [
+   {
+    "rank": 1,
+    "url": "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/weapons/helmets/",
+    "title": "Helmets",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Horned_helmet",
+    "title": "Horned helmet",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.historyextra.com/period/viking/historical-fact-check-vikings-myths-busted-did-wear-horned-helmets-violent-barbarians/",
+    "title": "Did Vikings Wear Horned Helmets? 8 Myths Busted | HistoryExtra",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.triviacove.com/vikings-horned-helmets-myth",
+    "title": "Did Vikings Really Wear Horned Helmets in Battle | Trivia Cove",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Viking_Age_arms_and_armour",
+    "title": "Viking Age arms and armour",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.history.com/articles/did-vikings-really-wear-horned-helmets",
+    "title": "Did Vikings really wear horned helmets? | HISTORY",
+    "provider": "exa"
+   }
+  ],
+  "Viking warriors wear horned helmets battle": [
+   {
+    "rank": 1,
+    "url": "https://www.historyextra.com/period/viking/historical-fact-check-vikings-myths-busted-did-wear-horned-helmets-violent-barbarians/",
+    "title": "\"Vikings didn't wear horned helmets,\" plus 7 more Viking myths busted",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/weapons/helmets/",
+    "title": "Viking helmets - National Museum of Denmark",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Horned_helmet",
+    "title": "Horned helmet",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.history.com/articles/did-vikings-really-wear-horned-helmets",
+    "title": "Did Vikings really wear horned helmets? | HISTORY",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://ifunfact.com/did-vikings-actually-wear-horned-helmets-the-truth-behind-the-myth",
+    "title": "Did Vikings Actually Wear Horned Helmets? History vs Myth | iFunFact",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.hurstwic.org/history/articles/manufacturing/text/horned_helmets.htm",
+    "title": "Hurstwic: Horned Helmets in the Viking Age",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.triviacove.com/vikings-horned-helmets-myth",
+   "site": "triviacove.com",
+   "title": "Did Vikings Really Wear Horned Helmets in Battle | Trivia Cove",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 8887
+  },
+  {
+   "rank": 2,
+   "url": "https://ifunfact.com/did-vikings-actually-wear-horned-helmets-the-truth-behind-the-myth",
+   "site": "ifunfact.com",
+   "title": "Did Vikings Actually Wear Horned Helmets? History vs Myth | iFunFact",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6113
+  },
+  {
+   "rank": 3,
+   "url": "https://www.history.com/articles/did-vikings-really-wear-horned-helmets",
+   "site": "history.com",
+   "title": "Did Vikings really wear horned helmets? | HISTORY",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1974
+  },
+  {
+   "rank": 4,
+   "url": "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/weapons/helmets/",
+   "site": "en.natmus.dk",
+   "title": "Helmets",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1964
+  },
+  {
+   "rank": 5,
+   "url": "https://www.historyextra.com/period/viking/historical-fact-check-vikings-myths-busted-did-wear-horned-helmets-violent-barbarians/",
+   "site": "historyextra.com",
+   "title": "\"Vikings didn't wear horned helmets,\" plus 7 more Viking myths busted",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11640
+  },
+  {
+   "rank": 6,
+   "url": "https://www.hurstwic.org/history/articles/manufacturing/text/horned_helmets.htm",
+   "site": "hurstwic.org",
+   "title": "Hurstwic: Horned Helmets in the Viking Age",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2178
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Viking_Age_arms_and_armour",
+   "site": "en.wikipedia.org",
+   "title": "Viking Age arms and armour",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 37985
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Horned_helmet",
+   "site": "en.wikipedia.org",
+   "title": "Horned helmet",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10236
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.triviacove.com/vikings-horned-helmets-myth",
+   "title": "Did Vikings Really Wear Horned Helmets in Battle",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 168,
+   "text": "Did Vikings Really Wear Horned Helmets in Battle\nBy Trivia Cove, History Desk — Published August 9, 2026\nTable of Contents\nThe image of a fierce Viking warrior charging into battle with a horned helmet is one of history’s most enduring icons. You’ve seen it in movies, cartoons, and even sports team logos. There’s just one problem: vikings wear horned helmets only in our modern imagination, not in historical reality. Archaeological evidence from the Viking Age—roughly the 8th through 11th century—reveals that Norse warriors never donned horned headgear for combat. This misconception, now deeply embedded in popular culture, tells us more about 19th-century romanticization than about ancient civilizations.\nThe truth is far more practical. Real Viking helmets were simple, rounded iron caps designed to deflect sword blows and arrows. Horns would have been a liability in battle, offering enemies convenient handles to grab and creating weak points in the metal. So where did this persistent myth come from, and what did Vikings actually wear into their legendary raids?"
+  },
+  {
+   "id": "P2",
+   "url": "https://www.history.com/articles/did-vikings-really-wear-horned-helmets",
+   "title": "Did Vikings really wear horned helmets? | HISTORY",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 319,
+   "text": "By: Elizabeth Nix\nDid Vikings really wear horned helmets?\nForget almost every Viking costume you’ve ever seen. Yes, the pugnacious Scandinavians probably sported headgear when they marched into battle, but there’s no reason to believe it was festooned with horns. In depictions dating from the Viking age—between the eighth and 11th centuries—warriors appear either bareheaded or clad in simple helmets likely made of either iron or leather.\nAnd despite years of searching, archaeologists have yet to uncover a Viking-era helmet embellished with horns. In fact, only one complete helmet that can definitively be called “Viking” has turned up. Discovered in 1943 on Gjermundbu farm in Norway, the 10th-century artifact has a rounded iron cap, a guard around the eyes and nose, and no horns to speak of.\nThe popular image of the strapping Viking in a horned helmet dates back to the 1800s, when Scandinavian artists like Sweden’s Gustav Malmström included the headgear in their portrayals of the raiders. When Wagner staged his “Der Ring des Nibelungen” opera cycle in the 1870s, costume designer Carl Emil Doepler created horned helmets for the Viking characters, and an enduring stereotype was born.\nMalmström, Doepler and others may have been inspired by 19th-century discoveries of ancient horned helmets that later turned out to predate the Vikings. They may also have taken a cue from ancient Greek and Roman chroniclers, who described northern Europeans wearing helmets adorned with all manner of ornaments, including horns, wings and antlers.\nBut not only did this headgear fall out of fashion at least a century before the Vikings appeared, it was likely only donned for ceremonial purposes by Norse and Germanic priests. After all, horns’ practicality in actual combat is dubious at best. Sure, they could help intimidate enemies and maybe even poke out a few eyes, but they would have been even more likely to get entangled in a tree branch or embedded in a shield."
+  },
+  {
+   "id": "P3",
+   "url": "https://ifunfact.com/did-vikings-actually-wear-horned-helmets-the-truth-behind-the-myth",
+   "title": "Did Vikings Actually Wear Horned Helmets? History vs Myth | iFunFact",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "The image of a Viking warrior wearing a horned helmet is one of the most recognizable stereotypes in popular culture. Movies, cartoons, video games, and even sports team logos often depict Vikings with large curved horns protruding from their helmets. However, historical and archaeological evidence tells a very different story.\nThis article explores whether Vikings actually wore horned helmets, how the myth originated, and what real Viking helmets looked like.\nThe Short Answer: Did Vikings Wear Horned Helmets?\nNo. There is no credible historical or archaeological evidence showing that Viking warriors wore horned helmets in battle.\nArchaeologists have discovered several Viking helmets and helmet fragments, but none of them have horns. Instead, they were practical, simple designs intended to protect the head during combat."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/weapons/helmets/",
+   "title": "Helmets",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 333,
+   "text": "Viking helmets\nThe popular image of the Vikings is one of fearsome warriors wearing horned helmets. Many depictions of the Vikings display this particular attribute. However, there is only one preserved helmet from the Viking Age and this does not have horns. It was found in the Norwegian warrior’s burial at Gjermundbu, north of Oslo, together with the only complete suit of chain mail from the period.\nParts of helmets have been found in Denmark, including “brow ridges” to protect the warrior’s face in battle. The lack of helmet finds may also be partly due to the fact that no tradition existed of placing them in graves. In addition, helmets were not sacrificed like spears and swords, so we do not come across them in this context either. It is also possible that relatively few Vikings wore helmets and therefore only a small number are found today.\nHelmets with horns?\nDepictions of an Iron Age date exist featuring people with horned helmets/heads, such as upon the Golden Horns. Similar images are also known from the Viking period itself.\nIn the Oseberg burial from Norway, which dates to the early Viking period, a tapestry was found on which horned helmets are also depicted. Does this prove that all Vikings wore the famous helmets with horns? The answer is probably not. However, there is some evidence to suggest that certain warriors wore such headgear. The horned figures on the Golden Horns are berserkers. These were wild warriors, who threw themselves into battle in a trance-like fury. We are also familiar with them from the Icelandic sagas, in which they are amongst the most feared of all Vikings.\nIt is also possible that such headgear was worn for display or for cultic purposes. In a battle situation, horns on a helmet would get in the way. Such helmets would also have caused problems on board the warships, where space was already at a premium. In addition, none of the contemporary sources mention Vikings wearing horned headgear."
+  },
+  {
+   "id": "P5",
+   "url": "https://ifunfact.com/did-vikings-actually-wear-horned-helmets-the-truth-behind-the-myth",
+   "title": "Did Vikings Actually Wear Horned Helmets? History vs Myth | iFunFact",
+   "start": 4684,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "Viking warriors focused on functional equipment designed for survival and effectiveness.\nTypical Viking battle gear included:\n- Iron helmets (rare and expensive)\n- Round wooden shields with iron bosses\n- Chainmail armor for wealthier warriors\n- Swords, axes, and spears\n- Leather clothing and padded garments\nIn reality, many Vikings probably fought without helmets at all, since iron helmets were costly and not every warrior could afford one.\nWhy Historical Accuracy Matters\nUnderstanding what Vikings actually wore helps separate historical fact from cultural myth. The real Viking warriors were skilled seafarers, traders, explorers, and fighters whose equipment reflected practicality and craftsmanship.\nRemoving the horned helmet stereotype allows historians and archaeologists to present a more accurate picture of Viking culture and warfare."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.historyextra.com/period/viking/historical-fact-check-vikings-myths-busted-did-wear-horned-helmets-violent-barbarians/",
+   "title": "\"Vikings didn't wear horned helmets,\" plus 7 more Viking myths busted",
+   "start": 776,
+   "context": "",
+   "header": "",
+   "words": 112,
+   "text": "Myth 1: Vikings wore horned helmets\nLet’s get this out of the way straight off. There is no evidence that the Vikings wore horned helmets, and nothing like this has ever been discovered in any archaeological dig. They certainly wore helmets but they would have been simple skullcaps, designed to protect the head from impact. Having a pair of horns on your head in battle would not have been helpful if warriors were striking at you with clubs, swords or axes.\nThe helmet plaques from Sutton Hoo and Vendel suggest that god-like warriors donned helmets with protruding ‘horns’ (although these are actually hook-beaked birds), but the Viking raiders and traders did not."
+  },
+  {
+   "id": "P7",
+   "url": "https://ifunfact.com/did-vikings-actually-wear-horned-helmets-the-truth-behind-the-myth",
+   "title": "Did Vikings Actually Wear Horned Helmets? History vs Myth | iFunFact",
+   "start": 833,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "The idea of Vikings wearing horned helmets appeared centuries after the Viking Age ended.\nWhat Real Viking Helmets Looked Like\nThe Viking Age lasted roughly from 793 to 1066 AD, and during this time warriors used equipment designed for effectiveness rather than dramatic appearance.\nThe only nearly complete Viking helmet ever found is the Gjermundbu helmet, discovered in Norway in 1943.\nKey Characteristics of Real Viking Helmets\n- Rounded iron cap for protecting the skull\n- Nasal guard to protect the nose and face\n- No horns or wings\n- Simple construction made from iron plates riveted together\n- Occasionally chainmail protection for the neck and cheeks\nThese helmets were built for durability and practicality in battle.\nExample of a Known Viking Helmet"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.hurstwic.org/history/articles/manufacturing/text/horned_helmets.htm",
+   "title": "Hurstwic: Horned Helmets in the Viking Age",
+   "start": 1470,
+   "context": "",
+   "header": "",
+   "words": 92,
+   "text": "Common sense suggests another argument against wearing horned helmets in battle. Putting conveniently-placed handholds strapped to your head for your opponent to grab and manipulate doesn't seem like the wisest choice of headgear. But perhaps practical considerations were outweighed by other considerations of which we in the modern era are not aware.\nGiven the limited evidence available, I think it unlikely that Viking-age warriors wore horned helmets. Perhaps during the Romantic 19th century Viking revival, this early bronze-age evidence was misinterpreted, and the notion that Vikings all wore horned helmets became established."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy did Viking warriors wear horned helmets into battle?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Did Vikings Really Wear Horned Helmets in Battle)\nDid Vikings Really Wear Horned Helmets in Battle\nBy Trivia Cove, History Desk — Published August 9, 2026\nTable of Contents\nThe image of a fierce Viking warrior charging into battle with a horned helmet is one of history’s most enduring icons. You’ve seen it in movies, cartoons, and even sports team logos. There’s just one problem: vikings wear horned helmets only in our modern imagination, not in historical reality. Archaeological evidence from the Viking Age—roughly the 8th through 11th century—reveals that Norse warriors never donned horned headgear for combat. This misconception, now deeply embedded in popular culture, tells us more about 19th-century romanticization than about ancient civilizations.\nThe truth is far more practical. Real Viking helmets were simple, rounded iron caps designed to deflect sword blows and arrows. Horns would have been a liability in battle, offering enemies convenient handles to grab and creating weak points in the metal. So where did this persistent myth come from, and what did Vikings actually wear into their legendary raids?\n\n[P2] (from Did Vikings really wear horned helmets? | HISTORY)\nBy: Elizabeth Nix\nDid Vikings really wear horned helmets?\nForget almost every Viking costume you’ve ever seen. Yes, the pugnacious Scandinavians probably sported headgear when they marched into battle, but there’s no reason to believe it was festooned with horns. In depictions dating from the Viking age—between the eighth and 11th centuries—warriors appear either bareheaded or clad in simple helmets likely made of either iron or leather.\nAnd despite years of searching, archaeologists have yet to uncover a Viking-era helmet embellished with horns. In fact, only one complete helmet that can definitively be called “Viking” has turned up. Discovered in 1943 on Gjermundbu farm in Norway, the 10th-century artifact has a rounded iron cap, a guard around the eyes and nose, and no horns to speak of.\nThe popular image of the strapping Viking in a horned helmet dates back to the 1800s, when Scandinavian artists like Sweden’s Gustav Malmström included the headgear in their portrayals of the raiders. When Wagner staged his “Der Ring des Nibelungen” opera cycle in the 1870s, costume designer Carl Emil Doepler created horned helmets for the Viking characters, and an enduring stereotype was born.\nMalmström, Doepler and others may have been inspired by 19th-century discoveries of ancient horned helmets that later turned out to predate the Vikings. They may also have taken a cue from ancient Greek and Roman chroniclers, who described northern Europeans wearing helmets adorned with all manner of ornaments, including horns, wings and antlers.\nBut not only did this headgear fall out of fashion at least a century before the Vikings appeared, it was likely only donned for ceremonial purposes by Norse and Germanic priests. After all, horns’ practicality in actual combat is dubious at best. Sure, they could help intimidate enemies and maybe even poke out a few eyes, but they would have been even more likely to get entangled in a tree branch or embedded in a shield.\n\n[P3] (from Did Vikings Actually Wear Horned Helmets? History vs Myth | iFunFact)\nThe image of a Viking warrior wearing a horned helmet is one of the most recognizable stereotypes in popular culture. Movies, cartoons, video games, and even sports team logos often depict Vikings with large curved horns protruding from their helmets. However, historical and archaeological evidence tells a very different story.\nThis article explores whether Vikings actually wore horned helmets, how the myth originated, and what real Viking helmets looked like.\nThe Short Answer: Did Vikings Wear Horned Helmets?\nNo. There is no credible historical or archaeological evidence showing that Viking warriors wore horned helmets in battle.\nArchaeologists have discovered several Viking helmets and helmet fragments, but none of them have horns. Instead, they were practical, simple designs intended to protect the head during combat.\n\n[P4] (from Helmets)\nViking helmets\nThe popular image of the Vikings is one of fearsome warriors wearing horned helmets. Many depictions of the Vikings display this particular attribute. However, there is only one preserved helmet from the Viking Age and this does not have horns. It was found in the Norwegian warrior’s burial at Gjermundbu, north of Oslo, together with the only complete suit of chain mail from the period.\nParts of helmets have been found in Denmark, including “brow ridges” to protect the warrior’s face in battle. The lack of helmet finds may also be partly due to the fact that no tradition existed of placing them in graves. In addition, helmets were not sacrificed like spears and swords, so we do not come across them in this context either. It is also possible that relatively few Vikings wore helmets and therefore only a small number are found today.\nHelmets with horns?\nDepictions of an Iron Age date exist featuring people with horned helmets/heads, such as upon the Golden Horns. Similar images are also known from the Viking period itself.\nIn the Oseberg burial from Norway, which dates to the early Viking period, a tapestry was found on which horned helmets are also depicted. Does this prove that all Vikings wore the famous helmets with horns? The answer is probably not. However, there is some evidence to suggest that certain warriors wore such headgear. The horned figures on the Golden Horns are berserkers. These were wild warriors, who threw themselves into battle in a trance-like fury. We are also familiar with them from the Icelandic sagas, in which they are amongst the most feared of all Vikings.\nIt is also possible that such headgear was worn for display or for cultic purposes. In a battle situation, horns on a helmet would get in the way. Such helmets would also have caused problems on board the warships, where space was already at a premium. In addition, none of the contemporary sources mention Vikings wearing horned headgear.\n\n[P5] (from Did Vikings Actually Wear Horned Helmets? History vs Myth | iFunFact)\nViking warriors focused on functional equipment designed for survival and effectiveness.\nTypical Viking battle gear included:\n- Iron helmets (rare and expensive)\n- Round wooden shields with iron bosses\n- Chainmail armor for wealthier warriors\n- Swords, axes, and spears\n- Leather clothing and padded garments\nIn reality, many Vikings probably fought without helmets at all, since iron helmets were costly and not every warrior could afford one.\nWhy Historical Accuracy Matters\nUnderstanding what Vikings actually wore helps separate historical fact from cultural myth. The real Viking warriors were skilled seafarers, traders, explorers, and fighters whose equipment reflected practicality and craftsmanship.\nRemoving the horned helmet stereotype allows historians and archaeologists to present a more accurate picture of Viking culture and warfare.\n\n[P6] (from \"Vikings didn't wear horned helmets,\" plus 7 more Viking myths busted)\nMyth 1: Vikings wore horned helmets\nLet’s get this out of the way straight off. There is no evidence that the Vikings wore horned helmets, and nothing like this has ever been discovered in any archaeological dig. They certainly wore helmets but they would have been simple skullcaps, designed to protect the head from impact. Having a pair of horns on your head in battle would not have been helpful if warriors were striking at you with clubs, swords or axes.\nThe helmet plaques from Sutton Hoo and Vendel suggest that god-like warriors donned helmets with protruding ‘horns’ (although these are actually hook-beaked birds), but the Viking raiders and traders did not.\n\n[P7] (from Did Vikings Actually Wear Horned Helmets? History vs Myth | iFunFact)\nThe idea of Vikings wearing horned helmets appeared centuries after the Viking Age ended.\nWhat Real Viking Helmets Looked Like\nThe Viking Age lasted roughly from 793 to 1066 AD, and during this time warriors used equipment designed for effectiveness rather than dramatic appearance.\nThe only nearly complete Viking helmet ever found is the Gjermundbu helmet, discovered in Norway in 1943.\nKey Characteristics of Real Viking Helmets\n- Rounded iron cap for protecting the skull\n- Nasal guard to protect the nose and face\n- No horns or wings\n- Simple construction made from iron plates riveted together\n- Occasionally chainmail protection for the neck and cheeks\nThese helmets were built for durability and practicality in battle.\nExample of a Known Viking Helmet\n\n[P8] (from Hurstwic: Horned Helmets in the Viking Age)\nCommon sense suggests another argument against wearing horned helmets in battle. Putting conveniently-placed handholds strapped to your head for your opponent to grab and manipulate doesn't seem like the wisest choice of headgear. But perhaps practical considerations were outweighed by other considerations of which we in the modern era are not aware.\nGiven the limited evidence available, I think it unlikely that Viking-age warriors wore horned helmets. Perhaps during the Romantic 19th century Viking revival, this early bronze-age evidence was misinterpreted, and the notion that Vikings all wore horned helmets became established.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2498,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1946,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 19.3
+}

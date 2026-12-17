@@ -1,0 +1,745 @@
+{
+ "id": "gen-048",
+ "question": "Why does chopping an onion make your eyes water?",
+ "category": "explain",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why does chopping an onion make your eyes water?",
+  "chopping onion make eyes water"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Why does chopping an onion make your eyes water?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.922,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "chopping onion make eyes water",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.015,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Why does chopping an onion make your eyes water?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.172,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "chopping onion make eyes water",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.453,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Why does chopping an onion make your eyes water?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.734,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "chopping onion make eyes water",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.406,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why does chopping an onion make your eyes water?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.468,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "chopping onion make eyes water",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 9.531,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 8.7,
+ "search_results": {
+  "Why does chopping an onion make your eyes water?": [
+   {
+    "rank": 1,
+    "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+    "title": "Why does chopping an onion make you cry?  | Library of Congress",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://scienceinsights.org/why-do-your-eyes-water-when-you-cut-onions",
+    "title": "Why Do Your Eyes Water When You Cut Onions? - ScienceInsights",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.reddit.com/r/Cooking/comments/qv9unc/whats_the_actual_way_to_protect_your_eyes_while/",
+    "title": "What's the actual way to protect your eyes while cutting onions. No knife ...",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Onion",
+    "title": "Onion",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.chm.bris.ac.uk/motm/pso/psov.htm",
+    "title": "Propanethial S-oxide - The Lachrymatory Factor in Onions - Molecule of the Month - September 2007",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.customs.go.jp/ccl/e_kids/4.htm",
+    "title": "Why does cutting onions make our eyes tear?",
+    "provider": "jina"
+   }
+  ],
+  "chopping onion make eyes water": [
+   {
+    "rank": 1,
+    "url": "https://www.aao.org/eye-health/treatments/stop-onions-from-making-you-cry",
+    "title": "No More Tears: Here's How to Chop Onions Without Crying - American Academy of Ophthalmology",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://scienceinsights.org/why-do-your-eyes-water-when-you-cut-onions",
+    "title": "Why Do Your Eyes Water When You Cut Onions? - ScienceInsights",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.allaboutvision.com/resources/human-interest/why-do-onions-make-you-cry/",
+    "title": "All about onions, your eyes and how to turn off the tears",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Onion",
+    "title": "Onion",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+    "title": "Why does chopping an onion make you cry?  | Library of Congress",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.sciencenewstoday.org/why-do-onions-make-your-eyes-water-when-you-cut-them",
+    "title": "Why Do Onions Make Your Eyes Water When You Cut Them?",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.sciencenewstoday.org/why-do-onions-make-your-eyes-water-when-you-cut-them",
+   "site": "sciencenewstoday.org",
+   "title": "Why Do Onions Make Your Eyes Water When You Cut Them?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10622
+  },
+  {
+   "rank": 2,
+   "url": "https://scienceinsights.org/why-do-your-eyes-water-when-you-cut-onions",
+   "site": "scienceinsights.org",
+   "title": "Why Do Your Eyes Water When You Cut Onions? - ScienceInsights",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9972
+  },
+  {
+   "rank": 3,
+   "url": "https://www.customs.go.jp/ccl/e_kids/4.htm",
+   "site": "customs.go.jp",
+   "title": "Why does cutting onions make our eyes tear?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1883
+  },
+  {
+   "rank": 4,
+   "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+   "site": "loc.gov",
+   "title": "Why does chopping an onion make you cry?  | Library of Congress",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 1431
+  },
+  {
+   "rank": 5,
+   "url": "https://www.reddit.com/r/Cooking/comments/qv9unc/whats_the_actual_way_to_protect_your_eyes_while/",
+   "site": "reddit.com",
+   "title": "What's the actual way to protect your eyes while cutting onions. No knife ...",
+   "verdict": "not needed",
+   "note": "trying the Internet Archive copy",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.allaboutvision.com/resources/human-interest/why-do-onions-make-you-cry/",
+   "site": "allaboutvision.com",
+   "title": "All about onions, your eyes and how to turn off the tears",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9347
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Onion",
+   "site": "en.wikipedia.org",
+   "title": "Onion",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 49625
+  },
+  {
+   "rank": 8,
+   "url": "https://www.aao.org/eye-health/treatments/stop-onions-from-making-you-cry",
+   "site": "aao.org",
+   "title": "No More Tears: Here's How to Chop Onions Without Crying - American Academy of Ophthalmology",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1352
+  },
+  {
+   "rank": 9,
+   "url": "https://www.chm.bris.ac.uk/motm/pso/psov.htm",
+   "site": "chm.bris.ac.uk",
+   "title": "Propanethial S-oxide - The Lachrymatory Factor in Onions - Molecule of the Month - September 2007",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6127
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.sciencenewstoday.org/why-do-onions-make-your-eyes-water-when-you-cut-them",
+   "title": "Why Do Onions Make Your Eyes Water When You Cut Them?",
+   "start": 8674,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "If your eyes begin watering while you chop an onion, the simplest response is to stop cutting, move away from the fumes, and allow the irritation to settle. Avoid rubbing your eyes, since rubbing can further irritate the surface, especially if particles or onion residue are present on your hands.\nIf onion juice gets directly into an eye, rinse the eye gently with clean, lukewarm water. Persistent pain, significant redness, light sensitivity, or changes in vision are not typical of brief, ordinary onion exposure and warrant medical advice.\nWhy cooking onions stops the tears\nCooking changes the chemical processes that make raw onions irritating. Heat inactivates the enzymes responsible for producing the tear-inducing compound, while volatile substances can escape into the surrounding air during heating."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.sciencenewstoday.org/why-do-onions-make-your-eyes-water-when-you-cut-them",
+   "title": "Why Do Onions Make Your Eyes Water When You Cut Them?",
+   "start": 4267,
+   "context": "",
+   "header": "",
+   "words": 128,
+   "text": "This arrangement helps explain why an undamaged onion generally does not make your eyes water from a distance, while a freshly cut one can quickly fill the air around a cutting board with irritating fumes.\nThe chemical defense is not unique in principle to onions. Plants produce a wide range of compounds that deter feeding, discourage infection, or respond to physical injury. Onions are especially noticeable because their defense chemistry creates a volatile substance that affects the eyes of nearby humans.\nWhy some onions make you cry more than others\nNot all onions cause the same degree of irritation. Their chemical composition varies with the variety, growing conditions, maturity, and storage history. These differences can influence how much of the tear-inducing compound forms when an onion is cut."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.sciencenewstoday.org/why-do-onions-make-your-eyes-water-when-you-cut-them",
+   "title": "Why Do Onions Make Your Eyes Water When You Cut Them?",
+   "start": 9487,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "As the onion cooks, its sharp raw flavor also changes. Heat transforms and breaks down some of the compounds responsible for its pungency, while other reactions produce the sweeter, more complex flavors associated with sautéed, roasted, or caramelized onions.\nThese changes explain why a cooked onion does not generally trigger the same eye-watering reaction as a freshly cut raw one. The chemical system that produces the irritant is disrupted, and the compounds responsible for the raw onion’s sharpness are altered.\nThe tears caused by chopping an onion are therefore the result of a precise chain of events: damaged plant cells allow enzymes and sulfur-containing compounds to interact, chemical reactions produce a volatile irritant, the irritant reaches the eyes, and sensory nerves activate tear production. Understanding this sequence also explains why a sharp knife, cooler onion, and good ventilation can make preparation more comfortable."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.customs.go.jp/ccl/e_kids/4.htm",
+   "title": "Why does cutting onions make our eyes tear?",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 322,
+   "text": "Why does cutting onions make our eyes tear?\nQ. Why does cutting onions make our eyes tear?\n- A. When an onion is cut, certain (lachrymator) compounds are released causing the nerves around the eyes (lacrimal glands) to become irritated.\n- These compounds consist of methionine and cystine that are part of the amino acid family. (Protein is made up of several of these amino acids grouped together.)\nWhen an onion is sliced or diced, the onion's cells release these compounds into the air. When this occurs, \"enzyme\" works to alter the amino acids into lachrymator compounds. This form of sulfuric acid irritates the nerves around the eyes making them tear.\nHow can we prevent this reaction?\n- Use a sharp knife to cut the onion to reduce the amount of damage to the onion cells.\n- Cool the onion in a refrigerator to suppress the scattering of the lachrymator.\n- Soak the onion in water to dissolve the amino acids. (Cutting the onions in half or quarters before soaking them is even more effective.)\n- Wear swimming goggles or ski goggles while cutting the onion.\n- Use a ventilator or fan to blow the allyl sulfide away.\n[ Tips ]\nWhat is lachrymator?\nIrritation to the tear glands causes it to secrete tears continuously without being influenced by the intent and emotion to cry. The chemical compounds released by the onions are allyl sulfide and they also exist in garlic and spring onions.\nWhat is amino acid?\nAn organic compound containing an amino group (-NH2), a carboxylic acid group (-COOH), with over 80 natural side groups, of which over 20 compounds being able to form proteins.\nWhat is enzyme?\nA high polymer produced by living organisms and functioning as biochemical catalysts. There are several types of enzymes with each of them displaying a definite chemical reaction.\nWhat is a catalyst?\nA substance that alters a chemical reaction without being affected itself."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Onion",
+   "title": "Onion - Wikipedia",
+   "start": 13094,
+   "context": "",
+   "header": "",
+   "words": 167,
+   "text": "Freshly cut onions can produce a stinging sensation in the eyes of people nearby and often uncontrollable tears. This is caused by the release of a volatile liquid, syn-propanethial-S-oxide and its aerosol, which stimulates nerves in the eye. This gas is produced by a chain of reactions which serve as a defence mechanism: chopping an onion causes damage to cells which releases enzymes called alliinases. These break down amino acid sulfoxides and generate sulfenic acids. A specific sulfenic acid, 1-propenesulfenic acid, is rapidly acted on by a second enzyme, the lacrimatory factor synthase (LFS), producing the syn-propanethial-S-oxide.[4] This gas diffuses through the air and soon reaches the eyes, where it activates sensory neurons. Lacrimal glands produce tears to dilute and flush out the irritant. Eye irritation can be minimised by cutting onions under running water or submerged in a basin of water.[50] Leaving the root end intact also reduces irritation as the onion base has a higher concentration of sulphur compounds than the rest of the bulb.[51]"
+  },
+  {
+   "id": "P6",
+   "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+   "title": "Why does chopping an onion make you cry?  | Library of Congress",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 207,
+   "text": "Why does chopping an onion make you cry? | Library of Congress\n\n# Question Why does chopping an onion make you cry? \n\n## Answer\n\nUnstable chemicals.\n\nCamp Kearny, Cal. “Anti-onion” gas mask. Between 1917-1919. Prints & Photographs Division, Library of Congress.\n\nOnions produce the chemical irritant known as syn-Propanethial-S-oxide. It stimulates the eyes’ lachrymal glands so they release tears. Scientists used to blame the enzyme alliinase for the instability of substances in a cut onion. Recent studies from Japan, however, proved that lachrymatory-factor synthase, (a previously undiscovered enzyme) is the culprit (Imai et al, 2002).\n\nMaule’s seed catalogue for 1891 by Wm. Henry Maule (Firm). Henry G. Gilbert Nursery and Seed Trade Catalog Collection (on the Internet Archive), National Agricultural Library.\n\nThe process goes as follows:\n\n1. Lachrymatory-factor synthase is released into the air when we cut an onion.\n2. The synthase enzyme converts the amino acid sulfoxides of the onion into sulfenic acid.\n3. The unstable sulfenic acid rearranges itself into syn-Propanethial-S-oxide.\n4. Syn-Propanethial-S-oxide gets into the air and comes in contact with our eyes. The lachrymal glands become irritated and produces the tears!\n\nPungent red onions. Agricultural Research Service, U.S. Department of Agriculture.\n\nPublished: 11/19/2019. Last Updated: 5/27/2025. Author: Science Reference Section, Library of Congress"
+  },
+  {
+   "id": "P7",
+   "url": "https://scienceinsights.org/why-do-your-eyes-water-when-you-cut-onions",
+   "title": "Why Do Your Eyes Water When You Cut Onions?",
+   "start": 3771,
+   "context": "",
+   "header": "",
+   "words": 153,
+   "text": "The extra fluid dilutes and washes away the irritant. Once you stop cutting and the gas clears, the stinging and tearing fade within minutes.\nRubbing your eyes makes things worse. Onion juice on your fingers carries the same compounds straight to the eye, so rubbing adds irritant instead of removing it. Washing your hands first and then rinsing your eyes with cool water helps more. Pain that lasts, blurry vision, or redness that hangs around after you’ve left the kitchen is not normal and is worth checking with a doctor.\nHow to Cut Onions Without Crying\nStart with a sharp knife. A dull blade needs more force to break the onion’s skin than a sharp one, and that extra force crushes more cells and releases more juice.8Science News Explores. Chopping an onion? Sharp knives can keep its juice out of your eyes Sharpen your knife and slice cleanly rather than pressing or sawing."
+  },
+  {
+   "id": "P8",
+   "url": "https://scienceinsights.org/why-do-your-eyes-water-when-you-cut-onions",
+   "title": "Why Do Your Eyes Water When You Cut Onions?",
+   "start": 2205,
+   "context": "",
+   "header": "",
+   "words": 102,
+   "text": "The whole setup is a defense. Onions boost these compounds when animals or insects damage the tissue.4PubMed Central. Understanding the defense mechanism of Allium plants through the onion isoallicin-omics study Stinging the eyes and mouth of something chewing on the bulb helps protect it.\nHow Your Eye Turns the Gas Into Tears\nThe gas lands on the cornea, the clear front of the eye, which is packed with nerve endings.5Vision Direct. Why Do Your Eyes Water When You Cut Onions Those nerves sense it as irritation, so the eye stings and itches.5Vision Direct. Why Do Your Eyes Water When You Cut Onions"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy does chopping an onion make your eyes water?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Why Do Onions Make Your Eyes Water When You Cut Them?)\nIf your eyes begin watering while you chop an onion, the simplest response is to stop cutting, move away from the fumes, and allow the irritation to settle. Avoid rubbing your eyes, since rubbing can further irritate the surface, especially if particles or onion residue are present on your hands.\nIf onion juice gets directly into an eye, rinse the eye gently with clean, lukewarm water. Persistent pain, significant redness, light sensitivity, or changes in vision are not typical of brief, ordinary onion exposure and warrant medical advice.\nWhy cooking onions stops the tears\nCooking changes the chemical processes that make raw onions irritating. Heat inactivates the enzymes responsible for producing the tear-inducing compound, while volatile substances can escape into the surrounding air during heating.\n\n[P2] (from Why Do Onions Make Your Eyes Water When You Cut Them?)\nThis arrangement helps explain why an undamaged onion generally does not make your eyes water from a distance, while a freshly cut one can quickly fill the air around a cutting board with irritating fumes.\nThe chemical defense is not unique in principle to onions. Plants produce a wide range of compounds that deter feeding, discourage infection, or respond to physical injury. Onions are especially noticeable because their defense chemistry creates a volatile substance that affects the eyes of nearby humans.\nWhy some onions make you cry more than others\nNot all onions cause the same degree of irritation. Their chemical composition varies with the variety, growing conditions, maturity, and storage history. These differences can influence how much of the tear-inducing compound forms when an onion is cut.\n\n[P3] (from Why Do Onions Make Your Eyes Water When You Cut Them?)\nAs the onion cooks, its sharp raw flavor also changes. Heat transforms and breaks down some of the compounds responsible for its pungency, while other reactions produce the sweeter, more complex flavors associated with sautéed, roasted, or caramelized onions.\nThese changes explain why a cooked onion does not generally trigger the same eye-watering reaction as a freshly cut raw one. The chemical system that produces the irritant is disrupted, and the compounds responsible for the raw onion’s sharpness are altered.\nThe tears caused by chopping an onion are therefore the result of a precise chain of events: damaged plant cells allow enzymes and sulfur-containing compounds to interact, chemical reactions produce a volatile irritant, the irritant reaches the eyes, and sensory nerves activate tear production. Understanding this sequence also explains why a sharp knife, cooler onion, and good ventilation can make preparation more comfortable.\n\n[P4] (from Why does cutting onions make our eyes tear?)\nWhy does cutting onions make our eyes tear?\nQ. Why does cutting onions make our eyes tear?\n- A. When an onion is cut, certain (lachrymator) compounds are released causing the nerves around the eyes (lacrimal glands) to become irritated.\n- These compounds consist of methionine and cystine that are part of the amino acid family. (Protein is made up of several of these amino acids grouped together.)\nWhen an onion is sliced or diced, the onion's cells release these compounds into the air. When this occurs, \"enzyme\" works to alter the amino acids into lachrymator compounds. This form of sulfuric acid irritates the nerves around the eyes making them tear.\nHow can we prevent this reaction?\n- Use a sharp knife to cut the onion to reduce the amount of damage to the onion cells.\n- Cool the onion in a refrigerator to suppress the scattering of the lachrymator.\n- Soak the onion in water to dissolve the amino acids. (Cutting the onions in half or quarters before soaking them is even more effective.)\n- Wear swimming goggles or ski goggles while cutting the onion.\n- Use a ventilator or fan to blow the allyl sulfide away.\n[ Tips ]\nWhat is lachrymator?\nIrritation to the tear glands causes it to secrete tears continuously without being influenced by the intent and emotion to cry. The chemical compounds released by the onions are allyl sulfide and they also exist in garlic and spring onions.\nWhat is amino acid?\nAn organic compound containing an amino group (-NH2), a carboxylic acid group (-COOH), with over 80 natural side groups, of which over 20 compounds being able to form proteins.\nWhat is enzyme?\nA high polymer produced by living organisms and functioning as biochemical catalysts. There are several types of enzymes with each of them displaying a definite chemical reaction.\nWhat is a catalyst?\nA substance that alters a chemical reaction without being affected itself.\n\n[P5] (from Onion - Wikipedia)\nFreshly cut onions can produce a stinging sensation in the eyes of people nearby and often uncontrollable tears. This is caused by the release of a volatile liquid, syn-propanethial-S-oxide and its aerosol, which stimulates nerves in the eye. This gas is produced by a chain of reactions which serve as a defence mechanism: chopping an onion causes damage to cells which releases enzymes called alliinases. These break down amino acid sulfoxides and generate sulfenic acids. A specific sulfenic acid, 1-propenesulfenic acid, is rapidly acted on by a second enzyme, the lacrimatory factor synthase (LFS), producing the syn-propanethial-S-oxide.[4] This gas diffuses through the air and soon reaches the eyes, where it activates sensory neurons. Lacrimal glands produce tears to dilute and flush out the irritant. Eye irritation can be minimised by cutting onions under running water or submerged in a basin of water.[50] Leaving the root end intact also reduces irritation as the onion base has a higher concentration of sulphur compounds than the rest of the bulb.[51]\n\n[P6] (from Why does chopping an onion make you cry?  | Library of Congress)\nWhy does chopping an onion make you cry? | Library of Congress\n\n# Question Why does chopping an onion make you cry? \n\n## Answer\n\nUnstable chemicals.\n\nCamp Kearny, Cal. “Anti-onion” gas mask. Between 1917-1919. Prints & Photographs Division, Library of Congress.\n\nOnions produce the chemical irritant known as syn-Propanethial-S-oxide. It stimulates the eyes’ lachrymal glands so they release tears. Scientists used to blame the enzyme alliinase for the instability of substances in a cut onion. Recent studies from Japan, however, proved that lachrymatory-factor synthase, (a previously undiscovered enzyme) is the culprit (Imai et al, 2002).\n\nMaule’s seed catalogue for 1891 by Wm. Henry Maule (Firm). Henry G. Gilbert Nursery and Seed Trade Catalog Collection (on the Internet Archive), National Agricultural Library.\n\nThe process goes as follows:\n\n1. Lachrymatory-factor synthase is released into the air when we cut an onion.\n2. The synthase enzyme converts the amino acid sulfoxides of the onion into sulfenic acid.\n3. The unstable sulfenic acid rearranges itself into syn-Propanethial-S-oxide.\n4. Syn-Propanethial-S-oxide gets into the air and comes in contact with our eyes. The lachrymal glands become irritated and produces the tears!\n\nPungent red onions. Agricultural Research Service, U.S. Department of Agriculture.\n\nPublished: 11/19/2019. Last Updated: 5/27/2025. Author: Science Reference Section, Library of Congress\n\n[P7] (from Why Do Your Eyes Water When You Cut Onions?)\nThe extra fluid dilutes and washes away the irritant. Once you stop cutting and the gas clears, the stinging and tearing fade within minutes.\nRubbing your eyes makes things worse. Onion juice on your fingers carries the same compounds straight to the eye, so rubbing adds irritant instead of removing it. Washing your hands first and then rinsing your eyes with cool water helps more. Pain that lasts, blurry vision, or redness that hangs around after you’ve left the kitchen is not normal and is worth checking with a doctor.\nHow to Cut Onions Without Crying\nStart with a sharp knife. A dull blade needs more force to break the onion’s skin than a sharp one, and that extra force crushes more cells and releases more juice.8Science News Explores. Chopping an onion? Sharp knives can keep its juice out of your eyes Sharpen your knife and slice cleanly rather than pressing or sawing.\n\n[P8] (from Why Do Your Eyes Water When You Cut Onions?)\nThe whole setup is a defense. Onions boost these compounds when animals or insects damage the tissue.4PubMed Central. Understanding the defense mechanism of Allium plants through the onion isoallicin-omics study Stinging the eyes and mouth of something chewing on the bulb helps protect it.\nHow Your Eye Turns the Gas Into Tears\nThe gas lands on the cornea, the clear front of the eye, which is packed with nerve endings.5Vision Direct. Why Do Your Eyes Water When You Cut Onions Those nerves sense it as irritation, so the eye stings and itches.5Vision Direct. Why Do Your Eyes Water When You Cut Onions\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2479,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1927,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 21.7
+}

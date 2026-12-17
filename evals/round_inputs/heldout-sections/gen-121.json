@@ -1,0 +1,738 @@
+{
+ "id": "gen-121",
+ "question": "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?",
+  "Under Article 83(5 EU General Data Protection Regulation fixed euro ceiling administrative fines most serious infringements"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Under Article 83(5 EU General Data Protection Regulation fixed euro ceiling administrative fines most serious infringements",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.469,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.547,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 1.672,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Under+Article+83%285%29+of+the+EU+General+Data+Protection+Regulation%2C+what+is+the+fixed+euro+ceiling+on+administrative+fines+for+the"
+  },
+  {
+   "provider": "tavily",
+   "query": "Under Article 83(5 EU General Data Protection Regulation fixed euro ceiling administrative fines most serious infringements",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.922,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.954,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Under Article 83(5 EU General Data Protection Regulation fixed euro ceiling administrative fines most serious infringements",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 2.469,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Under+Article+83%285+EU+General+Data+Protection+Regulation+fixed+euro+ceiling+administrative+fines+most+serious+infringements'\nFor mor"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 12.25,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 83(5 EU General Data Protection Regulation fixed euro ceiling administrative fines most serious infringements",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 18.172,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "Under Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?": [
+   {
+    "rank": 1,
+    "url": "https://www.legislation.gov.uk/eur/2016/679/article/83/2016-04-27/data.xht",
+    "title": "",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.complyfine.com/gdpr-compliance/gdpr-how-fines-are-calculated",
+    "title": "How Are GDPR Fines Calculated? Article 83 and the EDPB Method",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.mccannfitzgerald.com/knowledge/data-privacy-and-cyber-risk/administrative-fines-under-article-83-gdpr",
+    "title": "Administrative Fines under Article 83 GDPR",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://gdpr-law.eu/art-83-gdpr-general-conditions-for-imposing-administrative-fines",
+    "title": "GDPR Article 83: Administrative Fines & Penalties Explained",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.mccannfitzgerald.com/knowledge/disputes/cjeu-considers-the-calculation-of-administrative-fines-under-article-83-of-the-gdpr",
+    "title": "Quite the “undertaking” - CJEU considers the calculation of administrative fines under Article 83 of the GDPR",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://kukie.io/blog/gdpr-fines-article-83-penalties",
+    "title": "GDPR fines: how Article 83 penalties are calculated | Kukie.io",
+    "provider": "tavily"
+   }
+  ],
+  "Under Article 83(5 EU General Data Protection Regulation fixed euro ceiling administrative fines most serious infringements": [
+   {
+    "rank": 1,
+    "url": "https://gdpr-law.eu/art-83-gdpr-general-conditions-for-imposing-administrative-fines",
+    "title": "GDPR Article 83: Administrative Fines & Penalties Explained",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.legislation.gov.uk/eur/2016/679/article/83/2016-04-27/data.xht",
+    "title": "",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.complyfine.com/gdpr-compliance/gdpr-how-fines-are-calculated",
+    "title": "How Are GDPR Fines Calculated? Article 83 and the EDPB Method",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679",
+    "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (Text with EEA relevance)",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://privacylawhub.com/global/gdpr/article-83",
+    "title": "Article 83 - General conditions for imposing administrative fines",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://kukie.io/blog/gdpr-fines-article-83-penalties",
+    "title": "GDPR fines: how Article 83 penalties are calculated | Kukie.io",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.complyfine.com/gdpr-compliance/gdpr-how-fines-are-calculated",
+   "site": "complyfine.com",
+   "title": "How Are GDPR Fines Calculated? Article 83 and the EDPB Method",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5472
+  },
+  {
+   "rank": 2,
+   "url": "https://kukie.io/blog/gdpr-fines-article-83-penalties",
+   "site": "kukie.io",
+   "title": "GDPR fines: how Article 83 penalties are calculated | Kukie.io",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 23930
+  },
+  {
+   "rank": 3,
+   "url": "https://gdpr-law.eu/art-83-gdpr-general-conditions-for-imposing-administrative-fines",
+   "site": "gdpr-law.eu",
+   "title": "GDPR Article 83: Administrative Fines & Penalties Explained",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 20000
+  },
+  {
+   "rank": 4,
+   "url": "https://privacylawhub.com/global/gdpr/article-83",
+   "site": "privacylawhub.com",
+   "title": "Article 83 - General conditions for imposing administrative fines",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5433
+  },
+  {
+   "rank": 5,
+   "url": "https://www.legislation.gov.uk/eur/2016/679/article/83/2016-04-27/data.xht",
+   "site": "legislation.gov.uk",
+   "title": "",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 5546
+  },
+  {
+   "rank": 6,
+   "url": "https://www.mccannfitzgerald.com/knowledge/data-privacy-and-cyber-risk/administrative-fines-under-article-83-gdpr",
+   "site": "mccannfitzgerald.com",
+   "title": "Administrative Fines under Article 83 GDPR",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9778
+  },
+  {
+   "rank": 7,
+   "url": "https://www.mccannfitzgerald.com/knowledge/disputes/cjeu-considers-the-calculation-of-administrative-fines-under-article-83-of-the-gdpr",
+   "site": "mccannfitzgerald.com",
+   "title": "Quite the “undertaking” - CJEU considers the calculation of administrative fines under Article 83 of the GDPR",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10206
+  },
+  {
+   "rank": 8,
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679",
+   "site": "eur-lex.europa.eu",
+   "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (Text with EEA relevance)",
+   "verdict": "blocked",
+   "note": "AWS WAF challenge",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.mccannfitzgerald.com/knowledge/disputes/cjeu-considers-the-calculation-of-administrative-fines-under-article-83-of-the-gdpr",
+   "title": "Quite the “undertaking” - CJEU considers the calculation of administrative fines under Article 83 of the GDPR",
+   "start": 2156,
+   "context": "",
+   "header": "",
+   "words": 126,
+   "text": "Questions referred by the Vestre Landsret\nThe request for a preliminary ruling concerned the interpretation of Article 83(4) to (6) of the GDPR. Article 83(4) provides that infringements of certain provisions shall be subject to administrative fines up to €10 million, or in the case of an undertaking, up to 2% of the total worldwide annual turnover of the preceding financial year, whichever is higher. For infringements of other specified provisions, Article 83(5) provides for administrative fines up to €20 million, or in the case of an undertaking, up to 4% of the total worldwide annual turnover of the preceding financial year, whichever is higher. Article 83(6) provides for administrative fines for non-compliance with an order of a supervisory authority as referred to in Article 58(2)."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.complyfine.com/gdpr-compliance/gdpr-how-fines-are-calculated",
+   "title": "ComplyFine: Privacy Compliance Intelligence",
+   "start": 4287,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "Compliance checklist\n- Identify which provisions you may have infringed and whether Article 83(3) applies, because several breaches from the same or linked operations are capped at the amount for the gravest one.\n- Place the infringement in the right tier: the Article 83(4) band of 10 million euros or 2% of turnover, or the Article 83(5) band of 20 million euros or 4%.\n- Assess the Article 83(2) seriousness factors, especially the nature, gravity and duration, the intentional or negligent character, and the categories of personal data affected.\n- Weigh the aggravating and mitigating circumstances the EDPB method applies next, such as previous infringements, cooperation, and how the authority learned of the breach.\n- Document mitigation early: steps to reduce damage, cooperation with the authority, and adherence to approved codes of conduct all pull the figure down under Article 83(2)."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.mccannfitzgerald.com/knowledge/data-privacy-and-cyber-risk/administrative-fines-under-article-83-gdpr",
+   "title": "Administrative Fines under Article 83 GDPR",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 61,
+   "text": "Administrative Fines under Article 83 GDPR\nAs part of our series of briefings on administrative fines in Irish regulatory law, we look at the power of the Data Protection Commission (the “DPC”) under the General Data Protection Regulation (the “GDPR”) and the Data Protection Act 2018 (the “2018 Act”) to impose administrative fines for infringements of the GDPR.\nArticle 83 GDPR"
+  },
+  {
+   "id": "P4",
+   "url": "https://www.legislation.gov.uk/eur/2016/679/article/83/2016-04-27/data.xht",
+   "title": "",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 151,
+   "text": "### Article 83 U.K. General conditions for imposing administrative fines\n\n1. Each supervisory authority shall ensure that the imposition of administrative fines pursuant to this Article in respect of infringements of this Regulation referred to in paragraphs 4, 5 and 6 shall in each individual case be effective, proportionate and dissuasive.\n\n2. Administrative fines shall, depending on the circumstances of each individual case, be imposed in addition to, or instead of, measures referred to in points (a) to (h) and (j) of Article 58(2). When deciding whether to impose an administrative fine and deciding on the amount of the administrative fine in each individual case due regard shall be given to the following:\n\n(a) the nature, gravity and duration of the infringement taking into account the nature scope or purpose of the processing concerned as well as the number of data subjects affected and the level of damage suffered by them;"
+  },
+  {
+   "id": "P5",
+   "url": "https://kukie.io/blog/gdpr-fines-article-83-penalties",
+   "title": "GDPR fines: how Article 83 penalties are calculated | Kukie.io",
+   "start": 20752,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "Respond to data subject requests promptly. Build internal workflows that route access, deletion, and portability requests to the right person with clear deadlines. The one-month response window under Article 12(3) is not generous - treat it as a hard deadline.\nCooperate with authorities if an investigation begins. The degree of cooperation is an explicit criterion under Article 83(2)(f), and full, prompt cooperation is one of the most effective ways to reduce a fine during the calculation process.\nShort answers on GDPR fines\nWhat is the maximum fine under GDPR Article 83?\nThe maximum depends on the type of violation. For less severe infringements under Article 83(4), the cap is EUR 10 million or 2% of global annual turnover, whichever is higher. For more serious violations under Article 83(5), it rises to EUR 20 million or 4% of global annual turnover."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.complyfine.com/gdpr-compliance/gdpr-how-fines-are-calculated",
+   "title": "ComplyFine: Privacy Compliance Intelligence",
+   "start": 5185,
+   "context": "",
+   "header": "",
+   "words": 38,
+   "text": "Sources\n- Regulation (EU) 2016/679 (GDPR), Article 83 (general conditions for imposing administrative fines), EUR-Lex\n- European Data Protection Board, Guidelines 04/2022 on the calculation of administrative fines under the GDPR\nLast verified: 2026-08-10\nInformational, not legal advice."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.complyfine.com/gdpr-compliance/gdpr-how-fines-are-calculated",
+   "title": "ComplyFine: Privacy Compliance Intelligence",
+   "start": 1654,
+   "context": "",
+   "header": "",
+   "words": 119,
+   "text": "The two turnover-based tiers\nThe caps come in two tiers. Under Article 83(4), lower-tier infringements, such as breaching the obligations of controllers and processors, are capped at 10 million euros or 2% of total worldwide annual turnover of the preceding year, whichever is higher. Under Article 83(5), the most serious infringements, including the basic principles for processing, the lawful bases, and data-subject rights, are capped at 20 million euros or 4% of turnover, whichever is higher. Because the cap is the higher of a fixed sum or a turnover percentage, large groups face exposure far above the euro figures. The GDPR fines and penalties page sets out which articles sit in each tier.\nThe eleven factors in Article 83(2)"
+  },
+  {
+   "id": "P8",
+   "url": "https://gdpr-law.eu/art-83-gdpr-general-conditions-for-imposing-administrative-fines",
+   "title": "GDPR Article 83: Administrative Fines & Penalties Explained",
+   "start": 7092,
+   "context": "In this page",
+   "header": "",
+   "words": 138,
+   "text": "- Related Key Issues\n- Related Articles\n\nArt. 83(1)\n\nEach supervisory authority shall ensure that the imposition of administrative fines pursuant to this Article in respect of infringements of this Regulation referred to in paragraphs 4, 5 and 6 shall in each individual case be effective, proportionate and dissuasive.\n\nproportionality principle\n\nArt. 83(2)\n\nAdministrative fines shall, depending on the circumstances of each individual case, be imposed in addition to, or instead of, measures referred to in points (a) to (h) and (j) of Article 58(2). When deciding whether to impose an administrative fine and deciding on its amount, due regard shall be given to:\n\n1. the nature, gravity and duration of the infringement, taking into account the nature, scope or purpose of the processing and the number of data subjects affected and the level of damage they suffered;"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nUnder Article 83(5) of the EU General Data Protection Regulation, what is the fixed euro ceiling on administrative fines for the most serious infringements?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Quite the “undertaking” - CJEU considers the calculation of administrative fines under Article 83 of the GDPR)\nQuestions referred by the Vestre Landsret\nThe request for a preliminary ruling concerned the interpretation of Article 83(4) to (6) of the GDPR. Article 83(4) provides that infringements of certain provisions shall be subject to administrative fines up to €10 million, or in the case of an undertaking, up to 2% of the total worldwide annual turnover of the preceding financial year, whichever is higher. For infringements of other specified provisions, Article 83(5) provides for administrative fines up to €20 million, or in the case of an undertaking, up to 4% of the total worldwide annual turnover of the preceding financial year, whichever is higher. Article 83(6) provides for administrative fines for non-compliance with an order of a supervisory authority as referred to in Article 58(2).\n\n[P2] (from ComplyFine: Privacy Compliance Intelligence)\nCompliance checklist\n- Identify which provisions you may have infringed and whether Article 83(3) applies, because several breaches from the same or linked operations are capped at the amount for the gravest one.\n- Place the infringement in the right tier: the Article 83(4) band of 10 million euros or 2% of turnover, or the Article 83(5) band of 20 million euros or 4%.\n- Assess the Article 83(2) seriousness factors, especially the nature, gravity and duration, the intentional or negligent character, and the categories of personal data affected.\n- Weigh the aggravating and mitigating circumstances the EDPB method applies next, such as previous infringements, cooperation, and how the authority learned of the breach.\n- Document mitigation early: steps to reduce damage, cooperation with the authority, and adherence to approved codes of conduct all pull the figure down under Article 83(2).\n\n[P3] (from Administrative Fines under Article 83 GDPR)\nAdministrative Fines under Article 83 GDPR\nAs part of our series of briefings on administrative fines in Irish regulatory law, we look at the power of the Data Protection Commission (the “DPC”) under the General Data Protection Regulation (the “GDPR”) and the Data Protection Act 2018 (the “2018 Act”) to impose administrative fines for infringements of the GDPR.\nArticle 83 GDPR\n\n[P4] (from https://www.legislation.gov.uk/eur/2016/679/article/83/2016-04-27/data.xht)\n### Article 83 U.K. General conditions for imposing administrative fines\n\n1. Each supervisory authority shall ensure that the imposition of administrative fines pursuant to this Article in respect of infringements of this Regulation referred to in paragraphs 4, 5 and 6 shall in each individual case be effective, proportionate and dissuasive.\n\n2. Administrative fines shall, depending on the circumstances of each individual case, be imposed in addition to, or instead of, measures referred to in points (a) to (h) and (j) of Article 58(2). When deciding whether to impose an administrative fine and deciding on the amount of the administrative fine in each individual case due regard shall be given to the following:\n\n(a) the nature, gravity and duration of the infringement taking into account the nature scope or purpose of the processing concerned as well as the number of data subjects affected and the level of damage suffered by them;\n\n[P5] (from GDPR fines: how Article 83 penalties are calculated | Kukie.io)\nRespond to data subject requests promptly. Build internal workflows that route access, deletion, and portability requests to the right person with clear deadlines. The one-month response window under Article 12(3) is not generous - treat it as a hard deadline.\nCooperate with authorities if an investigation begins. The degree of cooperation is an explicit criterion under Article 83(2)(f), and full, prompt cooperation is one of the most effective ways to reduce a fine during the calculation process.\nShort answers on GDPR fines\nWhat is the maximum fine under GDPR Article 83?\nThe maximum depends on the type of violation. For less severe infringements under Article 83(4), the cap is EUR 10 million or 2% of global annual turnover, whichever is higher. For more serious violations under Article 83(5), it rises to EUR 20 million or 4% of global annual turnover.\n\n[P6] (from ComplyFine: Privacy Compliance Intelligence)\nSources\n- Regulation (EU) 2016/679 (GDPR), Article 83 (general conditions for imposing administrative fines), EUR-Lex\n- European Data Protection Board, Guidelines 04/2022 on the calculation of administrative fines under the GDPR\nLast verified: 2026-08-10\nInformational, not legal advice.\n\n[P7] (from ComplyFine: Privacy Compliance Intelligence)\nThe two turnover-based tiers\nThe caps come in two tiers. Under Article 83(4), lower-tier infringements, such as breaching the obligations of controllers and processors, are capped at 10 million euros or 2% of total worldwide annual turnover of the preceding year, whichever is higher. Under Article 83(5), the most serious infringements, including the basic principles for processing, the lawful bases, and data-subject rights, are capped at 20 million euros or 4% of turnover, whichever is higher. Because the cap is the higher of a fixed sum or a turnover percentage, large groups face exposure far above the euro figures. The GDPR fines and penalties page sets out which articles sit in each tier.\nThe eleven factors in Article 83(2)\n\n[P8] (from GDPR Article 83: Administrative Fines & Penalties Explained; In this page)\n- Related Key Issues\n- Related Articles\n\nArt. 83(1)\n\nEach supervisory authority shall ensure that the imposition of administrative fines pursuant to this Article in respect of infringements of this Regulation referred to in paragraphs 4, 5 and 6 shall in each individual case be effective, proportionate and dissuasive.\n\nproportionality principle\n\nArt. 83(2)\n\nAdministrative fines shall, depending on the circumstances of each individual case, be imposed in addition to, or instead of, measures referred to in points (a) to (h) and (j) of Article 58(2). When deciding whether to impose an administrative fine and deciding on its amount, due regard shall be given to:\n\n1. the nature, gravity and duration of the infringement, taking into account the nature, scope or purpose of the processing and the number of data subjects affected and the level of damage they suffered;\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1996,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1444,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search jina (Under Article 83(5) of the EU General Data Protection Regula): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Under+Article+83%285%29+of+the+EU+General+Data+Protection+Regulation%2C+what+is+the+fixed+euro+ceiling+on+administrative+fines+for+the",
+  "search jina (Under Article 83(5 EU General Data Protection Regulation fix): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Under+Article+83%285+EU+General+Data+Protection+Regulation+fixed+euro+ceiling+administrative+fines+most+serious+infringements'\nFor mor"
+ ],
+ "seconds": 28.0
+}

@@ -1,0 +1,735 @@
+{
+ "id": "gen-018",
+ "question": "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?",
+ "category": "comparison",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?",
+  "railway tunnel longer Switzerland's Gotthard Base Tunnel Japan's Seikan Tunnel long each"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.828,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "railway tunnel longer Switzerland's Gotthard Base Tunnel Japan's Seikan Tunnel long each",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.125,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "railway tunnel longer Switzerland's Gotthard Base Tunnel Japan's Seikan Tunnel long each",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.343,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.921,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.14,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "railway tunnel longer Switzerland's Gotthard Base Tunnel Japan's Seikan Tunnel long each",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.093,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 13.234,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "railway tunnel longer Switzerland's Gotthard Base Tunnel Japan's Seikan Tunnel long each",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 19.156,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "Which railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?": [
+   {
+    "rank": 1,
+    "url": "https://www.obayashi.co.jp/en/tunnelworld/lesson/no1/",
+    "title": "Tunnel No.1｜OBAYASHI TUNNEL WORLD",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/List_of_longest_railway_tunnels",
+    "title": "List of longest railway tunnels",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://sg.news.yahoo.com/worlds-longest-train-tunnel-opens-december-11-switzerland-104252048.html",
+    "title": "World's longest train tunnel opens December 11 in Switzerland - Yahoo News Singapore",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Seikan_Tunnel",
+    "title": "Seikan Tunnel",
+    "provider": "jina"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_long_tunnels_by_type",
+    "title": "List of long tunnels by type",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://civiltutorials.com/gotthard-base-tunnel",
+    "title": "Gotthard Base Tunnel (GBT Tunnel): The World’s Longest and Deepest Railway Tunnel - Civil Tutorials",
+    "provider": "tavily"
+   }
+  ],
+  "railway tunnel longer Switzerland's Gotthard Base Tunnel Japan's Seikan Tunnel long each": [
+   {
+    "rank": 1,
+    "url": "https://www.worldatlas.com/articles/which-are-the-longest-railway-tunnels-in-the-world.html",
+    "title": "The Longest Railway Tunnels In The World",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/List_of_longest_railway_tunnels",
+    "title": "List of longest railway tunnels",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.bloomberg.com/news/articles/2016-05-13/switzerland-s-st-gotthard-base-tunnel-will-be-the-world-s-longest-ever-rail-tunnel-when-it-opens-june-1st",
+    "title": "Switzerland's St. Gotthard Base Tunnel Will Be the World's Longest Ever Rail Tunnel When it Opens June 1st - Bloomberg",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/List_of_long_tunnels_by_type",
+    "title": "List of long tunnels by type",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.obayashi.co.jp/en/tunnelworld/lesson/no1/",
+    "title": "Tunnel No.1｜OBAYASHI TUNNEL WORLD",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://civiltutorials.com/gotthard-base-tunnel",
+    "title": "Gotthard Base Tunnel (GBT Tunnel): The World’s Longest and Deepest Railway Tunnel - Civil Tutorials",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Seikan_Tunnel",
+   "site": "en.wikipedia.org",
+   "title": "Seikan Tunnel",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 20063
+  },
+  {
+   "rank": 2,
+   "url": "https://www.bloomberg.com/news/articles/2016-05-13/switzerland-s-st-gotthard-base-tunnel-will-be-the-world-s-longest-ever-rail-tunnel-when-it-opens-june-1st",
+   "site": "bloomberg.com",
+   "title": "Switzerland's St. Gotthard Base Tunnel Will Be the World's Longest Ever Rail Tunnel When it Opens June 1st - Bloomberg",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 1632
+  },
+  {
+   "rank": 3,
+   "url": "https://sg.news.yahoo.com/worlds-longest-train-tunnel-opens-december-11-switzerland-104252048.html",
+   "site": "sg.news.yahoo.com",
+   "title": "World's longest train tunnel opens December 11 in Switzerland - Yahoo News Singapore",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1497
+  },
+  {
+   "rank": 4,
+   "url": "https://civiltutorials.com/gotthard-base-tunnel",
+   "site": "civiltutorials.com",
+   "title": "Gotthard Base Tunnel (GBT Tunnel): The World’s Longest and Deepest Railway Tunnel - Civil Tutorials",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 7773
+  },
+  {
+   "rank": 5,
+   "url": "https://www.worldatlas.com/articles/which-are-the-longest-railway-tunnels-in-the-world.html",
+   "site": "worldatlas.com",
+   "title": "The Longest Railway Tunnels In The World",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3746
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/List_of_longest_railway_tunnels",
+   "site": "en.wikipedia.org",
+   "title": "List of longest railway tunnels",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_long_tunnels_by_type",
+   "site": "en.wikipedia.org",
+   "title": "List of long tunnels by type",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.obayashi.co.jp/en/tunnelworld/lesson/no1/",
+   "site": "obayashi.co.jp",
+   "title": "Tunnel No.1｜OBAYASHI TUNNEL WORLD",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Seikan_Tunnel",
+   "title": "Seikan Tunnel - Wikipedia",
+   "start": 1716,
+   "context": "",
+   "header": "",
+   "words": 144,
+   "text": "By total length, the Seikan Tunnel is the world’s longest undersea tunnel, surpassing even the Channel Tunnel (although the latter has a longer undersea section at 37.9 kilometres (23.5 mi) vs 23.3 kilometres (14.5 mi) for the Seikan Tunnel).[3] It is also the deepest railway tunnel below sea level and was the deepest transport tunnel of any kind until Norway's Hitra Tunnel opened in 1994. It is the second longest main-line railway tunnel following Switzerland’s Gotthard Base Tunnel, which began operations in 2016.[4][5][6]\nHistory\n[edit]\n\n\nThe idea to connect the islands of Honshu and Hokkaido by a fixed link was proposed by the Imperial Japanese Army in the late 1920s for strategic reasons and was part of the army's idea of linking the Japanese main islands with Japanese-held Korea and the Sakhalin Islands, the latter then being divided with Japan and the Soviet Union.[7]"
+  },
+  {
+   "id": "P2",
+   "url": "https://sg.news.yahoo.com/worlds-longest-train-tunnel-opens-december-11-switzerland-104252048.html",
+   "title": "World's longest train tunnel opens December 11 in Switzerland",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 245,
+   "text": "World's longest train tunnel opens December 11 in Switzerland\nAfter its inauguration in June, the Gotthard Base Tunnel will enter into service Sunday, December 11, becoming the world's longest train tunnel and knocking Japan's Seikan Tunnel into second place.\nCovering a stretch of 57km (35.5 miles), the Gotthard Base Tunnel is longer than the Japan's Seikan Tunnel (53.85km or 33.5 miles) and the Channel Tunnel linking Britain and France (50.5km or 31.4 miles). The project took 17 years to complete and is unique due to its depth, with the tunnel reaching a maximum 2,300 meters beneath the Gotthard massif in the Swiss Alps.\nThe dual-track tunnel links northern German-speaking Switzerland with the southern Italian-speaking part of the country, connecting Erstfeld with Biasca. It will cut half an hour from journey times between Zurich and Lugano, now possible in two hours and eight minutes, which is equivalent to travel times from Zurich to Lausanne. Trains will travel at a maximum speed of 249km/h (155mph) and spend around 17 minutes in the tunnel.\nAs well as high-speed passenger trains, goods trains will also be using the new tunnel in order to reduce traffic on road routes. Tickets on the Gotthard Base Tunnel route won't cost any more than travel via the existing Gotthard panoramic rail route, which opened in 1882 and will remain in service. Both routes are included in \"Swiss Travel Pass\" and \"Eurail Pass\" schemes.\nThe project cost 12.2 billion CHF (approx. 12 billion USD)."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.worldatlas.com/articles/which-are-the-longest-railway-tunnels-in-the-world.html",
+   "title": "The Longest Railway Tunnels In The World",
+   "start": 1173,
+   "context": "",
+   "header": "",
+   "words": 165,
+   "text": "Gotthard Base Tunnel\nThe Gotthard Base Tunnel is located in Switzerland. With a total length of 35.5 miles, the Gotthard Base Tunnel is the longest railway tunnel in the world. The railway tunnel is also the deepest in the world with depths reaching 8,000 feet. Construction of the tunnel began in October 1996 and was completed in March 2010 at the cost of more than $15 billion. It started operations in December 2016. Switzerland is a mountainous country with the Alps being a large barrier in the transportation of passengers and freight. Before the tunnel’s construction, the majority of the transportation was carried out through trucking which was slow, prone to accidents and economically unviable. So in 1994, the Swiss government put in place a law requiring a majority of the freight tonnage be transferred from truck transport to railway transport which signaled the beginning of planning for the Gotthard Base Tunnel. Over 200 freight trains and 50 passenger trains use the Gotthard Base Tunnel."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.worldatlas.com/articles/which-are-the-longest-railway-tunnels-in-the-world.html",
+   "title": "The Longest Railway Tunnels In The World",
+   "start": 285,
+   "context": "",
+   "header": "",
+   "words": 151,
+   "text": "The Seikan Tunnel is a dual gauge railway tunnel located in Japan which connects the islands of Hokkaido and Honshu. Stretching over 33 miles, the Seikan Tunnel is the longest railway undersea tunnel and is the second longest railway tunnel after the Swiss Gotthard Base Tunnel. The railway tunnel is also the deepest in the world with a depth of 459 feet below the sea level. Before the Seikan Tunnel was constructed, people would cross the two islands by use of five ferries. However, after the Second World War, the Japanese economy saw double-digit growth and with it came an influx of traffic which overwhelmed the ferry service. This issue prompted the Japanese government to seek an alternative, and hence the idea of the undersea railway tunnel was conceived. The tunnel was constructed by the Japanese government in 1971 and was opened in 1988 at the cost of about $3.6 billion."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.bloomberg.com/news/articles/2016-05-13/switzerland-s-st-gotthard-base-tunnel-will-be-the-world-s-longest-ever-rail-tunnel-when-it-opens-june-1st",
+   "title": "Switzerland's St. Gotthard Base Tunnel Will Be the World's Longest Ever Rail Tunnel When it Opens June 1st - Bloomberg",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 228,
+   "text": "# Switzerland Is Opening the World's Longest-Ever Rail Tunnel\n\nThey may look stunning, but for Europeans, the Alps can be a real pain in the neck. Reaching to just under 16,000 feet, the mountain range forms a thick wall across the continent’s West and center, dividing countries and making much European long-distance travel laborious and slow. Nowadays, the mountains are of course breached by several major tunnels and highways, a network that has brought hitherto remote valleys within several hours’ journey of major cities. The Alps, nonetheless, still form a speed-slowing barrier between Southern and Northern Europe even today. Starting June 1st, however, that barrier should be considerably less impenetrable.\n\nThat’s because next month, Switzerland is opening the longest railway tunnel ever constructed. At a length of 35.5 miles, the new [Gotthard Base Tunnel](https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel) burrows deep beneath the mountains to connect Switzerland’s German- and Italian-speaking regions, ultimately linking the Swiss lowlands with the North Italian plain. It exceeds the length of its longest predecessor, Japan’s [Seikan Tunnel](https://en.wikipedia.org/wiki/Seikan_Tunnel), by a little over three kilometers (1.9 miles). Running at up to 8,000 feet below mountain peaks at times, it also runs deeper below ground level than any other tunnel yet built. So great is the amount of rock and rubble created by the excavation—over 28 million tons—that [steep artificial hills](http://www.bilanz.ch/bildergalerie/der-gotthard-basistunnel-zahlen) have been created in the valleys at the tunnel’s mouth."
+  },
+  {
+   "id": "P6",
+   "url": "https://civiltutorials.com/gotthard-base-tunnel",
+   "title": "Gotthard Base Tunnel (GBT Tunnel): The World’s Longest and Deepest Railway Tunnel - Civil Tutorials",
+   "start": 4246,
+   "context": "## **GBT Tunnel vs Other Major Tunnels**",
+   "header": "| **Tunnel Name** | **Country** | **Length (km)** | **Type** |\n|---|---|---|---|",
+   "words": 81,
+   "text": "| Gotthard Base Tunnel (GBT) | Switzerland | 57.1 | Railway |\n| Seikan Tunnel | Japan | 53.9 | Railway |\n| Channel Tunnel | UK–France | 50.5 | Rail + Vehicle |\n| Lötschberg Base Tunnel | Switzerland | 34.6 | Railway |\n| This comparison shows that the **GBT Tunnel** remains the longest and most advanced railway tunnel in the world, surpassing Japan’s Seikan Tunnel and Europe’s Channel Tunnel in both length and technology. |  |  |  |"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Seikan_Tunnel",
+   "title": "Seikan Tunnel - Wikipedia",
+   "start": 806,
+   "context": "",
+   "header": "",
+   "words": 139,
+   "text": "The Seikan Tunnel (Japanese: 青函トンネル, Seikan Tonneru or 青函隧道, Seikan Zuidō) is a 53.85-kilometre (33.5-mile) dual-gauge railway tunnel in Japan, with a 23.3-kilometre (14.5-mile) segment running beneath the seabed of the Tsugaru Strait, which separates Aomori Prefecture on Honshu, Japan's main island, from the northern island of Hokkaido. The tunnel's track level lies approximately 100 metres (330 ft) below the seabed and 240 metres (790 ft) below sea level.[2] Following several decades of planning and construction, the tunnel opened on 13 March 1988.\nThe Seikan Tunnel forms part of the standard-gauge Hokkaido Shinkansen as well as the narrow-gauge Kaikyō Line operated by the Hokkaido Railway Company (JR Hokkaido). Its name, \"Seikan,\" is derived from the on'yomi readings of the first characters of Aomori (青森), the nearest major city in Honshu, and Hakodate (函館), the nearest major city in Hokkaido."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Seikan_Tunnel",
+   "title": "Seikan Tunnel - Wikipedia",
+   "start": 14796,
+   "context": "References",
+   "header": "",
+   "words": 130,
+   "text": "- ↑ \"Switzerland Is Opening the World's Longest-Ever Rail Tunnel\". Bloomberg.com. 13 May 2016. Archived from the original on 13 March 2017. Retrieved 13 May 2016.\n- 1 2 3 4 5 \"World's longest tunnel to link Japanese islands\". The Straits Times. 7 May 1980.\n- 1 2 3 4 5 6 7 8 9 10 11 Matsuo, S. (1986). \"An overview of the Seikan Tunnel Project Under the Ocean\". Tunnelling and Underground Space Technology. 1 (3–4): 323–331. doi:10.1016/0886-7798(86)90015-5.\n- 1 2 3 \"An engineering marvel for the 21st century\". The Straits Times. 24 April 1988.\n- ↑ Haberman, Clyde (19 March 1985). \"JAPANESE SEE NO LIGHT AT END OF LONGEST TUNNEL\". The New York Times. ISSN 0362-4331. Archived from the original on 20 March 2025. Retrieved 20 March 2025."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich railway tunnel is longer, Switzerland's Gotthard Base Tunnel or Japan's Seikan Tunnel, and how long is each?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Seikan Tunnel - Wikipedia)\nBy total length, the Seikan Tunnel is the world’s longest undersea tunnel, surpassing even the Channel Tunnel (although the latter has a longer undersea section at 37.9 kilometres (23.5 mi) vs 23.3 kilometres (14.5 mi) for the Seikan Tunnel).[3] It is also the deepest railway tunnel below sea level and was the deepest transport tunnel of any kind until Norway's Hitra Tunnel opened in 1994. It is the second longest main-line railway tunnel following Switzerland’s Gotthard Base Tunnel, which began operations in 2016.[4][5][6]\nHistory\n[edit]\n\n\nThe idea to connect the islands of Honshu and Hokkaido by a fixed link was proposed by the Imperial Japanese Army in the late 1920s for strategic reasons and was part of the army's idea of linking the Japanese main islands with Japanese-held Korea and the Sakhalin Islands, the latter then being divided with Japan and the Soviet Union.[7]\n\n[P2] (from World's longest train tunnel opens December 11 in Switzerland)\nWorld's longest train tunnel opens December 11 in Switzerland\nAfter its inauguration in June, the Gotthard Base Tunnel will enter into service Sunday, December 11, becoming the world's longest train tunnel and knocking Japan's Seikan Tunnel into second place.\nCovering a stretch of 57km (35.5 miles), the Gotthard Base Tunnel is longer than the Japan's Seikan Tunnel (53.85km or 33.5 miles) and the Channel Tunnel linking Britain and France (50.5km or 31.4 miles). The project took 17 years to complete and is unique due to its depth, with the tunnel reaching a maximum 2,300 meters beneath the Gotthard massif in the Swiss Alps.\nThe dual-track tunnel links northern German-speaking Switzerland with the southern Italian-speaking part of the country, connecting Erstfeld with Biasca. It will cut half an hour from journey times between Zurich and Lugano, now possible in two hours and eight minutes, which is equivalent to travel times from Zurich to Lausanne. Trains will travel at a maximum speed of 249km/h (155mph) and spend around 17 minutes in the tunnel.\nAs well as high-speed passenger trains, goods trains will also be using the new tunnel in order to reduce traffic on road routes. Tickets on the Gotthard Base Tunnel route won't cost any more than travel via the existing Gotthard panoramic rail route, which opened in 1882 and will remain in service. Both routes are included in \"Swiss Travel Pass\" and \"Eurail Pass\" schemes.\nThe project cost 12.2 billion CHF (approx. 12 billion USD).\n\n[P3] (from The Longest Railway Tunnels In The World)\nGotthard Base Tunnel\nThe Gotthard Base Tunnel is located in Switzerland. With a total length of 35.5 miles, the Gotthard Base Tunnel is the longest railway tunnel in the world. The railway tunnel is also the deepest in the world with depths reaching 8,000 feet. Construction of the tunnel began in October 1996 and was completed in March 2010 at the cost of more than $15 billion. It started operations in December 2016. Switzerland is a mountainous country with the Alps being a large barrier in the transportation of passengers and freight. Before the tunnel’s construction, the majority of the transportation was carried out through trucking which was slow, prone to accidents and economically unviable. So in 1994, the Swiss government put in place a law requiring a majority of the freight tonnage be transferred from truck transport to railway transport which signaled the beginning of planning for the Gotthard Base Tunnel. Over 200 freight trains and 50 passenger trains use the Gotthard Base Tunnel.\n\n[P4] (from The Longest Railway Tunnels In The World)\nThe Seikan Tunnel is a dual gauge railway tunnel located in Japan which connects the islands of Hokkaido and Honshu. Stretching over 33 miles, the Seikan Tunnel is the longest railway undersea tunnel and is the second longest railway tunnel after the Swiss Gotthard Base Tunnel. The railway tunnel is also the deepest in the world with a depth of 459 feet below the sea level. Before the Seikan Tunnel was constructed, people would cross the two islands by use of five ferries. However, after the Second World War, the Japanese economy saw double-digit growth and with it came an influx of traffic which overwhelmed the ferry service. This issue prompted the Japanese government to seek an alternative, and hence the idea of the undersea railway tunnel was conceived. The tunnel was constructed by the Japanese government in 1971 and was opened in 1988 at the cost of about $3.6 billion.\n\n[P5] (from Switzerland's St. Gotthard Base Tunnel Will Be the World's Longest Ever Rail Tunnel When it Opens June 1st - Bloomberg)\n# Switzerland Is Opening the World's Longest-Ever Rail Tunnel\n\nThey may look stunning, but for Europeans, the Alps can be a real pain in the neck. Reaching to just under 16,000 feet, the mountain range forms a thick wall across the continent’s West and center, dividing countries and making much European long-distance travel laborious and slow. Nowadays, the mountains are of course breached by several major tunnels and highways, a network that has brought hitherto remote valleys within several hours’ journey of major cities. The Alps, nonetheless, still form a speed-slowing barrier between Southern and Northern Europe even today. Starting June 1st, however, that barrier should be considerably less impenetrable.\n\nThat’s because next month, Switzerland is opening the longest railway tunnel ever constructed. At a length of 35.5 miles, the new [Gotthard Base Tunnel](https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel) burrows deep beneath the mountains to connect Switzerland’s German- and Italian-speaking regions, ultimately linking the Swiss lowlands with the North Italian plain. It exceeds the length of its longest predecessor, Japan’s [Seikan Tunnel](https://en.wikipedia.org/wiki/Seikan_Tunnel), by a little over three kilometers (1.9 miles). Running at up to 8,000 feet below mountain peaks at times, it also runs deeper below ground level than any other tunnel yet built. So great is the amount of rock and rubble created by the excavation—over 28 million tons—that [steep artificial hills](http://www.bilanz.ch/bildergalerie/der-gotthard-basistunnel-zahlen) have been created in the valleys at the tunnel’s mouth.\n\n[P6] (from Gotthard Base Tunnel (GBT Tunnel): The World’s Longest and Deepest Railway Tunnel - Civil Tutorials; ## **GBT Tunnel vs Other Major Tunnels**)\n| **Tunnel Name** | **Country** | **Length (km)** | **Type** |\n|---|---|---|---|\n| Gotthard Base Tunnel (GBT) | Switzerland | 57.1 | Railway |\n| Seikan Tunnel | Japan | 53.9 | Railway |\n| Channel Tunnel | UK–France | 50.5 | Rail + Vehicle |\n| Lötschberg Base Tunnel | Switzerland | 34.6 | Railway |\n| This comparison shows that the **GBT Tunnel** remains the longest and most advanced railway tunnel in the world, surpassing Japan’s Seikan Tunnel and Europe’s Channel Tunnel in both length and technology. |  |  |  |\n\n[P7] (from Seikan Tunnel - Wikipedia)\nThe Seikan Tunnel (Japanese: 青函トンネル, Seikan Tonneru or 青函隧道, Seikan Zuidō) is a 53.85-kilometre (33.5-mile) dual-gauge railway tunnel in Japan, with a 23.3-kilometre (14.5-mile) segment running beneath the seabed of the Tsugaru Strait, which separates Aomori Prefecture on Honshu, Japan's main island, from the northern island of Hokkaido. The tunnel's track level lies approximately 100 metres (330 ft) below the seabed and 240 metres (790 ft) below sea level.[2] Following several decades of planning and construction, the tunnel opened on 13 March 1988.\nThe Seikan Tunnel forms part of the standard-gauge Hokkaido Shinkansen as well as the narrow-gauge Kaikyō Line operated by the Hokkaido Railway Company (JR Hokkaido). Its name, \"Seikan,\" is derived from the on'yomi readings of the first characters of Aomori (青森), the nearest major city in Honshu, and Hakodate (函館), the nearest major city in Hokkaido.\n\n[P8] (from Seikan Tunnel - Wikipedia; References)\n- ↑ \"Switzerland Is Opening the World's Longest-Ever Rail Tunnel\". Bloomberg.com. 13 May 2016. Archived from the original on 13 March 2017. Retrieved 13 May 2016.\n- 1 2 3 4 5 \"World's longest tunnel to link Japanese islands\". The Straits Times. 7 May 1980.\n- 1 2 3 4 5 6 7 8 9 10 11 Matsuo, S. (1986). \"An overview of the Seikan Tunnel Project Under the Ocean\". Tunnelling and Underground Space Technology. 1 (3–4): 323–331. doi:10.1016/0886-7798(86)90015-5.\n- 1 2 3 \"An engineering marvel for the 21st century\". The Straits Times. 24 April 1988.\n- ↑ Haberman, Clyde (19 March 1985). \"JAPANESE SEE NO LIGHT AT END OF LONGEST TUNNEL\". The New York Times. ISSN 0362-4331. Archived from the original on 20 March 2025. Retrieved 20 March 2025.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2700,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2148,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 24.1
+}

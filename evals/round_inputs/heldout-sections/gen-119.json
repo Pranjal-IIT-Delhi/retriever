@@ -1,0 +1,757 @@
+{
+ "id": "gen-119",
+ "question": "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?",
+ "category": "unanswerable",
+ "as_of": "2026-12-15",
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?",
+  "wreck Amelia Earhart's Lockheed Electra lie"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.953,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.953,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Where+exactly+does+the+wreck+of+Amelia+Earhart%27s+Lockheed+Electra+lie%3F'\nFor more information check: https://developer.mozilla.org/"
+  },
+  {
+   "provider": "tavily",
+   "query": "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.093,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "wreck Amelia Earhart's Lockheed Electra lie",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.093,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "wreck Amelia Earhart's Lockheed Electra lie",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.093,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "wreck Amelia Earhart's Lockheed Electra lie",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 1.734,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=wreck+Amelia+Earhart%27s+Lockheed+Electra+lie'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/40"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 12.422,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "wreck Amelia Earhart's Lockheed Electra lie",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 18.547,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "jina": 2,
+  "tavily": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?": [
+   {
+    "rank": 1,
+    "url": "https://www.nationalgeographic.com/history/article/amelia-earhart-plane-nikumaroro-taraia-object",
+    "title": "The 'Taraia Object' Isn’t Amelia Earhart’s Plane. So What Is It? | National Geographic",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "http://www.key.aero/article/has-amelia-earharts-electra-been-found",
+    "title": "Has Amelia Earhart’s Electra been found?",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Howland_Island",
+    "title": "Howland Island",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://purdue.edu/newsroom/2026/Q4/search-for-amelia-earharts-plane-continues-after-taraia-object-expedition-on-nikumaroro-rules-out-latest-hypothesis/",
+    "title": "Search for Amelia Earhart’s plane continues after Taraia Object expedition on Nikumaroro rules out latest hypothesis - News",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.mightytravels.com/2024/08/tracing-amelia-earharts-legacy-7-key-locations-connected-to-her-lockheed-electra-10-e",
+    "title": "Tracing Amelia Earhart's Legacy 7 Key Locations Connected to Her Lockheed Electra 10-E | Mighty Travels",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/List_of_missing_aircraft",
+    "title": "List of missing aircraft",
+    "provider": "wikipedia"
+   }
+  ],
+  "wreck Amelia Earhart's Lockheed Electra lie": [
+   {
+    "rank": 1,
+    "url": "https://www.purdue.edu/newsroom/2026/Q4/search-for-amelia-earharts-plane-continues-after-taraia-object-expedition-on-nikumaroro-rules-out-latest-hypothesis/",
+    "title": "Search for Amelia Earhart’s plane continues after Taraia Object expedition on Nikumaroro rules out latest hypothesis - News",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Howland_Island",
+    "title": "Howland Island",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.newsweek.com/amelia-earhart-search-setback-expedition-rules-out-taraia-object-theory-12586588",
+    "title": "Amelia Earhart Search Hits Setback as New Expedition Rules Out Key Theory",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://pacificwrecks.com/aircraft/electra/earhart/index.html",
+    "title": "Pacific Wrecks - Amelia Earhart myths and unsupported claims about her fate",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_missing_aircraft",
+    "title": "List of missing aircraft",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.livescience.com/archaeology/no-scientists-didnt-find-amelia-earharts-missing-plane-heres-what-they-did-find",
+    "title": "No, scientists didn't find Amelia Earhart's 'missing plane' — here's what they did find | Live Science",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.mightytravels.com/2024/08/tracing-amelia-earharts-legacy-7-key-locations-connected-to-her-lockheed-electra-10-e",
+   "site": "mightytravels.com",
+   "title": "Tracing Amelia Earhart's Legacy 7 Key Locations Connected to Her Lockheed Electra 10-E | Mighty Travels",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19880
+  },
+  {
+   "rank": 2,
+   "url": "http://www.key.aero/article/has-amelia-earharts-electra-been-found",
+   "site": "key.aero",
+   "title": "Has Amelia Earhart’s Electra been found?",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 1948
+  },
+  {
+   "rank": 3,
+   "url": "https://pacificwrecks.com/aircraft/electra/earhart/index.html",
+   "site": "pacificwrecks.com",
+   "title": "Pacific Wrecks - Amelia Earhart myths and unsupported claims about her fate",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 16215
+  },
+  {
+   "rank": 4,
+   "url": "https://www.newsweek.com/amelia-earhart-search-setback-expedition-rules-out-taraia-object-theory-12586588",
+   "site": "newsweek.com",
+   "title": "Amelia Earhart Search Hits Setback as New Expedition Rules Out Key Theory",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13073
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Howland_Island",
+   "site": "en.wikipedia.org",
+   "title": "Howland Island",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 30108
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/List_of_missing_aircraft",
+   "site": "en.wikipedia.org",
+   "title": "List of missing aircraft",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 111707
+  },
+  {
+   "rank": 7,
+   "url": "https://www.nationalgeographic.com/history/article/amelia-earhart-plane-nikumaroro-taraia-object",
+   "site": "nationalgeographic.com",
+   "title": "The 'Taraia Object' Isn’t Amelia Earhart’s Plane. So What Is It? | National Geographic",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7439
+  },
+  {
+   "rank": 8,
+   "url": "https://www.purdue.edu/newsroom/2026/Q4/search-for-amelia-earharts-plane-continues-after-taraia-object-expedition-on-nikumaroro-rules-out-latest-hypothesis/",
+   "site": "purdue.edu",
+   "title": "Search for Amelia Earhart’s plane continues after Taraia Object expedition on Nikumaroro rules out latest hypothesis - News",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9512
+  },
+  {
+   "rank": 9,
+   "url": "https://www.livescience.com/archaeology/no-scientists-didnt-find-amelia-earharts-missing-plane-heres-what-they-did-find",
+   "site": "livescience.com",
+   "title": "No, scientists didn't find Amelia Earhart's 'missing plane' — here's what they did find | Live Science",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3982
+  }
+ ],
+ "not_picked": [
+  {
+   "rank": 4,
+   "url": "https://purdue.edu/newsroom/2026/Q4/search-for-amelia-earharts-plane-continues-after-taraia-object-expedition-on-nikumaroro-rules-out-latest-hypothesis/",
+   "title": "Search for Amelia Earhart’s plane continues after Taraia Object expedition on Nikumaroro rules out latest hypothesis - News",
+   "provider": "exa",
+   "query": "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?",
+   "verdict": "not picked"
+  }
+ ],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.mightytravels.com/2024/08/tracing-amelia-earharts-legacy-7-key-locations-connected-to-her-lockheed-electra-10-e",
+   "title": "Tracing Amelia Earhart's Legacy 7 Key Locations Connected to Her Lockheed Electra 10-E",
+   "start": 5725,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "The legacy of Earhart's final flight and the enduring fascination with her disappearance continue to captivate aviation enthusiasts and historians alike.\nHowland Island was an uninhabited coral atoll in the central Pacific Ocean, measuring just 6 square miles, yet it was meticulously chosen as the critical refueling stop for Amelia Earhart's ambitious around-the-world flight in\nThe island's remote location, midway between Australia and Hawaii, made it an ideal waypoint for Earhart's Lockheed Electra 10-E, but its tiny size and lack of natural landmarks posed significant challenges for navigation and landing.\nIntriguingly, recent sonar surveys have detected what appears to be the wreckage of Earhart's Lockheed Electra approximately 100 miles from Howland Island, suggesting a possible emergency landing or ditching in the surrounding waters."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.mightytravels.com/2024/08/tracing-amelia-earharts-legacy-7-key-locations-connected-to-her-lockheed-electra-10-e",
+   "title": "Tracing Amelia Earhart's Legacy 7 Key Locations Connected to Her Lockheed Electra 10-E",
+   "start": 4823,
+   "context": "",
+   "header": "",
+   "words": 129,
+   "text": "Howland Island was intended to be a crucial refueling stop for Amelia Earhart's historic around-the-world flight in 1937.\nLocated in the central Pacific Ocean, the island was a critical waypoint for her Lockheed Electra 10-E aircraft.\nHowever, despite extensive search efforts, Earhart and her navigator, Fred Noonan, never reached the island, sparking one of aviation's greatest mysteries.\nRecent developments suggest that sonar imagery may have identified wreckage resembling Earhart's plane near Howland, reigniting hopes of solving the enduring puzzle surrounding her disappearance.\nThe search for Earhart's aircraft was one of the largest maritime operations in history, but it yielded no conclusive results.\nResearchers continue to explore various theories, including the possibility that Earhart may have landed in desperation at the Marshall Islands' Mili Atoll after failing to reach Howland."
+  },
+  {
+   "id": "P3",
+   "url": "http://www.key.aero/article/has-amelia-earharts-electra-been-found",
+   "title": "Has Amelia Earhart’s Electra been found?",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 327,
+   "text": "South Carolina sonar specialists Deep Sea Vision may have located the final resting place of Amelia Earhart’s long-lost Lockheed 10-E Electra Special\nThe aircraft was last seen taking off from Lae, New Guinea around 1000hrs on July 2, 1937, while being piloted by the famed aviatrix with navigator Fred Noonan during the final stages of her record-setting attempt to become the first woman to circumnavigate the globe. Bound for Howland Island 2,243nm to the northeast across the South Pacific Ocean (including the International Date Line), they were never seen again. Their disappearance remains one of the biggest mysteries in aviation.\n \nNow, some 76 years later, the company has discovered what appears to be the remains of an aeroplane, both the shape and size of an Electra, more than 16,000ft underwater within 100 miles of Howland Island. But more exploration is required to confirm the identity of the wreck.\n \nTerry Romeo, a former USAF intelligence officer and current CEO of Deep Sea Vision noted that his $11m expedition to search was based on the ‘Date Line Theory’. Suggested in 2010, this theory attributes Earhart’s disappearance to simply forgetting to turn the calendar back one day after the aircraft passed the International Date Line. In doing so, celestial navigation would have suffered a gross westward error of 60 miles.\nBegun in September 2023 and covering 5,200 square miles of the ocean floor, Deep Sea Vision’s search collected hundreds of terabytes of sonar data and images. While the image showing the object was captured about a month into the search, the team didn’t discover it until the tail end of the expedition – making it impractical to turn back to for a closer look. Deep Sea Vision has announced it will revisit the site – the exact location of which is being kept under wraps – either later this year or early next. Could we be one step closer to bringing one of the greatest aviation stories to a close?"
+  },
+  {
+   "id": "P4",
+   "url": "https://www.mightytravels.com/2024/08/tracing-amelia-earharts-legacy-7-key-locations-connected-to-her-lockheed-electra-10-e",
+   "title": "Tracing Amelia Earhart's Legacy 7 Key Locations Connected to Her Lockheed Electra 10-E",
+   "start": 7491,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "This crucial refueling stop in Lae marked a critical point in their journey, as they were expected to reach Howland Island after departing, but sadly lost contact with the world approximately 19 hours into the flight.\nThe search for any clues or potential wreckage of Earhart's Lockheed Electra 10E near Lae and Howland Island continues to be a key focus in the ongoing efforts to unravel the mystery surrounding her disappearance.\nLae Airfield in Papua New Guinea was the last known location of Amelia Earhart and her navigator, Fred Noonan, before they disappeared over the Pacific Ocean on July 2, The duo had refueled their Lockheed Electra 10-E aircraft at this remote airfield before embarking on the fateful final leg of their around-the-world flight."
+  },
+  {
+   "id": "P5",
+   "url": "https://pacificwrecks.com/aircraft/electra/earhart/index.html",
+   "title": "Pacific Wrecks - Amelia Earhart myths and unsupported claims about her fate",
+   "start": 14944,
+   "context": "",
+   "header": "",
+   "words": 136,
+   "text": "New Britain Island (West New Britain)\nClaim: Earhart's Electra crashed in West New Britain Province in Papua New Guinea\nClaim:  The crash site of a Lockheed plane is Earhart's Electra. This claim was published in several Papua New Guinea news sources including the Post-Courier by Barney Orere, LoopPNG \"West New Britain may hold clue Amelia Earhart’s mystery\" by Alfred Kaniniba February 12, 2017 and LoopPNG \"Interesting debate on Amelia Earhart’s crash theory\" by Alfred Kaniniba February 19, 2017 includes photograph of wreckage with \"Regina Coeli\".\nFacts:  The crash site described in all news stories is Lockheed P-38H \"Regina Coeli\" 42-66856 crashed December 18, 1943 pilot 1st Lt William G. Jeakle who bailed out and  was rescued. The published photographs include the nose art with \"Regina Coeli\" visible. This is a crash site from World War II."
+  },
+  {
+   "id": "P6",
+   "url": "https://pacificwrecks.com/aircraft/electra/earhart/index.html",
+   "title": "Pacific Wrecks - Amelia Earhart myths and unsupported claims about her fate",
+   "start": 15799,
+   "context": "",
+   "header": "",
+   "words": 71,
+   "text": "Bougainville\nClaim:  Earhart crashed into the sea off Buka Island in Bougainville Province\nDuring the 2010s, this myth was spawned off the New Britain myth, residents of Papua New Guinea claimed an aircraft wreck in the sea off Buka Island is Earhart's Electra.\nFacts: No evidence has ever been produced to identify the claimed aircraft to be a Electra. Rather, it is a twin engined aircraft wreck from World War II."
+  },
+  {
+   "id": "P7",
+   "url": "https://pacificwrecks.com/aircraft/electra/earhart/index.html",
+   "title": "Pacific Wrecks - Amelia Earhart myths and unsupported claims about her fate",
+   "start": 8507,
+   "context": "",
+   "header": "",
+   "words": 119,
+   "text": "New Britain Island (East New Britain)\nClaim: Earhart went down on New Britain Island in Papua New Guinea\nClaim:  During a 1945 patrol, Australian Army Corporal Don Angwin saw aircraft wreckage on New Britain, 40 miles southwest of Rabaul. He recalled seeing 'Pratt & Whitney' and finding a metal tag. After reporting the wreck, another member of his unit recorded notations on a map including 'Ref 600 H/P S3H1 C/N1055'.  This map was acquired by Angwin in 1993.  During 1990, after seeing a TV documentary about Amelia Earhart, he contacted researchers and told his story in several Australian newspapers.  Angwin, who died in 2001, never refuted his belief that the aircraft wreck he saw in 1945 was Earhart's Electra."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.purdue.edu/newsroom/2026/Q4/search-for-amelia-earharts-plane-continues-after-taraia-object-expedition-on-nikumaroro-rules-out-latest-hypothesis/",
+   "title": "Search for Amelia Earhart’s plane continues after Taraia Object expedition on Nikumaroro rules out latest hypothesis",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "Search for Amelia Earhart’s plane continues after Taraia Object expedition on Nikumaroro rules out latest hypothesis\n \nPortrait of Amelia Earhart wearing flying helmet and jacket, 1922; same photo used in Earhart’s 1923 pilot’s license, issued by the Federation Aeronautique Internationale and National Aeronautics Association of U.S.A. Inc. (Photo provided by Purdue University Libraries, Archives and Special Collections/George Palmer Putnam Collection of Amelia Earhart Papers)\nNIKUMARORO, Kiribati — The Taraia Object expedition, a joint effort by the Archaeological Legacy Institute (ALI), Purdue Research Foundation and Purdue University, announced Monday, Oct. 19, local time that it found no conclusive evidence to confirm a hypothesis that wreckage from Amelia Earhart’s Lockheed Electra 10-E was in a lagoon on a remote atoll in the South Pacific. Nikumaroro is 17 hours ahead of Eastern time in the U.S."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhere exactly does the wreck of Amelia Earhart's Lockheed Electra lie?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Tracing Amelia Earhart's Legacy 7 Key Locations Connected to Her Lockheed Electra 10-E)\nThe legacy of Earhart's final flight and the enduring fascination with her disappearance continue to captivate aviation enthusiasts and historians alike.\nHowland Island was an uninhabited coral atoll in the central Pacific Ocean, measuring just 6 square miles, yet it was meticulously chosen as the critical refueling stop for Amelia Earhart's ambitious around-the-world flight in\nThe island's remote location, midway between Australia and Hawaii, made it an ideal waypoint for Earhart's Lockheed Electra 10-E, but its tiny size and lack of natural landmarks posed significant challenges for navigation and landing.\nIntriguingly, recent sonar surveys have detected what appears to be the wreckage of Earhart's Lockheed Electra approximately 100 miles from Howland Island, suggesting a possible emergency landing or ditching in the surrounding waters.\n\n[P2] (from Tracing Amelia Earhart's Legacy 7 Key Locations Connected to Her Lockheed Electra 10-E)\nHowland Island was intended to be a crucial refueling stop for Amelia Earhart's historic around-the-world flight in 1937.\nLocated in the central Pacific Ocean, the island was a critical waypoint for her Lockheed Electra 10-E aircraft.\nHowever, despite extensive search efforts, Earhart and her navigator, Fred Noonan, never reached the island, sparking one of aviation's greatest mysteries.\nRecent developments suggest that sonar imagery may have identified wreckage resembling Earhart's plane near Howland, reigniting hopes of solving the enduring puzzle surrounding her disappearance.\nThe search for Earhart's aircraft was one of the largest maritime operations in history, but it yielded no conclusive results.\nResearchers continue to explore various theories, including the possibility that Earhart may have landed in desperation at the Marshall Islands' Mili Atoll after failing to reach Howland.\n\n[P3] (from Has Amelia Earhart’s Electra been found?)\nSouth Carolina sonar specialists Deep Sea Vision may have located the final resting place of Amelia Earhart’s long-lost Lockheed 10-E Electra Special\nThe aircraft was last seen taking off from Lae, New Guinea around 1000hrs on July 2, 1937, while being piloted by the famed aviatrix with navigator Fred Noonan during the final stages of her record-setting attempt to become the first woman to circumnavigate the globe. Bound for Howland Island 2,243nm to the northeast across the South Pacific Ocean (including the International Date Line), they were never seen again. Their disappearance remains one of the biggest mysteries in aviation.\n \nNow, some 76 years later, the company has discovered what appears to be the remains of an aeroplane, both the shape and size of an Electra, more than 16,000ft underwater within 100 miles of Howland Island. But more exploration is required to confirm the identity of the wreck.\n \nTerry Romeo, a former USAF intelligence officer and current CEO of Deep Sea Vision noted that his $11m expedition to search was based on the ‘Date Line Theory’. Suggested in 2010, this theory attributes Earhart’s disappearance to simply forgetting to turn the calendar back one day after the aircraft passed the International Date Line. In doing so, celestial navigation would have suffered a gross westward error of 60 miles.\nBegun in September 2023 and covering 5,200 square miles of the ocean floor, Deep Sea Vision’s search collected hundreds of terabytes of sonar data and images. While the image showing the object was captured about a month into the search, the team didn’t discover it until the tail end of the expedition – making it impractical to turn back to for a closer look. Deep Sea Vision has announced it will revisit the site – the exact location of which is being kept under wraps – either later this year or early next. Could we be one step closer to bringing one of the greatest aviation stories to a close?\n\n[P4] (from Tracing Amelia Earhart's Legacy 7 Key Locations Connected to Her Lockheed Electra 10-E)\nThis crucial refueling stop in Lae marked a critical point in their journey, as they were expected to reach Howland Island after departing, but sadly lost contact with the world approximately 19 hours into the flight.\nThe search for any clues or potential wreckage of Earhart's Lockheed Electra 10E near Lae and Howland Island continues to be a key focus in the ongoing efforts to unravel the mystery surrounding her disappearance.\nLae Airfield in Papua New Guinea was the last known location of Amelia Earhart and her navigator, Fred Noonan, before they disappeared over the Pacific Ocean on July 2, The duo had refueled their Lockheed Electra 10-E aircraft at this remote airfield before embarking on the fateful final leg of their around-the-world flight.\n\n[P5] (from Pacific Wrecks - Amelia Earhart myths and unsupported claims about her fate)\nNew Britain Island (West New Britain)\nClaim: Earhart's Electra crashed in West New Britain Province in Papua New Guinea\nClaim:  The crash site of a Lockheed plane is Earhart's Electra. This claim was published in several Papua New Guinea news sources including the Post-Courier by Barney Orere, LoopPNG \"West New Britain may hold clue Amelia Earhart’s mystery\" by Alfred Kaniniba February 12, 2017 and LoopPNG \"Interesting debate on Amelia Earhart’s crash theory\" by Alfred Kaniniba February 19, 2017 includes photograph of wreckage with \"Regina Coeli\".\nFacts:  The crash site described in all news stories is Lockheed P-38H \"Regina Coeli\" 42-66856 crashed December 18, 1943 pilot 1st Lt William G. Jeakle who bailed out and  was rescued. The published photographs include the nose art with \"Regina Coeli\" visible. This is a crash site from World War II.\n\n[P6] (from Pacific Wrecks - Amelia Earhart myths and unsupported claims about her fate)\nBougainville\nClaim:  Earhart crashed into the sea off Buka Island in Bougainville Province\nDuring the 2010s, this myth was spawned off the New Britain myth, residents of Papua New Guinea claimed an aircraft wreck in the sea off Buka Island is Earhart's Electra.\nFacts: No evidence has ever been produced to identify the claimed aircraft to be a Electra. Rather, it is a twin engined aircraft wreck from World War II.\n\n[P7] (from Pacific Wrecks - Amelia Earhart myths and unsupported claims about her fate)\nNew Britain Island (East New Britain)\nClaim: Earhart went down on New Britain Island in Papua New Guinea\nClaim:  During a 1945 patrol, Australian Army Corporal Don Angwin saw aircraft wreckage on New Britain, 40 miles southwest of Rabaul. He recalled seeing 'Pratt & Whitney' and finding a metal tag. After reporting the wreck, another member of his unit recorded notations on a map including 'Ref 600 H/P S3H1 C/N1055'.  This map was acquired by Angwin in 1993.  During 1990, after seeing a TV documentary about Amelia Earhart, he contacted researchers and told his story in several Australian newspapers.  Angwin, who died in 2001, never refuted his belief that the aircraft wreck he saw in 1945 was Earhart's Electra.\n\n[P8] (from Search for Amelia Earhart’s plane continues after Taraia Object expedition on Nikumaroro rules out latest hypothesis)\nSearch for Amelia Earhart’s plane continues after Taraia Object expedition on Nikumaroro rules out latest hypothesis\n \nPortrait of Amelia Earhart wearing flying helmet and jacket, 1922; same photo used in Earhart’s 1923 pilot’s license, issued by the Federation Aeronautique Internationale and National Aeronautics Association of U.S.A. Inc. (Photo provided by Purdue University Libraries, Archives and Special Collections/George Palmer Putnam Collection of Amelia Earhart Papers)\nNIKUMARORO, Kiribati — The Taraia Object expedition, a joint effort by the Archaeological Legacy Institute (ALI), Purdue Research Foundation and Purdue University, announced Monday, Oct. 19, local time that it found no conclusive evidence to confirm a hypothesis that wreckage from Amelia Earhart’s Lockheed Electra 10-E was in a lagoon on a remote atoll in the South Pacific. Nikumaroro is 17 hours ahead of Eastern time in the U.S.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2379,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1827,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search jina (Where exactly does the wreck of Amelia Earhart's Lockheed El): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Where+exactly+does+the+wreck+of+Amelia+Earhart%27s+Lockheed+Electra+lie%3F'\nFor more information check: https://developer.mozilla.org/",
+  "search jina (wreck Amelia Earhart's Lockheed Electra lie): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=wreck+Amelia+Earhart%27s+Lockheed+Electra+lie'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/40"
+ ],
+ "seconds": 24.2
+}

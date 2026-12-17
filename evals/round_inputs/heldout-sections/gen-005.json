@@ -1,0 +1,754 @@
+{
+ "id": "gen-005",
+ "question": "In what year did Marie Curie win her third Nobel Prize?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year did Marie Curie win her third Nobel Prize?",
+  "Marie Curie win third Nobel Prize"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "In what year did Marie Curie win her third Nobel Prize?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.0,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Marie Curie win third Nobel Prize",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.0,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "In what year did Marie Curie win her third Nobel Prize?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.047,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "In what year did Marie Curie win her third Nobel Prize?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.484,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Marie Curie win third Nobel Prize",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.484,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Marie Curie win third Nobel Prize",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.672,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year did Marie Curie win her third Nobel Prize?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 10.64,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Marie Curie win third Nobel Prize",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 16.828,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "In what year did Marie Curie win her third Nobel Prize?": [
+   {
+    "rank": 1,
+    "url": "https://www.nobelprize.org/stories/women-who-changed-science/marie-curie/",
+    "title": "Marie Curie",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nobelprize.org/family-matters-meet-the-families-with-nobel-prizes/",
+    "title": "Family matters: Meet the families with Nobel Prizes - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Joliot-Curie",
+    "title": "Frédéric Joliot-Curie",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.nobelprize.org/laureate/6",
+    "title": "Multiple Nobel Laureate - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.usatoday.com/story/news/2024/03/26/first-woman-to-win-nobel-prize/73040805007",
+    "title": "How Marie Curie became first woman to win Nobel Prize",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/",
+    "title": "Marie Curie – Biographical",
+    "provider": "jina"
+   }
+  ],
+  "Marie Curie win third Nobel Prize": [
+   {
+    "rank": 1,
+    "url": "https://www.nobelprize.org/stories/women-who-changed-science/marie-curie/",
+    "title": "Marie Curie",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/biographical/",
+    "title": "Marie Curie – Biographical - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical",
+    "title": "Marie Curie – Biographical - NobelPrize.org",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Joliot-Curie",
+    "title": "Frédéric Joliot-Curie",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/questions-and-answers/",
+    "title": "Marie Curie – Questions and answers - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.britannica.com/question/What-awards-did-Marie-Curie-win",
+    "title": "What awards did Marie Curie win? | Britannica",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.britannica.com/question/What-awards-did-Marie-Curie-win",
+   "site": "britannica.com",
+   "title": "What awards did Marie Curie win? | Britannica",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 515
+  },
+  {
+   "rank": 2,
+   "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical",
+   "site": "nobelprize.org",
+   "title": "Marie Curie – Biographical - NobelPrize.org",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4247
+  },
+  {
+   "rank": 3,
+   "url": "https://www.nobelprize.org/stories/women-who-changed-science/marie-curie/",
+   "site": "nobelprize.org",
+   "title": "Marie Curie",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5674
+  },
+  {
+   "rank": 4,
+   "url": "https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/biographical/",
+   "site": "nobelprize.org",
+   "title": "Marie Curie – Biographical - NobelPrize.org",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4815
+  },
+  {
+   "rank": 5,
+   "url": "https://www.usatoday.com/story/news/2024/03/26/first-woman-to-win-nobel-prize/73040805007",
+   "site": "usatoday.com",
+   "title": "How Marie Curie became first woman to win Nobel Prize",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 5657
+  },
+  {
+   "rank": 6,
+   "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/questions-and-answers/",
+   "site": "nobelprize.org",
+   "title": "Marie Curie – Questions and answers - NobelPrize.org",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4357
+  },
+  {
+   "rank": 7,
+   "url": "https://www.nobelprize.org/laureate/6",
+   "site": "nobelprize.org",
+   "title": "Multiple Nobel Laureate - NobelPrize.org",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 567
+  },
+  {
+   "rank": 8,
+   "url": "https://www.nobelprize.org/family-matters-meet-the-families-with-nobel-prizes/",
+   "site": "nobelprize.org",
+   "title": "Family matters: Meet the families with Nobel Prizes - NobelPrize.org",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Joliot-Curie",
+   "site": "en.wikipedia.org",
+   "title": "Frédéric Joliot-Curie",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10428
+  }
+ ],
+ "not_picked": [
+  {
+   "rank": 6,
+   "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/",
+   "title": "Marie Curie – Biographical",
+   "provider": "jina",
+   "query": "In what year did Marie Curie win her third Nobel Prize?",
+   "verdict": "not picked"
+  }
+ ],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.nobelprize.org/stories/women-who-changed-science/marie-curie/",
+   "title": "MARIE CURIE",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "Nobel Prize in Physics 1903\nNobel Prize in Chemistry 1911\nMarie Curie is still the only individual to receive the prize in two different science categories. Her relentless resolve and insatiable curiosity made her an icon in the world of modern science. Indefatigable despite a career of physically demanding and ultimately fatal work, she discovered polonium and radium, championed the use of radiation in medicine and fundamentally changed our understanding of radioactivity.\nMarie Curie was born Marya Skłodowska in 1867 in Warsaw. Her family struggled under a repressive Tsarist regime, which was trying to stamp out vestiges of Polish culture. Curie’s parents were Polish, and they were both teachers; their employment was precarious. Curie’s father moved from job to job, and the family to smaller and smaller apartments. When she was 11, Curie’s mother died of tuberculosis and her oldest sister of typhus."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.britannica.com/question/What-awards-did-Marie-Curie-win",
+   "title": "What awards did Marie Curie win? | Britannica",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 87,
+   "text": "With Henri Becquerel and her husband, Pierre Curie, Marie Curie was awarded the 1903 Nobel Prize for Physics. She was the sole winner of the 1911 Nobel Prize for Chemistry. She was the first woman to win a Nobel Prize and the only woman to win the award in two different fields.\n\t\t\tverifiedCite\n\t\t\n\t\t\tWhile every effort has been made to follow citation style rules, there may be some discrepancies.\n\t\t\tPlease refer to the appropriate style manual or other sources if you have any questions.\n\t\t\nSelect Citation Style"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.usatoday.com/story/news/2024/03/26/first-woman-to-win-nobel-prize/73040805007",
+   "title": "How Marie Curie became first woman to win Nobel Prize",
+   "start": 1402,
+   "context": "",
+   "header": "",
+   "words": 127,
+   "text": "## Who was the first woman to win the Nobel Prize?\n\n[Marie Curie](https://www.usatoday.com/story/entertainment/movies/2020/07/22/rosamund-pike-brings-marie-curie-life-radioactive-amazon-prime/5484488002/) was the first woman to earn a Nobel Prize in 1903 when she won in physics for her [research on radioactivity](https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts/).\n\nShe won another Nobel in 1911, this time in chemistry, for her discovery of [radium](https://www.usatoday.com/story/entertainment/movies/2020/10/29/radium-girls-movie-reveals-fight-workplace-justice/6066143002/) and polonium. Curie is the only person to have won [two different science categories](https://www.usatoday.com/story/news/2023/10/16/how-many-nobel-prizes-are-there/71131706007/). \n\n## What did Marie Curie discover?\n\nWe can thank Curie and her work with radioactive elements for modern-day cancer treatment and X-ray capabilities.\n\nMuch of Curie’s research was done alongside her husband, Pierre Curie, until his untimely death in a street accident. The Curies are most well known for their work on radioactivity and the [discovery of two new elements](https://www.mariecurie.org.uk/who/our-history/marie-curie-the-scientist) – polonium and radium."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.nobelprize.org/laureate/6",
+   "title": "Multiple Nobel Laureate",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 90,
+   "text": "Marie Curie\nhas been awarded two Nobel Prizes:\nThe Nobel Prize in Physics 1903\nPrize motivation: \"in recognition of the extraordinary services they have rendered by their joint researches on the radiation phenomena discovered by Professor Henri Becquerel\"\nMore about this prize\n\nThe Nobel Prize in Chemistry 1911\nPrize motivation: \"in recognition of her services to the advancement of chemistry by the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element\"\nMore about this prize"
+  },
+  {
+   "id": "P5",
+   "url": "https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/biographical/",
+   "title": "Nobel Prize in Chemistry 1911",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 189,
+   "text": "Marie Curie\nBiographical\n\nMarie Curie, née Maria Sklodowska, was born in Warsaw on November 7, 1867, the daughter of a secondary-school teacher. She received a general education in local schools and some scientific training from her father. She became involved in a students’ revolutionary organization and found it prudent to leave Warsaw, then in the part of Poland dominated by Russia, for Cracow, which at that time was under Austrian rule. In 1891, she went to Paris to continue her studies at the Sorbonne where she obtained Licenciateships in Physics and the Mathematical Sciences. She met Pierre Curie, Professor in the School of Physics, in 1894 and in the following year they were married. She succeeded her husband as Head of the Physics Laboratory at the Sorbonne, gained her Doctor of Science degree in 1903, and following the tragic death of Pierre Curie in 1906, she took his place as Professor of General Physics in the Faculty of Sciences, the first time a woman had held this position. She was also appointed Director of the Curie Laboratory in the Radium Institute of the University of Paris, founded in 1914."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Joliot-Curie",
+   "title": "Frédéric Joliot-Curie - Wikipedia",
+   "start": 648,
+   "context": "",
+   "header": "",
+   "words": 160,
+   "text": "Jean Frédéric Joliot-Curie (French: [fʁedeʁik ʒɔljo kyʁi]; né Joliot; 19 March 1900 – 14 August 1958) was a French chemist and physicist who received the 1935 Nobel Prize in Chemistry with his wife, Irène Joliot-Curie, for their discovery of induced radioactivity.[1][2] They were the second married couple, after his parents-in-law, to win the Nobel Prize, adding to the Curie family legacy of four Nobel Prizes. Joliot-Curie and his wife also founded the Orsay Faculty of Sciences, part of the Paris-Saclay University.[3]\nBiography\n[edit]\nEarly years\n[edit]\nBorn in Paris, France, Frédéric Joliot was a graduate of ESPCI Paris.[4] In 1925 he became an assistant to Marie Curie, at the Radium Institute. He fell in love with her daughter Irène Curie, and soon after their marriage in 1926 they both changed their surnames to Joliot-Curie.[5][6] At the insistence of Marie, Joliot-Curie obtained a second baccalauréat, a bachelor's degree, and a doctorate in science, doing his thesis on the electrochemistry of radio-elements."
+  },
+  {
+   "id": "P7",
+   "url": "https://www.nobelprize.org/stories/women-who-changed-science/marie-curie/",
+   "title": "MARIE CURIE",
+   "start": 3188,
+   "context": "",
+   "header": "",
+   "words": 107,
+   "text": "Nobel Prizes in two scientific categories\nFor her research in “radiation phenomena,” Curie became, in 1903, the first woman to receive a Nobel Prize. French academics originally proposed only her husband and Henri Becquerel, but Pierre Curie insisted that his wife share the honour.\nIn 1911, for the isolation of radium, she was awarded another Nobel Prize, this time in chemistry. She was and still is the only person to be awarded Nobel Prizes in two scientific categories. By that time, Curie was world-famous, and the director of the Curie Laboratory at the newly established Radium Institute (today the Curie Institute).\nThe tragic death of Pierre Curie"
+  },
+  {
+   "id": "P8",
+   "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/questions-and-answers/",
+   "title": "Nobel Prize in Physics 1903",
+   "start": 2762,
+   "context": "",
+   "header": "",
+   "words": 137,
+   "text": "When she realized that some uranium and/or thorium compounds had stronger radiation than uranium, she made the following hypothesis: there must be an unknown element in the compound which had a stronger radiation than uranium or thorium. Her work aroused the interest of her husband, Pierre Curie, who stopped his own research on crystals and joined the “detective work” with his wife. And Marie was proven right: in 1898 the Curies discovered two new radioactive elements: radium (named after the Latin word for ray) and polonium (named after Marie’s home country, Poland).\nQuestion: Was she awarded another Nobel Prize?\nAnswer: Yes, Marie Curie was awarded the 1911 Nobel Prize in Chemistry for her discoveries and studies of the elements radium and polonium. She is the only woman so far, who has been awarded the Nobel Prize twice."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year did Marie Curie win her third Nobel Prize?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from MARIE CURIE)\nNobel Prize in Physics 1903\nNobel Prize in Chemistry 1911\nMarie Curie is still the only individual to receive the prize in two different science categories. Her relentless resolve and insatiable curiosity made her an icon in the world of modern science. Indefatigable despite a career of physically demanding and ultimately fatal work, she discovered polonium and radium, championed the use of radiation in medicine and fundamentally changed our understanding of radioactivity.\nMarie Curie was born Marya Skłodowska in 1867 in Warsaw. Her family struggled under a repressive Tsarist regime, which was trying to stamp out vestiges of Polish culture. Curie’s parents were Polish, and they were both teachers; their employment was precarious. Curie’s father moved from job to job, and the family to smaller and smaller apartments. When she was 11, Curie’s mother died of tuberculosis and her oldest sister of typhus.\n\n[P2] (from What awards did Marie Curie win? | Britannica)\nWith Henri Becquerel and her husband, Pierre Curie, Marie Curie was awarded the 1903 Nobel Prize for Physics. She was the sole winner of the 1911 Nobel Prize for Chemistry. She was the first woman to win a Nobel Prize and the only woman to win the award in two different fields.\n\t\t\tverifiedCite\n\t\t\n\t\t\tWhile every effort has been made to follow citation style rules, there may be some discrepancies.\n\t\t\tPlease refer to the appropriate style manual or other sources if you have any questions.\n\t\t\nSelect Citation Style\n\n[P3] (from How Marie Curie became first woman to win Nobel Prize)\n## Who was the first woman to win the Nobel Prize?\n\n[Marie Curie](https://www.usatoday.com/story/entertainment/movies/2020/07/22/rosamund-pike-brings-marie-curie-life-radioactive-amazon-prime/5484488002/) was the first woman to earn a Nobel Prize in 1903 when she won in physics for her [research on radioactivity](https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts/).\n\nShe won another Nobel in 1911, this time in chemistry, for her discovery of [radium](https://www.usatoday.com/story/entertainment/movies/2020/10/29/radium-girls-movie-reveals-fight-workplace-justice/6066143002/) and polonium. Curie is the only person to have won [two different science categories](https://www.usatoday.com/story/news/2023/10/16/how-many-nobel-prizes-are-there/71131706007/). \n\n## What did Marie Curie discover?\n\nWe can thank Curie and her work with radioactive elements for modern-day cancer treatment and X-ray capabilities.\n\nMuch of Curie’s research was done alongside her husband, Pierre Curie, until his untimely death in a street accident. The Curies are most well known for their work on radioactivity and the [discovery of two new elements](https://www.mariecurie.org.uk/who/our-history/marie-curie-the-scientist) – polonium and radium.\n\n[P4] (from Multiple Nobel Laureate)\nMarie Curie\nhas been awarded two Nobel Prizes:\nThe Nobel Prize in Physics 1903\nPrize motivation: \"in recognition of the extraordinary services they have rendered by their joint researches on the radiation phenomena discovered by Professor Henri Becquerel\"\nMore about this prize\n\nThe Nobel Prize in Chemistry 1911\nPrize motivation: \"in recognition of her services to the advancement of chemistry by the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element\"\nMore about this prize\n\n[P5] (from Nobel Prize in Chemistry 1911)\nMarie Curie\nBiographical\n\nMarie Curie, née Maria Sklodowska, was born in Warsaw on November 7, 1867, the daughter of a secondary-school teacher. She received a general education in local schools and some scientific training from her father. She became involved in a students’ revolutionary organization and found it prudent to leave Warsaw, then in the part of Poland dominated by Russia, for Cracow, which at that time was under Austrian rule. In 1891, she went to Paris to continue her studies at the Sorbonne where she obtained Licenciateships in Physics and the Mathematical Sciences. She met Pierre Curie, Professor in the School of Physics, in 1894 and in the following year they were married. She succeeded her husband as Head of the Physics Laboratory at the Sorbonne, gained her Doctor of Science degree in 1903, and following the tragic death of Pierre Curie in 1906, she took his place as Professor of General Physics in the Faculty of Sciences, the first time a woman had held this position. She was also appointed Director of the Curie Laboratory in the Radium Institute of the University of Paris, founded in 1914.\n\n[P6] (from Frédéric Joliot-Curie - Wikipedia)\nJean Frédéric Joliot-Curie (French: [fʁedeʁik ʒɔljo kyʁi]; né Joliot; 19 March 1900 – 14 August 1958) was a French chemist and physicist who received the 1935 Nobel Prize in Chemistry with his wife, Irène Joliot-Curie, for their discovery of induced radioactivity.[1][2] They were the second married couple, after his parents-in-law, to win the Nobel Prize, adding to the Curie family legacy of four Nobel Prizes. Joliot-Curie and his wife also founded the Orsay Faculty of Sciences, part of the Paris-Saclay University.[3]\nBiography\n[edit]\nEarly years\n[edit]\nBorn in Paris, France, Frédéric Joliot was a graduate of ESPCI Paris.[4] In 1925 he became an assistant to Marie Curie, at the Radium Institute. He fell in love with her daughter Irène Curie, and soon after their marriage in 1926 they both changed their surnames to Joliot-Curie.[5][6] At the insistence of Marie, Joliot-Curie obtained a second baccalauréat, a bachelor's degree, and a doctorate in science, doing his thesis on the electrochemistry of radio-elements.\n\n[P7] (from MARIE CURIE)\nNobel Prizes in two scientific categories\nFor her research in “radiation phenomena,” Curie became, in 1903, the first woman to receive a Nobel Prize. French academics originally proposed only her husband and Henri Becquerel, but Pierre Curie insisted that his wife share the honour.\nIn 1911, for the isolation of radium, she was awarded another Nobel Prize, this time in chemistry. She was and still is the only person to be awarded Nobel Prizes in two scientific categories. By that time, Curie was world-famous, and the director of the Curie Laboratory at the newly established Radium Institute (today the Curie Institute).\nThe tragic death of Pierre Curie\n\n[P8] (from Nobel Prize in Physics 1903)\nWhen she realized that some uranium and/or thorium compounds had stronger radiation than uranium, she made the following hypothesis: there must be an unknown element in the compound which had a stronger radiation than uranium or thorium. Her work aroused the interest of her husband, Pierre Curie, who stopped his own research on crystals and joined the “detective work” with his wife. And Marie was proven right: in 1898 the Curies discovered two new radioactive elements: radium (named after the Latin word for ray) and polonium (named after Marie’s home country, Poland).\nQuestion: Was she awarded another Nobel Prize?\nAnswer: Yes, Marie Curie was awarded the 1911 Nobel Prize in Chemistry for her discoveries and studies of the elements radium and polonium. She is the only woman so far, who has been awarded the Nobel Prize twice.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2308,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1756,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 25.1
+}

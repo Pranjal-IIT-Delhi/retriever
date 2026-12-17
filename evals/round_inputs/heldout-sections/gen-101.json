@@ -1,0 +1,735 @@
+{
+ "id": "gen-101",
+ "question": "On what date did the International Court of Justice hold its inaugural sitting?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date did the International Court of Justice hold its inaugural sitting?",
+  "International Court Justice hold inaugural sitting"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "On what date did the International Court of Justice hold its inaugural sitting?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.969,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On what date did the International Court of Justice hold its inaugural sitting?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.125,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "International Court Justice hold inaugural sitting",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.547,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "International Court Justice hold inaugural sitting",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.782,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "International Court Justice hold inaugural sitting",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.953,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On what date did the International Court of Justice hold its inaugural sitting?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 3.485,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date did the International Court of Justice hold its inaugural sitting?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 5.219,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "International Court Justice hold inaugural sitting",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 11.282,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 10.3,
+ "search_results": {
+  "On what date did the International Court of Justice hold its inaugural sitting?": [
+   {
+    "rank": 1,
+    "url": "https://icj-cij.org/s/court/80th-anniversary",
+    "title": "80th Anniversary of the Court | INTERNATIONAL COURT OF JUSTICE",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.un.org/en/un-chronicle/reflections-75th-anniversary-international-court-justice",
+    "title": "Reflections on the 75th Anniversary of the International Court of Justice | United Nations",
+    "provider": "tavily"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Supreme_Court_of_the_United_States",
+    "title": "Supreme Court of the United States",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://news.un.org/en/story/2023/11/1143402",
+    "title": "Stories from the UN Archive: Birth of the first global court | UN News",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://ge2p2-center.net/2021/04/26/international-court-of-justice-the-court-commemorates-the-75th-anniversary-of-its-inaugural-sitting",
+    "title": "International Court of Justice  – The Court commemorates the 75th anniversary of its inaugural sitting | GE2P2 Global :: Knowledge Sharing; Ideas; Operations",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://webtv.un.org/en/asset/k1y/k1y459ocew",
+    "title": "THE HAGUE – The International Court of Justice (ICJ) holds ... - UN Web TV",
+    "provider": "jina"
+   }
+  ],
+  "International Court Justice hold inaugural sitting": [
+   {
+    "rank": 1,
+    "url": "https://webtv.un.org/en/asset/k1y/k1y459ocew",
+    "title": "THE HAGUE – The International Court of Justice (ICJ) holds a solemn sitting to celebrate the 80th anniversary of its inaugural session | UN Web TV",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://icj-cij.org/s/court/80th-anniversary",
+    "title": "80th Anniversary of the Court | INTERNATIONAL COURT OF JUSTICE",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/International_Court_of_Justice",
+    "title": "International Court of Justice",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.un.org/en/un-chronicle/reflections-75th-anniversary-international-court-justice",
+    "title": "Reflections on the 75th Anniversary of the International Court of Justice | United Nations",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.icj-cij.org/home",
+    "title": "Home | INTERNATIONAL COURT OF JUSTICE",
+    "provider": "jina"
+   },
+   {
+    "rank": 6,
+    "url": "https://news.un.org/en/story/2023/11/1143402",
+    "title": "Stories from the UN Archive: Birth of the first global court | UN News",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://ge2p2-center.net/2021/04/26/international-court-of-justice-the-court-commemorates-the-75th-anniversary-of-its-inaugural-sitting",
+   "site": "ge2p2-center.net",
+   "title": "International Court of Justice  – The Court commemorates the 75th anniversary of its inaugural sitting | GE2P2 Global :: Knowledge Sharing; Ideas; Operations",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2062
+  },
+  {
+   "rank": 2,
+   "url": "https://www.icj-cij.org/home",
+   "site": "icj-cij.org",
+   "title": "Home | INTERNATIONAL COURT OF JUSTICE",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6447
+  },
+  {
+   "rank": 3,
+   "url": "https://www.un.org/en/un-chronicle/reflections-75th-anniversary-international-court-justice",
+   "site": "un.org",
+   "title": "Reflections on the 75th Anniversary of the International Court of Justice | United Nations",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9178
+  },
+  {
+   "rank": 4,
+   "url": "https://icj-cij.org/s/court/80th-anniversary",
+   "site": "icj-cij.org",
+   "title": "80th Anniversary of the Court | INTERNATIONAL COURT OF JUSTICE",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3062
+  },
+  {
+   "rank": 5,
+   "url": "https://webtv.un.org/en/asset/k1y/k1y459ocew",
+   "site": "webtv.un.org",
+   "title": "THE HAGUE – The International Court of Justice (ICJ) holds a solemn sitting to celebrate the 80th anniversary of its inaugural session | UN Web TV",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://news.un.org/en/story/2023/11/1143402",
+   "site": "news.un.org",
+   "title": "Stories from the UN Archive: Birth of the first global court | UN News",
+   "verdict": "not needed",
+   "note": "",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/International_Court_of_Justice",
+   "site": "en.wikipedia.org",
+   "title": "International Court of Justice",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 73490
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Supreme_Court_of_the_United_States",
+   "site": "en.wikipedia.org",
+   "title": "Supreme Court of the United States",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 205033
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://ge2p2-center.net/2021/04/26/international-court-of-justice-the-court-commemorates-the-75th-anniversary-of-its-inaugural-sitting",
+   "title": "International Court of Justice – The Court commemorates the 75th anniversary of its inaugural sitting",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 351,
+   "text": "International Court of Justice\nThe Court commemorates the 75th anniversary of its inaugural sitting\nTHE HAGUE, 19 April 2021. The International Court of Justice (ICJ), the principal judicial organ of the United Nations, today commemorated the 75th anniversary of its inaugural sitting, which took place on 18 April 1946 in the Great Hall of Justice of the Peace Palace in The Hague.\nThe Court was set up in the aftermath of the Second World War as the principal judicial organ of the United Nations. The Statute of the Court forms an integral part of the Charter of the United Nations, which was signed in San Francisco on 26 June 1945 and came into force on 24 October 1945. The first Members of the Court were elected on 6 February 1946 at the First Session of the General Assembly and the Court held its inaugural sitting at the Peace Palace, The Hague, on 18 April 1946.\n… During the first 75 years of the Court’s existence, States have submitted over 140 disputes to it. Over 25 requests for advisory opinions have been referred to the Court by United Nations organs and specialized agencies.\n… The Court has demonstrated that it is equipped to tackle cases relating to new areas of international law that have emerged and developed since its first sitting. In recent years, for example, the Court has gotten high marks for the way it has handled scientific and technical aspects of environmental disputes. The docket has also included cases arising under a number of important human rights treaties.\nAt present, outer space law is one field that is burgeoning. There are lively discussions about the legal framework applicable to many aspects of the cyber world. The drafters of the Court’s Statute could not have envisioned these areas of law, just as I cannot predict the fields of international law that will be blossoming 75 years from now. However, I feel confident that the institution and procedures established in the Statute of the Court and in its Rules will continue to provide fertile ground for the peaceful settlement of inter-State disputes…"
+  },
+  {
+   "id": "P2",
+   "url": "https://www.un.org/en/un-chronicle/reflections-75th-anniversary-international-court-justice",
+   "title": "Reflections on the 75th Anniversary of the International Court of Justice | United Nations",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 172,
+   "text": "Seventy-five years ago, the International Court of Justice held its opening session in a solemn inaugural sitting at the Peace Palace in The Hague in the presence of Princess Juliana and Prince Bernhard of the Netherlands, among other dignitaries. That same day, in Geneva, the Assembly of the League of Nations adopted a resolution dissolving the Permanent Court of International Justice (PCIJ), the predecessor of the International Court of Justice. That date, 18 April 1946, marks therefore the “passing of the torch” of international adjudication to the new Court, which held great promise as the principal judicial organ of the newly created United Nations.\nThe International Court of Justice inherited from PCIJ not only a rich jurisprudence and its iconic seat, the Peace Palace, but also the nickname of “World Court”. The moniker suited a standing court with the scope to settle disputes between United Nations Member States from all regions and on any topic. The Court’s first Judges, who made their solemn declarations at that inaugural sitting, came from five continents."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.icj-cij.org/home",
+   "title": "Home",
+   "start": 4971,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "On 17 April 2026, in the presence of His Majesty King Willem-Alexander of the Netherlands, HE Mr António Guterres, Secretary-General of the United Nations, HE Ms Annalena Baerbock, President of the United Nations General Assembly, HE Mr Tom Berendsen, Minister for Foreign Affairs of the Netherlands, and HE Mr Jamal Alrowaiei, President of the United Nations Security Council, the Court held a solemn sitting to mark the eightieth anniversary of its inaugural session.\nThe Registry produced a video on the occasion of the Court's 80th anniversary, which provides an overview of its history, role and types of cases that may be brought before it.\nThe International Court of Justice will hold a solemn sitting on Friday 17 April 2026 at 3 p.m. in the Great Hall of Justice of the Peace Palace to celebrate the eightieth anniversary of its inaugural session."
+  },
+  {
+   "id": "P4",
+   "url": "https://icj-cij.org/s/court/80th-anniversary",
+   "title": "80th Anniversary of the Court",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 136,
+   "text": "The Charter of the United Nations and the Statute of the International Court of Justice, which forms an integral part of the Charter, were signed in San Francisco on 26 June 1945 and came into force on 24 October 1945. The first Members of the Court were elected on 6 February 1946 at the first session of the General Assembly, held in London. They convened for the first time at the Peace Palace in The Hague on 3 April 1946. On 6 April 1946, the new Court elected its President, Vice‑President and Registrar. Its inaugural sitting took place on 18 April 1946.\nStarting on 17 April 2026, the Court will celebrate the 80th anniversary of its inaugural sitting through various initiatives. Announcements related to these activities will be published on this page throughout the anniversary year."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.icj-cij.org/home",
+   "title": "Home",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 152,
+   "text": "On 17 April 2026, the Court held a solemn sitting to celebrate its 80th anniversary. A dedicated webpage contains all the materials related to the solemn sitting as well as announcements related to other anniversary activities.\nThe International Court of Justice, which has its seat in The Hague,\nis the principal judicial organ of the United Nations\nLATEST NEWS\nImage\nBy an Order dated 16 November 2026, the President of the Court extended to 25 January 2027 and 28 December 2027, respectively, the time-limits for the filing of the Memorial of the Islamic Republic of Iran and the Counter-Memorial of the United States of America in the case concerning Certain Iranian Assets (Iran v. USA).\nOn 19 November 2026, the Court delivered its Judgment on the merits in the case concerning Application of the Convention on the Prevention and Punishment of the Crime of Genocide (The Gambia v. Myanmar: 11 States intervening)."
+  },
+  {
+   "id": "P6",
+   "url": "https://icj-cij.org/s/court/80th-anniversary",
+   "title": "80th Anniversary of the Court",
+   "start": 2265,
+   "context": "Publications",
+   "header": "",
+   "words": 128,
+   "text": "|  |  | The Registry of the Court produced this publication to mark the 80th anniversary of the inaugural sitting of the Court. It has been produced with the general public in mind and uses clear and accessible language to describe the Court and its activities. | \n|  |  | Published to mark the eightieth anniversary of the International Court of Justice, The International Court of Justice at 80: An Inside View offers a rare perspective from within the Court. Bringing together contributions from current and former Members of the Court, judges ad hoc and Registry officials, it explores the Court’s jurisdiction, jurisprudence and institutional evolution, providing unique insights into the challenges it faces and its enduring relevance as the principal judicial organ of the United Nations. |"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/International_Court_of_Justice",
+   "title": "International Court of Justice - Wikipedia",
+   "start": 1569,
+   "context": "",
+   "header": "",
+   "words": 103,
+   "text": "Established in June 1945 by the Charter of the United Nations, the court began work in April 1946. It is the successor to the Permanent Court of International Justice (PCIJ), which was established by the League of Nations in 1920. Its founding statute is an integral part of the UN Charter and draws heavily from that of its predecessor. All UN member states are automatically parties to the ICJ Statute, but the court's jurisdiction in contentious cases is founded upon the consent of the states party to a dispute, which may be given through special agreements or declarations accepting the court's compulsory jurisdiction."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.icj-cij.org/home",
+   "title": "Home",
+   "start": 1727,
+   "context": "",
+   "header": "",
+   "words": 144,
+   "text": "On 29 October 2026, HE Judge Iwasawa Yuji, President of the Court, addressed the General Assembly of the United Nations to present the Court’s Annual Report for the 2025-2026 judicial year.\nAs part of the ongoing review of its procedures and working methods, the Court has amended Articles 50 and 56 of the Rules of Court and Practice Directions III, IXbis, IXter and XII.\nAn exhibition marking the 80th anniversary of the Court, entitled \"International Court of Justice: 80 years in the service of peace and justice\", is currently on display at United Nations headquarters in New York from October 20 to November 30, 2026.\nThe Registry of the Court released a second video on the occasion of the Court's 80th anniversary, which provides an overview of the composition of the Court, the mandate of its Judges as well as their role and qualities."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date did the International Court of Justice hold its inaugural sitting?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from International Court of Justice – The Court commemorates the 75th anniversary of its inaugural sitting)\nInternational Court of Justice\nThe Court commemorates the 75th anniversary of its inaugural sitting\nTHE HAGUE, 19 April 2021. The International Court of Justice (ICJ), the principal judicial organ of the United Nations, today commemorated the 75th anniversary of its inaugural sitting, which took place on 18 April 1946 in the Great Hall of Justice of the Peace Palace in The Hague.\nThe Court was set up in the aftermath of the Second World War as the principal judicial organ of the United Nations. The Statute of the Court forms an integral part of the Charter of the United Nations, which was signed in San Francisco on 26 June 1945 and came into force on 24 October 1945. The first Members of the Court were elected on 6 February 1946 at the First Session of the General Assembly and the Court held its inaugural sitting at the Peace Palace, The Hague, on 18 April 1946.\n… During the first 75 years of the Court’s existence, States have submitted over 140 disputes to it. Over 25 requests for advisory opinions have been referred to the Court by United Nations organs and specialized agencies.\n… The Court has demonstrated that it is equipped to tackle cases relating to new areas of international law that have emerged and developed since its first sitting. In recent years, for example, the Court has gotten high marks for the way it has handled scientific and technical aspects of environmental disputes. The docket has also included cases arising under a number of important human rights treaties.\nAt present, outer space law is one field that is burgeoning. There are lively discussions about the legal framework applicable to many aspects of the cyber world. The drafters of the Court’s Statute could not have envisioned these areas of law, just as I cannot predict the fields of international law that will be blossoming 75 years from now. However, I feel confident that the institution and procedures established in the Statute of the Court and in its Rules will continue to provide fertile ground for the peaceful settlement of inter-State disputes…\n\n[P2] (from Reflections on the 75th Anniversary of the International Court of Justice | United Nations)\nSeventy-five years ago, the International Court of Justice held its opening session in a solemn inaugural sitting at the Peace Palace in The Hague in the presence of Princess Juliana and Prince Bernhard of the Netherlands, among other dignitaries. That same day, in Geneva, the Assembly of the League of Nations adopted a resolution dissolving the Permanent Court of International Justice (PCIJ), the predecessor of the International Court of Justice. That date, 18 April 1946, marks therefore the “passing of the torch” of international adjudication to the new Court, which held great promise as the principal judicial organ of the newly created United Nations.\nThe International Court of Justice inherited from PCIJ not only a rich jurisprudence and its iconic seat, the Peace Palace, but also the nickname of “World Court”. The moniker suited a standing court with the scope to settle disputes between United Nations Member States from all regions and on any topic. The Court’s first Judges, who made their solemn declarations at that inaugural sitting, came from five continents.\n\n[P3] (from Home)\nOn 17 April 2026, in the presence of His Majesty King Willem-Alexander of the Netherlands, HE Mr António Guterres, Secretary-General of the United Nations, HE Ms Annalena Baerbock, President of the United Nations General Assembly, HE Mr Tom Berendsen, Minister for Foreign Affairs of the Netherlands, and HE Mr Jamal Alrowaiei, President of the United Nations Security Council, the Court held a solemn sitting to mark the eightieth anniversary of its inaugural session.\nThe Registry produced a video on the occasion of the Court's 80th anniversary, which provides an overview of its history, role and types of cases that may be brought before it.\nThe International Court of Justice will hold a solemn sitting on Friday 17 April 2026 at 3 p.m. in the Great Hall of Justice of the Peace Palace to celebrate the eightieth anniversary of its inaugural session.\n\n[P4] (from 80th Anniversary of the Court)\nThe Charter of the United Nations and the Statute of the International Court of Justice, which forms an integral part of the Charter, were signed in San Francisco on 26 June 1945 and came into force on 24 October 1945. The first Members of the Court were elected on 6 February 1946 at the first session of the General Assembly, held in London. They convened for the first time at the Peace Palace in The Hague on 3 April 1946. On 6 April 1946, the new Court elected its President, Vice‑President and Registrar. Its inaugural sitting took place on 18 April 1946.\nStarting on 17 April 2026, the Court will celebrate the 80th anniversary of its inaugural sitting through various initiatives. Announcements related to these activities will be published on this page throughout the anniversary year.\n\n[P5] (from Home)\nOn 17 April 2026, the Court held a solemn sitting to celebrate its 80th anniversary. A dedicated webpage contains all the materials related to the solemn sitting as well as announcements related to other anniversary activities.\nThe International Court of Justice, which has its seat in The Hague,\nis the principal judicial organ of the United Nations\nLATEST NEWS\nImage\nBy an Order dated 16 November 2026, the President of the Court extended to 25 January 2027 and 28 December 2027, respectively, the time-limits for the filing of the Memorial of the Islamic Republic of Iran and the Counter-Memorial of the United States of America in the case concerning Certain Iranian Assets (Iran v. USA).\nOn 19 November 2026, the Court delivered its Judgment on the merits in the case concerning Application of the Convention on the Prevention and Punishment of the Crime of Genocide (The Gambia v. Myanmar: 11 States intervening).\n\n[P6] (from 80th Anniversary of the Court; Publications)\n|  |  | The Registry of the Court produced this publication to mark the 80th anniversary of the inaugural sitting of the Court. It has been produced with the general public in mind and uses clear and accessible language to describe the Court and its activities. | \n|  |  | Published to mark the eightieth anniversary of the International Court of Justice, The International Court of Justice at 80: An Inside View offers a rare perspective from within the Court. Bringing together contributions from current and former Members of the Court, judges ad hoc and Registry officials, it explores the Court’s jurisdiction, jurisprudence and institutional evolution, providing unique insights into the challenges it faces and its enduring relevance as the principal judicial organ of the United Nations. |\n\n[P7] (from International Court of Justice - Wikipedia)\nEstablished in June 1945 by the Charter of the United Nations, the court began work in April 1946. It is the successor to the Permanent Court of International Justice (PCIJ), which was established by the League of Nations in 1920. Its founding statute is an integral part of the UN Charter and draws heavily from that of its predecessor. All UN member states are automatically parties to the ICJ Statute, but the court's jurisdiction in contentious cases is founded upon the consent of the states party to a dispute, which may be given through special agreements or declarations accepting the court's compulsory jurisdiction.\n\n[P8] (from Home)\nOn 29 October 2026, HE Judge Iwasawa Yuji, President of the Court, addressed the General Assembly of the United Nations to present the Court’s Annual Report for the 2025-2026 judicial year.\nAs part of the ongoing review of its procedures and working methods, the Court has amended Articles 50 and 56 of the Rules of Court and Practice Directions III, IXbis, IXter and XII.\nAn exhibition marking the 80th anniversary of the Court, entitled \"International Court of Justice: 80 years in the service of peace and justice\", is currently on display at United Nations headquarters in New York from October 20 to November 30, 2026.\nThe Registry of the Court released a second video on the occasion of the Court's 80th anniversary, which provides an overview of the composition of the Court, the mandate of its Judges as well as their role and qualities.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2351,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1799,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 24.7
+}

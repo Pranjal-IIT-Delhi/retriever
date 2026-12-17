@@ -1,0 +1,735 @@
+{
+ "id": "gen-113",
+ "question": "On the global solar UV index, which exposure category covers index values from 8 to 10?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On the global solar UV index, which exposure category covers index values from 8 to 10?",
+  "global solar UV index exposure category covers index values 8 10"
+ ],
+ "search_calls": [
+  {
+   "provider": "tavily",
+   "query": "global solar UV index exposure category covers index values 8 10",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.094,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "On the global solar UV index, which exposure category covers index values from 8 to 10?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.469,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "global solar UV index exposure category covers index values 8 10",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.625,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "On the global solar UV index, which exposure category covers index values from 8 to 10?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.797,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "global solar UV index exposure category covers index values 8 10",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.766,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "On the global solar UV index, which exposure category covers index values from 8 to 10?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 4.5,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On the global solar UV index, which exposure category covers index values from 8 to 10?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 7.078,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "global solar UV index exposure category covers index values 8 10",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 13.094,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "tavily": 2,
+  "exa": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "On the global solar UV index, which exposure category covers index values from 8 to 10?": [
+   {
+    "rank": 1,
+    "url": "https://www.temis.nl/uvradiation/info/guides/UVIGuide.pdf",
+    "title": "Global Solar UV Index",
+    "provider": "tavily"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.epa.gov/sites/default/files/documents/uviguide.pdf",
+    "title": "A Guide to the UV Index",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.icnirp.org/en/applications/uv-index/index.html",
+    "title": "UV Index",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://enviro.epa.gov/facts/uv/uv_descriptions.html",
+    "title": "UV Index Descriptions | Envirofacts | US EPA",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Ultraviolet_index",
+    "title": "Ultraviolet index",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.icnirp.org/en/applications/uv-index/uv-index.html",
+    "title": "ICNIRP | UV Index",
+    "provider": "exa"
+   }
+  ],
+  "global solar UV index exposure category covers index values 8 10": [
+   {
+    "rank": 1,
+    "url": "https://www.epa.gov/sites/default/files/documents/uviguide.pdf",
+    "title": "A Guide to the UV Index",
+    "provider": "jina"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.icnirp.org/en/applications/uv-index/index.html",
+    "title": "UV Index",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5728586/",
+    "title": "Review of the Global Solar UV Index 2015 Workshop Report - PMC",
+    "provider": "jina"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.icnirp.org/en/applications/uv-index/uv-index.html",
+    "title": "ICNIRP | UV Index",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807336",
+    "title": "Linking the Ultraviolet Index to the “shadow rule” for sun protection: A theoretical model applied with a southern hemisphere example",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Ultraviolet_index",
+    "title": "Ultraviolet index",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807336",
+   "site": "pmc.ncbi.nlm.nih.gov",
+   "title": "Linking the Ultraviolet Index to the “shadow rule” for sun protection: A theoretical model applied with a southern hemisphere example",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 36500
+  },
+  {
+   "rank": 2,
+   "url": "https://www.temis.nl/uvradiation/info/guides/UVIGuide.pdf",
+   "site": "temis.nl",
+   "title": "Global Solar UV Index",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 55503
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Ultraviolet_index",
+   "site": "en.wikipedia.org",
+   "title": "Ultraviolet index",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17332
+  },
+  {
+   "rank": 4,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5728586/",
+   "site": "pmc.ncbi.nlm.nih.gov",
+   "title": "Review of the Global Solar UV Index 2015 Workshop Report - PMC",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 41804
+  },
+  {
+   "rank": 5,
+   "url": "https://www.epa.gov/sites/default/files/documents/uviguide.pdf",
+   "site": "epa.gov",
+   "title": "A Guide to the UV Index",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14997
+  },
+  {
+   "rank": 6,
+   "url": "https://www.icnirp.org/en/applications/uv-index/uv-index.html",
+   "site": "icnirp.org",
+   "title": "ICNIRP | UV Index",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3372
+  },
+  {
+   "rank": 7,
+   "url": "https://www.icnirp.org/en/applications/uv-index/index.html",
+   "site": "icnirp.org",
+   "title": "UV Index",
+   "verdict": "duplicate",
+   "note": "same page as https://www.icnirp.org/en/applications/uv-index/uv-index.html",
+   "via": "",
+   "chars": 3372
+  },
+  {
+   "rank": 8,
+   "url": "https://enviro.epa.gov/facts/uv/uv_descriptions.html",
+   "site": "enviro.epa.gov",
+   "title": "UV Index Descriptions | Envirofacts | US EPA",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.epa.gov/sites/default/files/documents/uviguide.pdf",
+   "title": "A Guide to the UV Index",
+   "start": 1662,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "and public health messaging.\n2\n\nThe UV Index was previously reported on\na scale of 0 to 10+, with 0 representing\n“Minimal” and 10+ representing \n“Very High.” As of May 2004, EPA and\nNWS will report the Global Solar UV\nIndex using a scale of 1 (or “Low”) \nto 11 and higher (or “Extreme”).\nAdditional differences include a new\ncolor scheme, revised exposure \ncategories, and different breakpoints\nbetween exposure categories.\nAlthough the categories have been \nreorganized and labeled, actual \nUV levels associated with the exposure \ncategories in the Global Solar UV \nIndex have not changed. In other words, \na UV index report of 6 represents the\nsame intensity UV radiation on both \nthe old and new scales, even if 6 is"
+  },
+  {
+   "id": "P2",
+   "url": "https://www.temis.nl/uvradiation/info/guides/UVIGuide.pdf",
+   "title": "Global Solar UV Index",
+   "start": 10443,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "protection.\n3\n\nWHAT IS THE GLOBAL SOLAR UV\nINDEX?\nThe Global Solar UV Index (UVI) describes the\nlevel of solar UV radiation at the Earth’s\nsurface. The values of the index range from\nzero upward – the higher the index value, the\ngreater the potential for damage to the skin\nand eye, and the less time it takes for harm to\noccur.\nWHY DO WE NEED THE UVI?\nA marked increase in the incidence of skin\ncancer in fair-skinned populations worldwide\nis strongly associated with excessive UV\nradiation exposure from the sun; it may also\nbe associated with the use of artificial UV\nradiation sources such as sunbeds. Current\nevidence indicates that personal habits in\nrelation to sun exposure constitute the most"
+  },
+  {
+   "id": "P3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807336",
+   "title": "Linking the Ultraviolet Index to the “shadow rule” for sun protection: A theoretical model applied with a southern hemisphere example",
+   "start": 2942,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "The Ultraviolet Radiation Index (UV Index) was originally introduced in 1992 and further developed by the National Weather Service and the US Environmental Protection Agency in 1994. 6 , 7 This led to an internationally agreed “Global Solar UV Index” 8 and was issued as an international standard by the CIE (CIE S 013/E:2003). 9 The UV Index is used to describe the levels of erythemal (i.e., causing sunburn) solar UVR at different times of the day. 8 Each exposure category of the UV Index is associated with a personal risk level and sun protection message to assist the public in best protecting themselves from excess solar UVR exposure (Table 1). The UV Index is most appropriate for people with light skin types."
+  },
+  {
+   "id": "P4",
+   "url": "https://www.icnirp.org/en/applications/uv-index/uv-index.html",
+   "title": "UV Index",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "UV Index\nGlobal Solar Ultraviolet Index (UVI)\nWhat is the UV Index?\nThe Global Solar UV Index (UVI) is a simple numerical indicator of the maximum solar ultraviolet (UV) radiation received on the earth’s surface during the day. It was developed jointly by the World Health Organization, the United Nations Environment Programme, the World Meteorological Organization, and ICNIRP. The UV Index can either be calculated using computer models that account for factors such as ozone and the amount of cloud cover that affect daily solar UV radiation or derived from measurements. The UV irradiation is weighted by the sunburn response of human skin (280 to 400 nm wavelength range). Values of the UV Index range from zero to over 20. The higher the UV Index, the greater is the intensity of UV radiation that is damaging to skin and eyes."
+  },
+  {
+   "id": "P5",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5728586/",
+   "title": "Review of the Global Solar UV Index 2015 Workshop Report",
+   "start": 5938,
+   "context": "",
+   "header": "",
+   "words": 169,
+   "text": "Current guidance on usage of the UV Index for risk prediction extends to values from 1 to 11+ and establishes five categories of exposure: “low” (<3), “moderate” (3 to <6), “high” (6 to <8), “very high” (8 to <11), and “extreme” (11 or greater). These exposure categories are further simplified into three groups for recommendations on protective measures. Factors that affect the amount of solar UVR reaching the earth’s surface (and hence the UV Index) include season, time of day, geographical location, environment (altitude, latitude, and reflective surfaces), atmospheric ozone levels, and cloud scatter of UVR.\nAs the UV Index is based on the reference action spectrum for UV-induced erythema on human skin, its primary role is as a predictor of skin damage and is less directly predictive of UV effects on the eyes or immune system. The individual health risk from UVR at any given value on the UVI scale depends on personal factors including duration of exposure, skin type, age, genetic inheritance, and use of protective measures."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.temis.nl/uvradiation/info/guides/UVIGuide.pdf",
+   "title": "Global Solar UV Index",
+   "start": 14903,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "value rounded to the nearest whole number.\n• However, when cloud cover is variable, the\nUVI should be presented as a range of\nvalues. UVI forecasts should include effects\nof cloud on UV radiation transmission\nthrough the atmosphere. Programmes not\nincorporating cloud effects in their\nforecasts should refer to them as a “clear\nsky” or “cloud free” UVI.\nUVI values are grouped into exposure\ncategories (Table 1). The national meteorology\noffice or media service may choose to report\nthe exposure category, the UVI value or range\nof values, or both.\nLOW < 2\nMODERATE 3 TO 5\nHIGH 6 TO 7\nVERY HIGH 8 TO 10\nEXTREME 11+\nReporting the UV Index\nTHE BASIC SCHEME\nTable 1: UV radiation exposure categories"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Ultraviolet_index",
+   "title": "Ultraviolet index - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 112,
+   "text": "Ultraviolet index\n\nThe ultraviolet index, or UV index, is an international standard measurement of the strength of the sunburn-producing ultraviolet (UV) radiation at a particular place and time. It is primarily used in daily and hourly forecasts aimed at the general public. The UV index is designed as an open-ended linear scale, directly proportional to the intensity of UV radiation, and adjusting for wavelength based on what causes human skin to sunburn.[1] The purpose of the UV index is to help people effectively protect themselves from UV radiation, which has health benefits in moderation but in excess causes sunburn, skin aging, DNA damage, skin cancer, immunosuppression,[2] and eye damage, such as cataracts."
+  },
+  {
+   "id": "P8",
+   "url": "https://www.epa.gov/sites/default/files/documents/uviguide.pdf",
+   "title": "A Guide to the UV Index",
+   "start": 2382,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "called “Moderate” on the old scale \nand “High” on the new scale. \nThe UV Index informs the public of the level\nof UV exposure expected on a given day. It is\nreported as a prediction of the UV level at\nnoon, although the actual UV level rises and\nfalls as the day progresses.\nConsistent reporting of the index will help the public better understand\nUV risk. We therefore strongly urge providers of the UV Index to \nadopt the new scale and color scheme. The color scheme ranges\nfrom green (for “Low”) to violet (for “Extreme”).\nWhat’s New About the\nUV Index?\n3\n\nThe UV Index reminds people to protect themselves when engaging in their\nnormal outdoor activities. UV radiation exposure poses varying degrees of"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn the global solar UV index, which exposure category covers index values from 8 to 10?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from A Guide to the UV Index)\nand public health messaging.\n2\n\nThe UV Index was previously reported on\na scale of 0 to 10+, with 0 representing\n“Minimal” and 10+ representing \n“Very High.” As of May 2004, EPA and\nNWS will report the Global Solar UV\nIndex using a scale of 1 (or “Low”) \nto 11 and higher (or “Extreme”).\nAdditional differences include a new\ncolor scheme, revised exposure \ncategories, and different breakpoints\nbetween exposure categories.\nAlthough the categories have been \nreorganized and labeled, actual \nUV levels associated with the exposure \ncategories in the Global Solar UV \nIndex have not changed. In other words, \na UV index report of 6 represents the\nsame intensity UV radiation on both \nthe old and new scales, even if 6 is\n\n[P2] (from Global Solar UV Index)\nprotection.\n3\n\nWHAT IS THE GLOBAL SOLAR UV\nINDEX?\nThe Global Solar UV Index (UVI) describes the\nlevel of solar UV radiation at the Earth’s\nsurface. The values of the index range from\nzero upward – the higher the index value, the\ngreater the potential for damage to the skin\nand eye, and the less time it takes for harm to\noccur.\nWHY DO WE NEED THE UVI?\nA marked increase in the incidence of skin\ncancer in fair-skinned populations worldwide\nis strongly associated with excessive UV\nradiation exposure from the sun; it may also\nbe associated with the use of artificial UV\nradiation sources such as sunbeds. Current\nevidence indicates that personal habits in\nrelation to sun exposure constitute the most\n\n[P3] (from Linking the Ultraviolet Index to the “shadow rule” for sun protection: A theoretical model applied with a southern hemisphere example)\nThe Ultraviolet Radiation Index (UV Index) was originally introduced in 1992 and further developed by the National Weather Service and the US Environmental Protection Agency in 1994. 6 , 7 This led to an internationally agreed “Global Solar UV Index” 8 and was issued as an international standard by the CIE (CIE S 013/E:2003). 9 The UV Index is used to describe the levels of erythemal (i.e., causing sunburn) solar UVR at different times of the day. 8 Each exposure category of the UV Index is associated with a personal risk level and sun protection message to assist the public in best protecting themselves from excess solar UVR exposure (Table 1). The UV Index is most appropriate for people with light skin types.\n\n[P4] (from UV Index)\nUV Index\nGlobal Solar Ultraviolet Index (UVI)\nWhat is the UV Index?\nThe Global Solar UV Index (UVI) is a simple numerical indicator of the maximum solar ultraviolet (UV) radiation received on the earth’s surface during the day. It was developed jointly by the World Health Organization, the United Nations Environment Programme, the World Meteorological Organization, and ICNIRP. The UV Index can either be calculated using computer models that account for factors such as ozone and the amount of cloud cover that affect daily solar UV radiation or derived from measurements. The UV irradiation is weighted by the sunburn response of human skin (280 to 400 nm wavelength range). Values of the UV Index range from zero to over 20. The higher the UV Index, the greater is the intensity of UV radiation that is damaging to skin and eyes.\n\n[P5] (from Review of the Global Solar UV Index 2015 Workshop Report)\nCurrent guidance on usage of the UV Index for risk prediction extends to values from 1 to 11+ and establishes five categories of exposure: “low” (<3), “moderate” (3 to <6), “high” (6 to <8), “very high” (8 to <11), and “extreme” (11 or greater). These exposure categories are further simplified into three groups for recommendations on protective measures. Factors that affect the amount of solar UVR reaching the earth’s surface (and hence the UV Index) include season, time of day, geographical location, environment (altitude, latitude, and reflective surfaces), atmospheric ozone levels, and cloud scatter of UVR.\nAs the UV Index is based on the reference action spectrum for UV-induced erythema on human skin, its primary role is as a predictor of skin damage and is less directly predictive of UV effects on the eyes or immune system. The individual health risk from UVR at any given value on the UVI scale depends on personal factors including duration of exposure, skin type, age, genetic inheritance, and use of protective measures.\n\n[P6] (from Global Solar UV Index)\nvalue rounded to the nearest whole number.\n• However, when cloud cover is variable, the\nUVI should be presented as a range of\nvalues. UVI forecasts should include effects\nof cloud on UV radiation transmission\nthrough the atmosphere. Programmes not\nincorporating cloud effects in their\nforecasts should refer to them as a “clear\nsky” or “cloud free” UVI.\nUVI values are grouped into exposure\ncategories (Table 1). The national meteorology\noffice or media service may choose to report\nthe exposure category, the UVI value or range\nof values, or both.\nLOW < 2\nMODERATE 3 TO 5\nHIGH 6 TO 7\nVERY HIGH 8 TO 10\nEXTREME 11+\nReporting the UV Index\nTHE BASIC SCHEME\nTable 1: UV radiation exposure categories\n\n[P7] (from Ultraviolet index - Wikipedia)\nUltraviolet index\n\nThe ultraviolet index, or UV index, is an international standard measurement of the strength of the sunburn-producing ultraviolet (UV) radiation at a particular place and time. It is primarily used in daily and hourly forecasts aimed at the general public. The UV index is designed as an open-ended linear scale, directly proportional to the intensity of UV radiation, and adjusting for wavelength based on what causes human skin to sunburn.[1] The purpose of the UV index is to help people effectively protect themselves from UV radiation, which has health benefits in moderation but in excess causes sunburn, skin aging, DNA damage, skin cancer, immunosuppression,[2] and eye damage, such as cataracts.\n\n[P8] (from A Guide to the UV Index)\ncalled “Moderate” on the old scale \nand “High” on the new scale. \nThe UV Index informs the public of the level\nof UV exposure expected on a given day. It is\nreported as a prediction of the UV level at\nnoon, although the actual UV level rises and\nfalls as the day progresses.\nConsistent reporting of the index will help the public better understand\nUV risk. We therefore strongly urge providers of the UV Index to \nadopt the new scale and color scheme. The color scheme ranges\nfrom green (for “Low”) to violet (for “Extreme”).\nWhat’s New About the\nUV Index?\n3\n\nThe UV Index reminds people to protect themselves when engaging in their\nnormal outdoor activities. UV radiation exposure poses varying degrees of\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2089,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1537,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 18.8
+}

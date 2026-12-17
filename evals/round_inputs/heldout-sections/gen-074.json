@@ -1,0 +1,745 @@
+{
+ "id": "gen-074",
+ "question": "Which suspension bridge has the longer main span, Japan's Akashi Kaikyo Bridge or Denmark's Great Belt East Bridge, and how long is each span in metres?",
+ "category": "comparison",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which suspension bridge has the longer main span, Japan's Akashi Kaikyo Bridge or Denmark's Great Belt East Bridge, and how long is each span in metres?",
+  "suspension bridge longer main span Japan's Akashi Kaikyo Bridge Denmark's Great Belt East Bridge long each span metres"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "suspension bridge longer main span Japan's Akashi Kaikyo Bridge Denmark's Great Belt East Bridge long each span metres",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.016,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Which suspension bridge has the longer main span, Japan's Akashi Kaikyo Bridge or Denmark's Great Belt East Bridge, and how long is each span in metres?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.016,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which suspension bridge has the longer main span, Japan's Akashi Kaikyo Bridge or Denmark's Great Belt East Bridge, and how long is each span in metres?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.703,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "suspension bridge longer main span Japan's Akashi Kaikyo Bridge Denmark's Great Belt East Bridge long each span metres",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.703,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which suspension bridge has the longer main span, Japan's Akashi Kaikyo Bridge or Denmark's Great Belt East Bridge, and how long is each span in metres?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.094,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "suspension bridge longer main span Japan's Akashi Kaikyo Bridge Denmark's Great Belt East Bridge long each span metres",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 2.11,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which suspension bridge has the longer main span, Japan's Akashi Kaikyo Bridge or Denmark's Great Belt East Bridge, and how long is each span in metres?",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 14.578,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "suspension bridge longer main span Japan's Akashi Kaikyo Bridge Denmark's Great Belt East Bridge long each span metres",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 20.563,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "Which suspension bridge has the longer main span, Japan's Akashi Kaikyo Bridge or Denmark's Great Belt East Bridge, and how long is each span in metres?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
+    "title": "List of longest suspension bridge spans",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://storebaelt.dk/en/about-storebaelt/facts-history/",
+    "title": "Facts & History",
+    "provider": "exa"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.worldatlas.com/articles/longest-bridges-in-europe.html",
+    "title": "The Longest Bridges in Europe",
+    "provider": "tavily"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.jb-honshi.co.jp/english/corp_index/technology/introduction/introduction_akashi.html",
+    "title": "Akashi-Kaikyo Bridge | Introduction of the Honshu-Shikoku Bridge Project | Technical Information | HSBE",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.deseret.com/1998/4/6/19372973/longest-suspension-bridge-opens-for-traffic-in-japan",
+    "title": "Longest suspension bridge opens for traffic in Japan – Deseret News",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.discoveryuk.com/building-big/the-worlds-largest-suspension-bridges/",
+    "title": "The World’s Largest Suspension Bridges - Discovery UK",
+    "provider": "exa"
+   }
+  ],
+  "suspension bridge longer main span Japan's Akashi Kaikyo Bridge Denmark's Great Belt East Bridge long each span metres": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
+    "title": "List of longest suspension bridge spans",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://science.howstuffworks.com/engineering/structural/world-longest-suspension-bridge.htm",
+    "title": "What's the Longest Suspension Bridge in the World?",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.jb-honshi.co.jp/english/corp_index/technology/lbec/information_center/bridge_ranking.html",
+    "title": "Long-span bridge ranking | Technical information | Long-span Bridge Engineering Center",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.deseret.com/1998/4/6/19372973/longest-suspension-bridge-opens-for-traffic-in-japan",
+    "title": "Longest suspension bridge opens for traffic in Japan – Deseret News",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.jb-honshi.co.jp/english/corp_index/technology/introduction/introduction_akashi.html",
+    "title": "Akashi-Kaikyo Bridge | Introduction of the Honshu-Shikoku Bridge Project | Technical Information | HSBE",
+    "provider": "exa"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.gearthblog.com/blog/archives/2010/04/the_longest_suspension_bridges_in_t.html",
+    "title": "The longest suspension bridges in the world - Google Earth Blog",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.deseret.com/1998/4/6/19372973/longest-suspension-bridge-opens-for-traffic-in-japan",
+   "site": "deseret.com",
+   "title": "Longest suspension bridge opens for traffic in Japan – Deseret News",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2058
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
+   "site": "en.wikipedia.org",
+   "title": "List of longest suspension bridge spans",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 37424
+  },
+  {
+   "rank": 3,
+   "url": "https://www.gearthblog.com/blog/archives/2010/04/the_longest_suspension_bridges_in_t.html",
+   "site": "gearthblog.com",
+   "title": "The longest suspension bridges in the world - Google Earth Blog",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10171
+  },
+  {
+   "rank": 4,
+   "url": "https://www.worldatlas.com/articles/longest-bridges-in-europe.html",
+   "site": "worldatlas.com",
+   "title": "The Longest Bridges in Europe",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12965
+  },
+  {
+   "rank": 5,
+   "url": "https://www.jb-honshi.co.jp/english/corp_index/technology/introduction/introduction_akashi.html",
+   "site": "jb-honshi.co.jp",
+   "title": "Akashi-Kaikyo Bridge | Introduction of the Honshu-Shikoku Bridge Project | Technical Information | HSBE",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 889
+  },
+  {
+   "rank": 6,
+   "url": "https://science.howstuffworks.com/engineering/structural/world-longest-suspension-bridge.htm",
+   "site": "science.howstuffworks.com",
+   "title": "What's the Longest Suspension Bridge in the World?",
+   "verdict": "blocked",
+   "note": "AWS WAF challenge",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.jb-honshi.co.jp/english/corp_index/technology/lbec/information_center/bridge_ranking.html",
+   "site": "jb-honshi.co.jp",
+   "title": "Long-span bridge ranking | Technical information | Long-span Bridge Engineering Center",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4334
+  },
+  {
+   "rank": 8,
+   "url": "https://storebaelt.dk/en/about-storebaelt/facts-history/",
+   "site": "storebaelt.dk",
+   "title": "Facts & History",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 6075
+  },
+  {
+   "rank": 9,
+   "url": "https://www.discoveryuk.com/building-big/the-worlds-largest-suspension-bridges/",
+   "site": "discoveryuk.com",
+   "title": "The World’s Largest Suspension Bridges - Discovery UK",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5868
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.deseret.com/1998/4/6/19372973/longest-suspension-bridge-opens-for-traffic-in-japan",
+   "title": "Longest suspension bridge opens for traffic in Japan",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 336,
+   "text": "The world's longest suspension bridge, Japan's Akashi Kaikyo Bridge, opened for public use on Sunday in western Japan.\nThe new 2.43-mile bridge spans the Akashi Strait linking Kobe and Awaji Island and has a main span of 1.24 miles, making it the world's longest suspension bridge, Construction Ministry officials said.Prior to its opening, the longest suspension bridge was the Humber Estuary Bridge in Humberside, Britain, with a 4,625-foot main span. The Akashi Kaikyo Bridge is also longer than the 5,330-foot Great Belt East Bridge of Denmark, which is scheduled to open in the near future.\nThe bridge is the final link in a chain that links all of Japan's four main islands by road, and was built at a site near the epicenter of the Great Hanshin earthquake that leveled the western Japan port city of Kobe in January 1995.\nThe new bridge's main towers are also the world's tallest, soaring 965 feet above the water.\n\"Not only the length or height, but also the construction technologies used in this bridge are the top in the world,\" said a spokesman of the Honshu-Shikoku Bridge Authority, which is responsible for the construction and maintenance of the new bridge.\nThe bridge was designed to withstand winds of about 180 mph and is built on exceptionally deep foundations, bridge authorities said.\n\"We built this bridge with new technologies and innovations developed by Japan's top specialists in various industrial and academic fields. Even though the site was near the epicenter of the Great Hanshin earthquake in 1995, the bridge was hardly affected by the quake,\" said Yoshikazu Fujiwara, the president of the Honshu-Shikoku Bridge Authority at the opening ceremony.\nThe earthquake, which measured 7.2 on the Richter scale, struck while the bridge was under construction but did not cause any damage to the bridge's foundation, bridge authorities said.\nThe Akashi Kaikyo Bridge is designed to withstand earthquakes of up to 8.5 on the Richter scale.\nBridge construction began in May 1988 and the total construction cost was about $3.7 billion."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.worldatlas.com/articles/longest-bridges-in-europe.html",
+   "title": "The Longest Bridges in Europe",
+   "start": 5355,
+   "context": "",
+   "header": "",
+   "words": 127,
+   "text": "5. Great Belt East Bridge (Denmark) - 6.79 km\n\nThe Great Belt East Bridge (Storebæltsbroen Østbro) is a suspension bridge carrying four road lanes 6.79 km (4.21 mi) between the islands of Zealand and Sprogø in central Denmark. It opened on June 14, 1998 as the final road element of the Great Belt Fixed Link, which also includes the 6.6 km West Bridge for road and rail and an 8 km undersea rail tunnel. The bridge's main suspension span of 1,624 m was the second-longest in the world from 1998 until the 2022 opening of Turkey's 1915 Çanakkale Bridge (2,023 m). As of 2026 it ranks third, behind 1915 Çanakkale and Japan's Akashi-Kaikyō (1,991 m). Its two 254 m pylons are the highest fixed structures in Denmark."
+  },
+  {
+   "id": "P3",
+   "url": "https://www.jb-honshi.co.jp/english/corp_index/technology/introduction/introduction_akashi.html",
+   "title": "Akashi-Kaikyo Bridge | Introduction of the Honshu-Shikoku Bridge Project | Technical Information",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 152,
+   "text": "- Bridge Type：\n- Stiffened truss suspension bridge with three spans and two hinges\n- Ground Breaking Ceremony：\n- April 26, 1986\n- Commenced on-Site Construction：\n- May 1, 1988\n- Opened to Traffic：\n- April 5, 1998\nAkashi-Kaikyo Bridge is a suspension bridge located between Kobe, Maiko and Awaji Island, Matsuho, whose total length is 3,911 m long. The center span length (between the towers) of the Bridge, which shows the degree of bridge scale, is 1,991 m. The height of the bridge tower is about 300 m high as well as that of Tokyo Tower (333 m high).\nThe Bridge had been constructed in severe conditions such as high tidal current and deep strait by gathering bridge technologies.\nAkashi-Kaikyo Bridge concluded the sister bridge affiliation with Great Belt Bridge in Denmark which is the third longest-span suspension bridge in the world as of its completion.\nSide View\n(Unit : meter)"
+  },
+  {
+   "id": "P4",
+   "url": "https://www.discoveryuk.com/building-big/the-worlds-largest-suspension-bridges/",
+   "title": "The World’s Largest Suspension Bridges - Discovery UK",
+   "start": 3966,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "Linking the islands of Funen and Zealand, the Storebæltsbroen has a total length of 6.8 kilometres. It is one of the world’s largest suspension bridges and with the Øresund Bridge and the Little Belt Bridge, cars can drive from mainland Europe, through Denmark, to Sweden.\nIt was due to be completed in February 1998 as the largest suspension bridge in the world but due to a slight delay, the Akashi Kaikyo Bridge opened just eight weeks earlier.\nAkashi Kaikyo Bridge\n\nSunset at Akashi Kaikyo Ohashi. Akashi City, Hyogo Prefecture, Japan. (Credit: Paul Freeborn via Getty Images)\nLocation: Kobe, Japan | Opened: 1998 | Main Span: 1,991 metres\nThe largest suspension bridge in the world for twenty-two years, the Akashi Kaikyo Bridge has a total length of 3,911 metres and took ten years to build."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
+   "title": "List of longest suspension bridge spans - Wikipedia",
+   "start": 949,
+   "context": "",
+   "header": "",
+   "words": 79,
+   "text": "The 1915 Çanakkale Bridge in Turkey holds the record since opening to traffic in March 2022, with a span of 2,023 metres (6,637 ft).[1][3] Since 1998, the Akashi Kaikyo Bridge in Japan previously held the record with a span of 1,991 metres (6,532 feet).\nCompleted suspension bridges\n[edit]\nThis list includes only completed suspension bridges that carry automobiles or trains that are at least 1,000 m (3,300 ft) long. It does not include cable-stayed bridges, footbridges, or pipeline bridges."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.discoveryuk.com/building-big/the-worlds-largest-suspension-bridges/",
+   "title": "The World’s Largest Suspension Bridges - Discovery UK",
+   "start": 3211,
+   "context": "",
+   "header": "",
+   "words": 129,
+   "text": "Eight years in the making, when the Humber Bridge was opened in July 1981 by HM Queen Elizabeth II, it was the world’s largest hanging bridge with a total length of 2,220 metres.\nPrior to its completion, the only methods to traverse the river from where the bridge’s endpoints now lie were either by taking a ferry or embarking on a lengthy drive that ranged from fifty-five to eighty miles.\nThe bridge supports over 30,000 crossings every day and it’s believed to be the longest single-span suspension bridge in the world that can be crossed by cycle or on foot.\nGreat Belt Bridge\n\nGreat Belt Bridge, connecting Funen and Zealand (Credit: Manfred Gottschalk via Getty Images)\nLocation: Great Belt Strait, Denmark | Opened: 1998 | Main Span: 1,624 metres"
+  },
+  {
+   "id": "P7",
+   "url": "https://www.jb-honshi.co.jp/english/corp_index/technology/lbec/information_center/bridge_ranking.html",
+   "title": "Long-span bridge ranking | Technical information",
+   "start": 3549,
+   "context": "",
+   "header": "",
+   "words": 95,
+   "text": "- Bridge Type Bridge Name Span Length(m) Span Allocation Completion Year Suspension Bridge Akashi-Kaikyo 1,991 960+1,991+960 1998 Minami Bisan-seto 1,100 274+1,100+274 1988 Kurushima-Kaikyo-3 1,030 260+1,030+280 1999 Kurushima-Kaikyo-2 1,020 250+1,020+245 1999 Kita Bisan-seto 990 274+990+274 1988 Shimotsui-Seto 940 230+940+230 1988 Ohnaruto 876 93+330+876+330 1985 Innoshima 770 250+770+250 1983 Kurushima-Kaikyo-1 600 50+140+600+170 1999 Ohshima 560 140+560+140 1988 Cable-stayed Bridge Tatara 890 270+890+320 1999 Ikuchi 490 150+490+150 1991 Hitsuishijima 420 185+420+185 1988 Iwakurojima 420 185+420+185 1988 Shin-Onomichi 215 85+215+85+80.5+80.5 1999 Arch Bridge Ohmishima 297 297 1979 Truss Bridge Yoshima 245 (125+137)+(175+245+165) 1988 Girder Bridge Hakata 145 90+145+90 1988"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
+   "title": "List of longest suspension bridge spans - Wikipedia",
+   "start": 4883,
+   "context": "History of longest suspension spans",
+   "header": "| Photo | Bridge | Location | Length m (ft) | Years of longest span | Notes | \n|---|---|---|---|---|---|",
+   "words": 199,
+   "text": "|  | George Washington Bridge |  United States New York – New Jersey | 1,067 m (3,501 ft) | 1931–1937 | The first span longer than 1 km. Nearly double the length of any previously built bridge at the time of its opening. | \n|  | Golden Gate Bridge |  United States California | 1,280 m (4,200 ft) | 1937–1964 | Also the longest bridge span in the world from 1937 to 1964 | \n|  | Verrazzano–Narrows Bridge |  United States New York City | 1,298 m (4,259 ft) | 1964–1981 | Also the longest bridge span in the world from 1964 to 1981 | \n|  | Humber Bridge |  UK Yorkshire | 1,410 m (4,630 ft) | 1981–1998 | Also the longest bridge span in the world from 1981 to 1998 | \n|  | Akashi Kaikyo Bridge |  Japan | 1,991 m (6,532 ft) | 1998–2022 | Also the longest bridge span in the world from 1998 to 2022. The largest ever increase in length. | \n|  | Çanakkale 1915 Bridge |  Turkey | 2,023 m (6,637 ft) | 2022–Present | The longest bridge span in the world since 2022. The first span longer than 2 km. |"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich suspension bridge has the longer main span, Japan's Akashi Kaikyo Bridge or Denmark's Great Belt East Bridge, and how long is each span in metres?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Longest suspension bridge opens for traffic in Japan)\nThe world's longest suspension bridge, Japan's Akashi Kaikyo Bridge, opened for public use on Sunday in western Japan.\nThe new 2.43-mile bridge spans the Akashi Strait linking Kobe and Awaji Island and has a main span of 1.24 miles, making it the world's longest suspension bridge, Construction Ministry officials said.Prior to its opening, the longest suspension bridge was the Humber Estuary Bridge in Humberside, Britain, with a 4,625-foot main span. The Akashi Kaikyo Bridge is also longer than the 5,330-foot Great Belt East Bridge of Denmark, which is scheduled to open in the near future.\nThe bridge is the final link in a chain that links all of Japan's four main islands by road, and was built at a site near the epicenter of the Great Hanshin earthquake that leveled the western Japan port city of Kobe in January 1995.\nThe new bridge's main towers are also the world's tallest, soaring 965 feet above the water.\n\"Not only the length or height, but also the construction technologies used in this bridge are the top in the world,\" said a spokesman of the Honshu-Shikoku Bridge Authority, which is responsible for the construction and maintenance of the new bridge.\nThe bridge was designed to withstand winds of about 180 mph and is built on exceptionally deep foundations, bridge authorities said.\n\"We built this bridge with new technologies and innovations developed by Japan's top specialists in various industrial and academic fields. Even though the site was near the epicenter of the Great Hanshin earthquake in 1995, the bridge was hardly affected by the quake,\" said Yoshikazu Fujiwara, the president of the Honshu-Shikoku Bridge Authority at the opening ceremony.\nThe earthquake, which measured 7.2 on the Richter scale, struck while the bridge was under construction but did not cause any damage to the bridge's foundation, bridge authorities said.\nThe Akashi Kaikyo Bridge is designed to withstand earthquakes of up to 8.5 on the Richter scale.\nBridge construction began in May 1988 and the total construction cost was about $3.7 billion.\n\n[P2] (from The Longest Bridges in Europe)\n5. Great Belt East Bridge (Denmark) - 6.79 km\n\nThe Great Belt East Bridge (Storebæltsbroen Østbro) is a suspension bridge carrying four road lanes 6.79 km (4.21 mi) between the islands of Zealand and Sprogø in central Denmark. It opened on June 14, 1998 as the final road element of the Great Belt Fixed Link, which also includes the 6.6 km West Bridge for road and rail and an 8 km undersea rail tunnel. The bridge's main suspension span of 1,624 m was the second-longest in the world from 1998 until the 2022 opening of Turkey's 1915 Çanakkale Bridge (2,023 m). As of 2026 it ranks third, behind 1915 Çanakkale and Japan's Akashi-Kaikyō (1,991 m). Its two 254 m pylons are the highest fixed structures in Denmark.\n\n[P3] (from Akashi-Kaikyo Bridge | Introduction of the Honshu-Shikoku Bridge Project | Technical Information)\n- Bridge Type：\n- Stiffened truss suspension bridge with three spans and two hinges\n- Ground Breaking Ceremony：\n- April 26, 1986\n- Commenced on-Site Construction：\n- May 1, 1988\n- Opened to Traffic：\n- April 5, 1998\nAkashi-Kaikyo Bridge is a suspension bridge located between Kobe, Maiko and Awaji Island, Matsuho, whose total length is 3,911 m long. The center span length (between the towers) of the Bridge, which shows the degree of bridge scale, is 1,991 m. The height of the bridge tower is about 300 m high as well as that of Tokyo Tower (333 m high).\nThe Bridge had been constructed in severe conditions such as high tidal current and deep strait by gathering bridge technologies.\nAkashi-Kaikyo Bridge concluded the sister bridge affiliation with Great Belt Bridge in Denmark which is the third longest-span suspension bridge in the world as of its completion.\nSide View\n(Unit : meter)\n\n[P4] (from The World’s Largest Suspension Bridges - Discovery UK)\nLinking the islands of Funen and Zealand, the Storebæltsbroen has a total length of 6.8 kilometres. It is one of the world’s largest suspension bridges and with the Øresund Bridge and the Little Belt Bridge, cars can drive from mainland Europe, through Denmark, to Sweden.\nIt was due to be completed in February 1998 as the largest suspension bridge in the world but due to a slight delay, the Akashi Kaikyo Bridge opened just eight weeks earlier.\nAkashi Kaikyo Bridge\n\nSunset at Akashi Kaikyo Ohashi. Akashi City, Hyogo Prefecture, Japan. (Credit: Paul Freeborn via Getty Images)\nLocation: Kobe, Japan | Opened: 1998 | Main Span: 1,991 metres\nThe largest suspension bridge in the world for twenty-two years, the Akashi Kaikyo Bridge has a total length of 3,911 metres and took ten years to build.\n\n[P5] (from List of longest suspension bridge spans - Wikipedia)\nThe 1915 Çanakkale Bridge in Turkey holds the record since opening to traffic in March 2022, with a span of 2,023 metres (6,637 ft).[1][3] Since 1998, the Akashi Kaikyo Bridge in Japan previously held the record with a span of 1,991 metres (6,532 feet).\nCompleted suspension bridges\n[edit]\nThis list includes only completed suspension bridges that carry automobiles or trains that are at least 1,000 m (3,300 ft) long. It does not include cable-stayed bridges, footbridges, or pipeline bridges.\n\n[P6] (from The World’s Largest Suspension Bridges - Discovery UK)\nEight years in the making, when the Humber Bridge was opened in July 1981 by HM Queen Elizabeth II, it was the world’s largest hanging bridge with a total length of 2,220 metres.\nPrior to its completion, the only methods to traverse the river from where the bridge’s endpoints now lie were either by taking a ferry or embarking on a lengthy drive that ranged from fifty-five to eighty miles.\nThe bridge supports over 30,000 crossings every day and it’s believed to be the longest single-span suspension bridge in the world that can be crossed by cycle or on foot.\nGreat Belt Bridge\n\nGreat Belt Bridge, connecting Funen and Zealand (Credit: Manfred Gottschalk via Getty Images)\nLocation: Great Belt Strait, Denmark | Opened: 1998 | Main Span: 1,624 metres\n\n[P7] (from Long-span bridge ranking | Technical information)\n- Bridge Type Bridge Name Span Length(m) Span Allocation Completion Year Suspension Bridge Akashi-Kaikyo 1,991 960+1,991+960 1998 Minami Bisan-seto 1,100 274+1,100+274 1988 Kurushima-Kaikyo-3 1,030 260+1,030+280 1999 Kurushima-Kaikyo-2 1,020 250+1,020+245 1999 Kita Bisan-seto 990 274+990+274 1988 Shimotsui-Seto 940 230+940+230 1988 Ohnaruto 876 93+330+876+330 1985 Innoshima 770 250+770+250 1983 Kurushima-Kaikyo-1 600 50+140+600+170 1999 Ohshima 560 140+560+140 1988 Cable-stayed Bridge Tatara 890 270+890+320 1999 Ikuchi 490 150+490+150 1991 Hitsuishijima 420 185+420+185 1988 Iwakurojima 420 185+420+185 1988 Shin-Onomichi 215 85+215+85+80.5+80.5 1999 Arch Bridge Ohmishima 297 297 1979 Truss Bridge Yoshima 245 (125+137)+(175+245+165) 1988 Girder Bridge Hakata 145 90+145+90 1988\n\n[P8] (from List of longest suspension bridge spans - Wikipedia; History of longest suspension spans)\n| Photo | Bridge | Location | Length m (ft) | Years of longest span | Notes | \n|---|---|---|---|---|---|\n|  | George Washington Bridge |  United States New York – New Jersey | 1,067 m (3,501 ft) | 1931–1937 | The first span longer than 1 km. Nearly double the length of any previously built bridge at the time of its opening. | \n|  | Golden Gate Bridge |  United States California | 1,280 m (4,200 ft) | 1937–1964 | Also the longest bridge span in the world from 1937 to 1964 | \n|  | Verrazzano–Narrows Bridge |  United States New York City | 1,298 m (4,259 ft) | 1964–1981 | Also the longest bridge span in the world from 1964 to 1981 | \n|  | Humber Bridge |  UK Yorkshire | 1,410 m (4,630 ft) | 1981–1998 | Also the longest bridge span in the world from 1981 to 1998 | \n|  | Akashi Kaikyo Bridge |  Japan | 1,991 m (6,532 ft) | 1998–2022 | Also the longest bridge span in the world from 1998 to 2022. The largest ever increase in length. | \n|  | Çanakkale 1915 Bridge |  Turkey | 2,023 m (6,637 ft) | 2022–Present | The longest bridge span in the world since 2022. The first span longer than 2 km. |\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2795,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2243,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 28.0
+}

@@ -1,0 +1,738 @@
+{
+ "id": "gen-125",
+ "question": "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+  "college University Oxford Tim Berners-Lee attend undergraduate"
+ ],
+ "search_calls": [
+  {
+   "provider": "jina",
+   "query": "college University Oxford Tim Berners-Lee attend undergraduate",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 0.984,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=college+University+Oxford+Tim+Berners-Lee+attend+undergraduate'\nFor more information check: https://developer.mozilla.org/en-US/docs/W"
+  },
+  {
+   "provider": "exa",
+   "query": "college University Oxford Tim Berners-Lee attend undergraduate",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.032,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.032,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "college University Oxford Tim Berners-Lee attend undergraduate",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.063,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.454,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+   "outcome": "HTTPStatusError",
+   "results": null,
+   "seconds": 2.094,
+   "error": "Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Which+college+of+the+University+of+Oxford+did+Tim+Berners-Lee+attend+as+an+undergraduate%3F'\nFor more information check: https://devel"
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 12.641,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "college University Oxford Tim Berners-Lee attend undergraduate",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 18.719,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "jina": 2,
+  "exa": 2,
+  "tavily": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "Which college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?": [
+   {
+    "rank": 1,
+    "url": "https://blogs.bodleian.ox.ac.uk/archivesandmanuscripts/2014/01/07/scientists-of-the-future-tim-berners-lee/",
+    "title": "Scientists of the Future: Tim Berners-Lee | Archives and Manuscripts at the Bodleian Library",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Oxford",
+    "title": "Christ Church, Oxford",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.queens.ox.ac.uk/people/prof-sir-tim-berners-lee-om-kbe-frsom-kbe-ma-oxf-frs/",
+    "title": "Prof Sir Tim Berners-Lee OM, KBE, MA Oxf, FRS - The Queen's College, Oxford",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://trivialbiographies.blogspot.com/2011/02/tim-berners-lee.html",
+    "title": "Trivial Biographies: Tim Berners-Lee",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Open_University",
+    "title": "Open University",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.w3.org/People/Berners%2DLee/Longer.html",
+    "title": "Longer Bio for Tim Berners-Lee",
+    "provider": "exa"
+   }
+  ],
+  "college University Oxford Tim Berners-Lee attend undergraduate": [
+   {
+    "rank": 1,
+    "url": "https://www.w3.org/People/Berners%2DLee/Longer.html",
+    "title": "Longer Bio for Tim Berners-Lee",
+    "provider": "exa"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Oxford",
+    "title": "Christ Church, Oxford",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://blogs.bodleian.ox.ac.uk/archivesandmanuscripts/2014/01/07/scientists-of-the-future-tim-berners-lee/",
+    "title": "Scientists of the Future: Tim Berners-Lee | Archives and Manuscripts at the Bodleian Library",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/w/index.php?title=Tim_Berners-Lee&oldid=1082957935",
+    "title": "Tim Berners-Lee - Wikipedia",
+    "provider": "tavily"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Open_University",
+    "title": "Open University",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.cs.ox.ac.uk/news/1206-full.html",
+    "title": "Sir Tim Berners-Lee joins the University of Oxford’s Department of Computer Science",
+    "provider": "exa"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.cs.ox.ac.uk/news/1206-full.html",
+   "site": "cs.ox.ac.uk",
+   "title": "Sir Tim Berners-Lee joins the University of Oxford’s Department of Computer Science",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2188
+  },
+  {
+   "rank": 2,
+   "url": "https://trivialbiographies.blogspot.com/2011/02/tim-berners-lee.html",
+   "site": "trivialbiographies.blogspot.com",
+   "title": "Trivial Biographies: Tim Berners-Lee",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7422
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Oxford",
+   "site": "en.wikipedia.org",
+   "title": "Christ Church, Oxford",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 33410
+  },
+  {
+   "rank": 4,
+   "url": "https://www.queens.ox.ac.uk/people/prof-sir-tim-berners-lee-om-kbe-frsom-kbe-ma-oxf-frs/",
+   "site": "queens.ox.ac.uk",
+   "title": "Prof Sir Tim Berners-Lee OM, KBE, MA Oxf, FRS - The Queen's College, Oxford",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 200
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/w/index.php?title=Tim_Berners-Lee&oldid=1082957935",
+   "site": "en.wikipedia.org",
+   "title": "Tim Berners-Lee - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 28695
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Open_University",
+   "site": "en.wikipedia.org",
+   "title": "Open University",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 52142
+  },
+  {
+   "rank": 7,
+   "url": "https://www.w3.org/People/Berners%2DLee/Longer.html",
+   "site": "w3.org",
+   "title": "Longer Bio for Tim Berners-Lee",
+   "verdict": "blocked",
+   "note": "HTTP 403",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://blogs.bodleian.ox.ac.uk/archivesandmanuscripts/2014/01/07/scientists-of-the-future-tim-berners-lee/",
+   "site": "blogs.bodleian.ox.ac.uk",
+   "title": "Scientists of the Future: Tim Berners-Lee | Archives and Manuscripts at the Bodleian Library",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 2220
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.cs.ox.ac.uk/news/1206-full.html",
+   "title": "Sir Tim Berners-Lee joins the University of Oxford’s Department of Computer Science",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 365,
+   "text": "Sir Tim Berners-Lee joins the University of Oxford’s Department of Computer Science\nPosted: 27th October 2016\nSir Tim, who will become a member of Christ Church, will be undertaking research. He is also a full-time professor at the Massachusetts Institute of Technology (MIT), USA, where he is based, and where he leads the Decentralized Information Group research. Sir Tim will continue to shape the future of the web as director of both the World Wide Web Consortium (W3C) and the World Wide Web Foundation.\nSir Tim was named as one of Time magazine's 100 most important people of the 20th century and in 1989 wrote a memo called 'Information Management: A Proposal', in which he married up hypertext with the internet to create a system for sharing and distributing information globally. He also created the first web browser, server and editor, and ensured that the technology was made freely available to everyone.\nSir Tim graduated from the University of Oxford with a first-class degree in Physics in 1976 and has returned 40 years later to become a member of the Department of Computer Science. He is pleased to be joining his long-time research collaborator Sir Nigel Shadbolt, who was recently appointed Principal of Jesus College, Oxford, and with whom he co-founded the Open Data Institute in London.\nProfessor Mike Wooldridge, Head of Computer Science at Oxford, said: 'Few living individuals have changed our world as profoundly as Tim did with his invention of the World Wide Web. We are delighted and honoured to welcome Tim back to Oxford and are tremendously excited about what we will be able to do together in the years to come.'\nThe Dean of Christ Church, the Very Revd Professor Martyn Percy, said: 'We are delighted that Professor Sir Tim Berners-Lee will be joining us. As one of the most significant innovators and scholars of our time, his work with us here in Oxford will continue to consolidate our standing as the world's top university. Christ Church also intends to appoint a new Associate Professor in Computer Science to enhance our collaboration with the Department, and hopes to offer at least three undergraduate places per year in the subject.'\nPhotos"
+  },
+  {
+   "id": "P2",
+   "url": "https://trivialbiographies.blogspot.com/2011/02/tim-berners-lee.html",
+   "title": "Tim Berners-Lee",
+   "start": 795,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "Berners-Lee studied physics at Queen's College, Oxford University, where he graduated with a bachelor's degree in 1976. He continued his education at The Queen's College, completing a master's degree in physics in 1978.\nCAREER RECORD After completing his education, Berners-Lee worked as a software engineer at Plessey Telecommunications, where he wrote typesetting software. He then moved toHere's his resume.\nCERN (European Organization for Nuclear Research) (1980-1993): Worked as a software engineer at CERN in Switzerland. Here, the need to share information efficiently among researchers from various countries led him to conceive the World Wide Web in 1989.\nWorld Wide Web Consortium (W3C) (1994-Present): Founded the W3C at MIT, a consortium dedicated to maintaining and extending web standards to ensure an open and interoperable Web for all. He currently serves as its Director."
+  },
+  {
+   "id": "P3",
+   "url": "https://trivialbiographies.blogspot.com/2011/02/tim-berners-lee.html",
+   "title": "Tim Berners-Lee",
+   "start": 2175,
+   "context": "",
+   "header": "",
+   "words": 7,
+   "text": "|  | \n| Tim Berners-Lee 2005 |"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/w/index.php?title=Tim_Berners-Lee&oldid=1082957935",
+   "title": "Tim Berners-Lee - Wikipedia",
+   "start": 16570,
+   "context": "References",
+   "header": "",
+   "words": 135,
+   "text": "- ↑ \"Tim Berners-Lee\". Department of Computer Science.\n- ↑ \"Sir Tim Berners-Lee joins Oxford's Department of Computer Science\". University of Oxford.\n- ↑ \"Tim Berners-Lee | MIT CSAIL\". www.csail.mit.edu.\n- ↑ \"30 years on, what's next #ForTheWeb?\". World Wide Web Foundation. 12 March 2019.\n- ↑ \"info.cern.ch – Tim Berners-Lee's proposal\". Info.cern.ch. Retrieved 21 December 2011.\n- ↑ Tim Berners Lee's own reference. The exact date is unknown.\n- ↑ Berners-Lee, Tim; Mark Fischetti (1999). Weaving the Web: The Original Design and Ultimate Destiny of the World Wide Web by its inventor. Britain: Orion Business. ISBN 978-0-7528-2090-3.\n- ↑ Berners-Lee, T. (2010). \"Long Live the Web\". Scientific American. 303 (6): 80–85. Bibcode:2010SciAm.303f..80B. doi:10.1038/scientificamerican1210-80. PMID 21141362.\n- ↑ Shadbolt, N.; Berners-Lee, T. (2008). \"Web science emerges\". Scientific American. 299 (4): 76–81. Bibcode:2008SciAm.299d..76S. doi:10.1038/scientificamerican1008-76. PMID 18847088."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/w/index.php?title=Tim_Berners-Lee&oldid=1082957935",
+   "title": "Tim Berners-Lee - Wikipedia",
+   "start": 3055,
+   "context": "",
+   "header": "",
+   "words": 149,
+   "text": "Early life and education\nBerners-Lee was born on 8 June 1955 in London, England,[26] the eldest of the four children of Mary Lee Woods and Conway Berners-Lee; his brother Mike is a professor of ecology and climate change management. His parents were computer scientists who worked on the first commercially built computer, the Ferranti Mark 1. He attended Sheen Mount Primary School, and then went on to attend south-west London's Emanuel School from 1969 to 1973, at the time a direct grant grammar school, which became an independent school in 1975.[1][18] A keen trainspotter as a child, he learnt about electronics from tinkering with a model railway.[27] He studied at The Queen's College, Oxford, from 1973 to 1976, where he received a first-class Bachelor of Arts degree in physics.[1][26] While at university, Berners-Lee made a computer out of an old television set, which he bought from a repair shop.[28]"
+  },
+  {
+   "id": "P6",
+   "url": "https://trivialbiographies.blogspot.com/2011/02/tim-berners-lee.html",
+   "title": "Tim Berners-Lee",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 126,
+   "text": "NAME Tim Berners-Lee\nWHAT FAMOUS FOR Tim Berners-Lee is famous for inventing the World Wide Web, revolutionizing the way information is shared and accessed on the internet.\nBIRTH Tim Berners-Lee was born on June 8, 1955, in London, England. The same year as Bill Gates and Steve Jobs\nFAMILY BACKGROUND He is the son of Mary Lee Woods, a mathematician, and Conway Berners-Lee, a mathematician and computer scientist. They met while working on the first commercial computer at the University of Manchester.\nHe has three younger siblings; his brother, Mike, is a professor of ecology and climate change management.\nCHILDHOOD Growing up in London, Berners-Lee showed an early interest in electronics and computers.\nEDUCATION He attended Sheen Mount Primary School and then Emanuel School in London."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/w/index.php?title=Tim_Berners-Lee&oldid=1082957935",
+   "title": "Tim Berners-Lee - Wikipedia",
+   "start": 744,
+   "context": "",
+   "header": "",
+   "words": 86,
+   "text": "Sir Timothy John Berners-Lee OM KBE FRS FREng FRSA FBCS (born 8 June 1955),[1] also known as TimBL, is an English computer scientist best known as the inventor of the World Wide Web. He is a Professorial Fellow of Computer Science at the University of Oxford[2] and a professor at the Massachusetts Institute of Technology (MIT).[3][4] Berners-Lee proposed an information management system on 12 March 1989,[5][6] then implemented the first successful communication between a Hypertext Transfer Protocol (HTTP) client and server via the Internet in mid-November.[7][8][9][10][11]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Oxford",
+   "title": "Christ Church, Oxford - Wikipedia",
+   "start": 1116,
+   "context": "",
+   "header": "",
+   "words": 168,
+   "text": "Christ Church (Latin: Ædes Christi, the temple or house, ædes, of Christ, and thus sometimes known as \"The House\") is a constituent college of the University of Oxford in England.[4] Founded in 1546 by King Henry VIII, the college is uniquely a joint foundation of the university and the cathedral of the Oxford diocese, Christ Church Cathedral, which also serves as the college chapel and whose dean is ex officio the college head.\nAs of 2022, the college had 661 students.[4] Its grounds contain a number of architecturally significant buildings including Tom Tower (designed by Sir Christopher Wren), Tom Quad (the largest quadrangle in Oxford), and the Great Dining Hall, which was the seat of the parliament assembled by King Charles I during the English Civil War. The buildings have inspired replicas throughout the world in addition to being featured in films such as Harry Potter and The Golden Compass, helping Christ Church become the most popular Oxford college for tourists with almost half a million visitors annually.[5]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich college of the University of Oxford did Tim Berners-Lee attend as an undergraduate?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Sir Tim Berners-Lee joins the University of Oxford’s Department of Computer Science)\nSir Tim Berners-Lee joins the University of Oxford’s Department of Computer Science\nPosted: 27th October 2016\nSir Tim, who will become a member of Christ Church, will be undertaking research. He is also a full-time professor at the Massachusetts Institute of Technology (MIT), USA, where he is based, and where he leads the Decentralized Information Group research. Sir Tim will continue to shape the future of the web as director of both the World Wide Web Consortium (W3C) and the World Wide Web Foundation.\nSir Tim was named as one of Time magazine's 100 most important people of the 20th century and in 1989 wrote a memo called 'Information Management: A Proposal', in which he married up hypertext with the internet to create a system for sharing and distributing information globally. He also created the first web browser, server and editor, and ensured that the technology was made freely available to everyone.\nSir Tim graduated from the University of Oxford with a first-class degree in Physics in 1976 and has returned 40 years later to become a member of the Department of Computer Science. He is pleased to be joining his long-time research collaborator Sir Nigel Shadbolt, who was recently appointed Principal of Jesus College, Oxford, and with whom he co-founded the Open Data Institute in London.\nProfessor Mike Wooldridge, Head of Computer Science at Oxford, said: 'Few living individuals have changed our world as profoundly as Tim did with his invention of the World Wide Web. We are delighted and honoured to welcome Tim back to Oxford and are tremendously excited about what we will be able to do together in the years to come.'\nThe Dean of Christ Church, the Very Revd Professor Martyn Percy, said: 'We are delighted that Professor Sir Tim Berners-Lee will be joining us. As one of the most significant innovators and scholars of our time, his work with us here in Oxford will continue to consolidate our standing as the world's top university. Christ Church also intends to appoint a new Associate Professor in Computer Science to enhance our collaboration with the Department, and hopes to offer at least three undergraduate places per year in the subject.'\nPhotos\n\n[P2] (from Tim Berners-Lee)\nBerners-Lee studied physics at Queen's College, Oxford University, where he graduated with a bachelor's degree in 1976. He continued his education at The Queen's College, completing a master's degree in physics in 1978.\nCAREER RECORD After completing his education, Berners-Lee worked as a software engineer at Plessey Telecommunications, where he wrote typesetting software. He then moved toHere's his resume.\nCERN (European Organization for Nuclear Research) (1980-1993): Worked as a software engineer at CERN in Switzerland. Here, the need to share information efficiently among researchers from various countries led him to conceive the World Wide Web in 1989.\nWorld Wide Web Consortium (W3C) (1994-Present): Founded the W3C at MIT, a consortium dedicated to maintaining and extending web standards to ensure an open and interoperable Web for all. He currently serves as its Director.\n\n[P3] (from Tim Berners-Lee)\n|  | \n| Tim Berners-Lee 2005 |\n\n[P4] (from Tim Berners-Lee - Wikipedia; References)\n- ↑ \"Tim Berners-Lee\". Department of Computer Science.\n- ↑ \"Sir Tim Berners-Lee joins Oxford's Department of Computer Science\". University of Oxford.\n- ↑ \"Tim Berners-Lee | MIT CSAIL\". www.csail.mit.edu.\n- ↑ \"30 years on, what's next #ForTheWeb?\". World Wide Web Foundation. 12 March 2019.\n- ↑ \"info.cern.ch – Tim Berners-Lee's proposal\". Info.cern.ch. Retrieved 21 December 2011.\n- ↑ Tim Berners Lee's own reference. The exact date is unknown.\n- ↑ Berners-Lee, Tim; Mark Fischetti (1999). Weaving the Web: The Original Design and Ultimate Destiny of the World Wide Web by its inventor. Britain: Orion Business. ISBN 978-0-7528-2090-3.\n- ↑ Berners-Lee, T. (2010). \"Long Live the Web\". Scientific American. 303 (6): 80–85. Bibcode:2010SciAm.303f..80B. doi:10.1038/scientificamerican1210-80. PMID 21141362.\n- ↑ Shadbolt, N.; Berners-Lee, T. (2008). \"Web science emerges\". Scientific American. 299 (4): 76–81. Bibcode:2008SciAm.299d..76S. doi:10.1038/scientificamerican1008-76. PMID 18847088.\n\n[P5] (from Tim Berners-Lee - Wikipedia)\nEarly life and education\nBerners-Lee was born on 8 June 1955 in London, England,[26] the eldest of the four children of Mary Lee Woods and Conway Berners-Lee; his brother Mike is a professor of ecology and climate change management. His parents were computer scientists who worked on the first commercially built computer, the Ferranti Mark 1. He attended Sheen Mount Primary School, and then went on to attend south-west London's Emanuel School from 1969 to 1973, at the time a direct grant grammar school, which became an independent school in 1975.[1][18] A keen trainspotter as a child, he learnt about electronics from tinkering with a model railway.[27] He studied at The Queen's College, Oxford, from 1973 to 1976, where he received a first-class Bachelor of Arts degree in physics.[1][26] While at university, Berners-Lee made a computer out of an old television set, which he bought from a repair shop.[28]\n\n[P6] (from Tim Berners-Lee)\nNAME Tim Berners-Lee\nWHAT FAMOUS FOR Tim Berners-Lee is famous for inventing the World Wide Web, revolutionizing the way information is shared and accessed on the internet.\nBIRTH Tim Berners-Lee was born on June 8, 1955, in London, England. The same year as Bill Gates and Steve Jobs\nFAMILY BACKGROUND He is the son of Mary Lee Woods, a mathematician, and Conway Berners-Lee, a mathematician and computer scientist. They met while working on the first commercial computer at the University of Manchester.\nHe has three younger siblings; his brother, Mike, is a professor of ecology and climate change management.\nCHILDHOOD Growing up in London, Berners-Lee showed an early interest in electronics and computers.\nEDUCATION He attended Sheen Mount Primary School and then Emanuel School in London.\n\n[P7] (from Tim Berners-Lee - Wikipedia)\nSir Timothy John Berners-Lee OM KBE FRS FREng FRSA FBCS (born 8 June 1955),[1] also known as TimBL, is an English computer scientist best known as the inventor of the World Wide Web. He is a Professorial Fellow of Computer Science at the University of Oxford[2] and a professor at the Massachusetts Institute of Technology (MIT).[3][4] Berners-Lee proposed an information management system on 12 March 1989,[5][6] then implemented the first successful communication between a Hypertext Transfer Protocol (HTTP) client and server via the Internet in mid-November.[7][8][9][10][11]\n\n[P8] (from Christ Church, Oxford - Wikipedia)\nChrist Church (Latin: Ædes Christi, the temple or house, ædes, of Christ, and thus sometimes known as \"The House\") is a constituent college of the University of Oxford in England.[4] Founded in 1546 by King Henry VIII, the college is uniquely a joint foundation of the university and the cathedral of the Oxford diocese, Christ Church Cathedral, which also serves as the college chapel and whose dean is ex officio the college head.\nAs of 2022, the college had 661 students.[4] Its grounds contain a number of architecturally significant buildings including Tom Tower (designed by Sir Christopher Wren), Tom Quad (the largest quadrangle in Oxford), and the Great Dining Hall, which was the seat of the parliament assembled by King Charles I during the English Civil War. The buildings have inspired replicas throughout the world in addition to being featured in films such as Harry Potter and The Golden Compass, helping Christ Church become the most popular Oxford college for tourists with almost half a million visitors annually.[5]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2412,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1860,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [
+  "search jina (college University Oxford Tim Berners-Lee attend undergradua): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=college+University+Oxford+Tim+Berners-Lee+attend+undergraduate'\nFor more information check: https://developer.mozilla.org/en-US/docs/W",
+  "search jina (Which college of the University of Oxford did Tim Berners-Le): HTTPStatusError Client error '402 Payment Required' for url 'https://s.jina.ai/?q=Which+college+of+the+University+of+Oxford+did+Tim+Berners-Lee+attend+as+an+undergraduate%3F'\nFor more information check: https://devel"
+ ],
+ "seconds": 26.8
+}

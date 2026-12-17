@@ -1,0 +1,735 @@
+{
+ "id": "gen-014",
+ "question": "Who was awarded the 2025 Nobel Prize in Literature?",
+ "category": "recent",
+ "as_of": "2026-12-15",
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Who was awarded the 2025 Nobel Prize in Literature?",
+  "awarded 2025 Nobel Prize Literature"
+ ],
+ "search_calls": [
+  {
+   "provider": "exa",
+   "query": "Who was awarded the 2025 Nobel Prize in Literature?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.828,
+   "error": ""
+  },
+  {
+   "provider": "exa",
+   "query": "awarded 2025 Nobel Prize Literature",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.906,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "Who was awarded the 2025 Nobel Prize in Literature?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.046,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "awarded 2025 Nobel Prize Literature",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.562,
+   "error": ""
+  },
+  {
+   "provider": "tavily",
+   "query": "awarded 2025 Nobel Prize Literature",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.75,
+   "error": ""
+  },
+  {
+   "provider": "jina",
+   "query": "Who was awarded the 2025 Nobel Prize in Literature?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.796,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Who was awarded the 2025 Nobel Prize in Literature?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 9.921,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "awarded 2025 Nobel Prize Literature",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 15.484,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "exa": 2,
+  "tavily": 2,
+  "jina": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 12.0,
+ "search_results": {
+  "Who was awarded the 2025 Nobel Prize in Literature?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prize_in_Literature",
+    "title": "2025 Nobel Prize in Literature",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nobelprize.org/prizes/literature/2025/summary/",
+    "title": "Nobel Prize in Literature 2025",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.nobelprize.org/the-2025-literature-prize-laszlo-krasznahorkai/",
+    "title": "The 2025 literature prize – László Krasznahorkai - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.nobelprize.org/prizes/literature/2025/press-release/",
+    "title": "Nobel Prize in Literature 2025 - Press release - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://pwonlyias.com/nobel-prize-in-literature-2025",
+    "title": "Nobel Prize In Literature 2025: Winner Announced",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.svenskaakademien.se/en/the-nobel-prize-in-literature/2025",
+    "title": "The Nobel Prize in Literature 2025",
+    "provider": "exa"
+   }
+  ],
+  "awarded 2025 Nobel Prize Literature": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prize_in_Literature",
+    "title": "2025 Nobel Prize in Literature",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.nobelprize.org/prizes/literature/2025/summary/",
+    "title": "Nobel Prize in Literature 2025",
+    "provider": "jina"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.nobelprize.org/the-2025-literature-prize-laszlo-krasznahorkai/",
+    "title": "The 2025 literature prize – László Krasznahorkai - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.nobelprize.org/prizes/literature/2025/press-release/",
+    "title": "Nobel Prize in Literature 2025 - Press release - NobelPrize.org",
+    "provider": "exa"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.pw.live/upsc/exams/nobel-prize-in-literature-2025-winners",
+    "title": "Nobel Prize in Literature 2025 Awarded to Laszlo Krasznahorkai",
+    "provider": "tavily"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.newsgram.com/books/2025/10/09/2025-nobel-prize-in-literature",
+    "title": "2025 Nobel Prize in Literature Awarded to László Krasznahorkai",
+    "provider": "tavily"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prize_in_Literature",
+   "site": "en.wikipedia.org",
+   "title": "2025 Nobel Prize in Literature",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5138
+  },
+  {
+   "rank": 2,
+   "url": "https://www.pw.live/upsc/exams/nobel-prize-in-literature-2025-winners",
+   "site": "pw.live",
+   "title": "Nobel Prize in Literature 2025 Awarded to Laszlo Krasznahorkai",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3992
+  },
+  {
+   "rank": 3,
+   "url": "https://www.nobelprize.org/prizes/literature/2025/summary/",
+   "site": "nobelprize.org",
+   "title": "Nobel Prize in Literature 2025",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 677
+  },
+  {
+   "rank": 4,
+   "url": "https://www.svenskaakademien.se/en/the-nobel-prize-in-literature/2025",
+   "site": "svenskaakademien.se",
+   "title": "The Nobel Prize in Literature 2025",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 571
+  },
+  {
+   "rank": 5,
+   "url": "https://pwonlyias.com/nobel-prize-in-literature-2025",
+   "site": "pwonlyias.com",
+   "title": "Nobel Prize In Literature 2025: Winner Announced",
+   "verdict": "read",
+   "note": "",
+   "via": "search provider's copy",
+   "chars": 10180
+  },
+  {
+   "rank": 6,
+   "url": "https://www.newsgram.com/books/2025/10/09/2025-nobel-prize-in-literature",
+   "site": "newsgram.com",
+   "title": "2025 Nobel Prize in Literature Awarded to László Krasznahorkai",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 3747
+  },
+  {
+   "rank": 7,
+   "url": "https://www.nobelprize.org/the-2025-literature-prize-laszlo-krasznahorkai/",
+   "site": "nobelprize.org",
+   "title": "The 2025 literature prize – László Krasznahorkai - NobelPrize.org",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 4293
+  },
+  {
+   "rank": 8,
+   "url": "https://www.nobelprize.org/prizes/literature/2025/press-release/",
+   "site": "nobelprize.org",
+   "title": "Nobel Prize in Literature 2025 - Press release - NobelPrize.org",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 927
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://www.pw.live/upsc/exams/nobel-prize-in-literature-2025-winners",
+   "title": "Nobel Prize in Literature 2025 Awarded to Laszlo Krasznahorkai",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 158,
+   "text": "Nobel Prize in Literature 2025: The Nobel Prize in Literature 2025 has been awarded to Hungarian author Laszlo Krasznahorkai. Recognised as one of the leading voices in contemporary European literature, Krasznahorkai’s work blends the absurd and the profound, exploring humanity’s endurance through chaos and contemplation. The announcement, made by the Swedish Academy in Stockholm on October 9, 2025, reaffirms the global prestige of the Nobel Prize as literature’s highest honor.\nThe prize, historically one of the six original Nobels, honors a writer who has produced \"the best work in the best direction.\" It is one of the most prestigious that literary scribes can bestow, sometimes transforming an author's global reputation. The Swedish Academy selects the laureate annually from the candidates proposed by February. Laureates receive a gold medal, a diploma, and an 11 million Swedish kronor prize amount (around Rs 8.5 crore).The prize recognizes not just literary merit but linguistic and multicultural diversity, the focus of recent times."
+  },
+  {
+   "id": "P2",
+   "url": "https://www.svenskaakademien.se/en/the-nobel-prize-in-literature/2025",
+   "title": "The Nobel Prize in Literature 2025 – Svenska Akademien",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 88,
+   "text": "The Nobel Prize in Literature 2025\nThe Nobel Prize in Literature for 2025 is awarded to the Hungarian author László Krasznahorkai\nfor his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art.\nLászló Krasznahorkai's Nobel Lecture, December 7 »\nHere is a conversation from October 9, 2025, between the two Academy members Ellen Mattson and Steve Sem-Sandberg and Carin Klaesson from The Nobel Prize Museum. Reciter: Sofia Rönnegård. Please click on the gearwheel to obtain English subtitles.\nFurther reading at nobelprize.org"
+  },
+  {
+   "id": "P3",
+   "url": "https://www.newsgram.com/books/2025/10/09/2025-nobel-prize-in-literature",
+   "title": "2025 Nobel Prize in Literature: László Krasznahorkai for His Compelling and Visionary Novels",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 137,
+   "text": "---\nThe 2025 Nobel Prize in Literature has been awarded to László Krasznahorkai.\nHe was recognised “for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art.”\nHe has written many publically and critically acclaimed novels over the years, including Sátántangó (1985) and The Melancholy of Resistance (1989).\nThe 2025 Nobel Prize in Literature has been awarded to László Krasznahorkai “for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art.” The announcement was made by the Royal Swedish Academy of Sciences on Thursday, 9 October 2025.\nAccording to Anders Olsson, chair of the Nobel Committee, “László Krasznahorkai is a great epic writer in the Central European tradition that extends through Kafka to Thomas Bernhard, and is characterised by absurdism and grotesque excess.”"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/2025_Nobel_Prize_in_Literature",
+   "title": "2025 Nobel Prize in Literature - Wikipedia",
+   "start": 384,
+   "context": "",
+   "header": "",
+   "words": 169,
+   "text": "The 2025 Nobel Prize in Literature was awarded to the Hungarian novelist László Krasznahorkai (born 1954) \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art.\" He is the second Hungarian Nobel laureate in Literature after Imre Kertész in 2002.\nLaureate\n[edit]\nA Hungarian novelist and screenwriter known for his dense, philosophical prose and apocalyptic vision of modern life, Krasznahorkai gained international recognition with his debut novel Satantango (1985), a haunting portrayal of decay and despair in a collapsing village, later adapted into a film by Béla Tarr. His writing often explores chaos, isolation, and the search for meaning in an unstable world.\nAmong his works are The Melancholy of Resistance (1989), War and War (1999), and Seiobo There Below (2008), which won the Best Translated Book Award. His collaborations with Béla Tarr, particularly Werckmeister Harmonies, introduce his work to global audiences. Krasznahorkai’s style is characterized by long, winding sentences and profound reflection—has been noted by critics for its distinctive approach."
+  },
+  {
+   "id": "P5",
+   "url": "https://www.nobelprize.org/prizes/literature/2025/summary/",
+   "title": "Nobel Prize in Literature 2025",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 103,
+   "text": "Nobel Prize in Literature 2025\n© Nobel Prize Outreach. Photo: Clément Morin\nLászló Krasznahorkai\nPrize share: 1/1\n\t\t\t\t\t\nThe Nobel Prize in Literature 2025 was awarded to László Krasznahorkai \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art\"\nSix prizes were awarded for achievements that have conferred the greatest benefit to humankind. The 10 laureates' work and discoveries range from optogenetics to efforts to promote peace and international law.\nSee them all presented here.\nExplore prizes and laureates\n\t\t\t\tLook for popular awards and laureates in different fields, and discover the history of the Nobel Prize."
+  },
+  {
+   "id": "P6",
+   "url": "https://www.nobelprize.org/the-2025-literature-prize-laszlo-krasznahorkai/",
+   "title": "The 2025 literature prize – László Krasznahorkai",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "The 2025 Nobel Prize in Literature is awarded to László Krasznahorkai “for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art”.\nOne of the most important writers in Hungary\n\nLászló Krasznahorkai was born in 1954 in the town of Gyula in southeastern Hungary. As a young man, he often moved to avoid the compulsory military service and instead tried working in different kinds of jobs.\nA job on a farm led to Krasznahorkai becoming a writer. When he was forced to hold piglets in place to be castrated, he found that he deeply sympathised with them. This mood and these feelings made him want to write about the world on a deeper level."
+  },
+  {
+   "id": "P7",
+   "url": "https://pwonlyias.com/nobel-prize-in-literature-2025",
+   "title": "Nobel Prize In Literature 2025: Winner Announced",
+   "start": 6061,
+   "context": "",
+   "header": "",
+   "words": 142,
+   "text": "## **Nobel Prize in Literature 2025 Nominees**\n\nNobel Prize in Literature 2025 is attracting a lot of attention with several writers being considered for this prestigious award. Indian author Amitav Ghosh is one of the top nominees, known for his novels that mix history, culture and environmental themes. \n\nOther notable writers in the race include Can Xue from China, Laszlo Krasznahorkai from Hungary and Mircea Cartarescu from Romania. The winner was announced on 9th October 2025, and Laszlo Krasznahorkai received the prize was recognized their contribution to literature on a global scale.\n\nAlso Read | [Nobel Prize In Physics 2025 Out](https://pwonlyias.com/editorial-analysis/nobel-prize-in-physics-2025/)\n\n## **Nobel Prize in Literature 2025 Winners List**\n\nNobel Prize in Literature 2025 winners list was officially announced on 9th October 2025. The table below was updated as the Swedish Academy released the official names of the laureates and their contributions."
+  },
+  {
+   "id": "P8",
+   "url": "https://pwonlyias.com/nobel-prize-in-literature-2025",
+   "title": "Nobel Prize In Literature 2025: Winner Announced",
+   "start": 3651,
+   "context": "",
+   "header": "",
+   "words": 101,
+   "text": "**Nobel Prize in Literature 2025** was officially announced on **9 October 13 CEST Central European Summer Time (CEST)- 4:30 pm (in India)** by the **Swedish Academ****y** in Stockholm. Hungarian writer Laszlo Krasznahorkai won the 2025 Nobel Prize in Literature. This prestigious award honors authors from around the world whose exceptional literary contributions ranging from novels and poetry to essays and short stories have enriched human culture and understanding. Each year the Nobel Prize in Literature recognizes the creativity, innovation and impact of writers whose works resonate globally shaping literature and inspiring readers across generations.\n\n## **What is Nobel Prize in Literature?**"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWho was awarded the 2025 Nobel Prize in Literature?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Nobel Prize in Literature 2025 Awarded to Laszlo Krasznahorkai)\nNobel Prize in Literature 2025: The Nobel Prize in Literature 2025 has been awarded to Hungarian author Laszlo Krasznahorkai. Recognised as one of the leading voices in contemporary European literature, Krasznahorkai’s work blends the absurd and the profound, exploring humanity’s endurance through chaos and contemplation. The announcement, made by the Swedish Academy in Stockholm on October 9, 2025, reaffirms the global prestige of the Nobel Prize as literature’s highest honor.\nThe prize, historically one of the six original Nobels, honors a writer who has produced \"the best work in the best direction.\" It is one of the most prestigious that literary scribes can bestow, sometimes transforming an author's global reputation. The Swedish Academy selects the laureate annually from the candidates proposed by February. Laureates receive a gold medal, a diploma, and an 11 million Swedish kronor prize amount (around Rs 8.5 crore).The prize recognizes not just literary merit but linguistic and multicultural diversity, the focus of recent times.\n\n[P2] (from The Nobel Prize in Literature 2025 – Svenska Akademien)\nThe Nobel Prize in Literature 2025\nThe Nobel Prize in Literature for 2025 is awarded to the Hungarian author László Krasznahorkai\nfor his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art.\nLászló Krasznahorkai's Nobel Lecture, December 7 »\nHere is a conversation from October 9, 2025, between the two Academy members Ellen Mattson and Steve Sem-Sandberg and Carin Klaesson from The Nobel Prize Museum. Reciter: Sofia Rönnegård. Please click on the gearwheel to obtain English subtitles.\nFurther reading at nobelprize.org\n\n[P3] (from 2025 Nobel Prize in Literature: László Krasznahorkai for His Compelling and Visionary Novels)\n---\nThe 2025 Nobel Prize in Literature has been awarded to László Krasznahorkai.\nHe was recognised “for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art.”\nHe has written many publically and critically acclaimed novels over the years, including Sátántangó (1985) and The Melancholy of Resistance (1989).\nThe 2025 Nobel Prize in Literature has been awarded to László Krasznahorkai “for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art.” The announcement was made by the Royal Swedish Academy of Sciences on Thursday, 9 October 2025.\nAccording to Anders Olsson, chair of the Nobel Committee, “László Krasznahorkai is a great epic writer in the Central European tradition that extends through Kafka to Thomas Bernhard, and is characterised by absurdism and grotesque excess.”\n\n[P4] (from 2025 Nobel Prize in Literature - Wikipedia)\nThe 2025 Nobel Prize in Literature was awarded to the Hungarian novelist László Krasznahorkai (born 1954) \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art.\" He is the second Hungarian Nobel laureate in Literature after Imre Kertész in 2002.\nLaureate\n[edit]\nA Hungarian novelist and screenwriter known for his dense, philosophical prose and apocalyptic vision of modern life, Krasznahorkai gained international recognition with his debut novel Satantango (1985), a haunting portrayal of decay and despair in a collapsing village, later adapted into a film by Béla Tarr. His writing often explores chaos, isolation, and the search for meaning in an unstable world.\nAmong his works are The Melancholy of Resistance (1989), War and War (1999), and Seiobo There Below (2008), which won the Best Translated Book Award. His collaborations with Béla Tarr, particularly Werckmeister Harmonies, introduce his work to global audiences. Krasznahorkai’s style is characterized by long, winding sentences and profound reflection—has been noted by critics for its distinctive approach.\n\n[P5] (from Nobel Prize in Literature 2025)\nNobel Prize in Literature 2025\n© Nobel Prize Outreach. Photo: Clément Morin\nLászló Krasznahorkai\nPrize share: 1/1\n\t\t\t\t\t\nThe Nobel Prize in Literature 2025 was awarded to László Krasznahorkai \"for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art\"\nSix prizes were awarded for achievements that have conferred the greatest benefit to humankind. The 10 laureates' work and discoveries range from optogenetics to efforts to promote peace and international law.\nSee them all presented here.\nExplore prizes and laureates\n\t\t\t\tLook for popular awards and laureates in different fields, and discover the history of the Nobel Prize.\n\n[P6] (from The 2025 literature prize – László Krasznahorkai)\nThe 2025 Nobel Prize in Literature is awarded to László Krasznahorkai “for his compelling and visionary oeuvre that, in the midst of apocalyptic terror, reaffirms the power of art”.\nOne of the most important writers in Hungary\n\nLászló Krasznahorkai was born in 1954 in the town of Gyula in southeastern Hungary. As a young man, he often moved to avoid the compulsory military service and instead tried working in different kinds of jobs.\nA job on a farm led to Krasznahorkai becoming a writer. When he was forced to hold piglets in place to be castrated, he found that he deeply sympathised with them. This mood and these feelings made him want to write about the world on a deeper level.\n\n[P7] (from Nobel Prize In Literature 2025: Winner Announced)\n## **Nobel Prize in Literature 2025 Nominees**\n\nNobel Prize in Literature 2025 is attracting a lot of attention with several writers being considered for this prestigious award. Indian author Amitav Ghosh is one of the top nominees, known for his novels that mix history, culture and environmental themes. \n\nOther notable writers in the race include Can Xue from China, Laszlo Krasznahorkai from Hungary and Mircea Cartarescu from Romania. The winner was announced on 9th October 2025, and Laszlo Krasznahorkai received the prize was recognized their contribution to literature on a global scale.\n\nAlso Read | [Nobel Prize In Physics 2025 Out](https://pwonlyias.com/editorial-analysis/nobel-prize-in-physics-2025/)\n\n## **Nobel Prize in Literature 2025 Winners List**\n\nNobel Prize in Literature 2025 winners list was officially announced on 9th October 2025. The table below was updated as the Swedish Academy released the official names of the laureates and their contributions.\n\n[P8] (from Nobel Prize In Literature 2025: Winner Announced)\n**Nobel Prize in Literature 2025** was officially announced on **9 October 13 CEST Central European Summer Time (CEST)- 4:30 pm (in India)** by the **Swedish Academ****y** in Stockholm. Hungarian writer Laszlo Krasznahorkai won the 2025 Nobel Prize in Literature. This prestigious award honors authors from around the world whose exceptional literary contributions ranging from novels and poetry to essays and short stories have enriched human culture and understanding. Each year the Nobel Prize in Literature recognizes the creativity, innovation and impact of writers whose works resonate globally shaping literature and inspiring readers across generations.\n\n## **What is Nobel Prize in Literature?**\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2243,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1691,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 19.1
+}
