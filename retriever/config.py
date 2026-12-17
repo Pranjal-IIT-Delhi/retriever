@@ -30,6 +30,15 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # answers to the extractor at standard depth and 18 at quick (17 and 16 without it); MS MARCO MiniLM-L6
 # gained none and lost two others (2026-12-15: docs/history.md, working notes, Phase 6, step 3)
 RERANK_ONNX_MODEL = "jinaai/jina-reranker-v1-turbo-en"
+# Free search engines asked by default (ddgs_backends). Probe of 2026-12-17 (evals/probe_ddgs_engines.py,
+# 10 SimpleQA questions per engine, from a cloud container): only Yandex answered every search (6 of 10
+# with the answer in its results). Brave answered HTTP 429 to 8 or 9 of 10 (and its links came back as
+# relative "/go/v1/..." redirects, unreadable), DuckDuckGo 202, Google and Mojeek 403, Yahoo 500 to 7;
+# Bing answered without a block but searched one word of each query (dictionary pages for "many",
+# "first"), with no answer in 20 searches. ddgs's own wikipedia engine is left out: the wikipedia
+# provider (Wikipedia's API) covers it. Grokipedia's pages are in skip_domains. Engines blocked from a
+# cloud address may answer from a home one: probe there before adding them.
+DEFAULT_DDGS_BACKENDS = ("yandex",)
 RERANK_ONNX_FILE = "onnx/model_int8.onnx"
 HHEM_MODEL = "pranjal278/hhem-2.1-open-onnx@04e4b5f7de1d6275c0535a5852eacc671eb2b8d4"
 HHEM_TOKENIZER = "google/flan-t5-base@7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
@@ -202,6 +211,13 @@ class Settings(BaseSettings):
         description="auto: free search (ddgs) runs beside the others only while fewer than 2 web search "
         "providers with a key (brave, searxng, exa, tavily, jina) are working, and is otherwise kept for "
         "search_fallback; always: it runs on every search",
+    )
+    ddgs_backends: list[str] = Field(
+        default_factory=lambda: list(DEFAULT_DDGS_BACKENDS),
+        description="The engines free search (ddgs) asks, each on its own and all at once, their results fused: "
+        "brave, duckduckgo, bing, google, mojeek, yahoo, yandex, startpage, wikipedia, grokipedia. An engine "
+        "that fails or blocks does not stop the others. [\"auto\"]: ddgs picks (Wikipedia and Grokipedia first, "
+        "then others, two at a time, until it has enough results)",
     )
     wikipedia_language: str = Field(default="en", description="Wikipedia edition the wikipedia provider searches")
     search_results_per_query: int = Field(default=6, ge=1, le=20)

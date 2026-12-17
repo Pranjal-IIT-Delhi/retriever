@@ -315,6 +315,32 @@ async def test_wikimedia_gives_up_after_three_429s_and_the_search_error_is_kept(
     assert [round(s - sent[0], 3) for s in sent] == [0.0, 6.0, 12.0]  # the gap is longer than 5 s
 
 
+async def test_wikimedia_tries_sets_how_many_429s_are_waited_out(settings, monkeypatch):
+    import httpx
+
+    from retriever import trust
+
+    dump = load()
+    monkeypatch.setattr(trust, "wikimedia_get", trust.wikimedia_get)
+    t = FakeTime()
+    dump.install_wikimedia_pacing(dump.WikimediaPacer(6.0, clock=t.clock, sleep=t.sleep), tries=5)
+    sent = []
+
+    def handler(request):
+        sent.append(t.now)
+        if len(sent) < 5:
+            return httpx.Response(429, headers={"retry-after": "30"}, text="too many")
+        return httpx.Response(200, json={"query": {"search": []}})
+
+    ctx = wikimedia_ctx(settings, handler)
+    try:
+        assert await trust.wikimedia_get(ctx, "https://en.wikipedia.org/w/api.php", {"action": "query"}) == {
+            "query": {"search": []}}
+    finally:
+        await ctx.http.aclose()
+    assert [round(s - sent[0], 3) for s in sent] == [0.0, 30.0, 60.0, 90.0, 120.0]
+
+
 def test_the_summary_counts_wikimedia_429s(tmp_path):
     dump = load()
     base = {"category": "recent", "pages": [], "passages": [], "search_calls": [], "search_calls_by_provider": {},

@@ -191,21 +191,23 @@ def _note_wikimedia(key: str, amount: float) -> None:
         holder[key] = holder.get(key, 0) + amount
 
 
-def install_wikimedia_pacing(pacer: WikimediaPacer) -> None:
+def install_wikimedia_pacing(pacer: WikimediaPacer, tries: int = WIKIMEDIA_TRIES) -> None:
     """Send retriever's Wikimedia API requests through `pacer`, without changing retriever: the
-    same request (its User-Agent, its slots, its timeout), paced, with a 429 waited out."""
+    same request (its User-Agent, its slots, its timeout), paced, with a 429 waited out (`tries`
+    sends of one request at most, the first included)."""
+    tries = max(1, tries)
     from retriever import trust
     from retriever.context import wikimedia_user_agent
 
     async def paced_wikimedia_get(ctx, url: str, params: dict) -> dict:
         headers = {"User-Agent": wikimedia_user_agent(ctx.settings)}
-        for attempt in range(WIKIMEDIA_TRIES):
+        for attempt in range(tries):
             _note_wikimedia("wikimedia_wait_seconds", await pacer.turn())
             async with ctx.wikimedia_slots:
                 resp = await ctx.http.get(url, params=params, headers=headers, timeout=ctx.settings.search_timeout)
             if resp.status_code == 429:
                 _note_wikimedia("wikimedia_429", 1)
-                if attempt + 1 < WIKIMEDIA_TRIES:
+                if attempt + 1 < tries:
                     pacer.hold(retry_after(resp))  # the next turn waits it out (and counts it)
                     continue
             resp.raise_for_status()
@@ -580,6 +582,9 @@ async def main(argv: list[str] | None = None) -> int:
                     help="seconds to wait between questions; with a pause, questions run one at a time")
     ap.add_argument("--wikimedia-gap", type=float, default=WIKIMEDIA_GAP,
                     help="seconds between Wikimedia API requests (Wikipedia search, Wikidata); 0: no pause")
+    ap.add_argument("--wikimedia-tries", type=int, default=WIKIMEDIA_TRIES,
+                    help="sends of one Wikimedia API request answered HTTP 429, the first included (a"
+                         " network whose address Wikimedia already limits needs more)")
     ap.add_argument("--no-grid", action="store_true",
                     help="do not draw the live page grids; print one line as each question starts and ends")
     ap.add_argument("--model", default="", help="the model whose tokenizer counts (default: RETRIEVER_LLM_MODEL)")
@@ -596,7 +601,7 @@ async def main(argv: list[str] | None = None) -> int:
         items = load_questions(args.questions, set(args.exclude), set(args.ids) if args.ids else None)
         if args.skip_existing:
             items = [q for q in items if not (args.out / f"{q['id']}.json").exists()]
-        install_wikimedia_pacing(WikimediaPacer(max(0.0, args.wikimedia_gap)))
+        install_wikimedia_pacing(WikimediaPacer(max(0.0, args.wikimedia_gap)), args.wikimedia_tries)
         from rich.console import Console
 
         from retriever.cli import Board

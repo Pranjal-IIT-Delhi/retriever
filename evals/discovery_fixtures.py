@@ -9,6 +9,10 @@ Save the fixtures (network only, no model; run once per question set):
         --log evals/baseline/2026-12-13/web30.llm.jsonl.gz --out evals/fixtures/web30
     uv run python evals/discovery_fixtures.py capture --questions evals/frames_sample.jsonl --out evals/fixtures/frames
 
+--wikimedia-gap 6 sends the Wikipedia and Wikidata API calls one at a time, 6 s apart, and waits out
+a 429 (as evals/dump_round_inputs.py does): without it a burst of searches gets HTTP 429 and the
+search is saved without Wikipedia's results.
+
 For each question it searches the question as written and the planner's queries from the
 baseline log (when given), with your configured search providers, reads every page found, and
 writes one JSON file: the queries and their results, the page texts, and the sentences that state
@@ -402,6 +406,14 @@ async def capture_missing(folder: Path, which: str, settings, tries: int = 4, wa
     return report
 
 
+def pace_wikimedia(gap: float) -> None:
+    """Wikipedia answers HTTP 429 to a burst of searches, and capture saves a search a provider failed
+    as that provider finding nothing: pace the Wikimedia API calls as the round-input dump does."""
+    from dump_round_inputs import WikimediaPacer, install_wikimedia_pacing
+
+    install_wikimedia_pacing(WikimediaPacer(gap))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -409,6 +421,9 @@ def main() -> None:
     cap.add_argument("--questions", type=Path, help="questions to capture afresh")
     cap.add_argument("--log", type=Path, help="a baseline model-call log, for the planner's queries")
     cap.add_argument("--out", type=Path, required=True)
+    cap.add_argument("--wikimedia-gap", type=float, default=0,
+                     help="send Wikipedia and Wikidata API calls one at a time, this many seconds apart, and wait "
+                     "out a 429 (evals/dump_round_inputs.py's pacer); 0: as retriever sends them")
     cap.add_argument("--add-queries", choices=QUERY_SETS,
                      help="instead: search only this set's queries the fixtures in --out lack, and read only new pages")
     rec = sub.add_parser("recall", help="measure passage recall on saved fixtures (offline)")
@@ -426,6 +441,8 @@ def main() -> None:
 
     settings = load_settings()
     if args.command == "capture":
+        if args.wikimedia_gap:
+            pace_wikimedia(args.wikimedia_gap)
         if args.add_queries:
             print("\n".join(asyncio.run(capture_missing(args.out, args.add_queries, settings))) or "nothing missing")
             return

@@ -4,9 +4,10 @@ All configured providers run concurrently. Their result lists are merged by taki
 first result of each provider, then the second of each, and so on, so no single engine
 dominates. Duplicate URLs are dropped.
 
-With no configuration, search uses `ddgs`, a free metasearch library that queries several
-engines (Wikipedia, Brave, Yahoo, Mojeek, ...). It scrapes public result pages, so it can be
-rate-limited; retriever backs off and retries, and caps how many free searches run at once.
+With no configuration, search uses Wikipedia's own search and `ddgs`, a free metasearch library
+whose engines (Yandex by default; `ddgs_backends`) are each asked on their own. It scrapes public
+result pages, so an engine can be rate-limited or blocked; the others go on, and an engine that
+failed twice in a row is left out for the rest of the run.
 For heavier use, add a Brave Search API key or point to a SearXNG instance.
 """
 
@@ -245,8 +246,92 @@ def _ddgs_gate(size: int) -> threading.BoundedSemaphore:
     return _ddgs_slots
 
 
+# The text engines of ddgs (9.16.1) that `ddgs_backends` may name. bing, google and yandex are
+# switched off inside ddgs (`disabled = True`, so its "auto" never asks them); naming them here
+# calls their engine class directly. Startpage's results come from Google, DuckDuckGo's and
+# Yahoo's from Bing.
+DDGS_ENGINES = ("brave", "duckduckgo", "bing", "google", "mojeek", "yahoo", "yandex", "startpage",
+                "wikipedia", "grokipedia")
+# Words of a robot check served with HTTP 200 (Google "unusual traffic", Yandex SmartCaptcha, Bing
+# and DuckDuckGo's challenge pages). Looked for only when a page gave no results.
+_ROBOT_CHECK = ("captcha", "unusual traffic", "are you a robot", "not a robot", "anomaly-modal",
+                "automated queries", "challenge-form")
+
+
+class EngineBlocked(Exception):
+    """A free search engine refused the search: an HTTP status other than 200, or a robot check."""
+
+    def __init__(self, engine: str, reason: str, status: int = 0) -> None:
+        super().__init__(f"{engine}: {reason}")
+        self.engine, self.reason, self.status = engine, reason, status
+
+
+def ddgs_engine_class(name: str):
+    """ddgs's engine class for a text engine, switched off in ddgs or not."""
+    import importlib
+
+    from ddgs.base import BaseSearchEngine
+
+    module = importlib.import_module(f"ddgs.engines.{name}")
+    for value in vars(module).values():
+        if (isinstance(value, type) and issubclass(value, BaseSearchEngine) and value is not BaseSearchEngine
+                and getattr(value, "name", None) == name and getattr(value, "category", None) == "text"):
+            return value
+    raise ValueError(f"ddgs has no text engine named {name!r}")
+
+
+def ddgs_engine_search(name: str, query: str, timeout: float) -> list[dict]:
+    """One search on one ddgs engine, as its own `search` does, but keeping the HTTP status: ddgs
+    turns any status other than 200 into "no results", so a block would look like an empty search.
+    Raises EngineBlocked for a refused search (HTTP 429 as a rate limit, other statuses, a robot
+    check); returns [] when the engine found nothing."""
+    engine = ddgs_engine_class(name)(timeout=int(timeout))
+    payload = engine.build_payload(query=query, region="us-en", safesearch="moderate", timelimit=None, page=1)
+    field = "params" if engine.search_method == "GET" else "data"
+    resp = engine.http_client.request(engine.search_method, engine.search_url, **{field: payload})
+    if resp.status_code != 200:
+        raise EngineBlocked(name, f"HTTP {resp.status_code}", resp.status_code)
+    results = engine.post_extract_results(engine.extract_results(resp.text)) if resp.text else []
+    if not results and any(mark in resp.text.lower() for mark in _ROBOT_CHECK):
+        raise EngineBlocked(name, "robot check (HTTP 200)", 200)
+    return [{"title": r.title, "href": r.href, "body": r.body} for r in results if r.href]
+
+
+_engine_slots: dict[str, tuple[int, threading.BoundedSemaphore]] = {}
+_engine_slots_lock = threading.Lock()
+
+
+def _engine_gate(name: str, size: int) -> threading.BoundedSemaphore:
+    """Process-wide cap on searches in flight on one engine (each engine limits its own rate)."""
+    with _engine_slots_lock:
+        held = _engine_slots.get(name)
+        if held is None or held[0] != size:
+            held = _engine_slots[name] = (size, threading.BoundedSemaphore(size))
+        return held[1]
+
+
+def ddgs_engines(s: Settings) -> list[str]:
+    """The engines `ddgs_backends` names, known ones only, in order; ["auto"] for ddgs's own choice."""
+    names = [n.strip().lower() for n in s.ddgs_backends if n.strip()]
+    if not names or "auto" in names:
+        return ["auto"]
+    return [n for n in dict.fromkeys(names) if n in DDGS_ENGINES]
+
+
+def _hits(raw: list[dict]) -> list[SearchHit]:
+    return [SearchHit(title=r.get("title") or "", url=r.get("href") or r.get("url") or "",
+                      snippet=r.get("body") or "", provider="ddgs") for r in raw]
+
+
 async def _ddgs(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
-    """Free metasearch (Wikipedia, Brave, Yahoo, Mojeek, ... picked by ddgs), with backoff on rate limits."""
+    """Free search through ddgs. With `ddgs_backends` a list of engines, each engine is asked on its
+    own, all at once, and their results fused as providers' are (an engine that fails or blocks does
+    not stop the others; one that failed DOWN_AFTER_FAILURES times in a row is left out for the rest
+    of the run). With "auto", ddgs picks (Wikipedia, Grokipedia, then others), with backoff on rate
+    limits."""
+    engines = ddgs_engines(ctx.settings)
+    if engines != ["auto"]:
+        return await _ddgs_engines(ctx, query, limit, engines)
     from ddgs import DDGS
     from ddgs.exceptions import DDGSException, RatelimitException, TimeoutException
 
@@ -275,10 +360,39 @@ async def _ddgs(ctx: RunContext, query: str, limit: int) -> list[SearchHit]:
             if "no results" in str(exc).lower():
                 return []
             raise
-    return [
-        SearchHit(title=r.get("title") or "", url=r.get("href") or r.get("url") or "", snippet=r.get("body") or "", provider="ddgs")
-        for r in raw
-    ]
+    return _hits(raw)
+
+
+async def _ddgs_engines(ctx: RunContext, query: str, limit: int, engines: list[str]) -> list[SearchHit]:
+    s = ctx.settings
+    asked = [e for e in engines if ctx.provider_failures.get(f"ddgs/{e}", 0) < DOWN_AFTER_FAILURES]
+    if not asked:
+        raise EngineBlocked("ddgs", f"every engine failed {DOWN_AFTER_FAILURES} times in a row: {', '.join(engines)}")
+
+    async def one(name: str) -> list[SearchHit] | Exception:
+        key = f"ddgs/{name}"
+
+        def run() -> list[dict]:
+            with _engine_gate(name, s.ddgs_concurrency):
+                return ddgs_engine_search(name, query, s.search_timeout)
+
+        with ctx.timed("search_engine", provider="ddgs", engine=name, query=query) as t:
+            try:
+                found = _hits(await asyncio.to_thread(run))
+            except Exception as exc:  # one engine that fails or blocks must not sink the others
+                logger.info("free search engine %s failed for %r: %s", name, query, exc)
+                t["outcome"], t["error"] = type(exc).__name__, str(exc)[:200]
+                ctx.provider_failures[key] = ctx.provider_failures.get(key, 0) + 1
+                return exc
+            ctx.provider_failures[key] = 0
+            t["outcome"], t["results"] = ("results" if found else "empty"), len(found)
+            return found
+
+    outcomes = await asyncio.gather(*(one(e) for e in asked))
+    lists = [o for o in outcomes if not isinstance(o, Exception)]
+    if not lists:  # every engine failed: the provider failed (counted by web_search)
+        raise outcomes[0]
+    return merge_results(lists, s, limit)
 
 
 _TAG = re.compile(r"<[^>]+>")
