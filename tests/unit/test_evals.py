@@ -522,3 +522,36 @@ def test_a_frames_question_rounds_loses_and_plan_answers_needs_a_written_cause()
                                  _mode_rows("rounds", (True, True), 3000, 1, frames_correct=False))
     assert rule["passes"] and rule["needs_cause"] == ["f1"]  # the checks hold, but no decision yet
     assert "needs a written cause before any decision" in cr.rule_text(rule)
+
+
+@pytest.mark.asyncio
+async def test_the_held_out_set_runs_its_kind_read_from_category_and_its_answer_kept_ungraded(
+        settings, monkeypatch, tmp_path):
+    """The held-out set (evals/heldout_questions.jsonl, on the heldout-round-inputs branch) says
+    `category` and has no expected value: its run stopped at the first question with KeyError: 'kind'
+    (2026-12-17)."""
+    from retriever.pipeline import ResearchPipeline
+    from tests.conftest import FakeLLM, FakeTools
+    from tests.unit.test_rounds import PAGES, hits, pid, reply
+
+    run_evals = load_run_evals()
+    held_out = tmp_path / "heldout_questions.jsonl"
+    held_out.write_text('{"id": "gen-027", "question": "In which town was the first winner of the Nobel Prize in '
+                        'Physics born?", "category": "multi_hop", "as_of": null}\n\n'
+                        '{"id": "fact-x", "question": "Q?", "kind": "fact", "expected_any": ["1"]}\n', encoding="utf-8")
+    items = run_evals.load_items(held_out)
+    assert [i["kind"] for i in items] == ["multi_hop", "fact"]  # a set that says `kind` is read as before
+    settings.mode = "rounds"
+    question = "When was the Alpha Engine released?"
+
+    def handler(user):
+        return reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                     tldr="The Alpha Engine was released in March 2019.", tldr_claims=["F1"])
+
+    monkeypatch.setattr(run_evals, "ResearchPipeline", lambda s: ResearchPipeline(
+        s, llm=FakeLLM({"RoundReply": handler}), tools=FakeTools({question: hits("https://a.org/alpha")}, PAGES)))
+    item = {"id": "gen-x", "question": question, "category": "long_tail", "as_of": None, "kind": "long_tail"}
+    row = await run_evals.evaluate(item, settings)
+    assert row["kind"] == "long_tail" and row["expected"] == [] and "correct" not in row
+    assert row["short_answer"].endswith("The Alpha Engine was released in March 2019.")
+    assert run_evals.summarize([row], settings)["correct"] == "-"  # nothing graded

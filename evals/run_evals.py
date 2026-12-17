@@ -288,6 +288,8 @@ async def evaluate(item: dict, settings) -> dict:
         row["short_answer"] = direct
         row["grade"], row["needs_review"] = grade(item, direct, load_reviews())
         row["correct"] = row["grade"] == "correct"
+    else:  # nothing to grade against (the held-out set): kept for a person to read
+        row["short_answer"] = report.draft.tldr.text if report.draft else ""
     if expected:
         try:
             reader, row["reader_tokens"] = await reader_check(settings, item["question"], visible)
@@ -309,6 +311,16 @@ def disclosed(notices: list[str]) -> bool:
     """A notice that tells the reader the answer is not about what was asked, or not answered: a
     subject not found, an assumption not confirmed. "Could not be checked" warns, it discloses nothing."""
     return any(not n.endswith("could not be checked.") for n in notices)
+
+
+def load_items(path: Path) -> list[dict]:
+    """Questions from a JSONL file. A set that names its kind `category` (evals/heldout_questions.jsonl)
+    is read as well as one that says `kind`; a question with no expected value is run, not graded
+    (`correct` stays empty: its `short_answer` is read by a person)."""
+    items = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    for item in items:
+        item.setdefault("kind", item.get("category") or "unknown")
+    return items
 
 
 def sources_ok(expected: str, used_local: bool, used_web: bool) -> bool:
@@ -414,7 +426,7 @@ async def main() -> None:
     parser.add_argument("--llm-log", help="Write every model call to this JSONL file (RETRIEVER_LLM_LOG_FILE)")
     args = parser.parse_args()
 
-    items = [json.loads(line) for line in Path(args.questions).read_text(encoding="utf-8").splitlines() if line.strip()]
+    items = load_items(Path(args.questions))
     if args.only:
         items = [i for i in items if i["id"] in set(args.only)]
     if args.limit:
