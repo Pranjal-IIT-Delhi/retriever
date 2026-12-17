@@ -270,10 +270,12 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
     # save every provider's results, ddgs included, so that any subset can be measured later
     settings = settings.model_copy(update={"ddgs_primary": "always"})
     async with httpx.AsyncClient(headers={"User-Agent": settings.user_agent}, follow_redirects=True) as http:
-        for item in questions:
-            expected = item.get("expected_any") or []
-            if not expected:
-                continue
+        todo = [item for item in questions if item.get("expected_any")]
+        print(f"Capturing {len(todo)} questions to {out}: every search result is read, so a question takes a "
+              f"minute or more.", flush=True)
+        for n, item in enumerate(todo, 1):
+            expected = item["expected_any"]
+            print(f"[{n}/{len(todo)}] {item['id']} started: {item['question']}", flush=True)
             ctx = RunContext(settings=settings, question=item["question"])
             ctx.http = http
             ctx.extras["raw_pages"] = {}  # what each server sent (fetch.py), for the cleaning audit
@@ -305,8 +307,8 @@ async def capture(questions: list[dict], logged: dict[str, list[str]], out: Path
             with gzip.open(out / f"{item['id']}.raw.json.gz", "wt", encoding="utf-8") as fh:
                 json.dump(raw, fh, ensure_ascii=False)
             found = sum(bool(v) for v in fixture["answer_sentences"].values())
-            print(f"{item['id']}: {len(queries)} queries, {len(pages)} of {len(urls)} pages read, answer on {found}, "
-                  f"{fixture['seconds']}s")
+            print(f"[{n}/{len(todo)}] {item['id']}: {len(queries)} queries, {len(pages)} of {len(urls)} pages read, "
+                  f"answer on {found}, {fixture['seconds']}s", flush=True)
 
 
 async def search_every_provider(ctx, query: str, tries: int = 4, wait: float = 30.0) -> tuple[list, list[str]]:

@@ -88,6 +88,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from answer_match import short_answer, states
 
 from retriever import ResearchPipeline, load_settings
+from retriever.cli import Board
 from retriever.context import RunContext
 from retriever.endpoint import resolve_endpoint
 from retriever.grounding import support_marks
@@ -201,10 +202,11 @@ def settings_for(item: dict, settings):
                                        "index_file": str(HERE / "results" / f"{folder.name}-index.sqlite3")})
 
 
-async def evaluate(item: dict, settings) -> dict:
+async def evaluate(item: dict, settings, on_event=None) -> dict:
+    """Run one question and measure it. `on_event` gets the pipeline's events (the live board)."""
     started = time.monotonic()
     settings = settings_for(item, settings)
-    pipeline = ResearchPipeline(settings)
+    pipeline = ResearchPipeline(settings, on_event=on_event)
     try:
         report = await pipeline.run(item["question"])
     except Exception as exc:  # record the failure and keep going
@@ -323,6 +325,17 @@ def load_items(path: Path) -> list[dict]:
     return items
 
 
+def result_line(row: dict) -> str:
+    """One line for a finished question; the whole row is in the results file."""
+    if "error" in row:
+        return f"failed: {row['error']}"
+    verdict = {True: "correct", False: "incorrect"}.get(row.get("correct"), "ungraded")
+    answer = (row.get("short_answer") or "").replace("\n", " ")
+    answer = answer if len(answer) <= 120 else answer[:117] + "..."
+    return (f"{verdict}, {'answered' if row.get('answered') else 'no answer'}: {answer or '-'} "
+            f"({row.get('tokens', 0):,} tokens, {row.get('llm_calls', 0)} model calls, {row.get('seconds', 0)} s)")
+
+
 def sources_ok(expected: str, used_local: bool, used_web: bool) -> bool:
     """Whether the facts came from where the question needs: your files, the web, or both."""
     if expected == "local":
@@ -424,6 +437,8 @@ async def main() -> None:
                         help="plan (default), rounds (being validated) or framework (experimental)")
     parser.add_argument("--out", help="Results file (default: evals/results/<timestamp>.json)")
     parser.add_argument("--llm-log", help="Write every model call to this JSONL file (RETRIEVER_LLM_LOG_FILE)")
+    parser.add_argument("--no-grid", action="store_true",
+                        help="do not draw the live steps and page grids; print one line as each question starts and ends")
     args = parser.parse_args()
 
     items = load_items(Path(args.questions))
@@ -467,12 +482,15 @@ async def main() -> None:
     )
     console.print(TOKENS_ASSUME + ".")
 
-    for item in todo:
-        console.print(f"[cyan]{item['id']}[/cyan] {item['question']}")
-        row = await evaluate(item, settings)
-        rows.append(row)
-        save(out_file, rows, settings)
-        console.print(f"  -> {({k: v for k, v in row.items() if k != 'markdown'})}", highlight=False)
+    board = Board(console, len(todo), grids=not args.no_grid)
+    try:
+        for item in todo:
+            row = await evaluate(item, settings, board.start(item["id"], item["question"]))
+            rows.append(row)
+            save(out_file, rows, settings)
+            board.finish(item["id"], result_line(row), ok="error" not in row)
+    finally:
+        board.close()
 
     summary = save(out_file, rows, settings)
     table = Table(title=f"retriever evals ({settings.llm_model})")

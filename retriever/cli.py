@@ -72,6 +72,29 @@ def page_grid(grid: dict) -> Table:
     return table
 
 
+def checklist_table(items: list[dict]) -> Table:
+    """The plan checklist: icon, step and detail, one row a step."""
+    table = Table.grid(padding=(0, 1))
+    for item in items:
+        icon, label, detail = describe(item)
+        style = ITEM_STYLES.get(item["state"], "bold")
+        table.add_row(Text(icon, style=style), Text(label, style="bold" if style == "bold" else ""),
+                      Text(detail, style="dim"))
+    return table
+
+
+def view_parts(table: Table | None, grids: dict[str, dict]) -> list:
+    """The checklist, then each sub-question's page cards; a finished grid keeps its cards under a
+    line that sums them up."""
+    parts: list = [table] if table is not None else []
+    for grid in grids.values():
+        if all(c["state"] in FINAL_STATES for c in grid["cards"]):
+            parts += [Text(f"{grid['grid']} pages: {grid_summary(grid['cards'])}", style="bold"), page_grid(grid)]
+        else:
+            parts += [Text(f"{grid['grid']}: reading pages", style="bold"), page_grid(grid)]
+    return parts
+
+
 class Progress:
     """Progress in the terminal: the plan checklist and the live page cards redrawn in place, with
     other messages above them. When the output is piped, one plain line per checklist change, and
@@ -106,13 +129,7 @@ class Progress:
                                        soft_wrap=True)  # one line per change, however long
             self.states = {i["id"]: i["state"] for i in items}
             return
-        table = Table.grid(padding=(0, 1))
-        for item in items:
-            icon, label, detail = describe(item)
-            style = ITEM_STYLES.get(item["state"], "bold")
-            table.add_row(Text(icon, style=style), Text(label, style="bold" if style == "bold" else ""),
-                          Text(detail, style="dim"))
-        self.table = table
+        self.table = checklist_table(items)
         self._draw()
 
     def _pages(self, grid: dict) -> None:
@@ -129,12 +146,7 @@ class Progress:
     def _draw(self) -> None:
         """The checklist, then each sub-question's page cards. A finished grid keeps its cards, under a
         line that sums them up, so what happened to every page stays on screen after the search."""
-        parts = [self.table] if self.table is not None else []
-        for grid in self.grids.values():
-            if all(c["state"] in FINAL_STATES for c in grid["cards"]):
-                parts += [Text(f"{grid['grid']} pages: {grid_summary(grid['cards'])}", style="bold"), page_grid(grid)]
-            else:
-                parts += [Text(f"{grid['grid']}: reading pages", style="bold"), page_grid(grid)]
+        parts = view_parts(self.table, self.grids)
         if not parts:
             return
         view = Group(*parts)
@@ -151,6 +163,105 @@ class Progress:
         self.table = None
         self.grids = {}
         self.grids_said = set()
+
+
+class Board:
+    """Progress of a script that runs many questions (evals/run_evals.py, evals/dump_round_inputs.py),
+    one or several at a time, in one live view: how many are done, then each running question with
+    its steps and page cards, redrawn as pages are tried. When a question ends, its page cards and
+    its result line are printed above the live view and stay on screen. When the output is not a
+    terminal: one line when a question starts, one when each of its page grids is done, one when it
+    ends. With `grids` off, only the start and end lines and the count."""
+
+    def __init__(self, out: Console, total: int, grids: bool = True) -> None:
+        self.console = out
+        self.total = total
+        self.grids_on = grids
+        self.done = 0
+        self.failed = 0
+        self.started = 0
+        self.running: dict[str, dict] = {}
+        self.live: Live | None = None
+
+    def start(self, qid: str, question: str):
+        """Mark `qid` running; returns the event handler to give its pipeline."""
+        import time
+
+        self.started += 1
+        self.running[qid] = {"question": question, "since": time.monotonic(), "table": None, "grids": {},
+                             "said": set(), "n": self.started}
+        if self.console.is_terminal and self.grids_on:
+            self._draw()
+        else:
+            self.console.print(f"[{self.started}/{self.total}] {qid} started: {question}", highlight=False,
+                               markup=False, soft_wrap=True)
+        return lambda kind, message: self.on_event(qid, kind, message)
+
+    def on_event(self, qid: str, kind: str, message: str) -> None:
+        state = self.running.get(qid)
+        if state is None:
+            return
+        if kind == "checklist":
+            state["table"] = checklist_table(json.loads(message))
+        elif kind == "pages":
+            grid = json.loads(message)
+            state["grids"][grid["grid"]] = grid
+            finished = all(c["state"] in FINAL_STATES for c in grid["cards"])
+            if finished and not (self.console.is_terminal and self.grids_on) and grid["grid"] not in state["said"]:
+                state["said"].add(grid["grid"])
+                self.console.print(f"  {qid} {grid['grid']} pages: {grid_summary(grid['cards'])}", highlight=False,
+                                   markup=False, soft_wrap=True)
+        elif kind in ("warning", "error"):
+            style = STYLES.get(kind, "dim")
+            (self.live.console if self.live else self.console).print(f"[{style}]{qid}: {message}[/{style}]",
+                                                                     highlight=False)
+            return
+        else:
+            return
+        if self.console.is_terminal and self.grids_on:
+            self._draw()
+
+    def finish(self, qid: str, line: str, ok: bool = True) -> None:
+        """`qid` ended: its cards and `line` go above the live view, and the count moves on."""
+        state = self.running.pop(qid, None)
+        self.done += 1
+        self.failed += not ok
+        head = f"[{self.done}/{self.total}] {qid}: {line}"
+        style = "green" if ok else "bold red"
+        if self.console.is_terminal and self.grids_on:
+            parts = [Text(f"{qid} {state['question']}", style="bold cyan")] if state else []
+            if state:
+                parts += view_parts(None, state["grids"])
+            parts.append(Text(head, style=style))
+            (self.live.console if self.live else self.console).print(Group(*parts))
+            self._draw()
+        else:
+            self.console.print(head, highlight=False, markup=False, soft_wrap=True)
+
+    def _view(self) -> Group:
+        import time
+
+        now = time.monotonic()
+        head = Text(f"{self.done} of {self.total} done" + (f", {self.failed} failed" if self.failed else "")
+                    + f" · {len(self.running)} running", style="bold")
+        parts: list = [head]
+        for qid, state in self.running.items():
+            parts.append(Text(f"{qid} ({int(now - state['since'])} s) {state['question']}", style="bold cyan"))
+            parts += view_parts(state["table"], state["grids"]) or [Text("  searching…", style="dim")]
+        return Group(*parts)
+
+    def _draw(self) -> None:
+        if self.live is None:
+            self.live = Live(self._view(), console=self.console, auto_refresh=True, refresh_per_second=2,
+                             transient=True, get_renderable=self._view)
+            self.live.start()
+        else:
+            self.live.refresh()
+
+    def close(self) -> None:
+        if self.live is not None:
+            self.live.stop()
+            self.live = None
 
 
 async def _ask_user(question: str) -> str:

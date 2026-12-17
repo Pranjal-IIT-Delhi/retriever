@@ -38,6 +38,7 @@ import argparse
 import asyncio
 import contextvars
 import json
+import logging
 import os
 import statistics
 import sys
@@ -54,6 +55,7 @@ DEFAULT_MODEL = "openai/gpt-oss-120b"
 ESTIMATED = "estimated at 4 characters a token"
 STOP_STATUS = 418  # the stand-in transport's refusal: not retried by the client, not a format step-down
 STOP_URL = "http://round-input-dump.invalid/v1"
+STOP_MESSAGE = "round input dump: not sent to a model"
 
 # The rounds result of the run in progress (one per asyncio task, so questions can run in parallel).
 _captured: contextvars.ContextVar[dict | None] = contextvars.ContextVar("round_dump", default=None)
@@ -71,8 +73,23 @@ class RecordingTransport(httpx.AsyncBaseTransport):
     async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
         body = await request.aread()
         self.requests.append({"url": str(request.url), "body": json.loads(body or b"{}")})
-        return httpx.Response(STOP_STATUS, json={"error": {"message": "round input dump: not sent to a model"}},
+        return httpx.Response(STOP_STATUS, json={"error": {"message": STOP_MESSAGE}},
                               request=request)
+
+
+class HideTheStandInRefusal(logging.Filter):
+    """The rounds pipeline logs "round 1 failed: Error code: 418 ..." when the stand-in transport
+    refuses the model call. That refusal is how every dump ends, not a failure, so it is not printed;
+    every other warning (a search provider's 429, a page that failed) still is."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        return STOP_MESSAGE not in record.getMessage()
+
+
+def hide_the_stand_in_refusal() -> None:
+    logger = logging.getLogger("retriever.rounds")
+    if not any(isinstance(f, HideTheStandInRefusal) for f in logger.filters):
+        logger.addFilter(HideTheStandInRefusal())
 
 
 def recording_llm(settings, model: str):
@@ -241,30 +258,23 @@ def _verdict(state: str) -> str:
 LIVE_KINDS = ("pages", "checklist", "warning")  # shown live: the page grid, the steps, and warnings
 
 
+STOPPED_NOTE = "inputs recorded; stopped before the model call, as every dump does"
+
+
+def shown_steps(message: str) -> str:
+    """The checklist as the board shows it: a step the stand-in refusal ended reads as the dump's
+    normal stop, not as a failed step (the record keeps the event as it was)."""
+    items = json.loads(message)
+    for item in items:
+        if item.get("state") == "error" and STOP_MESSAGE in item.get("note", ""):
+            item["state"], item["note"] = "skipped", STOPPED_NOTE
+    return json.dumps(items)
+
+
 def _event(events: list, show, kind: str, message: str) -> None:
     events.append((kind, message))
     if show is not None and kind in LIVE_KINDS:
-        show(kind, message)
-
-
-class LiveGrid:
-    """The terminal's live view of one question, as `retriever` itself draws it: its steps and its
-    page cards (5 to a row), redrawn as pages are tried, and left on screen when the question ends."""
-
-    def __init__(self, item: dict, console=None) -> None:
-        from rich.console import Console
-
-        from retriever.cli import Progress
-
-        self.console = console or Console()
-        self.console.print(f"\n[bold]{item['id']}[/bold] {item['question']}", highlight=False)
-        self.progress = Progress(self.console)
-
-    def on_event(self, kind: str, message: str) -> None:
-        self.progress.on_event(kind, message)
-
-    def stop(self) -> None:
-        self.progress.stop()
+        show(kind, shown_steps(message) if kind == "checklist" else message)
 
 
 async def dump_question(item: dict, settings, model: str, counter: TokenCounter, tools=None, knowledge=None,
@@ -509,46 +519,53 @@ def round_settings(**overrides):
 
 
 async def dump_all(items: list[dict], out: Path, model: str, counter: TokenCounter, *, concurrency: int = 2,
-                   pause: float = 0.0, dump=None, sleep=asyncio.sleep, live: bool = False, grid=None) -> None:
+                   pause: float = 0.0, dump=None, sleep=asyncio.sleep, board=None) -> None:
     """Dump each question into `out`. With a pause, questions run one at a time and the script waits
     `pause` seconds after each one before the next starts, so search providers with a rate limit
-    (Wikipedia) are not sent the next question's calls back to back. With `live`, and questions
-    running one at a time, each question's page grid is drawn as it runs and stays on screen."""
+    (Wikipedia) are not sent the next question's calls back to back. `board` (retriever.cli.Board)
+    shows the progress: the count, each running question's steps and page grid, and a line as each
+    one ends, whether questions run one at a time or side by side."""
     dump = dump or dump_question
-    one_at_a_time = pause > 0 or concurrency <= 1
-    grid = grid or LiveGrid
+    hide_the_stand_in_refusal()
+    if board is None:
+        from rich.console import Console
+
+        from retriever.cli import Board
+
+        board = Board(Console(), len(items))
 
     async def one(item: dict) -> None:
-        if live and one_at_a_time:
-            view = grid(item)
-            try:
-                record = await dump(item, round_settings(), model, counter, show=view.on_event)
-            finally:
-                view.stop()
-        else:
-            record = await dump(item, round_settings(), model, counter)
+        show = board.start(item["id"], item["question"])
+        try:
+            record = await dump(item, round_settings(), model, counter, show=show)
+        except BaseException as exc:
+            board.finish(item["id"], f"failed: {type(exc).__name__}: {exc}", ok=False)
+            raise
         write_record(record, out)
         by_provider = ", ".join(f"{k} {v}" for k, v in sorted(record.get("search_calls_by_provider", {}).items()))
-        print(f"{record['id']}: {question_tokens(record)} tokens of question material "
-              f"({fixed_note(record)} apart, assumed cached), {len(record['search_calls'])} search calls "
-              f"({by_provider or 'none'}), "
-              f"{len(record['passages'])} passages, {len(record['errors'])} errors, "
-              f"Wikimedia 429 {record.get('wikimedia_429', 0)} (waited {record.get('wikimedia_wait_seconds', 0)}s), "
-              f"{record['seconds']}s", flush=True)
+        board.finish(item["id"],
+                     f"{question_tokens(record)} tokens of question material ({fixed_note(record)} apart, assumed "
+                     f"cached), {len(record['search_calls'])} search calls ({by_provider or 'none'}), "
+                     f"{len(record['passages'])} passages, {len(record['errors'])} errors, "
+                     f"Wikimedia 429 {record.get('wikimedia_429', 0)} (waited {record.get('wikimedia_wait_seconds', 0)}s), "
+                     f"{record['seconds']}s")
 
-    if pause > 0:
-        for i, item in enumerate(items):
-            if i:
-                await sleep(pause)
-            await one(item)
-        return
-    slots = asyncio.Semaphore(max(1, concurrency))
+    try:
+        if pause > 0:
+            for i, item in enumerate(items):
+                if i:
+                    await sleep(pause)
+                await one(item)
+            return
+        slots = asyncio.Semaphore(max(1, concurrency))
 
-    async def held(item: dict) -> None:
-        async with slots:
-            await one(item)
+        async def held(item: dict) -> None:
+            async with slots:
+                await one(item)
 
-    await asyncio.gather(*(held(q) for q in items))
+        await asyncio.gather(*(held(q) for q in items))
+    finally:
+        board.close()
 
 
 async def main(argv: list[str] | None = None) -> int:
@@ -564,7 +581,7 @@ async def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--wikimedia-gap", type=float, default=WIKIMEDIA_GAP,
                     help="seconds between Wikimedia API requests (Wikipedia search, Wikidata); 0: no pause")
     ap.add_argument("--no-grid", action="store_true",
-                    help="do not draw the live page grid (it is drawn in a terminal when questions run one at a time)")
+                    help="do not draw the live page grids; print one line as each question starts and ends")
     ap.add_argument("--model", default="", help="the model whose tokenizer counts (default: RETRIEVER_LLM_MODEL)")
     ap.add_argument("--summary-only", action="store_true")
     args = ap.parse_args(argv)
@@ -580,8 +597,15 @@ async def main(argv: list[str] | None = None) -> int:
         if args.skip_existing:
             items = [q for q in items if not (args.out / f"{q['id']}.json").exists()]
         install_wikimedia_pacing(WikimediaPacer(max(0.0, args.wikimedia_gap)))
+        from rich.console import Console
+
+        from retriever.cli import Board
+
+        at_once = 1 if args.pause > 0 else max(1, args.concurrency)
+        print(f"Dumping {len(items)} questions to {args.out}, {at_once} at a time. The first one also loads the "
+              f"search, ranking and tokenizer models, so its first lines can take a minute.", flush=True)
         await dump_all(items, args.out, model, counter, concurrency=args.concurrency, pause=args.pause,
-                       live=sys.stdout.isatty() and not args.no_grid)
+                       board=Board(Console(), len(items), grids=not args.no_grid))
     print(write_summary(args.out))
     return 0
 

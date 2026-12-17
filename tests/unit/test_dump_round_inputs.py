@@ -325,7 +325,7 @@ def test_the_summary_counts_wikimedia_429s(tmp_path):
 
 
 def _fake_run(log):
-    async def fake_dump(item, settings, model, counter):
+    async def fake_dump(item, settings, model, counter, show=None):
         log.append(("start", item["id"]))
         await asyncio.sleep(0)
         log.append(("end", item["id"]))
@@ -373,23 +373,29 @@ async def test_each_question_prints_its_search_calls_by_provider(tmp_path, monke
             "2 search calls (exa 2),") in capsys.readouterr().out
 
 
-class _Grid:
+class _Board:
+    """Records what the dump tells the progress board."""
+
     def __init__(self, log):
         self.log = log
 
-    def __call__(self, item):
-        self.log.append(("grid", item["id"]))
-        return self
+    def start(self, qid, question):
+        self.log.append(("board start", qid))
+        return lambda kind, message: self.log.append(("event", qid, kind))
 
-    def on_event(self, kind, message):
-        self.log.append(("event", kind))
+    def finish(self, qid, line, ok=True):
+        self.log.append(("board finish", qid, ok))
 
-    def stop(self):
-        self.log.append(("grid stopped",))
+    def close(self):
+        self.log.append(("board closed",))
 
 
+@pytest.mark.parametrize("concurrency, pause", [(2, 0.0), (1, 5.0)])
 @pytest.mark.asyncio
-async def test_one_at_a_time_each_question_gets_a_live_grid_that_sees_its_events(tmp_path, monkeypatch):
+async def test_every_question_shows_on_the_board_one_at_a_time_or_side_by_side(tmp_path, monkeypatch, concurrency,
+                                                                                pause):
+    """The live grid was drawn only when questions ran one at a time: with the default of two at a
+    time the screen stayed blank until the first question ended (2026-12-17)."""
     dump = load()
     monkeypatch.setattr(dump, "write_record", lambda r, out: None)
     log: list = []
@@ -399,49 +405,89 @@ async def test_one_at_a_time_each_question_gets_a_live_grid_that_sees_its_events
         return _record(item["id"], 100)
 
     async def fake_sleep(seconds):
-        log.append(("pause",))
+        pass
 
     items = [{"id": f"q{i}", "question": "?"} for i in range(2)]
-    await dump.dump_all(items, tmp_path, "m", None, pause=5, dump=fake_dump, sleep=fake_sleep, live=True,
-                        grid=_Grid(log))
-    assert log == [("grid", "q0"), ("event", "pages"), ("grid stopped",), ("pause",),
-                   ("grid", "q1"), ("event", "pages"), ("grid stopped",)]
+    await dump.dump_all(items, tmp_path, "m", None, concurrency=concurrency, pause=pause, dump=fake_dump,
+                        sleep=fake_sleep, board=_Board(log))
+    for qid in ("q0", "q1"):
+        assert log.index(("board start", qid)) < log.index(("event", qid, "pages")) < log.index(("board finish", qid, True))
+    assert log[-1] == ("board closed",)
 
 
 @pytest.mark.asyncio
-async def test_no_live_grid_when_questions_run_side_by_side(tmp_path, monkeypatch):
+async def test_a_question_that_fails_is_marked_failed_on_the_board(tmp_path):
     dump = load()
-    monkeypatch.setattr(dump, "write_record", lambda r, out: None)
     log: list = []
-    fake_dump, fake_sleep = _fake_run(log)
-    await dump.dump_all([{"id": "q0", "question": "?"}], tmp_path, "m", None, concurrency=2, dump=fake_dump,
-                        sleep=fake_sleep, live=True, grid=_Grid(log))
-    assert not any(e[0] == "grid" for e in log)
+
+    async def broken(item, settings, model, counter, show=None):
+        raise RuntimeError("search down")
+
+    with pytest.raises(RuntimeError):
+        await dump.dump_all([{"id": "q0", "question": "?"}], tmp_path, "m", None, dump=broken, board=_Board(log))
+    assert ("board finish", "q0", False) in log and log[-1] == ("board closed",)
 
 
 def test_only_the_grid_steps_and_warnings_are_shown_live_and_every_event_is_kept():
     dump = load()
     events, shown = [], []
+    steps = json.dumps([{"id": "R1", "text": "Who?", "kind": "planned", "state": "reading"}])
     for kind in ("pages", "checklist", "warning", "error", "stage"):
-        dump._event(events, lambda k, m: shown.append(k), kind, "x")
+        dump._event(events, lambda k, m: shown.append(k), kind, steps if kind == "checklist" else "x")
     assert [k for k, _ in events] == ["pages", "checklist", "warning", "error", "stage"]
     assert shown == ["pages", "checklist", "warning"]
 
 
 @pytest.mark.asyncio
-async def test_the_live_grid_draws_the_cards_and_keeps_them_when_the_question_ends(rounds, no_endpoint):
+async def test_the_board_draws_the_cards_and_keeps_them_when_the_question_ends(rounds, no_endpoint):
     import io
 
     from rich.console import Console
 
+    from retriever.cli import Board
+
     dump = load()
     out = io.StringIO()
-    view = dump.LiveGrid({"id": "q1", "question": QUESTION},
-                         Console(file=out, force_terminal=True, legacy_windows=False, width=160))
+    board = Board(Console(file=out, force_terminal=True, legacy_windows=False, width=160), total=1)
+    show = board.start("q1", QUESTION)
     await dump.dump_question({"id": "q1", "question": QUESTION}, rounds, "m", dump.TokenCounter("m", load=False),
-                             tools=FakeTools(RESULTS, PAGES), show=view.on_event)
-    final = view.progress.live.renderable
-    view.stop()
-    drawn = io.StringIO()
-    Console(file=drawn, width=160, legacy_windows=False).print(final)
-    assert "q1" in out.getvalue() and "a.org" in drawn.getvalue() and "R1 pages:" in drawn.getvalue()
+                             tools=FakeTools(RESULTS, PAGES), show=show)
+    live = io.StringIO()
+    Console(file=live, width=160, legacy_windows=False).print(board._view())
+    assert "0 of 1 done · 1 running" in live.getvalue() and "a.org" in live.getvalue()
+    board.finish("q1", "done")
+    board.close()
+    kept = out.getvalue()  # printed above the live view, so it stays when the view goes
+    assert "R1 pages:" in kept and "[1/1] q1: done" in kept and "a.org" in kept
+
+
+def test_the_stand_in_refusal_is_not_printed_as_a_failure_but_other_warnings_are(caplog):
+    import logging
+
+    dump = load()
+    logger = logging.getLogger("retriever.rounds")
+    dump.hide_the_stand_in_refusal()
+    dump.hide_the_stand_in_refusal()  # once is enough, however often it is called
+    ours = [f for f in logger.filters if isinstance(f, dump.HideTheStandInRefusal)]
+    try:
+        assert len(ours) == 1
+        with caplog.at_level(logging.WARNING, logger="retriever.rounds"):
+            logger.warning("round %d failed: %s", 1, f"Error code: 418 - {dump.STOP_MESSAGE}")
+            logger.warning("round %d failed: %s", 2, "Error code: 500 - upstream")
+        assert [r.getMessage() for r in caplog.records] == ["round 2 failed: Error code: 500 - upstream"]
+    finally:
+        for f in ours:
+            logger.removeFilter(f)
+
+
+def test_the_board_shows_the_step_the_refusal_ended_as_the_dumps_stop_and_real_failures_as_failures():
+    dump = load()
+    shown = []
+    steps = [{"id": "R1", "text": "Who?", "kind": "planned", "state": "error",
+              "note": f"APIStatusError: Error code: 418 - {dump.STOP_MESSAGE}"},
+             {"id": "R2", "text": "When?", "kind": "planned", "state": "error", "note": "ReadTimeout: page"}]
+    events = []
+    dump._event(events, lambda k, m: shown.append((k, json.loads(m))), "checklist", json.dumps(steps))
+    assert [(i["state"], i["note"]) for i in shown[0][1]] == [("skipped", dump.STOPPED_NOTE),
+                                                              ("error", "ReadTimeout: page")]
+    assert json.loads(events[0][1]) == steps  # the record keeps what happened
