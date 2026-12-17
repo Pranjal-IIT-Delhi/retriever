@@ -1,0 +1,701 @@
+{
+ "id": "gen-140",
+ "question": "On what date did Singapore's Changi Airport begin operations?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date did Singapore's Changi Airport begin operations?",
+  "Singapore's Changi Airport begin operations"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Singapore's Changi Airport begin operations",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.337,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "On what date did Singapore's Changi Airport begin operations?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.388,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date did Singapore's Changi Airport begin operations?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 36.648,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Singapore's Changi Airport begin operations",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.788,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 7,
+ "wikimedia_wait_seconds": 47.6,
+ "search_results": {
+  "On what date did Singapore's Changi Airport begin operations?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Changi_Airport",
+    "title": "Changi Airport",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Changi_Airport_MRT_station",
+    "title": "Changi Airport MRT station",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.changiairport.com/en/corporate.html",
+    "title": "Changi Airport Group",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Infrastructure_of_Changi_Airport",
+    "title": "Infrastructure of Changi Airport",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.sleepinginairports.net/guides/singapore-changi-airport-guide.htm",
+    "title": "Singapore Changi Airport Guide (SIN) - Sleeping in Airports",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/East%E2%80%93West_Line_%28Singapore%29",
+    "title": "East–West Line (Singapore)",
+    "provider": "wikipedia"
+   }
+  ],
+  "Singapore's Changi Airport begin operations": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Changi_Airport",
+    "title": "Changi Airport",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Changi_Airport_MRT_station",
+    "title": "Changi Airport MRT station",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.changiairport.com/",
+    "title": "Airport",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Infrastructure_of_Changi_Airport",
+    "title": "Infrastructure of Changi Airport",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.whatsthepulse.com/thisweek/in/life/singapore-changi-airport-2026-12-09",
+    "title": "Changi Airport Launches Baggage Delivery to Hotels Service",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/East%E2%80%93West_Line_%28Singapore%29",
+    "title": "East–West Line (Singapore)",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Changi_Airport",
+   "site": "en.wikipedia.org",
+   "title": "Changi Airport",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 79339
+  },
+  {
+   "rank": 2,
+   "url": "https://www.whatsthepulse.com/thisweek/in/life/singapore-changi-airport-2026-12-09",
+   "site": "whatsthepulse.com",
+   "title": "Changi Airport Launches Baggage Delivery to Hotels Service",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Infrastructure_of_Changi_Airport",
+   "site": "en.wikipedia.org",
+   "title": "Infrastructure of Changi Airport",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 60569
+  },
+  {
+   "rank": 4,
+   "url": "https://www.changiairport.com/en/corporate.html",
+   "site": "changiairport.com",
+   "title": "Changi Airport Group",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Changi_Airport_MRT_station",
+   "site": "en.wikipedia.org",
+   "title": "Changi Airport MRT station",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 28150
+  },
+  {
+   "rank": 6,
+   "url": "https://www.sleepinginairports.net/guides/singapore-changi-airport-guide.htm",
+   "site": "sleepinginairports.net",
+   "title": "Singapore Changi Airport Guide (SIN) - Sleeping in Airports",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.changiairport.com/",
+   "site": "changiairport.com",
+   "title": "Airport",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/East%E2%80%93West_Line_%28Singapore%29",
+   "site": "en.wikipedia.org",
+   "title": "East–West Line (Singapore)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 61618
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Changi_Airport",
+   "title": "Changi Airport - Wikipedia",
+   "start": 8120,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "Changi Airport commenced commercial operations on 1 July 1981.[22] Its first flight, Singapore Airlines SQ101, touched down that day at 7:10:00am Singapore Time with 140 passengers from Kuala Lumpur.[22] It officially opened five months later on 29 December 1981. The airport ended its first year of operations with 12.1 million passengers, close to 200,000 tonnes of air freight handled and 63,100 aircraft movements. Subsequent phases opened progressively within the next few decades, with Terminal 2 opening for passenger traffic in 1990, Terminal 3 in 2008, and Terminal 4 in 2017. Terminal 5 is expected to open in mid-2030s.[23]\nTerminals\n[edit]\nPassenger terminals\n[edit]\nChangi Airport has four main passenger terminals arranged with Jewel located in the centre of Terminals 1, 2 and 3. Currently, the airport has an operational capacity of 90 million passengers per annum (mppa) across four terminals.[24]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Changi_Airport",
+   "title": "Changi Airport - Wikipedia",
+   "start": 5144,
+   "context": "",
+   "header": "",
+   "words": 137,
+   "text": "Prior to Changi, Singapore's main international airport was located at Paya Lebar. It had opened in 1955 with a single runway and a small passenger terminal, having itself replaced the previous Kallang Airport that began operations in 1937. The decision to move the airport from Paya Lebar to Changi was based on a number of factors.[19] With the growth in global aviation transport, the airport was facing congestion problems. Its inability to cope with the rising traffic became critical by the 1970s; annual passenger numbers rose dramatically from 300,000 in 1955 to 1.7 million in 1970 and to 4 million in 1975. As a result, there was a need to accommodate the growing demand for air travel, the desire to establish Singapore as a global aviation hub, and the need to modernise the country's air transport infrastructure.[20]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Infrastructure_of_Changi_Airport",
+   "title": "Infrastructure of Changi Airport - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 146,
+   "text": "Infrastructure of Changi Airport\n\n\nChangi Airport is Singapore's primary international airport and a major aviation hub in the Asia-Pacific region. It is one of the commercial airports in Singapore, the other being Seletar Airport. Since the rankings for the World's Best Airport by Skytrax began in 1999, the airport was classified as the world's best twelve times,[1] including for eight consecutive years from 2013 to 2021.\nThe infrastructure of Changi Airport includes passenger terminals, runways, taxiways, maintenance buildings and services, and ground support equipment. Its four current passenger terminals can handle 82 million passengers a year. When Terminal 5 is completed, it is expected to handle an additional 50 million passengers per year.[2]\nThe airport is located approximately 25 km (16 mi) east north-east of the city's commercial centre, on a 24-square-kilometre (9.3 sq mi; 2,400 ha; 5,900-acre) site on the easternmost point of Singapore Island.[3]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Changi_Airport",
+   "title": "Changi Airport - Wikipedia",
+   "start": 45649,
+   "context": "Citations",
+   "header": "",
+   "words": 140,
+   "text": "- ↑ \"Singapore's Changi Airport adds eight new destinations\". 3 April 2025. Archived from the original on 4 April 2025. Retrieved 9 April 2025.\n- ↑ \"What led to Changi Airport runway incident involving 2 China Eastern planes in Aug 2024\". The Straits Times. 19 August 2025. Retrieved 1 January 2026.\n- ↑ \"Changi Airport adds over 600 flights for Chinese New Year – extended check-ins, 24-hour lounge and longer Jewel's rain vortex hours\". Time Out Singapore. 16 January 2026.\n- ↑ \"新航季|2024年冬航季东上航陕西始发航班时刻表\". Archived from the original on 12 November 2024. Retrieved 7 November 2024.\n- ↑ \"Airline in Focus:China Southern Airlines\". Aviation Week. 7 January 2025. Retrieved 1 January 2026.\n- ↑ \"China Southern Airlines to commence Shenzhen-Singapore service in Nov-2023\". CAPA. Informa Markets. 20 October 2023. Archived from the original on 21 October 2023. Retrieved 20 October 2023."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Infrastructure_of_Changi_Airport",
+   "title": "Infrastructure of Changi Airport - Wikipedia",
+   "start": 28900,
+   "context": "",
+   "header": "",
+   "words": 118,
+   "text": "New airlines to Changi Airport included JC International Airlines and Lanmei Airlines, which began operations out of T4 from 25 January 2018 and 22 April 2018, respectively. Both airlines have since ceased their services to Singapore.[78] GX Airlines and Juneyao Airlines commenced Singapore operations on 12 December 2018[79] and 1 February 2019 respectively. On 15 May 2018, West Air moved its operations from T1 to T4.[80] On 28 October 2018, Regent Airways moved its operations from T1 to T4. On 30 November 2018, Hainan Airlines resumed operations to Singapore.[81]\nOperations at Terminal 4 were suspended from 16 May 2020 to September 2022, due to the collapse in air passenger demand caused by the COVID-19 pandemic.[82][46][47][48]\nTerminal 5\n[edit]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Infrastructure_of_Changi_Airport",
+   "title": "Infrastructure of Changi Airport - Wikipedia",
+   "start": 46099,
+   "context": "Citations",
+   "header": "",
+   "words": 153,
+   "text": "- ↑ \"SPEECH BY THE PRIME MINISTER, MR GOH CHOK TONG, AT THE OFFICIAL OPENING OF THE SINGAPORE CHANGI AIRPORT TERMINAL 2, ON SATURDAY, 1 JUNE 1991 AT 11.00 am\" (PDF).\n- ↑ \"Travel Information: Singapore\". Ana.co.jp. Archived from the original on 4 November 2013. Retrieved 8 November 2011.\n- ↑ \"Singapore Airlines moving Japan and South Korea flights to Changi Terminal 2\". Mainly Miles. 5 January 2024. Archived from the original on 31 May 2024. Retrieved 1 June 2024.\n- ↑ \"Contact Us Archived 23 September 2015 at the Wayback Machine.\" Civil Aviation Authority of Singapore. Retrieved 12 February 2011. \"Civil Aviation Authority of Singapore 60 Airport Boulevard 4th Storey, Terminal 2 Singapore Changi Airport Singapore 819643\"\n- ↑ \"Contact AAIB Archived 17 July 2012 at the Wayback Machine.\" Air Accident Investigation Bureau of Singapore. Retrieved 4 October 2010. \"AAIB Office: Singapore Changi Airport Passenger Terminal Building 2, #048–058 Republic of Singapore\""
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Changi_Airport_MRT_station",
+   "title": "Changi Airport MRT station - Wikipedia",
+   "start": 22484,
+   "context": "References",
+   "header": "",
+   "words": 149,
+   "text": "- ↑ Ng, Wei Jie. \"From Runways to Tunnels: Navigating the Challenges of Tunnelling Underneath Singapore's Changi Airport\" (PDF). Tunelling and Underground Construction Society (Singapore). pp. 3–4. Archived (PDF) from the original on 6 May 2024. Retrieved 25 May 2024.\n- ↑ Yufeng, Kok (1 May 2024). \"Preparatory work to connect Thomson–East Coast Line with Changi Airport to begin in 2025\". The Straits Times. Singapore Press Holdings. Archived from the original on 8 May 2024. Retrieved 25 May 2024.\n- ↑ \"MRT service changes needed to modify 3 East-West Line stations on Changi Airport stretch: LTA\". The Straits Times. 25 July 2025. ISSN 0585-3923. Archived from the original on 10 December 2026. Retrieved 10 December 2026.\n- ↑ Moving You Reliably, Ready for Tomorrow: LTA Annual Report 2025/26 (PDF) (Report). Land Transport Authority. 2026. p. 54. Archived (PDF) from the original on 8 December 2026. Retrieved 10 December 2026."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Changi_Airport_MRT_station",
+   "title": "Changi Airport MRT station - Wikipedia",
+   "start": 4174,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "In March 1989, the Member of Parliament for Changi, Teo Chong Tee, called for the airport extension, saying it would serve the increased passenger demand for the airport. In response, Minister Yeo said an extension would be considered if there were development plans in the Changi area. Otherwise, the low demand might not meet operating costs.[10] In 1991, he stated a connection would only be justified when annual passenger numbers using Changi Airport reached 50 million, and projections said the airport would handle only about 34 million passengers per year at the beginning of the 21st century. The minister also claimed the airport was already well-served by expressways with affordable taxi rates.[11] In 1992, Communications Minister Mah Bow Tan said the government had already reserved the land needed for the possible route.[12]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date did Singapore's Changi Airport begin operations?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Changi Airport - Wikipedia)\nChangi Airport commenced commercial operations on 1 July 1981.[22] Its first flight, Singapore Airlines SQ101, touched down that day at 7:10:00am Singapore Time with 140 passengers from Kuala Lumpur.[22] It officially opened five months later on 29 December 1981. The airport ended its first year of operations with 12.1 million passengers, close to 200,000 tonnes of air freight handled and 63,100 aircraft movements. Subsequent phases opened progressively within the next few decades, with Terminal 2 opening for passenger traffic in 1990, Terminal 3 in 2008, and Terminal 4 in 2017. Terminal 5 is expected to open in mid-2030s.[23]\nTerminals\n[edit]\nPassenger terminals\n[edit]\nChangi Airport has four main passenger terminals arranged with Jewel located in the centre of Terminals 1, 2 and 3. Currently, the airport has an operational capacity of 90 million passengers per annum (mppa) across four terminals.[24]\n\n[P2] (from Changi Airport - Wikipedia)\nPrior to Changi, Singapore's main international airport was located at Paya Lebar. It had opened in 1955 with a single runway and a small passenger terminal, having itself replaced the previous Kallang Airport that began operations in 1937. The decision to move the airport from Paya Lebar to Changi was based on a number of factors.[19] With the growth in global aviation transport, the airport was facing congestion problems. Its inability to cope with the rising traffic became critical by the 1970s; annual passenger numbers rose dramatically from 300,000 in 1955 to 1.7 million in 1970 and to 4 million in 1975. As a result, there was a need to accommodate the growing demand for air travel, the desire to establish Singapore as a global aviation hub, and the need to modernise the country's air transport infrastructure.[20]\n\n[P3] (from Infrastructure of Changi Airport - Wikipedia)\nInfrastructure of Changi Airport\n\n\nChangi Airport is Singapore's primary international airport and a major aviation hub in the Asia-Pacific region. It is one of the commercial airports in Singapore, the other being Seletar Airport. Since the rankings for the World's Best Airport by Skytrax began in 1999, the airport was classified as the world's best twelve times,[1] including for eight consecutive years from 2013 to 2021.\nThe infrastructure of Changi Airport includes passenger terminals, runways, taxiways, maintenance buildings and services, and ground support equipment. Its four current passenger terminals can handle 82 million passengers a year. When Terminal 5 is completed, it is expected to handle an additional 50 million passengers per year.[2]\nThe airport is located approximately 25 km (16 mi) east north-east of the city's commercial centre, on a 24-square-kilometre (9.3 sq mi; 2,400 ha; 5,900-acre) site on the easternmost point of Singapore Island.[3]\n\n[P4] (from Changi Airport - Wikipedia; Citations)\n- ↑ \"Singapore's Changi Airport adds eight new destinations\". 3 April 2025. Archived from the original on 4 April 2025. Retrieved 9 April 2025.\n- ↑ \"What led to Changi Airport runway incident involving 2 China Eastern planes in Aug 2024\". The Straits Times. 19 August 2025. Retrieved 1 January 2026.\n- ↑ \"Changi Airport adds over 600 flights for Chinese New Year – extended check-ins, 24-hour lounge and longer Jewel's rain vortex hours\". Time Out Singapore. 16 January 2026.\n- ↑ \"新航季|2024年冬航季东上航陕西始发航班时刻表\". Archived from the original on 12 November 2024. Retrieved 7 November 2024.\n- ↑ \"Airline in Focus:China Southern Airlines\". Aviation Week. 7 January 2025. Retrieved 1 January 2026.\n- ↑ \"China Southern Airlines to commence Shenzhen-Singapore service in Nov-2023\". CAPA. Informa Markets. 20 October 2023. Archived from the original on 21 October 2023. Retrieved 20 October 2023.\n\n[P5] (from Infrastructure of Changi Airport - Wikipedia)\nNew airlines to Changi Airport included JC International Airlines and Lanmei Airlines, which began operations out of T4 from 25 January 2018 and 22 April 2018, respectively. Both airlines have since ceased their services to Singapore.[78] GX Airlines and Juneyao Airlines commenced Singapore operations on 12 December 2018[79] and 1 February 2019 respectively. On 15 May 2018, West Air moved its operations from T1 to T4.[80] On 28 October 2018, Regent Airways moved its operations from T1 to T4. On 30 November 2018, Hainan Airlines resumed operations to Singapore.[81]\nOperations at Terminal 4 were suspended from 16 May 2020 to September 2022, due to the collapse in air passenger demand caused by the COVID-19 pandemic.[82][46][47][48]\nTerminal 5\n[edit]\n\n[P6] (from Infrastructure of Changi Airport - Wikipedia; Citations)\n- ↑ \"SPEECH BY THE PRIME MINISTER, MR GOH CHOK TONG, AT THE OFFICIAL OPENING OF THE SINGAPORE CHANGI AIRPORT TERMINAL 2, ON SATURDAY, 1 JUNE 1991 AT 11.00 am\" (PDF).\n- ↑ \"Travel Information: Singapore\". Ana.co.jp. Archived from the original on 4 November 2013. Retrieved 8 November 2011.\n- ↑ \"Singapore Airlines moving Japan and South Korea flights to Changi Terminal 2\". Mainly Miles. 5 January 2024. Archived from the original on 31 May 2024. Retrieved 1 June 2024.\n- ↑ \"Contact Us Archived 23 September 2015 at the Wayback Machine.\" Civil Aviation Authority of Singapore. Retrieved 12 February 2011. \"Civil Aviation Authority of Singapore 60 Airport Boulevard 4th Storey, Terminal 2 Singapore Changi Airport Singapore 819643\"\n- ↑ \"Contact AAIB Archived 17 July 2012 at the Wayback Machine.\" Air Accident Investigation Bureau of Singapore. Retrieved 4 October 2010. \"AAIB Office: Singapore Changi Airport Passenger Terminal Building 2, #048–058 Republic of Singapore\"\n\n[P7] (from Changi Airport MRT station - Wikipedia; References)\n- ↑ Ng, Wei Jie. \"From Runways to Tunnels: Navigating the Challenges of Tunnelling Underneath Singapore's Changi Airport\" (PDF). Tunelling and Underground Construction Society (Singapore). pp. 3–4. Archived (PDF) from the original on 6 May 2024. Retrieved 25 May 2024.\n- ↑ Yufeng, Kok (1 May 2024). \"Preparatory work to connect Thomson–East Coast Line with Changi Airport to begin in 2025\". The Straits Times. Singapore Press Holdings. Archived from the original on 8 May 2024. Retrieved 25 May 2024.\n- ↑ \"MRT service changes needed to modify 3 East-West Line stations on Changi Airport stretch: LTA\". The Straits Times. 25 July 2025. ISSN 0585-3923. Archived from the original on 10 December 2026. Retrieved 10 December 2026.\n- ↑ Moving You Reliably, Ready for Tomorrow: LTA Annual Report 2025/26 (PDF) (Report). Land Transport Authority. 2026. p. 54. Archived (PDF) from the original on 8 December 2026. Retrieved 10 December 2026.\n\n[P8] (from Changi Airport MRT station - Wikipedia)\nIn March 1989, the Member of Parliament for Changi, Teo Chong Tee, called for the airport extension, saying it would serve the increased passenger demand for the airport. In response, Minister Yeo said an extension would be considered if there were development plans in the Changi area. Otherwise, the low demand might not meet operating costs.[10] In 1991, he stated a connection would only be justified when annual passenger numbers using Changi Airport reached 50 million, and projections said the airport would handle only about 34 million passengers per year at the beginning of the 21st century. The minister also claimed the airport was already well-served by expressways with affordable taxi rates.[11] In 1992, Communications Minister Mah Bow Tan said the government had already reserved the land needed for the possible route.[12]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2451,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1899,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 53.7
+}

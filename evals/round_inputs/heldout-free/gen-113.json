@@ -1,0 +1,701 @@
+{
+ "id": "gen-113",
+ "question": "On the global solar UV index, which exposure category covers index values from 8 to 10?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On the global solar UV index, which exposure category covers index values from 8 to 10?",
+  "global solar UV index exposure category covers index values 8 10"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "On the global solar UV index, which exposure category covers index values from 8 to 10?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.986,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "global solar UV index exposure category covers index values 8 10",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.074,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "global solar UV index exposure category covers index values 8 10",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 54.772,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On the global solar UV index, which exposure category covers index values from 8 to 10?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 110.222,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 10,
+ "wikimedia_wait_seconds": 109.0,
+ "search_results": {
+  "global solar UV index exposure category covers index values 8 10": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Ultraviolet_index",
+    "title": "Ultraviolet index",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.tutiempo.net/ultraviolet-index/",
+    "title": "World UV Index",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Solar_irradiance",
+    "title": "Solar irradiance",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807336/",
+    "title": "Linking the Ultraviolet Index to the “shadow rule” for sun protection...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Sunlight",
+    "title": "Sunlight",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://globalsolaratlas.info/",
+    "title": "Global Solar Atlas",
+    "provider": "ddgs"
+   }
+  ],
+  "On the global solar UV index, which exposure category covers index values from 8 to 10?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Ultraviolet_index",
+    "title": "Ultraviolet index",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.tutiempo.net/ultraviolet-index/",
+    "title": "World UV Index",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Solar_irradiance",
+    "title": "Solar irradiance",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Sunlight",
+    "title": "Sunlight",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.metabunk.org/threads/dane-wigingtons-speech.282/",
+    "title": "Dane Wigington's speech | Metabunk",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Ozone_depletion",
+    "title": "Ozone depletion",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Ultraviolet_index",
+   "site": "en.wikipedia.org",
+   "title": "Ultraviolet index",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17332
+  },
+  {
+   "rank": 2,
+   "url": "https://www.metabunk.org/threads/dane-wigingtons-speech.282/",
+   "site": "metabunk.org",
+   "title": "Dane Wigington's speech | Metabunk",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807336/",
+   "site": "pmc.ncbi.nlm.nih.gov",
+   "title": "Linking the Ultraviolet Index to the “shadow rule” for sun protection...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.tutiempo.net/ultraviolet-index/",
+   "site": "en.tutiempo.net",
+   "title": "World UV Index",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Sunlight",
+   "site": "en.wikipedia.org",
+   "title": "Sunlight",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 39287
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Ozone_depletion",
+   "site": "en.wikipedia.org",
+   "title": "Ozone depletion",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 105554
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Solar_irradiance",
+   "site": "en.wikipedia.org",
+   "title": "Solar irradiance",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 44201
+  },
+  {
+   "rank": 8,
+   "url": "https://globalsolaratlas.info/",
+   "site": "globalsolaratlas.info",
+   "title": "Global Solar Atlas",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Ultraviolet_index",
+   "title": "Ultraviolet index - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 112,
+   "text": "Ultraviolet index\n\nThe ultraviolet index, or UV index, is an international standard measurement of the strength of the sunburn-producing ultraviolet (UV) radiation at a particular place and time. It is primarily used in daily and hourly forecasts aimed at the general public. The UV index is designed as an open-ended linear scale, directly proportional to the intensity of UV radiation, and adjusting for wavelength based on what causes human skin to sunburn.[1] The purpose of the UV index is to help people effectively protect themselves from UV radiation, which has health benefits in moderation but in excess causes sunburn, skin aging, DNA damage, skin cancer, immunosuppression,[2] and eye damage, such as cataracts."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Ultraviolet_index",
+   "title": "Ultraviolet index - Wikipedia",
+   "start": 10274,
+   "context": "",
+   "header": "| UV index | Media graphic color | Risk of harm from unprotected sun exposure, for the average adult | Recommended protection | \n|---|---|---|---|",
+   "words": 191,
+   "text": "| 8–10 | Red | \"Very high\" | A UV index reading of 8 to 10 means very high risk of harm from unprotected sun exposure. Take extra precautions because unprotected skin and eyes will be damaged and can burn quickly. Minimize sun exposure between 10 a.m. and 4 p.m. If outdoors, seek shade and wear sun protective clothing, a wide-brimmed hat, and UV-blocking sunglasses. Generously apply broad spectrum SPF 50+ sunscreen every 1.5 hours, even on cloudy days, and after swimming or sweating. Bright surfaces, such as sand, water, and snow, will increase UV exposure. | \n| 11+ | Violet | \"Extreme\" | A UV index reading of 11 or more means extreme risk of harm from unprotected sun exposure. Take all precautions because unprotected skin and eyes can burn in minutes. Try to avoid sun exposure between 10 a.m. and 4 p.m. If outdoors, seek shade and wear sun protective clothing, a wide-brimmed hat, and UV-blocking sunglasses. Generously apply broad spectrum SPF 50+ sunscreen every 1.5 hours, even on cloudy days, and after swimming or sweating. Bright surfaces, such as sand, water, and snow, will increase UV exposure. |"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Ultraviolet_index",
+   "title": "Ultraviolet index - Wikipedia",
+   "start": 9760,
+   "context": "",
+   "header": "| UV index | Media graphic color | Risk of harm from unprotected sun exposure, for the average adult | Recommended protection | \n|---|---|---|---|",
+   "words": 187,
+   "text": "| 6–7 | Orange | \"High\" | A UV index reading of 6 to 7 means high risk of harm from unprotected sun exposure. Protection against skin and eye damage is needed. Reduce time in the sun between 10 a.m. and 4 p.m. If outdoors, seek shade and wear sun protective clothing, a wide-brimmed hat, and UV-blocking sunglasses. Generously apply broad spectrum SPF 50+ sunscreen every 1.5 hours, even on cloudy days, and after swimming or sweating. Bright surfaces, such as sand, water, and snow, will increase UV exposure. | \n| 8–10 | Red | \"Very high\" | A UV index reading of 8 to 10 means very high risk of harm from unprotected sun exposure. Take extra precautions because unprotected skin and eyes will be damaged and can burn quickly. Minimize sun exposure between 10 a.m. and 4 p.m. If outdoors, seek shade and wear sun protective clothing, a wide-brimmed hat, and UV-blocking sunglasses. Generously apply broad spectrum SPF 50+ sunscreen every 1.5 hours, even on cloudy days, and after swimming or sweating. Bright surfaces, such as sand, water, and snow, will increase UV exposure. |"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Sunlight",
+   "title": "Sunlight - Wikipedia",
+   "start": 29041,
+   "context": "",
+   "header": "",
+   "words": 130,
+   "text": "- ↑ Naylor, Mark; Kevin C. Farmer (1995). \"Sun damage and prevention\". Electronic Textbook of Dermatology. The Internet Dermatology Society. Archived from the original on 2008-07-05. Retrieved 2008-06-02.\n- 1 2 Wacker M, Holick, MF (2013). \"Sunlight and Vitamin D: A global perspective for health\". Dermato-Endocrinology. 5 (1): 51–108. doi:10.4161/derm.24494. PMC 3897598. PMID 24494042.\n- ↑ World Health Organization (9 March 2016). \"Radiation: Ultraviolet (UV) radiation\". Retrieved 2023-02-08.\n- ↑ Watson, M.; Holman, D. M.; Maguire-Eisen, M. (1 August 2017). \"Ultraviolet Radiation Exposure and Its Impact on Skin Cancer Risk\". Seminars in Oncology Nursing. 32 (3): 241–254. doi:10.1016/j.soncn.2016.05.005. PMC 5036351. PMID 27539279.\n- ↑ \"Visible Light | Science Mission Directorate\". 10 August 2016.\n- ↑ \"Solar Radiation and Photosynethically Active Radiation\". Fondriest Environmental. March 21, 2014. Retrieved 7 March 2025."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Solar_irradiance",
+   "title": "Solar irradiance - Wikipedia",
+   "start": 23238,
+   "context": "",
+   "header": "",
+   "words": 191,
+   "text": "Solar potential maps\n[edit]\nAssessment and mapping of solar potential at the global, regional and country levels have been the subject of significant academic and commercial interest. One of the earliest attempts to carry out comprehensive mapping of solar potential for individual countries was the Solar & Wind Resource Assessment (SWERA) project,[44] funded by the United Nations Environment Program and carried out by the US National Renewable Energy Laboratory (NREL). The National Aeronautics and Space Administration (NASA) provides data for global solar potential maps through the CERES experiment and the POWER project. Global mapping by many other similar institutes are available on the Global Atlas for Renewable Energy provided by the International Renewable Energy Agency. A number of commercial firms now exist to provide solar resource data to solar power developers, including 3E, Clean Power Research, SoDa Solar Radiation Data, Solargis, Vaisala (previously 3Tier), and Vortex, and these firms have often provided solar potential maps for free. The Global Solar Atlas was launched by the World Bank in January 2017, using data provided by Solargis, to provide a single source for high-quality solar data, maps, and GIS layers covering all countries."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Ozone_depletion",
+   "title": "Ozone depletion - Wikipedia",
+   "start": 18974,
+   "context": "",
+   "header": "",
+   "words": 115,
+   "text": "In October 2008, the Ecuadorian Space Agency published a report called HIPERION. The study used ground instruments in Ecuador and the last 28 years' data from 12 satellites of several countries, and found that the UV radiation reaching equatorial latitudes was far greater than expected, with the ultraviolet index climbing as high as 24 in Quito; the WHO considers 11 as an extreme index and a great risk to health. The report concluded that depleted ozone levels around the mid-latitudes of the planet are already endangering large populations in these areas.[60] Later, the CONIDA, the Peruvian Space Agency, published its own study, which yielded almost the same findings as the Ecuadorian study.\nBiological effects\n[edit]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Sunlight",
+   "title": "Sunlight - Wikipedia",
+   "start": 3248,
+   "context": "",
+   "header": "",
+   "words": 166,
+   "text": "The total amount of energy received at ground level from the Sun at the zenith depends on the distance to the Sun and thus on the time of year. It is about 3.3% higher than average in January and 3.3% lower in July (see below). If the extraterrestrial solar radiation is 1,367 watts per square meter (the value when the Earth–Sun distance is 1 astronomical unit), then the direct sunlight at Earth's surface when the Sun is at the zenith is about 1,050 W/m2, but the total amount (direct and indirect from the atmosphere) hitting the ground is around 1,120 W/m2.[7] In terms of energy, sunlight at Earth's surface is around 52 to 55 percent infrared (above 700 nm), 42 to 43 percent visible (400 to 700 nm), and 3 to 5 percent ultraviolet (below 400 nm).[8] At the top of the atmosphere, sunlight is about 30% more intense, having about 8% ultraviolet (UV),[9] with most of the extra UV consisting of biologically damaging short-wave ultraviolet.[10]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Ozone_depletion",
+   "title": "Ozone depletion - Wikipedia",
+   "start": 78011,
+   "context": "References",
+   "header": "",
+   "words": 123,
+   "text": "- ↑ Abarca, J. F.; Casiccia, C. C. (December 2002). \"Skin cancer and ultraviolet-B radiation under the Antarctic ozone hole: southern Chile, 1987–2000\". Photodermatol Photoimmunol Photomed. 18 (6): 294–302. doi:10.1034/j.1600-0781.2002.02782.x. PMID 12535025. S2CID 25748826.\n- ↑ West, S. K.; Duncan, D. D.; Muñoz, B.; Rubin, G. S.; Fried, L. P.; Bandeen-Roche, K.; Schein, O. D. (1998). \"Sunlight exposure and risk of lens opacities in a population-based study: the Salisbury Eye Evaluation project\". JAMA. 280 (8): 714–8. doi:10.1001/jama.280.8.714. PMID 9728643.\n- ↑ Dobson, R. (2005). \"Ozone depletion will bring big rise in number of cataracts\". BMJ. 331 (7528): 1292–1295. doi:10.1136/bmj.331.7528.1292-d. PMC 1298891.\n- ↑ \"Ozone: Good Up High, Bad Nearby\" (PDF). EPA. Archived from the original on June 2, 2013. Retrieved March 13, 2015."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn the global solar UV index, which exposure category covers index values from 8 to 10?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Ultraviolet index - Wikipedia)\nUltraviolet index\n\nThe ultraviolet index, or UV index, is an international standard measurement of the strength of the sunburn-producing ultraviolet (UV) radiation at a particular place and time. It is primarily used in daily and hourly forecasts aimed at the general public. The UV index is designed as an open-ended linear scale, directly proportional to the intensity of UV radiation, and adjusting for wavelength based on what causes human skin to sunburn.[1] The purpose of the UV index is to help people effectively protect themselves from UV radiation, which has health benefits in moderation but in excess causes sunburn, skin aging, DNA damage, skin cancer, immunosuppression,[2] and eye damage, such as cataracts.\n\n[P2] (from Ultraviolet index - Wikipedia)\n| UV index | Media graphic color | Risk of harm from unprotected sun exposure, for the average adult | Recommended protection | \n|---|---|---|---|\n| 8–10 | Red | \"Very high\" | A UV index reading of 8 to 10 means very high risk of harm from unprotected sun exposure. Take extra precautions because unprotected skin and eyes will be damaged and can burn quickly. Minimize sun exposure between 10 a.m. and 4 p.m. If outdoors, seek shade and wear sun protective clothing, a wide-brimmed hat, and UV-blocking sunglasses. Generously apply broad spectrum SPF 50+ sunscreen every 1.5 hours, even on cloudy days, and after swimming or sweating. Bright surfaces, such as sand, water, and snow, will increase UV exposure. | \n| 11+ | Violet | \"Extreme\" | A UV index reading of 11 or more means extreme risk of harm from unprotected sun exposure. Take all precautions because unprotected skin and eyes can burn in minutes. Try to avoid sun exposure between 10 a.m. and 4 p.m. If outdoors, seek shade and wear sun protective clothing, a wide-brimmed hat, and UV-blocking sunglasses. Generously apply broad spectrum SPF 50+ sunscreen every 1.5 hours, even on cloudy days, and after swimming or sweating. Bright surfaces, such as sand, water, and snow, will increase UV exposure. |\n\n[P3] (from Ultraviolet index - Wikipedia)\n| UV index | Media graphic color | Risk of harm from unprotected sun exposure, for the average adult | Recommended protection | \n|---|---|---|---|\n| 6–7 | Orange | \"High\" | A UV index reading of 6 to 7 means high risk of harm from unprotected sun exposure. Protection against skin and eye damage is needed. Reduce time in the sun between 10 a.m. and 4 p.m. If outdoors, seek shade and wear sun protective clothing, a wide-brimmed hat, and UV-blocking sunglasses. Generously apply broad spectrum SPF 50+ sunscreen every 1.5 hours, even on cloudy days, and after swimming or sweating. Bright surfaces, such as sand, water, and snow, will increase UV exposure. | \n| 8–10 | Red | \"Very high\" | A UV index reading of 8 to 10 means very high risk of harm from unprotected sun exposure. Take extra precautions because unprotected skin and eyes will be damaged and can burn quickly. Minimize sun exposure between 10 a.m. and 4 p.m. If outdoors, seek shade and wear sun protective clothing, a wide-brimmed hat, and UV-blocking sunglasses. Generously apply broad spectrum SPF 50+ sunscreen every 1.5 hours, even on cloudy days, and after swimming or sweating. Bright surfaces, such as sand, water, and snow, will increase UV exposure. |\n\n[P4] (from Sunlight - Wikipedia)\n- ↑ Naylor, Mark; Kevin C. Farmer (1995). \"Sun damage and prevention\". Electronic Textbook of Dermatology. The Internet Dermatology Society. Archived from the original on 2008-07-05. Retrieved 2008-06-02.\n- 1 2 Wacker M, Holick, MF (2013). \"Sunlight and Vitamin D: A global perspective for health\". Dermato-Endocrinology. 5 (1): 51–108. doi:10.4161/derm.24494. PMC 3897598. PMID 24494042.\n- ↑ World Health Organization (9 March 2016). \"Radiation: Ultraviolet (UV) radiation\". Retrieved 2023-02-08.\n- ↑ Watson, M.; Holman, D. M.; Maguire-Eisen, M. (1 August 2017). \"Ultraviolet Radiation Exposure and Its Impact on Skin Cancer Risk\". Seminars in Oncology Nursing. 32 (3): 241–254. doi:10.1016/j.soncn.2016.05.005. PMC 5036351. PMID 27539279.\n- ↑ \"Visible Light | Science Mission Directorate\". 10 August 2016.\n- ↑ \"Solar Radiation and Photosynethically Active Radiation\". Fondriest Environmental. March 21, 2014. Retrieved 7 March 2025.\n\n[P5] (from Solar irradiance - Wikipedia)\nSolar potential maps\n[edit]\nAssessment and mapping of solar potential at the global, regional and country levels have been the subject of significant academic and commercial interest. One of the earliest attempts to carry out comprehensive mapping of solar potential for individual countries was the Solar & Wind Resource Assessment (SWERA) project,[44] funded by the United Nations Environment Program and carried out by the US National Renewable Energy Laboratory (NREL). The National Aeronautics and Space Administration (NASA) provides data for global solar potential maps through the CERES experiment and the POWER project. Global mapping by many other similar institutes are available on the Global Atlas for Renewable Energy provided by the International Renewable Energy Agency. A number of commercial firms now exist to provide solar resource data to solar power developers, including 3E, Clean Power Research, SoDa Solar Radiation Data, Solargis, Vaisala (previously 3Tier), and Vortex, and these firms have often provided solar potential maps for free. The Global Solar Atlas was launched by the World Bank in January 2017, using data provided by Solargis, to provide a single source for high-quality solar data, maps, and GIS layers covering all countries.\n\n[P6] (from Ozone depletion - Wikipedia)\nIn October 2008, the Ecuadorian Space Agency published a report called HIPERION. The study used ground instruments in Ecuador and the last 28 years' data from 12 satellites of several countries, and found that the UV radiation reaching equatorial latitudes was far greater than expected, with the ultraviolet index climbing as high as 24 in Quito; the WHO considers 11 as an extreme index and a great risk to health. The report concluded that depleted ozone levels around the mid-latitudes of the planet are already endangering large populations in these areas.[60] Later, the CONIDA, the Peruvian Space Agency, published its own study, which yielded almost the same findings as the Ecuadorian study.\nBiological effects\n[edit]\n\n[P7] (from Sunlight - Wikipedia)\nThe total amount of energy received at ground level from the Sun at the zenith depends on the distance to the Sun and thus on the time of year. It is about 3.3% higher than average in January and 3.3% lower in July (see below). If the extraterrestrial solar radiation is 1,367 watts per square meter (the value when the Earth–Sun distance is 1 astronomical unit), then the direct sunlight at Earth's surface when the Sun is at the zenith is about 1,050 W/m2, but the total amount (direct and indirect from the atmosphere) hitting the ground is around 1,120 W/m2.[7] In terms of energy, sunlight at Earth's surface is around 52 to 55 percent infrared (above 700 nm), 42 to 43 percent visible (400 to 700 nm), and 3 to 5 percent ultraviolet (below 400 nm).[8] At the top of the atmosphere, sunlight is about 30% more intense, having about 8% ultraviolet (UV),[9] with most of the extra UV consisting of biologically damaging short-wave ultraviolet.[10]\n\n[P8] (from Ozone depletion - Wikipedia; References)\n- ↑ Abarca, J. F.; Casiccia, C. C. (December 2002). \"Skin cancer and ultraviolet-B radiation under the Antarctic ozone hole: southern Chile, 1987–2000\". Photodermatol Photoimmunol Photomed. 18 (6): 294–302. doi:10.1034/j.1600-0781.2002.02782.x. PMID 12535025. S2CID 25748826.\n- ↑ West, S. K.; Duncan, D. D.; Muñoz, B.; Rubin, G. S.; Fried, L. P.; Bandeen-Roche, K.; Schein, O. D. (1998). \"Sunlight exposure and risk of lens opacities in a population-based study: the Salisbury Eye Evaluation project\". JAMA. 280 (8): 714–8. doi:10.1001/jama.280.8.714. PMID 9728643.\n- ↑ Dobson, R. (2005). \"Ozone depletion will bring big rise in number of cataracts\". BMJ. 331 (7528): 1292–1295. doi:10.1136/bmj.331.7528.1292-d. PMC 1298891.\n- ↑ \"Ozone: Good Up High, Bad Nearby\" (PDF). EPA. Archived from the original on June 2, 2013. Retrieved March 13, 2015.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2687,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2135,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 114.5
+}

@@ -1,0 +1,701 @@
+{
+ "id": "gen-082",
+ "question": "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?",
+  "Kaiser Wilhelm Canal now Kiel Canal open"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Kaiser Wilhelm Canal now Kiel Canal open",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.203,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.232,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Kaiser Wilhelm Canal now Kiel Canal open",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 42.693,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 100.292,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 8,
+ "wikimedia_wait_seconds": 99.0,
+ "search_results": {
+  "Kaiser Wilhelm Canal now Kiel Canal open": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Eider_Canal",
+    "title": "Eider Canal",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.forneymuseum.org/Forney+Newsletters/24.6news.pdf",
+    "title": "Newsletter",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Kiel",
+    "title": "Kiel",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.alamy.com/stock-photo/opening-of-the-kiel-canal.html",
+    "title": "Opening of the kiel canal hi-res stock photography and images - Alamy",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Wilhelm_II",
+    "title": "Wilhelm II",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.kiel-canal.de/history/",
+    "title": "History – UCA",
+    "provider": "ddgs"
+   }
+  ],
+  "In which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Eider_Canal",
+    "title": "Eider Canal",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.theguardian.com/travel/2025/may/20/germany-to-denmark-aero-european-sailing-boat-holiday",
+    "title": "Sailing across the Baltic: an idyllic voyage from... | The Guardian",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Kiel",
+    "title": "Kiel",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.globalsecurity.org/military/world/europe/de-kaiserliche-marine-kaiser-wilhelm-canal.htm",
+    "title": "Kaiser-Wilhelm Canal / Kiel Canal",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Wilhelm_II",
+    "title": "Wilhelm II",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.alamy.com/stock-photo/opening-of-the-kiel-canal.html",
+    "title": "Opening of the kiel canal hi-res stock photography and images - Alamy",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.forneymuseum.org/Forney+Newsletters/24.6news.pdf",
+   "site": "forneymuseum.org",
+   "title": "Newsletter",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.globalsecurity.org/military/world/europe/de-kaiserliche-marine-kaiser-wilhelm-canal.htm",
+   "site": "globalsecurity.org",
+   "title": "Kaiser-Wilhelm Canal / Kiel Canal",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Wilhelm_II",
+   "site": "en.wikipedia.org",
+   "title": "Wilhelm II",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 107992
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Eider_Canal",
+   "site": "en.wikipedia.org",
+   "title": "Eider Canal",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10933
+  },
+  {
+   "rank": 5,
+   "url": "https://www.kiel-canal.de/history/",
+   "site": "kiel-canal.de",
+   "title": "History – UCA",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.theguardian.com/travel/2025/may/20/germany-to-denmark-aero-european-sailing-boat-holiday",
+   "site": "theguardian.com",
+   "title": "Sailing across the Baltic: an idyllic voyage from... | The Guardian",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.alamy.com/stock-photo/opening-of-the-kiel-canal.html",
+   "site": "alamy.com",
+   "title": "Opening of the kiel canal hi-res stock photography and images - Alamy",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Kiel",
+   "site": "en.wikipedia.org",
+   "title": "Kiel",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 35013
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Eider_Canal",
+   "title": "Eider Canal - Wikipedia",
+   "start": 4389,
+   "context": "",
+   "header": "",
+   "words": 177,
+   "text": "The Eider Canal soon carried a considerable volume of shipping, and as decades passed the growing number and size of the ships wanting to make the crossing strained the canal's capacity. The winding course of the Eider and the need to navigate through the Frisian Islands at the canal's west end added to the travel time, and the drafts of late-nineteenth-century warships precluded their using the canal. In 1866 the Second Schleswig War resulted in Schleswig-Holstein's becoming part of Prussia, after which the German government explored a number of options for renovating or replacing the canal to improve commercial and military access to the Baltic.[9]\nIn 1887 Kaiser Wilhelm I inaugurated construction on a new canal through Schleswig-Holstein called the Kiel Canal. Though the new canal's western end is farther south (at the mouth of the Elbe), much of the Eider Canal's watercourse was reused for the new waterway. Many sections were deepened, and some were straightened, cutting off bends that still exist as oxbow lakes. The new canal was opened by Kaiser Wilhelm II in 1895.[10]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Wilhelm_II",
+   "title": "Wilhelm II - Wikipedia",
+   "start": 44764,
+   "context": "",
+   "header": "",
+   "words": 222,
+   "text": "In addition to the expansion of the fleet, the Kiel Canal was opened in 1895, enabling faster movements between the North Sea and the Baltic Sea. In 1889 Wilhelm reorganised top-level control of the navy by creating a Naval Cabinet (Marine-Kabinett) equivalent to the German Imperial Military Cabinet which had previously functioned in the same capacity for both the army and navy. The Head of the Naval Cabinet was responsible for promotions, appointments, administration, and issuing orders to naval forces. Captain Gustav von Senden-Bibran was appointed as the first head and remained so until 1906. The existing Imperial admiralty was abolished, and its responsibilities divided between two organisations. A new position was created, equivalent to the supreme commander of the army: the Chief of the High Command of the Admiralty, or Oberkommando der Marine, was responsible for ship deployments, strategy and tactics. Vice-Admiral Max von der Goltz was appointed in 1889 and remained in post until 1895. Construction and maintenance of ships and obtaining supplies was the responsibility of the State Secretary of the Imperial Navy Office (Reichsmarineamt), responsible to the Imperial Chancellor and advising the Reichstag on naval matters. The first appointee was Rear Admiral Karl Eduard Heusner, followed shortly by Rear Admiral Friedrich von Hollmann from 1890 to 1897. Each of these three heads of department reported separately to Wilhelm.[76]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Kiel",
+   "title": "Kiel - Wikipedia",
+   "start": 2318,
+   "context": "",
+   "header": "",
+   "words": 169,
+   "text": "Kiel is one of Germany's major maritime centres, known for a variety of international sailing events, including the annual Kiel Week, which is the biggest sailing event in the world. Kiel is also known for the Kiel Mutiny, when sailors refused orders to prepare to engage the British Navy in the last weeks of World War I, sparking the German Revolution, which led to the abdication of the Kaiser and the formation of the Weimar Republic. The Olympic sailing competitions at the 1936 and 1972 Summer Olympics were held in the Bay of Kiel.[5]\nKiel has also been one of the traditional homes of the German Navy's Baltic fleet, and continues to be a major high-tech shipbuilding centre. Kiel University, founded in 1665, is home to the GEOMAR – Helmholtz Centre for Ocean Research Kiel. Kiel is an important sea transport hub, with passenger ferries to Sweden, Norway, Lithuania and other countries. Moreover, today the Port of Kiel is a popular destination for cruise ships touring the Baltic Sea."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Eider_Canal",
+   "title": "Eider Canal - Wikipedia",
+   "start": 2908,
+   "context": "",
+   "header": "",
+   "words": 151,
+   "text": "Preparations for the canal began in 1776 with dredging of the lower Eider between Friedrichstadt and Rendsburg. The artificial canal was then excavated and fitted with locks to allow ships to cross the peninsula's drainage divide and descend to the Kieler Förde on the Baltic coast. Construction on the artificial segment, eventually 34 kilometres (21 mi) long, began in July 1777 at Holtenau on the Baltic shore north of Kiel, proceeding to Knoop by the following autumn. This section partly followed the small river Levensau that emptied into the Kieler Förde. The section from Knoop to Rathmannsdorf was built between 1778 and 1779, and the highest segment (connecting to the Flemhuder See) was completed in 1780. Finally, locks were installed along the upper Eider's natural course, starting at Rendsburg, to raise and deepen the river and make its upper reaches navigable as far as the western end of the artificial canal.[3]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Wilhelm_II",
+   "title": "Wilhelm II - Wikipedia",
+   "start": 13946,
+   "context": "",
+   "header": "",
+   "words": 61,
+   "text": "Accession\n\nKaiser Wilhelm I died in Berlin on 9 March 1888, and Prince Wilhelm's father ascended the throne as Frederick III. He was already experiencing an incurable throat cancer and spent all 99 days of his reign fighting the disease before dying. On 15 June of that same year, his 29-year-old son succeeded him as German Emperor and King of Prussia.[21]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Wilhelm_II",
+   "title": "Wilhelm II - Wikipedia",
+   "start": 22417,
+   "context": "",
+   "header": "",
+   "words": 105,
+   "text": "Wilhelm in control\nThe New Course\nBismarck was succeeded as Chancellor of Germany and Minister-President of Prussia by Leo von Caprivi. At the opening of the Reichstag on 6 May 1890, the Kaiser stated that the most pressing issue was the further enlargement of the bill concerning the protection of the labourer.[30] In 1891, the Reichstag passed the Workers Protection Acts, which improved working conditions, protected women and children and regulated labour relations.\nCaprivi in turn was replaced by Chlodwig von Hohenlohe-Schillingsfürst in 1894. Following the dismissal of Hohenlohe in 1900, Wilhelm appointed the man whom he regarded as \"his own Bismarck\", Bernhard von Bülow.[31]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Kiel",
+   "title": "Kiel - Wikipedia",
+   "start": 5756,
+   "context": "",
+   "header": "",
+   "words": 81,
+   "text": "Because of its new role as Germany's main naval base, Kiel very quickly increased in size in the following years, from 18,770 in 1864 to about 200,000 in 1910. Much of the old town centre and other surroundings were levelled and redeveloped to provide for the growing city. The Kiel tramway network, opened in 1881, had been enlarged to 10 lines, with a total route length of 40 km (25 mi), before the end of the First World War.[citation needed ]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Eider_Canal",
+   "title": "Eider Canal - Wikipedia",
+   "start": 10398,
+   "context": "References",
+   "header": "",
+   "words": 80,
+   "text": "- ↑ \"The history of the Kiel Canal\". City of Kiel. Archived from the original on 4 August 2016. Retrieved 27 October 2016.\n- 1 2 Quedenbaum, Gerd (1984). Im Spiegel der Lexika: Eider, Kanal und Eider-Canal (in German). Düsseldorf: Verlag Butendörp. ISBN 9783921908051.\n- ↑ Jensen, Waldemar (1970). \"Vorgeschichte des Kanalbaus\". Der Nord-Ostsee-Kanal: Eine Dokumentation zur 75jährigen Wiederkehr der Eröffnung (in German). Neumünster: Verlag Wachholtz. p. 40.\nExternal links\n[edit]\n-  Media related to Eider Canal at Wikimedia Commons"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which year did the Kaiser Wilhelm Canal, now called the Kiel Canal, open?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Eider Canal - Wikipedia)\nThe Eider Canal soon carried a considerable volume of shipping, and as decades passed the growing number and size of the ships wanting to make the crossing strained the canal's capacity. The winding course of the Eider and the need to navigate through the Frisian Islands at the canal's west end added to the travel time, and the drafts of late-nineteenth-century warships precluded their using the canal. In 1866 the Second Schleswig War resulted in Schleswig-Holstein's becoming part of Prussia, after which the German government explored a number of options for renovating or replacing the canal to improve commercial and military access to the Baltic.[9]\nIn 1887 Kaiser Wilhelm I inaugurated construction on a new canal through Schleswig-Holstein called the Kiel Canal. Though the new canal's western end is farther south (at the mouth of the Elbe), much of the Eider Canal's watercourse was reused for the new waterway. Many sections were deepened, and some were straightened, cutting off bends that still exist as oxbow lakes. The new canal was opened by Kaiser Wilhelm II in 1895.[10]\n\n[P2] (from Wilhelm II - Wikipedia)\nIn addition to the expansion of the fleet, the Kiel Canal was opened in 1895, enabling faster movements between the North Sea and the Baltic Sea. In 1889 Wilhelm reorganised top-level control of the navy by creating a Naval Cabinet (Marine-Kabinett) equivalent to the German Imperial Military Cabinet which had previously functioned in the same capacity for both the army and navy. The Head of the Naval Cabinet was responsible for promotions, appointments, administration, and issuing orders to naval forces. Captain Gustav von Senden-Bibran was appointed as the first head and remained so until 1906. The existing Imperial admiralty was abolished, and its responsibilities divided between two organisations. A new position was created, equivalent to the supreme commander of the army: the Chief of the High Command of the Admiralty, or Oberkommando der Marine, was responsible for ship deployments, strategy and tactics. Vice-Admiral Max von der Goltz was appointed in 1889 and remained in post until 1895. Construction and maintenance of ships and obtaining supplies was the responsibility of the State Secretary of the Imperial Navy Office (Reichsmarineamt), responsible to the Imperial Chancellor and advising the Reichstag on naval matters. The first appointee was Rear Admiral Karl Eduard Heusner, followed shortly by Rear Admiral Friedrich von Hollmann from 1890 to 1897. Each of these three heads of department reported separately to Wilhelm.[76]\n\n[P3] (from Kiel - Wikipedia)\nKiel is one of Germany's major maritime centres, known for a variety of international sailing events, including the annual Kiel Week, which is the biggest sailing event in the world. Kiel is also known for the Kiel Mutiny, when sailors refused orders to prepare to engage the British Navy in the last weeks of World War I, sparking the German Revolution, which led to the abdication of the Kaiser and the formation of the Weimar Republic. The Olympic sailing competitions at the 1936 and 1972 Summer Olympics were held in the Bay of Kiel.[5]\nKiel has also been one of the traditional homes of the German Navy's Baltic fleet, and continues to be a major high-tech shipbuilding centre. Kiel University, founded in 1665, is home to the GEOMAR – Helmholtz Centre for Ocean Research Kiel. Kiel is an important sea transport hub, with passenger ferries to Sweden, Norway, Lithuania and other countries. Moreover, today the Port of Kiel is a popular destination for cruise ships touring the Baltic Sea.\n\n[P4] (from Eider Canal - Wikipedia)\nPreparations for the canal began in 1776 with dredging of the lower Eider between Friedrichstadt and Rendsburg. The artificial canal was then excavated and fitted with locks to allow ships to cross the peninsula's drainage divide and descend to the Kieler Förde on the Baltic coast. Construction on the artificial segment, eventually 34 kilometres (21 mi) long, began in July 1777 at Holtenau on the Baltic shore north of Kiel, proceeding to Knoop by the following autumn. This section partly followed the small river Levensau that emptied into the Kieler Förde. The section from Knoop to Rathmannsdorf was built between 1778 and 1779, and the highest segment (connecting to the Flemhuder See) was completed in 1780. Finally, locks were installed along the upper Eider's natural course, starting at Rendsburg, to raise and deepen the river and make its upper reaches navigable as far as the western end of the artificial canal.[3]\n\n[P5] (from Wilhelm II - Wikipedia)\nAccession\n\nKaiser Wilhelm I died in Berlin on 9 March 1888, and Prince Wilhelm's father ascended the throne as Frederick III. He was already experiencing an incurable throat cancer and spent all 99 days of his reign fighting the disease before dying. On 15 June of that same year, his 29-year-old son succeeded him as German Emperor and King of Prussia.[21]\n\n[P6] (from Wilhelm II - Wikipedia)\nWilhelm in control\nThe New Course\nBismarck was succeeded as Chancellor of Germany and Minister-President of Prussia by Leo von Caprivi. At the opening of the Reichstag on 6 May 1890, the Kaiser stated that the most pressing issue was the further enlargement of the bill concerning the protection of the labourer.[30] In 1891, the Reichstag passed the Workers Protection Acts, which improved working conditions, protected women and children and regulated labour relations.\nCaprivi in turn was replaced by Chlodwig von Hohenlohe-Schillingsfürst in 1894. Following the dismissal of Hohenlohe in 1900, Wilhelm appointed the man whom he regarded as \"his own Bismarck\", Bernhard von Bülow.[31]\n\n[P7] (from Kiel - Wikipedia)\nBecause of its new role as Germany's main naval base, Kiel very quickly increased in size in the following years, from 18,770 in 1864 to about 200,000 in 1910. Much of the old town centre and other surroundings were levelled and redeveloped to provide for the growing city. The Kiel tramway network, opened in 1881, had been enlarged to 10 lines, with a total route length of 40 km (25 mi), before the end of the First World War.[citation needed ]\n\n[P8] (from Eider Canal - Wikipedia; References)\n- ↑ \"The history of the Kiel Canal\". City of Kiel. Archived from the original on 4 August 2016. Retrieved 27 October 2016.\n- 1 2 Quedenbaum, Gerd (1984). Im Spiegel der Lexika: Eider, Kanal und Eider-Canal (in German). Düsseldorf: Verlag Butendörp. ISBN 9783921908051.\n- ↑ Jensen, Waldemar (1970). \"Vorgeschichte des Kanalbaus\". Der Nord-Ostsee-Kanal: Eine Dokumentation zur 75jährigen Wiederkehr der Eröffnung (in German). Neumünster: Verlag Wachholtz. p. 40.\nExternal links\n[edit]\n-  Media related to Eider Canal at Wikimedia Commons\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2131,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1579,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 103.4
+}

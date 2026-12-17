@@ -1,0 +1,701 @@
+{
+ "id": "gen-061",
+ "question": "In what year was the ship that rescued the Titanic's survivors itself sunk?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was the ship that rescued the Titanic's survivors itself sunk?",
+  "ship rescued Titanic's survivors itself sunk"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "In what year was the ship that rescued the Titanic's survivors itself sunk?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.361,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "ship rescued Titanic's survivors itself sunk",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.123,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In what year was the ship that rescued the Titanic's survivors itself sunk?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.273,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "ship rescued Titanic's survivors itself sunk",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 50.841,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 50.0,
+ "search_results": {
+  "In what year was the ship that rescued the Titanic's survivors itself sunk?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Titanic",
+    "title": "Titanic",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.businessinsider.com/titanic-rescue-carpathia-saved-survivors-photos",
+    "title": "How the Carpathia Saved Hundreds of Titanic Survivors",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+    "title": "Sinking of the Titanic",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://parade.com/1366533/stephanieosmanski/titanic-survivors/",
+    "title": "Titanic Survivors: Who They Are, What Happened to Them... - Parade",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Olympic-class_ocean_liner",
+    "title": "Olympic-class ocean liner",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.historic-uk.com/HistoryUK/HistoryofBritain/RMS-Titanic-the-unsinkable-ship/",
+    "title": "The Sinking of RMS Titanic",
+    "provider": "ddgs"
+   }
+  ],
+  "ship rescued Titanic's survivors itself sunk": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Titanic",
+    "title": "Titanic",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.dailymail.com/news/article-5949223/The-moment-Carpathia-ship-rescued-700-Titanic-survivors-80-years-sank.html",
+    "title": "Moment Carpathia, the ship that found Titanic survivors, was found",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+    "title": "Sinking of the Titanic",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.businessinsider.com/titanic-rescue-carpathia-saved-survivors-photos",
+    "title": "How the Carpathia Saved Hundreds of Titanic Survivors",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Olympic-class_ocean_liner",
+    "title": "Olympic-class ocean liner",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://allthatsinteresting.com/titanic-sinking-photos",
+    "title": "33 Titanic Sinking Photos Taken Before And After The Disaster",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.dailymail.com/news/article-5949223/The-moment-Carpathia-ship-rescued-700-Titanic-survivors-80-years-sank.html",
+   "site": "dailymail.com",
+   "title": "Moment Carpathia, the ship that found Titanic survivors, was found",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://allthatsinteresting.com/titanic-sinking-photos",
+   "site": "allthatsinteresting.com",
+   "title": "33 Titanic Sinking Photos Taken Before And After The Disaster",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://parade.com/1366533/stephanieosmanski/titanic-survivors/",
+   "site": "parade.com",
+   "title": "Titanic Survivors: Who They Are, What Happened to Them... - Parade",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+   "site": "en.wikipedia.org",
+   "title": "Sinking of the Titanic",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 112817
+  },
+  {
+   "rank": 5,
+   "url": "https://www.businessinsider.com/titanic-rescue-carpathia-saved-survivors-photos",
+   "site": "businessinsider.com",
+   "title": "How the Carpathia Saved Hundreds of Titanic Survivors",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.historic-uk.com/HistoryUK/HistoryofBritain/RMS-Titanic-the-unsinkable-ship/",
+   "site": "historic-uk.com",
+   "title": "The Sinking of RMS Titanic",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Titanic",
+   "site": "en.wikipedia.org",
+   "title": "Titanic",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 140227
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Olympic-class_ocean_liner",
+   "site": "en.wikipedia.org",
+   "title": "Olympic-class ocean liner",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 34417
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+   "title": "Sinking of the Titanic - Wikipedia",
+   "start": 74946,
+   "context": "",
+   "header": "",
+   "words": 156,
+   "text": "Rescue and departure\nTitanic's survivors were rescued around 04:00 on 15 April by the Carpathia, which had steamed through the night at high speed and at considerable risk, as the ship had to dodge numerous icebergs en route.[238] Carpathia's lights were first spotted around 03:30,[238] which greatly cheered the survivors, though it took several more hours for everyone to be brought aboard.\n\nThe 30 or more men on collapsible B finally managed to board two other lifeboats, but one survivor died just before the transfer was made.[239] Collapsible A was also in trouble and was now nearly awash; many of those aboard (maybe more than half) had died overnight.[219] The remaining twelve survivors (eleven men and one woman) were transferred from A into another lifeboat, leaving behind three bodies in the boat, which was left to drift away. It was recovered a month later by the White Star liner RMS Oceanic with the bodies still aboard.[239]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+   "title": "Sinking of the Titanic - Wikipedia",
+   "start": 2399,
+   "context": "",
+   "header": "",
+   "words": 152,
+   "text": "Titanic sank with around 1,500 passengers and crew still on board. Almost all of those who ended up in the water died within minutes due to the effects of cold shock and hypothermia, with only around 40 being eventually rescued by nearby lifeboats. RMS Carpathia arrived about an hour and a half after the sinking and rescued all of the 712 survivors by 09:15 on 15 April. The disaster shocked the world and caused widespread outrage over the shortage of lifeboats and lack of vigilance given to ice warnings the ship had received. Further outrage was aimed at SS Californian who, despite being the closest ship, missed the Titanic's distress calls due to having only one wireless operator aboard. Subsequent inquiries recommended sweeping changes to maritime regulations, including leading to the establishment of the International Convention for the Safety of Life at Sea (SOLAS) in 1914 which still governs maritime safety today."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Olympic-class_ocean_liner",
+   "title": "Olympic-class ocean liner - Wikipedia",
+   "start": 24651,
+   "context": "",
+   "header": "",
+   "words": 106,
+   "text": "At 08:12 am on 21 November 1916, HMHS Britannic struck a mine[b] at 37°42′05″N 24°17′02″E / 37.70139°N 24.28389°E,[54] and sank. Survivors numbered 1,036, and 30 men lost their lives in the disaster. Two survivors, nurse Violet Jessop and stoker Arthur Priest, were notable as having also previously survived the sinking of the Titanic in 1912. Britannic was the largest ship lost during World War I, but her sinking did not receive the same attention as the sinking of her sister ship, or the sinking of the Cunard liner Lusitania, when she was sunk by a torpedo in the Celtic Sea.[55]\nLegacy\n[edit]\nWrecks and expeditions\n[edit]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Titanic",
+   "title": "Titanic - Wikipedia",
+   "start": 82570,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "In mid-May 1912, RMS Oceanic recovered three bodies over 200 miles (320 km) from the site of the sinking who were among the original occupants of Collapsible A. When Fifth Officer Harold Lowe and six crewmen returned to the wreck site sometime after the sinking in a lifeboat to pick up survivors, they rescued a dozen men and one woman from Collapsible A, but left the dead bodies of three of its occupants.[j] After their retrieval from Collapsible A by Oceanic, the bodies were buried at sea.[264]\nThe last Titanic body recovered was steward James McGrady, Body No. 330, found by the chartered Newfoundland sealing vessel Algerine on 22 May and buried at Fairview Lawn Cemetery in Halifax on 12 June.[265]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+   "title": "Sinking of the Titanic - Wikipedia",
+   "start": 63806,
+   "context": "",
+   "header": "",
+   "words": 156,
+   "text": "Two of Titanic's surviving officers and some prominent survivors testified that the ship had sunk in one piece, a belief that was affirmed by the British and American inquiries into the disaster. Archibald Gracie, who was on the promenade deck with the band (by the second funnel), stated that \"Titanic's decks were intact at the time she sank, and when I sank with her, there was over seven-sixteenths of the ship already underwater, and there was no indication then of any impending break of the deck or ship\".[213] Ballard argued that many other survivors' accounts indicated that the ship had broken in two as she was sinking.[214] As the engines are now known to have stayed in place along with most of the boilers, the \"great noise\" heard by witnesses and the momentary settling of the stern were presumably caused by the break-up of the ship rather than the loosening of her fittings or boiler explosions.[215]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Titanic",
+   "title": "Titanic - Wikipedia",
+   "start": 75243,
+   "context": "",
+   "header": "",
+   "words": 173,
+   "text": "Californian eventually responded. At around 5:30 am, Chief Officer George Stewart awakened wireless operator Evans, informed him that rockets had been seen during the night, and asked that he try to communicate with any ship. He got news of Titanic's loss, Captain Lord was notified, and the ship set out to render assistance, arriving well after Carpathia had already picked up all the survivors.[239]\nThe 1912 inquiries found that the ship seen by Californian was in fact Titanic and that it would have been possible for Californian to aid rescue; therefore, Captain Lord had acted improperly in failing to do so.[240] A 1992 reappraisal of evidence partial exonerated Lord. It condemned his and the crew's failure to act appropriately on the rockets spotted by his ship and also their failure to wake up the wireless operator. At the same time, the report also noted that Californian was not in a position to render aid to Titanic and, ultimately, would have played a role similar to Carpathia which would have been rescuing the survivors.[241]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Titanic",
+   "title": "Titanic - Wikipedia",
+   "start": 83279,
+   "context": "",
+   "header": "",
+   "words": 158,
+   "text": "333 bodies of Titanic victims were recovered, which amounted to one in five of roughly 1,500 victims. Some bodies sank with the ship while currents quickly dispersed bodies and wreckage across hundreds of miles, making them difficult to recover. By June, one of the last search ships reported that life jackets supporting bodies were coming apart and releasing bodies to sink.[266]\nWreck\n\nTitanic was long thought to have sunk in one piece and, over the years, many schemes were put forward for raising the wreck. None came to fruition.[267] The fundamental problem was the sheer difficulty of finding and reaching a wreck that lies over 12,000 feet (3,700 m) below the surface, where the water pressure is over 5,300 pounds per square inch (37 megapascals), about 370 standard atmospheres. A number of expeditions were mounted to find Titanic but it was not until 1 September 1985 that a Franco-American expedition led by Jean-Louis Michel and Robert Ballard succeeded.[268][269]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Olympic-class_ocean_liner",
+   "title": "Olympic-class ocean liner - Wikipedia",
+   "start": 19922,
+   "context": "Careers",
+   "header": "| Name | Builder | Ordered | Laid down | Launched | Commissioned | Fate | \n|---|---|---|---|---|---|---|",
+   "words": 81,
+   "text": "| Olympic | Harland & Wolff, Belfast | 1907 | 16 December 1908 | 20 October 1910 | 14 June 1911 | Scrapped 1935–1937 | \n| Titanic |  | 17 September 1908 | 31 March 1909 | 31 May 1911 | 10 April 1912 | Sunk following iceberg strike, 15 April 1912 | \n| Britannic |  | 1911 | 30 November 1911 | 26 February 1914 | 23 December 1915 | Sunk following mine strike off Kea, 21 November 1916 |"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was the ship that rescued the Titanic's survivors itself sunk?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Sinking of the Titanic - Wikipedia)\nRescue and departure\nTitanic's survivors were rescued around 04:00 on 15 April by the Carpathia, which had steamed through the night at high speed and at considerable risk, as the ship had to dodge numerous icebergs en route.[238] Carpathia's lights were first spotted around 03:30,[238] which greatly cheered the survivors, though it took several more hours for everyone to be brought aboard.\n\nThe 30 or more men on collapsible B finally managed to board two other lifeboats, but one survivor died just before the transfer was made.[239] Collapsible A was also in trouble and was now nearly awash; many of those aboard (maybe more than half) had died overnight.[219] The remaining twelve survivors (eleven men and one woman) were transferred from A into another lifeboat, leaving behind three bodies in the boat, which was left to drift away. It was recovered a month later by the White Star liner RMS Oceanic with the bodies still aboard.[239]\n\n[P2] (from Sinking of the Titanic - Wikipedia)\nTitanic sank with around 1,500 passengers and crew still on board. Almost all of those who ended up in the water died within minutes due to the effects of cold shock and hypothermia, with only around 40 being eventually rescued by nearby lifeboats. RMS Carpathia arrived about an hour and a half after the sinking and rescued all of the 712 survivors by 09:15 on 15 April. The disaster shocked the world and caused widespread outrage over the shortage of lifeboats and lack of vigilance given to ice warnings the ship had received. Further outrage was aimed at SS Californian who, despite being the closest ship, missed the Titanic's distress calls due to having only one wireless operator aboard. Subsequent inquiries recommended sweeping changes to maritime regulations, including leading to the establishment of the International Convention for the Safety of Life at Sea (SOLAS) in 1914 which still governs maritime safety today.\n\n[P3] (from Olympic-class ocean liner - Wikipedia)\nAt 08:12 am on 21 November 1916, HMHS Britannic struck a mine[b] at 37°42′05″N 24°17′02″E / 37.70139°N 24.28389°E,[54] and sank. Survivors numbered 1,036, and 30 men lost their lives in the disaster. Two survivors, nurse Violet Jessop and stoker Arthur Priest, were notable as having also previously survived the sinking of the Titanic in 1912. Britannic was the largest ship lost during World War I, but her sinking did not receive the same attention as the sinking of her sister ship, or the sinking of the Cunard liner Lusitania, when she was sunk by a torpedo in the Celtic Sea.[55]\nLegacy\n[edit]\nWrecks and expeditions\n[edit]\n\n[P4] (from Titanic - Wikipedia)\nIn mid-May 1912, RMS Oceanic recovered three bodies over 200 miles (320 km) from the site of the sinking who were among the original occupants of Collapsible A. When Fifth Officer Harold Lowe and six crewmen returned to the wreck site sometime after the sinking in a lifeboat to pick up survivors, they rescued a dozen men and one woman from Collapsible A, but left the dead bodies of three of its occupants.[j] After their retrieval from Collapsible A by Oceanic, the bodies were buried at sea.[264]\nThe last Titanic body recovered was steward James McGrady, Body No. 330, found by the chartered Newfoundland sealing vessel Algerine on 22 May and buried at Fairview Lawn Cemetery in Halifax on 12 June.[265]\n\n[P5] (from Sinking of the Titanic - Wikipedia)\nTwo of Titanic's surviving officers and some prominent survivors testified that the ship had sunk in one piece, a belief that was affirmed by the British and American inquiries into the disaster. Archibald Gracie, who was on the promenade deck with the band (by the second funnel), stated that \"Titanic's decks were intact at the time she sank, and when I sank with her, there was over seven-sixteenths of the ship already underwater, and there was no indication then of any impending break of the deck or ship\".[213] Ballard argued that many other survivors' accounts indicated that the ship had broken in two as she was sinking.[214] As the engines are now known to have stayed in place along with most of the boilers, the \"great noise\" heard by witnesses and the momentary settling of the stern were presumably caused by the break-up of the ship rather than the loosening of her fittings or boiler explosions.[215]\n\n[P6] (from Titanic - Wikipedia)\nCalifornian eventually responded. At around 5:30 am, Chief Officer George Stewart awakened wireless operator Evans, informed him that rockets had been seen during the night, and asked that he try to communicate with any ship. He got news of Titanic's loss, Captain Lord was notified, and the ship set out to render assistance, arriving well after Carpathia had already picked up all the survivors.[239]\nThe 1912 inquiries found that the ship seen by Californian was in fact Titanic and that it would have been possible for Californian to aid rescue; therefore, Captain Lord had acted improperly in failing to do so.[240] A 1992 reappraisal of evidence partial exonerated Lord. It condemned his and the crew's failure to act appropriately on the rockets spotted by his ship and also their failure to wake up the wireless operator. At the same time, the report also noted that Californian was not in a position to render aid to Titanic and, ultimately, would have played a role similar to Carpathia which would have been rescuing the survivors.[241]\n\n[P7] (from Titanic - Wikipedia)\n333 bodies of Titanic victims were recovered, which amounted to one in five of roughly 1,500 victims. Some bodies sank with the ship while currents quickly dispersed bodies and wreckage across hundreds of miles, making them difficult to recover. By June, one of the last search ships reported that life jackets supporting bodies were coming apart and releasing bodies to sink.[266]\nWreck\n\nTitanic was long thought to have sunk in one piece and, over the years, many schemes were put forward for raising the wreck. None came to fruition.[267] The fundamental problem was the sheer difficulty of finding and reaching a wreck that lies over 12,000 feet (3,700 m) below the surface, where the water pressure is over 5,300 pounds per square inch (37 megapascals), about 370 standard atmospheres. A number of expeditions were mounted to find Titanic but it was not until 1 September 1985 that a Franco-American expedition led by Jean-Louis Michel and Robert Ballard succeeded.[268][269]\n\n[P8] (from Olympic-class ocean liner - Wikipedia; Careers)\n| Name | Builder | Ordered | Laid down | Launched | Commissioned | Fate | \n|---|---|---|---|---|---|---|\n| Olympic | Harland & Wolff, Belfast | 1907 | 16 December 1908 | 20 October 1910 | 14 June 1911 | Scrapped 1935–1937 | \n| Titanic |  | 17 September 1908 | 31 March 1909 | 31 May 1911 | 10 April 1912 | Sunk following iceberg strike, 15 April 1912 | \n| Britannic |  | 1911 | 30 November 1911 | 26 February 1914 | 23 December 1915 | Sunk following mine strike off Kea, 21 November 1916 |\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2218,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1666,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 55.8
+}

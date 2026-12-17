@@ -1,0 +1,701 @@
+{
+ "id": "gen-144",
+ "question": "In which Tuscan city was the composer of the opera Madama Butterfly born?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which Tuscan city was the composer of the opera Madama Butterfly born?",
+  "Tuscan city composer opera Madama Butterfly born"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Tuscan city composer opera Madama Butterfly born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.212,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In which Tuscan city was the composer of the opera Madama Butterfly born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.356,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Tuscan city composer opera Madama Butterfly born",
+   "outcome": "results",
+   "results": 4,
+   "seconds": 18.717,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In which Tuscan city was the composer of the opera Madama Butterfly born?",
+   "outcome": "results",
+   "results": 4,
+   "seconds": 50.224,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 4,
+ "wikimedia_wait_seconds": 49.0,
+ "search_results": {
+  "Tuscan city composer opera Madama Butterfly born": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Andrea_Bocelli",
+    "title": "Andrea Bocelli",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Madama_Butterfly",
+    "title": "Madama Butterfly - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_people_from_Italy",
+    "title": "List of people from Italy",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.britannica.com/topic/Madama-Butterfly",
+    "title": "Madama Butterfly | Puccini, Tragic Opera, Story, Song... | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Cura",
+    "title": "José Cura",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://giacomopuccini.wordpress.com/2008/12/14/madama-butterfly-floria-tosca-they-all-came-from-lucca/",
+    "title": "Madama Butterfly, Floria Tosca – they all came from Lucca",
+    "provider": "ddgs"
+   }
+  ],
+  "In which Tuscan city was the composer of the opera Madama Butterfly born?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Andrea_Bocelli",
+    "title": "Andrea Bocelli",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://opera.org.au/features/what-is-madama-butterfly/",
+    "title": "What is Madama Butterfly | Opera Australia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_people_from_Italy",
+    "title": "List of people from Italy",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.britannica.com/biography/Giacomo-Puccini",
+    "title": "Giacomo Puccini | Biography, Operas, & Facts | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Cura",
+    "title": "José Cura",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Madama_Butterfly",
+    "title": "Madama Butterfly - Wikipedia",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://opera.org.au/features/what-is-madama-butterfly/",
+   "site": "opera.org.au",
+   "title": "What is Madama Butterfly | Opera Australia",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://giacomopuccini.wordpress.com/2008/12/14/madama-butterfly-floria-tosca-they-all-came-from-lucca/",
+   "site": "giacomopuccini.wordpress.com",
+   "title": "Madama Butterfly, Floria Tosca – they all came from Lucca",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Madama_Butterfly",
+   "site": "en.wikipedia.org",
+   "title": "Madama Butterfly - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 25600
+  },
+  {
+   "rank": 4,
+   "url": "https://www.britannica.com/topic/Madama-Butterfly",
+   "site": "britannica.com",
+   "title": "Madama Butterfly | Puccini, Tragic Opera, Story, Song... | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Andrea_Bocelli",
+   "site": "en.wikipedia.org",
+   "title": "Andrea Bocelli",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 99860
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/List_of_people_from_Italy",
+   "site": "en.wikipedia.org",
+   "title": "List of people from Italy",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 261886
+  },
+  {
+   "rank": 7,
+   "url": "https://www.britannica.com/biography/Giacomo-Puccini",
+   "site": "britannica.com",
+   "title": "Giacomo Puccini | Biography, Operas, & Facts | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Cura",
+   "site": "en.wikipedia.org",
+   "title": "José Cura",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 42973
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Madama_Butterfly",
+   "title": "Madama Butterfly - Wikipedia",
+   "start": 304,
+   "context": "",
+   "header": "",
+   "words": 115,
+   "text": "Madama Butterfly (Italian pronunciation: [maˈdaːma ˈbatterflai]; Madame Butterfly) is an opera in three acts (originally two) by Giacomo Puccini, with an Italian libretto by Luigi Illica and Giuseppe Giacosa. The Schickling catalog number is SC 74.\nIt is based on the short story \"Madame Butterfly\" (1898) by John Luther Long, which, in turn, was based on stories told to Long by his sister Jennie Correll, and on the semi-autobiographical 1887 French novel Madame Chrysanthème by Pierre Loti.[1][2][3] Long's version was dramatized by David Belasco as the one-act play Madame Butterfly: A Tragedy of Japan, which, after premiering in New York in 1900, moved to London, where Puccini saw it in the summer of that year.[4]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Andrea_Bocelli",
+   "title": "Andrea Bocelli - Wikipedia",
+   "start": 16999,
+   "context": "",
+   "header": "",
+   "words": 166,
+   "text": "In July, he performed two concerts in Dublin with Ana María Martínez and the New Symphony Orchestra. At the Scuola Grande di San Rocco in Venice on 4 October, Bocelli presented his new album Cieli di Toscana and was recognized for having sold more than 40 million albums worldwide. In October, he opened the celebrations of the 200th anniversary of the birth of Sicilian opera composer Vincenzo Bellini in Catania. On 28 October, Bocelli sang Franz Schubert's Ellens dritter Gesang (also known as \"Ave Maria\", Latin for \"Hail Mary\") as a representative of the Catholic faith, during a memorial concert at Ground Zero in New York City for the victims of the September 11 attacks there. In November, he received the Platinum Europe Award for one million sales of the album Cieli di Toscana, and at the Italian Music Awards, Bocelli was given a special award from the Federation of the Italian Music Industry for his merits as an \"Ambassador of Italian music in the world\"."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Cura",
+   "title": "José Cura - Wikipedia",
+   "start": 23501,
+   "context": "",
+   "header": "",
+   "words": 74,
+   "text": "In October 2003, he returned to Prague for a standing-room-only concert featuring an inspired selection of Puccini arias coupled with the 9th Symphony from the Czech Republic's most famous composer, Antonín Dvořák. Cura's final public concert of the year was in Budapest, during which the maestro led the Matàv Hungarian Symphony Orchestra in a rendition of Dvořák's 9th-recorded live and released by Cura's Cuibar label.\nIn April 2004, Cura conducted Madama Butterfly in Warsaw."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Madama_Butterfly",
+   "title": "Madama Butterfly - Wikipedia",
+   "start": 20968,
+   "context": "References",
+   "header": "",
+   "words": 125,
+   "text": "- ↑ \"Madama Butterfly\". The Opera 101. Archived from the original on 15 January 2022. Retrieved 14 January 2022.\n- ↑ \"Giacomo Puccini\". Encyclopædia Britannica. Archived from the original on 2 October 2019. Retrieved 14 January 2022.\n- ↑ \"Studi pucciniani. Rassegna sulla musica e sul teatro musicale nell'epoca di Giacomo Puccini. Vol. 5: Dalla genesi delle opere alla ricezione nel film. – Centro studi Giacomo Puccini – Libro – Olschki – Centro studi Giacomo Puccini. Atti\". IBS (in Italian). Archived from the original on 15 January 2022. Retrieved 14 January 2022.\n- ↑ Patase, Chutipong (29 November 2018). \"สาวเครือฟ้าและมิสไซ่ง่อน ผลผลิตจากละครเวทีแม่แบบ…มาดามบัตเตอร์ฟลาย\" [Sao Krua Fah and Miss Saigon product from the original stage play ... Madame Butterfly]. Art & Culture (in Thai). Retrieved 23 August 2021."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/List_of_people_from_Italy",
+   "title": "List of people from Italy - Wikipedia",
+   "start": 78705,
+   "context": "The 1900s",
+   "header": "",
+   "words": 144,
+   "text": "- Lorenzo Perosi (1873–1956), composer of sacred music and the only member of the Giovane Scuola who did not write opera.\n- Piero Piccioni (1921–2004), composer, pianist, organist, conductor, lawyer, he was also the prolific author of more than 300 film soundtracks\n- Giacomo Puccini (1858–1924), composer of operas. His finest operas, La bohème (1896), Tosca (1900), Madama Butterfly (1904), and Turandot (produced posthumously in 1926)\n- Ottorino Respighi (1879–1936), composer, known for colourful tone poems The Fountains of Rome (1916) and The Pines of Rome (1924)\n- Nino Rota (1911–1979), composer of film scores, notably for the films of Federico Fellini, Francis Ford Coppola and Luchino Visconti\n- Renato Serio (born 1946), composer, conductor and arranger.\nConductors\n[edit]\n- Claudio Abbado (1933–2014), conductor. Principal conductor of the London Symphony Orchestra (1979–88); director of the Vienna State Opera (1986–91), and the Berlin Philharmonic (1989–2001)"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Madama_Butterfly",
+   "title": "Madama Butterfly - Wikipedia",
+   "start": 20102,
+   "context": "References",
+   "header": "",
+   "words": 137,
+   "text": "- ↑ Casaglia, Gherardo (2005). \"Madama Butterfly, 17 February 1904\". L'Almanacco di Gherardo Casaglia (in Italian).\n- ↑ Casaglia, Gherardo (2005). \"Madama Butterfly, 28 May 1904\". L'Almanacco di Gherardo Casaglia (in Italian).\n- ↑ Hopkinson, Cecil. A Bibliography of the Works of Giacomo Puccini 1858–1924. Broude Brothers, 1968.\n- ↑ \"Madama Butterfly\". Archived from the original on 11 August 2022. Retrieved 27 February 2021.\n- ↑ \"Scala, le 11 cose da sapere sul 'Teatro dei milanesi'\". Corriere della Sera (in Italian). 7 December 2015. Archived from the original on 14 January 2022. Retrieved 14 January 2022.\n- ↑ Arruga, Lorenzo. La Scala. Praeger Publishers, 1975. 153.\n- ↑ Hu, Katherine (19 December 2019). \"Classical Opera Has a Racism Problem\". The New York Times. ISSN 0362-4331. Archived from the original on 15 December 2021. Retrieved 15 December 2021."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/List_of_people_from_Italy",
+   "title": "List of people from Italy - Wikipedia",
+   "start": 74357,
+   "context": "Romantic",
+   "header": "",
+   "words": 134,
+   "text": "- Luigi Cherubini (1760–1842), composer, who lived in Paris after 1788. Of his nearly 40 operas, the most popular were Lodoïska (1791), Médée (1797), and Les deux journées (1800)\n- Muzio Clementi (1752–1832), composer, pianist, organist and teacher who is acknowledged as the first to write specifically for the piano\n- Gaetano Donizetti (1797–1848), opera composer. Among his major works are Lucia di Lammermoor (1835), La fille du régiment (1840), and La favorite (1840)\n- Ruggero Leoncavallo (1857–1919), opera composer whose fame rests on the opera Pagliacci (1892)\n- Pietro Mascagni (1863–1945), operatic composer, one of the principal exponents of verismo. Mascagni came up with his masterpiece Cavalleria rusticana in 1890 to tremendous success\n- Saverio Mercadante (1795–1870), composer, teacher and orchestrator. He is considered to have been an important reformer of Italian opera"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/List_of_people_from_Italy",
+   "title": "List of people from Italy - Wikipedia",
+   "start": 73434,
+   "context": "Classical period",
+   "header": "",
+   "words": 134,
+   "text": "- Antonio Salieri (1750–1825), composer whose operas were acclaimed throughout Europe in the late 18th century\n- Giovanni Battista Sammartini (1700/1701–1775), composer who was an important formative influence on the pre-Classical symphony\n- Tommaso Traetta (1727–1779), composer, he was responsible of operatic reforms including reducing the ornateness of style and the primacy of star singers\n- Giovanni Battista Viotti (1755–1824), violinist and composer, principal founder of the 19th-century school of violin playing\nRomantic\n[edit]\n- Vincenzo Bellini (1801–1835), opera composer. His most celebrated works are the operas La sonnambula and Norma (both 1831)\n- Arrigo Boito (1842–1918), composer and poet. He is remembered for his opera Mefistofele (1868)\n- Alfredo Catalani (1854–1893), composer of the popular opera La Wally (1892). His operas were among the most important in the period preceding the verismo school"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which Tuscan city was the composer of the opera Madama Butterfly born?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Madama Butterfly - Wikipedia)\nMadama Butterfly (Italian pronunciation: [maˈdaːma ˈbatterflai]; Madame Butterfly) is an opera in three acts (originally two) by Giacomo Puccini, with an Italian libretto by Luigi Illica and Giuseppe Giacosa. The Schickling catalog number is SC 74.\nIt is based on the short story \"Madame Butterfly\" (1898) by John Luther Long, which, in turn, was based on stories told to Long by his sister Jennie Correll, and on the semi-autobiographical 1887 French novel Madame Chrysanthème by Pierre Loti.[1][2][3] Long's version was dramatized by David Belasco as the one-act play Madame Butterfly: A Tragedy of Japan, which, after premiering in New York in 1900, moved to London, where Puccini saw it in the summer of that year.[4]\n\n[P2] (from Andrea Bocelli - Wikipedia)\nIn July, he performed two concerts in Dublin with Ana María Martínez and the New Symphony Orchestra. At the Scuola Grande di San Rocco in Venice on 4 October, Bocelli presented his new album Cieli di Toscana and was recognized for having sold more than 40 million albums worldwide. In October, he opened the celebrations of the 200th anniversary of the birth of Sicilian opera composer Vincenzo Bellini in Catania. On 28 October, Bocelli sang Franz Schubert's Ellens dritter Gesang (also known as \"Ave Maria\", Latin for \"Hail Mary\") as a representative of the Catholic faith, during a memorial concert at Ground Zero in New York City for the victims of the September 11 attacks there. In November, he received the Platinum Europe Award for one million sales of the album Cieli di Toscana, and at the Italian Music Awards, Bocelli was given a special award from the Federation of the Italian Music Industry for his merits as an \"Ambassador of Italian music in the world\".\n\n[P3] (from José Cura - Wikipedia)\nIn October 2003, he returned to Prague for a standing-room-only concert featuring an inspired selection of Puccini arias coupled with the 9th Symphony from the Czech Republic's most famous composer, Antonín Dvořák. Cura's final public concert of the year was in Budapest, during which the maestro led the Matàv Hungarian Symphony Orchestra in a rendition of Dvořák's 9th-recorded live and released by Cura's Cuibar label.\nIn April 2004, Cura conducted Madama Butterfly in Warsaw.\n\n[P4] (from Madama Butterfly - Wikipedia; References)\n- ↑ \"Madama Butterfly\". The Opera 101. Archived from the original on 15 January 2022. Retrieved 14 January 2022.\n- ↑ \"Giacomo Puccini\". Encyclopædia Britannica. Archived from the original on 2 October 2019. Retrieved 14 January 2022.\n- ↑ \"Studi pucciniani. Rassegna sulla musica e sul teatro musicale nell'epoca di Giacomo Puccini. Vol. 5: Dalla genesi delle opere alla ricezione nel film. – Centro studi Giacomo Puccini – Libro – Olschki – Centro studi Giacomo Puccini. Atti\". IBS (in Italian). Archived from the original on 15 January 2022. Retrieved 14 January 2022.\n- ↑ Patase, Chutipong (29 November 2018). \"สาวเครือฟ้าและมิสไซ่ง่อน ผลผลิตจากละครเวทีแม่แบบ…มาดามบัตเตอร์ฟลาย\" [Sao Krua Fah and Miss Saigon product from the original stage play ... Madame Butterfly]. Art & Culture (in Thai). Retrieved 23 August 2021.\n\n[P5] (from List of people from Italy - Wikipedia; The 1900s)\n- Lorenzo Perosi (1873–1956), composer of sacred music and the only member of the Giovane Scuola who did not write opera.\n- Piero Piccioni (1921–2004), composer, pianist, organist, conductor, lawyer, he was also the prolific author of more than 300 film soundtracks\n- Giacomo Puccini (1858–1924), composer of operas. His finest operas, La bohème (1896), Tosca (1900), Madama Butterfly (1904), and Turandot (produced posthumously in 1926)\n- Ottorino Respighi (1879–1936), composer, known for colourful tone poems The Fountains of Rome (1916) and The Pines of Rome (1924)\n- Nino Rota (1911–1979), composer of film scores, notably for the films of Federico Fellini, Francis Ford Coppola and Luchino Visconti\n- Renato Serio (born 1946), composer, conductor and arranger.\nConductors\n[edit]\n- Claudio Abbado (1933–2014), conductor. Principal conductor of the London Symphony Orchestra (1979–88); director of the Vienna State Opera (1986–91), and the Berlin Philharmonic (1989–2001)\n\n[P6] (from Madama Butterfly - Wikipedia; References)\n- ↑ Casaglia, Gherardo (2005). \"Madama Butterfly, 17 February 1904\". L'Almanacco di Gherardo Casaglia (in Italian).\n- ↑ Casaglia, Gherardo (2005). \"Madama Butterfly, 28 May 1904\". L'Almanacco di Gherardo Casaglia (in Italian).\n- ↑ Hopkinson, Cecil. A Bibliography of the Works of Giacomo Puccini 1858–1924. Broude Brothers, 1968.\n- ↑ \"Madama Butterfly\". Archived from the original on 11 August 2022. Retrieved 27 February 2021.\n- ↑ \"Scala, le 11 cose da sapere sul 'Teatro dei milanesi'\". Corriere della Sera (in Italian). 7 December 2015. Archived from the original on 14 January 2022. Retrieved 14 January 2022.\n- ↑ Arruga, Lorenzo. La Scala. Praeger Publishers, 1975. 153.\n- ↑ Hu, Katherine (19 December 2019). \"Classical Opera Has a Racism Problem\". The New York Times. ISSN 0362-4331. Archived from the original on 15 December 2021. Retrieved 15 December 2021.\n\n[P7] (from List of people from Italy - Wikipedia; Romantic)\n- Luigi Cherubini (1760–1842), composer, who lived in Paris after 1788. Of his nearly 40 operas, the most popular were Lodoïska (1791), Médée (1797), and Les deux journées (1800)\n- Muzio Clementi (1752–1832), composer, pianist, organist and teacher who is acknowledged as the first to write specifically for the piano\n- Gaetano Donizetti (1797–1848), opera composer. Among his major works are Lucia di Lammermoor (1835), La fille du régiment (1840), and La favorite (1840)\n- Ruggero Leoncavallo (1857–1919), opera composer whose fame rests on the opera Pagliacci (1892)\n- Pietro Mascagni (1863–1945), operatic composer, one of the principal exponents of verismo. Mascagni came up with his masterpiece Cavalleria rusticana in 1890 to tremendous success\n- Saverio Mercadante (1795–1870), composer, teacher and orchestrator. He is considered to have been an important reformer of Italian opera\n\n[P8] (from List of people from Italy - Wikipedia; Classical period)\n- Antonio Salieri (1750–1825), composer whose operas were acclaimed throughout Europe in the late 18th century\n- Giovanni Battista Sammartini (1700/1701–1775), composer who was an important formative influence on the pre-Classical symphony\n- Tommaso Traetta (1727–1779), composer, he was responsible of operatic reforms including reducing the ornateness of style and the primacy of star singers\n- Giovanni Battista Viotti (1755–1824), violinist and composer, principal founder of the 19th-century school of violin playing\nRomantic\n[edit]\n- Vincenzo Bellini (1801–1835), opera composer. His most celebrated works are the operas La sonnambula and Norma (both 1831)\n- Arrigo Boito (1842–1918), composer and poet. He is remembered for his opera Mefistofele (1868)\n- Alfredo Catalani (1854–1893), composer of the popular opera La Wally (1892). His operas were among the most important in the period preceding the verismo school\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2502,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1950,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 55.7
+}

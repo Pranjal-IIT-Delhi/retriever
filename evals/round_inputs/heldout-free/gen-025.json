@@ -1,0 +1,691 @@
+{
+ "id": "gen-025",
+ "question": "On what date did the Wuppertal suspension railway (Schwebebahn) open to the general public?",
+ "category": "non_english_source",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date did the Wuppertal suspension railway (Schwebebahn) open to the general public?",
+  "Wuppertal suspension railway Schwebebahn open general public"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "On what date did the Wuppertal suspension railway (Schwebebahn) open to the general public?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.387,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Wuppertal suspension railway Schwebebahn open general public",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.178,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "On what date did the Wuppertal suspension railway (Schwebebahn) open to the general public?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.322,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Wuppertal suspension railway Schwebebahn open general public",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.304,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 6.0,
+ "search_results": {
+  "On what date did the Wuppertal suspension railway (Schwebebahn) open to the general public?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn",
+    "title": "Wuppertal Schwebebahn",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Wuppertal_Hauptbahnhof",
+    "title": "Wuppertal Hauptbahnhof",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.smithsonianmag.com/travel/when-germany-built-a-flying-train-125-years-ago-a-city-coalesced-beneath-it-it-has-moved-royalty-commuters-and-touristsand-one-elephantever-since-180989072/",
+    "title": "When Germany Built a Flying Train 125 Years Ago, a City Coalesced...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/SAFEGE",
+    "title": "SAFEGE",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.ecoticias.com/en/germany-built-a-flying-train-above-a-crowded-river-valley-in-1901-because-there-was-barely-any-room-left-on-the-ground-and-125-years-later-the-eight-mile-suspended-railway-still-car/36814/",
+    "title": "Germany built a “flying train” above a crowded river valley in 1901...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Monorail",
+    "title": "Monorail",
+    "provider": "wikipedia"
+   }
+  ],
+  "Wuppertal suspension railway Schwebebahn open general public": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn",
+    "title": "Wuppertal Schwebebahn",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Wuppertal_Hauptbahnhof",
+    "title": "Wuppertal Hauptbahnhof",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.smithsonianmag.com/travel/when-germany-built-a-flying-train-125-years-ago-a-city-coalesced-beneath-it-it-has-moved-royalty-commuters-and-touristsand-one-elephantever-since-180989072/",
+    "title": "When Germany Built a Flying Train 125 Years Ago, a City Coalesced...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/SAFEGE",
+    "title": "SAFEGE",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://economictimes.indiatimes.com/news/international/us/in-1901-wuppertal-opened-a-railway-suspended-26-to-40-feet-above-the-city-125-years-later-the-8-3-mile-schwebebahn-remains-the-backbone-of-local-transport-carrying-more-than-80000-passengers-every-day/articleshow/133385845.cms",
+    "title": "Wuppertal Schwebebahn: In 1901, Wuppertal opened a railway...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Monorail",
+    "title": "Monorail",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://economictimes.indiatimes.com/news/international/us/in-1901-wuppertal-opened-a-railway-suspended-26-to-40-feet-above-the-city-125-years-later-the-8-3-mile-schwebebahn-remains-the-backbone-of-local-transport-carrying-more-than-80000-passengers-every-day/articleshow/133385845.cms",
+   "site": "economictimes.indiatimes.com",
+   "title": "Wuppertal Schwebebahn: In 1901, Wuppertal opened a railway...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.smithsonianmag.com/travel/when-germany-built-a-flying-train-125-years-ago-a-city-coalesced-beneath-it-it-has-moved-royalty-commuters-and-touristsand-one-elephantever-since-180989072/",
+   "site": "smithsonianmag.com",
+   "title": "When Germany Built a Flying Train 125 Years Ago, a City Coalesced...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Monorail",
+   "site": "en.wikipedia.org",
+   "title": "Monorail",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 40979
+  },
+  {
+   "rank": 4,
+   "url": "https://www.ecoticias.com/en/germany-built-a-flying-train-above-a-crowded-river-valley-in-1901-because-there-was-barely-any-room-left-on-the-ground-and-125-years-later-the-eight-mile-suspended-railway-still-car/36814/",
+   "site": "ecoticias.com",
+   "title": "Germany built a “flying train” above a crowded river valley in 1901...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn",
+   "site": "en.wikipedia.org",
+   "title": "Wuppertal Schwebebahn",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 22349
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Wuppertal_Hauptbahnhof",
+   "site": "en.wikipedia.org",
+   "title": "Wuppertal Hauptbahnhof",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13250
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/SAFEGE",
+   "site": "en.wikipedia.org",
+   "title": "SAFEGE",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7699
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn",
+   "title": "Wuppertal Schwebebahn - Wikipedia",
+   "start": 1995,
+   "context": "",
+   "header": "",
+   "words": 177,
+   "text": "The Wuppertaler Schwebebahn (lit. 'Wuppertal Suspension Railway') is a suspension railway in Wuppertal, Germany. The line was originally called Einschienige Hängebahn System Eugen Langen (lit. 'Single-Rail Hanging Railway, System of Eugen Langen') named after its inventor, Eugen Langen. It is the oldest electric elevated railway with hanging cars in the world. Being grade-separated, it is considered rapid transit.[2]\nLangen first offered the technology to the cities of Berlin, Munich, and Breslau which all turned it down.[3] However, the towns of Barmen, Elberfeld, and Vohwinkel along the banks of the river Wupper were intrigued by the technology’s ability to connect their communities. The elevated tracks and stations were built between 1897 and 1903; the first track opened in 1901. The railway line is credited with growth of the original cities and their eventual merger into Wuppertal.[3] The Schwebebahn is still in use as a local public transport line, moving about 20 million passengers annually as of 2026.[4] New rail cars were ordered in 2015, called Generation 15, and the first new car went into service in December 2016."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn",
+   "title": "Wuppertal Schwebebahn - Wikipedia",
+   "start": 6898,
+   "context": "",
+   "header": "",
+   "words": 118,
+   "text": "On 15 December 2009, the Schwebebahn suspended its operations due to safety concerns. Several of the older support structures needed to be renewed, a process that was completed on 19 April 2010.[9]\nIn 2012, the Schwebebahn was closed for significant periods to allow upgrades to the system: from 7 to 21 July and 6 August to 22 October, and on weekends in September (15/16) and November (10/11).[10] The modernization was completed and the line fully reopened on 19 August 2013.\nIn November 2018 a bus bar detached and fell to the ground but nobody was injured. Following this accident, the Schwebebahn was closed down for nearly nine months.[11] It re-opened on 1 August 2019.[12]\nGeneration 15 trains\n[edit]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn",
+   "title": "Wuppertal Schwebebahn - Wikipedia",
+   "start": 3720,
+   "context": "",
+   "header": "",
+   "words": 113,
+   "text": "The Wuppertaler Schwebebahn had a forerunner: in 1824, Henry Robinson Palmer of Britain presented a railway system which differed from all previous constructions. It was a low single-rail suspension railway on which the carriages were drawn by horses. Friedrich Harkort, a Prussian industrial entrepreneur and politician, loved the idea. He saw big advantages for the transport of coal to the early industrialised region in and around the Wupper valley. Harkort had his own steel mill in Elberfeld; he built a demonstration segment of the Palmer system and set it up in 1826 on the grounds of what is today the Wuppertal tax office. He tried to attract public attention to his railway plans."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Wuppertal_Hauptbahnhof",
+   "title": "Wuppertal Hauptbahnhof - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "Wuppertal Hauptbahnhof\nWuppertal Hauptbahnhof (German for Wuppertal central station) is a railway station in the city of Wuppertal, just south of the Ruhr Area, in the German state of North Rhine-Westphalia. It is on the line between Düsseldorf/Cologne and Dortmund. The 1848 reception building is one of the oldest of its kind. The station was originally Elberfeld station and has been renamed several times since. Since 1992, it has been called Wuppertal Hauptbahnhof.[5] Wuppertal Hauptbahnhof is also the site of lost luggage operations for Deutsche Bahn.[6]\nHistory\n[edit]\n\n\n\n\nOn 3 September 1841, a few years after the opening of the first railway in Germany, the Dusseldorf-Elberfeld Railway Company (German: Düsseldorf-Elberfelder Eisenbahn-Gesellschaft, DEE) began operation of the Düsseldorf–Elberfeld line from its Düsseldorf station to its Elberfeld station (now Wuppertal-Steinbeck station).[7] It was the first steam-worked railway line in Western Germany and Prussia."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Wuppertal_Hauptbahnhof",
+   "title": "Wuppertal Hauptbahnhof - Wikipedia",
+   "start": 10965,
+   "context": "",
+   "header": "",
+   "words": 138,
+   "text": "The Wuppertal Suspension Railway (German: Wuppertaler Schwebebahn) has a stop nearby.\nSee also\n[edit]\nReferences\n[edit]\n- ↑ Eisenbahnatlas Deutschland (German railway atlas) (2009/2010 ed.). Schweers + Wall. 2009. ISBN 978-3-89494-139-0.\n- ↑ \"Stationspreisliste 2027\" [Station price list 2027] (PDF) (in German). DB InfraGO. 1 January 2027. Retrieved 8 December 2026.\n- ↑ \"Haltestellen VRR\" (CSV). OpenData ÖPNV. Verkehrsverbund Rhein-Ruhr AöR. 30 April 2025. Retrieved 28 June 2025.\n- ↑ \"Ticketberater\". Verkehrsverbund Rhein-Sieg. Retrieved 12 June 2020.\n- 1 2 3 4 \"Wuppertal Hauptbahnhof operations\". NRW Rail Archive (in German). André Joost. Retrieved 31 October 2011.\n- ↑ Emory, Sami; Meichsner, Andreas (2019-12-25). \"The Secret Afterlife of Lost German Luggage\". The New York Times. ISSN 0362-4331. Retrieved 2019-12-26.\n- 1 2 3 \"Line 2550: Aachen - Kassel\". NRW Rail Archive (in German). André Joost. Retrieved 31 October 2011."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Wuppertal_Hauptbahnhof",
+   "title": "Wuppertal Hauptbahnhof - Wikipedia",
+   "start": 7887,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "A public piano has been located in the station hall since November 2018.[15]\n-  Entrance building before the demolition of the lobby\n-  Construction site at Döppersberg in April 2012\n-  Entrance building, 2014\n-  Construction progress in January 2016. The B7 tunnel (centre) runs parallel to the suspension railway (right) at the level of the Wupper.\nServices\n[edit]\nAlthough the station possesses only five tracks, less than the other stations of the city, all services running through Wuppertal stop here, except for the S 68 S-Bahn service terminating in Vohwinkel.\nLong-distance trains stop every 30 minutes on platforms 1 and 2 running in either direction. ICE line 10 (Cologne–Berlin) provides a direct connection to Berlin in under four hours."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Monorail",
+   "title": "Monorail - Wikipedia",
+   "start": 13474,
+   "context": "",
+   "header": "",
+   "words": 142,
+   "text": "Types and technical aspects\n[edit]\n\nModern monorails depend on a large solid beam as the vehicles' running surface. There are a number of competing designs divided into two broad classes, \"straddle-beam\" and \"suspended\" monorails. The most common type is the straddle-beam, in which the train straddles a steel or reinforced concrete beam 2 to 3 feet (0.6 to 0.9 m) wide. A rubber-tired carriage contacts the beam on the top and both sides for traction and to stabilize the vehicle. The style was popularized by the German company ALWEG. There is also a historical type of \"suspension monorail\" developed by German inventors Nicolaus Otto and Eugen Langen in the 1880s. It was built in the twin cities of Barmen and Elberfeld in Wuppertal, Germany, opened in 1901, and is still in operation. The Chiba Urban Monorail is the world's largest suspended network."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Monorail",
+   "title": "Monorail - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "Monorail\nA monorail is a form of urban rail transit in which trains run on or are suspended from a single rail or beam. Monorails typically provide intermediate transport capacity, generally greater than trams and less than heavy metro systems.[1] The term is often applied colloquially to any elevated rail or people mover, though it refers more precisely to the single-beam track structure.[note 1]\nTwo principal types exist: straddle-beam monorails, in which vehicles ride atop a concrete or steel beam, and suspended monorails, in which vehicles hang beneath the guideway. The straddle-beam design, descended from the ALWEG system of the 1950s, dominates modern installations; suspended systems remain in service on the Wuppertal Schwebebahn (1901, the oldest monorail in operation) and the Chiba Urban Monorail (the largest suspended network). Monorail systems are most frequently implemented in large cities, airports, and theme parks."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date did the Wuppertal suspension railway (Schwebebahn) open to the general public?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Wuppertal Schwebebahn - Wikipedia)\nThe Wuppertaler Schwebebahn (lit. 'Wuppertal Suspension Railway') is a suspension railway in Wuppertal, Germany. The line was originally called Einschienige Hängebahn System Eugen Langen (lit. 'Single-Rail Hanging Railway, System of Eugen Langen') named after its inventor, Eugen Langen. It is the oldest electric elevated railway with hanging cars in the world. Being grade-separated, it is considered rapid transit.[2]\nLangen first offered the technology to the cities of Berlin, Munich, and Breslau which all turned it down.[3] However, the towns of Barmen, Elberfeld, and Vohwinkel along the banks of the river Wupper were intrigued by the technology’s ability to connect their communities. The elevated tracks and stations were built between 1897 and 1903; the first track opened in 1901. The railway line is credited with growth of the original cities and their eventual merger into Wuppertal.[3] The Schwebebahn is still in use as a local public transport line, moving about 20 million passengers annually as of 2026.[4] New rail cars were ordered in 2015, called Generation 15, and the first new car went into service in December 2016.\n\n[P2] (from Wuppertal Schwebebahn - Wikipedia)\nOn 15 December 2009, the Schwebebahn suspended its operations due to safety concerns. Several of the older support structures needed to be renewed, a process that was completed on 19 April 2010.[9]\nIn 2012, the Schwebebahn was closed for significant periods to allow upgrades to the system: from 7 to 21 July and 6 August to 22 October, and on weekends in September (15/16) and November (10/11).[10] The modernization was completed and the line fully reopened on 19 August 2013.\nIn November 2018 a bus bar detached and fell to the ground but nobody was injured. Following this accident, the Schwebebahn was closed down for nearly nine months.[11] It re-opened on 1 August 2019.[12]\nGeneration 15 trains\n[edit]\n\n[P3] (from Wuppertal Schwebebahn - Wikipedia)\nThe Wuppertaler Schwebebahn had a forerunner: in 1824, Henry Robinson Palmer of Britain presented a railway system which differed from all previous constructions. It was a low single-rail suspension railway on which the carriages were drawn by horses. Friedrich Harkort, a Prussian industrial entrepreneur and politician, loved the idea. He saw big advantages for the transport of coal to the early industrialised region in and around the Wupper valley. Harkort had his own steel mill in Elberfeld; he built a demonstration segment of the Palmer system and set it up in 1826 on the grounds of what is today the Wuppertal tax office. He tried to attract public attention to his railway plans.\n\n[P4] (from Wuppertal Hauptbahnhof - Wikipedia)\nWuppertal Hauptbahnhof\nWuppertal Hauptbahnhof (German for Wuppertal central station) is a railway station in the city of Wuppertal, just south of the Ruhr Area, in the German state of North Rhine-Westphalia. It is on the line between Düsseldorf/Cologne and Dortmund. The 1848 reception building is one of the oldest of its kind. The station was originally Elberfeld station and has been renamed several times since. Since 1992, it has been called Wuppertal Hauptbahnhof.[5] Wuppertal Hauptbahnhof is also the site of lost luggage operations for Deutsche Bahn.[6]\nHistory\n[edit]\n\n\n\n\nOn 3 September 1841, a few years after the opening of the first railway in Germany, the Dusseldorf-Elberfeld Railway Company (German: Düsseldorf-Elberfelder Eisenbahn-Gesellschaft, DEE) began operation of the Düsseldorf–Elberfeld line from its Düsseldorf station to its Elberfeld station (now Wuppertal-Steinbeck station).[7] It was the first steam-worked railway line in Western Germany and Prussia.\n\n[P5] (from Wuppertal Hauptbahnhof - Wikipedia)\nThe Wuppertal Suspension Railway (German: Wuppertaler Schwebebahn) has a stop nearby.\nSee also\n[edit]\nReferences\n[edit]\n- ↑ Eisenbahnatlas Deutschland (German railway atlas) (2009/2010 ed.). Schweers + Wall. 2009. ISBN 978-3-89494-139-0.\n- ↑ \"Stationspreisliste 2027\" [Station price list 2027] (PDF) (in German). DB InfraGO. 1 January 2027. Retrieved 8 December 2026.\n- ↑ \"Haltestellen VRR\" (CSV). OpenData ÖPNV. Verkehrsverbund Rhein-Ruhr AöR. 30 April 2025. Retrieved 28 June 2025.\n- ↑ \"Ticketberater\". Verkehrsverbund Rhein-Sieg. Retrieved 12 June 2020.\n- 1 2 3 4 \"Wuppertal Hauptbahnhof operations\". NRW Rail Archive (in German). André Joost. Retrieved 31 October 2011.\n- ↑ Emory, Sami; Meichsner, Andreas (2019-12-25). \"The Secret Afterlife of Lost German Luggage\". The New York Times. ISSN 0362-4331. Retrieved 2019-12-26.\n- 1 2 3 \"Line 2550: Aachen - Kassel\". NRW Rail Archive (in German). André Joost. Retrieved 31 October 2011.\n\n[P6] (from Wuppertal Hauptbahnhof - Wikipedia)\nA public piano has been located in the station hall since November 2018.[15]\n-  Entrance building before the demolition of the lobby\n-  Construction site at Döppersberg in April 2012\n-  Entrance building, 2014\n-  Construction progress in January 2016. The B7 tunnel (centre) runs parallel to the suspension railway (right) at the level of the Wupper.\nServices\n[edit]\nAlthough the station possesses only five tracks, less than the other stations of the city, all services running through Wuppertal stop here, except for the S 68 S-Bahn service terminating in Vohwinkel.\nLong-distance trains stop every 30 minutes on platforms 1 and 2 running in either direction. ICE line 10 (Cologne–Berlin) provides a direct connection to Berlin in under four hours.\n\n[P7] (from Monorail - Wikipedia)\nTypes and technical aspects\n[edit]\n\nModern monorails depend on a large solid beam as the vehicles' running surface. There are a number of competing designs divided into two broad classes, \"straddle-beam\" and \"suspended\" monorails. The most common type is the straddle-beam, in which the train straddles a steel or reinforced concrete beam 2 to 3 feet (0.6 to 0.9 m) wide. A rubber-tired carriage contacts the beam on the top and both sides for traction and to stabilize the vehicle. The style was popularized by the German company ALWEG. There is also a historical type of \"suspension monorail\" developed by German inventors Nicolaus Otto and Eugen Langen in the 1880s. It was built in the twin cities of Barmen and Elberfeld in Wuppertal, Germany, opened in 1901, and is still in operation. The Chiba Urban Monorail is the world's largest suspended network.\n\n[P8] (from Monorail - Wikipedia)\nMonorail\nA monorail is a form of urban rail transit in which trains run on or are suspended from a single rail or beam. Monorails typically provide intermediate transport capacity, generally greater than trams and less than heavy metro systems.[1] The term is often applied colloquially to any elevated rail or people mover, though it refers more precisely to the single-beam track structure.[note 1]\nTwo principal types exist: straddle-beam monorails, in which vehicles ride atop a concrete or steel beam, and suspended monorails, in which vehicles hang beneath the guideway. The straddle-beam design, descended from the ALWEG system of the 1950s, dominates modern installations; suspended systems remain in service on the Wuppertal Schwebebahn (1901, the oldest monorail in operation) and the Chiba Urban Monorail (the largest suspended network). Monorail systems are most frequently implemented in large cities, airports, and theme parks.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2467,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1915,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 9.6
+}

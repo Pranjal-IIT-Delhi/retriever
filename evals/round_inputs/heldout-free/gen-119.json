@@ -1,0 +1,701 @@
+{
+ "id": "gen-119",
+ "question": "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?",
+ "category": "unanswerable",
+ "as_of": "2026-12-15",
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?",
+  "wreck Amelia Earhart's Lockheed Electra lie"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 0.304,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "wreck Amelia Earhart's Lockheed Electra lie",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.016,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.16,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "wreck Amelia Earhart's Lockheed Electra lie",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 49.777,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 49.0,
+ "search_results": {
+  "Where exactly does the wreck of Amelia Earhart's Lockheed Electra lie?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Howland_Island",
+    "title": "Howland Island",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://migflug.com/afterburner/taraia-object-trees-not-amelia-earhart-electra-nikumaroro-2026/",
+    "title": "Taraia Object Was Trees, Not Earhart's Electra | MiGFlug",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_missing_aircraft",
+    "title": "List of missing aircraft",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.blacklaserlearning.com/post/where-is-amelia-earhart",
+    "title": "Where is Amelia Earhart ? | Black Laser Learning",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_Pawn_Stars_episodes",
+    "title": "List of Pawn Stars episodes",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://divernet.com/scuba-news/wrecks/5km-deep-is-this-earharts-lost-electra-aircraft/",
+    "title": "5km deep: Is this Earhart’s lost Electra aircraft?",
+    "provider": "ddgs"
+   }
+  ],
+  "wreck Amelia Earhart's Lockheed Electra lie": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Howland_Island",
+    "title": "Howland Island",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://migflug.com/afterburner/taraia-object-trees-not-amelia-earhart-electra-nikumaroro-2026/",
+    "title": "Taraia Object Was Trees, Not Earhart's Electra | MiGFlug",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_missing_aircraft",
+    "title": "List of missing aircraft",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.smithsonianmag.com/smart-news/researchers-thought-they-found-amelia-earharts-missing-plane-it-turned-out-to-be-a-plane-shaped-pile-of-rocks-180985603/",
+    "title": "Researchers Thought They Found Amelia Earhart's Missing Plane.",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_Pawn_Stars_episodes",
+    "title": "List of Pawn Stars episodes",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://chroniclesmagazine.org/columns/the-mysterious-disappearance-of-amelia-earhart/",
+    "title": "The Mysterious Disappearance of Amelia Earhart - Chronicles",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://chroniclesmagazine.org/columns/the-mysterious-disappearance-of-amelia-earhart/",
+   "site": "chroniclesmagazine.org",
+   "title": "The Mysterious Disappearance of Amelia Earhart - Chronicles",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.blacklaserlearning.com/post/where-is-amelia-earhart",
+   "site": "blacklaserlearning.com",
+   "title": "Where is Amelia Earhart ? | Black Laser Learning",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://divernet.com/scuba-news/wrecks/5km-deep-is-this-earharts-lost-electra-aircraft/",
+   "site": "divernet.com",
+   "title": "5km deep: Is this Earhart’s lost Electra aircraft?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Howland_Island",
+   "site": "en.wikipedia.org",
+   "title": "Howland Island",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 30108
+  },
+  {
+   "rank": 5,
+   "url": "https://migflug.com/afterburner/taraia-object-trees-not-amelia-earhart-electra-nikumaroro-2026/",
+   "site": "migflug.com",
+   "title": "Taraia Object Was Trees, Not Earhart's Electra | MiGFlug",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.smithsonianmag.com/smart-news/researchers-thought-they-found-amelia-earharts-missing-plane-it-turned-out-to-be-a-plane-shaped-pile-of-rocks-180985603/",
+   "site": "smithsonianmag.com",
+   "title": "Researchers Thought They Found Amelia Earhart's Missing Plane.",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_missing_aircraft",
+   "site": "en.wikipedia.org",
+   "title": "List of missing aircraft",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 111707
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/List_of_Pawn_Stars_episodes",
+   "site": "en.wikipedia.org",
+   "title": "List of Pawn Stars episodes",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 323966
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Howland_Island",
+   "title": "Howland Island - Wikipedia",
+   "start": 19115,
+   "context": "",
+   "header": "",
+   "words": 130,
+   "text": "Colonists sent to the island in the mid-1930s to establish possession by the United States, built the Earhart Light (0°48′20.48″N 176°37′8.55″W / 0.8056889°N 176.6190417°W), named after Amelia Earhart, as a day beacon or navigational landmark. It is shaped like a short lighthouse. It was constructed of white sandstone with painted black bands and a black top meant to be visible several miles out to sea during daylight hours. It is located near the boat landing in the middle of the west coast, near Itascatown. The beacon was partially destroyed early in World War II by Japanese attacks but was rebuilt in the early 1960s by men from the U.S. Coast Guard ship Blackhaw.[50][51] By 2000, the beacon was reported to be crumbling, and it had not been repainted in decades.[52]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Howland_Island",
+   "title": "Howland Island - Wikipedia",
+   "start": 1852,
+   "context": "",
+   "header": "",
+   "words": 164,
+   "text": "The atoll currently has no economic activity.[4] It is managed as a nature reserve. It is best known as the island Amelia Earhart and Fred Noonan were striving for but failed to reach when they and their airplane disappeared on July 2, 1937, during their planned round-the-world flight. Airstrips constructed to accommodate their planned stopover were subsequently damaged in World War II, not maintained, and gradually disappeared. There are no harbors or docks. The fringing reefs may pose a maritime hazard. There is a boat landing area along the middle of the sandy beach on the west coast and a crumbling day beacon. The island is visited every two years by the U.S. Fish and Wildlife Service.[5] It was mined for guano in the 19th century, and in the 1930s it was colonized by the American Equatorial Islands Colonization Project. In modern times, it is a nature reserve, and there are some historical remains from the colony and a stone tower called Earhart Light.[6]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/List_of_missing_aircraft",
+   "title": "List of missing aircraft - Wikipedia",
+   "start": 1135,
+   "context": "",
+   "header": "",
+   "words": 26,
+   "text": "Legend\n[edit]\n- Civilian flight (private, commercial and cargo)\n- Military flight (patrol, training, transport, etc.)\n- Some wreckage was found, but aircraft never declared \"recovered\""
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/List_of_missing_aircraft",
+   "title": "List of missing aircraft - Wikipedia",
+   "start": 88027,
+   "context": "References",
+   "header": "",
+   "words": 125,
+   "text": "- ↑ \"Missing Aircraft-Carrier 'Plane: Irishman on Board\". Irish Times. Dublin. February 17, 1937. p. 7.\n- ↑ \"Flying Accident\". Flight Magazine. XXXI (1470). London: Reed Business Information: 194. February 25, 1937. Archived from the original (PDF) on September 8, 2018. Retrieved July 23, 2011.\n- ↑ \"What Happened to Amelia Earhart?\". History. A&E Networks. August 21, 2018.\n- ↑ Ranter, Harro. \"ASN Aircraft accident Dewoitine D.333 F-ANQA El Jadida\". aviation-safety.net. Retrieved June 12, 2022.\n- ↑ \"Crash of a CRDA CANT Z.506 Airone into the Mediterranean Sea: 14 killed | Bureau of Aircraft Accidents Archives\". baaa-acro.com. Retrieved February 9, 2023.\n- ↑ \"Hurricane question. [Archive] – Key Publishing Ltd Aviation Forums\". 2003. Archived from the original on March 14, 2012. Retrieved July 31, 2011."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Howland_Island",
+   "title": "Howland Island - Wikipedia",
+   "start": 12853,
+   "context": "",
+   "header": "",
+   "words": 165,
+   "text": "Kamakaiwi Field\n[edit]\n\n\nGround was cleared for a rudimentary aircraft landing area during the mid-1930s in anticipation that the island might eventually become a stopover for commercial trans-Pacific air routes and also to further U.S. territorial claims in the region against rival claims from Great Britain. Howland Island was designated as a scheduled refueling stop for American pilot Amelia Earhart and navigator Fred Noonan on their round-the-world flight in 1937. Works Progress Administration (WPA) funds were used by the Bureau of Air Commerce to construct three graded, unpaved runways meant to accommodate Earhart's twin-engined Lockheed Model 10 Electra.[citation needed ]\nThe facility was named Kamakaiwi Field after James Kamakaiwi, a young Hawaiian who arrived with the first group of four colonists. He was selected as the group's leader and spent more than three years on Howland, far longer than the average recruit. It has also been referred to as WPA Howland Airport (the WPA contributed about 20 percent of the $12,000 cost). [citation needed ]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/List_of_missing_aircraft",
+   "title": "List of missing aircraft - Wikipedia",
+   "start": 13671,
+   "context": "1920–1939",
+   "header": "| Date | Aircraft | People missing | Type of incident | Location (assumed) | Remarks | \n|---|---|---|---|---|---|",
+   "words": 229,
+   "text": "| December 7, 1936 | Croix-du-Sud (Latécoère 300) | 5 | Engine failure (presumed) | South Atlantic Ocean | A final incomplete radio message reported engine failure minutes after the last position report. Notable lost passengers included Jean Mermoz. | \n| February 15, 1937 | Blackburn Shark[50] (K5619)[51] | 3 | Unknown | North Atlantic Ocean (Mediterranean Sea) | The crew of this military patrol included Sub-Lt George Eric Lake, Lt Roderick W. MacDonald, & Telegraphist William H. Currie. They were all from the 821st Naval Air Squadron Fleet Air Arm of HMS Courageous.[52][53][54] | \n| July 2, 1937 | Lockheed Electra 10E (NR 16020) | 2 (Amelia Earhart & Fred Noonan) | Fuel starvation (most likely) | Central Pacific Ocean (Numerous theories exist on location) | This is perhaps one of the most famous aerial disappearances of all time. Amelia Earhart and Fred Noonan were on their third-from-last leg of an attempted round-the-world flight when they went missing. At the time, the search for Earhart was the largest of its kind in history.[55] | \n| August 13, 1937 | Bolkhovitinov DB-A (prototype) | 6 | Unknown | Arctic Ocean | Sigizmund Levanevsky was among the passengers that went missing. This was an attempted long-distance flight from Moscow to Fairbanks, Alaska, via the North Pole. Possible wreckage of the plane was sighted on the sea floor in 1999. |"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/List_of_Pawn_Stars_episodes",
+   "title": "List of Pawn Stars episodes - Wikipedia",
+   "start": 277499,
+   "context": "Season 18 (2020–21)",
+   "header": "| No. overall | No. in season | Title | Original release date |  | \n|---|---|---|---|---|",
+   "words": 180,
+   "text": "| 607 | 20 | \"Off the Rails\" | August 14, 2021 |  | \n|  Items appraised include two vintage hair dryer chairs; two acrylic busts of Romeo and Juliet by Shlomi Haziza; a signed copy of Amelia Earhart's 20 Hrs. 40 Min.; and three antique cast-iron comic strip character toys. Also, the men travel with Spencer to the Algodones Dunes in California to check out a customized sand rail. |  |  |  |  | \n| 608 | 21 | \"Bohemian Pawnsody\" | August 14, 2021 |  | \n|  Items appraised include an 18th-century trepanation kit; a gold-plated death mask of Napoleon Bonaparte; a collection of decorative photos from the recently closed Hard Rock Hotel; a set of four volumes to E. Cobham Brewer's Character Sketches of Romance; a hat, photo, and action figure signed by Pat Morita; a 1942 Harley-Davidson flathead motor, which Corey wants to use for his motorcycle collection; and three life-size Alvin and the Chipmunks displays. |  |  |  |  | \n| 609 | 22 | \"Wanted: Pawned or Alive\" | August 21, 2021 |  |"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/List_of_Pawn_Stars_episodes",
+   "title": "List of Pawn Stars episodes - Wikipedia",
+   "start": 34640,
+   "context": "Season 3 (2010–11)",
+   "header": "| No. overall | No. in season | Title | Original release date |  | \n|---|---|---|---|---|",
+   "words": 176,
+   "text": "| 71 | 13 | \"Never Surrender\" | November 1, 2010 |  | \n|  Items appraised include a letter by Winston Churchill to U.S. Major General Mark Clark; a radio controlled, gas-powered toy Hummer that Chumlee wants to repair; an antique barber pole made between the late 19th century and the early 20th century made of cast iron and blown stained glass; a 1938 Frigidaire refrigerator; and a Catholic relic from Saint Elizabeth Seton with documentation in Latin. |  |  |  |  | \n| 72 | 14 | \"Honest Abe\" | November 1, 2010 |  | \n|  Items appraised include a silk Abraham Lincoln campaign ribbon from the 1860 U.S. Presidential election; a working 19th-century dynamite detonator; a mid-1960s three-wheeled B&Z Electra-King electric car; a pair of mint condition 1990 Air Jordan V basketball shoes, (about which Chumlee displays a surprising amount of knowledge); a pre-World War II German Tippco toy army truck; and a 1913 Victrola phonograph. |  |  |  |  | \n| 73 | 15[1] | \"Monkey Business\" | December 6, 2010 |  |"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhere exactly does the wreck of Amelia Earhart's Lockheed Electra lie?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Howland Island - Wikipedia)\nColonists sent to the island in the mid-1930s to establish possession by the United States, built the Earhart Light (0°48′20.48″N 176°37′8.55″W / 0.8056889°N 176.6190417°W), named after Amelia Earhart, as a day beacon or navigational landmark. It is shaped like a short lighthouse. It was constructed of white sandstone with painted black bands and a black top meant to be visible several miles out to sea during daylight hours. It is located near the boat landing in the middle of the west coast, near Itascatown. The beacon was partially destroyed early in World War II by Japanese attacks but was rebuilt in the early 1960s by men from the U.S. Coast Guard ship Blackhaw.[50][51] By 2000, the beacon was reported to be crumbling, and it had not been repainted in decades.[52]\n\n[P2] (from Howland Island - Wikipedia)\nThe atoll currently has no economic activity.[4] It is managed as a nature reserve. It is best known as the island Amelia Earhart and Fred Noonan were striving for but failed to reach when they and their airplane disappeared on July 2, 1937, during their planned round-the-world flight. Airstrips constructed to accommodate their planned stopover were subsequently damaged in World War II, not maintained, and gradually disappeared. There are no harbors or docks. The fringing reefs may pose a maritime hazard. There is a boat landing area along the middle of the sandy beach on the west coast and a crumbling day beacon. The island is visited every two years by the U.S. Fish and Wildlife Service.[5] It was mined for guano in the 19th century, and in the 1930s it was colonized by the American Equatorial Islands Colonization Project. In modern times, it is a nature reserve, and there are some historical remains from the colony and a stone tower called Earhart Light.[6]\n\n[P3] (from List of missing aircraft - Wikipedia)\nLegend\n[edit]\n- Civilian flight (private, commercial and cargo)\n- Military flight (patrol, training, transport, etc.)\n- Some wreckage was found, but aircraft never declared \"recovered\"\n\n[P4] (from List of missing aircraft - Wikipedia; References)\n- ↑ \"Missing Aircraft-Carrier 'Plane: Irishman on Board\". Irish Times. Dublin. February 17, 1937. p. 7.\n- ↑ \"Flying Accident\". Flight Magazine. XXXI (1470). London: Reed Business Information: 194. February 25, 1937. Archived from the original (PDF) on September 8, 2018. Retrieved July 23, 2011.\n- ↑ \"What Happened to Amelia Earhart?\". History. A&E Networks. August 21, 2018.\n- ↑ Ranter, Harro. \"ASN Aircraft accident Dewoitine D.333 F-ANQA El Jadida\". aviation-safety.net. Retrieved June 12, 2022.\n- ↑ \"Crash of a CRDA CANT Z.506 Airone into the Mediterranean Sea: 14 killed | Bureau of Aircraft Accidents Archives\". baaa-acro.com. Retrieved February 9, 2023.\n- ↑ \"Hurricane question. [Archive] – Key Publishing Ltd Aviation Forums\". 2003. Archived from the original on March 14, 2012. Retrieved July 31, 2011.\n\n[P5] (from Howland Island - Wikipedia)\nKamakaiwi Field\n[edit]\n\n\nGround was cleared for a rudimentary aircraft landing area during the mid-1930s in anticipation that the island might eventually become a stopover for commercial trans-Pacific air routes and also to further U.S. territorial claims in the region against rival claims from Great Britain. Howland Island was designated as a scheduled refueling stop for American pilot Amelia Earhart and navigator Fred Noonan on their round-the-world flight in 1937. Works Progress Administration (WPA) funds were used by the Bureau of Air Commerce to construct three graded, unpaved runways meant to accommodate Earhart's twin-engined Lockheed Model 10 Electra.[citation needed ]\nThe facility was named Kamakaiwi Field after James Kamakaiwi, a young Hawaiian who arrived with the first group of four colonists. He was selected as the group's leader and spent more than three years on Howland, far longer than the average recruit. It has also been referred to as WPA Howland Airport (the WPA contributed about 20 percent of the $12,000 cost). [citation needed ]\n\n[P6] (from List of missing aircraft - Wikipedia; 1920–1939)\n| Date | Aircraft | People missing | Type of incident | Location (assumed) | Remarks | \n|---|---|---|---|---|---|\n| December 7, 1936 | Croix-du-Sud (Latécoère 300) | 5 | Engine failure (presumed) | South Atlantic Ocean | A final incomplete radio message reported engine failure minutes after the last position report. Notable lost passengers included Jean Mermoz. | \n| February 15, 1937 | Blackburn Shark[50] (K5619)[51] | 3 | Unknown | North Atlantic Ocean (Mediterranean Sea) | The crew of this military patrol included Sub-Lt George Eric Lake, Lt Roderick W. MacDonald, & Telegraphist William H. Currie. They were all from the 821st Naval Air Squadron Fleet Air Arm of HMS Courageous.[52][53][54] | \n| July 2, 1937 | Lockheed Electra 10E (NR 16020) | 2 (Amelia Earhart & Fred Noonan) | Fuel starvation (most likely) | Central Pacific Ocean (Numerous theories exist on location) | This is perhaps one of the most famous aerial disappearances of all time. Amelia Earhart and Fred Noonan were on their third-from-last leg of an attempted round-the-world flight when they went missing. At the time, the search for Earhart was the largest of its kind in history.[55] | \n| August 13, 1937 | Bolkhovitinov DB-A (prototype) | 6 | Unknown | Arctic Ocean | Sigizmund Levanevsky was among the passengers that went missing. This was an attempted long-distance flight from Moscow to Fairbanks, Alaska, via the North Pole. Possible wreckage of the plane was sighted on the sea floor in 1999. |\n\n[P7] (from List of Pawn Stars episodes - Wikipedia; Season 18 (2020–21))\n| No. overall | No. in season | Title | Original release date |  | \n|---|---|---|---|---|\n| 607 | 20 | \"Off the Rails\" | August 14, 2021 |  | \n|  Items appraised include two vintage hair dryer chairs; two acrylic busts of Romeo and Juliet by Shlomi Haziza; a signed copy of Amelia Earhart's 20 Hrs. 40 Min.; and three antique cast-iron comic strip character toys. Also, the men travel with Spencer to the Algodones Dunes in California to check out a customized sand rail. |  |  |  |  | \n| 608 | 21 | \"Bohemian Pawnsody\" | August 14, 2021 |  | \n|  Items appraised include an 18th-century trepanation kit; a gold-plated death mask of Napoleon Bonaparte; a collection of decorative photos from the recently closed Hard Rock Hotel; a set of four volumes to E. Cobham Brewer's Character Sketches of Romance; a hat, photo, and action figure signed by Pat Morita; a 1942 Harley-Davidson flathead motor, which Corey wants to use for his motorcycle collection; and three life-size Alvin and the Chipmunks displays. |  |  |  |  | \n| 609 | 22 | \"Wanted: Pawned or Alive\" | August 21, 2021 |  |\n\n[P8] (from List of Pawn Stars episodes - Wikipedia; Season 3 (2010–11))\n| No. overall | No. in season | Title | Original release date |  | \n|---|---|---|---|---|\n| 71 | 13 | \"Never Surrender\" | November 1, 2010 |  | \n|  Items appraised include a letter by Winston Churchill to U.S. Major General Mark Clark; a radio controlled, gas-powered toy Hummer that Chumlee wants to repair; an antique barber pole made between the late 19th century and the early 20th century made of cast iron and blown stained glass; a 1938 Frigidaire refrigerator; and a Catholic relic from Saint Elizabeth Seton with documentation in Latin. |  |  |  |  | \n| 72 | 14 | \"Honest Abe\" | November 1, 2010 |  | \n|  Items appraised include a silk Abraham Lincoln campaign ribbon from the 1860 U.S. Presidential election; a working 19th-century dynamite detonator; a mid-1960s three-wheeled B&Z Electra-King electric car; a pair of mint condition 1990 Air Jordan V basketball shoes, (about which Chumlee displays a surprising amount of knowledge); a pre-World War II German Tippco toy army truck; and a 1913 Victrola phonograph. |  |  |  |  | \n| 73 | 15[1] | \"Monkey Business\" | December 6, 2010 |  |\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2658,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2106,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 56.9
+}

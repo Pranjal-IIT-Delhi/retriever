@@ -1,0 +1,711 @@
+{
+ "id": "gen-028",
+ "question": "In the original 'Attention Is All You Need' paper, how long did it take to train the big Transformer models?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In the original 'Attention Is All You Need' paper, how long did it take to train the big Transformer models?",
+  "original 'Attention All Need' paper long take train big Transformer models"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "In the original 'Attention Is All You Need' paper, how long did it take to train the big Transformer models?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.527,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In the original 'Attention Is All You Need' paper, how long did it take to train the big Transformer models?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.285,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "original 'Attention All Need' paper long take train big Transformer models",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.337,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "original 'Attention All Need' paper long take train big Transformer models",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 43.982,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 43.0,
+ "search_results": {
+  "In the original 'Attention Is All You Need' paper, how long did it take to train the big Transformer models?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+    "title": "Attention Is All You Need",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://medium.com/@vishaldhawal8853/all-you-need-is-attention-75bb845d1827",
+    "title": "ATTENTION IS ALL YOU NEED. Original Paper by Ashish... | Medium",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Large_language_model",
+    "title": "Large language model",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://arxiv.org/abs/1706.03762",
+    "title": "Abstract page for arXiv paper 1706.03762: Attention Is All You Need",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Vision_transformer",
+    "title": "Vision transformer",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.jakecuth.com/work/attention-lab/",
+    "title": "Attention Is All You Need · The Transformer paper... — Jake Cuth.",
+    "provider": "ddgs"
+   }
+  ],
+  "original 'Attention All Need' paper long take train big Transformer models": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+    "title": "Attention Is All You Need",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://arxiv.org/abs/1706.03762",
+    "title": "Abstract page for arXiv paper 1706.03762: Attention Is All You Need",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Large_language_model",
+    "title": "Large language model",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://newsletter.theaiedge.io/p/attention-is-all-you-need-the-original",
+    "title": "Attention Is All You Need: The Original Transformer Architecture",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+    "title": "Generative pre-trained transformer",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://proceedings.neurips.cc/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+    "title": "Attention is All you Need",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://medium.com/@vishaldhawal8853/all-you-need-is-attention-75bb845d1827",
+   "site": "medium.com",
+   "title": "ATTENTION IS ALL YOU NEED. Original Paper by Ashish... | Medium",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://newsletter.theaiedge.io/p/attention-is-all-you-need-the-original",
+   "site": "newsletter.theaiedge.io",
+   "title": "Attention Is All You Need: The Original Transformer Architecture",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.jakecuth.com/work/attention-lab/",
+   "site": "jakecuth.com",
+   "title": "Attention Is All You Need · The Transformer paper... — Jake Cuth.",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://proceedings.neurips.cc/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+   "site": "proceedings.neurips.cc",
+   "title": "Attention is All you Need",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://arxiv.org/abs/1706.03762",
+   "site": "arxiv.org",
+   "title": "Abstract page for arXiv paper 1706.03762: Attention Is All You Need",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Vision_transformer",
+   "site": "en.wikipedia.org",
+   "title": "Vision transformer",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 32453
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+   "site": "en.wikipedia.org",
+   "title": "Attention Is All You Need",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 25178
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Large_language_model",
+   "site": "en.wikipedia.org",
+   "title": "Large language model",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 101077
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+   "site": "en.wikipedia.org",
+   "title": "Generative pre-trained transformer",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 25596
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+   "title": "Attention Is All You Need - Wikipedia",
+   "start": 13917,
+   "context": "",
+   "header": "",
+   "words": 138,
+   "text": "Transformers have been applied in modalities beyond text. Four days after the publication of \"Attention is All You Need\", a multimodal transformer architecture, MultiModel, was published by most authors of that paper.[36] The vision transformer adapts the architecture to images by processing image patches as a sequence of tokens.[37] Transformer models are also used in systems for image and video generation, although these systems differ in how they represent and process their inputs and outputs.\nTraining\n[edit]\nWhile the primary focus of the paper at the time was to improve machine translation, the paper also discussed the use of the architecture on English Constituency Parsing, both with limited and large-sized datasets, achieving a high-score without specific tuning for the task indicating the promising nature of the model for use in a wide-variety of general purpose of seq2seq tasks."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+   "title": "Attention Is All You Need - Wikipedia",
+   "start": 26,
+   "context": "Attention Is All You Need",
+   "header": "",
+   "words": 64,
+   "text": "| \"Attention Is All You Need\" |  | \n|---|---|\n|  An illustration of main components of the transformer model from the paper |  | \n| Project type | Artificial intelligence research | \n| Sponsors |  | \n| Objective | Provide a novel approach to train AI | \n| Participants |  | \n| Duration | June 12, 2017 – | \n| Website | papers.nips.cc/paper/7181-attention-is-all-you-need |"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+   "title": "Attention Is All You Need - Wikipedia",
+   "start": 12146,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "The original encoder–decoder Transformer was introduced in the paper \"Attention Is All You Need,\" submitted to arXiv on 2017-06-12. At the time, the focus of the research was on improving seq2seq for machine translation, by removing its recurrence to process all tokens in parallel, but preserving its dot-product attention mechanism to keep its text processing performance.[1] This led to the introduction of a multi-head attention model that was easier to parallelize due to the use of independent heads and the lack of recurrence. Its parallelizability was an important factor to its widespread use in large neural networks.[26]\nAI boom era\n[edit]\nSoon after developing the Transformer, researchers at Google used a decoder-only variation to generate fictitious Wikipedia articles.[27] Transformer architecture is now used alongside many generative models that contribute to the ongoing AI boom."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Large_language_model",
+   "title": "Large language model - Wikipedia",
+   "start": 2941,
+   "context": "",
+   "header": "",
+   "words": 100,
+   "text": "At the 2017 NeurIPS conference, Google researchers introduced the transformer architecture in their landmark paper \"Attention Is All You Need\".[15] This paper's goal was to improve upon 2014 seq2seq technology, and was based mainly on the attention mechanism developed by Bahdanau et al. in 2014.[16][17] The following year in 2018, BERT was introduced and quickly became \"ubiquitous\".[18] Though the original transformer has both encoder and decoder blocks, BERT is an encoder-only model. Academic and research usage of BERT began to decline in 2023, following rapid improvements in the abilities of decoder-only models (such as GPT) to solve tasks via prompting.[19]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Vision_transformer",
+   "title": "Vision transformer - Wikipedia",
+   "start": 1075,
+   "context": "",
+   "header": "",
+   "words": 127,
+   "text": "History\n[edit]\nTransformers were introduced in Attention Is All You Need (2017),[8] and have found widespread use in natural language processing. A 2019 paper[9] applied ideas from the Transformer to computer vision. Specifically, they started with a ResNet, a standard convolutional neural network used for computer vision, and replaced all convolutional kernels by the self-attention mechanism found in a Transformer. It resulted in superior performance. However, it is not a Vision Transformer.\nIn 2020, an encoder-only transformer was adapted for computer vision, yielding the ViT, which reached state of the art in image classification, overcoming the previous dominance of CNN.[1] The masked autoencoder (2022) extended ViT to work with unsupervised training. The vision transformer and the masked autoencoder, in turn, stimulated new developments in convolutional neural networks.[10][11]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+   "title": "Generative pre-trained transformer - Wikipedia",
+   "start": 1669,
+   "context": "",
+   "header": "",
+   "words": 111,
+   "text": "The transformer architecture for deep learning is the core technology of a GPT. Developed by researchers at Google, it was introduced in the paper \"Attention Is All You Need\", which was released in 2017. The transformer architecture solved many of the performance issues that were associated with older recurrent neural network (RNN) designs for natural language processing (NLP). The architecture's use of an attention mechanism allows models to process entire sequences of text at once, enabling the training of much larger and more sophisticated models.[9] Available transformer-based NLP systems have been capable of processing, mining, organizing, connecting, contrasting, and summarizing texts as well as answering questions from textual input.[10][11][12]\nHistory\n[edit]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Large_language_model",
+   "title": "Large language model - Wikipedia",
+   "start": 66107,
+   "context": "References",
+   "header": "",
+   "words": 128,
+   "text": "- ↑ Appen, Sujatha Sagiraju (23 April 2023). \"How reinforcement learning with human feedback is unlocking the power of generative AI\". VentureBeat. Archived from the original on 25 July 2025. Retrieved 16 November 2025.\n- 1 2 Mann, Tobias (17 March 2024). \"How to run an LLM locally on your PC in less than 10 minutes\". The Register. Retrieved 5 September 2026.\n- ↑ Mann, Tobias (24 August 2025). \"Tinker with LLMs in the privacy of your own home using Llama.cpp\". The Register. Retrieved 5 September 2026.\n- ↑ \"Attention ISN'T all you need?! New Qwen3 variant Brumby-14B-Base leverages Power Retention technique\". VentureBeat. 4 November 2025. Retrieved 3 June 2026.\n- ↑ Allamar, Jay. \"Illustrated transformer\". Archived from the original on 25 July 2023. Retrieved 29 July 2023."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+   "title": "Generative pre-trained transformer - Wikipedia",
+   "start": 19702,
+   "context": "References",
+   "header": "",
+   "words": 140,
+   "text": "- ↑ Islam, Arham (November 14, 2022). \"How Do DALL·E 2, Stable Diffusion, and Midjourney Work?\". MarkTechPost. Archived from the original on July 18, 2023. Retrieved May 21, 2023.\n- ↑ Saha, Shritama (January 4, 2023). \"Google Launches Muse, A New Text-to-Image Transformer Model\". Analytics India Magazine. Archived from the original on May 15, 2023. Retrieved May 15, 2023.\n- ↑ Wu (et-al), Chenfei (March 8, 2023). \"Visual ChatGPT\". arXiv:2303.04671 [cs.CV].\n- ↑ Vaswani, Ashish; Shazeer, Noam; Parmar, Niki; Uszkoreit, Jakob; Jones, Llion; Gomez, Aidan N.; Kaiser, Łukasz; Polosukhin, Illia (2017). \"Attention Is All You Need\". Advances in Neural Information Processing Systems 30 (NeurIPS 2017). Archived from the original on August 8, 2020. Retrieved March 31, 2026.\n- ↑ Tay, Yi; Dehghani, Mostafa; Bahri, Dara; Metzler, Donald (2022). \"Efficient Transformers: A Survey\". ACM Computing Surveys. 55 (6): 109:1–109:28. arXiv:2009.06732. doi:10.1145/3530811."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn the original 'Attention Is All You Need' paper, how long did it take to train the big Transformer models?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Attention Is All You Need - Wikipedia)\nTransformers have been applied in modalities beyond text. Four days after the publication of \"Attention is All You Need\", a multimodal transformer architecture, MultiModel, was published by most authors of that paper.[36] The vision transformer adapts the architecture to images by processing image patches as a sequence of tokens.[37] Transformer models are also used in systems for image and video generation, although these systems differ in how they represent and process their inputs and outputs.\nTraining\n[edit]\nWhile the primary focus of the paper at the time was to improve machine translation, the paper also discussed the use of the architecture on English Constituency Parsing, both with limited and large-sized datasets, achieving a high-score without specific tuning for the task indicating the promising nature of the model for use in a wide-variety of general purpose of seq2seq tasks.\n\n[P2] (from Attention Is All You Need - Wikipedia; Attention Is All You Need)\n| \"Attention Is All You Need\" |  | \n|---|---|\n|  An illustration of main components of the transformer model from the paper |  | \n| Project type | Artificial intelligence research | \n| Sponsors |  | \n| Objective | Provide a novel approach to train AI | \n| Participants |  | \n| Duration | June 12, 2017 – | \n| Website | papers.nips.cc/paper/7181-attention-is-all-you-need |\n\n[P3] (from Attention Is All You Need - Wikipedia)\nThe original encoder–decoder Transformer was introduced in the paper \"Attention Is All You Need,\" submitted to arXiv on 2017-06-12. At the time, the focus of the research was on improving seq2seq for machine translation, by removing its recurrence to process all tokens in parallel, but preserving its dot-product attention mechanism to keep its text processing performance.[1] This led to the introduction of a multi-head attention model that was easier to parallelize due to the use of independent heads and the lack of recurrence. Its parallelizability was an important factor to its widespread use in large neural networks.[26]\nAI boom era\n[edit]\nSoon after developing the Transformer, researchers at Google used a decoder-only variation to generate fictitious Wikipedia articles.[27] Transformer architecture is now used alongside many generative models that contribute to the ongoing AI boom.\n\n[P4] (from Large language model - Wikipedia)\nAt the 2017 NeurIPS conference, Google researchers introduced the transformer architecture in their landmark paper \"Attention Is All You Need\".[15] This paper's goal was to improve upon 2014 seq2seq technology, and was based mainly on the attention mechanism developed by Bahdanau et al. in 2014.[16][17] The following year in 2018, BERT was introduced and quickly became \"ubiquitous\".[18] Though the original transformer has both encoder and decoder blocks, BERT is an encoder-only model. Academic and research usage of BERT began to decline in 2023, following rapid improvements in the abilities of decoder-only models (such as GPT) to solve tasks via prompting.[19]\n\n[P5] (from Vision transformer - Wikipedia)\nHistory\n[edit]\nTransformers were introduced in Attention Is All You Need (2017),[8] and have found widespread use in natural language processing. A 2019 paper[9] applied ideas from the Transformer to computer vision. Specifically, they started with a ResNet, a standard convolutional neural network used for computer vision, and replaced all convolutional kernels by the self-attention mechanism found in a Transformer. It resulted in superior performance. However, it is not a Vision Transformer.\nIn 2020, an encoder-only transformer was adapted for computer vision, yielding the ViT, which reached state of the art in image classification, overcoming the previous dominance of CNN.[1] The masked autoencoder (2022) extended ViT to work with unsupervised training. The vision transformer and the masked autoencoder, in turn, stimulated new developments in convolutional neural networks.[10][11]\n\n[P6] (from Generative pre-trained transformer - Wikipedia)\nThe transformer architecture for deep learning is the core technology of a GPT. Developed by researchers at Google, it was introduced in the paper \"Attention Is All You Need\", which was released in 2017. The transformer architecture solved many of the performance issues that were associated with older recurrent neural network (RNN) designs for natural language processing (NLP). The architecture's use of an attention mechanism allows models to process entire sequences of text at once, enabling the training of much larger and more sophisticated models.[9] Available transformer-based NLP systems have been capable of processing, mining, organizing, connecting, contrasting, and summarizing texts as well as answering questions from textual input.[10][11][12]\nHistory\n[edit]\n\n[P7] (from Large language model - Wikipedia; References)\n- ↑ Appen, Sujatha Sagiraju (23 April 2023). \"How reinforcement learning with human feedback is unlocking the power of generative AI\". VentureBeat. Archived from the original on 25 July 2025. Retrieved 16 November 2025.\n- 1 2 Mann, Tobias (17 March 2024). \"How to run an LLM locally on your PC in less than 10 minutes\". The Register. Retrieved 5 September 2026.\n- ↑ Mann, Tobias (24 August 2025). \"Tinker with LLMs in the privacy of your own home using Llama.cpp\". The Register. Retrieved 5 September 2026.\n- ↑ \"Attention ISN'T all you need?! New Qwen3 variant Brumby-14B-Base leverages Power Retention technique\". VentureBeat. 4 November 2025. Retrieved 3 June 2026.\n- ↑ Allamar, Jay. \"Illustrated transformer\". Archived from the original on 25 July 2023. Retrieved 29 July 2023.\n\n[P8] (from Generative pre-trained transformer - Wikipedia; References)\n- ↑ Islam, Arham (November 14, 2022). \"How Do DALL·E 2, Stable Diffusion, and Midjourney Work?\". MarkTechPost. Archived from the original on July 18, 2023. Retrieved May 21, 2023.\n- ↑ Saha, Shritama (January 4, 2023). \"Google Launches Muse, A New Text-to-Image Transformer Model\". Analytics India Magazine. Archived from the original on May 15, 2023. Retrieved May 15, 2023.\n- ↑ Wu (et-al), Chenfei (March 8, 2023). \"Visual ChatGPT\". arXiv:2303.04671 [cs.CV].\n- ↑ Vaswani, Ashish; Shazeer, Noam; Parmar, Niki; Uszkoreit, Jakob; Jones, Llion; Gomez, Aidan N.; Kaiser, Łukasz; Polosukhin, Illia (2017). \"Attention Is All You Need\". Advances in Neural Information Processing Systems 30 (NeurIPS 2017). Archived from the original on August 8, 2020. Retrieved March 31, 2026.\n- ↑ Tay, Yi; Dehghani, Mostafa; Bahri, Dara; Metzler, Donald (2022). \"Efficient Transformers: A Survey\". ACM Computing Surveys. 55 (6): 109:1–109:28. arXiv:2009.06732. doi:10.1145/3530811.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2185,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1633,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 48.3
+}

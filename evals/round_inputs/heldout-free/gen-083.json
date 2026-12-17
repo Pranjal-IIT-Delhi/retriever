@@ -1,0 +1,711 @@
+{
+ "id": "gen-083",
+ "question": "In which year was the present Mysore Palace (Amba Vilas) completed, after fire destroyed the earlier wooden palace?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which year was the present Mysore Palace (Amba Vilas) completed, after fire destroyed the earlier wooden palace?",
+  "present Mysore Palace Amba Vilas completed after fire destroyed earlier wooden palace"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "In which year was the present Mysore Palace (Amba Vilas) completed, after fire destroyed the earlier wooden palace?",
+   "outcome": "results",
+   "results": 5,
+   "seconds": 0.381,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "present Mysore Palace Amba Vilas completed after fire destroyed earlier wooden palace",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.278,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In which year was the present Mysore Palace (Amba Vilas) completed, after fire destroyed the earlier wooden palace?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.301,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "present Mysore Palace Amba Vilas completed after fire destroyed earlier wooden palace",
+   "outcome": "results",
+   "results": 5,
+   "seconds": 50.871,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 50.0,
+ "search_results": {
+  "In which year was the present Mysore Palace (Amba Vilas) completed, after fire destroyed the earlier wooden palace?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Mysore_Palace",
+    "title": "Mysore Palace",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://roampedia.com/india/karnataka/guides/mysore-palace",
+    "title": "Mysore Palace: The Story of Amba Vilas · Roampedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Palace",
+    "title": "Palace",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://travelnerdz.com/india/cities/mysore/mysore-palace-amba-vilas",
+    "title": "Mysore Palace (Amba Vilas), Mysore | TravelNerdz",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore",
+    "title": "Kingdom of Mysore",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.tripoto.com/india/trips/mumbai-to-bengaluru-road-trip-ooty-and-mysore-episode-5-644df5e4d5920",
+    "title": "Mumbai to Bengaluru road trip - Ooty and Mysore (Episode -5) - Tripoto",
+    "provider": "ddgs"
+   }
+  ],
+  "present Mysore Palace Amba Vilas completed after fire destroyed earlier wooden palace": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Mysore_Palace",
+    "title": "Mysore Palace",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://ghoomein.co.in/city/mysuru/",
+    "title": "Mysuru – Palace City, Chamundi Hill & Silk | Ghoomein",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Palace",
+    "title": "Palace",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.travelviewpoint.com/mysuru-72-hours-itinerary/",
+    "title": "Mysuru in 72 Hours: A 3-Day Itinerary with Palaces Last",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore",
+    "title": "Kingdom of Mysore",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://travel.earth/visit-mysore-palace/",
+    "title": "Reasons Why You Should Visit The Mysore Palace",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://roampedia.com/india/karnataka/guides/mysore-palace",
+   "site": "roampedia.com",
+   "title": "Mysore Palace: The Story of Amba Vilas · Roampedia",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://ghoomein.co.in/city/mysuru/",
+   "site": "ghoomein.co.in",
+   "title": "Mysuru – Palace City, Chamundi Hill & Silk | Ghoomein",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore",
+   "site": "en.wikipedia.org",
+   "title": "Kingdom of Mysore",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 74489
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Mysore_Palace",
+   "site": "en.wikipedia.org",
+   "title": "Mysore Palace",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 64020
+  },
+  {
+   "rank": 5,
+   "url": "https://www.travelviewpoint.com/mysuru-72-hours-itinerary/",
+   "site": "travelviewpoint.com",
+   "title": "Mysuru in 72 Hours: A 3-Day Itinerary with Palaces Last",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Palace",
+   "site": "en.wikipedia.org",
+   "title": "Palace",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 75648
+  },
+  {
+   "rank": 7,
+   "url": "https://www.tripoto.com/india/trips/mumbai-to-bengaluru-road-trip-ooty-and-mysore-episode-5-644df5e4d5920",
+   "site": "tripoto.com",
+   "title": "Mumbai to Bengaluru road trip - Ooty and Mysore (Episode -5) - Tripoto",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://travel.earth/visit-mysore-palace/",
+   "site": "travel.earth",
+   "title": "Reasons Why You Should Visit The Mysore Palace",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://travelnerdz.com/india/cities/mysore/mysore-palace-amba-vilas",
+   "site": "travelnerdz.com",
+   "title": "Mysore Palace (Amba Vilas), Mysore | TravelNerdz",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Mysore_Palace",
+   "title": "Mysore Palace - Wikipedia",
+   "start": 850,
+   "context": "",
+   "header": "",
+   "words": 128,
+   "text": "Mysore Palace, also known as Amba Vilas Palace, is a historic palace and royal residence located in Mysore, Karnataka, India. It served as the official residence of the Wadiyar dynasty and the seat of the Kingdom of Mysore, and was commissioned by Krishnaraja Wodeyar IV in August 1897 following the destruction of the previous structure in a fire. The design of the palace is attributed to Henry Irwin, a British architect who had earlier designed the Madras High Court,[1] and Edwin Wolleston Fritchley, who would later design the Lalitha Mahal.[2] Construction of the current structure began in 1897 and was completed in 1912.[3] It is one of the largest palaces in India,[4] and is a prominent example of Indo-Saracenic architecture, combining Indo-Islamic, Rajput, Hoysala and Gothic architectural styles.[5][6]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Mysore_Palace",
+   "title": "Mysore Palace - Wikipedia",
+   "start": 39995,
+   "context": "References",
+   "header": "",
+   "words": 125,
+   "text": "- ↑ R.G. Singh (5 March 2024). \"Mysore Palace's opulent Peacock Pavilion\". Star of Mysore. Archived from the original on 28 October 2025. Retrieved 21 May 2026. As the earlier Palace was lost in fire, the focus on the new building was the use of locally available fire-proof material, such as stone which was from Turuvekere in Tumkur.\n- ↑ \"Mysore Palace\". Higman Consulting GmbH. Archived from the original on 10 May 2026. Retrieved 2 June 2026. The journal Indian Engineering, in its issue of October 1898, speaks of the Government's directive regarding reconstruction of the palace: \"...in the reconstruction, stone, brick and iron should be the chief materials used, and that the use of wood and other combustible materials should be avoided wherever possible\"."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Mysore_Palace",
+   "title": "Mysore Palace - Wikipedia",
+   "start": 39214,
+   "context": "References",
+   "header": "",
+   "words": 120,
+   "text": "- ↑ Akki 1995, p. 13: \"The residential place of the Wodeyars of Mysore caught fire on 20th February 1897, just before the celebration of the marriage of the eldest Princess Jayalakshmi Ammani... the wood-work was completely destroyed, and eight people died in the incident.\"\n- ↑ \"Maharaja's Palace\". Mysore District. Archived from the original on 27 December 2018. Retrieved 17 February 2014.\n- ↑ \"Iconic Mysore palace celebrates centenary\". The New Indian Express. Express Publications Ltd. 16 May 2012. Retrieved 29 June 2026. Impressed with the Simla Viceroy Bungalow, Kempananjamannani invited Irwin to design and supervise the construction of the Mysore Palace.\n- ↑ \"Mysore Palace\". culturalindia.net. Archived from the original on 3 December 2020. Retrieved 7 February 2021."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore",
+   "title": "Kingdom of Mysore - Wikipedia",
+   "start": 45329,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "Architecture\n[edit]\nThe architectural style of courtly and royal structures in the kingdom underwent profound changes during British rule – a mingling of European traditions with native elements. The Hindu temples in the kingdom were built in typical South Indian Dravidian style – a modest version of the Vijayanagara building idiom.[172] When in power, Tipu Sultan constructed two places namely Lal Mahal Palace (later destroyed after the siege of Serirangpatnam in 1799), the Summer Palace and the famous Masjid e Aala in Srirangapatna, his capital. However, it is the city of Mysore that is best known for its royal palaces, earning it the nickname \"City of Palaces\". The city's main palace, the Mysore Palace, is also known as the Amba Vilas Palace."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Palace",
+   "title": "Palace - Wikipedia",
+   "start": 28189,
+   "context": "",
+   "header": "",
+   "words": 108,
+   "text": "Karnataka is known as the City of Palaces is famous for the Amba Vilas Palace (commonly known as Mysore Palace) in Mysuru / Mysore, which was the palace of the Wodeyar kings. It is the second most visited monument in India after Taj Mahal. It was said to have been built of wood until it had to be rebuilt after a fire that burned down the entire palace complex.\nIndonesia\n[edit]\n\nIn Indonesia, palaces are known as istana (Malay and Indonesian), or kraton (Javanese and Sundanese). In Bali the royal palace compound is called puri. The palaces reflect the long history and diverse culture of the Indonesian archipelago.[41]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore",
+   "title": "Kingdom of Mysore - Wikipedia",
+   "start": 46084,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "The original complex was destroyed by fire and a new palace was commissioned by the Queen-Regent and designed by the English architect Henry Irwin in 1897.[173] The overall design is a combination of Hindu, Islamic, Indo-Saracenic and Moorish styles, which for the first time in India, used cast iron columns and roof frames. The striking feature of the exterior is the granite columns that support cusped arches on the portico, a tall tower whose finial is a gilded dome with an umbrella (chattri) on it, and groups of other domes around it.[174] The interior is richly decorated with marbled walls and a teakwood ceiling on which are sculptures of Hindu deities. The Durbar hall leads to an inner private hall through silver doors."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Kingdom_of_Mysore",
+   "title": "Kingdom of Mysore - Wikipedia",
+   "start": 47848,
+   "context": "",
+   "header": "",
+   "words": 198,
+   "text": "The Mysore University campus, also called \"Manasa Gangotri\", is home to several architecturally interesting buildings. Some of them are in European style and were completed in the late 19th century. They include the Jayalakshmi Vilas mansion, the Crawford Hall, the Oriental Research Institute (built between 1887 and 1891) with its Ionic and Corinthian columns, and the district offices (Athara Kutchery, 1887). The Athara Kutchery, which initially served as the office of the British commissioner, has an octagonal dome and a finial that adds to its beauty.[178] The Maharaja's summer palace, built in 1880, is called the Lokaranjan Mahal and initially served as a school for royalty. The Rajendra Vilas Palace, built in the Indo-British style atop the Chamundi Hill, was commissioned in 1922 and completed in 1938 by Maharaja Krishnaraja IV.[176] Other royal mansions built by the Mysore rulers were the Chittaranjan Mahal in Mysore and the Bangalore Palace in Bangalore, a structure built on the lines of England's Windsor Castle.[179] The Central Food Technical Research Institute (Cheluvamba Mansion), built in baroque European renaissance style, was once the residence of princess Cheluvambaamani Avaru, a sister of Maharaja Krishnaraja IV. Its extensive pilaster work and mosaic flooring are noteworthy.[180]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Palace",
+   "title": "Palace - Wikipedia",
+   "start": 38996,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "The people in the southern part of Philippines built the same wooden palaces such as the langgal of the Tausug. In the Sultanate of Sulu, a palace was built for the sultans and was named Astana Darul Jambangan (white adobe), which was destroyed by a typhoon in 1912. A replica of the royal palace has been rebuilt as an attraction in Mt. Bayug Eco-Cultural Park in the town of Talipao, Sulu.[52]\nDuring the Spanish era, the government of the Spanish East Indies built a succession of palaces in and around Manila for high colonial officials and religious authorities. The most famous of these is the 18th-century Malacañang Palace, which originally housed Spanish and American governors-general and, since the Commonwealth, the president of the Philippines."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which year was the present Mysore Palace (Amba Vilas) completed, after fire destroyed the earlier wooden palace?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Mysore Palace - Wikipedia)\nMysore Palace, also known as Amba Vilas Palace, is a historic palace and royal residence located in Mysore, Karnataka, India. It served as the official residence of the Wadiyar dynasty and the seat of the Kingdom of Mysore, and was commissioned by Krishnaraja Wodeyar IV in August 1897 following the destruction of the previous structure in a fire. The design of the palace is attributed to Henry Irwin, a British architect who had earlier designed the Madras High Court,[1] and Edwin Wolleston Fritchley, who would later design the Lalitha Mahal.[2] Construction of the current structure began in 1897 and was completed in 1912.[3] It is one of the largest palaces in India,[4] and is a prominent example of Indo-Saracenic architecture, combining Indo-Islamic, Rajput, Hoysala and Gothic architectural styles.[5][6]\n\n[P2] (from Mysore Palace - Wikipedia; References)\n- ↑ R.G. Singh (5 March 2024). \"Mysore Palace's opulent Peacock Pavilion\". Star of Mysore. Archived from the original on 28 October 2025. Retrieved 21 May 2026. As the earlier Palace was lost in fire, the focus on the new building was the use of locally available fire-proof material, such as stone which was from Turuvekere in Tumkur.\n- ↑ \"Mysore Palace\". Higman Consulting GmbH. Archived from the original on 10 May 2026. Retrieved 2 June 2026. The journal Indian Engineering, in its issue of October 1898, speaks of the Government's directive regarding reconstruction of the palace: \"...in the reconstruction, stone, brick and iron should be the chief materials used, and that the use of wood and other combustible materials should be avoided wherever possible\".\n\n[P3] (from Mysore Palace - Wikipedia; References)\n- ↑ Akki 1995, p. 13: \"The residential place of the Wodeyars of Mysore caught fire on 20th February 1897, just before the celebration of the marriage of the eldest Princess Jayalakshmi Ammani... the wood-work was completely destroyed, and eight people died in the incident.\"\n- ↑ \"Maharaja's Palace\". Mysore District. Archived from the original on 27 December 2018. Retrieved 17 February 2014.\n- ↑ \"Iconic Mysore palace celebrates centenary\". The New Indian Express. Express Publications Ltd. 16 May 2012. Retrieved 29 June 2026. Impressed with the Simla Viceroy Bungalow, Kempananjamannani invited Irwin to design and supervise the construction of the Mysore Palace.\n- ↑ \"Mysore Palace\". culturalindia.net. Archived from the original on 3 December 2020. Retrieved 7 February 2021.\n\n[P4] (from Kingdom of Mysore - Wikipedia)\nArchitecture\n[edit]\nThe architectural style of courtly and royal structures in the kingdom underwent profound changes during British rule – a mingling of European traditions with native elements. The Hindu temples in the kingdom were built in typical South Indian Dravidian style – a modest version of the Vijayanagara building idiom.[172] When in power, Tipu Sultan constructed two places namely Lal Mahal Palace (later destroyed after the siege of Serirangpatnam in 1799), the Summer Palace and the famous Masjid e Aala in Srirangapatna, his capital. However, it is the city of Mysore that is best known for its royal palaces, earning it the nickname \"City of Palaces\". The city's main palace, the Mysore Palace, is also known as the Amba Vilas Palace.\n\n[P5] (from Palace - Wikipedia)\nKarnataka is known as the City of Palaces is famous for the Amba Vilas Palace (commonly known as Mysore Palace) in Mysuru / Mysore, which was the palace of the Wodeyar kings. It is the second most visited monument in India after Taj Mahal. It was said to have been built of wood until it had to be rebuilt after a fire that burned down the entire palace complex.\nIndonesia\n[edit]\n\nIn Indonesia, palaces are known as istana (Malay and Indonesian), or kraton (Javanese and Sundanese). In Bali the royal palace compound is called puri. The palaces reflect the long history and diverse culture of the Indonesian archipelago.[41]\n\n[P6] (from Kingdom of Mysore - Wikipedia)\nThe original complex was destroyed by fire and a new palace was commissioned by the Queen-Regent and designed by the English architect Henry Irwin in 1897.[173] The overall design is a combination of Hindu, Islamic, Indo-Saracenic and Moorish styles, which for the first time in India, used cast iron columns and roof frames. The striking feature of the exterior is the granite columns that support cusped arches on the portico, a tall tower whose finial is a gilded dome with an umbrella (chattri) on it, and groups of other domes around it.[174] The interior is richly decorated with marbled walls and a teakwood ceiling on which are sculptures of Hindu deities. The Durbar hall leads to an inner private hall through silver doors.\n\n[P7] (from Kingdom of Mysore - Wikipedia)\nThe Mysore University campus, also called \"Manasa Gangotri\", is home to several architecturally interesting buildings. Some of them are in European style and were completed in the late 19th century. They include the Jayalakshmi Vilas mansion, the Crawford Hall, the Oriental Research Institute (built between 1887 and 1891) with its Ionic and Corinthian columns, and the district offices (Athara Kutchery, 1887). The Athara Kutchery, which initially served as the office of the British commissioner, has an octagonal dome and a finial that adds to its beauty.[178] The Maharaja's summer palace, built in 1880, is called the Lokaranjan Mahal and initially served as a school for royalty. The Rajendra Vilas Palace, built in the Indo-British style atop the Chamundi Hill, was commissioned in 1922 and completed in 1938 by Maharaja Krishnaraja IV.[176] Other royal mansions built by the Mysore rulers were the Chittaranjan Mahal in Mysore and the Bangalore Palace in Bangalore, a structure built on the lines of England's Windsor Castle.[179] The Central Food Technical Research Institute (Cheluvamba Mansion), built in baroque European renaissance style, was once the residence of princess Cheluvambaamani Avaru, a sister of Maharaja Krishnaraja IV. Its extensive pilaster work and mosaic flooring are noteworthy.[180]\n\n[P8] (from Palace - Wikipedia)\nThe people in the southern part of Philippines built the same wooden palaces such as the langgal of the Tausug. In the Sultanate of Sulu, a palace was built for the sultans and was named Astana Darul Jambangan (white adobe), which was destroyed by a typhoon in 1912. A replica of the royal palace has been rebuilt as an attraction in Mt. Bayug Eco-Cultural Park in the town of Talipao, Sulu.[52]\nDuring the Spanish era, the government of the Spanish East Indies built a succession of palaces in and around Manila for high colonial officials and religious authorities. The most famous of these is the 18th-century Malacañang Palace, which originally housed Spanish and American governors-general and, since the Commonwealth, the president of the Philippines.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2213,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1661,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 54.9
+}

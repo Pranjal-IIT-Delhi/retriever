@@ -1,0 +1,711 @@
+{
+ "id": "gen-092",
+ "question": "How many wickets did Deepti Sharma take in the final of the 2025 Women's Cricket World Cup, and for how many runs?",
+ "category": "recent",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "How many wickets did Deepti Sharma take in the final of the 2025 Women's Cricket World Cup, and for how many runs?",
+  "many wickets Deepti Sharma take final 2025 Women's Cricket World Cup many runs"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "many wickets Deepti Sharma take final 2025 Women's Cricket World Cup many runs",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.17,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "How many wickets did Deepti Sharma take in the final of the 2025 Women's Cricket World Cup, and for how many runs?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.296,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "How many wickets did Deepti Sharma take in the final of the 2025 Women's Cricket World Cup, and for how many runs?",
+   "outcome": "results",
+   "results": 4,
+   "seconds": 48.723,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "many wickets Deepti Sharma take final 2025 Women's Cricket World Cup many runs",
+   "outcome": "results",
+   "results": 4,
+   "seconds": 54.739,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 8,
+ "wikimedia_wait_seconds": 54.0,
+ "search_results": {
+  "How many wickets did Deepti Sharma take in the final of the 2025 Women's Cricket World Cup, and for how many runs?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Women%27s_Cricket_World_Cup_records",
+    "title": "Women's Cricket World Cup records",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.usthadian.com/indias-moment-of-glory-in-womens-odi-cricket/",
+    "title": "India’s Moment of Glory in Women’s ODI Cricket - Current Affairs...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Smriti_Mandhana",
+    "title": "Smriti Mandhana",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Deepti_Sharma",
+    "title": "Deepti Sharma - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+    "title": "Jasprit Bumrah",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.rapidcurrentaffairs.com/women-world-cup-general-knowledge/",
+    "title": "Women World Cup 2025 Related General Knowledge Questions Quiz",
+    "provider": "ddgs"
+   }
+  ],
+  "many wickets Deepti Sharma take final 2025 Women's Cricket World Cup many runs": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Women%27s_Cricket_World_Cup_records",
+    "title": "Women's Cricket World Cup records",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.theguardian.com/sport/live/2025/nov/02/india-v-south-africa-womens-cricket-world-cup-final-live",
+    "title": "India beat South Africa by 52 runs to win Women’s Cricket World...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+    "title": "Jasprit Bumrah",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/2025_Women's_Cricket_World_Cup",
+    "title": "2025 Women's Cricket World Cup - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Smriti_Mandhana",
+    "title": "Smriti Mandhana",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://indianexpress.com/article/sports/cricket/india-women-vs-south-africa-women-live-cricket-score-world-cup-2025-final-indb-vs-sa-live-score-updates-dy-patil-sports-academy-mumbai-10340820/",
+    "title": "India vs South Africa Highlights, Women’s World Cup Final 2025...",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/2025_Women's_Cricket_World_Cup",
+   "site": "en.wikipedia.org",
+   "title": "2025 Women's Cricket World Cup - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 36946
+  },
+  {
+   "rank": 2,
+   "url": "https://www.usthadian.com/indias-moment-of-glory-in-womens-odi-cricket/",
+   "site": "usthadian.com",
+   "title": "India’s Moment of Glory in Women’s ODI Cricket - Current Affairs...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.rapidcurrentaffairs.com/women-world-cup-general-knowledge/",
+   "site": "rapidcurrentaffairs.com",
+   "title": "Women World Cup 2025 Related General Knowledge Questions Quiz",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.theguardian.com/sport/live/2025/nov/02/india-v-south-africa-womens-cricket-world-cup-final-live",
+   "site": "theguardian.com",
+   "title": "India beat South Africa by 52 runs to win Women’s Cricket World...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Deepti_Sharma",
+   "site": "en.wikipedia.org",
+   "title": "Deepti Sharma - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15427
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+   "site": "en.wikipedia.org",
+   "title": "Jasprit Bumrah",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 77013
+  },
+  {
+   "rank": 7,
+   "url": "https://indianexpress.com/article/sports/cricket/india-women-vs-south-africa-women-live-cricket-score-world-cup-2025-final-indb-vs-sa-live-score-updates-dy-patil-sports-academy-mumbai-10340820/",
+   "site": "indianexpress.com",
+   "title": "India vs South Africa Highlights, Women’s World Cup Final 2025...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Smriti_Mandhana",
+   "site": "en.wikipedia.org",
+   "title": "Smriti Mandhana",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 43095
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Women%27s_Cricket_World_Cup_records",
+   "site": "en.wikipedia.org",
+   "title": "Women's Cricket World Cup records",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 56007
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/2025_Women's_Cricket_World_Cup",
+   "title": "2025 Women's Cricket World Cup - Wikipedia",
+   "start": 32195,
+   "context": "References",
+   "header": "",
+   "words": 138,
+   "text": "- ↑ \"Star New Zealand All-Rounder Amelia Kerr Completes 200 International Wickets\". Female Cricket. 18 October 2025. Retrieved 18 October 2025.\n- ↑ \"Heather Knight becomes only the 3rd English player to 300 Internationals\". Female Cricket. 19 October 2025. Retrieved 20 October 2025.\n- ↑ \"150 Wickets And Counting: Deepti Sharma's Rise Continues in WODIs\". Cricket.com. 19 October 2025. Archived from the original on 4 November 2025. Retrieved 20 October 2025.\n- ↑ \"Deepti Sharma Creates History as the First Indian Spinner to Claim 150 ODI Wickets\". Female Cricket. 20 October 2025. Retrieved 20 October 2025.\n- ↑ \"DY Patil Stadium Replaces Bengaluru's Chinnaswamy as Women's World Cup 2025 Venue\". Female Cricket. 22 August 2025. Retrieved 22 August 2025.\n- ↑ \"Navi Mumbai replaces Bengaluru as venue for women's ODI World Cup\". The Tribune. Retrieved 22 August 2025."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Deepti_Sharma",
+   "title": "Deepti Sharma - Wikipedia",
+   "start": 1276,
+   "context": "Deepti Sharma",
+   "header": "",
+   "words": 229,
+   "text": "| Runs scored | 402 | 2,877 | 1,355 | \n| Batting average | 44.66 | 37.36 | 22.21 | \n| 100s/50s | 0/5 | 2/18 | 0/2 | \n| Top score | 78 | 188 | 64 | \n| Balls bowled | 1,198 | 6,348 | 3,384 | \n| Wickets | 25 | 171 | 191 | \n| Bowling average | 19.00 | 27.40 | 18.26 | \n| 5 wickets in innings | 1 | 4 | 2 | \n| 10 wickets in match | 0 | 0 | 0 | \n| Best bowling | 5/7 | 6/20 | 5/10 | \n| Catches/stumpings | 3/– | 42/– | 46/– | \n| Women's cricket |  |  | \n|---|---|---|\n| Representing  India |  |  | \n| ICC Cricket World Cup |  |  | \n| Winner | 2025 India |  | \n| Runner-up | 2017 England & Wales |  | \n| ICC T20 World Cup |  |  | \n| Runner-up | 2020 Australia |  | \n| Commonwealth Games |  |  | \n|  | 2022 Birmingham |  | \n| Asian Games |  |  | \n|  | 2022 Hangzhou |  | \n|  | 2026 Aichi–Nagoya |  | \n| ACC Asia Cup |  |  | \n| Winner | 2022 Bangladesh |  | \n| Winner | 2026 UAE |  | \n| Runner-up | 2018 Malaysia |  | \n| Runner-up | 2024 Sri Lanka |  |"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Deepti_Sharma",
+   "title": "Deepti Sharma - Wikipedia",
+   "start": 7119,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "She was named in the India squad for the 2024 ICC Women's T20 World Cup[46] and their home ODI series against New Zealand in October 2024.[47]\nShe was named in the India squad for the 2025 Women's Cricket World Cup[48] and their home ODI series against Australia in September 2025.\nShe was named as Player of the Tournament in the 2025 Women's Cricket World Cup,[49] and scored 215 runs and took 22 wickets in 9 matches, becoming the first cricketer (male or female) to record the double of 200 runs and 20 wickets in a single World Cup edition.[50][51]\n\nReferences\n[edit]\n- ↑ \"Women's World Cup will be the biggest 'Raksha Bandhan' gift, says Deepti Sharma's brother - Times of India\". The Times of India. 21 July 2017. Retrieved 15 December 2018."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/2025_Women's_Cricket_World_Cup",
+   "title": "2025 Women's Cricket World Cup - Wikipedia",
+   "start": 28125,
+   "context": "References",
+   "header": "",
+   "words": 133,
+   "text": "- ↑ \"Sophie Devine Becomes Only the 4th New Zealander to Surpass 4,000 ODI Runs Landmark\". Female Cricket. October 2025. Retrieved 1 October 2025.\n- ↑ \"Heather Knight Becomes Only the 2nd English Player, After Charlotte Edwards, to Reach 150 ODI Appearances\". Female Cricket. 3 October 2025. Retrieved 3 October 2025.\n- ↑ \"Australia-Sri Lanka CWC25 match abandoned due to rain\". International Cricket Council. 4 October 2025. Retrieved 4 October 2025.\n- ↑ @imfemalecricket (5 October 2025). \"Fatima Sana takes the field for her 100th international!\" (Tweet) – via X (formerly Twitter).\n- ↑ \"Deepti Sharma Completes 4000 International Runs for India\". Female Cricket. 5 October 2025. Retrieved 8 October 2025.\n- ↑ \"Suzie Bates Scripts History with 350th International Appearance for New Zealand\". Female Cricket. 6 October 2025. Retrieved 6 October 2025."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Deepti_Sharma",
+   "title": "Deepti Sharma - Wikipedia",
+   "start": 2221,
+   "context": "",
+   "header": "",
+   "words": 81,
+   "text": "Deepti Bhagwan Sharma (born 24 August 1997) is an Indian cricketer who plays for the Indian women's national team. She is an all-rounder who bats left-handed and bowls right-arm off break. She represents Uttar Pradesh in domestic cricket and plays for UP Warriorz in the Women's Premier League. Sharma was part of the team that won the 2025 Women's Cricket World Cup, 2022 Women's Asia Cup, and gold medals at the 2022 and 2026 Asian Games.\nEarly and personal life\n[edit]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/2025_Women's_Cricket_World_Cup",
+   "title": "2025 Women's Cricket World Cup - Wikipedia",
+   "start": 31,
+   "context": "2025 Women's Cricket World Cup",
+   "header": "",
+   "words": 144,
+   "text": "| 2025 ICC Women's Cricket World Cup |  | \n|---|---|\n|  |  | \n| Dates | 30 September – 2 November 2025 | \n|---|---|\n| Administrator | International Cricket Council | \n| Cricket format | Women's One Day International | \n| Tournament format(s) | Round-robin and Knockout stage | \n| Host(s) | India Sri Lanka[a] | \n| Champions |  India (1st title) | \n| Runners-up |  South Africa | \n| Participants | 8 | \n| Matches | 31 | \n| Player of the series |  Deepti Sharma | \n| Most runs |  Laura Wolvaardt (571) | \n| Most wickets |  Deepti Sharma (22) | \n| Part of a series on the | \n| 2025 Women's Cricket World Cup | \n|---|\n|  | \n|  Wikipedia Category  Commons Category | \n| Qualification Overview | \n| Qualified teams | \n| 2029 Women's Cricket World Cup → |"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Smriti_Mandhana",
+   "title": "Smriti Mandhana - Wikipedia",
+   "start": 23396,
+   "context": "References",
+   "header": "",
+   "words": 124,
+   "text": "- ↑ \"World Cup Final\". BBC Sport. 23 July 2017. Archived from the original on 1 May 2018. Retrieved 1 June 2025.\n- ↑ \"England v India: Women's World Cup final\". The Guardian. 23 July 2017. Archived from the original on 23 July 2017. Retrieved 1 June 2025.\n- ↑ \"Mooney, bowlers power Australia to six-wicket win\". ESPNcricinfo. Archived from the original on 22 March 2018. Retrieved 22 March 2018.\n- ↑ \"Career highs for Smriti Mandhana, Deepti Sharma\". International Cricket Council. Archived from the original on 4 December 2020. Retrieved 13 April 2018.\n- ↑ \"Indian Women's Team for ICC Women's World Twenty20 announced\". Board of Control for Cricket in India. Archived from the original on 28 September 2018. Retrieved 28 September 2018."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+   "title": "Jasprit Bumrah - Wikipedia",
+   "start": 16873,
+   "context": "",
+   "header": "",
+   "words": 124,
+   "text": "In September 2023, Bumrah was named in India's 15-man squad for 2023 Cricket World Cup.[93] In the match against Afghanistan at Delhi, he took a four-wicket haul at an economy rate of 3.90.[94] In the final, against Australia at Ahmedabad, he took 2 wickets for 43 runs at an economy rate of 4.77.[95] India lost the final, and Bumrah finished as the fourth leading wicket-taker of the tournament with 20 wickets at an average of 18.65 and economy rate of 4.06.[96] He was the most economical bowler in the World Cup among those who took 10 wickets or more, with the next most economical being Keshav Maharaj, taking 15 wickets at an economy rate of 4.15.[96]\n2024: 2024 T20 World Cup, Border Gavaskar Trophy"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nHow many wickets did Deepti Sharma take in the final of the 2025 Women's Cricket World Cup, and for how many runs?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from 2025 Women's Cricket World Cup - Wikipedia; References)\n- ↑ \"Star New Zealand All-Rounder Amelia Kerr Completes 200 International Wickets\". Female Cricket. 18 October 2025. Retrieved 18 October 2025.\n- ↑ \"Heather Knight becomes only the 3rd English player to 300 Internationals\". Female Cricket. 19 October 2025. Retrieved 20 October 2025.\n- ↑ \"150 Wickets And Counting: Deepti Sharma's Rise Continues in WODIs\". Cricket.com. 19 October 2025. Archived from the original on 4 November 2025. Retrieved 20 October 2025.\n- ↑ \"Deepti Sharma Creates History as the First Indian Spinner to Claim 150 ODI Wickets\". Female Cricket. 20 October 2025. Retrieved 20 October 2025.\n- ↑ \"DY Patil Stadium Replaces Bengaluru's Chinnaswamy as Women's World Cup 2025 Venue\". Female Cricket. 22 August 2025. Retrieved 22 August 2025.\n- ↑ \"Navi Mumbai replaces Bengaluru as venue for women's ODI World Cup\". The Tribune. Retrieved 22 August 2025.\n\n[P2] (from Deepti Sharma - Wikipedia; Deepti Sharma)\n| Runs scored | 402 | 2,877 | 1,355 | \n| Batting average | 44.66 | 37.36 | 22.21 | \n| 100s/50s | 0/5 | 2/18 | 0/2 | \n| Top score | 78 | 188 | 64 | \n| Balls bowled | 1,198 | 6,348 | 3,384 | \n| Wickets | 25 | 171 | 191 | \n| Bowling average | 19.00 | 27.40 | 18.26 | \n| 5 wickets in innings | 1 | 4 | 2 | \n| 10 wickets in match | 0 | 0 | 0 | \n| Best bowling | 5/7 | 6/20 | 5/10 | \n| Catches/stumpings | 3/– | 42/– | 46/– | \n| Women's cricket |  |  | \n|---|---|---|\n| Representing  India |  |  | \n| ICC Cricket World Cup |  |  | \n| Winner | 2025 India |  | \n| Runner-up | 2017 England & Wales |  | \n| ICC T20 World Cup |  |  | \n| Runner-up | 2020 Australia |  | \n| Commonwealth Games |  |  | \n|  | 2022 Birmingham |  | \n| Asian Games |  |  | \n|  | 2022 Hangzhou |  | \n|  | 2026 Aichi–Nagoya |  | \n| ACC Asia Cup |  |  | \n| Winner | 2022 Bangladesh |  | \n| Winner | 2026 UAE |  | \n| Runner-up | 2018 Malaysia |  | \n| Runner-up | 2024 Sri Lanka |  |\n\n[P3] (from Deepti Sharma - Wikipedia)\nShe was named in the India squad for the 2024 ICC Women's T20 World Cup[46] and their home ODI series against New Zealand in October 2024.[47]\nShe was named in the India squad for the 2025 Women's Cricket World Cup[48] and their home ODI series against Australia in September 2025.\nShe was named as Player of the Tournament in the 2025 Women's Cricket World Cup,[49] and scored 215 runs and took 22 wickets in 9 matches, becoming the first cricketer (male or female) to record the double of 200 runs and 20 wickets in a single World Cup edition.[50][51]\n\nReferences\n[edit]\n- ↑ \"Women's World Cup will be the biggest 'Raksha Bandhan' gift, says Deepti Sharma's brother - Times of India\". The Times of India. 21 July 2017. Retrieved 15 December 2018.\n\n[P4] (from 2025 Women's Cricket World Cup - Wikipedia; References)\n- ↑ \"Sophie Devine Becomes Only the 4th New Zealander to Surpass 4,000 ODI Runs Landmark\". Female Cricket. October 2025. Retrieved 1 October 2025.\n- ↑ \"Heather Knight Becomes Only the 2nd English Player, After Charlotte Edwards, to Reach 150 ODI Appearances\". Female Cricket. 3 October 2025. Retrieved 3 October 2025.\n- ↑ \"Australia-Sri Lanka CWC25 match abandoned due to rain\". International Cricket Council. 4 October 2025. Retrieved 4 October 2025.\n- ↑ @imfemalecricket (5 October 2025). \"Fatima Sana takes the field for her 100th international!\" (Tweet) – via X (formerly Twitter).\n- ↑ \"Deepti Sharma Completes 4000 International Runs for India\". Female Cricket. 5 October 2025. Retrieved 8 October 2025.\n- ↑ \"Suzie Bates Scripts History with 350th International Appearance for New Zealand\". Female Cricket. 6 October 2025. Retrieved 6 October 2025.\n\n[P5] (from Deepti Sharma - Wikipedia)\nDeepti Bhagwan Sharma (born 24 August 1997) is an Indian cricketer who plays for the Indian women's national team. She is an all-rounder who bats left-handed and bowls right-arm off break. She represents Uttar Pradesh in domestic cricket and plays for UP Warriorz in the Women's Premier League. Sharma was part of the team that won the 2025 Women's Cricket World Cup, 2022 Women's Asia Cup, and gold medals at the 2022 and 2026 Asian Games.\nEarly and personal life\n[edit]\n\n[P6] (from 2025 Women's Cricket World Cup - Wikipedia; 2025 Women's Cricket World Cup)\n| 2025 ICC Women's Cricket World Cup |  | \n|---|---|\n|  |  | \n| Dates | 30 September – 2 November 2025 | \n|---|---|\n| Administrator | International Cricket Council | \n| Cricket format | Women's One Day International | \n| Tournament format(s) | Round-robin and Knockout stage | \n| Host(s) | India Sri Lanka[a] | \n| Champions |  India (1st title) | \n| Runners-up |  South Africa | \n| Participants | 8 | \n| Matches | 31 | \n| Player of the series |  Deepti Sharma | \n| Most runs |  Laura Wolvaardt (571) | \n| Most wickets |  Deepti Sharma (22) | \n| Part of a series on the | \n| 2025 Women's Cricket World Cup | \n|---|\n|  | \n|  Wikipedia Category  Commons Category | \n| Qualification Overview | \n| Qualified teams | \n| 2029 Women's Cricket World Cup → |\n\n[P7] (from Smriti Mandhana - Wikipedia; References)\n- ↑ \"World Cup Final\". BBC Sport. 23 July 2017. Archived from the original on 1 May 2018. Retrieved 1 June 2025.\n- ↑ \"England v India: Women's World Cup final\". The Guardian. 23 July 2017. Archived from the original on 23 July 2017. Retrieved 1 June 2025.\n- ↑ \"Mooney, bowlers power Australia to six-wicket win\". ESPNcricinfo. Archived from the original on 22 March 2018. Retrieved 22 March 2018.\n- ↑ \"Career highs for Smriti Mandhana, Deepti Sharma\". International Cricket Council. Archived from the original on 4 December 2020. Retrieved 13 April 2018.\n- ↑ \"Indian Women's Team for ICC Women's World Twenty20 announced\". Board of Control for Cricket in India. Archived from the original on 28 September 2018. Retrieved 28 September 2018.\n\n[P8] (from Jasprit Bumrah - Wikipedia)\nIn September 2023, Bumrah was named in India's 15-man squad for 2023 Cricket World Cup.[93] In the match against Afghanistan at Delhi, he took a four-wicket haul at an economy rate of 3.90.[94] In the final, against Australia at Ahmedabad, he took 2 wickets for 43 runs at an economy rate of 4.77.[95] India lost the final, and Bumrah finished as the fourth leading wicket-taker of the tournament with 20 wickets at an average of 18.65 and economy rate of 4.06.[96] He was the most economical bowler in the World Cup among those who took 10 wickets or more, with the next most economical being Keshav Maharaj, taking 15 wickets at an economy rate of 4.15.[96]\n2024: 2024 T20 World Cup, Border Gavaskar Trophy\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2517,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1965,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 62.5
+}

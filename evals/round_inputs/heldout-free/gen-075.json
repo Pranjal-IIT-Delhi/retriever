@@ -1,0 +1,691 @@
+{
+ "id": "gen-075",
+ "question": "On what date was Lisbon's Santa Justa Lift officially opened to the public?",
+ "category": "non_english_source",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date was Lisbon's Santa Justa Lift officially opened to the public?",
+  "Lisbon's Santa Justa Lift officially opened public"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "On what date was Lisbon's Santa Justa Lift officially opened to the public?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.247,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Lisbon's Santa Justa Lift officially opened public",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.31,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Lisbon's Santa Justa Lift officially opened public",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 54.69,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date was Lisbon's Santa Justa Lift officially opened to the public?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 60.836,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 9,
+ "wikimedia_wait_seconds": 60.0,
+ "search_results": {
+  "Lisbon's Santa Justa Lift officially opened public": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Lisbon",
+    "title": "Lisbon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Santa_Justa_Lift",
+    "title": "Santa Justa Lift - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Bel%C3%A9m%2C_Lisbon",
+    "title": "Belém, Lisbon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.getyourguide.com/lisbon-l42/",
+    "title": "The BEST Lisbon Tours, Excursions and Things to Do... | GetYourGuide",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/History_of_Lisbon",
+    "title": "History of Lisbon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.portugal.com/city/lisbon/",
+    "title": "Lisbon Travel Guide: Complete City Guide - Portugal.com",
+    "provider": "ddgs"
+   }
+  ],
+  "On what date was Lisbon's Santa Justa Lift officially opened to the public?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Lisbon",
+    "title": "Lisbon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Santa_Justa_Lift",
+    "title": "Santa Justa Lift - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/History_of_Lisbon",
+    "title": "History of Lisbon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.portugal.com/city/lisbon/",
+    "title": "Lisbon Travel Guide: Complete City Guide - Portugal.com",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Bel%C3%A9m%2C_Lisbon",
+    "title": "Belém, Lisbon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.getyourguide.com/santa-justa-lift-l3597/",
+    "title": "Santa Justa Lift, Lisbon - Book Tickets & Tours - 2026...",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Santa_Justa_Lift",
+   "site": "en.wikipedia.org",
+   "title": "Santa Justa Lift - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 14990
+  },
+  {
+   "rank": 2,
+   "url": "https://www.getyourguide.com/santa-justa-lift-l3597/",
+   "site": "getyourguide.com",
+   "title": "Santa Justa Lift, Lisbon - Book Tickets & Tours - 2026...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/History_of_Lisbon",
+   "site": "en.wikipedia.org",
+   "title": "History of Lisbon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 210934
+  },
+  {
+   "rank": 4,
+   "url": "https://www.getyourguide.com/lisbon-l42/",
+   "site": "getyourguide.com",
+   "title": "The BEST Lisbon Tours, Excursions and Things to Do... | GetYourGuide",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.portugal.com/city/lisbon/",
+   "site": "portugal.com",
+   "title": "Lisbon Travel Guide: Complete City Guide - Portugal.com",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Lisbon",
+   "site": "en.wikipedia.org",
+   "title": "Lisbon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 108376
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Bel%C3%A9m%2C_Lisbon",
+   "site": "en.wikipedia.org",
+   "title": "Belém, Lisbon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 18866
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Santa_Justa_Lift",
+   "title": "Santa Justa Lift - Wikipedia",
+   "start": 4887,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "Republic\n[edit]\nIn 1943, the Lisbon Electric Tramway Ltd. solicited the city council to authorize the transfer of the elevator to the Companhia da Carris. The process was approved, with the condition that its operation should be integrated into the transport network, with the Companhia da Carris as the principal.[2]\nBy 1973, a contract was signed between the municipal council of Lisbon, the Companhia da Carris and the Lisbon Electric Tramway Ltd., transferring the Elevator definitively into the city's historical tram network.[2]\nIn July 2002, the Santa Justa Elevator celebrated its first centenary; along with the three remaining cable railways of Lavra, Glória and Bica, they were all classified as National Monuments in the same year.[1][2][4]\nAfter remodelling and renovation, the elevator walkway was reopened in February 2006 for the general public and tourists.[2]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Santa_Justa_Lift",
+   "title": "Santa Justa Lift - Wikipedia",
+   "start": 735,
+   "context": "",
+   "header": "",
+   "words": 130,
+   "text": "The Santa Justa Lift (Portuguese: Elevador de Santa Justa, pronounced [elɨvɐˈðoɾ ðɨ ˈsɐ̃tɐ ˈʒuʃtɐ]), also called Carmo Lift (Portuguese: Elevador do Carmo, [elɨvɐˈðoɾ ðu ˈkaɾmu]), is an elevator, or lift, in the civil parish of Santa Maria Maior, in the historic center of Lisbon, Portugal. Situated at the end of Rua de Santa Justa, it connects the lower streets of the Baixa with the higher Largo do Carmo (Carmo Square).\nSince its construction the lift has become a tourist attraction for Lisbon as, among the urban lifts in the city, Santa Justa is the only remaining vertical (conventional) one. Others, including Elevador da Glória and Elevador da Bica, are actually funicular railways, and the other lift constructed around the same time, the Elevator of São Julião, has since been demolished."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Santa_Justa_Lift",
+   "title": "Santa Justa Lift - Wikipedia",
+   "start": 3211,
+   "context": "",
+   "header": "",
+   "words": 130,
+   "text": "In 1900, the formal contract was signed between the Municipal Council of Lisbon and the Empresa do Elevador do Carmo (extinct in 1939), on which the working group was obligated to present a project for an elevator in a period of six months;[3] planning on the construction had already begun with the Lisbon branch of the metal constructors Cardoso D'Argent & Cia. (founded in 1897), on Rua Da Junqueira.[2] The founder, Manuel Cardoso, had already been placed in charge of the offices of firm Empresa Industrial Portuguesa and was responsible for the workers in the Elevador de Santa Justa project. By the middle of the year, the land that would be the main site was already in movement, establishing the footings and equipment house (2 June of the same year).[2][4]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/History_of_Lisbon",
+   "title": "History of Lisbon - Wikipedia",
+   "start": 125934,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "On 6 August 1966, a suspension bridge connecting Lisbon to the municipality of Almada on the left (south) bank of the Tejo river was inaugurated. [452] Because it is a suspension bridge and has similar colouring, it is often compared to the Golden Gate Bridge in San Francisco, United States. The bridge also allowed Lisbon inhabitants direct egress to escape the hassle and the heat of Lisbon on a hot summer day and enjoy the beaches of Costa da Caparica, a continuous 30 km stretch of golden sands, a suitable alternative to the Cascais/Estoril coast.\n\nUrban renewal projects initiated by the Estado Novo razed much of the Mouraria neighbourhood in the 1930s through the 1970s, thus eradicating a considerable amount of the last physical remnants of Moorish Lisbon, the loss of which has become a subject of lament in Lisbon fado."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Lisbon",
+   "title": "Lisbon - Wikipedia",
+   "start": 19743,
+   "context": "",
+   "header": "",
+   "words": 115,
+   "text": "Lisbon was the site of the regicide of Carlos I of Portugal in 1908, an event which culminated two years later with the 5 October 1910 revolution, brought an end to the Portuguese monarchy and established the highly unstable and corrupt Portuguese First Republic.\nThe city refounded its university in 1911 after centuries of inactivity in Lisbon, incorporating reformed former colleges and other non-university higher education schools of the city (such as the Escola Politécnica, now Faculdade de Ciências). Today, there are two public universities in the city (University of Lisbon and New University of Lisbon), a public university institute (ISCTE - Lisbon University Institute) and a polytechnic institute (IPL – Instituto Politécnico de Lisboa)."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Lisbon",
+   "title": "Lisbon - Wikipedia",
+   "start": 22446,
+   "context": "",
+   "header": "",
+   "words": 60,
+   "text": "The Lisbon Agenda was a European Union agreement on measures to revitalise the EU economy, signed in Lisbon in March 2000. In October 2007 Lisbon hosted the 2007 EU Summit, where an agreement was reached regarding a new EU governance model. The resulting Treaty of Lisbon was signed on 13 December 2007 and came into force on 1 December 2009."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/History_of_Lisbon",
+   "title": "History of Lisbon - Wikipedia",
+   "start": 107253,
+   "context": "",
+   "header": "",
+   "words": 157,
+   "text": "Buildings rose and roads were constructed in the new neighbourhoods north of Lisbon, works initiated by the city council with the support of the bourgeoisie. In 1878 the public promenade was demolished; it was replaced in 1886 by the Avenida da Liberdade (Liberty Avenue), designed by Ressano Garcia to be the central urban axis of the city, connecting the Baixa with the newly developed areas of the city and extending into agricultural land in anticipation of further urban expansion. At the head of the avenue was constructed Marquis of Pombal Square (Praça do Marquês de Pombal), the new geographical centre of Lisbon, from which radiated the newly built avenues of Lisbon. The upper class of Lisbon built palaces on these thoroughfares; the most important was the Avenida Fontes Pereira de Melo, running northeast and ending in the new Praça Duque de Saldanha, whence it became a part of another great avenue, today República but initially Ressano Garcia."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/History_of_Lisbon",
+   "title": "History of Lisbon - Wikipedia",
+   "start": 25522,
+   "context": "",
+   "header": "",
+   "words": 162,
+   "text": "Three years later, in 1150, Afonso I built a cathedral on the site of the Great Mosque, now the Sé.[112][113] The original Christian edifice built on the site had been converted into a mosque by the Moors, but when Afonso took the city, the building was already decrepit. He had the structure rebuilt and enlarged under the name of the first cathedral of Lisbon, Santa María, and all the privileges of Mérida, the ancient ecclesiastical capital of the former Roman province of Lusitania, passed to the new diocese.[114]\n\nAfonso I granted Lisbon a Foral in 1179, and tried to restore the city's commercial connections by inaugurating a major new fair or market. Consequently, the Portuguese merchants, Christian and Jewish, not only reestablished some of the old trade links of al-Us̲h̲būna with Seville and Cádiz, and in the Mediterranean with Constantinople, but also opened up new trade routes to the ports of northern Europe that the Muslims rarely visited because of religious differences."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date was Lisbon's Santa Justa Lift officially opened to the public?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Santa Justa Lift - Wikipedia)\nRepublic\n[edit]\nIn 1943, the Lisbon Electric Tramway Ltd. solicited the city council to authorize the transfer of the elevator to the Companhia da Carris. The process was approved, with the condition that its operation should be integrated into the transport network, with the Companhia da Carris as the principal.[2]\nBy 1973, a contract was signed between the municipal council of Lisbon, the Companhia da Carris and the Lisbon Electric Tramway Ltd., transferring the Elevator definitively into the city's historical tram network.[2]\nIn July 2002, the Santa Justa Elevator celebrated its first centenary; along with the three remaining cable railways of Lavra, Glória and Bica, they were all classified as National Monuments in the same year.[1][2][4]\nAfter remodelling and renovation, the elevator walkway was reopened in February 2006 for the general public and tourists.[2]\n\n[P2] (from Santa Justa Lift - Wikipedia)\nThe Santa Justa Lift (Portuguese: Elevador de Santa Justa, pronounced [elɨvɐˈðoɾ ðɨ ˈsɐ̃tɐ ˈʒuʃtɐ]), also called Carmo Lift (Portuguese: Elevador do Carmo, [elɨvɐˈðoɾ ðu ˈkaɾmu]), is an elevator, or lift, in the civil parish of Santa Maria Maior, in the historic center of Lisbon, Portugal. Situated at the end of Rua de Santa Justa, it connects the lower streets of the Baixa with the higher Largo do Carmo (Carmo Square).\nSince its construction the lift has become a tourist attraction for Lisbon as, among the urban lifts in the city, Santa Justa is the only remaining vertical (conventional) one. Others, including Elevador da Glória and Elevador da Bica, are actually funicular railways, and the other lift constructed around the same time, the Elevator of São Julião, has since been demolished.\n\n[P3] (from Santa Justa Lift - Wikipedia)\nIn 1900, the formal contract was signed between the Municipal Council of Lisbon and the Empresa do Elevador do Carmo (extinct in 1939), on which the working group was obligated to present a project for an elevator in a period of six months;[3] planning on the construction had already begun with the Lisbon branch of the metal constructors Cardoso D'Argent & Cia. (founded in 1897), on Rua Da Junqueira.[2] The founder, Manuel Cardoso, had already been placed in charge of the offices of firm Empresa Industrial Portuguesa and was responsible for the workers in the Elevador de Santa Justa project. By the middle of the year, the land that would be the main site was already in movement, establishing the footings and equipment house (2 June of the same year).[2][4]\n\n[P4] (from History of Lisbon - Wikipedia)\nOn 6 August 1966, a suspension bridge connecting Lisbon to the municipality of Almada on the left (south) bank of the Tejo river was inaugurated. [452] Because it is a suspension bridge and has similar colouring, it is often compared to the Golden Gate Bridge in San Francisco, United States. The bridge also allowed Lisbon inhabitants direct egress to escape the hassle and the heat of Lisbon on a hot summer day and enjoy the beaches of Costa da Caparica, a continuous 30 km stretch of golden sands, a suitable alternative to the Cascais/Estoril coast.\n\nUrban renewal projects initiated by the Estado Novo razed much of the Mouraria neighbourhood in the 1930s through the 1970s, thus eradicating a considerable amount of the last physical remnants of Moorish Lisbon, the loss of which has become a subject of lament in Lisbon fado.\n\n[P5] (from Lisbon - Wikipedia)\nLisbon was the site of the regicide of Carlos I of Portugal in 1908, an event which culminated two years later with the 5 October 1910 revolution, brought an end to the Portuguese monarchy and established the highly unstable and corrupt Portuguese First Republic.\nThe city refounded its university in 1911 after centuries of inactivity in Lisbon, incorporating reformed former colleges and other non-university higher education schools of the city (such as the Escola Politécnica, now Faculdade de Ciências). Today, there are two public universities in the city (University of Lisbon and New University of Lisbon), a public university institute (ISCTE - Lisbon University Institute) and a polytechnic institute (IPL – Instituto Politécnico de Lisboa).\n\n[P6] (from Lisbon - Wikipedia)\nThe Lisbon Agenda was a European Union agreement on measures to revitalise the EU economy, signed in Lisbon in March 2000. In October 2007 Lisbon hosted the 2007 EU Summit, where an agreement was reached regarding a new EU governance model. The resulting Treaty of Lisbon was signed on 13 December 2007 and came into force on 1 December 2009.\n\n[P7] (from History of Lisbon - Wikipedia)\nBuildings rose and roads were constructed in the new neighbourhoods north of Lisbon, works initiated by the city council with the support of the bourgeoisie. In 1878 the public promenade was demolished; it was replaced in 1886 by the Avenida da Liberdade (Liberty Avenue), designed by Ressano Garcia to be the central urban axis of the city, connecting the Baixa with the newly developed areas of the city and extending into agricultural land in anticipation of further urban expansion. At the head of the avenue was constructed Marquis of Pombal Square (Praça do Marquês de Pombal), the new geographical centre of Lisbon, from which radiated the newly built avenues of Lisbon. The upper class of Lisbon built palaces on these thoroughfares; the most important was the Avenida Fontes Pereira de Melo, running northeast and ending in the new Praça Duque de Saldanha, whence it became a part of another great avenue, today República but initially Ressano Garcia.\n\n[P8] (from History of Lisbon - Wikipedia)\nThree years later, in 1150, Afonso I built a cathedral on the site of the Great Mosque, now the Sé.[112][113] The original Christian edifice built on the site had been converted into a mosque by the Moors, but when Afonso took the city, the building was already decrepit. He had the structure rebuilt and enlarged under the name of the first cathedral of Lisbon, Santa María, and all the privileges of Mérida, the ancient ecclesiastical capital of the former Roman province of Lusitania, passed to the new diocese.[114]\n\nAfonso I granted Lisbon a Foral in 1179, and tried to restore the city's commercial connections by inaugurating a major new fair or market. Consequently, the Portuguese merchants, Christian and Jewish, not only reestablished some of the old trade links of al-Us̲h̲būna with Seville and Cádiz, and in the Mediterranean with Constantinople, but also opened up new trade routes to the ports of northern Europe that the Muslims rarely visited because of religious differences.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2101,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1549,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 66.1
+}

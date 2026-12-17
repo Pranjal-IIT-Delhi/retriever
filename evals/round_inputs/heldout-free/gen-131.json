@@ -1,0 +1,691 @@
+{
+ "id": "gen-131",
+ "question": "What descriptive name does the Beaufort wind scale give to force 10?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What descriptive name does the Beaufort wind scale give to force 10?",
+  "descriptive Beaufort wind scale give force 10"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What descriptive name does the Beaufort wind scale give to force 10?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.357,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "descriptive Beaufort wind scale give force 10",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.17,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "What descriptive name does the Beaufort wind scale give to force 10?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.199,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "descriptive Beaufort wind scale give force 10",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 43.826,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 43.0,
+ "search_results": {
+  "What descriptive name does the Beaufort wind scale give to force 10?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Ocean_gyre",
+    "title": "Ocean gyre",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://windy.app/blog/wind-speed-beaufort-scale.html",
+    "title": "Learn to measure wind speed and power conditions by the Beaufort...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Ocean",
+    "title": "Ocean",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://lazytools.io/weather/beaufort-scale-calculator/",
+    "title": "Beaufort Wind Scale Calculator | LazyTools",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Glossary_of_nautical_terms_%28A%E2%80%93L%29",
+    "title": "Glossary of nautical terms (A–L)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://hwn.org/resources/bws.html",
+    "title": "The Hurricane Watch Net",
+    "provider": "ddgs"
+   }
+  ],
+  "descriptive Beaufort wind scale give force 10": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Ocean_gyre",
+    "title": "Ocean gyre",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://windy.app/blog/wind-speed-beaufort-scale.html",
+    "title": "Learn to measure wind speed and power conditions by the Beaufort...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Ocean",
+    "title": "Ocean",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://hwn.org/resources/bws.html",
+    "title": "The Hurricane Watch Net",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Glossary_of_nautical_terms_%28A%E2%80%93L%29",
+    "title": "Glossary of nautical terms (A–L)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.weather.gov/pqr/beaufort",
+    "title": "Beaufort Scale",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://hwn.org/resources/bws.html",
+   "site": "hwn.org",
+   "title": "The Hurricane Watch Net",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.weather.gov/pqr/beaufort",
+   "site": "weather.gov",
+   "title": "Beaufort Scale",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://windy.app/blog/wind-speed-beaufort-scale.html",
+   "site": "windy.app",
+   "title": "Learn to measure wind speed and power conditions by the Beaufort...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://lazytools.io/weather/beaufort-scale-calculator/",
+   "site": "lazytools.io",
+   "title": "Beaufort Wind Scale Calculator | LazyTools",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Glossary_of_nautical_terms_%28A%E2%80%93L%29",
+   "site": "en.wikipedia.org",
+   "title": "Glossary of nautical terms (A–L)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 236464
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Ocean",
+   "site": "en.wikipedia.org",
+   "title": "Ocean",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 112474
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Ocean_gyre",
+   "site": "en.wikipedia.org",
+   "title": "Ocean gyre",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 54382
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Glossary_of_nautical_terms_%28A%E2%80%93L%29",
+   "title": "Glossary of nautical terms (A–L) - Wikipedia",
+   "start": 30767,
+   "context": "B",
+   "header": "",
+   "words": 124,
+   "text": "- Beaufort scale\n- A scale describing wind speed, devised by Admiral Sir Francis Beaufort in 1808, in which winds are graded by the effects of their force on the surface of the sea or on a vessel (originally, the amount of sail that a fully rigged frigate could carry).\n- becalm\n- To cut off the wind from a sailing vessel, either by the proximity of land or by another vessel.\n- becalmed\n- Unable to move due to a lack of wind, said of a sailing vessel; resigned merely to drift with the current rather to move by controlled management of sails.\n- becket\n- A short piece of line usually spliced into a circle or with an eye on either end."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Glossary_of_nautical_terms_%28A%E2%80%93L%29",
+   "title": "Glossary of nautical terms (A–L) - Wikipedia",
+   "start": 186305,
+   "context": "",
+   "header": "",
+   "words": 131,
+   "text": "I\n[edit]\n- ice class\n- A notation assigned by a ship classification society or a national government authority to denote a ship's level of strengthening and other arrangements enabling her to navigate through sea ice. In some cases, an ice class also establishes the performance requirements for a vessel operating in sea ice.\n- icebreaker\n- A special-purpose ship or boat designed to move and navigate through ice-covered waters.\n- icing\n- A serious hazard where cold temperatures — below about −10 °C (14 °F) — combined with high wind speed (typically force 8 or above on the Beaufort scale) result in spray blown off the sea freezing immediately upon contact with the ship. If the weight of the ice becomes too great, the ship will become top-heavy and capsize."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Glossary_of_nautical_terms_%28A%E2%80%93L%29",
+   "title": "Glossary of nautical terms (A–L) - Wikipedia",
+   "start": 30038,
+   "context": "B",
+   "header": "",
+   "words": 137,
+   "text": "- bear\n- A large, squared-off stone used with sand for scraping wooden decks clean.\n- bear down\n- To turn or steer a vessel away from the wind, often with reference to a transit.[2]\n- bear up\n- To turn or steer a vessel into the wind.[2]\n- bearing\n- The horizontal direction of a line of sight between two objects on the surface of the Earth. See also absolute bearing and relative bearing.\n- beat to quarters\n- Prepare for battle (in reference to beating a drum to signal the need for battle preparation).\n- beat to\n- beting\n- Sailing as close as possible towards the wind (perhaps only about 60°) in a zig-zag course so as to attain an upwind direction into which it is otherwise impossible to sail directly. See also tacking."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Ocean",
+   "title": "Ocean - Wikipedia",
+   "start": 86553,
+   "context": "References",
+   "header": "",
+   "words": 141,
+   "text": "- ↑ Stow, Dorrik (2004). Encyclopedia of the Oceans. Oxford University Press. ISBN 978-0-19-860687-1.\n- 1 2 3 4 \"Volumes of the World's Oceans from ETOPO1\". NOAA. Archived from the original on March 11, 2015. Retrieved March 7, 2015.{{cite web}}:  CS1 maint: bot: original URL status unknown (link)\n- ↑ Young, I. R. (1999). Wind Generated Ocean Waves. Elsevier. p. 83. ISBN 978-0-08-043317-2.\n- 1 2 3 Garrison, Tom (2012). Essentials of Oceanography. 6th ed., pp. 204 ff. Brooks/Cole, Belmont. ISBN 0321814053.\n- ↑ National Meteorological Library and Archive (2010). \"Fact Sheet 6 – The Beaufort Scale\". Met Office (Devon)\n- ↑ Holliday, N. P.; Yelland, M. J.; Pascal, R.; Swail, V. R.; Taylor, P. K.; Griffiths, C. R.; Kent, E. (2006). \"Were extreme waves in the Rockall Trough the largest ever recorded?\". Geophysical Research Letters. 33 (5): L05613. Bibcode:2006GeoRL..33.5613H. doi:10.1029/2005GL025238."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Ocean_gyre",
+   "title": "Ocean gyre - Wikipedia",
+   "start": 17988,
+   "context": "",
+   "header": "",
+   "words": 199,
+   "text": "The anti-cyclonic Beaufort Gyre is the dominant circulation of the Canada Basin and the largest freshwater reservoir in the Arctic Ocean's western and northern sectors.[34] The Gyre is characterized by a large-scale, quasi-permanent, counterclockwise rotation of surface waters within the Beaufort Sea. This gyre functions as a critical mechanism for the transport of heat, nutrients, and sea ice within the Arctic region, thus influencing the physical and biological characteristics of the marine environment. Negative wind stress curl over the region, mediated by the sea ice pack, leads to Ekman pumping, downwelling of isopycnal surfaces, and storage of ~20,000 km3 of freshwater in the upper few hundred meters of the ocean.[35] The gyre gains energy from winds in the south and loses energy in the north over a mean annual cycle. The strong atmospheric circulation in the autumn, combined with significant areas of open water, demonstrates the effect that wind stress has directly on the surface geostrophic currents.[35] The Beaufort Gyre and the Transpolar Drift are interconnected due to their relationship in their role in transporting sea ice across the Arctic Ocean. Their influence on the distribution of freshwater has broad impacts for global sea level rise and climate dynamics."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Ocean_gyre",
+   "title": "Ocean gyre - Wikipedia",
+   "start": 41515,
+   "context": "References",
+   "header": "",
+   "words": 154,
+   "text": "- ↑ Dotto, Tiago S.; Naveira Garabato, Alberto; Bacon, Sheldon; Tsamados, Michel; Holland, Paul R.; Hooley, Jack; Frajka-Williams, Eleanor; Ridout, Andy; Meredith, Michael P. (2018-06-28). \"Variability of the Ross Gyre, Southern Ocean: Drivers and Responses Revealed by Satellite Altimetry\". Geophysical Research Letters. 45 (12): 6195–6204. Bibcode:2018GeoRL..45.6195D. doi:10.1029/2018GL078607. ISSN 0094-8276.\n- 1 2 Yaremchuk, M.; Nechaev, D.; Schroter, J.; Fahrbach, E. (1998-08-31). \"A dynamically consistent analysis of circulation and transports in the southwestern Weddell Sea\". Annales Geophysicae. 16 (8): 1024–1038. Bibcode:1998AnGeo..16.1024Y. doi:10.1007/s00585-998-1024-7. ISSN 1432-0576.\n- 1 2 3 Yaremchuk, M.; Nechaev, D.; Schroter, J.; Fahrbach, E. (1998-08-31). \"A dynamically consistent analysis of circulation and transports in the southwestern Weddell Sea\". Annales Geophysicae. 16 (8): 1024–1038. Bibcode:1998AnGeo..16.1024Y. doi:10.1007/s00585-998-1024-7. ISSN 0992-7689.\n- ↑ Lin, Peigen; Pickart, Robert S.; Heorton, Harry; Tsamados, Michel; Itoh, Motoyo; Kikuchi, Takashi (2023). \"Recent state transition of the Arctic Ocean's Beaufort Gyre\". Nature Geoscience. 16 (6): 485–491. Bibcode:2023NatGe..16..485L. doi:10.1038/s41561-023-01184-5. ISSN 1752-0908. S2CID 258584160."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Ocean_gyre",
+   "title": "Ocean gyre - Wikipedia",
+   "start": 34049,
+   "context": "",
+   "header": "",
+   "words": 129,
+   "text": "See also\n[edit]\nReferences\n[edit]\n- ↑ Heinemann, B. and the Open University (1998) Ocean circulation, Oxford University Press: Page 98\n- ↑ Lissauer, Jack J.; de Pater, Imke (2019). Fundamental Planetary Sciences: physics, chemistry, and habitability. New York: Cambridge University Press. ISBN 978-1-108-41198-1.\n- 1 2 3 Talley, Lynne D.; Pickard, George L.; Emery, William J.; Swift, James H. (2011), \"Introduction to Descriptive Physical Oceanography\", Descriptive Physical Oceanography, Elsevier, pp. 142–145, doi:10.1016/C2009-0-24322-4, ISBN 978-0-7506-4552-2\n- ↑ Gill, Adrian E. (1982). Atmosphere-ocean dynamics. International geophysics series. New York: Academic Press. pp. 231–237. ISBN 978-0-12-283522-3.\n- 1 2 3 4 5 6 7 Talley, Lynne D.; Pickard, George L.; Emery, William J.; Swift, James H. (2011), \"Introduction to Descriptive Physical Oceanography\", Descriptive Physical Oceanography, Elsevier, pp. 211–221, doi:10.1016/b978-0-7506-4552-2.10001-0, ISBN 978-0-7506-4552-2"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Ocean",
+   "title": "Ocean - Wikipedia",
+   "start": 20700,
+   "context": "",
+   "header": "",
+   "words": 180,
+   "text": "Wind blowing over the surface of a body of water forms waves that are perpendicular to the direction of the wind. The friction between air and water caused by a gentle breeze on a pond causes ripples to form. A stronger gust blowing over the ocean causes larger waves as the moving air pushes against the raised ridges of water. The waves reach their maximum height when the rate at which they are travelling nearly matches the speed of the wind. In open water, when the wind blows continuously as happens in the Southern Hemisphere in the Roaring Forties, long, organized masses of water called swell roll across the ocean.[76]: 83–84 [77][78] If the wind dies down, the wave formation is reduced, but already-formed waves continue to travel in their original direction until they meet land. The size of the waves depends on the fetch, the distance that the wind has blown over the water, and the strength and duration of that wind. When waves meet others coming from different directions, interference between the two can produce broken, irregular seas.[77]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat descriptive name does the Beaufort wind scale give to force 10?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Glossary of nautical terms (A–L) - Wikipedia; B)\n- Beaufort scale\n- A scale describing wind speed, devised by Admiral Sir Francis Beaufort in 1808, in which winds are graded by the effects of their force on the surface of the sea or on a vessel (originally, the amount of sail that a fully rigged frigate could carry).\n- becalm\n- To cut off the wind from a sailing vessel, either by the proximity of land or by another vessel.\n- becalmed\n- Unable to move due to a lack of wind, said of a sailing vessel; resigned merely to drift with the current rather to move by controlled management of sails.\n- becket\n- A short piece of line usually spliced into a circle or with an eye on either end.\n\n[P2] (from Glossary of nautical terms (A–L) - Wikipedia)\nI\n[edit]\n- ice class\n- A notation assigned by a ship classification society or a national government authority to denote a ship's level of strengthening and other arrangements enabling her to navigate through sea ice. In some cases, an ice class also establishes the performance requirements for a vessel operating in sea ice.\n- icebreaker\n- A special-purpose ship or boat designed to move and navigate through ice-covered waters.\n- icing\n- A serious hazard where cold temperatures — below about −10 °C (14 °F) — combined with high wind speed (typically force 8 or above on the Beaufort scale) result in spray blown off the sea freezing immediately upon contact with the ship. If the weight of the ice becomes too great, the ship will become top-heavy and capsize.\n\n[P3] (from Glossary of nautical terms (A–L) - Wikipedia; B)\n- bear\n- A large, squared-off stone used with sand for scraping wooden decks clean.\n- bear down\n- To turn or steer a vessel away from the wind, often with reference to a transit.[2]\n- bear up\n- To turn or steer a vessel into the wind.[2]\n- bearing\n- The horizontal direction of a line of sight between two objects on the surface of the Earth. See also absolute bearing and relative bearing.\n- beat to quarters\n- Prepare for battle (in reference to beating a drum to signal the need for battle preparation).\n- beat to\n- beting\n- Sailing as close as possible towards the wind (perhaps only about 60°) in a zig-zag course so as to attain an upwind direction into which it is otherwise impossible to sail directly. See also tacking.\n\n[P4] (from Ocean - Wikipedia; References)\n- ↑ Stow, Dorrik (2004). Encyclopedia of the Oceans. Oxford University Press. ISBN 978-0-19-860687-1.\n- 1 2 3 4 \"Volumes of the World's Oceans from ETOPO1\". NOAA. Archived from the original on March 11, 2015. Retrieved March 7, 2015.{{cite web}}:  CS1 maint: bot: original URL status unknown (link)\n- ↑ Young, I. R. (1999). Wind Generated Ocean Waves. Elsevier. p. 83. ISBN 978-0-08-043317-2.\n- 1 2 3 Garrison, Tom (2012). Essentials of Oceanography. 6th ed., pp. 204 ff. Brooks/Cole, Belmont. ISBN 0321814053.\n- ↑ National Meteorological Library and Archive (2010). \"Fact Sheet 6 – The Beaufort Scale\". Met Office (Devon)\n- ↑ Holliday, N. P.; Yelland, M. J.; Pascal, R.; Swail, V. R.; Taylor, P. K.; Griffiths, C. R.; Kent, E. (2006). \"Were extreme waves in the Rockall Trough the largest ever recorded?\". Geophysical Research Letters. 33 (5): L05613. Bibcode:2006GeoRL..33.5613H. doi:10.1029/2005GL025238.\n\n[P5] (from Ocean gyre - Wikipedia)\nThe anti-cyclonic Beaufort Gyre is the dominant circulation of the Canada Basin and the largest freshwater reservoir in the Arctic Ocean's western and northern sectors.[34] The Gyre is characterized by a large-scale, quasi-permanent, counterclockwise rotation of surface waters within the Beaufort Sea. This gyre functions as a critical mechanism for the transport of heat, nutrients, and sea ice within the Arctic region, thus influencing the physical and biological characteristics of the marine environment. Negative wind stress curl over the region, mediated by the sea ice pack, leads to Ekman pumping, downwelling of isopycnal surfaces, and storage of ~20,000 km3 of freshwater in the upper few hundred meters of the ocean.[35] The gyre gains energy from winds in the south and loses energy in the north over a mean annual cycle. The strong atmospheric circulation in the autumn, combined with significant areas of open water, demonstrates the effect that wind stress has directly on the surface geostrophic currents.[35] The Beaufort Gyre and the Transpolar Drift are interconnected due to their relationship in their role in transporting sea ice across the Arctic Ocean. Their influence on the distribution of freshwater has broad impacts for global sea level rise and climate dynamics.\n\n[P6] (from Ocean gyre - Wikipedia; References)\n- ↑ Dotto, Tiago S.; Naveira Garabato, Alberto; Bacon, Sheldon; Tsamados, Michel; Holland, Paul R.; Hooley, Jack; Frajka-Williams, Eleanor; Ridout, Andy; Meredith, Michael P. (2018-06-28). \"Variability of the Ross Gyre, Southern Ocean: Drivers and Responses Revealed by Satellite Altimetry\". Geophysical Research Letters. 45 (12): 6195–6204. Bibcode:2018GeoRL..45.6195D. doi:10.1029/2018GL078607. ISSN 0094-8276.\n- 1 2 Yaremchuk, M.; Nechaev, D.; Schroter, J.; Fahrbach, E. (1998-08-31). \"A dynamically consistent analysis of circulation and transports in the southwestern Weddell Sea\". Annales Geophysicae. 16 (8): 1024–1038. Bibcode:1998AnGeo..16.1024Y. doi:10.1007/s00585-998-1024-7. ISSN 1432-0576.\n- 1 2 3 Yaremchuk, M.; Nechaev, D.; Schroter, J.; Fahrbach, E. (1998-08-31). \"A dynamically consistent analysis of circulation and transports in the southwestern Weddell Sea\". Annales Geophysicae. 16 (8): 1024–1038. Bibcode:1998AnGeo..16.1024Y. doi:10.1007/s00585-998-1024-7. ISSN 0992-7689.\n- ↑ Lin, Peigen; Pickart, Robert S.; Heorton, Harry; Tsamados, Michel; Itoh, Motoyo; Kikuchi, Takashi (2023). \"Recent state transition of the Arctic Ocean's Beaufort Gyre\". Nature Geoscience. 16 (6): 485–491. Bibcode:2023NatGe..16..485L. doi:10.1038/s41561-023-01184-5. ISSN 1752-0908. S2CID 258584160.\n\n[P7] (from Ocean gyre - Wikipedia)\nSee also\n[edit]\nReferences\n[edit]\n- ↑ Heinemann, B. and the Open University (1998) Ocean circulation, Oxford University Press: Page 98\n- ↑ Lissauer, Jack J.; de Pater, Imke (2019). Fundamental Planetary Sciences: physics, chemistry, and habitability. New York: Cambridge University Press. ISBN 978-1-108-41198-1.\n- 1 2 3 Talley, Lynne D.; Pickard, George L.; Emery, William J.; Swift, James H. (2011), \"Introduction to Descriptive Physical Oceanography\", Descriptive Physical Oceanography, Elsevier, pp. 142–145, doi:10.1016/C2009-0-24322-4, ISBN 978-0-7506-4552-2\n- ↑ Gill, Adrian E. (1982). Atmosphere-ocean dynamics. International geophysics series. New York: Academic Press. pp. 231–237. ISBN 978-0-12-283522-3.\n- 1 2 3 4 5 6 7 Talley, Lynne D.; Pickard, George L.; Emery, William J.; Swift, James H. (2011), \"Introduction to Descriptive Physical Oceanography\", Descriptive Physical Oceanography, Elsevier, pp. 211–221, doi:10.1016/b978-0-7506-4552-2.10001-0, ISBN 978-0-7506-4552-2\n\n[P8] (from Ocean - Wikipedia)\nWind blowing over the surface of a body of water forms waves that are perpendicular to the direction of the wind. The friction between air and water caused by a gentle breeze on a pond causes ripples to form. A stronger gust blowing over the ocean causes larger waves as the moving air pushes against the raised ridges of water. The waves reach their maximum height when the rate at which they are travelling nearly matches the speed of the wind. In open water, when the wind blows continuously as happens in the Southern Hemisphere in the Roaring Forties, long, organized masses of water called swell roll across the ocean.[76]: 83–84 [77][78] If the wind dies down, the wave formation is reduced, but already-formed waves continue to travel in their original direction until they meet land. The size of the waves depends on the fetch, the distance that the wind has blown over the water, and the strength and duration of that wind. When waves meet others coming from different directions, interference between the two can produce broken, irregular seas.[77]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2780,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2228,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 49.5
+}

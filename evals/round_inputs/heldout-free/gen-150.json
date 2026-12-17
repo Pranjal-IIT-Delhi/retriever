@@ -1,0 +1,701 @@
+{
+ "id": "gen-150",
+ "question": "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?",
+  "summit Mount Everest point Earth's surface farthest planet's centre"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "summit Mount Everest point Earth's surface farthest planet's centre",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.275,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.384,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "summit Mount Everest point Earth's surface farthest planet's centre",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.386,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.946,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 2,
+ "wikimedia_wait_seconds": 48.0,
+ "search_results": {
+  "summit Mount Everest point Earth's surface farthest planet's centre": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Extremes_on_Earth",
+    "title": "Extremes on Earth",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+    "title": "What is the highest point on Earth as measured from Earth's center?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
+    "title": "List of highest mountains on Earth",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.britannica.com/place/Mount-Everest",
+    "title": "Mount Everest | Height, Map, Deaths, Facts, & Climbers | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Chimborazo",
+    "title": "Chimborazo",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.minorplanetcenter.net/iau/mpc.html",
+    "title": "Link to minorplanetcenter.net",
+    "provider": "ddgs"
+   }
+  ],
+  "Why is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Extremes_on_Earth",
+    "title": "Extremes on Earth",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.minorplanetcenter.net/iau/mpc.html",
+    "title": "Link to minorplanetcenter.net",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
+    "title": "List of highest mountains on Earth",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.space.com/17638-how-big-is-earth.html",
+    "title": "How big is Earth? | Space",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Chimborazo",
+    "title": "Chimborazo",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://eztoolset.com/has-there-ever-been-a-mountain-taller-than-everest-it-depends-how-you-measure/",
+    "title": "Has Any Mountain Been Taller Than Everest? Everest vs Mauna Kea...",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Chimborazo",
+   "site": "en.wikipedia.org",
+   "title": "Chimborazo",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21392
+  },
+  {
+   "rank": 2,
+   "url": "https://eztoolset.com/has-there-ever-been-a-mountain-taller-than-everest-it-depends-how-you-measure/",
+   "site": "eztoolset.com",
+   "title": "Has Any Mountain Been Taller Than Everest? Everest vs Mauna Kea...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.minorplanetcenter.net/iau/mpc.html",
+   "site": "minorplanetcenter.net",
+   "title": "Link to minorplanetcenter.net",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
+   "site": "en.wikipedia.org",
+   "title": "List of highest mountains on Earth",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 13494
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Extremes_on_Earth",
+   "site": "en.wikipedia.org",
+   "title": "Extremes on Earth",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 61109
+  },
+  {
+   "rank": 6,
+   "url": "https://www.space.com/17638-how-big-is-earth.html",
+   "site": "space.com",
+   "title": "How big is Earth? | Space",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+   "site": "oceanservice.noaa.gov",
+   "title": "What is the highest point on Earth as measured from Earth's center?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.britannica.com/place/Mount-Everest",
+   "site": "britannica.com",
+   "title": "Mount Everest | Height, Map, Deaths, Facts, & Climbers | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Extremes_on_Earth",
+   "title": "Extremes on Earth - Wikipedia",
+   "start": 12567,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "- The point farthest from Earth's centre is the summit of Chimborazo[12] in Ecuador, at 6,384.4 km (3,967.1 mi) from Earth's centre; the peak's elevation relative to sea level is 6,263.47 m (20,549 ft).[e] Because Earth is an oblate spheroid rather than a perfect sphere, it is wider at the equator and narrower toward each pole. Therefore, the summit of Chimborazo, which is near the Equator, is farther away from Earth's centre than the summit of Mount Everest is; the latter is 2,168 m (7,112.9 ft) closer, at 6,382.3 km (3,965.8 mi) from Earth's centre. Peru's Huascarán (at 6,768 m or 22,205 ft) contends closely with Chimborazo, though the former is a mere 10 m (33 ft) closer to the Earth's centre."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Extremes_on_Earth",
+   "title": "Extremes on Earth - Wikipedia",
+   "start": 20062,
+   "context": "",
+   "header": "",
+   "words": 145,
+   "text": "- The point on the surface of Earth's crust closest to the Earth's centre (interpreted as a land surface or sea floor) is the bottom of Litke Deep, in the Arctic Ocean, at 6,351.7043 km (3,947 mi) from Earth's centre; the deep's depth relative to sea level is 5,449 m (17,877 ft). Because Earth is an oblate spheroid rather than a perfect sphere, it is wider at the equator and narrower toward each pole. Therefore, the bottom of Litke Deep, which is near the North Pole, is closer to Earth's centre than the bottom of Challenger Deep is; the latter is 14.7268 km (48,316.3 ft) further, at 6,366.4311 km (3,955.9 mi) from Earth's centre.[35] Molloy Deep, also in Arctic Ocean (at 6,357.5178 km or 3,950 mi) from Earth's centre contends closely with Litke Deep, the difference from Earth's centre being just 389 m (1,276 ft)."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
+   "title": "List of highest mountains on Earth - Wikipedia",
+   "start": 4516,
+   "context": "",
+   "header": "",
+   "words": 95,
+   "text": "The highest mountains above sea level are also not those with peaks farthest from the centre of the Earth, because the shape of the Earth is not spherical. Sea level closer to the equator is several kilometres farther from the centre of the Earth. The summit of Chimborazo, Ecuador's tallest mountain, is usually considered to be the farthest point from the Earth's centre, although the southern summit of Peru's tallest mountain, Huascarán, is another contender.[7] Both have elevations above sea level more than 2 km (1.2 mi) less than that of Everest.\nGeographical distribution\n[edit]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Chimborazo",
+   "title": "Chimborazo - Wikipedia",
+   "start": 738,
+   "context": "",
+   "header": "",
+   "words": 95,
+   "text": "Chimborazo (Spanish: [tʃimboˈɾaso] ⓘ) is a stratovolcano in Ecuador and the Cordillera Occidental range of the Andes. Its last known eruption is believed to have occurred around AD 550.[4]\nChimborazo is the highest mountain in Ecuador and the 39th-highest peak in the entire Andes. Although not the tallest mountain on Earth relative to sea level—it reaches a height of 6,263 m (20,548 ft), well below that of Mount Everest at 8,849 m (29,032 ft)—its summit is the farthest point on Earth's surface from its center due to its location along the equatorial bulge.[5]\nEtymology\n[edit]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Chimborazo",
+   "title": "Chimborazo - Wikipedia",
+   "start": 5499,
+   "context": "",
+   "header": "",
+   "words": 138,
+   "text": "As a result of the oblate spheroid shape of the planet Earth, which is thicker at the Equator than it is from pole to pole, the summit of Chimborazo is the fixed point on Earth that has the utmost distance from the center.[note 4] Chimborazo is one degree south of the Equator and the Earth's diameter at the Equator is greater than at the latitude of Everest (8,848 m (29,029 ft) above sea level), nearly 28° north, with sea level also elevated. Despite being 2,585 m (8,481 ft) lower in elevation above sea level, it is 6,384.4 km (3,967.1 mi) from the Earth's center, 2.1 km (1.3 mi) farther than the summit of Everest (6,382.3 km (3,965.8 mi) from the Earth's center).[note 5] However, by height above sea level, Chimborazo is not the highest peak of the Andes."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Chimborazo",
+   "title": "Chimborazo - Wikipedia",
+   "start": 5029,
+   "context": "",
+   "header": "",
+   "words": 79,
+   "text": "Elevation\n[edit]\nWith an elevation of 6,263 m (20,548 ft),[note 1] Chimborazo is the highest mountain in Ecuador and the Andes north of Peru; it is higher than any more northerly summit in the Americas.\nFarthest point from Earth's center\n[edit]\n\nThe summit of Mount Everest is higher above sea level, but the summit of Chimborazo is widely reported to be the farthest point on the surface from Earth's center,[16][17][note 3] with Huascarán in Peru a very close second."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Extremes_on_Earth",
+   "title": "Extremes on Earth - Wikipedia",
+   "start": 34476,
+   "context": "",
+   "header": "",
+   "words": 153,
+   "text": "Centre\n[edit]\nSince the Earth is a spheroid, its centre (the core) is thousands of kilometres beneath its crust. Still, there have been attempts to define various \"centrepoints\" on the Earth's surface.\n- The centre of the standard geographic model as viewed on a traditional world map is the point 0°, 0° (the coordinates of zero degrees latitude by zero degrees longitude), which is located in the Atlantic Ocean about 614 km (382 mi) south of Accra, Ghana, in the Gulf of Guinea. It lies at the intersection of the Equator and the Prime Meridian, is marked with a buoy, and is sometimes called Null Island. However, the selection of the Prime Meridian as the 0° longitude meridian depended on cultural and historical factors and is therefore geographically arbitrary (any of the Earth's meridians could, in principle, be defined as 0° longitude); consequently, the position of the \"Null Island\" centrepoint is also arbitrary."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
+   "title": "List of highest mountains on Earth - Wikipedia",
+   "start": 13148,
+   "context": "External links",
+   "header": "",
+   "words": 54,
+   "text": "- Prominence lists (including all mountains in the world with >1,450m prominence)\n- Alpine Club Himalayan index (Especially informative for history of ascents and location of obscure peaks)\n- BlankontheMap site on mountains of Northern Kashmir (in French)\n- Hispar area: expedition reports and maps\n- List of highest mountains down to 6750 metres"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy is the summit of Mount Everest the point on Earth's surface farthest from the planet's centre?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Extremes on Earth - Wikipedia)\n- The point farthest from Earth's centre is the summit of Chimborazo[12] in Ecuador, at 6,384.4 km (3,967.1 mi) from Earth's centre; the peak's elevation relative to sea level is 6,263.47 m (20,549 ft).[e] Because Earth is an oblate spheroid rather than a perfect sphere, it is wider at the equator and narrower toward each pole. Therefore, the summit of Chimborazo, which is near the Equator, is farther away from Earth's centre than the summit of Mount Everest is; the latter is 2,168 m (7,112.9 ft) closer, at 6,382.3 km (3,965.8 mi) from Earth's centre. Peru's Huascarán (at 6,768 m or 22,205 ft) contends closely with Chimborazo, though the former is a mere 10 m (33 ft) closer to the Earth's centre.\n\n[P2] (from Extremes on Earth - Wikipedia)\n- The point on the surface of Earth's crust closest to the Earth's centre (interpreted as a land surface or sea floor) is the bottom of Litke Deep, in the Arctic Ocean, at 6,351.7043 km (3,947 mi) from Earth's centre; the deep's depth relative to sea level is 5,449 m (17,877 ft). Because Earth is an oblate spheroid rather than a perfect sphere, it is wider at the equator and narrower toward each pole. Therefore, the bottom of Litke Deep, which is near the North Pole, is closer to Earth's centre than the bottom of Challenger Deep is; the latter is 14.7268 km (48,316.3 ft) further, at 6,366.4311 km (3,955.9 mi) from Earth's centre.[35] Molloy Deep, also in Arctic Ocean (at 6,357.5178 km or 3,950 mi) from Earth's centre contends closely with Litke Deep, the difference from Earth's centre being just 389 m (1,276 ft).\n\n[P3] (from List of highest mountains on Earth - Wikipedia)\nThe highest mountains above sea level are also not those with peaks farthest from the centre of the Earth, because the shape of the Earth is not spherical. Sea level closer to the equator is several kilometres farther from the centre of the Earth. The summit of Chimborazo, Ecuador's tallest mountain, is usually considered to be the farthest point from the Earth's centre, although the southern summit of Peru's tallest mountain, Huascarán, is another contender.[7] Both have elevations above sea level more than 2 km (1.2 mi) less than that of Everest.\nGeographical distribution\n[edit]\n\n[P4] (from Chimborazo - Wikipedia)\nChimborazo (Spanish: [tʃimboˈɾaso] ⓘ) is a stratovolcano in Ecuador and the Cordillera Occidental range of the Andes. Its last known eruption is believed to have occurred around AD 550.[4]\nChimborazo is the highest mountain in Ecuador and the 39th-highest peak in the entire Andes. Although not the tallest mountain on Earth relative to sea level—it reaches a height of 6,263 m (20,548 ft), well below that of Mount Everest at 8,849 m (29,032 ft)—its summit is the farthest point on Earth's surface from its center due to its location along the equatorial bulge.[5]\nEtymology\n[edit]\n\n[P5] (from Chimborazo - Wikipedia)\nAs a result of the oblate spheroid shape of the planet Earth, which is thicker at the Equator than it is from pole to pole, the summit of Chimborazo is the fixed point on Earth that has the utmost distance from the center.[note 4] Chimborazo is one degree south of the Equator and the Earth's diameter at the Equator is greater than at the latitude of Everest (8,848 m (29,029 ft) above sea level), nearly 28° north, with sea level also elevated. Despite being 2,585 m (8,481 ft) lower in elevation above sea level, it is 6,384.4 km (3,967.1 mi) from the Earth's center, 2.1 km (1.3 mi) farther than the summit of Everest (6,382.3 km (3,965.8 mi) from the Earth's center).[note 5] However, by height above sea level, Chimborazo is not the highest peak of the Andes.\n\n[P6] (from Chimborazo - Wikipedia)\nElevation\n[edit]\nWith an elevation of 6,263 m (20,548 ft),[note 1] Chimborazo is the highest mountain in Ecuador and the Andes north of Peru; it is higher than any more northerly summit in the Americas.\nFarthest point from Earth's center\n[edit]\n\nThe summit of Mount Everest is higher above sea level, but the summit of Chimborazo is widely reported to be the farthest point on the surface from Earth's center,[16][17][note 3] with Huascarán in Peru a very close second.\n\n[P7] (from Extremes on Earth - Wikipedia)\nCentre\n[edit]\nSince the Earth is a spheroid, its centre (the core) is thousands of kilometres beneath its crust. Still, there have been attempts to define various \"centrepoints\" on the Earth's surface.\n- The centre of the standard geographic model as viewed on a traditional world map is the point 0°, 0° (the coordinates of zero degrees latitude by zero degrees longitude), which is located in the Atlantic Ocean about 614 km (382 mi) south of Accra, Ghana, in the Gulf of Guinea. It lies at the intersection of the Equator and the Prime Meridian, is marked with a buoy, and is sometimes called Null Island. However, the selection of the Prime Meridian as the 0° longitude meridian depended on cultural and historical factors and is therefore geographically arbitrary (any of the Earth's meridians could, in principle, be defined as 0° longitude); consequently, the position of the \"Null Island\" centrepoint is also arbitrary.\n\n[P8] (from List of highest mountains on Earth - Wikipedia; External links)\n- Prominence lists (including all mountains in the world with >1,450m prominence)\n- Alpine Club Himalayan index (Especially informative for history of ascents and location of obscure peaks)\n- BlankontheMap site on mountains of Northern Kashmir (in French)\n- Hispar area: expedition reports and maps\n- List of highest mountains down to 6750 metres\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2019,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1467,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 53.1
+}

@@ -1,0 +1,701 @@
+{
+ "id": "gen-151",
+ "question": "Who finished runner-up in the men's race at the 2025 Boston Marathon?",
+ "category": "recent",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Who finished runner-up in the men's race at the 2025 Boston Marathon?",
+  "finished runner-up men's race 2025 Boston Marathon"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Who finished runner-up in the men's race at the 2025 Boston Marathon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.415,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Who finished runner-up in the men's race at the 2025 Boston Marathon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.234,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "finished runner-up men's race 2025 Boston Marathon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.286,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "finished runner-up men's race 2025 Boston Marathon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.468,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 6.0,
+ "search_results": {
+  "Who finished runner-up in the men's race at the 2025 Boston Marathon?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Boston_Marathon",
+    "title": "Boston Marathon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://mshale.com/2025/04/22/the-runners-are-coming-sharon-lokedi-of-kenya-breaks-boston-marathon-course-record-john-korir-takes-mens-race/",
+    "title": "‘The runners are coming': Sharon Lokedi of Kenya breaks Boston...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Marathon",
+    "title": "Marathon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.baa.org/races/boston-marathon/",
+    "title": "Boston Marathon - Boston Athletic Association",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/2026_London_Marathon",
+    "title": "2026 London Marathon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.usatoday.com/story/sports/2025/04/20/boston-marathon-mens-womens-favorites/83143163007/",
+    "title": "Who will win Boston Marathon? A look at men's, women's favorites",
+    "provider": "ddgs"
+   }
+  ],
+  "finished runner-up men's race 2025 Boston Marathon": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Boston_Marathon",
+    "title": "Boston Marathon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.usatoday.com/story/sports/2025/04/20/boston-marathon-mens-womens-favorites/83143163007/",
+    "title": "Who will win Boston Marathon? A look at men's, women's favorites",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Marathon",
+    "title": "Marathon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.boston.com/community/why-im-running/2025/03/23/addi-and-brian-st-jean/",
+    "title": "This duo is running for The Home for Little Wanderers",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/2026_London_Marathon",
+    "title": "2026 London Marathon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.nyrr.org/tcsnycmarathon",
+    "title": "TCS New York City Marathon",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.usatoday.com/story/sports/2025/04/20/boston-marathon-mens-womens-favorites/83143163007/",
+   "site": "usatoday.com",
+   "title": "Who will win Boston Marathon? A look at men's, women's favorites",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://mshale.com/2025/04/22/the-runners-are-coming-sharon-lokedi-of-kenya-breaks-boston-marathon-course-record-john-korir-takes-mens-race/",
+   "site": "mshale.com",
+   "title": "‘The runners are coming': Sharon Lokedi of Kenya breaks Boston...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.boston.com/community/why-im-running/2025/03/23/addi-and-brian-st-jean/",
+   "site": "boston.com",
+   "title": "This duo is running for The Home for Little Wanderers",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.baa.org/races/boston-marathon/",
+   "site": "baa.org",
+   "title": "Boston Marathon - Boston Athletic Association",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Marathon",
+   "site": "en.wikipedia.org",
+   "title": "Marathon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 90938
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/2026_London_Marathon",
+   "site": "en.wikipedia.org",
+   "title": "2026 London Marathon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12891
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Boston_Marathon",
+   "site": "en.wikipedia.org",
+   "title": "Boston Marathon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 57261
+  },
+  {
+   "rank": 8,
+   "url": "https://www.nyrr.org/tcsnycmarathon",
+   "site": "nyrr.org",
+   "title": "TCS New York City Marathon",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Boston_Marathon",
+   "title": "Boston Marathon - Wikipedia",
+   "start": 49483,
+   "context": "- 1 2",
+   "header": "",
+   "words": 137,
+   "text": "- ↑ Doyle, Peyton (April 17, 2023). \"Zachary Stinson and Alicia Dana take Boston Marathon handcycle titles: Dana set a course record for women's handcycling\". Boston.com. Archived from the original on December 6, 2023. Retrieved April 18, 2023.\n- ↑ Jan, Paras (April 22, 2025). \"2025 Boston Marathon: Sharon Lokedi Sets A New Record, John Korir Creates Historic Legacy\".\n- ↑ Jimmy Golen for The Associated Press (2007). \"Astronaut to run Boston Marathon — in space\". NBC News. Archived from the original on January 4, 2014. Retrieved December 19, 2007.\n- ↑ NASA (2007). \"NASA Astronaut to Run Boston Marathon in Space\". NASA. Archived from the original on November 9, 2007. Retrieved December 19, 2007.\n- ↑ Lorge Butler, Sarah (May 8, 2024). \"Controversy Arises Over Boston's Moving 6-Hour Results Cutoff\". Runner's World. Retrieved December 31, 2024."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Boston_Marathon",
+   "title": "Boston Marathon - Wikipedia",
+   "start": 16,
+   "context": "Boston Marathon",
+   "header": "",
+   "words": 78,
+   "text": "| Boston Marathon |  | \n|---|---|\n|  Current logo, introduced in June 2024[1] |  | \n| Date | Usually the third Monday of April (Patriots' Day) | \n| Location | Eastern Massachusetts, ending in Boston | \n| Event type | Road | \n| Distance | Marathon | \n| Established | 1897 | \n| Course records | Men: 2:01:52 (2026) John Korir Women: 2:17:22 (2025) Sharon Lokedi | \n| Website | www.baa.org/races/boston-marathon | \n|  2026 Boston Marathon |  |"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Boston_Marathon",
+   "title": "Boston Marathon - Wikipedia",
+   "start": 34896,
+   "context": "References",
+   "header": "",
+   "words": 121,
+   "text": "- ↑ \"Boston Marathon Race Statistics, 2015\". Race Statistics, 2015. Boston Athletic Association. Archived from the original on May 7, 2015. Retrieved May 10, 2015.\n- ↑ Ronto, Paul (January 26, 2024). \"The Complete Boston Marathon Database [374 Stats and Facts]\".\n- ↑ \"Against the Wind: Racing the Wind 2\". July 27, 2011. Archived from the original on July 27, 2011. Retrieved April 7, 2025.\n- ↑ \"Bobbi Gibb: The Boston Marathon pioneer who raced a lie\". BBC Sport. August 28, 2023. Retrieved July 29, 2026.\n- ↑ \"Boston Marathon\".\n- ↑ Graham, Tim (November 24, 2011). \"Pollow takes third consecutive Turkey Trot amid the goofballs\". The Buffalo News. Archived from the original on November 26, 2011. Retrieved November 24, 2011."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Marathon",
+   "title": "Marathon - Wikipedia",
+   "start": 57431,
+   "context": "References",
+   "header": "",
+   "words": 127,
+   "text": "- ↑ Boswell, Rachel; Lorge Butler, Rachel (12 August 2024). \"Tamirat Tola steps in as Ethiopia's reserve – and breaks the Olympic marathon record\". Runner's World. Retrieved 29 October 2024.\n- ↑ \"Paris 2024 - Women's Marathon - Results\" (PDF). Olympics.com. 11 August 2024. Archived from the original (PDF) on 11 August 2024. Retrieved 11 August 2024.\n- ↑ Warner, Gregory (1 November 2013). \"How One Kenyan Tribe Produces The World's Best Runners\". NPR.\n- ↑ \"Finish Area | Boston Athletic Association\". www.baa.org. Archived from the original on 2 September 2025. Retrieved 22 September 2025.\n- ↑ \"Track and Field Athletics\". The World 1910 Almanac and Encyclopedia. New York: Press Publishing Company. 1909. pp. 384–385. Archived from the original on 9 May 2016. Retrieved 13 December 2015."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/2026_London_Marathon",
+   "title": "2026 London Marathon - Wikipedia",
+   "start": 2496,
+   "context": "",
+   "header": "",
+   "words": 103,
+   "text": "The event received 1,133,813 ballots for entry. It was a new world record for entrants to a marathon, surpassing the 840,318 applications from the 2025 London Marathon.[6]\nElite races\n[edit]\nMen\n[edit]\nBy five kilometres into the men's race, a group of six runners had separated from the rest of the pack. Sawe, the defending champion, was joined by Paris Olympic champion Tamirat Tola, world cross country champion Jacob Kiplimo, marathon debutant Yomif Kejelcha, Deresa Geleta, and Amos Kipruto.[7] They were led by a group of pacers through the half marathon in one hour and 29 seconds, aligned with the 60:30 target pace.[8]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Marathon",
+   "title": "Marathon - Wikipedia",
+   "start": 26781,
+   "context": "",
+   "header": "",
+   "words": 170,
+   "text": "World leading times\n[edit]\nMen\n[edit]\nWomen\n[edit]\nOldest marathoner\n[edit]\nFauja Singh, then 100, finished the Toronto Waterfront Marathon, becoming the first centenarian ever to officially complete that distance. Singh, a British citizen, finished the race on 16 October 2011 with a time of 8:11:05.9, making him the oldest marathoner.[125] Because Singh could not produce a birth certificate from rural 1911 Colonial India, the place of his birth, his age could not be verified and his record was not accepted by the official governing body World Masters Athletics.\nJohnny Kelley ran his last full Boston Marathon at the documented age of 84 in 1992. He previously had won the Boston Marathon in 1935 and 1945. Between 1934 and 1950, Johnny finished in the top five 15 times, consistently running in the 2:30s and finishing in second place a record seven times at Boston. A fixture at Boston for more than a half century, his 1992 61st start and 58th finish in Boston is a record which still stands today."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/2026_London_Marathon",
+   "title": "2026 London Marathon - Wikipedia",
+   "start": 5409,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "A total of 59,830 runners finished the race, setting a new Guinness World Record for the largest marathon and beating the 2025 New York City Marathon's 59,226 finishers. Though not yet officially announced, the 2027 London Marathon had been rumoured to be the first World Marathon Major to separate into two races held over two days to accommodate larger crowd sizes.[13] An estimated 800,000 spectators attended the race live in London.[14]\nParticipant data\n[edit]\nThe 2026 London Marathon finishers had a gender split of 59.7% men and 40.1% women. Among the general participants the average finish time was 4:36:28, the fastest age group being those aged 40-44. 68% of finishers were from the United Kingdom. [15] 88 year old Harry Newton was the oldest participant, with a total of 37 people over the age of 80 entered in the race. [16]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Marathon",
+   "title": "Marathon - Wikipedia",
+   "start": 35114,
+   "context": "",
+   "header": "",
+   "words": 105,
+   "text": "In 2024, Belgian Hilde Dosogne ran a marathon every day of the year. On 31 December, the 55-year-old ran her 366th and last marathon, a record for a woman (accounting for 15,445 kilometres, 22 pairs of shoes and 15 falls).[163]\nSome runners compete to run the same marathons for the most consecutive years. For example, Johnny Kelley completed 58 Boston Marathons (he entered the race 61 times).[164][circular reference][165] Currently, the longest consecutive streak of Boston Marathon finishes—45 in a row—is held by Bennett Beach, of Bethesda, Maryland.[166]\nOlympic medalists\n[edit]\nMen\n[edit]\nWomen\n[edit]\nWorld Championship medalists\n[edit]\nMen\n[edit]\nWomen\n[edit]\nGeneral participation\n[edit]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWho finished runner-up in the men's race at the 2025 Boston Marathon?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Boston Marathon - Wikipedia; - 1 2)\n- ↑ Doyle, Peyton (April 17, 2023). \"Zachary Stinson and Alicia Dana take Boston Marathon handcycle titles: Dana set a course record for women's handcycling\". Boston.com. Archived from the original on December 6, 2023. Retrieved April 18, 2023.\n- ↑ Jan, Paras (April 22, 2025). \"2025 Boston Marathon: Sharon Lokedi Sets A New Record, John Korir Creates Historic Legacy\".\n- ↑ Jimmy Golen for The Associated Press (2007). \"Astronaut to run Boston Marathon — in space\". NBC News. Archived from the original on January 4, 2014. Retrieved December 19, 2007.\n- ↑ NASA (2007). \"NASA Astronaut to Run Boston Marathon in Space\". NASA. Archived from the original on November 9, 2007. Retrieved December 19, 2007.\n- ↑ Lorge Butler, Sarah (May 8, 2024). \"Controversy Arises Over Boston's Moving 6-Hour Results Cutoff\". Runner's World. Retrieved December 31, 2024.\n\n[P2] (from Boston Marathon - Wikipedia; Boston Marathon)\n| Boston Marathon |  | \n|---|---|\n|  Current logo, introduced in June 2024[1] |  | \n| Date | Usually the third Monday of April (Patriots' Day) | \n| Location | Eastern Massachusetts, ending in Boston | \n| Event type | Road | \n| Distance | Marathon | \n| Established | 1897 | \n| Course records | Men: 2:01:52 (2026) John Korir Women: 2:17:22 (2025) Sharon Lokedi | \n| Website | www.baa.org/races/boston-marathon | \n|  2026 Boston Marathon |  |\n\n[P3] (from Boston Marathon - Wikipedia; References)\n- ↑ \"Boston Marathon Race Statistics, 2015\". Race Statistics, 2015. Boston Athletic Association. Archived from the original on May 7, 2015. Retrieved May 10, 2015.\n- ↑ Ronto, Paul (January 26, 2024). \"The Complete Boston Marathon Database [374 Stats and Facts]\".\n- ↑ \"Against the Wind: Racing the Wind 2\". July 27, 2011. Archived from the original on July 27, 2011. Retrieved April 7, 2025.\n- ↑ \"Bobbi Gibb: The Boston Marathon pioneer who raced a lie\". BBC Sport. August 28, 2023. Retrieved July 29, 2026.\n- ↑ \"Boston Marathon\".\n- ↑ Graham, Tim (November 24, 2011). \"Pollow takes third consecutive Turkey Trot amid the goofballs\". The Buffalo News. Archived from the original on November 26, 2011. Retrieved November 24, 2011.\n\n[P4] (from Marathon - Wikipedia; References)\n- ↑ Boswell, Rachel; Lorge Butler, Rachel (12 August 2024). \"Tamirat Tola steps in as Ethiopia's reserve – and breaks the Olympic marathon record\". Runner's World. Retrieved 29 October 2024.\n- ↑ \"Paris 2024 - Women's Marathon - Results\" (PDF). Olympics.com. 11 August 2024. Archived from the original (PDF) on 11 August 2024. Retrieved 11 August 2024.\n- ↑ Warner, Gregory (1 November 2013). \"How One Kenyan Tribe Produces The World's Best Runners\". NPR.\n- ↑ \"Finish Area | Boston Athletic Association\". www.baa.org. Archived from the original on 2 September 2025. Retrieved 22 September 2025.\n- ↑ \"Track and Field Athletics\". The World 1910 Almanac and Encyclopedia. New York: Press Publishing Company. 1909. pp. 384–385. Archived from the original on 9 May 2016. Retrieved 13 December 2015.\n\n[P5] (from 2026 London Marathon - Wikipedia)\nThe event received 1,133,813 ballots for entry. It was a new world record for entrants to a marathon, surpassing the 840,318 applications from the 2025 London Marathon.[6]\nElite races\n[edit]\nMen\n[edit]\nBy five kilometres into the men's race, a group of six runners had separated from the rest of the pack. Sawe, the defending champion, was joined by Paris Olympic champion Tamirat Tola, world cross country champion Jacob Kiplimo, marathon debutant Yomif Kejelcha, Deresa Geleta, and Amos Kipruto.[7] They were led by a group of pacers through the half marathon in one hour and 29 seconds, aligned with the 60:30 target pace.[8]\n\n[P6] (from Marathon - Wikipedia)\nWorld leading times\n[edit]\nMen\n[edit]\nWomen\n[edit]\nOldest marathoner\n[edit]\nFauja Singh, then 100, finished the Toronto Waterfront Marathon, becoming the first centenarian ever to officially complete that distance. Singh, a British citizen, finished the race on 16 October 2011 with a time of 8:11:05.9, making him the oldest marathoner.[125] Because Singh could not produce a birth certificate from rural 1911 Colonial India, the place of his birth, his age could not be verified and his record was not accepted by the official governing body World Masters Athletics.\nJohnny Kelley ran his last full Boston Marathon at the documented age of 84 in 1992. He previously had won the Boston Marathon in 1935 and 1945. Between 1934 and 1950, Johnny finished in the top five 15 times, consistently running in the 2:30s and finishing in second place a record seven times at Boston. A fixture at Boston for more than a half century, his 1992 61st start and 58th finish in Boston is a record which still stands today.\n\n[P7] (from 2026 London Marathon - Wikipedia)\nA total of 59,830 runners finished the race, setting a new Guinness World Record for the largest marathon and beating the 2025 New York City Marathon's 59,226 finishers. Though not yet officially announced, the 2027 London Marathon had been rumoured to be the first World Marathon Major to separate into two races held over two days to accommodate larger crowd sizes.[13] An estimated 800,000 spectators attended the race live in London.[14]\nParticipant data\n[edit]\nThe 2026 London Marathon finishers had a gender split of 59.7% men and 40.1% women. Among the general participants the average finish time was 4:36:28, the fastest age group being those aged 40-44. 68% of finishers were from the United Kingdom. [15] 88 year old Harry Newton was the oldest participant, with a total of 37 people over the age of 80 entered in the race. [16]\n\n[P8] (from Marathon - Wikipedia)\nIn 2024, Belgian Hilde Dosogne ran a marathon every day of the year. On 31 December, the 55-year-old ran her 366th and last marathon, a record for a woman (accounting for 15,445 kilometres, 22 pairs of shoes and 15 falls).[163]\nSome runners compete to run the same marathons for the most consecutive years. For example, Johnny Kelley completed 58 Boston Marathons (he entered the race 61 times).[164][circular reference][165] Currently, the longest consecutive streak of Boston Marathon finishes—45 in a row—is held by Bennett Beach, of Bethesda, Maryland.[166]\nOlympic medalists\n[edit]\nMen\n[edit]\nWomen\n[edit]\nWorld Championship medalists\n[edit]\nMen\n[edit]\nWomen\n[edit]\nGeneral participation\n[edit]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2282,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1730,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 10.4
+}

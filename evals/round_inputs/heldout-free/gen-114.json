@@ -1,0 +1,691 @@
+{
+ "id": "gen-114",
+ "question": "Which IUCN Red List category is abbreviated EW?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which IUCN Red List category is abbreviated EW?",
+  "IUCN Red List category abbreviated EW"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "IUCN Red List category abbreviated EW",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.153,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Which IUCN Red List category is abbreviated EW?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.563,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which IUCN Red List category is abbreviated EW?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 48.708,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "IUCN Red List category abbreviated EW",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 54.542,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 8,
+ "wikimedia_wait_seconds": 54.0,
+ "search_results": {
+  "Which IUCN Red List category is abbreviated EW?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Conservation_status",
+    "title": "Conservation status",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/IUCN_Red_List",
+    "title": "IUCN Red List - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Tibetan_partridge",
+    "title": "Tibetan partridge",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://kids.kiddle.co/IUCN_Red_List",
+    "title": "IUCN Red List Facts for Kids",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Coyote",
+    "title": "Coyote",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.iucnredlist.org/",
+    "title": "IUCN Red List of Threatened Species",
+    "provider": "ddgs"
+   }
+  ],
+  "IUCN Red List category abbreviated EW": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Conservation_status",
+    "title": "Conservation status",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/IUCN_Red_List",
+    "title": "IUCN Red List - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Tibetan_partridge",
+    "title": "Tibetan partridge",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.iucnredlist.org/",
+    "title": "IUCN Red List of Threatened Species",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Coyote",
+    "title": "Coyote",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://iucn.org/resources/conservation-tool/iucn-red-list-threatened-species",
+    "title": "IUCN Red List of Threatened Species",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/IUCN_Red_List",
+   "site": "en.wikipedia.org",
+   "title": "IUCN Red List - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17091
+  },
+  {
+   "rank": 2,
+   "url": "https://www.iucnredlist.org/",
+   "site": "iucnredlist.org",
+   "title": "IUCN Red List of Threatened Species",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://kids.kiddle.co/IUCN_Red_List",
+   "site": "kids.kiddle.co",
+   "title": "IUCN Red List Facts for Kids",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://iucn.org/resources/conservation-tool/iucn-red-list-threatened-species",
+   "site": "iucn.org",
+   "title": "IUCN Red List of Threatened Species",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Conservation_status",
+   "site": "en.wikipedia.org",
+   "title": "Conservation status",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11138
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Coyote",
+   "site": "en.wikipedia.org",
+   "title": "Coyote",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 112936
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Tibetan_partridge",
+   "site": "en.wikipedia.org",
+   "title": "Tibetan partridge",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 7112
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/IUCN_Red_List",
+   "title": "IUCN Red List - Wikipedia",
+   "start": 608,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "The International Union for Conservation of Nature (IUCN) Red List of Threatened Species, also known as the IUCN Red List or Red Data Book, founded in 1964, is an inventory of the global conservation status and extinction risk of biological species.[1] A series of Regional Red Lists, which assess the risk of extinction to species within a political management unit, are also produced by countries and organizations.\nThe goals of the Red List are to provide scientifically based information on the status of species and subspecies at a global level, to draw attention to the magnitude and importance of threatened biodiversity, to influence national and international policy and decision-making, and to provide information to guide actions to conserve biological diversity.[2]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/IUCN_Red_List",
+   "title": "IUCN Red List - Wikipedia",
+   "start": 3864,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "On 12 September 2007, the World Conservation Union (IUCN) released the 2007 IUCN Red List of Threatened Species. In this release, they have raised their classification of both the western lowland gorilla (Gorilla gorilla gorilla) and the Cross River gorilla (Gorilla gorilla diehli) from endangered to critically endangered, which is the last category before extinct in the wild, due to Ebola virus and poaching, along with other factors. Russ Mittermeier, chief of Swiss-based IUCN's Primate Specialist Group, stated that 16,306 species are endangered with extinction, 188 more than in 2006 (total of 41,415 species on the Red List). The Red List includes the Sumatran orangutan (Pongo abelii) in the Critically Endangered category and the Bornean orangutan (Pongo pygmaeus) in the Endangered category.[15]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Conservation_status",
+   "title": "Conservation status - Wikipedia",
+   "start": 1004,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "International systems\n[edit]\nIUCN Red List of Threatened Species\n[edit]\nThe IUCN Red List of Threatened Species by the International Union for Conservation of Nature is the best known worldwide conservation status listing and ranking system. Species are classified by the IUCN Red List into nine groups set through criteria such as rate of decline, population size, area of geographic distribution, and degree of population and distribution fragmentation.[1][2]\nAlso included are species that have gone extinct since 1500 CE.[3] When discussing the IUCN Red List, the official term \"threatened\" is a grouping of three categories: critically endangered, endangered, and vulnerable.\n- Extinct (EX) – There are no known living individuals\n- Extinct in the wild (EW) – Known only to survive in captivity, or as a naturalized population outside its historic range"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/IUCN_Red_List",
+   "title": "IUCN Red List - Wikipedia",
+   "start": 13388,
+   "context": "Citations",
+   "header": "",
+   "words": 178,
+   "text": "- ↑ Guidelines for Using the IUCN Red List Categories and Criteria (PDF), Version 13, IUCN, March 2017, archived (PDF) from the original on 23 April 2018, retrieved 4 January 2018\n- 1 2 3 Mace, Georgina M.; Collar, Nigel J.; Gaston, Kevin J.; Hilton-Taylor, Craig; Akçakaya, H. Resit; Leader-Williams, Nigel; Milner-Gulland, E.J.; Stuart, Simon N. (December 2008). \"Quantification of Extinction Risk: IUCN's System for Classifying Threatened Species\". Conservation Biology. 22 (6): 1424–1442. Bibcode:2008ConBi..22.1424M. doi:10.1111/j.1523-1739.2008.01044.x. PMID 18847444. S2CID 37234648.\n- ↑ IUCN Red List Categories and Criteria (PDF) (Version 3.1 Second ed.). 2012 International Union for Conservation of Nature and Natural Resources. 2012. ISBN 978-2-8317-1435-6. Archived (PDF) from the original on 1 March 2019. Retrieved 3 July 2026.\n- ↑ Butchart, S. H. M.; Stattersfield, A. J.; Brooks, Thomas M. (5 June 2006). Kirwan, Guy M. (ed.). \"Going or gone: defining 'Possibly Extinct' species to give a truer picture of recent extinctions\". Bulletin of the British Ornithologists' Club. 126A: 7–24. Archived from the original on 5 August 2020. Retrieved 11 December 2019 – via the Biodiversity Heritage Library."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Conservation_status",
+   "title": "Conservation status - Wikipedia",
+   "start": 8571,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "- Red (\"say no\" or \"avoid\")\n- Yellow or orange (\"think twice\", \"good alternatives\" or \"some concerns\")\n- Green (\"best seafood choices\")[11]\nThe categories do not simply reflect the imperilment of individual species, but also consider the environmental impacts of how and where they are fished, such as through bycatch or ocean bottom trawlers. Often groups of species are assessed rather than individual species (e.g. squid, prawns).\nThe Marine Conservation Society has five levels of ratings for seafood species, as displayed on their FishOnline website.[12]\nSee also\n[edit]\nReferences\n[edit]\n- ↑ Categories and Criteria The IUCN Red List of Threatened Species. Retrieved 18 September 2015.\n- ↑ IUCN. (2012) IUCN Red List Categories and Criteria: Version 3.1 Archived 2016-01-28 at the Wayback Machine Second edition. Gland, Switzerland and Cambridge, UK. ISBN 9782831714356."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Conservation_status",
+   "title": "Conservation status - Wikipedia",
+   "start": 3271,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "NatureServe conservation status focuses on Latin America, the United States, Canada, and the Caribbean. It has been developed by scientists from NatureServe, The Nature Conservancy, and a network of natural heritage programs and data centers. It is increasingly integrated with the IUCN Red List system. Its categories for species include: presumed extinct (GX), possibly extinct (GH), critically imperiled (G1), imperiled (G2), vulnerable (G3), apparently secure (G4), and secure (G5).[4] The system also allows ambiguous or uncertain ranks including inexact numeric ranks (e.g. G2?), and range ranks (e.g. G2G3) for when the exact rank is uncertain. NatureServe adds a qualifier for captive or cultivated only (C), which has a similar meaning to the IUCN Red List extinct in the wild (EW) status.[citation needed ]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Tibetan_partridge",
+   "title": "Tibetan partridge - Wikipedia",
+   "start": 5070,
+   "context": "",
+   "header": "",
+   "words": 129,
+   "text": "References\n[edit]\n- 1 2 BirdLife International (2016). \"Perdix hodgsoniae\". IUCN Red List of Threatened Species. 2016 e.T22678919A92794533. doi:10.2305/IUCN.UK.2016-3.RLTS.T22678919A92794533.en. Retrieved 13 November 2021.\n- ↑ Oates, EW (1898). A manual of the Game birds of India. Part 1. A J Combridge, Bombay. pp. 191–194.\n- ↑ Rasmussen PC & JC Anderton (2005). Birds of South Asia: The Ripley Guide. Volume 2. Smithsonian Institution & Lynx Edicions. p. 121.\n- 1 2 Hume, AO (1890). The nests and eggs of Indian Birds. Volume 3 (2nd ed.). R H Porter, London. pp. 438–439.\n- ↑ Hodgson, B.H. (1856). \"On a new Perdicine bird from Tibet\". Journal of the Asiatic Society of Bengal: 165–166.\n- ↑ Blanford WT (1898). Fauna of British India. Birds. Volume 4. Taylor and Francis, London. pp. 142–143."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Coyote",
+   "title": "Coyote - Wikipedia",
+   "start": 69668,
+   "context": "Explanatory notes",
+   "header": "",
+   "words": 130,
+   "text": "- ↑ For a full set of supporting references refer to the note (a) in the phylotree at Evolution of the wolf#Wolf-like canids\nCitations\n[edit]\n- ↑ Tedford, Wang & Taylor 2009, p. 131.\n- 1 2 3 Kays, R. (2020) [errata version of 2018 assessment]. \"Canis latrans\". IUCN Red List of Threatened Species. 2018 e.T3745A163508579. doi:10.2305/IUCN.UK.2018-2.RLTS.T3745A163508579.en. Retrieved November 11, 2021.\n- ↑ \"Canis latrans\". NatureServe Explorer. Retrieved April 17, 2024.\n- 1 2 3 James, Edwin; Long, Stephen H.; Say, Thomas; Adams, John (1823). Account of an expedition from Pittsburgh to the Rocky Mountains, performed in the years 1819 and '20. Vol. 1. London: Longman, Hurst, Pees, Orre, & Brown. pp. 168–174.\n- ↑ \"Canis latrans\". Fossilworks.org. Archived from the original on January 28, 2023. Retrieved December 17, 2021."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich IUCN Red List category is abbreviated EW?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from IUCN Red List - Wikipedia)\nThe International Union for Conservation of Nature (IUCN) Red List of Threatened Species, also known as the IUCN Red List or Red Data Book, founded in 1964, is an inventory of the global conservation status and extinction risk of biological species.[1] A series of Regional Red Lists, which assess the risk of extinction to species within a political management unit, are also produced by countries and organizations.\nThe goals of the Red List are to provide scientifically based information on the status of species and subspecies at a global level, to draw attention to the magnitude and importance of threatened biodiversity, to influence national and international policy and decision-making, and to provide information to guide actions to conserve biological diversity.[2]\n\n[P2] (from IUCN Red List - Wikipedia)\nOn 12 September 2007, the World Conservation Union (IUCN) released the 2007 IUCN Red List of Threatened Species. In this release, they have raised their classification of both the western lowland gorilla (Gorilla gorilla gorilla) and the Cross River gorilla (Gorilla gorilla diehli) from endangered to critically endangered, which is the last category before extinct in the wild, due to Ebola virus and poaching, along with other factors. Russ Mittermeier, chief of Swiss-based IUCN's Primate Specialist Group, stated that 16,306 species are endangered with extinction, 188 more than in 2006 (total of 41,415 species on the Red List). The Red List includes the Sumatran orangutan (Pongo abelii) in the Critically Endangered category and the Bornean orangutan (Pongo pygmaeus) in the Endangered category.[15]\n\n[P3] (from Conservation status - Wikipedia)\nInternational systems\n[edit]\nIUCN Red List of Threatened Species\n[edit]\nThe IUCN Red List of Threatened Species by the International Union for Conservation of Nature is the best known worldwide conservation status listing and ranking system. Species are classified by the IUCN Red List into nine groups set through criteria such as rate of decline, population size, area of geographic distribution, and degree of population and distribution fragmentation.[1][2]\nAlso included are species that have gone extinct since 1500 CE.[3] When discussing the IUCN Red List, the official term \"threatened\" is a grouping of three categories: critically endangered, endangered, and vulnerable.\n- Extinct (EX) – There are no known living individuals\n- Extinct in the wild (EW) – Known only to survive in captivity, or as a naturalized population outside its historic range\n\n[P4] (from IUCN Red List - Wikipedia; Citations)\n- ↑ Guidelines for Using the IUCN Red List Categories and Criteria (PDF), Version 13, IUCN, March 2017, archived (PDF) from the original on 23 April 2018, retrieved 4 January 2018\n- 1 2 3 Mace, Georgina M.; Collar, Nigel J.; Gaston, Kevin J.; Hilton-Taylor, Craig; Akçakaya, H. Resit; Leader-Williams, Nigel; Milner-Gulland, E.J.; Stuart, Simon N. (December 2008). \"Quantification of Extinction Risk: IUCN's System for Classifying Threatened Species\". Conservation Biology. 22 (6): 1424–1442. Bibcode:2008ConBi..22.1424M. doi:10.1111/j.1523-1739.2008.01044.x. PMID 18847444. S2CID 37234648.\n- ↑ IUCN Red List Categories and Criteria (PDF) (Version 3.1 Second ed.). 2012 International Union for Conservation of Nature and Natural Resources. 2012. ISBN 978-2-8317-1435-6. Archived (PDF) from the original on 1 March 2019. Retrieved 3 July 2026.\n- ↑ Butchart, S. H. M.; Stattersfield, A. J.; Brooks, Thomas M. (5 June 2006). Kirwan, Guy M. (ed.). \"Going or gone: defining 'Possibly Extinct' species to give a truer picture of recent extinctions\". Bulletin of the British Ornithologists' Club. 126A: 7–24. Archived from the original on 5 August 2020. Retrieved 11 December 2019 – via the Biodiversity Heritage Library.\n\n[P5] (from Conservation status - Wikipedia)\n- Red (\"say no\" or \"avoid\")\n- Yellow or orange (\"think twice\", \"good alternatives\" or \"some concerns\")\n- Green (\"best seafood choices\")[11]\nThe categories do not simply reflect the imperilment of individual species, but also consider the environmental impacts of how and where they are fished, such as through bycatch or ocean bottom trawlers. Often groups of species are assessed rather than individual species (e.g. squid, prawns).\nThe Marine Conservation Society has five levels of ratings for seafood species, as displayed on their FishOnline website.[12]\nSee also\n[edit]\nReferences\n[edit]\n- ↑ Categories and Criteria The IUCN Red List of Threatened Species. Retrieved 18 September 2015.\n- ↑ IUCN. (2012) IUCN Red List Categories and Criteria: Version 3.1 Archived 2016-01-28 at the Wayback Machine Second edition. Gland, Switzerland and Cambridge, UK. ISBN 9782831714356.\n\n[P6] (from Conservation status - Wikipedia)\nNatureServe conservation status focuses on Latin America, the United States, Canada, and the Caribbean. It has been developed by scientists from NatureServe, The Nature Conservancy, and a network of natural heritage programs and data centers. It is increasingly integrated with the IUCN Red List system. Its categories for species include: presumed extinct (GX), possibly extinct (GH), critically imperiled (G1), imperiled (G2), vulnerable (G3), apparently secure (G4), and secure (G5).[4] The system also allows ambiguous or uncertain ranks including inexact numeric ranks (e.g. G2?), and range ranks (e.g. G2G3) for when the exact rank is uncertain. NatureServe adds a qualifier for captive or cultivated only (C), which has a similar meaning to the IUCN Red List extinct in the wild (EW) status.[citation needed ]\n\n[P7] (from Tibetan partridge - Wikipedia)\nReferences\n[edit]\n- 1 2 BirdLife International (2016). \"Perdix hodgsoniae\". IUCN Red List of Threatened Species. 2016 e.T22678919A92794533. doi:10.2305/IUCN.UK.2016-3.RLTS.T22678919A92794533.en. Retrieved 13 November 2021.\n- ↑ Oates, EW (1898). A manual of the Game birds of India. Part 1. A J Combridge, Bombay. pp. 191–194.\n- ↑ Rasmussen PC & JC Anderton (2005). Birds of South Asia: The Ripley Guide. Volume 2. Smithsonian Institution & Lynx Edicions. p. 121.\n- 1 2 Hume, AO (1890). The nests and eggs of Indian Birds. Volume 3 (2nd ed.). R H Porter, London. pp. 438–439.\n- ↑ Hodgson, B.H. (1856). \"On a new Perdicine bird from Tibet\". Journal of the Asiatic Society of Bengal: 165–166.\n- ↑ Blanford WT (1898). Fauna of British India. Birds. Volume 4. Taylor and Francis, London. pp. 142–143.\n\n[P8] (from Coyote - Wikipedia; Explanatory notes)\n- ↑ For a full set of supporting references refer to the note (a) in the phylotree at Evolution of the wolf#Wolf-like canids\nCitations\n[edit]\n- ↑ Tedford, Wang & Taylor 2009, p. 131.\n- 1 2 3 Kays, R. (2020) [errata version of 2018 assessment]. \"Canis latrans\". IUCN Red List of Threatened Species. 2018 e.T3745A163508579. doi:10.2305/IUCN.UK.2018-2.RLTS.T3745A163508579.en. Retrieved November 11, 2021.\n- ↑ \"Canis latrans\". NatureServe Explorer. Retrieved April 17, 2024.\n- 1 2 3 James, Edwin; Long, Stephen H.; Say, Thomas; Adams, John (1823). Account of an expedition from Pittsburgh to the Rocky Mountains, performed in the years 1819 and '20. Vol. 1. London: Longman, Hurst, Pees, Orre, & Brown. pp. 168–174.\n- ↑ \"Canis latrans\". Fossilworks.org. Archived from the original on January 28, 2023. Retrieved December 17, 2021.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2554,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2002,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 57.5
+}

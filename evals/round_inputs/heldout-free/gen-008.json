@@ -1,0 +1,243 @@
+{
+ "id": "gen-008",
+ "question": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 0,
+ "queries": [
+  "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
+  "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.128,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.224,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 60.709,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions",
+   "outcome": "empty",
+   "results": 0,
+   "seconds": 111.051,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 11,
+ "wikimedia_wait_seconds": 110.0,
+ "search_results": {
+  "In the original Bitcoin white paper, roughly how large did Satoshi Nakamoto say a block header with no transactions would be?": [
+   {
+    "rank": 1,
+    "url": "https://nakamotoinstitute.org/library/bitcoin/",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash... | Satoshi Nakamoto Institute",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.mexc.com/learn/article/who-is-satoshi-nakamoto-the-mysterious-bitcoin-creator-turns-50-in-2025-is-he-still-alive-/1",
+    "title": "Who Is Satoshi Nakamoto? Theories, Holdings and What We Know",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.nytimes.com/2026/04/08/business/bitcoin-satoshi-nakamoto-identity-adam-back.html",
+    "title": "Who Is Satoshi Nakamoto? My Quest to Unmask Bitcoin’s Creator...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.freecodecamp.org/news/what-is-blockchain-and-how-does-it-work/",
+    "title": "What is Blockchain and how does it work?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://quotefancy.com/quote/1792506/Satoshi-Nakamoto-A-block-header-with-no-transactions-would-be-about-80-bytes-If-we",
+    "title": "Satoshi Nakamoto Quote: “A block header with no transactions...”",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.hokanews.com/2026/09/satoshi-nakamotos-11-million-bitcoin.html",
+    "title": "Satoshi Nakamoto’s 1.1 Million Bitcoin Holdings Remain... - Hokanews",
+    "provider": "ddgs"
+   }
+  ],
+  "original Bitcoin white paper roughly large Satoshi Nakamoto say block header no transactions": [
+   {
+    "rank": 1,
+    "url": "https://bitcoinpaper.org/",
+    "title": "Read the original Bitcoin white paper by Satoshi Nakamoto.",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 2,
+    "url": "https://bitcoin.org/en/bitcoin-paper",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.freecodecamp.org/news/what-is-blockchain-and-how-does-it-work/",
+    "title": "What is Blockchain and how does it work?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://nakamotoinstitute.org/library/bitcoin/",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash... | Satoshi Nakamoto Institute",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://101blockchains.com/who-is-satoshi-nakamoto-bitcoin/",
+    "title": "Who is Satoshi Nakamoto? The Bitcoin Creator Myth - 101 Blockchains",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.hokanews.com/2026/09/satoshi-nakamotos-11-million-bitcoin.html",
+    "title": "Satoshi Nakamoto’s 1.1 Million Bitcoin Holdings Remain... - Hokanews",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://bitcoinpaper.org/",
+   "site": "bitcoinpaper.org",
+   "title": "Read the original Bitcoin white paper by Satoshi Nakamoto.",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://quotefancy.com/quote/1792506/Satoshi-Nakamoto-A-block-header-with-no-transactions-would-be-about-80-bytes-If-we",
+   "site": "quotefancy.com",
+   "title": "Satoshi Nakamoto Quote: “A block header with no transactions...”",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://nakamotoinstitute.org/library/bitcoin/",
+   "site": "nakamotoinstitute.org",
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash... | Satoshi Nakamoto Institute",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://bitcoin.org/en/bitcoin-paper",
+   "site": "bitcoin.org",
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.freecodecamp.org/news/what-is-blockchain-and-how-does-it-work/",
+   "site": "freecodecamp.org",
+   "title": "What is Blockchain and how does it work?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.mexc.com/learn/article/who-is-satoshi-nakamoto-the-mysterious-bitcoin-creator-turns-50-in-2025-is-he-still-alive-/1",
+   "site": "mexc.com",
+   "title": "Who Is Satoshi Nakamoto? Theories, Holdings and What We Know",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://101blockchains.com/who-is-satoshi-nakamoto-bitcoin/",
+   "site": "101blockchains.com",
+   "title": "Who is Satoshi Nakamoto? The Bitcoin Creator Myth - 101 Blockchains",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.nytimes.com/2026/04/08/business/bitcoin-satoshi-nakamoto-identity-adam-back.html",
+   "site": "nytimes.com",
+   "title": "Who Is Satoshi Nakamoto? My Quest to Unmask Bitcoin’s Creator...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.hokanews.com/2026/09/satoshi-nakamotos-11-million-bitcoin.html",
+   "site": "hokanews.com",
+   "title": "Satoshi Nakamoto’s 1.1 Million Bitcoin Holdings Remain... - Hokanews",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [],
+ "finding": {
+  "status": "no_pages",
+  "note": "no page could be read"
+ },
+ "prompt": {
+  "system": "",
+  "user": ""
+ },
+ "request": {},
+ "input_tokens": 0,
+ "input_tokens_system": 0,
+ "input_tokens_user": 0,
+ "schema_tokens": 0,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 111.6
+}

@@ -1,0 +1,711 @@
+{
+ "id": "gen-106",
+ "question": "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?",
+  "Under Article 21 Paris Agreement least many Parties Convention ratify before enter force"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.078,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Under Article 21 Paris Agreement least many Parties Convention ratify before enter force",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.427,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 21 Paris Agreement least many Parties Convention ratify before enter force",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.503,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.889,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 2,
+ "wikimedia_wait_seconds": 48.0,
+ "search_results": {
+  "Under Article 21 Paris Agreement least many Parties Convention ratify before enter force": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Paris_Agreement",
+    "title": "Paris Agreement",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.wipo.int/edocs/pubdocs/en/copyright/615/wipo_pub_615.pdf",
+    "title": "Guide to the Berne Convention for the Protection of Literary and...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/United_Nations_Framework_Convention_on_Climate_Change",
+    "title": "United Nations Framework Convention on Climate Change",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://theverb.org/the-practicalities-of-walking-away-from-the-unfccc/",
+    "title": "The Verb » The Practicalities of Walking Away from the UNFCCC",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Chemical_Weapons_Convention",
+    "title": "Chemical Weapons Convention",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://grist.org/politics/big-countries-are-still-waiting-to-ratify-the-paris-climate-deal-whats-the-holdup/",
+    "title": "Big countries are still waiting to ratify the Paris climate deal. | Grist",
+    "provider": "ddgs"
+   }
+  ],
+  "Under Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Paris_Agreement",
+    "title": "Paris Agreement",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.germanwatch.org/en/blog/why-did-india-ratify-paris-agreement-and-whats-next-indian-climate-policy",
+    "title": "Why did India ratify the Paris Agreement and... | Germanwatch e.V.",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/United_Nations_Framework_Convention_on_Climate_Change",
+    "title": "United Nations Framework Convention on Climate Change",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.chinausfocus.com/energy-environment/paris-agreement-impacting-economic-consequences-and-legacy-of-future-generation",
+    "title": "Paris Agreement: Impacting Economic... - CHINA US Focus",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Chemical_Weapons_Convention",
+    "title": "Chemical Weapons Convention",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.huffpost.com/entry/worlds-climate-in-the-bal_b_13078812",
+    "title": "World's Climate In The Balance At Marrakesh | HuffPost Impact",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.huffpost.com/entry/worlds-climate-in-the-bal_b_13078812",
+   "site": "huffpost.com",
+   "title": "World's Climate In The Balance At Marrakesh | HuffPost Impact",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Paris_Agreement",
+   "site": "en.wikipedia.org",
+   "title": "Paris Agreement",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 69264
+  },
+  {
+   "rank": 3,
+   "url": "https://www.wipo.int/edocs/pubdocs/en/copyright/615/wipo_pub_615.pdf",
+   "site": "wipo.int",
+   "title": "Guide to the Berne Convention for the Protection of Literary and...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.germanwatch.org/en/blog/why-did-india-ratify-paris-agreement-and-whats-next-indian-climate-policy",
+   "site": "germanwatch.org",
+   "title": "Why did India ratify the Paris Agreement and... | Germanwatch e.V.",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://grist.org/politics/big-countries-are-still-waiting-to-ratify-the-paris-climate-deal-whats-the-holdup/",
+   "site": "grist.org",
+   "title": "Big countries are still waiting to ratify the Paris climate deal. | Grist",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Chemical_Weapons_Convention",
+   "site": "en.wikipedia.org",
+   "title": "Chemical Weapons Convention",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 37215
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/United_Nations_Framework_Convention_on_Climate_Change",
+   "site": "en.wikipedia.org",
+   "title": "United Nations Framework Convention on Climate Change",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 71791
+  },
+  {
+   "rank": 8,
+   "url": "https://theverb.org/the-practicalities-of-walking-away-from-the-unfccc/",
+   "site": "theverb.org",
+   "title": "The Verb » The Practicalities of Walking Away from the UNFCCC",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://www.chinausfocus.com/energy-environment/paris-agreement-impacting-economic-consequences-and-legacy-of-future-generation",
+   "site": "chinausfocus.com",
+   "title": "Paris Agreement: Impacting Economic... - CHINA US Focus",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Paris_Agreement",
+   "title": "Paris Agreement - Wikipedia",
+   "start": 46440,
+   "context": "References",
+   "header": "",
+   "words": 130,
+   "text": "- ↑ \"Information provided in accordance with paragraph 104 of decision 1 CP21 related to entry into force of the Paris Agreement (Article 21)\" (PDF). UNFCCC. Archived (PDF) from the original on 21 February 2016. Retrieved 23 April 2016.\n- ↑ Article 21(1)\n- ↑ \"Glossary of terms relating to Treaty actions\". United Nations Treaty Collection. Archived from the original on 22 May 2019. Retrieved 18 July 2021.\n- ↑ Yeo, Sophie (6 October 2016). \"Explainer: Paris Agreement on climate change to 'enter into force'\". Carbon Brief. Archived from the original on 8 May 2021. Retrieved 8 May 2021.\n- ↑ Yeo, Sophie (23 June 2016). \"Explainer: When will the European Union ratify the Paris Agreement?\". Carbon Brief. Archived from the original on 5 September 2016. Retrieved 3 September 2016."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Paris_Agreement",
+   "title": "Paris Agreement - Wikipedia",
+   "start": 789,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "The Paris Agreement (also called the Paris Accords or Paris Climate Accords) is an international treaty on climate change that was signed in 2016.[3] The treaty covers climate change mitigation, adaptation, and finance. The Paris Agreement was negotiated by 196 parties at the 2015 United Nations Climate Change Conference in the suburbs of Paris (Greater Paris), France. As of January 2026, 194 members of the United Nations Framework Convention on Climate Change (UNFCCC) are parties to the agreement. Of the three UNFCCC member states which have not ratified the agreement, the only major emitter is Iran. The United States, the second largest emitter (with China being the first), withdrew from the agreement in 2020,[4] rejoined in 2021,[5] and withdrew again in 2026.[6]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Paris_Agreement",
+   "title": "Paris Agreement - Wikipedia",
+   "start": 7832,
+   "context": "",
+   "header": "",
+   "words": 138,
+   "text": "Signing and entry into force\n[edit]\nThe Paris Agreement was open for signature by states and regional economic integration organizations that are parties to the UNFCCC (the convention) from 22 April 2016 to 21 April 2017 at the UN Headquarters in New York.[30] Signing of the agreement is the first step towards ratification, but it is possible to accede to the agreement without signing.[31] It binds parties to not act in contravention of the goal of the treaty.[32] On 1 April 2016, the United States and China, which represent almost 40% of global emissions confirmed they would sign the Paris Climate Agreement.[33][34] The agreement was signed by 175 parties (174 states and the European Union) on the first day it was opened for signature.[35][36] As of January 2026, 194 states and the European Union have signed the agreement.[1]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/United_Nations_Framework_Convention_on_Climate_Change",
+   "title": "United Nations Framework Convention on Climate Change - Wikipedia",
+   "start": 11046,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "Paris Agreement\n[edit]\n\nThe Paris Agreement (also called the Paris Accords or Paris Climate Accords) is an international treaty on climate change that was signed in 2016.[30] The treaty covers climate change mitigation, adaptation, and finance. The Paris Agreement was negotiated by 196 parties at the 2015 United Nations Climate Change Conference in the suburbs of Paris (Greater Paris), France. As of January 2026, 194 members of the United Nations Framework Convention on Climate Change (UNFCCC) are parties to the agreement. Of the three UNFCCC member states which have not ratified the agreement, the only major emitter is Iran. The United States, the second largest emitter (with China being the first), withdrew from the agreement in 2020,[31] rejoined in 2021,[32] and withdrew again in 2026.[33]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/United_Nations_Framework_Convention_on_Climate_Change",
+   "title": "United Nations Framework Convention on Climate Change - Wikipedia",
+   "start": 2994,
+   "context": "",
+   "header": "",
+   "words": 179,
+   "text": "By 2022, the UNFCCC had 198 parties. Its supreme decision-making body, the Conference of the Parties (COP), meets annually. Other meetings at the regional and technical level take place throughout the year.[8][9] The Paris Agreement mandates a review or \"global stocktake\" of progress towards meeting its goals every five years. The first of these took place at COP28 in the United Arab Emirates (UAE) in 2023.\nIt is problematic that key signatory states are not adhering to their commitments. For this reason, the UNFCCC has been criticized as being unsuccessful in reducing greenhouse gas emission.[10] Parties to the convention have not agreed on a process allowing for majority voting. All decisions are taken by consensus, giving individual parties or countries a veto.[11] The effectiveness of the Paris Agreement to reach its climate goals is under debate, especially with regards to its more ambitious goal of keeping global temperature rise to under 1.5 °C.[12][13] A hybrid meeting cycle alternating in-person summits with virtual sessions is proposed as a means of enhancing equity and effectiveness in climate governance under the UNFCCC.[14]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/United_Nations_Framework_Convention_on_Climate_Change",
+   "title": "United Nations Framework Convention on Climate Change - Wikipedia",
+   "start": 25963,
+   "context": "",
+   "header": "",
+   "words": 166,
+   "text": "Nationally Determined Contributions\n[edit]\nAt the 19th session of the Conference of the Parties in Warsaw in 2013, the UNFCCC created a mechanism for Intended Nationally Determined Contributions (INDCs) to be submitted in the run up to the 21st session of the Conference of the Parties in Paris (COP21) in 2015.[93] Countries were given freedom and flexibility to ensure that these climate change mitigation and adaptation plans were nationally appropriate.[94] This flexibility, especially regarding the types of actions to be undertaken, allowed for developing countries to tailor their plans to their specific adaptation and mitigation needs, as well as towards other needs.\nIn the aftermath of COP21, these INDCs became Nationally Determined Contributions (NDCs) as each country ratified the Paris Agreement, unless a new NDC was submitted to the UNFCCC at the same time.[95] The 22nd session of the Conference of the Parties (COP22) in Marrakesh focused on these Nationally Determined Contributions and their implementation, after the Paris Agreement entered into force on 4 November 2016.[96]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Chemical_Weapons_Convention",
+   "title": "Chemical Weapons Convention - Wikipedia",
+   "start": 1937,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "As of August 2022,[update] 193 states have become parties to the CWC and accept its obligations. Israel has signed but not ratified the agreement, while three other UN member states (Egypt, North Korea and South Sudan) have neither signed nor acceded to the treaty.[1][5] Most recently, the State of Palestine deposited its instrument of accession to the CWC on 17 May 2018. In September 2013, Syria acceded to the convention as part of an agreement for the destruction of Syria's chemical weapons.[6][7]\nUnder the convention, the entirety of the chemical weapons stockpiles declared by the States Parties to the convention have been irreversibly destroyed, an achievement reached in July 2023.[8] The convention has provisions for systematic evaluation of chemical production facilities, as well as for investigations of allegations of use and production of chemical weapons based on the intelligence of other state parties."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Chemical_Weapons_Convention",
+   "title": "Chemical Weapons Convention - Wikipedia",
+   "start": 11283,
+   "context": "",
+   "header": "",
+   "words": 170,
+   "text": "Category definitions\n[edit]\nChemical weapons are divided into three categories:[28]\n- Category 1 - based on Schedule 1 substances\n- Category 2 - based on non-Schedule 1 substances\n- Category 3 - devices and equipment designed to use chemical weapons, without the substances themselves\nMember states\n[edit]\nBefore the CWC came into force in 1997, 165 states signed the convention, allowing them to ratify the agreement after obtaining domestic approval.[1] Following the treaty's entry into force, it was closed for signature and the only method for non-signatory states to become a party was through accession. As of March 2021, 193 states, representing over 98 percent of the world's population, are party to the CWC.[1] Of the four United Nations member states that are not parties to the treaty, Israel has signed but not ratified the treaty, while Egypt, North Korea, and South Sudan have neither signed nor acceded to the convention. Taiwan, though not a member state, has stated on 27 August 2002 that it fully complies with the treaty.[29][30][31]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nUnder Article 21 of the Paris Agreement, at least how many Parties to the Convention had to ratify it before it could enter into force?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Paris Agreement - Wikipedia; References)\n- ↑ \"Information provided in accordance with paragraph 104 of decision 1 CP21 related to entry into force of the Paris Agreement (Article 21)\" (PDF). UNFCCC. Archived (PDF) from the original on 21 February 2016. Retrieved 23 April 2016.\n- ↑ Article 21(1)\n- ↑ \"Glossary of terms relating to Treaty actions\". United Nations Treaty Collection. Archived from the original on 22 May 2019. Retrieved 18 July 2021.\n- ↑ Yeo, Sophie (6 October 2016). \"Explainer: Paris Agreement on climate change to 'enter into force'\". Carbon Brief. Archived from the original on 8 May 2021. Retrieved 8 May 2021.\n- ↑ Yeo, Sophie (23 June 2016). \"Explainer: When will the European Union ratify the Paris Agreement?\". Carbon Brief. Archived from the original on 5 September 2016. Retrieved 3 September 2016.\n\n[P2] (from Paris Agreement - Wikipedia)\nThe Paris Agreement (also called the Paris Accords or Paris Climate Accords) is an international treaty on climate change that was signed in 2016.[3] The treaty covers climate change mitigation, adaptation, and finance. The Paris Agreement was negotiated by 196 parties at the 2015 United Nations Climate Change Conference in the suburbs of Paris (Greater Paris), France. As of January 2026, 194 members of the United Nations Framework Convention on Climate Change (UNFCCC) are parties to the agreement. Of the three UNFCCC member states which have not ratified the agreement, the only major emitter is Iran. The United States, the second largest emitter (with China being the first), withdrew from the agreement in 2020,[4] rejoined in 2021,[5] and withdrew again in 2026.[6]\n\n[P3] (from Paris Agreement - Wikipedia)\nSigning and entry into force\n[edit]\nThe Paris Agreement was open for signature by states and regional economic integration organizations that are parties to the UNFCCC (the convention) from 22 April 2016 to 21 April 2017 at the UN Headquarters in New York.[30] Signing of the agreement is the first step towards ratification, but it is possible to accede to the agreement without signing.[31] It binds parties to not act in contravention of the goal of the treaty.[32] On 1 April 2016, the United States and China, which represent almost 40% of global emissions confirmed they would sign the Paris Climate Agreement.[33][34] The agreement was signed by 175 parties (174 states and the European Union) on the first day it was opened for signature.[35][36] As of January 2026, 194 states and the European Union have signed the agreement.[1]\n\n[P4] (from United Nations Framework Convention on Climate Change - Wikipedia)\nParis Agreement\n[edit]\n\nThe Paris Agreement (also called the Paris Accords or Paris Climate Accords) is an international treaty on climate change that was signed in 2016.[30] The treaty covers climate change mitigation, adaptation, and finance. The Paris Agreement was negotiated by 196 parties at the 2015 United Nations Climate Change Conference in the suburbs of Paris (Greater Paris), France. As of January 2026, 194 members of the United Nations Framework Convention on Climate Change (UNFCCC) are parties to the agreement. Of the three UNFCCC member states which have not ratified the agreement, the only major emitter is Iran. The United States, the second largest emitter (with China being the first), withdrew from the agreement in 2020,[31] rejoined in 2021,[32] and withdrew again in 2026.[33]\n\n[P5] (from United Nations Framework Convention on Climate Change - Wikipedia)\nBy 2022, the UNFCCC had 198 parties. Its supreme decision-making body, the Conference of the Parties (COP), meets annually. Other meetings at the regional and technical level take place throughout the year.[8][9] The Paris Agreement mandates a review or \"global stocktake\" of progress towards meeting its goals every five years. The first of these took place at COP28 in the United Arab Emirates (UAE) in 2023.\nIt is problematic that key signatory states are not adhering to their commitments. For this reason, the UNFCCC has been criticized as being unsuccessful in reducing greenhouse gas emission.[10] Parties to the convention have not agreed on a process allowing for majority voting. All decisions are taken by consensus, giving individual parties or countries a veto.[11] The effectiveness of the Paris Agreement to reach its climate goals is under debate, especially with regards to its more ambitious goal of keeping global temperature rise to under 1.5 °C.[12][13] A hybrid meeting cycle alternating in-person summits with virtual sessions is proposed as a means of enhancing equity and effectiveness in climate governance under the UNFCCC.[14]\n\n[P6] (from United Nations Framework Convention on Climate Change - Wikipedia)\nNationally Determined Contributions\n[edit]\nAt the 19th session of the Conference of the Parties in Warsaw in 2013, the UNFCCC created a mechanism for Intended Nationally Determined Contributions (INDCs) to be submitted in the run up to the 21st session of the Conference of the Parties in Paris (COP21) in 2015.[93] Countries were given freedom and flexibility to ensure that these climate change mitigation and adaptation plans were nationally appropriate.[94] This flexibility, especially regarding the types of actions to be undertaken, allowed for developing countries to tailor their plans to their specific adaptation and mitigation needs, as well as towards other needs.\nIn the aftermath of COP21, these INDCs became Nationally Determined Contributions (NDCs) as each country ratified the Paris Agreement, unless a new NDC was submitted to the UNFCCC at the same time.[95] The 22nd session of the Conference of the Parties (COP22) in Marrakesh focused on these Nationally Determined Contributions and their implementation, after the Paris Agreement entered into force on 4 November 2016.[96]\n\n[P7] (from Chemical Weapons Convention - Wikipedia)\nAs of August 2022,[update] 193 states have become parties to the CWC and accept its obligations. Israel has signed but not ratified the agreement, while three other UN member states (Egypt, North Korea and South Sudan) have neither signed nor acceded to the treaty.[1][5] Most recently, the State of Palestine deposited its instrument of accession to the CWC on 17 May 2018. In September 2013, Syria acceded to the convention as part of an agreement for the destruction of Syria's chemical weapons.[6][7]\nUnder the convention, the entirety of the chemical weapons stockpiles declared by the States Parties to the convention have been irreversibly destroyed, an achievement reached in July 2023.[8] The convention has provisions for systematic evaluation of chemical production facilities, as well as for investigations of allegations of use and production of chemical weapons based on the intelligence of other state parties.\n\n[P8] (from Chemical Weapons Convention - Wikipedia)\nCategory definitions\n[edit]\nChemical weapons are divided into three categories:[28]\n- Category 1 - based on Schedule 1 substances\n- Category 2 - based on non-Schedule 1 substances\n- Category 3 - devices and equipment designed to use chemical weapons, without the substances themselves\nMember states\n[edit]\nBefore the CWC came into force in 1997, 165 states signed the convention, allowing them to ratify the agreement after obtaining domestic approval.[1] Following the treaty's entry into force, it was closed for signature and the only method for non-signatory states to become a party was through accession. As of March 2021, 193 states, representing over 98 percent of the world's population, are party to the CWC.[1] Of the four United Nations member states that are not parties to the treaty, Israel has signed but not ratified the treaty, while Egypt, North Korea, and South Sudan have neither signed nor acceded to the convention. Taiwan, though not a member state, has stated on 27 August 2002 that it fully complies with the treaty.[29][30][31]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2353,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1801,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 52.0
+}

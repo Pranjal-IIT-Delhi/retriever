@@ -1,0 +1,701 @@
+{
+ "id": "gen-001",
+ "question": "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?",
+  "18th-century astronomical observatory built Sawai Jai Singh II Jaipur added UNESCO's World Heritage List"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 0.907,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.521,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "18th-century astronomical observatory built Sawai Jai Singh II Jaipur added UNESCO's World Heritage List",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.561,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "18th-century astronomical observatory built Sawai Jai Singh II Jaipur added UNESCO's World Heritage List",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 57.895,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 56.9,
+ "search_results": {
+  "In what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
+    "title": "List of World Heritage Sites in India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.wayntra.com/rajasthan/jaipur/jantar-mantar-jaipur",
+    "title": "Jantar Mantar Jaipur – UNESCO Observatory & Travel Guide | Wayntra",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Asia",
+    "title": "List of World Heritage Sites in Southern Asia",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.encounterstravel.com/us/blog/jantar-mantar",
+    "title": "Jantar Mantar",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Varanasi",
+    "title": "Varanasi",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://brainly.in/question/62170840",
+    "title": "write a short note on the Jantar Mantar observatory at Jaipur",
+    "provider": "ddgs"
+   }
+  ],
+  "18th-century astronomical observatory built Sawai Jai Singh II Jaipur added UNESCO's World Heritage List": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
+    "title": "List of World Heritage Sites in India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.wayntra.com/rajasthan/jaipur/jantar-mantar-jaipur",
+    "title": "Jantar Mantar Jaipur – UNESCO Observatory & Travel Guide | Wayntra",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Asia",
+    "title": "List of World Heritage Sites in Southern Asia",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://pinkcity.net/guide/places/jantar-mantar-jaipur.html",
+    "title": "Jantar Mantar, Jaipur | Jaipur guide | Pink City",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Varanasi",
+    "title": "Varanasi",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://vardhmanvacations.com/blog/5-jantar-mantars-in-india/",
+    "title": "India Has 5 Jantar Mantars, But Only One Is a UNESCO World...",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://brainly.in/question/62170840",
+   "site": "brainly.in",
+   "title": "write a short note on the Jantar Mantar observatory at Jaipur",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.encounterstravel.com/us/blog/jantar-mantar",
+   "site": "encounterstravel.com",
+   "title": "Jantar Mantar",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://pinkcity.net/guide/places/jantar-mantar-jaipur.html",
+   "site": "pinkcity.net",
+   "title": "Jantar Mantar, Jaipur | Jaipur guide | Pink City",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Varanasi",
+   "site": "en.wikipedia.org",
+   "title": "Varanasi",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 138232
+  },
+  {
+   "rank": 5,
+   "url": "https://www.wayntra.com/rajasthan/jaipur/jantar-mantar-jaipur",
+   "site": "wayntra.com",
+   "title": "Jantar Mantar Jaipur – UNESCO Observatory & Travel Guide | Wayntra",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://vardhmanvacations.com/blog/5-jantar-mantars-in-india/",
+   "site": "vardhmanvacations.com",
+   "title": "India Has 5 Jantar Mantars, But Only One Is a UNESCO World...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
+   "site": "en.wikipedia.org",
+   "title": "List of World Heritage Sites in India",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 83271
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Asia",
+   "site": "en.wikipedia.org",
+   "title": "List of World Heritage Sites in Southern Asia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 63378
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
+   "title": "List of World Heritage Sites in India - Wikipedia",
+   "start": 17056,
+   "context": "World Heritage Sites",
+   "header": "| Site | Image | Location (state) | Year listed | UNESCO data | Description | \n|---|---|---|---|---|---|",
+   "words": 183,
+   "text": "| Jantar Mantar, Jaipur |  | Rajasthan | 2010 | 1338; iii, vi (cultural) | The Jantar Mantar in Jaipur is India's most significant historic astronomical observatory. It dates from the early 18th century and was built by Rajput king Sawai Jai Singh. There are about 20 astronomical instruments that were designed and built for naked eye observations of the positions of stars and planets. It also served as a meeting point for different scientific cultures.[39] | \n| Western Ghats |  | Maharashtra, Karnataka, Kerala, Tamil Nadu | 2012 | 1342rev; ix, x (natural) | The Western Ghats is a mountain range that runs along the western coast of the Indian subcontinent. It is covered with montane forests. The area is a biodiversity hotspot and home to endangered species such as the Bengal tiger, lion-tailed macaque, Nilgiri tahr, and Nilgiri langur. In terms of evolutionary history, the area is important given the breakup of Gondwana in the early Jurassic period, after which India was an isolated landmass until its collision with the Eurasian Plate. The World Heritage Site comprises 39 individual properties.[40] |"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
+   "title": "List of World Heritage Sites in India - Wikipedia",
+   "start": 16481,
+   "context": "World Heritage Sites",
+   "header": "| Site | Image | Location (state) | Year listed | UNESCO data | Description | \n|---|---|---|---|---|---|",
+   "words": 175,
+   "text": "| Red Fort Complex |  | Delhi | 2007 | 231rev; ii, iii, vi (cultural) | The Red Fort was built under Mughal emperor Shah Jahan in the mid-17th century. It represents the zenith of Mughal architecture, blending the elements of Indo-Persian culture with Timurid elements. Its architecture had a strong influence on later palaces and gardens in the region. The Red Fort was also the setting of historical events; it was sacked and partially repurposed by the British, and it was the site where the independence of India was first celebrated. The Lahori Gate is pictured.[38] | \n| Jantar Mantar, Jaipur |  | Rajasthan | 2010 | 1338; iii, vi (cultural) | The Jantar Mantar in Jaipur is India's most significant historic astronomical observatory. It dates from the early 18th century and was built by Rajput king Sawai Jai Singh. There are about 20 astronomical instruments that were designed and built for naked eye observations of the positions of stars and planets. It also served as a meeting point for different scientific cultures.[39] |"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Asia",
+   "title": "List of World Heritage Sites in Southern Asia - Wikipedia",
+   "start": 39114,
+   "context": "World Heritage Sites",
+   "header": "| Site | Image | Location | Criteria | Area ha (acre) | Year | Description | Refs | \n|---|---|---|---|---|---|---|---|",
+   "words": 93,
+   "text": "| The Jantar Mantar, Jaipur |  | Jaipur, Rajasthan,  India 26°55′29″N 75°49′30″E / 26.92472°N 75.82500°E | Cultural: (iii), (iv) | 1.87 (4.6); buffer zone 15 (37) | 2010 | The Jantar Mantar in Jaipur is India's most significant historic astronomical observatory. It dates from the early 18th century and was built by Rajput king Sawai Jai Singh. There are about 20 astronomical instruments that were designed and built for naked eye observations of the positions of stars and planets. It also served as a meeting point for different scientific cultures.[148] | [149] |"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
+   "title": "List of World Heritage Sites in India - Wikipedia",
+   "start": 23055,
+   "context": "World Heritage Sites",
+   "header": "| Site | Image | Location (state) | Year listed | UNESCO data | Description | \n|---|---|---|---|---|---|",
+   "words": 167,
+   "text": "| Jaipur City, Rajasthan |  | Rajasthan | 2019 | 1605; ii, iv, vi (cultural) | Jaipur was founded by the Rajput ruler Jai Singh II in 1727. The city was built with a grid plan, inspired by ancient Hindu and Western ideals, in a departure from the medieval architecture of the region. It was a strong trade centre and home to craftsmen and artists. Important buildings and sites include the Hawa Mahal palace (pictured), Govind Dev Ji Temple, City Palace, and Jantar Mantar, which is listed as a separate World Heritage Site.[48] | \n| Kakatiya Rudreshwara (Ramappa) Temple, Telangana |  | Telangana | 2021 | 1570; i, iii (cultural) | The Hindu temple, dedicated to Shiva, was constructed in the first half of the 13th century under the Kakatiya dynasty. It is decorated with stone carvings and sculptures in granite and dolerite that depict regional dance customs. In line with Hindu practices, the temple is constructed in a way that blends harmonically with the environment.[49] |"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Asia",
+   "title": "List of World Heritage Sites in Southern Asia - Wikipedia",
+   "start": 38850,
+   "context": "World Heritage Sites",
+   "header": "| Site | Image | Location | Criteria | Area ha (acre) | Year | Description | Refs | \n|---|---|---|---|---|---|---|---|",
+   "words": 132,
+   "text": "| The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement |   |  Argentina*  Belgium*  France  Germany*  India*  Japan*  Switzerland* 30°45′32″N 76°48′18″E / 30.75889°N 76.80500°E | Cultural: (i)(ii)(vi) | — | 2016 |  | [147] | \n| The Jantar Mantar, Jaipur |  | Jaipur, Rajasthan,  India 26°55′29″N 75°49′30″E / 26.92472°N 75.82500°E | Cultural: (iii), (iv) | 1.87 (4.6); buffer zone 15 (37) | 2010 | The Jantar Mantar in Jaipur is India's most significant historic astronomical observatory. It dates from the early 18th century and was built by Rajput king Sawai Jai Singh. There are about 20 astronomical instruments that were designed and built for naked eye observations of the positions of stars and planets. It also served as a meeting point for different scientific cultures.[148] | [149] |"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Varanasi",
+   "title": "Varanasi - Wikipedia",
+   "start": 37869,
+   "context": "",
+   "header": "",
+   "words": 70,
+   "text": "Jantar Mantar\nThe Jantar Mantar observatory, constructed in 1737, is located above the ghats along the Ganges, and is adjacent to the Manmandir and Dasaswamedh Ghats and near the palace of Jai Singh II of Jaipur. While less equipped than the observatories at Jaipur and Delhi, the Jantar Mantar has a unique equatorial sundial which is functional and allows measurements to be monitored and recorded by one person.[162]\nRamnagar Fort"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Southern_Asia",
+   "title": "List of World Heritage Sites in Southern Asia - Wikipedia",
+   "start": 20363,
+   "context": "World Heritage Sites",
+   "header": "| Site | Image | Location | Criteria | Area ha (acre) | Year | Description | Refs | \n|---|---|---|---|---|---|---|---|",
+   "words": 172,
+   "text": "| Jaipur City |  | Jaipur,  India 26°55′27.4″N 75°49′18.7″E / 26.924278°N 75.821861°E | Cultural: (ii), (iv), (vi) | — | 2019 | Jaipur was founded by the Rajput ruler Jai Singh II in 1727. The city was built with a grid plan, inspired by ancient Hindu and Western ideals, in a departure from the medieval architecture of the region. It was a strong trade centre and home to craftsmen and artists. Important buildings and sites include the Hawa Mahal palace (pictured), Govind Dev Ji Temple, City Palace, and Jantar Mantar, which is listed as a separate World Heritage Site.[77] | [78] | \n| Kathmandu Valley |   | Kathmandu Valley,  Nepal 27°42′14″N 85°18′31″E / 27.70389°N 85.30861°E | Cultural: (iii), (iv), (vi) | 167 (410); buffer zone 70 (170) | 1979[nb 2] | The site has been listed as endangered 2003–2007 due to the partial or substantial loss of the traditional elements of six out of seven monument zones and resulting general loss of authenticity and integrity of the whole property. | [79] |"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Varanasi",
+   "title": "Varanasi - Wikipedia",
+   "start": 103049,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "- ↑ \"The Indian and Foreign tourist visits in important tourist places of Uttar Pradesh in year 2015 to 2019\" (PDF). Archived from the original (PDF) on 15 July 2020. Retrieved 11 July 2020.\n- ↑ \"Alphabetical List of Monuments – Uttar Pradesh\". Archaeological Survey of India. Archived from the original on 8 May 2012. Retrieved 22 October 2012.\n- ↑ \"DEO Varanasi\". Tourist Information:Places of Interest. Varanasi District Administration by National Informatics Centre. Archived from the original on 28 June 2011.\n- ↑ \"18th Century Observatories of Maharaja Sawai Jai Singh II\". Hardwick University. Archived from the original on 29 September 2012. Retrieved 2 October 2012.\n- 1 2 \"Lonely Planet review for Ramnagar Fort & Museum\". Lonely Planet. Archived from the original on 16 June 2012. Retrieved 6 November 2012."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was the 18th-century astronomical observatory built by Sawai Jai Singh II in Jaipur added to UNESCO's World Heritage List?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from List of World Heritage Sites in India - Wikipedia; World Heritage Sites)\n| Site | Image | Location (state) | Year listed | UNESCO data | Description | \n|---|---|---|---|---|---|\n| Jantar Mantar, Jaipur |  | Rajasthan | 2010 | 1338; iii, vi (cultural) | The Jantar Mantar in Jaipur is India's most significant historic astronomical observatory. It dates from the early 18th century and was built by Rajput king Sawai Jai Singh. There are about 20 astronomical instruments that were designed and built for naked eye observations of the positions of stars and planets. It also served as a meeting point for different scientific cultures.[39] | \n| Western Ghats |  | Maharashtra, Karnataka, Kerala, Tamil Nadu | 2012 | 1342rev; ix, x (natural) | The Western Ghats is a mountain range that runs along the western coast of the Indian subcontinent. It is covered with montane forests. The area is a biodiversity hotspot and home to endangered species such as the Bengal tiger, lion-tailed macaque, Nilgiri tahr, and Nilgiri langur. In terms of evolutionary history, the area is important given the breakup of Gondwana in the early Jurassic period, after which India was an isolated landmass until its collision with the Eurasian Plate. The World Heritage Site comprises 39 individual properties.[40] |\n\n[P2] (from List of World Heritage Sites in India - Wikipedia; World Heritage Sites)\n| Site | Image | Location (state) | Year listed | UNESCO data | Description | \n|---|---|---|---|---|---|\n| Red Fort Complex |  | Delhi | 2007 | 231rev; ii, iii, vi (cultural) | The Red Fort was built under Mughal emperor Shah Jahan in the mid-17th century. It represents the zenith of Mughal architecture, blending the elements of Indo-Persian culture with Timurid elements. Its architecture had a strong influence on later palaces and gardens in the region. The Red Fort was also the setting of historical events; it was sacked and partially repurposed by the British, and it was the site where the independence of India was first celebrated. The Lahori Gate is pictured.[38] | \n| Jantar Mantar, Jaipur |  | Rajasthan | 2010 | 1338; iii, vi (cultural) | The Jantar Mantar in Jaipur is India's most significant historic astronomical observatory. It dates from the early 18th century and was built by Rajput king Sawai Jai Singh. There are about 20 astronomical instruments that were designed and built for naked eye observations of the positions of stars and planets. It also served as a meeting point for different scientific cultures.[39] |\n\n[P3] (from List of World Heritage Sites in Southern Asia - Wikipedia; World Heritage Sites)\n| Site | Image | Location | Criteria | Area ha (acre) | Year | Description | Refs | \n|---|---|---|---|---|---|---|---|\n| The Jantar Mantar, Jaipur |  | Jaipur, Rajasthan,  India 26°55′29″N 75°49′30″E / 26.92472°N 75.82500°E | Cultural: (iii), (iv) | 1.87 (4.6); buffer zone 15 (37) | 2010 | The Jantar Mantar in Jaipur is India's most significant historic astronomical observatory. It dates from the early 18th century and was built by Rajput king Sawai Jai Singh. There are about 20 astronomical instruments that were designed and built for naked eye observations of the positions of stars and planets. It also served as a meeting point for different scientific cultures.[148] | [149] |\n\n[P4] (from List of World Heritage Sites in India - Wikipedia; World Heritage Sites)\n| Site | Image | Location (state) | Year listed | UNESCO data | Description | \n|---|---|---|---|---|---|\n| Jaipur City, Rajasthan |  | Rajasthan | 2019 | 1605; ii, iv, vi (cultural) | Jaipur was founded by the Rajput ruler Jai Singh II in 1727. The city was built with a grid plan, inspired by ancient Hindu and Western ideals, in a departure from the medieval architecture of the region. It was a strong trade centre and home to craftsmen and artists. Important buildings and sites include the Hawa Mahal palace (pictured), Govind Dev Ji Temple, City Palace, and Jantar Mantar, which is listed as a separate World Heritage Site.[48] | \n| Kakatiya Rudreshwara (Ramappa) Temple, Telangana |  | Telangana | 2021 | 1570; i, iii (cultural) | The Hindu temple, dedicated to Shiva, was constructed in the first half of the 13th century under the Kakatiya dynasty. It is decorated with stone carvings and sculptures in granite and dolerite that depict regional dance customs. In line with Hindu practices, the temple is constructed in a way that blends harmonically with the environment.[49] |\n\n[P5] (from List of World Heritage Sites in Southern Asia - Wikipedia; World Heritage Sites)\n| Site | Image | Location | Criteria | Area ha (acre) | Year | Description | Refs | \n|---|---|---|---|---|---|---|---|\n| The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement |   |  Argentina*  Belgium*  France  Germany*  India*  Japan*  Switzerland* 30°45′32″N 76°48′18″E / 30.75889°N 76.80500°E | Cultural: (i)(ii)(vi) | — | 2016 |  | [147] | \n| The Jantar Mantar, Jaipur |  | Jaipur, Rajasthan,  India 26°55′29″N 75°49′30″E / 26.92472°N 75.82500°E | Cultural: (iii), (iv) | 1.87 (4.6); buffer zone 15 (37) | 2010 | The Jantar Mantar in Jaipur is India's most significant historic astronomical observatory. It dates from the early 18th century and was built by Rajput king Sawai Jai Singh. There are about 20 astronomical instruments that were designed and built for naked eye observations of the positions of stars and planets. It also served as a meeting point for different scientific cultures.[148] | [149] |\n\n[P6] (from Varanasi - Wikipedia)\nJantar Mantar\nThe Jantar Mantar observatory, constructed in 1737, is located above the ghats along the Ganges, and is adjacent to the Manmandir and Dasaswamedh Ghats and near the palace of Jai Singh II of Jaipur. While less equipped than the observatories at Jaipur and Delhi, the Jantar Mantar has a unique equatorial sundial which is functional and allows measurements to be monitored and recorded by one person.[162]\nRamnagar Fort\n\n[P7] (from List of World Heritage Sites in Southern Asia - Wikipedia; World Heritage Sites)\n| Site | Image | Location | Criteria | Area ha (acre) | Year | Description | Refs | \n|---|---|---|---|---|---|---|---|\n| Jaipur City |  | Jaipur,  India 26°55′27.4″N 75°49′18.7″E / 26.924278°N 75.821861°E | Cultural: (ii), (iv), (vi) | — | 2019 | Jaipur was founded by the Rajput ruler Jai Singh II in 1727. The city was built with a grid plan, inspired by ancient Hindu and Western ideals, in a departure from the medieval architecture of the region. It was a strong trade centre and home to craftsmen and artists. Important buildings and sites include the Hawa Mahal palace (pictured), Govind Dev Ji Temple, City Palace, and Jantar Mantar, which is listed as a separate World Heritage Site.[77] | [78] | \n| Kathmandu Valley |   | Kathmandu Valley,  Nepal 27°42′14″N 85°18′31″E / 27.70389°N 85.30861°E | Cultural: (iii), (iv), (vi) | 167 (410); buffer zone 70 (170) | 1979[nb 2] | The site has been listed as endangered 2003–2007 due to the partial or substantial loss of the traditional elements of six out of seven monument zones and resulting general loss of authenticity and integrity of the whole property. | [79] |\n\n[P8] (from Varanasi - Wikipedia)\n- ↑ \"The Indian and Foreign tourist visits in important tourist places of Uttar Pradesh in year 2015 to 2019\" (PDF). Archived from the original (PDF) on 15 July 2020. Retrieved 11 July 2020.\n- ↑ \"Alphabetical List of Monuments – Uttar Pradesh\". Archaeological Survey of India. Archived from the original on 8 May 2012. Retrieved 22 October 2012.\n- ↑ \"DEO Varanasi\". Tourist Information:Places of Interest. Varanasi District Administration by National Informatics Centre. Archived from the original on 28 June 2011.\n- ↑ \"18th Century Observatories of Maharaja Sawai Jai Singh II\". Hardwick University. Archived from the original on 29 September 2012. Retrieved 2 October 2012.\n- 1 2 \"Lonely Planet review for Ramnagar Fort & Museum\". Lonely Planet. Archived from the original on 16 June 2012. Retrieved 6 November 2012.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2707,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2155,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 68.5
+}

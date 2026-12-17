@@ -1,0 +1,711 @@
+{
+ "id": "gen-042",
+ "question": "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?",
+  "London art museum set converted power station designed same architects Beijing's Olympic 'Bird's Nest' stadium"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 0.352,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.208,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "London art museum set converted power station designed same architects Beijing's Olympic 'Bird's Nest' stadium",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.459,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "London art museum set converted power station designed same architects Beijing's Olympic 'Bird's Nest' stadium",
+   "outcome": "results",
+   "results": 3,
+   "seconds": 25.673,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 25.0,
+ "search_results": {
+  "Which London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Beijing",
+    "title": "Beijing",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.timeout.com/london/art/tate-modern",
+    "title": "Tate Modern | Art in Bankside, London",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Nanjing",
+    "title": "Nanjing",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://fox8.com/news/1008883/",
+    "title": "fox8.com/news/1008883",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/City",
+    "title": "City",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.archdaily.com/429700/ad-classics-the-tate-modern-herzog-and-de-meuron",
+    "title": "AD Classics: The Tate Modern / Herzog & de Meuron | ArchDaily",
+    "provider": "ddgs"
+   }
+  ],
+  "London art museum set converted power station designed same architects Beijing's Olympic 'Bird's Nest' stadium": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Beijing",
+    "title": "Beijing",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.herzogdemeuron.com/projects/226-national-stadium/",
+    "title": "226 National Stadium – Herzog & de Meuron",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Nanjing",
+    "title": "Nanjing",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.travelchinaguide.com/attraction/beijing/national-stadium.htm",
+    "title": "National Stadium, Bird's Nest – Beijing 2008 Olympic Main Stadium",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/City",
+    "title": "City",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
+    "title": "Beijing National Stadium - Wikipedia",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
+   "site": "en.wikipedia.org",
+   "title": "Beijing National Stadium - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 29744
+  },
+  {
+   "rank": 2,
+   "url": "https://www.timeout.com/london/art/tate-modern",
+   "site": "timeout.com",
+   "title": "Tate Modern | Art in Bankside, London",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.travelchinaguide.com/attraction/beijing/national-stadium.htm",
+   "site": "travelchinaguide.com",
+   "title": "National Stadium, Bird's Nest – Beijing 2008 Olympic Main Stadium",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/City",
+   "site": "en.wikipedia.org",
+   "title": "City",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 155246
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Beijing",
+   "site": "en.wikipedia.org",
+   "title": "Beijing",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 160481
+  },
+  {
+   "rank": 6,
+   "url": "https://fox8.com/news/1008883/",
+   "site": "fox8.com",
+   "title": "fox8.com/news/1008883",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.herzogdemeuron.com/projects/226-national-stadium/",
+   "site": "herzogdemeuron.com",
+   "title": "226 National Stadium – Herzog & de Meuron",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://www.archdaily.com/429700/ad-classics-the-tate-modern-herzog-and-de-meuron",
+   "site": "archdaily.com",
+   "title": "AD Classics: The Tate Modern / Herzog & de Meuron | ArchDaily",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Nanjing",
+   "site": "en.wikipedia.org",
+   "title": "Nanjing",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 158891
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
+   "title": "Beijing National Stadium - Wikipedia",
+   "start": 2393,
+   "context": "",
+   "header": "",
+   "words": 144,
+   "text": "Located at the Olympic Green in Beijing, the stadium cost US$428 million. The design was awarded to a submission from the Swiss architecture firm Herzog & de Meuron in April 2003 after a bidding process that included 13 final submissions. The design, which originated from the study of Chinese ceramics, implemented steel beams in order to hide supports for the retractable roof; giving the stadium the appearance of a bird's nest. Leading Chinese artist Ai Weiwei was the artistic consultant on the project.[7] The retractable roof was later removed from the design after inspiring the stadium's most recognizable aspect. Ground was broken on 24 December 2003 and the stadium officially opened on 28 June 2008. A shopping mall and a hotel are planned to be constructed to increase use of the stadium, which has had trouble attracting events, football and otherwise, after the Olympics.[8]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
+   "title": "Beijing National Stadium - Wikipedia",
+   "start": 1642,
+   "context": "",
+   "header": "",
+   "words": 113,
+   "text": "The National Stadium[3] (Chinese: 国家体育场; pinyin Guójiā Tǐyùchǎng), also known as the Bird's Nest (Chinese: 鸟巢; pinyin: Niǎo cháo),[4] is a stadium at Olympic Green in Chaoyang, Beijing, China. The National Stadium, covering an area of 204,000 square meters with an 80,000 person capacity (91,000 with temporary seating), broke ground in December 2003, officially started construction in March 2004, and was completed in June 2008.[5]\nThe National Stadium is owned and operated by a partnership company between Beijing Municipal State-owned Assets Management Co Ltd (58%) and CITIC Group (42%).[6]\nThe stadium was designed for the 2008 Summer Olympics and Paralympics. It was also used during the 2022 Winter Olympics and Paralympics.\n\nHistory\n[edit]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
+   "title": "Beijing National Stadium - Wikipedia",
+   "start": 4081,
+   "context": "",
+   "header": "",
+   "words": 170,
+   "text": "Design\n[edit]\n\nWhy does a Chinese bowl or a Chinese window have this kind of pattern? Maybe the Chinese people like things to appear in this irregular way, but underneath there are very clear rules. The Bird's Nest developed in this way.\nBeijing National Stadium (BNS) was a joint venture among architects Jacques Herzog and Pierre de Meuron of Herzog & de Meuron, project architect Stefan Marbach and CADG, which was led by chief architect Li Xinggang.[12] During their first meeting in 2003, at Basel, the group decided to do something unlike Herzog and de Meuron had traditionally designed. \"China wanted to have something new for this very important stadium,\" Li stated.[12] In an effort to design a stadium that was \"porous\" while also being \"a collective building, a public vessel\",[11] the team studied Chinese ceramics.[13] This line of thought brought the team to the \"nest scheme\".[11] The stadium consists of two independent structures, standing 50 feet apart:[2] a red concrete seating bowl and the outer steel frame around it.[11]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Beijing",
+   "title": "Beijing - Wikipedia",
+   "start": 95169,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "Venues\n[edit | edit source]\nMajor sporting venues in the city include the MasterCard Center at Wukesong west of downtown; the Workers' Stadium and Workers' Arena in Sanlitun just east of downtown and the Capital Arena in Baishiqiao, northeast of downtown. In addition, many universities in the city have their own sport facilities.[citation needed ] The Olympic Green is a stadium cluster centered on the National Stadium. It was originally developed for the 2008 Summer Olympics[249] and modified for the 2022 Winter Olympics. The Big Air Shougang ski jump is in the western suburbs and was built for the 2022 Winter Olympics.[250]\n-  Beijing National Stadium \"Bird's Nest\"\n- \n- \n-  Beijing Organising Committee for the 2022 Winter Olympics\nClubs"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Beijing",
+   "title": "Beijing - Wikipedia",
+   "start": 22418,
+   "context": "",
+   "header": "",
+   "words": 88,
+   "text": "In terms of international connectedness, as of 2024, Beijing was one of eight cities worldwide that was classified as an \"Alpha+\" city by the Globalization and World Cities Research Network.[85]\n-  On 1 October 1949, Mao Zedong announced the founding of the People's Republic of China\n-  College students hang political posters during Culture Revolution\n-  Tian'anmen Square in 1978\n-  Fireworks illuminate the National Stadium (\"Bird's Nest\") during the opening ceremony of the 2008 Summer Olympics, Beijing.\nCityscape\n[edit | edit source]\nArchitecture\n[edit | edit source]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Beijing",
+   "title": "Beijing - Wikipedia",
+   "start": 23829,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "- \n- \n-  Summer Palace, one of several palatial gardens built by Qing emperors in the northwest suburb area\n- \n- \n- \nIn the early 21st century, Beijing has witnessed tremendous growth of new building constructions, exhibiting various modern styles from international designers, most pronounced in the CBD region. A mixture of both 1950s design and neofuturistic style of architecture can be seen at the 798 Art Zone, which mixes the old with the new. Beijing's tallest building is the 528-meter China Zun. Since 2007, buildings in Beijing have received the CTBUH Skyscraper Award for best overall tall building twice, for the Linked Hybrid building in 2009 and the CCTV Headquarters in 2013. The CTBUH Skyscraper award for best tall overall building is given to only one building around the world every year."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Nanjing",
+   "title": "Nanjing - Wikipedia",
+   "start": 81538,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "Jiangsu Art Gallery is the largest gallery in Jiangsu Province, presenting some of the best traditional and contemporary art pieces of China like the historical Master Ho-Kan;[233] many other smaller-scale galleries, such as Red Chamber Art Garden and Jinling Stone Gallery, also have their own special exhibitions. As of 2019, Nanjing has 14 cultural centers, 100 cultural stations, 15 public libraries (excluding libraries for education systems and enterprises and institutions), 132 movie theaters, and 2 large-scale convention and exhibition centers. They are Nanjing International Exhibition Center and Nanjing International Expo Center, 87 various museums, including 77 state-owned museums and 10 non-state-owned museums. As of the end of August 2020, there are 137 calligraphy and painting academies, art museums, and art galleries in Nanjing."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Nanjing",
+   "title": "Nanjing - Wikipedia",
+   "start": 4649,
+   "context": "",
+   "header": "",
+   "words": 90,
+   "text": "Nanjing became the capital city of Jiangsu province in 1952, after serving as a Direct-administered Municipality from 1949 to 1952 following the establishment of the People's Republic of China.[30] It has many important heritage sites, including the Presidential Palace, Sun Yat-sen Mausoleum, and Ming Xiaoling Mausoleum. Nanjing is famous for human historical landscapes, mountains and waters such as Fuzimiao, Ming Palace, Chaotian Palace, Porcelain Tower, Drum Tower, Stone City, City Wall, Qinhuai River, Xuanwu Lake, and Purple Mountain. Key cultural facilities include Nanjing Library, Nanjing Museum, and Jiangsu Art Museum."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich London art museum, set in a converted power station, was designed by the same architects as Beijing's Olympic 'Bird's Nest' stadium?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Beijing National Stadium - Wikipedia)\nLocated at the Olympic Green in Beijing, the stadium cost US$428 million. The design was awarded to a submission from the Swiss architecture firm Herzog & de Meuron in April 2003 after a bidding process that included 13 final submissions. The design, which originated from the study of Chinese ceramics, implemented steel beams in order to hide supports for the retractable roof; giving the stadium the appearance of a bird's nest. Leading Chinese artist Ai Weiwei was the artistic consultant on the project.[7] The retractable roof was later removed from the design after inspiring the stadium's most recognizable aspect. Ground was broken on 24 December 2003 and the stadium officially opened on 28 June 2008. A shopping mall and a hotel are planned to be constructed to increase use of the stadium, which has had trouble attracting events, football and otherwise, after the Olympics.[8]\n\n[P2] (from Beijing National Stadium - Wikipedia)\nThe National Stadium[3] (Chinese: 国家体育场; pinyin Guójiā Tǐyùchǎng), also known as the Bird's Nest (Chinese: 鸟巢; pinyin: Niǎo cháo),[4] is a stadium at Olympic Green in Chaoyang, Beijing, China. The National Stadium, covering an area of 204,000 square meters with an 80,000 person capacity (91,000 with temporary seating), broke ground in December 2003, officially started construction in March 2004, and was completed in June 2008.[5]\nThe National Stadium is owned and operated by a partnership company between Beijing Municipal State-owned Assets Management Co Ltd (58%) and CITIC Group (42%).[6]\nThe stadium was designed for the 2008 Summer Olympics and Paralympics. It was also used during the 2022 Winter Olympics and Paralympics.\n\nHistory\n[edit]\n\n[P3] (from Beijing National Stadium - Wikipedia)\nDesign\n[edit]\n\nWhy does a Chinese bowl or a Chinese window have this kind of pattern? Maybe the Chinese people like things to appear in this irregular way, but underneath there are very clear rules. The Bird's Nest developed in this way.\nBeijing National Stadium (BNS) was a joint venture among architects Jacques Herzog and Pierre de Meuron of Herzog & de Meuron, project architect Stefan Marbach and CADG, which was led by chief architect Li Xinggang.[12] During their first meeting in 2003, at Basel, the group decided to do something unlike Herzog and de Meuron had traditionally designed. \"China wanted to have something new for this very important stadium,\" Li stated.[12] In an effort to design a stadium that was \"porous\" while also being \"a collective building, a public vessel\",[11] the team studied Chinese ceramics.[13] This line of thought brought the team to the \"nest scheme\".[11] The stadium consists of two independent structures, standing 50 feet apart:[2] a red concrete seating bowl and the outer steel frame around it.[11]\n\n[P4] (from Beijing - Wikipedia)\nVenues\n[edit | edit source]\nMajor sporting venues in the city include the MasterCard Center at Wukesong west of downtown; the Workers' Stadium and Workers' Arena in Sanlitun just east of downtown and the Capital Arena in Baishiqiao, northeast of downtown. In addition, many universities in the city have their own sport facilities.[citation needed ] The Olympic Green is a stadium cluster centered on the National Stadium. It was originally developed for the 2008 Summer Olympics[249] and modified for the 2022 Winter Olympics. The Big Air Shougang ski jump is in the western suburbs and was built for the 2022 Winter Olympics.[250]\n-  Beijing National Stadium \"Bird's Nest\"\n- \n- \n-  Beijing Organising Committee for the 2022 Winter Olympics\nClubs\n\n[P5] (from Beijing - Wikipedia)\nIn terms of international connectedness, as of 2024, Beijing was one of eight cities worldwide that was classified as an \"Alpha+\" city by the Globalization and World Cities Research Network.[85]\n-  On 1 October 1949, Mao Zedong announced the founding of the People's Republic of China\n-  College students hang political posters during Culture Revolution\n-  Tian'anmen Square in 1978\n-  Fireworks illuminate the National Stadium (\"Bird's Nest\") during the opening ceremony of the 2008 Summer Olympics, Beijing.\nCityscape\n[edit | edit source]\nArchitecture\n[edit | edit source]\n\n[P6] (from Beijing - Wikipedia)\n- \n- \n-  Summer Palace, one of several palatial gardens built by Qing emperors in the northwest suburb area\n- \n- \n- \nIn the early 21st century, Beijing has witnessed tremendous growth of new building constructions, exhibiting various modern styles from international designers, most pronounced in the CBD region. A mixture of both 1950s design and neofuturistic style of architecture can be seen at the 798 Art Zone, which mixes the old with the new. Beijing's tallest building is the 528-meter China Zun. Since 2007, buildings in Beijing have received the CTBUH Skyscraper Award for best overall tall building twice, for the Linked Hybrid building in 2009 and the CCTV Headquarters in 2013. The CTBUH Skyscraper award for best tall overall building is given to only one building around the world every year.\n\n[P7] (from Nanjing - Wikipedia)\nJiangsu Art Gallery is the largest gallery in Jiangsu Province, presenting some of the best traditional and contemporary art pieces of China like the historical Master Ho-Kan;[233] many other smaller-scale galleries, such as Red Chamber Art Garden and Jinling Stone Gallery, also have their own special exhibitions. As of 2019, Nanjing has 14 cultural centers, 100 cultural stations, 15 public libraries (excluding libraries for education systems and enterprises and institutions), 132 movie theaters, and 2 large-scale convention and exhibition centers. They are Nanjing International Exhibition Center and Nanjing International Expo Center, 87 various museums, including 77 state-owned museums and 10 non-state-owned museums. As of the end of August 2020, there are 137 calligraphy and painting academies, art museums, and art galleries in Nanjing.\n\n[P8] (from Nanjing - Wikipedia)\nNanjing became the capital city of Jiangsu province in 1952, after serving as a Direct-administered Municipality from 1949 to 1952 following the establishment of the People's Republic of China.[30] It has many important heritage sites, including the Presidential Palace, Sun Yat-sen Mausoleum, and Ming Xiaoling Mausoleum. Nanjing is famous for human historical landscapes, mountains and waters such as Fuzimiao, Ming Palace, Chaotian Palace, Porcelain Tower, Drum Tower, Stone City, City Wall, Qinhuai River, Xuanwu Lake, and Purple Mountain. Key cultural facilities include Nanjing Library, Nanjing Museum, and Jiangsu Art Museum.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2097,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1545,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 36.8
+}

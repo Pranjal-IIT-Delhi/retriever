@@ -1,0 +1,711 @@
+{
+ "id": "gen-059",
+ "question": "In what year was construction of the Gateway of India in Mumbai completed?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was construction of the Gateway of India in Mumbai completed?",
+  "construction Gateway India Mumbai completed"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "In what year was construction of the Gateway of India in Mumbai completed?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.386,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "construction Gateway India Mumbai completed",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.076,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In what year was construction of the Gateway of India in Mumbai completed?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.195,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "construction Gateway India Mumbai completed",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 51.798,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 51.0,
+ "search_results": {
+  "In what year was construction of the Gateway of India in Mumbai completed?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Gateway_of_India",
+    "title": "Gateway of India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://brainly.in/question/21205300",
+    "title": "essay on gateway of IndiaGateway of India in Mumbai. - Brainly.in",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_India",
+    "title": "List of tallest buildings in India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://manthandiary.wordpress.com/tag/gateway-of-india-mumbai/",
+    "title": "Posts about gateway of india mumbai written by Manthan Bhansali",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Mumbai",
+    "title": "Mumbai",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://nxvoytrips.ai/packages/mumbai-3n",
+    "title": "Maharashtra Group Tour Package: Mumbai, 3N | NxVoy",
+    "provider": "ddgs"
+   }
+  ],
+  "construction Gateway India Mumbai completed": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Gateway_of_India",
+    "title": "Gateway of India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://timesofindia.indiatimes.com/entertainment/events/mumbai/5-interesting-facts-we-learnt-about-the-gateway-of-india/articleshow/74008242.cms",
+    "title": "5 interesting facts we learnt about the Gateway of India - Times of India",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_India",
+    "title": "List of tallest buildings in India",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.openwaterpedia.com/wiki/Gateway_of_India",
+    "title": "Gateway of India - Openwaterpedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Mumbai",
+    "title": "Mumbai",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://theunstumbled.com/gateway-of-india-mumbai/",
+    "title": "Gateway of India Mumbai: History, Location & How To Reach",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Gateway_of_India",
+   "site": "en.wikipedia.org",
+   "title": "Gateway of India",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 41093
+  },
+  {
+   "rank": 2,
+   "url": "https://theunstumbled.com/gateway-of-india-mumbai/",
+   "site": "theunstumbled.com",
+   "title": "Gateway of India Mumbai: History, Location & How To Reach",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://manthandiary.wordpress.com/tag/gateway-of-india-mumbai/",
+   "site": "manthandiary.wordpress.com",
+   "title": "Posts about gateway of india mumbai written by Manthan Bhansali",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://brainly.in/question/21205300",
+   "site": "brainly.in",
+   "title": "essay on gateway of IndiaGateway of India in Mumbai. - Brainly.in",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://nxvoytrips.ai/packages/mumbai-3n",
+   "site": "nxvoytrips.ai",
+   "title": "Maharashtra Group Tour Package: Mumbai, 3N | NxVoy",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://timesofindia.indiatimes.com/entertainment/events/mumbai/5-interesting-facts-we-learnt-about-the-gateway-of-india/articleshow/74008242.cms",
+   "site": "timesofindia.indiatimes.com",
+   "title": "5 interesting facts we learnt about the Gateway of India - Times of India",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.openwaterpedia.com/wiki/Gateway_of_India",
+   "site": "openwaterpedia.com",
+   "title": "Gateway of India - Openwaterpedia",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Mumbai",
+   "site": "en.wikipedia.org",
+   "title": "Mumbai",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 142753
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_India",
+   "site": "en.wikipedia.org",
+   "title": "List of tallest buildings in India",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 46865
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Gateway_of_India",
+   "title": "Gateway of India - Wikipedia",
+   "start": 850,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "The Gateway of India is an arch-monument, completed in 1924, on the waterfront of Mumbai, Maharashtra, India. It was erected to commemorate the landing of King George V of the United Kingdom for his coronation as the Emperor of India in December 1911 at Strand Road near Wellington Fountain. He was the first British monarch to visit India.\nThe foundation stone was laid in March 1913 for a monument built in the Indo-Saracenic style, inspired by elements of 16th-century Gujarati architecture. The final design of the monument by architect George Wittet was sanctioned only in 1914, and construction was completed in 1924. The structure is a memorial arch made of basalt, which is 26 metres (85 feet) high, with an architectural resemblance to a triumphial arch as well as Gujarati architecture of the time.[A]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Gateway_of_India",
+   "title": "Gateway of India - Wikipedia",
+   "start": 2495,
+   "context": "",
+   "header": "",
+   "words": 173,
+   "text": "The Gateway was the site of a terror attack in August 2003, when there was a bomb blast in a taxi parked in front of it. Access to the gateway was restricted after people congregated at its premises following the 2008 Mumbai terrorist attacks, in which the Taj Mahal palace Hotel that was opposite the gateway and other locations in its vicinity were targeted.\nIn March 2019, the Maharashtra State Government proposed a four-step plan to develop the location for the convenience of tourists, following a direction issued by the State Governor in February 2019.\nHistory and significance\n[edit]\nThe Gateway of India was built to commemorate the arrival of King George V of the United Kingdom, Emperor of India, and Mary of Teck, Empress Consort, in India at Apollo Bunder, Mumbai, on 2 December 1911 prior to the Delhi Durbar of 1921. It was the first visit of a British monarch to India.[2][3][4] However, they only got to see a cardboard model of the monument,[B] as construction did not begin until 1915.[2][6]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Gateway_of_India",
+   "title": "Gateway of India - Wikipedia",
+   "start": 1662,
+   "context": "",
+   "header": "",
+   "words": 135,
+   "text": "After its construction, the Gateway was used as a symbolic ceremonial entrance to India for important government personnel. The Gateway is also the monument from where the last British troops left in 1948, following Indian independence a year earlier. It is located on the waterfront at an angle, opposite the Taj Mahal Palace and Tower Hotel and overlooks the Arabian Sea. Today, the monument is synonymous with the city of Mumbai, and is among its prime tourist attractions. The Gateway is also a gathering spot for locals, street vendors, and photographers soliciting services. It holds significance for the local Jewish community as it has been the spot for Hanukkah celebrations, with the lighting of the menorah, since 2003. There are five jetties located at the Gateway, of which two are used for commercial ferry operations."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Mumbai",
+   "title": "Mumbai - Wikipedia",
+   "start": 2879,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "Under British Raj, Bombay was the capital of the Bombay Presidency, and developed into a major trading and administrative centre. Beginning in 1782, Mumbai underwent major transformation through the Hornby Vellard project, which involved the reclamation of land between the city's seven islands from the Arabian Sea. Alongside the construction of major roads and railways, the reclamation project, completed in 1845, unified the islands and helped transform Mumbai into a major seaport on the Arabian Sea. This infrastructure expansion, combined with the 19th-century cotton boom, drove rapid economic growth and further established Mumbai as an important commercial centre. The city played a major role in the Indian independence movement. After India's independence in 1947, Bombay became the capital of Bombay State and after the Samyukta Maharashtra movement, became the capital of Maharashtra in 1960."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Mumbai",
+   "title": "Mumbai - Wikipedia",
+   "start": 76606,
+   "context": "References",
+   "header": "",
+   "words": 123,
+   "text": "- ↑ Dwivedi, Sharada (26 September 2007). \"The Legends of Walkeshwar\". Mumbai Newsline. Express Group. Archived from the original on 16 January 2013. Retrieved 31 January 2009.\n- ↑ Maharashtra (India) (1986). Maharashtra State Gazetteers. Vol. 24 (1 ed.). Directorate of Government Printing, Stationery and Publications, Government of Maharashtra. p. 596. Archived from the original on 1 January 2016.\n- ↑ Agarwal, Lekha (2 June 2007). \"What about Gateway of India, Banganga Tank?\". Mumbai Newsline. Express Group. Archived from the original on 13 January 2009. Retrieved 31 January 2009.\n- ↑ Parry, Eric (2015). \"1: Pavement\". Context: Architecture and the Genius of Place. John Wiley & Sons. p. 44. ISBN 978-1-118-94673-2. Archived from the original on 1 January 2016. Retrieved 21 June 2015."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Mumbai",
+   "title": "Mumbai - Wikipedia",
+   "start": 59120,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "Mumbai's cityscape consists of several tall buildings and structures, most of which were built in the 21st century. There was a lull in construction from the mid-1990s, after which construction projects began taking the skyline upwards, with a major acceleration since 2000, when the Lower Parel area began developing.[418] Amongst the tall buildings, Mumbai has more residential buildings rather than commercial, and limited land resources and an exponential increase in urban population are the primary reasons for Mumbai's vertical growth compared to other Indian cities.[419] As of 2023[update], about 77% of the tallest buildings in India are in Mumbai, and the city commands premium real estate prices compared to other cities in India.[420] As of June 2023, Mumbai has a total of around 250 tall buildings out of which more than 100 are completed, and more than 90 were under construction.[421]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_India",
+   "title": "List of tallest buildings in India - Wikipedia",
+   "start": 929,
+   "context": "",
+   "header": "",
+   "words": 136,
+   "text": "As of May 2026, Lokhandwala Minerva, located in Mumbai, is the tallest completed building in India,[3] standing at 301 metres (988 feet) and 78 floors.[4][5] Several taller buildings are either under construction[6] or currently on hold.[7]\nMumbai leads the country in vertical development, with nearly 300 skyscrapers[8] and approximately 5,600[9][10][11] high-rise buildings within the Mumbai Metropolitan Region. In southern India, Hyderabad has seen a significant construction boom in recent years, with 71 completed or topped out skyscrapers and 224 skyscrapers under construction.[12] The Delhi National Capital Region (NCR) has also experienced rapid urban development in its suburbs over the past two decades, featuring 28 skyscrapers[13][14] and around 5,200 high-rise buildings.[15][16][17][18][19][20] Kolkata has 15 existing skyscrapers[21] and around 1,000[22][23] high-rise buildings. Other major cities with a notable presence of high-rise developments include Bengaluru, Chennai, Pune, and Kochi."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_India",
+   "title": "List of tallest buildings in India - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 140,
+   "text": "List of tallest buildings in India\n\n\n\n\n\nThis article ranks the tallest buildings in India that are at least 200 metres (656 ft) in height, based on standard height measurements as defined by the Council on Tall Buildings and Urban Habitat. These measurements include spires and other architectural elements but exclude antenna masts. Only habitable buildings are included in this list, thereby excluding structures such as radio masts and towers, observation towers, temples, chimneys, and other non-habitable architectural structures.[1]\nThe development of initial skyscrapers in India began with the completion of the LIC Building in Chennai in 1959. Comprising 12 floors, it was the first skyscraper in the country and remained the tallest building in India until 1961, when it was surpassed by the 25-storey Usha Kiran Building in Mumbai.[2] Since then, numerous taller buildings have been constructed across various cities."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was construction of the Gateway of India in Mumbai completed?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Gateway of India - Wikipedia)\nThe Gateway of India is an arch-monument, completed in 1924, on the waterfront of Mumbai, Maharashtra, India. It was erected to commemorate the landing of King George V of the United Kingdom for his coronation as the Emperor of India in December 1911 at Strand Road near Wellington Fountain. He was the first British monarch to visit India.\nThe foundation stone was laid in March 1913 for a monument built in the Indo-Saracenic style, inspired by elements of 16th-century Gujarati architecture. The final design of the monument by architect George Wittet was sanctioned only in 1914, and construction was completed in 1924. The structure is a memorial arch made of basalt, which is 26 metres (85 feet) high, with an architectural resemblance to a triumphial arch as well as Gujarati architecture of the time.[A]\n\n[P2] (from Gateway of India - Wikipedia)\nThe Gateway was the site of a terror attack in August 2003, when there was a bomb blast in a taxi parked in front of it. Access to the gateway was restricted after people congregated at its premises following the 2008 Mumbai terrorist attacks, in which the Taj Mahal palace Hotel that was opposite the gateway and other locations in its vicinity were targeted.\nIn March 2019, the Maharashtra State Government proposed a four-step plan to develop the location for the convenience of tourists, following a direction issued by the State Governor in February 2019.\nHistory and significance\n[edit]\nThe Gateway of India was built to commemorate the arrival of King George V of the United Kingdom, Emperor of India, and Mary of Teck, Empress Consort, in India at Apollo Bunder, Mumbai, on 2 December 1911 prior to the Delhi Durbar of 1921. It was the first visit of a British monarch to India.[2][3][4] However, they only got to see a cardboard model of the monument,[B] as construction did not begin until 1915.[2][6]\n\n[P3] (from Gateway of India - Wikipedia)\nAfter its construction, the Gateway was used as a symbolic ceremonial entrance to India for important government personnel. The Gateway is also the monument from where the last British troops left in 1948, following Indian independence a year earlier. It is located on the waterfront at an angle, opposite the Taj Mahal Palace and Tower Hotel and overlooks the Arabian Sea. Today, the monument is synonymous with the city of Mumbai, and is among its prime tourist attractions. The Gateway is also a gathering spot for locals, street vendors, and photographers soliciting services. It holds significance for the local Jewish community as it has been the spot for Hanukkah celebrations, with the lighting of the menorah, since 2003. There are five jetties located at the Gateway, of which two are used for commercial ferry operations.\n\n[P4] (from Mumbai - Wikipedia)\nUnder British Raj, Bombay was the capital of the Bombay Presidency, and developed into a major trading and administrative centre. Beginning in 1782, Mumbai underwent major transformation through the Hornby Vellard project, which involved the reclamation of land between the city's seven islands from the Arabian Sea. Alongside the construction of major roads and railways, the reclamation project, completed in 1845, unified the islands and helped transform Mumbai into a major seaport on the Arabian Sea. This infrastructure expansion, combined with the 19th-century cotton boom, drove rapid economic growth and further established Mumbai as an important commercial centre. The city played a major role in the Indian independence movement. After India's independence in 1947, Bombay became the capital of Bombay State and after the Samyukta Maharashtra movement, became the capital of Maharashtra in 1960.\n\n[P5] (from Mumbai - Wikipedia; References)\n- ↑ Dwivedi, Sharada (26 September 2007). \"The Legends of Walkeshwar\". Mumbai Newsline. Express Group. Archived from the original on 16 January 2013. Retrieved 31 January 2009.\n- ↑ Maharashtra (India) (1986). Maharashtra State Gazetteers. Vol. 24 (1 ed.). Directorate of Government Printing, Stationery and Publications, Government of Maharashtra. p. 596. Archived from the original on 1 January 2016.\n- ↑ Agarwal, Lekha (2 June 2007). \"What about Gateway of India, Banganga Tank?\". Mumbai Newsline. Express Group. Archived from the original on 13 January 2009. Retrieved 31 January 2009.\n- ↑ Parry, Eric (2015). \"1: Pavement\". Context: Architecture and the Genius of Place. John Wiley & Sons. p. 44. ISBN 978-1-118-94673-2. Archived from the original on 1 January 2016. Retrieved 21 June 2015.\n\n[P6] (from Mumbai - Wikipedia)\nMumbai's cityscape consists of several tall buildings and structures, most of which were built in the 21st century. There was a lull in construction from the mid-1990s, after which construction projects began taking the skyline upwards, with a major acceleration since 2000, when the Lower Parel area began developing.[418] Amongst the tall buildings, Mumbai has more residential buildings rather than commercial, and limited land resources and an exponential increase in urban population are the primary reasons for Mumbai's vertical growth compared to other Indian cities.[419] As of 2023[update], about 77% of the tallest buildings in India are in Mumbai, and the city commands premium real estate prices compared to other cities in India.[420] As of June 2023, Mumbai has a total of around 250 tall buildings out of which more than 100 are completed, and more than 90 were under construction.[421]\n\n[P7] (from List of tallest buildings in India - Wikipedia)\nAs of May 2026, Lokhandwala Minerva, located in Mumbai, is the tallest completed building in India,[3] standing at 301 metres (988 feet) and 78 floors.[4][5] Several taller buildings are either under construction[6] or currently on hold.[7]\nMumbai leads the country in vertical development, with nearly 300 skyscrapers[8] and approximately 5,600[9][10][11] high-rise buildings within the Mumbai Metropolitan Region. In southern India, Hyderabad has seen a significant construction boom in recent years, with 71 completed or topped out skyscrapers and 224 skyscrapers under construction.[12] The Delhi National Capital Region (NCR) has also experienced rapid urban development in its suburbs over the past two decades, featuring 28 skyscrapers[13][14] and around 5,200 high-rise buildings.[15][16][17][18][19][20] Kolkata has 15 existing skyscrapers[21] and around 1,000[22][23] high-rise buildings. Other major cities with a notable presence of high-rise developments include Bengaluru, Chennai, Pune, and Kochi.\n\n[P8] (from List of tallest buildings in India - Wikipedia)\nList of tallest buildings in India\n\n\n\n\n\nThis article ranks the tallest buildings in India that are at least 200 metres (656 ft) in height, based on standard height measurements as defined by the Council on Tall Buildings and Urban Habitat. These measurements include spires and other architectural elements but exclude antenna masts. Only habitable buildings are included in this list, thereby excluding structures such as radio masts and towers, observation towers, temples, chimneys, and other non-habitable architectural structures.[1]\nThe development of initial skyscrapers in India began with the completion of the LIC Building in Chennai in 1959. Comprising 12 floors, it was the first skyscraper in the country and remained the tallest building in India until 1961, when it was surpassed by the 25-storey Usha Kiran Building in Mumbai.[2] Since then, numerous taller buildings have been constructed across various cities.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2251,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1699,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 57.3
+}

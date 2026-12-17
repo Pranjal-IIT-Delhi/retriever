@@ -1,0 +1,701 @@
+{
+ "id": "gen-093",
+ "question": "Why did Albert Einstein fail mathematics at school?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Why did Albert Einstein fail mathematics at school?",
+  "Albert Einstein fail mathematics school"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Why did Albert Einstein fail mathematics at school?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.248,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Albert Einstein fail mathematics school",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.386,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Albert Einstein fail mathematics school",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 42.815,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Why did Albert Einstein fail mathematics at school?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.816,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 7,
+ "wikimedia_wait_seconds": 48.0,
+ "search_results": {
+  "Albert Einstein fail mathematics school": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+    "title": "Albert Einstein",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://brainly.com/question/40712886",
+    "title": "[FREE] Albert Einstein did not fail mathematics classes in school.",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Mileva_Mari%C4%87",
+    "title": "Mileva Marić",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.msn.com/en-us/news/world/5-historical-facts-everyone-believes-that-are-totally-false/ar-AA1YVvXe",
+    "title": "5 historical facts everyone believes that are totally false",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Political_views_of_Albert_Einstein",
+    "title": "Political views of Albert Einstein",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://factually.co/fact-checks/education/albert-einstein-mathematics-school-fb66e7",
+    "title": "Did Albert Einstein fail mathematics in school?",
+    "provider": "ddgs"
+   }
+  ],
+  "Why did Albert Einstein fail mathematics at school?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+    "title": "Albert Einstein",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Mileva_Mari%C4%87",
+    "title": "Mileva Marić",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://factually.co/fact-checks/education/albert-einstein-mathematics-school-fb66e7",
+    "title": "Did Albert Einstein fail mathematics in school?",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Political_views_of_Albert_Einstein",
+    "title": "Political views of Albert Einstein",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.britannica.com/biography/Albert-Einstein",
+    "title": "Albert Einstein | Biography, Relativity, Education... | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Criticism_of_the_theory_of_relativity",
+    "title": "Criticism of the theory of relativity",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://factually.co/fact-checks/education/albert-einstein-mathematics-school-fb66e7",
+   "site": "factually.co",
+   "title": "Did Albert Einstein fail mathematics in school?",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://brainly.com/question/40712886",
+   "site": "brainly.com",
+   "title": "[FREE] Albert Einstein did not fail mathematics classes in school.",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.msn.com/en-us/news/world/5-historical-facts-everyone-believes-that-are-totally-false/ar-AA1YVvXe",
+   "site": "msn.com",
+   "title": "5 historical facts everyone believes that are totally false",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.britannica.com/biography/Albert-Einstein",
+   "site": "britannica.com",
+   "title": "Albert Einstein | Biography, Relativity, Education... | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+   "site": "en.wikipedia.org",
+   "title": "Albert Einstein",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 159975
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Criticism_of_the_theory_of_relativity",
+   "site": "en.wikipedia.org",
+   "title": "Criticism of the theory of relativity",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 70620
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Mileva_Mari%C4%87",
+   "site": "en.wikipedia.org",
+   "title": "Mileva Marić",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27899
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Political_views_of_Albert_Einstein",
+   "site": "en.wikipedia.org",
+   "title": "Political views of Albert Einstein",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 49407
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+   "title": "Albert Einstein - Wikipedia",
+   "start": 7659,
+   "context": "",
+   "header": "",
+   "words": 157,
+   "text": "At thirteen, when his range of enthusiasms had broadened to include music and philosophy,[31] Talmud introduced Einstein to Kant's Critique of Pure Reason. Kant became his favorite philosopher; according to Talmud, \"At the time he was still a child, only thirteen years old, yet Kant's works, incomprehensible to ordinary mortals, seemed to be clear to him.\"[28]\nIn 1895, at the age of sixteen, Einstein sat the entrance examination for the federal polytechnic school (later the Eidgenössische Technische Hochschule, ETH) in Zurich, Switzerland. He failed to reach the required standard in the general part of the test,[32] but performed with distinction in physics and mathematics.[33] On the advice of the polytechnic's principal, Albin Herzog, he completed his secondary education at the Argovian cantonal school (a gymnasium) in Aarau, Switzerland, graduating in 1896.[34] While lodging in Aarau with the family of Jost Winteler, he fell in love with Winteler's daughter, Marie. (His sister, Maja, later married Winteler's son Paul.[35])"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Mileva_Mari%C4%87",
+   "title": "Mileva Marić - Wikipedia",
+   "start": 3252,
+   "context": "",
+   "header": "",
+   "words": 153,
+   "text": "She sat for the intermediate diploma examinations in 1899, one year later than the other students in her group. Her grade average of 5.05 (scale 1–6) placed her fifth out of the six students taking the examinations that year.[5] Marić's grade in physics was 5.5 (the same as Einstein's). In 1900, she failed the final teaching diploma examinations with a grade average of 4.00, having obtained only grade 2.5 in the mathematics component (theory of functions).[6]\nMarić's academic career was disrupted when she became pregnant by Einstein on a short holiday in Italy in May 1901. When three months pregnant, she resat the diploma examination, but failed for the second time without improving her grade.[7] She discontinued work on her diploma dissertation that she had hoped to develop into a PhD thesis under the supervision of the physics professor Heinrich Weber and returned home to Serbia to birth and care for their daughter.[8]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Criticism_of_the_theory_of_relativity",
+   "title": "Criticism of the theory of relativity - Wikipedia",
+   "start": 34471,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "[A 44][C 25][C 26][C 27]\nSince Einstein rarely defended himself against these attacks, this task was undertaken by other relativity theoreticians, who (according to Hentschel) formed some sort of \"defensive belt\" around Einstein. Some representatives were Max von Laue, Max Born, etc. and on popular-scientific and philosophical level Hans Reichenbach, André Metz etc., who led many discussions with critics in semi-popular journals and newspapers. However, most of these discussions failed from the start. Physicists like Gehrcke, some philosophers, and the \"free researchers\" were so obsessed with their own ideas and prejudices that they were unable to grasp the basics of relativity; consequently, the participants of the discussions were talking past each other. In fact, the theory that was criticized by them was not relativity at all, but rather a caricature of it."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+   "title": "Albert Einstein - Wikipedia",
+   "start": 132546,
+   "context": "References",
+   "header": "",
+   "words": 120,
+   "text": "- ↑ O'Connor, J. J.; Robertson, E.F. (1997). \"Albert Einstein\". The MacTutor History of Mathematics archive. School of Mathematics and Statistics, University of St. Andrews. Archived from the original on 13 February 2007. Retrieved 11 March 2007.\n- ↑ \"Dr. Albert Einstein Dies in Sleep at 76; World Mourns Loss of Great Scientist, Rupture of Aorta Causes Death, Body Cremated, Memorial Here Set\". The New York Times. Vol. CIV, no. 35, 514 (Late City ed.). Princeton, NJ. 18 April 1955. p. 1. ISSN 0362-4331. Archived from the original on 25 May 2014. Retrieved 24 May 2014.\n- ↑ Oppenheimer, J. Robert (March 1979). \"Oppenheimer on Einstein\". Bulletin of the Atomic Scientists. 35 (3): 38. Bibcode:1979BuAtS..35c..36O. doi:10.1080/00963402.1979.11458597. Retrieved 12 January 2017."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Political_views_of_Albert_Einstein",
+   "title": "Political views of Albert Einstein - Wikipedia",
+   "start": 37,
+   "context": "Political views of Albert Einstein",
+   "header": "",
+   "words": 17,
+   "text": "| Personal Works | \n|  | This article is part of a series about Albert Einstein |"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Criticism_of_the_theory_of_relativity",
+   "title": "Criticism of the theory of relativity - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "Criticism of the theory of relativity\nCriticism of the theory of relativity of Albert Einstein was mainly expressed in the early years after its publication in the early twentieth century, on scientific, pseudoscientific, philosophical, or ideological bases.[A 1][A 2][A 3] Though some of these criticisms had the support of reputable scientists, Einstein's theory of relativity is now accepted by the scientific community.[1]\nReasons for criticism of the theory of relativity have included alternative theories, rejection of the abstract-mathematical method, and alleged errors of the theory. Antisemitic objections to Einstein's Jewish heritage also occasionally played a role in these objections.[A 1][A 2][A 3] There are still some critics of relativity today, but their opinions are not shared by the majority in the scientific community.[A 4][A 5]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+   "title": "Albert Einstein - Wikipedia",
+   "start": 102,
+   "context": "",
+   "header": "",
+   "words": 130,
+   "text": "Albert Einstein[a] (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of relativity. Einstein also made important contributions to quantum theory.[1][5] His mass–energy equivalence formula E = mc2, which arises from special relativity, has been called \"the world's most famous equation\".[6] He received the 1921 Nobel Prize in Physics for \"his services to theoretical physics, and especially for his discovery of the law of the photoelectric effect\".[7]\nHe was born a subject of the Kingdom of Württemberg, part of the German Empire,[note 1] which he later renounced on 28 January 1896, six weeks before he turned seventeen, avoiding conscription into military service.[8] The family moved to Munich in 1880, where he grew up and attended primary, lower and higher secondary schools."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Mileva_Mari%C4%87",
+   "title": "Mileva Marić - Wikipedia",
+   "start": 25572,
+   "context": "References",
+   "header": "",
+   "words": 131,
+   "text": "- Stefan, V Alexander: Regarding Interalia, Albert Einstein and Mileva Marich Einstein, The World Year of Physics 2008 Honoring Albert Einstein, http://www.stefan-university.edu/ALBERT-EINSTEIN.pdf\n- Trbuhovic-Gjuric, D. (1983). Im Schatten Albert Einsteins. Das tragische Leben der Mileva Einstein-Maric, Bern: Paul Haupt; ISBN 3-258-04700-6.\n- Trbuhovic-Gjuric, D. Im Schatten Albert Einsteins. Das tragische Leben der Mileva Einstein-Maric, Bern: Paul Haupt (1988); ISBN 3-258-03973-9.\n- Trbuhovic-Gjuric, D. (1991). Mileva Einstein: Une Vie, Editions des Femmes; ISBN 2-7210-0407-7 (translation into French by Nicole Casanova of Im Schatten Albert Einsteins. Das tragische Leben der Mileva Einstein-Maric, 1988 edition).\n- Troemel-Ploetz, Senta (1990). \"The woman who did Einstein's mathematics\". Women's Studies International Forum. 13 (5): 415–32. doi:10.1016/0277-5395(90)90094-E.\n- Walker, E.H.: Did Einstein espouse his spouse's ideas? with a reply by John Stachel et al., Physics Today (February 1991)"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhy did Albert Einstein fail mathematics at school?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Albert Einstein - Wikipedia)\nAt thirteen, when his range of enthusiasms had broadened to include music and philosophy,[31] Talmud introduced Einstein to Kant's Critique of Pure Reason. Kant became his favorite philosopher; according to Talmud, \"At the time he was still a child, only thirteen years old, yet Kant's works, incomprehensible to ordinary mortals, seemed to be clear to him.\"[28]\nIn 1895, at the age of sixteen, Einstein sat the entrance examination for the federal polytechnic school (later the Eidgenössische Technische Hochschule, ETH) in Zurich, Switzerland. He failed to reach the required standard in the general part of the test,[32] but performed with distinction in physics and mathematics.[33] On the advice of the polytechnic's principal, Albin Herzog, he completed his secondary education at the Argovian cantonal school (a gymnasium) in Aarau, Switzerland, graduating in 1896.[34] While lodging in Aarau with the family of Jost Winteler, he fell in love with Winteler's daughter, Marie. (His sister, Maja, later married Winteler's son Paul.[35])\n\n[P2] (from Mileva Marić - Wikipedia)\nShe sat for the intermediate diploma examinations in 1899, one year later than the other students in her group. Her grade average of 5.05 (scale 1–6) placed her fifth out of the six students taking the examinations that year.[5] Marić's grade in physics was 5.5 (the same as Einstein's). In 1900, she failed the final teaching diploma examinations with a grade average of 4.00, having obtained only grade 2.5 in the mathematics component (theory of functions).[6]\nMarić's academic career was disrupted when she became pregnant by Einstein on a short holiday in Italy in May 1901. When three months pregnant, she resat the diploma examination, but failed for the second time without improving her grade.[7] She discontinued work on her diploma dissertation that she had hoped to develop into a PhD thesis under the supervision of the physics professor Heinrich Weber and returned home to Serbia to birth and care for their daughter.[8]\n\n[P3] (from Criticism of the theory of relativity - Wikipedia)\n[A 44][C 25][C 26][C 27]\nSince Einstein rarely defended himself against these attacks, this task was undertaken by other relativity theoreticians, who (according to Hentschel) formed some sort of \"defensive belt\" around Einstein. Some representatives were Max von Laue, Max Born, etc. and on popular-scientific and philosophical level Hans Reichenbach, André Metz etc., who led many discussions with critics in semi-popular journals and newspapers. However, most of these discussions failed from the start. Physicists like Gehrcke, some philosophers, and the \"free researchers\" were so obsessed with their own ideas and prejudices that they were unable to grasp the basics of relativity; consequently, the participants of the discussions were talking past each other. In fact, the theory that was criticized by them was not relativity at all, but rather a caricature of it.\n\n[P4] (from Albert Einstein - Wikipedia; References)\n- ↑ O'Connor, J. J.; Robertson, E.F. (1997). \"Albert Einstein\". The MacTutor History of Mathematics archive. School of Mathematics and Statistics, University of St. Andrews. Archived from the original on 13 February 2007. Retrieved 11 March 2007.\n- ↑ \"Dr. Albert Einstein Dies in Sleep at 76; World Mourns Loss of Great Scientist, Rupture of Aorta Causes Death, Body Cremated, Memorial Here Set\". The New York Times. Vol. CIV, no. 35, 514 (Late City ed.). Princeton, NJ. 18 April 1955. p. 1. ISSN 0362-4331. Archived from the original on 25 May 2014. Retrieved 24 May 2014.\n- ↑ Oppenheimer, J. Robert (March 1979). \"Oppenheimer on Einstein\". Bulletin of the Atomic Scientists. 35 (3): 38. Bibcode:1979BuAtS..35c..36O. doi:10.1080/00963402.1979.11458597. Retrieved 12 January 2017.\n\n[P5] (from Political views of Albert Einstein - Wikipedia; Political views of Albert Einstein)\n| Personal Works | \n|  | This article is part of a series about Albert Einstein |\n\n[P6] (from Criticism of the theory of relativity - Wikipedia)\nCriticism of the theory of relativity\nCriticism of the theory of relativity of Albert Einstein was mainly expressed in the early years after its publication in the early twentieth century, on scientific, pseudoscientific, philosophical, or ideological bases.[A 1][A 2][A 3] Though some of these criticisms had the support of reputable scientists, Einstein's theory of relativity is now accepted by the scientific community.[1]\nReasons for criticism of the theory of relativity have included alternative theories, rejection of the abstract-mathematical method, and alleged errors of the theory. Antisemitic objections to Einstein's Jewish heritage also occasionally played a role in these objections.[A 1][A 2][A 3] There are still some critics of relativity today, but their opinions are not shared by the majority in the scientific community.[A 4][A 5]\n\n[P7] (from Albert Einstein - Wikipedia)\nAlbert Einstein[a] (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of relativity. Einstein also made important contributions to quantum theory.[1][5] His mass–energy equivalence formula E = mc2, which arises from special relativity, has been called \"the world's most famous equation\".[6] He received the 1921 Nobel Prize in Physics for \"his services to theoretical physics, and especially for his discovery of the law of the photoelectric effect\".[7]\nHe was born a subject of the Kingdom of Württemberg, part of the German Empire,[note 1] which he later renounced on 28 January 1896, six weeks before he turned seventeen, avoiding conscription into military service.[8] The family moved to Munich in 1880, where he grew up and attended primary, lower and higher secondary schools.\n\n[P8] (from Mileva Marić - Wikipedia; References)\n- Stefan, V Alexander: Regarding Interalia, Albert Einstein and Mileva Marich Einstein, The World Year of Physics 2008 Honoring Albert Einstein, http://www.stefan-university.edu/ALBERT-EINSTEIN.pdf\n- Trbuhovic-Gjuric, D. (1983). Im Schatten Albert Einsteins. Das tragische Leben der Mileva Einstein-Maric, Bern: Paul Haupt; ISBN 3-258-04700-6.\n- Trbuhovic-Gjuric, D. Im Schatten Albert Einsteins. Das tragische Leben der Mileva Einstein-Maric, Bern: Paul Haupt (1988); ISBN 3-258-03973-9.\n- Trbuhovic-Gjuric, D. (1991). Mileva Einstein: Une Vie, Editions des Femmes; ISBN 2-7210-0407-7 (translation into French by Nicole Casanova of Im Schatten Albert Einsteins. Das tragische Leben der Mileva Einstein-Maric, 1988 edition).\n- Troemel-Ploetz, Senta (1990). \"The woman who did Einstein's mathematics\". Women's Studies International Forum. 13 (5): 415–32. doi:10.1016/0277-5395(90)90094-E.\n- Walker, E.H.: Did Einstein espouse his spouse's ideas? with a reply by John Stachel et al., Physics Today (February 1991)\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2277,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1725,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 54.4
+}

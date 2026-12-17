@@ -1,0 +1,701 @@
+{
+ "id": "gen-137",
+ "question": "In what year did the Rijksmuseum in Amsterdam open in its present building designed by Pierre Cuypers?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year did the Rijksmuseum in Amsterdam open in its present building designed by Pierre Cuypers?",
+  "Rijksmuseum Amsterdam open present building designed Pierre Cuypers"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "In what year did the Rijksmuseum in Amsterdam open in its present building designed by Pierre Cuypers?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.41,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Rijksmuseum Amsterdam open present building designed Pierre Cuypers",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.22,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In what year did the Rijksmuseum in Amsterdam open in its present building designed by Pierre Cuypers?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.265,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Rijksmuseum Amsterdam open present building designed Pierre Cuypers",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.429,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 0,
+ "wikimedia_wait_seconds": 6.0,
+ "search_results": {
+  "In what year did the Rijksmuseum in Amsterdam open in its present building designed by Pierre Cuypers?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Rijksmuseum",
+    "title": "Rijksmuseum",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Pierre_Cuypers",
+    "title": "Pierre Cuypers",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.latimes.com/entertainment/arts/culture/la-et-cm-rijksmuseum-amsterdam-20130505-story.html",
+    "title": "Amsterdam's Rijksmuseum returns to form, with light and life",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Moco_Museum",
+    "title": "Moco Museum",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.flickr.com/photos/fransdewit/25280593129",
+    "title": "Rijksmuseum | Rijksmuseum Amsterdam... | Flickr",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Hotel_Polen_fire",
+    "title": "Hotel Polen fire",
+    "provider": "wikipedia"
+   }
+  ],
+  "Rijksmuseum Amsterdam open present building designed Pierre Cuypers": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Rijksmuseum",
+    "title": "Rijksmuseum",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.latimes.com/entertainment/arts/culture/la-et-cm-rijksmuseum-amsterdam-20130505-story.html",
+    "title": "Amsterdam's Rijksmuseum returns to form, with light and life",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Pierre_Cuypers",
+    "title": "Pierre Cuypers",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://bridges.cramberts.com/amsterdam/museumbrug-bridge-82-amsterdam/",
+    "title": "Museumbrug: Bridge 82 over the Singelgracht",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Moco_Museum",
+    "title": "Moco Museum",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.rijksmuseum.nl/en/collection/object/Groepsportret-met-Pierre-Cuypers-voor-het-schilderij-Schutters-van-wijk-VIII-in-Amsterdam-van-Bartholomeus-van-der-Helst--e31b73e9a6e3547316bf6a33a80b3dbb",
+    "title": "Groepsportret met Pierre Cuypers voor het schilderij... - Rijksmuseum",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.flickr.com/photos/fransdewit/25280593129",
+   "site": "flickr.com",
+   "title": "Rijksmuseum | Rijksmuseum Amsterdam... | Flickr",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://bridges.cramberts.com/amsterdam/museumbrug-bridge-82-amsterdam/",
+   "site": "bridges.cramberts.com",
+   "title": "Museumbrug: Bridge 82 over the Singelgracht",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Rijksmuseum",
+   "site": "en.wikipedia.org",
+   "title": "Rijksmuseum",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 28214
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Moco_Museum",
+   "site": "en.wikipedia.org",
+   "title": "Moco Museum",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 9389
+  },
+  {
+   "rank": 5,
+   "url": "https://www.latimes.com/entertainment/arts/culture/la-et-cm-rijksmuseum-amsterdam-20130505-story.html",
+   "site": "latimes.com",
+   "title": "Amsterdam's Rijksmuseum returns to form, with light and life",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Pierre_Cuypers",
+   "site": "en.wikipedia.org",
+   "title": "Pierre Cuypers",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 26071
+  },
+  {
+   "rank": 7,
+   "url": "https://www.rijksmuseum.nl/en/collection/object/Groepsportret-met-Pierre-Cuypers-voor-het-schilderij-Schutters-van-wijk-VIII-in-Amsterdam-van-Bartholomeus-van-der-Helst--e31b73e9a6e3547316bf6a33a80b3dbb",
+   "site": "rijksmuseum.nl",
+   "title": "Groepsportret met Pierre Cuypers voor het schilderij... - Rijksmuseum",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Hotel_Polen_fire",
+   "site": "en.wikipedia.org",
+   "title": "Hotel Polen fire",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 12284
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Rijksmuseum",
+   "title": "Rijksmuseum - Wikipedia",
+   "start": 512,
+   "context": "",
+   "header": "",
+   "words": 141,
+   "text": "The Rijksmuseum (Dutch: [ˈrɛiksmyˌzeːjʏm] ⓘ) is the national museum of the Netherlands dedicated to Dutch arts and history, located at the Museum Square in the borough of Amsterdam South, close to the Van Gogh Museum, the Stedelijk Museum Amsterdam, and the Royal Concertgebouw.[6][7][8]\nThe Rijksmuseum was founded in The Hague on 19 November 1798 and moved to Amsterdam in 1808, where it was first located in the Royal Palace and later in the Trippenhuis.[1] The current main building was designed by Pierre Cuypers and first opened in 1885.[3] On 13 April 2013, after a ten-year renovation which cost €375 million, the main building was reopened by Queen Beatrix.[9][10][11] In 2013 and 2014, it was the most visited museum in the Netherlands with record numbers of 2.2 million and 2.47 million visitors.[12][13] It is also the largest art museum in the country."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Pierre_Cuypers",
+   "title": "Pierre Cuypers - Wikipedia",
+   "start": 5549,
+   "context": "",
+   "header": "",
+   "words": 120,
+   "text": "Rijksmuseum\n[edit]\nCuypers won the commission for the new Rijksmuseum in Amsterdam in 1876. Construction began that year and the museum opened in 1885.[2]\nThe design combined Gothic and Renaissance forms rather than adhering exclusively to either style. Cuypers was particularly interested in Netherlandish architecture of the transition between the late Gothic and Renaissance periods, in which Renaissance ornament could coexist with largely Gothic construction.[15]\nThe mixture was recognised by contemporary observers. In 1885, Belgian art historian Max Rooses described Cuypers as having combined the principal motifs of Gothic church architecture with those of Renaissance civic architecture. Rooses associated the towers and large circular windows particularly with the Gothic component, while rectangular windows, roofs and dormers represented the Renaissance component.[3]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Pierre_Cuypers",
+   "title": "Pierre Cuypers - Wikipedia",
+   "start": 379,
+   "context": "",
+   "header": "",
+   "words": 163,
+   "text": "Petrus Josephus Hubertus \"Pierre\" Cuypers (16 May 1827 – 3 March 1921) was a Dutch architect, designer and restoration architect. A leading figure in nineteenth-century Dutch Gothic Revival architecture, he is best known for the Rijksmuseum and Amsterdam Centraal station in Amsterdam. Much of his career, however, was devoted to Roman Catholic churches, ecclesiastical furnishings and the restoration of historic monuments.[1]\nA catalogue of Cuypers's oeuvre records at least 94 churches, in addition to chapels, monasteries, schools, houses and other buildings.[1] He also had a major role in the development of Dutch monument conservation, although his reconstructive approach to restoration later became controversial.\n\nEarly life and education\n[edit]\nCuypers was born in Roermond on 16 May 1827, the ninth and youngest child of Joannes Hubertus Cuypers and Maria Joanna Bex. His father was a house and church painter. After attending the Stedelijk College in Roermond, Cuypers went to Antwerp in 1844, aged seventeen, to study architecture at the Royal Academy of Fine Arts.[4][1]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Rijksmuseum",
+   "title": "Rijksmuseum - Wikipedia",
+   "start": 4382,
+   "context": "",
+   "header": "",
+   "words": 161,
+   "text": "In 1876, a new contest was held and this time Pierre Cuypers won. The design was a combination of gothic and renaissance elements. The construction began on 1 October 1876. On both the inside and the outside, the building was richly decorated with references to Dutch art history. Another contest was held for these decorations. The winners were B. van Hove and Frantz Vermeylen for the sculptures, Georg Sturm for the tile panels and painting and W.F. Dixon for the stained glass. The museum was opened at its new location on 13 July 1885.[17][dead link]\nIn 1890, a new building was added a short distance to the south-west of the Rijksmuseum. As the building was made out of fragments of demolished buildings, the building offers an overview of the history of Dutch architecture and has come to be known informally as the 'fragment building'. It is also known as the 'south wing' and is currently (in 2013) branded the Philips Wing."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Pierre_Cuypers",
+   "title": "Pierre Cuypers - Wikipedia",
+   "start": 6431,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "The design was controversial. Critics objected that the executed museum appeared too Gothic, medieval or Roman Catholic for a national museum, despite its Renaissance elements.[2][15] Cuypers also designed associated museum buildings and became closely involved with the architectural and educational institutions established around the museum.\nAmsterdam Centraal\n[edit]\nCuypers subsequently designed the principal building of Amsterdam Centraal station with engineer and architect A. L. van Gendt. The station was built on artificial islands in the IJ, and its foundations required 8,687 piles. Construction of the monumental station building occupied much of the 1880s, and the station opened on 15 October 1889.[16]\nThe station's large central block was conceived as a monumental gateway through which railway passengers entered Amsterdam. As at the Rijksmuseum, architecture, sculpture and decorative art were combined within an extensive historicising programme.[16]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Moco_Museum",
+   "title": "Moco Museum - Wikipedia",
+   "start": 258,
+   "context": "",
+   "header": "",
+   "words": 101,
+   "text": "The Moco Museum (Modern Contemporary Museum) is an independent art museum with locations in Amsterdam, Barcelona, and London, dedicated to exhibiting modern and contemporary art. The museum was founded with the mission of attracting broader and younger audiences, and making art accessible to the public.[2]\n\nMoco Museum in Amsterdam opened in 2016[3] on Museumplein, in the historic Villa Alsberg, a townhouse designed in 1904 by Eduard Cuypers the nephew of Pierre Cuypers, designer of Amsterdam Central Station and the Rijksmuseum. The townhouse was one of the first privately owned residencies on Museumplein and remained so until 1939.[4]\nHistory and concept\n[edit]"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Rijksmuseum",
+   "title": "Rijksmuseum - Wikipedia",
+   "start": 3587,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "In 1817, the museum moved to the Trippenhuis. The Trippenhuis turned out to be unsuitable as a museum. In 1820, the historical objects were moved to the Mauritshuis in The Hague and in 1838, the 19th-century paintings \"of living masters\" were moved to King Louis Bonaparte's former summer palace Paviljoen Welgelegen in Haarlem.[1]\n\"Did you know that a large, new building will take the place of the Trippenhuis in Amsterdam? That's fine with me; the Trippenhuis is too small, and many paintings hang in such a way that one can't see them properly.\"\nIn 1863, there was a design contest for a new building for the Rijksmuseum, but none of the submissions was considered to be of sufficient quality. Pierre Cuypers also participated in the contest and his submission reached the second place.[17]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Hotel_Polen_fire",
+   "title": "Hotel Polen fire - Wikipedia",
+   "start": 1013,
+   "context": "",
+   "header": "",
+   "words": 159,
+   "text": "The hotel was located between the Kalverstraat (no. 15–17) and the Rokin (no. 14), near the present day Madame Tussauds. Its place is now occupied by the Rokin Plaza, originally an office building, which today houses several fashion shops.\nBackground\n[edit]\nIn the beginning of the 16th century, there was an inn on the site where the Hotel Polen was later located.[1] At the end of the 18th century, the Poolsche Koffiehuis (Polish Coffee House) was established, which began offering guest accommodation in 1857.[2] In 1891, after the adjacent space on the Rokin was bought, the Hotel Polen was established by the Maatschappij tot Exploitatie van het Poolsche Koffiehuis (Polish Coffee House Society),[2] and a building was constructed there which was designed by Eduard Cuypers, a cousin of the better known architect Pierre Cuypers who had designed the Amsterdam Central Station and the Rijksmuseum.[3] The hotel was five stories high, and a café-restaurant was opened on the ground level.[1]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year did the Rijksmuseum in Amsterdam open in its present building designed by Pierre Cuypers?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Rijksmuseum - Wikipedia)\nThe Rijksmuseum (Dutch: [ˈrɛiksmyˌzeːjʏm] ⓘ) is the national museum of the Netherlands dedicated to Dutch arts and history, located at the Museum Square in the borough of Amsterdam South, close to the Van Gogh Museum, the Stedelijk Museum Amsterdam, and the Royal Concertgebouw.[6][7][8]\nThe Rijksmuseum was founded in The Hague on 19 November 1798 and moved to Amsterdam in 1808, where it was first located in the Royal Palace and later in the Trippenhuis.[1] The current main building was designed by Pierre Cuypers and first opened in 1885.[3] On 13 April 2013, after a ten-year renovation which cost €375 million, the main building was reopened by Queen Beatrix.[9][10][11] In 2013 and 2014, it was the most visited museum in the Netherlands with record numbers of 2.2 million and 2.47 million visitors.[12][13] It is also the largest art museum in the country.\n\n[P2] (from Pierre Cuypers - Wikipedia)\nRijksmuseum\n[edit]\nCuypers won the commission for the new Rijksmuseum in Amsterdam in 1876. Construction began that year and the museum opened in 1885.[2]\nThe design combined Gothic and Renaissance forms rather than adhering exclusively to either style. Cuypers was particularly interested in Netherlandish architecture of the transition between the late Gothic and Renaissance periods, in which Renaissance ornament could coexist with largely Gothic construction.[15]\nThe mixture was recognised by contemporary observers. In 1885, Belgian art historian Max Rooses described Cuypers as having combined the principal motifs of Gothic church architecture with those of Renaissance civic architecture. Rooses associated the towers and large circular windows particularly with the Gothic component, while rectangular windows, roofs and dormers represented the Renaissance component.[3]\n\n[P3] (from Pierre Cuypers - Wikipedia)\nPetrus Josephus Hubertus \"Pierre\" Cuypers (16 May 1827 – 3 March 1921) was a Dutch architect, designer and restoration architect. A leading figure in nineteenth-century Dutch Gothic Revival architecture, he is best known for the Rijksmuseum and Amsterdam Centraal station in Amsterdam. Much of his career, however, was devoted to Roman Catholic churches, ecclesiastical furnishings and the restoration of historic monuments.[1]\nA catalogue of Cuypers's oeuvre records at least 94 churches, in addition to chapels, monasteries, schools, houses and other buildings.[1] He also had a major role in the development of Dutch monument conservation, although his reconstructive approach to restoration later became controversial.\n\nEarly life and education\n[edit]\nCuypers was born in Roermond on 16 May 1827, the ninth and youngest child of Joannes Hubertus Cuypers and Maria Joanna Bex. His father was a house and church painter. After attending the Stedelijk College in Roermond, Cuypers went to Antwerp in 1844, aged seventeen, to study architecture at the Royal Academy of Fine Arts.[4][1]\n\n[P4] (from Rijksmuseum - Wikipedia)\nIn 1876, a new contest was held and this time Pierre Cuypers won. The design was a combination of gothic and renaissance elements. The construction began on 1 October 1876. On both the inside and the outside, the building was richly decorated with references to Dutch art history. Another contest was held for these decorations. The winners were B. van Hove and Frantz Vermeylen for the sculptures, Georg Sturm for the tile panels and painting and W.F. Dixon for the stained glass. The museum was opened at its new location on 13 July 1885.[17][dead link]\nIn 1890, a new building was added a short distance to the south-west of the Rijksmuseum. As the building was made out of fragments of demolished buildings, the building offers an overview of the history of Dutch architecture and has come to be known informally as the 'fragment building'. It is also known as the 'south wing' and is currently (in 2013) branded the Philips Wing.\n\n[P5] (from Pierre Cuypers - Wikipedia)\nThe design was controversial. Critics objected that the executed museum appeared too Gothic, medieval or Roman Catholic for a national museum, despite its Renaissance elements.[2][15] Cuypers also designed associated museum buildings and became closely involved with the architectural and educational institutions established around the museum.\nAmsterdam Centraal\n[edit]\nCuypers subsequently designed the principal building of Amsterdam Centraal station with engineer and architect A. L. van Gendt. The station was built on artificial islands in the IJ, and its foundations required 8,687 piles. Construction of the monumental station building occupied much of the 1880s, and the station opened on 15 October 1889.[16]\nThe station's large central block was conceived as a monumental gateway through which railway passengers entered Amsterdam. As at the Rijksmuseum, architecture, sculpture and decorative art were combined within an extensive historicising programme.[16]\n\n[P6] (from Moco Museum - Wikipedia)\nThe Moco Museum (Modern Contemporary Museum) is an independent art museum with locations in Amsterdam, Barcelona, and London, dedicated to exhibiting modern and contemporary art. The museum was founded with the mission of attracting broader and younger audiences, and making art accessible to the public.[2]\n\nMoco Museum in Amsterdam opened in 2016[3] on Museumplein, in the historic Villa Alsberg, a townhouse designed in 1904 by Eduard Cuypers the nephew of Pierre Cuypers, designer of Amsterdam Central Station and the Rijksmuseum. The townhouse was one of the first privately owned residencies on Museumplein and remained so until 1939.[4]\nHistory and concept\n[edit]\n\n[P7] (from Rijksmuseum - Wikipedia)\nIn 1817, the museum moved to the Trippenhuis. The Trippenhuis turned out to be unsuitable as a museum. In 1820, the historical objects were moved to the Mauritshuis in The Hague and in 1838, the 19th-century paintings \"of living masters\" were moved to King Louis Bonaparte's former summer palace Paviljoen Welgelegen in Haarlem.[1]\n\"Did you know that a large, new building will take the place of the Trippenhuis in Amsterdam? That's fine with me; the Trippenhuis is too small, and many paintings hang in such a way that one can't see them properly.\"\nIn 1863, there was a design contest for a new building for the Rijksmuseum, but none of the submissions was considered to be of sufficient quality. Pierre Cuypers also participated in the contest and his submission reached the second place.[17]\n\n[P8] (from Hotel Polen fire - Wikipedia)\nThe hotel was located between the Kalverstraat (no. 15–17) and the Rokin (no. 14), near the present day Madame Tussauds. Its place is now occupied by the Rokin Plaza, originally an office building, which today houses several fashion shops.\nBackground\n[edit]\nIn the beginning of the 16th century, there was an inn on the site where the Hotel Polen was later located.[1] At the end of the 18th century, the Poolsche Koffiehuis (Polish Coffee House) was established, which began offering guest accommodation in 1857.[2] In 1891, after the adjacent space on the Rokin was bought, the Hotel Polen was established by the Maatschappij tot Exploitatie van het Poolsche Koffiehuis (Polish Coffee House Society),[2] and a building was constructed there which was designed by Eduard Cuypers, a cousin of the better known architect Pierre Cuypers who had designed the Amsterdam Central Station and the Rijksmuseum.[3] The hotel was five stories high, and a café-restaurant was opened on the ground level.[1]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2271,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1719,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 9.3
+}

@@ -1,0 +1,711 @@
+{
+ "id": "gen-023",
+ "question": "According to the April Fools' RFC that defines the Hyper Text Coffee Pot Control Protocol, what error code should a teapot return when asked to brew coffee?",
+ "category": "document",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "According to the April Fools' RFC that defines the Hyper Text Coffee Pot Control Protocol, what error code should a teapot return when asked to brew coffee?",
+  "According April Fools' RFC defines Hyper Text Coffee Pot Control Protocol error code teapot return asked brew coffee"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "According to the April Fools' RFC that defines the Hyper Text Coffee Pot Control Protocol, what error code should a teapot return when asked to brew coffee?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.131,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "According April Fools' RFC defines Hyper Text Coffee Pot Control Protocol error code teapot return asked brew coffee",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.339,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "According April Fools' RFC defines Hyper Text Coffee Pot Control Protocol error code teapot return asked brew coffee",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 18.642,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "According to the April Fools' RFC that defines the Hyper Text Coffee Pot Control Protocol, what error code should a teapot return when asked to brew coffee?",
+   "outcome": "results",
+   "results": 1,
+   "seconds": 49.267,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 4,
+ "wikimedia_wait_seconds": 48.0,
+ "search_results": {
+  "According April Fools' RFC defines Hyper Text Coffee Pot Control Protocol error code teapot return asked brew coffee": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+    "title": "List of HTTP status codes",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://http.dev/418",
+    "title": "418 I'm a teapot - HTTP status code explained",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://stackoverflow.com/questions/52340027/is-418-im-a-teapot-really-an-http-response-code",
+    "title": "error handling - Is 418 \"I'm a teapot\" really an HTTP response co...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.resultfirst.com/blog/http-status-code/418-status-code/",
+    "title": "418 teapot error - HTTP Status Code Explained - ResultFirst",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://datatracker.ietf.org/doc/html/rfc2324",
+    "title": "RFC 2324 - Hyper Text Coffee Pot Control Protocol (HTCPCP/1.0)",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://localhost.co/http-error-418",
+    "title": "http error 418 - LocalHost.Co",
+    "provider": "ddgs"
+   }
+  ],
+  "According to the April Fools' RFC that defines the Hyper Text Coffee Pot Control Protocol, what error code should a teapot return when asked to brew coffee?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+    "title": "List of HTTP status codes",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418",
+    "title": "418 I'm a teapot - HTTP | MDN",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Hyper_Text_Coffee_Pot_Control_Protocol",
+    "title": "Hyper Text Coffee Pot Control Protocol - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://dev.to/pulkitgovrani/rfc-2324-compliance-checker-does-your-server-know-its-a-teapot-2h98",
+    "title": "RFC 2324 Compliance Checker — Does Your... - DEV Community",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://vectree.io/c/hyper-text-coffee-pot-control-protocol",
+    "title": "Hyper Text Coffee Pot Control Protocol — Visual Explainer | Vectree",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://aioseo.com/seo-glossary/418-im-a-teapot/",
+    "title": "418 I’m a Teapot - AIOSEO",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://vectree.io/c/hyper-text-coffee-pot-control-protocol",
+   "site": "vectree.io",
+   "title": "Hyper Text Coffee Pot Control Protocol — Visual Explainer | Vectree",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418",
+   "site": "developer.mozilla.org",
+   "title": "418 I'm a teapot - HTTP | MDN",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Hyper_Text_Coffee_Pot_Control_Protocol",
+   "site": "en.wikipedia.org",
+   "title": "Hyper Text Coffee Pot Control Protocol - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10473
+  },
+  {
+   "rank": 4,
+   "url": "https://www.resultfirst.com/blog/http-status-code/418-status-code/",
+   "site": "resultfirst.com",
+   "title": "418 teapot error - HTTP Status Code Explained - ResultFirst",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://datatracker.ietf.org/doc/html/rfc2324",
+   "site": "datatracker.ietf.org",
+   "title": "RFC 2324 - Hyper Text Coffee Pot Control Protocol (HTCPCP/1.0)",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+   "site": "en.wikipedia.org",
+   "title": "List of HTTP status codes",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 37818
+  },
+  {
+   "rank": 7,
+   "url": "https://localhost.co/http-error-418",
+   "site": "localhost.co",
+   "title": "http error 418 - LocalHost.Co",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://http.dev/418",
+   "site": "http.dev",
+   "title": "418 I'm a teapot - HTTP status code explained",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 9,
+   "url": "https://stackoverflow.com/questions/52340027/is-418-im-a-teapot-really-an-http-response-code",
+   "site": "stackoverflow.com",
+   "title": "error handling - Is 418 \"I'm a teapot\" really an HTTP response co...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 10,
+   "url": "https://dev.to/pulkitgovrani/rfc-2324-compliance-checker-does-your-server-know-its-a-teapot-2h98",
+   "site": "dev.to",
+   "title": "RFC 2324 Compliance Checker — Does Your... - DEV Community",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 11,
+   "url": "https://aioseo.com/seo-glossary/418-im-a-teapot/",
+   "site": "aioseo.com",
+   "title": "418 I’m a Teapot - AIOSEO",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Hyper_Text_Coffee_Pot_Control_Protocol",
+   "title": "Hyper Text Coffee Pot Control Protocol - Wikipedia",
+   "start": 268,
+   "context": "",
+   "header": "",
+   "words": 165,
+   "text": "The Hyper Text Coffee Pot Control Protocol (HTCPCP) is a facetious communication protocol for controlling, monitoring, and diagnosing coffee pots. As part of Internet Engineering Task Force's Request for Comments, RFC 2324 is published on 1 April 1998 as an April Fools' Day RFC,[2] as part of an April Fools prank.[3] An extension, HTCPCP-TEA, was published as RFC 7168 on 1 April 2014[4] to support brewing teas, also as an April Fools' Day RFC in error 418.\nIn June 2022, the IETF published RFC 9110 which included a change marking HTTP 418 as unused[5].\nProtocol\n[edit]\nRFC 2324 was written by Larry Masinter, who describes it as a satire, saying \"This has a serious purpose – it identifies many of the ways in which HTTP has been extended inappropriately.\"[6] The wording of the protocol made it clear that it was not entirely serious; for example, it notes that \"there is a strong, dark, rich requirement for a protocol designed espressoly for the brewing of coffee\"."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+   "title": "List of HTTP status codes - Wikipedia",
+   "start": 15898,
+   "context": "4xx client error",
+   "header": "",
+   "words": 123,
+   "text": "- This code was defined in 1998 as one of the traditional April Fools' jokes by the IETF, in RFC 2324, Hyper Text Coffee Pot Control Protocol, and is not expected to be implemented by actual HTTP servers. The RFC specifies this code should be returned by teapots requested to brew coffee.[29] This HTTP status is used as an Easter egg in some websites, such as Google.com's \"I'm a teapot\" easter egg.[30][31] Sometimes, this status code is also used as a response to a blocked request, instead of the more appropriate 403 Forbidden.[32][33]\n- 421 Misdirected Request\n- The request was directed at a server that is not able to produce a response (for example because of connection reuse).\n- 422 Unprocessable Content"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+   "title": "List of HTTP status codes - Wikipedia",
+   "start": 31638,
+   "context": "References",
+   "header": "",
+   "words": 121,
+   "text": "- ↑ TheDeadLike. \"HTTP/1.1 Status Codes 400 and 417, cannot choose which\". serverFault. Archived from the original on October 10, 2015. Retrieved October 16, 2015.\n- ↑ L. Masinter (April 1, 1998). Hyper Text Coffee Pot Control Protocol (HTCPCP/1.0). Network Working Group. doi:10.17487/RFC2324. RFC 2324. Informational.  Updated by RFC 7168. This is an April Fools' Day Request for Comments. Any attempt to brew coffee with a teapot should result in the error code \"418 I'm a teapot\". The resulting entity body MAY be short and stout.\n- ↑ Barry Schwartz (August 26, 2014). \"New Google Easter Egg For SEO Geeks: Server Status 418, I'm A Teapot\". Search Engine Land. Archived from the original on November 15, 2015. Retrieved November 4, 2015."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Hyper_Text_Coffee_Pot_Control_Protocol",
+   "title": "Hyper Text Coffee Pot Control Protocol - Wikipedia",
+   "start": 2702,
+   "context": "",
+   "header": "| Status code | Definition | \n|---|---|",
+   "words": 112,
+   "text": "| 406 Not Acceptable | The HTCPCP server is unable to provide the requested addition for some reason; the response should indicate a list of available additions. The RFC observes, \"In practice, most automated coffee pots cannot currently provide additions.\" | \n| 418 I'm a teapot | The HTCPCP server is a teapot but was requested to brew coffee. The resulting entity body \"may be short and stout\" (a reference to the song \"I'm a Little Teapot\"). Demonstrations of this behaviour exists.[1][11] | \n| 503 Service Unavailable | According to Mozilla Developer Documentation, \"A combined coffee/tea pot that is temporarily out of coffee should instead return 503\", when requested to brew.[12] |"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Hyper_Text_Coffee_Pot_Control_Protocol",
+   "title": "Hyper Text Coffee Pot Control Protocol - Wikipedia",
+   "start": 39,
+   "context": "Hyper Text Coffee Pot Control Protocol",
+   "header": "",
+   "words": 42,
+   "text": "| Hyper Text Coffee Pot Control Protocol |  | \n|---|---|\n|  |  | \n| International standard | Internet Engineering Task Force | \n|---|---|\n| Developed by | Larry Masinter | \n| Introduced | April 1, 1998 | \n| Website | rfc2324 |"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes",
+   "title": "List of HTTP status codes - Wikipedia",
+   "start": 27170,
+   "context": "Miscellaneous",
+   "header": "",
+   "words": 140,
+   "text": "- 599 Network Connect Timeout Error\n- An error used by some HTTP proxies to signal a network connect timeout behind the proxy to a client in front of the proxy.\nSee also\nReferences\n- 1 2 3 \"Hypertext Transfer Protocol (HTTP) Status Code Registry\". Iana.org. Archived from the original on December 11, 2011. Retrieved January 8, 2015.\n- 1 2 3 4 5 6 7 R. Fielding; M. Nottingham; J. Reschke, eds. (June 2022). HTTP Semantics. Internet Engineering Task Force. doi:10.17487/RFC9110. ISSN 2070-1721. STD 97. RFC 9110. Internet Standard 97. Obsoletes RFC 2818, 7230, 7231, 7232, 7233, 7235, 7538, 7615 and 7694. Updates RFC 3864.\n- ↑ Goland, Yaronn; Whitehead, Jim; Faizi, Asad; Carter, Steve R.; Jensen, Del (February 1999). HTTP Extensions for Distributed Authoring – WEBDAV. Network Working Group. doi:10.17487/RFC2518. RFC 2518. Proposed Standard. Obsoleted by RFC 4918."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nAccording to the April Fools' RFC that defines the Hyper Text Coffee Pot Control Protocol, what error code should a teapot return when asked to brew coffee?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Hyper Text Coffee Pot Control Protocol - Wikipedia)\nThe Hyper Text Coffee Pot Control Protocol (HTCPCP) is a facetious communication protocol for controlling, monitoring, and diagnosing coffee pots. As part of Internet Engineering Task Force's Request for Comments, RFC 2324 is published on 1 April 1998 as an April Fools' Day RFC,[2] as part of an April Fools prank.[3] An extension, HTCPCP-TEA, was published as RFC 7168 on 1 April 2014[4] to support brewing teas, also as an April Fools' Day RFC in error 418.\nIn June 2022, the IETF published RFC 9110 which included a change marking HTTP 418 as unused[5].\nProtocol\n[edit]\nRFC 2324 was written by Larry Masinter, who describes it as a satire, saying \"This has a serious purpose – it identifies many of the ways in which HTTP has been extended inappropriately.\"[6] The wording of the protocol made it clear that it was not entirely serious; for example, it notes that \"there is a strong, dark, rich requirement for a protocol designed espressoly for the brewing of coffee\".\n\n[P2] (from List of HTTP status codes - Wikipedia; 4xx client error)\n- This code was defined in 1998 as one of the traditional April Fools' jokes by the IETF, in RFC 2324, Hyper Text Coffee Pot Control Protocol, and is not expected to be implemented by actual HTTP servers. The RFC specifies this code should be returned by teapots requested to brew coffee.[29] This HTTP status is used as an Easter egg in some websites, such as Google.com's \"I'm a teapot\" easter egg.[30][31] Sometimes, this status code is also used as a response to a blocked request, instead of the more appropriate 403 Forbidden.[32][33]\n- 421 Misdirected Request\n- The request was directed at a server that is not able to produce a response (for example because of connection reuse).\n- 422 Unprocessable Content\n\n[P3] (from List of HTTP status codes - Wikipedia; References)\n- ↑ TheDeadLike. \"HTTP/1.1 Status Codes 400 and 417, cannot choose which\". serverFault. Archived from the original on October 10, 2015. Retrieved October 16, 2015.\n- ↑ L. Masinter (April 1, 1998). Hyper Text Coffee Pot Control Protocol (HTCPCP/1.0). Network Working Group. doi:10.17487/RFC2324. RFC 2324. Informational.  Updated by RFC 7168. This is an April Fools' Day Request for Comments. Any attempt to brew coffee with a teapot should result in the error code \"418 I'm a teapot\". The resulting entity body MAY be short and stout.\n- ↑ Barry Schwartz (August 26, 2014). \"New Google Easter Egg For SEO Geeks: Server Status 418, I'm A Teapot\". Search Engine Land. Archived from the original on November 15, 2015. Retrieved November 4, 2015.\n\n[P4] (from Hyper Text Coffee Pot Control Protocol - Wikipedia)\n| Status code | Definition | \n|---|---|\n| 406 Not Acceptable | The HTCPCP server is unable to provide the requested addition for some reason; the response should indicate a list of available additions. The RFC observes, \"In practice, most automated coffee pots cannot currently provide additions.\" | \n| 418 I'm a teapot | The HTCPCP server is a teapot but was requested to brew coffee. The resulting entity body \"may be short and stout\" (a reference to the song \"I'm a Little Teapot\"). Demonstrations of this behaviour exists.[1][11] | \n| 503 Service Unavailable | According to Mozilla Developer Documentation, \"A combined coffee/tea pot that is temporarily out of coffee should instead return 503\", when requested to brew.[12] |\n\n[P5] (from Hyper Text Coffee Pot Control Protocol - Wikipedia; Hyper Text Coffee Pot Control Protocol)\n| Hyper Text Coffee Pot Control Protocol |  | \n|---|---|\n|  |  | \n| International standard | Internet Engineering Task Force | \n|---|---|\n| Developed by | Larry Masinter | \n| Introduced | April 1, 1998 | \n| Website | rfc2324 |\n\n[P6] (from List of HTTP status codes - Wikipedia; Miscellaneous)\n- 599 Network Connect Timeout Error\n- An error used by some HTTP proxies to signal a network connect timeout behind the proxy to a client in front of the proxy.\nSee also\nReferences\n- 1 2 3 \"Hypertext Transfer Protocol (HTTP) Status Code Registry\". Iana.org. Archived from the original on December 11, 2011. Retrieved January 8, 2015.\n- 1 2 3 4 5 6 7 R. Fielding; M. Nottingham; J. Reschke, eds. (June 2022). HTTP Semantics. Internet Engineering Task Force. doi:10.17487/RFC9110. ISSN 2070-1721. STD 97. RFC 9110. Internet Standard 97. Obsoletes RFC 2818, 7230, 7231, 7232, 7233, 7235, 7538, 7615 and 7694. Updates RFC 3864.\n- ↑ Goland, Yaronn; Whitehead, Jim; Faizi, Asad; Carter, Steve R.; Jensen, Del (February 1999). HTTP Extensions for Distributed Authoring – WEBDAV. Network Working Group. doi:10.17487/RFC2518. RFC 2518. Proposed Standard. Obsoleted by RFC 4918.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1850,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1298,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 51.8
+}

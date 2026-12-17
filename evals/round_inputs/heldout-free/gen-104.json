@@ -1,0 +1,701 @@
+{
+ "id": "gen-104",
+ "question": "In what year was the Hermitage in Saint Petersburg founded by Catherine the Great?",
+ "category": "near_miss",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In what year was the Hermitage in Saint Petersburg founded by Catherine the Great?",
+  "Hermitage Saint Petersburg founded Catherine Great"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "In what year was the Hermitage in Saint Petersburg founded by Catherine the Great?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.053,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Hermitage Saint Petersburg founded Catherine Great",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.152,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Hermitage Saint Petersburg founded Catherine Great",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 6.361,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In what year was the Hermitage in Saint Petersburg founded by Catherine the Great?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 46.845,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 2,
+ "wikimedia_wait_seconds": 46.0,
+ "search_results": {
+  "Hermitage Saint Petersburg founded Catherine Great": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Catherine_the_Great",
+    "title": "Catherine the Great",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.britannica.com/topic/Hermitage-museum-Saint-Petersburg-Russia",
+    "title": "Hermitage | Museum, Location, History, Art, & Facts | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Hermitage_Museum",
+    "title": "Hermitage Museum",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.worldhistory.org/article/2342/reforms-of-catherine-the-great/",
+    "title": "Reforms of Catherine the Great - World History Encyclopedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Soviet_sale_of_Hermitage_paintings",
+    "title": "Soviet sale of Hermitage paintings",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://uk.pinterest.com/ideas/catherine-the-great-hermitage-museum/910585046715/",
+    "title": "Catherine the Great Hermitage Museum",
+    "provider": "ddgs"
+   }
+  ],
+  "In what year was the Hermitage in Saint Petersburg founded by Catherine the Great?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Catherine_the_Great",
+    "title": "Catherine the Great",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.britannica.com/topic/Hermitage-museum-Saint-Petersburg-Russia",
+    "title": "Hermitage | Museum, Location, History, Art, & Facts | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Hermitage_Museum",
+    "title": "Hermitage Museum",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.expresstorussia.com/guide/petersburg-hermitage.html",
+    "title": "The State Hermitage Museum, St Petersburg",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Soviet_sale_of_Hermitage_paintings",
+    "title": "Soviet sale of Hermitage paintings",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.theguardian.com/travel/2017/feb/20/10-best-things-to-do-st-petersburg-russia",
+    "title": "10 of the best things to do in St Petersburg | The Guardian",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Hermitage_Museum",
+   "site": "en.wikipedia.org",
+   "title": "Hermitage Museum",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 43505
+  },
+  {
+   "rank": 2,
+   "url": "https://www.worldhistory.org/article/2342/reforms-of-catherine-the-great/",
+   "site": "worldhistory.org",
+   "title": "Reforms of Catherine the Great - World History Encyclopedia",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.britannica.com/topic/Hermitage-museum-Saint-Petersburg-Russia",
+   "site": "britannica.com",
+   "title": "Hermitage | Museum, Location, History, Art, & Facts | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://uk.pinterest.com/ideas/catherine-the-great-hermitage-museum/910585046715/",
+   "site": "uk.pinterest.com",
+   "title": "Catherine the Great Hermitage Museum",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.theguardian.com/travel/2017/feb/20/10-best-things-to-do-st-petersburg-russia",
+   "site": "theguardian.com",
+   "title": "10 of the best things to do in St Petersburg | The Guardian",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Catherine_the_Great",
+   "site": "en.wikipedia.org",
+   "title": "Catherine the Great",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 112589
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Soviet_sale_of_Hermitage_paintings",
+   "site": "en.wikipedia.org",
+   "title": "Soviet sale of Hermitage paintings",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 10664
+  },
+  {
+   "rank": 8,
+   "url": "https://www.expresstorussia.com/guide/petersburg-hermitage.html",
+   "site": "expresstorussia.com",
+   "title": "The State Hermitage Museum, St Petersburg",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Hermitage_Museum",
+   "title": "Hermitage Museum - Wikipedia",
+   "start": 603,
+   "context": "",
+   "header": "",
+   "words": 102,
+   "text": "The State Hermitage Museum (Russian: Государственный Эрмитаж, romanized: Gosudarstvennyj Ermitaž, IPA: [ɡəsʊˈdarstvʲɪn(ː)ɨj ɪrmʲɪˈtaʂ]) is a museum of art and culture in Saint Petersburg, Russia, and holds the largest collection of paintings in the world.[3][4] It was founded in 1764 when Empress Catherine the Great acquired a collection of paintings from the Berlin merchant Johann Ernst Gotzkowsky. The museum celebrates the anniversary of its founding each year on 7 December, Saint Catherine's Day.[5] It has been open to the public since 1852. The Art Newspaper ranked the museum 10th in their list of the most visited art museums, with 2,812,913 visitors in 2022.[6]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Hermitage_Museum",
+   "title": "Hermitage Museum - Wikipedia",
+   "start": 3037,
+   "context": "",
+   "header": "",
+   "words": 146,
+   "text": "The Hermitage of the Winter Palace was founded by Catherine the Great, who used these apartments to host private salons. She also founded the Museum's collection in 1764, with a collection of 225 paintings from Western Europe.\nToday, the Hermitage Museum includes a complex of six buildings, and has extended beyond the original palace apartments (today called the \"Small Hermitage\").[9]\nBuildings\n[edit]\nOriginally, the only building housing the collection was the \"Small Hermitage\". Today, the Hermitage Museum encompasses many buildings on the Palace Embankment and its neighbourhoods. Apart from the Small Hermitage, the museum now also includes the \"Old Hermitage\" (also called \"Large Hermitage\"), the \"New Hermitage\", the \"Hermitage Theatre\", and the \"Winter Palace\", the former main residence of the Russian tsars. In recent years, the Hermitage has expanded to the General Staff Building on the Palace Square facing the Winter Palace, and the Menshikov Palace.[10]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Hermitage_Museum",
+   "title": "Hermitage Museum - Wikipedia",
+   "start": 20049,
+   "context": "",
+   "header": "",
+   "words": 138,
+   "text": "In 1861, the Hermitage purchased from the Papal government part of the Giampietro Campana collection, which consisted mostly classical antiquities. These included over 500 vases, 200 bronzes and a number of marble statues. The Hermitage acquired Madonna Litta, which was then attributed to Leonardo, in 1865, and Raphael's Connestabile Madonna in 1870. In 1884 in Paris, Alexander III of Russia acquired the collection of Alexander Basilewski, featuring European medieval and Renaissance artefacts. In 1885, the Arsenal collection of arms and armour, founded by Alexander I of Russia, was transferred from the Catherine Palace in Tsarskoye Selo to the Hermitage. In 1914, Leonardo's Benois Madonna was added to the collection.\nAfter the October Revolution\n[edit]\nImmediately after the Revolution of 1917, the Imperial Hermitage and the Winter Palace, the former Imperial residence, were proclaimed state museums and eventually merged."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Soviet_sale_of_Hermitage_paintings",
+   "title": "Soviet sale of Hermitage paintings - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 156,
+   "text": "Soviet sale of Hermitage paintings\n\nThe Soviet sale of Hermitage paintings between 1928 and 1931 resulted in the departure of some of the most valuable paintings from the collection of the State Hermitage Museum in Leningrad to Western museums. Several of the paintings had been in the Hermitage Collection since its creation by Empress Catherine the Great. About 250 paintings were sold, including masterpieces by Jan van Eyck, Titian, Rembrandt, Rubens, Raphael, and other important artists. Andrew Mellon donated the twenty-one paintings he purchased from the Hermitage to the United States government in 1937, which became the nucleus of the National Gallery of Art in Washington, D.C.[1]\nHistory\n[edit]\n\nIn the late 1920s, the Soviet government urgently needed foreign currency to finance the rapid industrialization of Russia ordered in the first Five Year Plan. The government had already sold off collections of jewelry, furniture and icons seized from the Russian nobility, wealthy classes, and the church."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Soviet_sale_of_Hermitage_paintings",
+   "title": "Soviet sale of Hermitage paintings - Wikipedia",
+   "start": 4726,
+   "context": "",
+   "header": "",
+   "words": 165,
+   "text": "Other sales were made in the same period, notably the Codex Siniaticus from the Russian National Library, sold in 1933 to the British Museum (after 1973 British Library) for £100,000 raised by public subscription (worth £6.2 million in 2025),[7] and The Night Café by Vincent van Gogh.\nIn the 1990s, following the collapse of the Soviet Union, the State Duma of the Russian Federation passed a new law prohibiting the sale of Russian art treasures to foreign countries.\nFor many years the National Gallery of Art was reluctant to lend the paintings it had bought from the Hermitage back to that Museum, for fear that the Russian government would keep the paintings in Russia. That policy changed after 1990, when Mikhail Piotrovsky became director of the Hermitage. A number of the National Gallery paintings have been loaned to the Hermitage, including Venus with a Mirror by Titian, at the time of the first visit of the President George W. Bush to St Petersburg in 2002."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Catherine_the_Great",
+   "title": "Catherine the Great - Wikipedia",
+   "start": 74646,
+   "context": "",
+   "header": "",
+   "words": 143,
+   "text": "In 1772, Catherine wrote to Potemkin. Days earlier, she had found out about an uprising in the Volga region. She appointed General Aleksandr Bibikov to put down the uprising, but she needed Potemkin's advice on military strategy. Potemkin quickly gained positions and awards. Russian poets wrote about his virtues, the court praised him, foreign ambassadors fought for his favour, and his family moved into the palace. He later became the de facto absolute ruler of New Russia, governing its colonisation.\nIn 1780, Emperor Joseph II, the son of Holy Roman Empress Maria Theresa, toyed with the idea of determining whether or not to enter an alliance with Russia, and asked to meet Catherine. Potemkin had the task of briefing him and travelling with him to Saint Petersburg. Potemkin also convinced Catherine to expand the universities in Russia to increase the number of scientists."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Catherine_the_Great",
+   "title": "Catherine the Great - Wikipedia",
+   "start": 20,
+   "context": "Catherine the Great",
+   "header": "",
+   "words": 150,
+   "text": "| Catherine the Great |  | \n|---|---|\n|  Portrait, 1780s |  | \n| Empress of Russia |  | \n| Reign | 9 July 1762 – 17 November 1796 | \n| Coronation | 22 September 1762 | \n| Predecessor | Peter III | \n| Successor | Paul I | \n| Empress consort of Russia |  | \n| Tenure | 5 January 1762 – 9 July 1762 | \n| Born | Princess Sophia Augusta Frederica of Anhalt-Zerbst 2 May 1729 Stettin, Prussia | \n| Died | 17 November 1796 (aged 67) Winter Palace, Saint Petersburg, Russia | \n| Burial |  | \n| Spouse |  | \n| Issue among others | (illegitimate) | \n| House |  | \n| Father | Christian August, Prince of Anhalt-Zerbst | \n| Mother | Joanna Elisabeth of Holstein-Gottorp | \n| Signature |  | \n| Names |  | \n|---|---|\n| Regnal name |  | \n| Catherine II |  |"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Catherine_the_Great",
+   "title": "Catherine the Great - Wikipedia",
+   "start": 72971,
+   "context": "",
+   "header": "",
+   "words": 133,
+   "text": "Grigory Orlov, the grandson of a rebel in the Streltsy uprising (1698) against Peter the Great, distinguished himself in the Battle of Zorndorf (25 August 1758), receiving three wounds. He represented an opposite to Peter's pro-Prussian sentiment, with which Catherine disagreed. By 1759, he and Catherine had become lovers; no one told Catherine's husband, Peter. Catherine saw Orlov as very useful, and he became instrumental in the 28 June 1762 coup d'état against her husband, but she preferred to remain the dowager empress of Russia rather than marrying anyone.\nOrlov and his other three brothers found themselves rewarded with titles, money, swords, and other gifts, but Catherine did not marry Grigory, who proved inept at politics and useless when asked for advice. He received a palace in Saint Petersburg when Catherine became empress."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn what year was the Hermitage in Saint Petersburg founded by Catherine the Great?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Hermitage Museum - Wikipedia)\nThe State Hermitage Museum (Russian: Государственный Эрмитаж, romanized: Gosudarstvennyj Ermitaž, IPA: [ɡəsʊˈdarstvʲɪn(ː)ɨj ɪrmʲɪˈtaʂ]) is a museum of art and culture in Saint Petersburg, Russia, and holds the largest collection of paintings in the world.[3][4] It was founded in 1764 when Empress Catherine the Great acquired a collection of paintings from the Berlin merchant Johann Ernst Gotzkowsky. The museum celebrates the anniversary of its founding each year on 7 December, Saint Catherine's Day.[5] It has been open to the public since 1852. The Art Newspaper ranked the museum 10th in their list of the most visited art museums, with 2,812,913 visitors in 2022.[6]\n\n[P2] (from Hermitage Museum - Wikipedia)\nThe Hermitage of the Winter Palace was founded by Catherine the Great, who used these apartments to host private salons. She also founded the Museum's collection in 1764, with a collection of 225 paintings from Western Europe.\nToday, the Hermitage Museum includes a complex of six buildings, and has extended beyond the original palace apartments (today called the \"Small Hermitage\").[9]\nBuildings\n[edit]\nOriginally, the only building housing the collection was the \"Small Hermitage\". Today, the Hermitage Museum encompasses many buildings on the Palace Embankment and its neighbourhoods. Apart from the Small Hermitage, the museum now also includes the \"Old Hermitage\" (also called \"Large Hermitage\"), the \"New Hermitage\", the \"Hermitage Theatre\", and the \"Winter Palace\", the former main residence of the Russian tsars. In recent years, the Hermitage has expanded to the General Staff Building on the Palace Square facing the Winter Palace, and the Menshikov Palace.[10]\n\n[P3] (from Hermitage Museum - Wikipedia)\nIn 1861, the Hermitage purchased from the Papal government part of the Giampietro Campana collection, which consisted mostly classical antiquities. These included over 500 vases, 200 bronzes and a number of marble statues. The Hermitage acquired Madonna Litta, which was then attributed to Leonardo, in 1865, and Raphael's Connestabile Madonna in 1870. In 1884 in Paris, Alexander III of Russia acquired the collection of Alexander Basilewski, featuring European medieval and Renaissance artefacts. In 1885, the Arsenal collection of arms and armour, founded by Alexander I of Russia, was transferred from the Catherine Palace in Tsarskoye Selo to the Hermitage. In 1914, Leonardo's Benois Madonna was added to the collection.\nAfter the October Revolution\n[edit]\nImmediately after the Revolution of 1917, the Imperial Hermitage and the Winter Palace, the former Imperial residence, were proclaimed state museums and eventually merged.\n\n[P4] (from Soviet sale of Hermitage paintings - Wikipedia)\nSoviet sale of Hermitage paintings\n\nThe Soviet sale of Hermitage paintings between 1928 and 1931 resulted in the departure of some of the most valuable paintings from the collection of the State Hermitage Museum in Leningrad to Western museums. Several of the paintings had been in the Hermitage Collection since its creation by Empress Catherine the Great. About 250 paintings were sold, including masterpieces by Jan van Eyck, Titian, Rembrandt, Rubens, Raphael, and other important artists. Andrew Mellon donated the twenty-one paintings he purchased from the Hermitage to the United States government in 1937, which became the nucleus of the National Gallery of Art in Washington, D.C.[1]\nHistory\n[edit]\n\nIn the late 1920s, the Soviet government urgently needed foreign currency to finance the rapid industrialization of Russia ordered in the first Five Year Plan. The government had already sold off collections of jewelry, furniture and icons seized from the Russian nobility, wealthy classes, and the church.\n\n[P5] (from Soviet sale of Hermitage paintings - Wikipedia)\nOther sales were made in the same period, notably the Codex Siniaticus from the Russian National Library, sold in 1933 to the British Museum (after 1973 British Library) for £100,000 raised by public subscription (worth £6.2 million in 2025),[7] and The Night Café by Vincent van Gogh.\nIn the 1990s, following the collapse of the Soviet Union, the State Duma of the Russian Federation passed a new law prohibiting the sale of Russian art treasures to foreign countries.\nFor many years the National Gallery of Art was reluctant to lend the paintings it had bought from the Hermitage back to that Museum, for fear that the Russian government would keep the paintings in Russia. That policy changed after 1990, when Mikhail Piotrovsky became director of the Hermitage. A number of the National Gallery paintings have been loaned to the Hermitage, including Venus with a Mirror by Titian, at the time of the first visit of the President George W. Bush to St Petersburg in 2002.\n\n[P6] (from Catherine the Great - Wikipedia)\nIn 1772, Catherine wrote to Potemkin. Days earlier, she had found out about an uprising in the Volga region. She appointed General Aleksandr Bibikov to put down the uprising, but she needed Potemkin's advice on military strategy. Potemkin quickly gained positions and awards. Russian poets wrote about his virtues, the court praised him, foreign ambassadors fought for his favour, and his family moved into the palace. He later became the de facto absolute ruler of New Russia, governing its colonisation.\nIn 1780, Emperor Joseph II, the son of Holy Roman Empress Maria Theresa, toyed with the idea of determining whether or not to enter an alliance with Russia, and asked to meet Catherine. Potemkin had the task of briefing him and travelling with him to Saint Petersburg. Potemkin also convinced Catherine to expand the universities in Russia to increase the number of scientists.\n\n[P7] (from Catherine the Great - Wikipedia; Catherine the Great)\n| Catherine the Great |  | \n|---|---|\n|  Portrait, 1780s |  | \n| Empress of Russia |  | \n| Reign | 9 July 1762 – 17 November 1796 | \n| Coronation | 22 September 1762 | \n| Predecessor | Peter III | \n| Successor | Paul I | \n| Empress consort of Russia |  | \n| Tenure | 5 January 1762 – 9 July 1762 | \n| Born | Princess Sophia Augusta Frederica of Anhalt-Zerbst 2 May 1729 Stettin, Prussia | \n| Died | 17 November 1796 (aged 67) Winter Palace, Saint Petersburg, Russia | \n| Burial |  | \n| Spouse |  | \n| Issue among others | (illegitimate) | \n| House |  | \n| Father | Christian August, Prince of Anhalt-Zerbst | \n| Mother | Joanna Elisabeth of Holstein-Gottorp | \n| Signature |  | \n| Names |  | \n|---|---|\n| Regnal name |  | \n| Catherine II |  |\n\n[P8] (from Catherine the Great - Wikipedia)\nGrigory Orlov, the grandson of a rebel in the Streltsy uprising (1698) against Peter the Great, distinguished himself in the Battle of Zorndorf (25 August 1758), receiving three wounds. He represented an opposite to Peter's pro-Prussian sentiment, with which Catherine disagreed. By 1759, he and Catherine had become lovers; no one told Catherine's husband, Peter. Catherine saw Orlov as very useful, and he became instrumental in the 28 June 1762 coup d'état against her husband, but she preferred to remain the dowager empress of Russia rather than marrying anyone.\nOrlov and his other three brothers found themselves rewarded with titles, money, swords, and other gifts, but Catherine did not marry Grigory, who proved inept at politics and useless when asked for advice. He received a palace in Saint Petersburg when Catherine became empress.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2341,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1789,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 49.9
+}

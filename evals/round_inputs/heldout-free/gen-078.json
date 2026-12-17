@@ -1,0 +1,711 @@
+{
+ "id": "gen-078",
+ "question": "In which year did the Bauhaus school move from Weimar to Dessau?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which year did the Bauhaus school move from Weimar to Dessau?",
+  "Bauhaus school move Weimar Dessau"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Bauhaus school move Weimar Dessau",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.198,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "In which year did the Bauhaus school move from Weimar to Dessau?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.342,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In which year did the Bauhaus school move from Weimar to Dessau?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.792,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Bauhaus school move Weimar Dessau",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 54.715,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 8,
+ "wikimedia_wait_seconds": 54.0,
+ "search_results": {
+  "In which year did the Bauhaus school move from Weimar to Dessau?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Bauhaus_Dessau",
+    "title": "Bauhaus Dessau",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://monoskop.org/Bauhaus",
+    "title": "Bauhaus - Monoskop",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Bauhaus_and_its_Sites_in_Weimar%2C_Dessau_and_Bernau",
+    "title": "Bauhaus and its Sites in Weimar, Dessau and Bernau",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Bauhaus",
+    "title": "Bauhaus",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.britannica.com/biography/Walter-Gropius",
+    "title": "Walter Gropius | Bauhaus Founder, German-American... | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Bauhaus_University_of_Weimar",
+    "title": "Bauhaus University of Weimar",
+    "provider": "wikipedia"
+   }
+  ],
+  "Bauhaus school move Weimar Dessau": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Bauhaus_Dessau",
+    "title": "Bauhaus Dessau",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://en.wikipedia.org/wiki/Bauhaus_and_its_Sites_in_Weimar%2C_Dessau_and_Bernau",
+    "title": "Bauhaus and its Sites in Weimar, Dessau and Bernau",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 3,
+    "url": "https://www.theartstory.org/movement/bauhaus/",
+    "title": "Bauhaus Movement Overview | TheArtStory",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Bauhaus",
+    "title": "Bauhaus",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://learngerman.dw.com/en/walter-gropius-daring-but-doomed-bauhaus-in-the-trees-design/a-49428206",
+    "title": "learngerman.dw.com/en/walter-gropius-daring-but-doomed-bauhaus-in...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/Dessau",
+    "title": "Dessau",
+    "provider": "wikipedia"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://monoskop.org/Bauhaus",
+   "site": "monoskop.org",
+   "title": "Bauhaus - Monoskop",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Dessau",
+   "site": "en.wikipedia.org",
+   "title": "Dessau",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 17829
+  },
+  {
+   "rank": 3,
+   "url": "https://en.wikipedia.org/wiki/Bauhaus_University_of_Weimar",
+   "site": "en.wikipedia.org",
+   "title": "Bauhaus University of Weimar",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 25503
+  },
+  {
+   "rank": 4,
+   "url": "https://www.theartstory.org/movement/bauhaus/",
+   "site": "theartstory.org",
+   "title": "Bauhaus Movement Overview | TheArtStory",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://learngerman.dw.com/en/walter-gropius-daring-but-doomed-bauhaus-in-the-trees-design/a-49428206",
+   "site": "learngerman.dw.com",
+   "title": "learngerman.dw.com/en/walter-gropius-daring-but-doomed-bauhaus-in...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Bauhaus_and_its_Sites_in_Weimar%2C_Dessau_and_Bernau",
+   "site": "en.wikipedia.org",
+   "title": "Bauhaus and its Sites in Weimar, Dessau and Bernau",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 20171
+  },
+  {
+   "rank": 7,
+   "url": "https://www.britannica.com/biography/Walter-Gropius",
+   "site": "britannica.com",
+   "title": "Walter Gropius | Bauhaus Founder, German-American... | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Bauhaus_Dessau",
+   "site": "en.wikipedia.org",
+   "title": "Bauhaus Dessau",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 30234
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Bauhaus",
+   "site": "en.wikipedia.org",
+   "title": "Bauhaus",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 48201
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus_Dessau",
+   "title": "Bauhaus Dessau - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 148,
+   "text": "Bauhaus Dessau\n\n\n\n\n\nBauhaus Dessau, also Bauhaus-Building Dessau, is a building-complex in Dessau-Roßlau. It is considered the pinnacle of pre-war modern design in Europe and originated out of the dissolution of the Weimar School and the move by local politicians to reconcile the city's industrial character with its cultural past.[1]\nThe building was constructed between 1925 and 1926 according to plans by Walter Gropius as a school building for the Bauhaus School of Art, Design and Architecture.[2] The building itself and the Masters' Houses that were built in the immediate vicinity established the reputation of the Bauhaus as an \"icon of modernism\".[not verified in body]\nWar-damaged and structurally altered sections were largely reconstructed from 1965 onwards in the spirit of the original. The building was restored and partially modernized in 1976. Between 1996 and 2006, the building was restored and repaired in accordance with the principles of historical preservation."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus_and_its_Sites_in_Weimar%2C_Dessau_and_Bernau",
+   "title": "Bauhaus and its Sites in Weimar, Dessau and Bernau - Wikipedia",
+   "start": 1402,
+   "context": "",
+   "header": "",
+   "words": 134,
+   "text": "Weimar\n[edit]\nBauhaus campus, Weimar\n[edit]\n\nThe Bauhaus was founded in Weimar in 1919 by Walter Gropius and remained there until 1925 when it moved to Dessau due to political pressure.[4] It was housed in two neighbouring buildings that had previously been two separate art schools, both designed in the Art Nouveau style by Henry van de Velde. These are:\n- The 'Van de Velde' building, built 1905–06, for what was then the Grand-Ducal Saxon School of Arts and Crafts, a vocational arts school.[5]\n- The 'Main Building', built 1904–11, for the Großherzoglich Sächsische Hochschule für Bildende Kunst (Grand-Ducal Saxon School for Fine Arts).[6][1]\nThe Van de Velde building has reconstructed murals by Oskar Schlemmer, originally created for the 1923 Bauhaus exhibition, and it is noted for the unconventional lighting of its central stairwell.[5]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus",
+   "title": "Bauhaus - Wikipedia",
+   "start": 13693,
+   "context": "",
+   "header": "",
+   "words": 193,
+   "text": "Weimar was in the German state of Thuringia, and the Bauhaus school received state support from the Social Democrat-controlled Thuringian state government. The school in Weimar experienced political pressure from conservative circles in Thuringian politics, increasingly so after 1923 as political tension rose. One condition placed on the Bauhaus in this new political environment was the exhibition of work undertaken at the school. This condition was met in 1923 with the Bauhaus' exhibition of the experimental Haus am Horn.[23] The Social Democrats lost their majority in the 1924 state election, and the new conservative Ministry of Education placed the staff on six-month contracts and cut the school's funding in half. The Bauhaus issued a press release on 26 December 1924, setting the closure of the school for the end of March 1925.[24][25] At this point it had already been looking for alternative sources of funding. After the Bauhaus moved to Dessau, a school of industrial design with teachers and staff less antagonistic to the conservative political regime remained in Weimar. This school was eventually known as the Technical University of Architecture and Civil Engineering, and in 1996 changed its name to Bauhaus-University Weimar."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus",
+   "title": "Bauhaus - Wikipedia",
+   "start": 14947,
+   "context": "",
+   "header": "",
+   "words": 113,
+   "text": "Dessau\n[edit]\nThe Bauhaus moved to Dessau in 1925 and new facilities there were inaugurated in late 1926. Gropius's design for the Dessau facilities was a return to the futuristic Gropius of 1914 that had more in common with the International style lines of the Fagus Factory than the stripped down Neo-classical of the Werkbund pavilion or the Völkisch Sommerfeld House.[26] During the Dessau years, there was a remarkable change in direction for the school. According to Elaine Hoffman, Gropius had approached the Dutch architect Mart Stam to run the newly founded architecture program, and when Stam declined the position, Gropius turned to Stam's friend and colleague in the ABC group, Hannes Meyer."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus_Dessau",
+   "title": "Bauhaus Dessau - Wikipedia",
+   "start": 5747,
+   "context": "",
+   "header": "",
+   "words": 166,
+   "text": "History\n[edit]\nBackground\n[edit]\nThe Bauhaus was renamed and reorganized in 1919 under the new management of Walter Gropius, who succeeded Henry van de Velde, as the successor institution to the Grand-Ducal Saxon Art School founded in 1906 by the Grand Duke of Saxony-Weimar. Walter Gropius, the architect, acted as director from 1919 to 1928. After the relationship with the increasingly right-wing dominated Thuringian state had become progressively more and more strained, the Bauhaus was forced to close down in 1925 due to political pressure. The declaration of closure had already been published in numerous daily newspapers on 29 December 1924. However, it only became legally binding after the expiration of the contracts, which were valid until 31 March 1925. The mayor of Dessau, Fritz Hesse, and his cultural advisor Ludwig Grote made it possible for Gropius to move the school to Dessau, where the Bauhaus was rebuilt between 1925 and 1926 according to Gropius' designs and recognized as the State University of Anhalt in 1926."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus",
+   "title": "Bauhaus - Wikipedia",
+   "start": 2339,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "The changes of venue and leadership resulted in a constant shifting of focus, technique, instructors, and politics. For example, the pottery shop was discontinued when the school moved from Weimar to Dessau, even though it had been an important revenue source. In 1930, the mayor of Dessau Fritz Hesse dismissed Hannes Meyer following a scandal about alleged use of school funds for communist causes, appointing Mies van der Rohe as his successor [6]. van der Rohe transformed the Bauhaus into a private school, and barred supporters of the previous' director Hannes Meyer from the school. Still, the Dessau campus was shuttered in 1932, after the Nazi party took over the local government of the Free State of Anhalt.\nTerms and concepts"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus_Dessau",
+   "title": "Bauhaus Dessau - Wikipedia",
+   "start": 3781,
+   "context": "",
+   "header": "",
+   "words": 94,
+   "text": "Particularly striking is the protruding five-story building section, which is known as the Prellerhaus. After its completion in 1926, the 28 studios were used by young masters and students as living and working space. Ludwig Mies van der Rohe had studios converted into large classrooms in 1930. Since 2006 it has been available for overnight stays.\nAfter the Bauhaus moved from Weimar to Dessau, the name of this part of the building was taken from the studio building of the same name in Weimar, which is named after its builder Louis Preller.\nCharacteristics\n[edit]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus_University_of_Weimar",
+   "title": "Bauhaus University of Weimar - Wikipedia",
+   "start": 464,
+   "context": "",
+   "header": "",
+   "words": 125,
+   "text": "The Bauhaus-Universität Weimar (Bauhaus University of Weimar or Bauhaus University of Weimar in English) is a university located in Weimar, Germany, and specializes in the artistic and technical fields. Established in 1860 as the Great Ducal Saxon Art School, it gained collegiate status on 3 June 1910. In 1919 the school was renamed Bauhaus by its new director Walter Gropius and it received its present name in 1996. There are more than 4000 students enrolled, with the percentage of international students above the national average at around 27%.[2] In 2010 the Bauhaus-Universität Weimar commemorated its 150th anniversary as an art school and college in Weimar.\nIn 2019 the university celebrated the centenary of the founding of the Bauhaus, together with partners all over the world."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which year did the Bauhaus school move from Weimar to Dessau?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Bauhaus Dessau - Wikipedia)\nBauhaus Dessau\n\n\n\n\n\nBauhaus Dessau, also Bauhaus-Building Dessau, is a building-complex in Dessau-Roßlau. It is considered the pinnacle of pre-war modern design in Europe and originated out of the dissolution of the Weimar School and the move by local politicians to reconcile the city's industrial character with its cultural past.[1]\nThe building was constructed between 1925 and 1926 according to plans by Walter Gropius as a school building for the Bauhaus School of Art, Design and Architecture.[2] The building itself and the Masters' Houses that were built in the immediate vicinity established the reputation of the Bauhaus as an \"icon of modernism\".[not verified in body]\nWar-damaged and structurally altered sections were largely reconstructed from 1965 onwards in the spirit of the original. The building was restored and partially modernized in 1976. Between 1996 and 2006, the building was restored and repaired in accordance with the principles of historical preservation.\n\n[P2] (from Bauhaus and its Sites in Weimar, Dessau and Bernau - Wikipedia)\nWeimar\n[edit]\nBauhaus campus, Weimar\n[edit]\n\nThe Bauhaus was founded in Weimar in 1919 by Walter Gropius and remained there until 1925 when it moved to Dessau due to political pressure.[4] It was housed in two neighbouring buildings that had previously been two separate art schools, both designed in the Art Nouveau style by Henry van de Velde. These are:\n- The 'Van de Velde' building, built 1905–06, for what was then the Grand-Ducal Saxon School of Arts and Crafts, a vocational arts school.[5]\n- The 'Main Building', built 1904–11, for the Großherzoglich Sächsische Hochschule für Bildende Kunst (Grand-Ducal Saxon School for Fine Arts).[6][1]\nThe Van de Velde building has reconstructed murals by Oskar Schlemmer, originally created for the 1923 Bauhaus exhibition, and it is noted for the unconventional lighting of its central stairwell.[5]\n\n[P3] (from Bauhaus - Wikipedia)\nWeimar was in the German state of Thuringia, and the Bauhaus school received state support from the Social Democrat-controlled Thuringian state government. The school in Weimar experienced political pressure from conservative circles in Thuringian politics, increasingly so after 1923 as political tension rose. One condition placed on the Bauhaus in this new political environment was the exhibition of work undertaken at the school. This condition was met in 1923 with the Bauhaus' exhibition of the experimental Haus am Horn.[23] The Social Democrats lost their majority in the 1924 state election, and the new conservative Ministry of Education placed the staff on six-month contracts and cut the school's funding in half. The Bauhaus issued a press release on 26 December 1924, setting the closure of the school for the end of March 1925.[24][25] At this point it had already been looking for alternative sources of funding. After the Bauhaus moved to Dessau, a school of industrial design with teachers and staff less antagonistic to the conservative political regime remained in Weimar. This school was eventually known as the Technical University of Architecture and Civil Engineering, and in 1996 changed its name to Bauhaus-University Weimar.\n\n[P4] (from Bauhaus - Wikipedia)\nDessau\n[edit]\nThe Bauhaus moved to Dessau in 1925 and new facilities there were inaugurated in late 1926. Gropius's design for the Dessau facilities was a return to the futuristic Gropius of 1914 that had more in common with the International style lines of the Fagus Factory than the stripped down Neo-classical of the Werkbund pavilion or the Völkisch Sommerfeld House.[26] During the Dessau years, there was a remarkable change in direction for the school. According to Elaine Hoffman, Gropius had approached the Dutch architect Mart Stam to run the newly founded architecture program, and when Stam declined the position, Gropius turned to Stam's friend and colleague in the ABC group, Hannes Meyer.\n\n[P5] (from Bauhaus Dessau - Wikipedia)\nHistory\n[edit]\nBackground\n[edit]\nThe Bauhaus was renamed and reorganized in 1919 under the new management of Walter Gropius, who succeeded Henry van de Velde, as the successor institution to the Grand-Ducal Saxon Art School founded in 1906 by the Grand Duke of Saxony-Weimar. Walter Gropius, the architect, acted as director from 1919 to 1928. After the relationship with the increasingly right-wing dominated Thuringian state had become progressively more and more strained, the Bauhaus was forced to close down in 1925 due to political pressure. The declaration of closure had already been published in numerous daily newspapers on 29 December 1924. However, it only became legally binding after the expiration of the contracts, which were valid until 31 March 1925. The mayor of Dessau, Fritz Hesse, and his cultural advisor Ludwig Grote made it possible for Gropius to move the school to Dessau, where the Bauhaus was rebuilt between 1925 and 1926 according to Gropius' designs and recognized as the State University of Anhalt in 1926.\n\n[P6] (from Bauhaus - Wikipedia)\nThe changes of venue and leadership resulted in a constant shifting of focus, technique, instructors, and politics. For example, the pottery shop was discontinued when the school moved from Weimar to Dessau, even though it had been an important revenue source. In 1930, the mayor of Dessau Fritz Hesse dismissed Hannes Meyer following a scandal about alleged use of school funds for communist causes, appointing Mies van der Rohe as his successor [6]. van der Rohe transformed the Bauhaus into a private school, and barred supporters of the previous' director Hannes Meyer from the school. Still, the Dessau campus was shuttered in 1932, after the Nazi party took over the local government of the Free State of Anhalt.\nTerms and concepts\n\n[P7] (from Bauhaus Dessau - Wikipedia)\nParticularly striking is the protruding five-story building section, which is known as the Prellerhaus. After its completion in 1926, the 28 studios were used by young masters and students as living and working space. Ludwig Mies van der Rohe had studios converted into large classrooms in 1930. Since 2006 it has been available for overnight stays.\nAfter the Bauhaus moved from Weimar to Dessau, the name of this part of the building was taken from the studio building of the same name in Weimar, which is named after its builder Louis Preller.\nCharacteristics\n[edit]\n\n[P8] (from Bauhaus University of Weimar - Wikipedia)\nThe Bauhaus-Universität Weimar (Bauhaus University of Weimar or Bauhaus University of Weimar in English) is a university located in Weimar, Germany, and specializes in the artistic and technical fields. Established in 1860 as the Great Ducal Saxon Art School, it gained collegiate status on 3 June 1910. In 1919 the school was renamed Bauhaus by its new director Walter Gropius and it received its present name in 1996. There are more than 4000 students enrolled, with the percentage of international students above the national average at around 27%.[2] In 2010 the Bauhaus-Universität Weimar commemorated its 150th anniversary as an art school and college in Weimar.\nIn 2019 the university celebrated the centenary of the founding of the Bauhaus, together with partners all over the world.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2228,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1676,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 57.8
+}

@@ -299,6 +299,36 @@ Built, each with tests:
   - Fixtures, titles off and on: SimpleQA 20 of 20 and web30 28 of 28 for every query set, unchanged;
     passages over 512 tokens with the question 47 and 33, unchanged; words sent (question and keyword
     query) SimpleQA 1,080 to 1,094, web30 1,103 to 1,098.
+- **Free search: ddgs engines, measured in the container (2026-12-17).** Exa, Tavily and Jina ran
+  out of credits (402/432), so the free default was measured with no paid keys. ddgs 9.16.1 has all
+  8 engines asked for (bing, google and yandex are marked disabled in ddgs but still load). Before,
+  ddgs ran in `auto` mode (wikipedia and grokipedia first, the rest shuffled, one provider per answer).
+  Now `ddgs_backends` names the engines; each runs on its own, an engine is left out after 2 failures
+  in a row, one failing engine doesn't stop the others, and keyed providers without a key are skipped
+  quietly. Default `["yandex"]`, the only engine that worked from here.
+  - Probe, 10 SimpleQA questions, each engine alone (searches with results / answer in results):
+    yandex 10/6 (1.2 s); bing 6/0 (off-topic); brave 1/1, 9 blocked (429); duckduckgo 0, 10 blocked
+    (202); google 0, 10 blocked (403, maybe cloud IPs only); mojeek 0, 10 blocked (403); yahoo 1/0,
+    7 blocked (500); startpage 0 (host refused by this network); ddgs wikipedia 0, 6 blocked (429);
+    grokipedia 0 (and in skip_domains). The Wikipedia API provider stays on beside yandex.
+  - The network here is limited to an allowed-domains list, so "pages read" below undercounts: of
+    pages tried, 227 of 389 (SimpleQA), 144 of 233 (web30) and 691 of 1,172 (held-out) were refused by
+    the network, not by the site. Wikimedia limits this IP: 766 answers of 429 were waited out in the
+    held-out dump (`--wikimedia-tries 8`), and 2 questions still lost their Wikipedia search.
+  - Fixtures (new, simpleqa-free and web30-free; paid were 20/20 and 28/28 in passages): SimpleQA
+    answer in search results 11, in pages read 16, in passages 14 of 20 (13 by hand: simpleqa-3793's
+    "27" is a chance match); web30 27, 23, 22 of 28. Pages read per question, median 3 (paid 7).
+  - Held-out, `heldout-free` against `heldout-sections` (140/141 by hand): **90 of 141 by hand, 50
+    lost, none gained** (gen-134 is lost in both). By cause: 17 pages refused by the network (the page
+    holding the answer was found but not fetched), 15 search (Yandex returned unrelated pages, or the
+    second hop of a two-hop question was never searched), 18 passage choice (the answer is on a
+    Wikipedia page read but not in the passages picked; 8 of these 18 pages fetched again and checked, all hold the answer, the other 10 hit Wikimedia's limit). Pages read median 3 (paid 7),
+    476 in all (paid 989). gen-002: 1 page read, 6 refused (paid 6 here). Seconds per question median
+    55 (paid 24.2), most of it Wikimedia waits; without them 5.2 (paid 12.8), because refused fetches
+    fail at once. Prompt tokens median 1,721 (paid 1,791).
+  - What gets worse with free only: about a third of held-out answers (50 of 141), 7 of 20 SimpleQA and 6 of 28 web30 answers in
+    this container. The passage-choice losses would show on any network; the refused pages and the
+    Wikipedia rate limit are this container's.
 - **Removed after measuring:**
   - caption units (no N recovered an answer);
   - the page title in ranking;

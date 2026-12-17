@@ -1,0 +1,711 @@
+{
+ "id": "gen-063",
+ "question": "In which Scottish county was the discoverer of penicillin born?",
+ "category": "multi_hop",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "In which Scottish county was the discoverer of penicillin born?",
+  "Scottish county discoverer penicillin born"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "In which Scottish county was the discoverer of penicillin born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.091,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Scottish county discoverer penicillin born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.316,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "In which Scottish county was the discoverer of penicillin born?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.75,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Scottish county discoverer penicillin born",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 54.758,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 8,
+ "wikimedia_wait_seconds": 54.0,
+ "search_results": {
+  "In which Scottish county was the discoverer of penicillin born?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+    "title": "Alexander Fleming",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.alamy.com/stock-photo/fleming-discoverer-of-penicillin.html",
+    "title": "Fleming discoverer of penicillin hi-res stock photography and... - Alamy",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_Scottish_inventions_and_discoveries",
+    "title": "List of Scottish inventions and discoveries",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.sciencehistory.org/education/scientific-biographies/alexander-fleming/",
+    "title": "Alexander Fleming | Science History Institute",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Ayrshire",
+    "title": "Ayrshire",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.smithsonianmag.com/science-nature/painting-with-penicillin-alexander-flemings-germ-art-1761496/",
+    "title": "Painting With Penicillin: Alexander Fleming's Germ Art",
+    "provider": "ddgs"
+   }
+  ],
+  "Scottish county discoverer penicillin born": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+    "title": "Alexander Fleming",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.thefreedictionary.com/Alexander+Fleming",
+    "title": "Alexander Fleming - definition of Alexander Fleming by The Free...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/List_of_Scottish_inventions_and_discoveries",
+    "title": "List of Scottish inventions and discoveries",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.britannica.com/biography/Alexander-Fleming",
+    "title": "Alexander Fleming | Biography, Education, Discovery... | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Ayrshire",
+    "title": "Ayrshire",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://ithy.com/article/discovery-of-penicillin-o7vg5f3h",
+    "title": "Ithy - Discovery of Penicillin",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.alamy.com/stock-photo/fleming-discoverer-of-penicillin.html",
+   "site": "alamy.com",
+   "title": "Fleming discoverer of penicillin hi-res stock photography and... - Alamy",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.britannica.com/biography/Alexander-Fleming",
+   "site": "britannica.com",
+   "title": "Alexander Fleming | Biography, Education, Discovery... | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.thefreedictionary.com/Alexander+Fleming",
+   "site": "thefreedictionary.com",
+   "title": "Alexander Fleming - definition of Alexander Fleming by The Free...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.sciencehistory.org/education/scientific-biographies/alexander-fleming/",
+   "site": "sciencehistory.org",
+   "title": "Alexander Fleming | Science History Institute",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+   "site": "en.wikipedia.org",
+   "title": "Alexander Fleming",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 51118
+  },
+  {
+   "rank": 6,
+   "url": "https://ithy.com/article/discovery-of-penicillin-o7vg5f3h",
+   "site": "ithy.com",
+   "title": "Ithy - Discovery of Penicillin",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_Scottish_inventions_and_discoveries",
+   "site": "en.wikipedia.org",
+   "title": "List of Scottish inventions and discoveries",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 37268
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Ayrshire",
+   "site": "en.wikipedia.org",
+   "title": "Ayrshire",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 26091
+  },
+  {
+   "rank": 9,
+   "url": "https://www.smithsonianmag.com/science-nature/painting-with-penicillin-alexander-flemings-germ-art-1761496/",
+   "site": "smithsonianmag.com",
+   "title": "Painting With Penicillin: Alexander Fleming's Germ Art",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+   "title": "Alexander Fleming - Wikipedia",
+   "start": 458,
+   "context": "",
+   "header": "",
+   "words": 176,
+   "text": "Sir Alexander Fleming (6 August 1881 – 11 March 1955)[2] was a Scottish physician and microbiologist. He shared the 1945 Nobel Prize in Physiology or Medicine with Sirs Howard Florey and Ernst Chain \"for the discovery of penicillin and its curative effect in various infectious diseases\".[3] This was the first antibiotic substance discovered. His discovery in 1928 of what was later named benzylpenicillin (or penicillin G) from the mould Penicillium rubens has been described as the \"single greatest victory ever achieved over disease\".[4][5][6][7][8]\nHe also discovered the enzyme lysozyme from his nasal discharge in 1922, and along with it a bacterium he named Micrococcus lysodeikticus, later renamed Micrococcus luteus.\nFleming was knighted for his scientific achievements in 1944.[9] In 1999, he was named in Time magazine's list of the 100 Most Important People of the 20th century. In 2002, he was included in the BBC's television poll of the 100 Greatest Britons, and in 2009, he was also voted third \"greatest Scot\" in an opinion poll conducted by STV, behind only Robert Burns and William Wallace."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Ayrshire",
+   "title": "Ayrshire - Wikipedia",
+   "start": 14975,
+   "context": "People from Ayrshire",
+   "header": "",
+   "words": 120,
+   "text": "- Sir Alexander Fleming (1881–1955), inventor/discoverer of penicillin, born in Darvel\n- John Galt (1779–1839), author\n- Colin Hay (1953–), singer and former lead-singer of Australian band Men At Work, born in Saltcoats\n- Air Chief Marshal Angus Houston (1947–), current Australian Chief of Defence Force\n- George Houston (1869–1947), landscape painter of Scottish locales,[19] born in Dalry\n- Tom Hunter (1961–), entrepreneur and philanthropist\n- Jenny Lindsay (1982–), poet\n- The MacDonald Brothers, recording artists and contestants on The X Factor\n- Sir James MacMillan (1959–), classical composer and conductor\n- John McAdam (1756–1836), engineer and inventor of macadam\n- James McCosh (1811–1894), philosopher of the Scottish School of Common Sense and president of what would become Princeton University[18]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/List_of_Scottish_inventions_and_discoveries",
+   "title": "List of Scottish inventions and discoveries - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 171,
+   "text": "List of Scottish inventions and discoveries\n\nScottish inventions and discoveries are objects, processes or techniques either partially or entirely invented, innovated, or discovered by a person born in or descended from Scotland. In some cases, an invention's Scottishness is determined by the fact that it came into existence in Scotland (e.g., animal cloning), by non-Scots working in the country. Often, things that are discovered for the first time are also called \"inventions\" and in many cases there is no clear line between the two.\nSome Scottish contributions have indirectly and directly led to controversial political ideas and policies, such as the measures taken to enforce British hegemony in the time of the British Empire.[2][3]\nSome of the most significant products of Scottish ingenuity include James Watt's steam engine, improving on that of Thomas Newcomen,[4] joint role in creating the bicycle,[5] macadamisation (not to be confused with tarmac or tarmacadam[6]), Alexander Graham Bell's invention of the first practical telephone,[7] John Logie Baird's invention of television,[8][9] Alexander Fleming's discovery of penicillin[10] and insulin.[11]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+   "title": "Alexander Fleming - Wikipedia",
+   "start": 19,
+   "context": "Alexander Fleming",
+   "header": "",
+   "words": 89,
+   "text": "| Alexander Fleming |  | \n|---|---|\n|  Fleming in his laboratory, 1943 |  | \n| Born | 6 August 1881 Darvel, Ayrshire, Scotland | \n| Died | 11 March 1955 (aged 73) London, England | \n| Resting place | St Paul's Cathedral | \n| Education |  | \n| Known for | Discovery of penicillin and lysozyme | \n| Spouses |  | \n| Awards |  | \n| Scientific career |  | \n| Fields |  | \n| Workplaces | St Mary's Hospital, London | \n| Signature |  | \n|  |  |"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+   "title": "Alexander Fleming - Wikipedia",
+   "start": 42093,
+   "context": "References",
+   "header": "",
+   "words": 123,
+   "text": "- ↑ Kyle, Robert A.; Steensma, David P.; Shampo, Marc A. (2015). \"Howard Walter Florey – Production of Penicillin\". Mayo Clinic Proceedings. 90 (6): e63–64. doi:10.1016/j.mayocp.2014.12.028. PMID 26046419.\n- ↑ Shama, Gilbert (2017). \"Miracle near 34th street: Wartime Penicillin Research at St John's University, NY\". Endeavour. 41 (4): 217–220. doi:10.1016/j.endeavour.2017.09.003. PMID 29055651.\n- ↑ Morin, Robert B.; Gorman, Marvin (2014). Penicillins and Cephalosporins. Academic Press. pp. xxii. ISBN 978-1-4832-7719-6.\n- ↑ Ward, John W.; Warren, Christian (2006). Silent Victories: The History and Practice of Public Health in Twentieth-Century America. Oxford University Press. p. 50. ISBN 978-0-19-974798-6.\n- ↑ Kissick, William L. (1959). \"The Life of Sir Alexander Fleming, Discoverer of Penicillin\". The Yale Journal of Biology and Medicine. 32 (2): 140. PMC 2604061."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/List_of_Scottish_inventions_and_discoveries",
+   "title": "List of Scottish inventions and discoveries - Wikipedia",
+   "start": 36838,
+   "context": "Publications",
+   "header": "",
+   "words": 64,
+   "text": "- Philosophical chemistry in the Scottish enlightenment: the doctrines and discoveries of William Cullen and Joseph Black, Arthur L. Donovan\nExternal links\n[edit]\n- Top Twenty Scottish Inventions, 15th International World Wide Web Conference, Edinburgh, 2006\n- Scottish Inventors . . . who keep the world in touch, Global Friends of Scotland (a Scottish Executive website)\n- Scottish Inventors and their Inventions, Kenmay Academy"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Ayrshire",
+   "title": "Ayrshire - Wikipedia",
+   "start": 262,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "Ayrshire (Scottish Gaelic: Siorrachd Inbhir Àir, pronounced [ˈʃirˠəxk iɲiˈɾʲaːɾʲ]) is an historic county and registration county, in south-west Scotland, located on the shores of the Firth of Clyde. The lieutenancy area of Ayrshire and Arran covers the entirety of the historic county as well as the island of Arran, formerly part of the historic county of Buteshire. Its principal towns include Ayr, Kilmarnock and Irvine and it borders the counties of Renfrew and Lanark to the north-east, Dumfriesshire to the south-east, and Kirkcudbrightshire and Wigtownshire to the south. Like many other counties of Scotland, it currently has no administrative function, instead being sub-divided into the council areas of East Ayrshire, North Ayrshire and South Ayrshire. It has a population of approximately 366,800."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Ayrshire",
+   "title": "Ayrshire - Wikipedia",
+   "start": 6444,
+   "context": "",
+   "header": "",
+   "words": 103,
+   "text": "Commissioners of Supply were created in 1667 for each shire, and formed the main administrative body for the area until county councils were created in 1890 under the Local Government (Scotland) Act 1889. The 1889 act also led to a review of boundaries of many of Scotland's counties; in the case of Ayrshire the two parishes of Beith and Dunlop, which had both straddled Ayrshire and Renfrewshire, were brought entirely within Ayrshire.[5] The burghs of Ayr and Kilmarnock were both excluded from the area controlled by the county council when it was created in 1890, being deemed capable of running their own services.[6][7]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nIn which Scottish county was the discoverer of penicillin born?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Alexander Fleming - Wikipedia)\nSir Alexander Fleming (6 August 1881 – 11 March 1955)[2] was a Scottish physician and microbiologist. He shared the 1945 Nobel Prize in Physiology or Medicine with Sirs Howard Florey and Ernst Chain \"for the discovery of penicillin and its curative effect in various infectious diseases\".[3] This was the first antibiotic substance discovered. His discovery in 1928 of what was later named benzylpenicillin (or penicillin G) from the mould Penicillium rubens has been described as the \"single greatest victory ever achieved over disease\".[4][5][6][7][8]\nHe also discovered the enzyme lysozyme from his nasal discharge in 1922, and along with it a bacterium he named Micrococcus lysodeikticus, later renamed Micrococcus luteus.\nFleming was knighted for his scientific achievements in 1944.[9] In 1999, he was named in Time magazine's list of the 100 Most Important People of the 20th century. In 2002, he was included in the BBC's television poll of the 100 Greatest Britons, and in 2009, he was also voted third \"greatest Scot\" in an opinion poll conducted by STV, behind only Robert Burns and William Wallace.\n\n[P2] (from Ayrshire - Wikipedia; People from Ayrshire)\n- Sir Alexander Fleming (1881–1955), inventor/discoverer of penicillin, born in Darvel\n- John Galt (1779–1839), author\n- Colin Hay (1953–), singer and former lead-singer of Australian band Men At Work, born in Saltcoats\n- Air Chief Marshal Angus Houston (1947–), current Australian Chief of Defence Force\n- George Houston (1869–1947), landscape painter of Scottish locales,[19] born in Dalry\n- Tom Hunter (1961–), entrepreneur and philanthropist\n- Jenny Lindsay (1982–), poet\n- The MacDonald Brothers, recording artists and contestants on The X Factor\n- Sir James MacMillan (1959–), classical composer and conductor\n- John McAdam (1756–1836), engineer and inventor of macadam\n- James McCosh (1811–1894), philosopher of the Scottish School of Common Sense and president of what would become Princeton University[18]\n\n[P3] (from List of Scottish inventions and discoveries - Wikipedia)\nList of Scottish inventions and discoveries\n\nScottish inventions and discoveries are objects, processes or techniques either partially or entirely invented, innovated, or discovered by a person born in or descended from Scotland. In some cases, an invention's Scottishness is determined by the fact that it came into existence in Scotland (e.g., animal cloning), by non-Scots working in the country. Often, things that are discovered for the first time are also called \"inventions\" and in many cases there is no clear line between the two.\nSome Scottish contributions have indirectly and directly led to controversial political ideas and policies, such as the measures taken to enforce British hegemony in the time of the British Empire.[2][3]\nSome of the most significant products of Scottish ingenuity include James Watt's steam engine, improving on that of Thomas Newcomen,[4] joint role in creating the bicycle,[5] macadamisation (not to be confused with tarmac or tarmacadam[6]), Alexander Graham Bell's invention of the first practical telephone,[7] John Logie Baird's invention of television,[8][9] Alexander Fleming's discovery of penicillin[10] and insulin.[11]\n\n[P4] (from Alexander Fleming - Wikipedia; Alexander Fleming)\n| Alexander Fleming |  | \n|---|---|\n|  Fleming in his laboratory, 1943 |  | \n| Born | 6 August 1881 Darvel, Ayrshire, Scotland | \n| Died | 11 March 1955 (aged 73) London, England | \n| Resting place | St Paul's Cathedral | \n| Education |  | \n| Known for | Discovery of penicillin and lysozyme | \n| Spouses |  | \n| Awards |  | \n| Scientific career |  | \n| Fields |  | \n| Workplaces | St Mary's Hospital, London | \n| Signature |  | \n|  |  |\n\n[P5] (from Alexander Fleming - Wikipedia; References)\n- ↑ Kyle, Robert A.; Steensma, David P.; Shampo, Marc A. (2015). \"Howard Walter Florey – Production of Penicillin\". Mayo Clinic Proceedings. 90 (6): e63–64. doi:10.1016/j.mayocp.2014.12.028. PMID 26046419.\n- ↑ Shama, Gilbert (2017). \"Miracle near 34th street: Wartime Penicillin Research at St John's University, NY\". Endeavour. 41 (4): 217–220. doi:10.1016/j.endeavour.2017.09.003. PMID 29055651.\n- ↑ Morin, Robert B.; Gorman, Marvin (2014). Penicillins and Cephalosporins. Academic Press. pp. xxii. ISBN 978-1-4832-7719-6.\n- ↑ Ward, John W.; Warren, Christian (2006). Silent Victories: The History and Practice of Public Health in Twentieth-Century America. Oxford University Press. p. 50. ISBN 978-0-19-974798-6.\n- ↑ Kissick, William L. (1959). \"The Life of Sir Alexander Fleming, Discoverer of Penicillin\". The Yale Journal of Biology and Medicine. 32 (2): 140. PMC 2604061.\n\n[P6] (from List of Scottish inventions and discoveries - Wikipedia; Publications)\n- Philosophical chemistry in the Scottish enlightenment: the doctrines and discoveries of William Cullen and Joseph Black, Arthur L. Donovan\nExternal links\n[edit]\n- Top Twenty Scottish Inventions, 15th International World Wide Web Conference, Edinburgh, 2006\n- Scottish Inventors . . . who keep the world in touch, Global Friends of Scotland (a Scottish Executive website)\n- Scottish Inventors and their Inventions, Kenmay Academy\n\n[P7] (from Ayrshire - Wikipedia)\nAyrshire (Scottish Gaelic: Siorrachd Inbhir Àir, pronounced [ˈʃirˠəxk iɲiˈɾʲaːɾʲ]) is an historic county and registration county, in south-west Scotland, located on the shores of the Firth of Clyde. The lieutenancy area of Ayrshire and Arran covers the entirety of the historic county as well as the island of Arran, formerly part of the historic county of Buteshire. Its principal towns include Ayr, Kilmarnock and Irvine and it borders the counties of Renfrew and Lanark to the north-east, Dumfriesshire to the south-east, and Kirkcudbrightshire and Wigtownshire to the south. Like many other counties of Scotland, it currently has no administrative function, instead being sub-divided into the council areas of East Ayrshire, North Ayrshire and South Ayrshire. It has a population of approximately 366,800.\n\n[P8] (from Ayrshire - Wikipedia)\nCommissioners of Supply were created in 1667 for each shire, and formed the main administrative body for the area until county councils were created in 1890 under the Local Government (Scotland) Act 1889. The 1889 act also led to a review of boundaries of many of Scotland's counties; in the case of Ayrshire the two parishes of Beith and Dunlop, which had both straddled Ayrshire and Renfrewshire, were brought entirely within Ayrshire.[5] The burghs of Ayr and Kilmarnock were both excluded from the area controlled by the county council when it was created in 1890, being deemed capable of running their own services.[6][7]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2292,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1740,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 58.0
+}

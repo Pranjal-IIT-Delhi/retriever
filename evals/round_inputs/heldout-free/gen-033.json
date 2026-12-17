@@ -1,0 +1,711 @@
+{
+ "id": "gen-033",
+ "question": "What is the International Morse code for the letter Q?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "What is the International Morse code for the letter Q?",
+  "International Morse code letter Q"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "What is the International Morse code for the letter Q?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 0.286,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "International Morse code letter Q",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.14,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "What is the International Morse code for the letter Q?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.303,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "International Morse code letter Q",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 50.841,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 50.0,
+ "search_results": {
+  "What is the International Morse code for the letter Q?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Q_code",
+    "title": "Q code",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://morsecodetranslator.com/alphabet/",
+    "title": "Morse Code Alphabet Chart: Printable A-Z Reference",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Morse_code_for_non-Latin_alphabets",
+    "title": "Morse code for non-Latin alphabets",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://morsecode.world/international/morse.html",
+    "title": "International Morse Code | Morse Code World",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/American_Morse_code",
+    "title": "American Morse code",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.dcode.fr/morse-code",
+    "title": "Morse Code Translator - Online Alphabet Decoder & Encoder",
+    "provider": "ddgs"
+   }
+  ],
+  "International Morse code letter Q": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Q_code",
+    "title": "Q code",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://morsecodetranslator.com/",
+    "title": "Morse Code Translator",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Morse_code_for_non-Latin_alphabets",
+    "title": "Morse code for non-Latin alphabets",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.boxentriq.com/alphabets/morse-code-translator",
+    "title": "Morse Code Translator | Boxentriq",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/American_Morse_code",
+    "title": "American Morse code",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://morsecode.world/",
+    "title": "Morse Code World",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://morsecode.world/international/morse.html",
+   "site": "morsecode.world",
+   "title": "International Morse Code | Morse Code World",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://www.boxentriq.com/alphabets/morse-code-translator",
+   "site": "boxentriq.com",
+   "title": "Morse Code Translator | Boxentriq",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://morsecode.world/",
+   "site": "morsecode.world",
+   "title": "Morse Code World",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://morsecodetranslator.com/",
+   "site": "morsecodetranslator.com",
+   "title": "Morse Code Translator",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://morsecodetranslator.com/alphabet/",
+   "site": "morsecodetranslator.com",
+   "title": "Morse Code Alphabet Chart: Printable A-Z Reference",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Morse_code_for_non-Latin_alphabets",
+   "site": "en.wikipedia.org",
+   "title": "Morse code for non-Latin alphabets",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15122
+  },
+  {
+   "rank": 7,
+   "url": "https://www.dcode.fr/morse-code",
+   "site": "dcode.fr",
+   "title": "Morse Code Translator - Online Alphabet Decoder & Encoder",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/American_Morse_code",
+   "site": "en.wikipedia.org",
+   "title": "American Morse code",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 11530
+  },
+  {
+   "rank": 9,
+   "url": "https://en.wikipedia.org/wiki/Q_code",
+   "site": "en.wikipedia.org",
+   "title": "Q code",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 74260
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Morse_code_for_non-Latin_alphabets",
+   "title": "Morse code for non-Latin alphabets - Wikipedia",
+   "start": 5373,
+   "context": "Arabic",
+   "header": "| Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU | \n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+   "words": 94,
+   "text": "| ح | ▄ ▄ ▄ ▄ | H |  | ص | ▄▄▄ ▄ ▄ ▄▄▄ | X |  | ق | ▄▄▄ ▄▄▄ ▄ ▄▄▄ | Q |  | ي | ▄ ▄ | I | \n| خ | ▄▄▄ ▄▄▄ ▄▄▄ | O |  | ض | ▄ ▄ ▄ ▄▄▄ | V |  | ك | ▄▄▄ ▄ ▄▄▄ | K |  | ﺀ | ▄ | E | \n| د | ▄▄▄ ▄ ▄ | D |  |  |  |  |  |  |  |  |  |  |  |  |"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Morse_code_for_non-Latin_alphabets",
+   "title": "Morse code for non-Latin alphabets - Wikipedia",
+   "start": 6545,
+   "context": "Kurdish",
+   "header": "| Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU | \n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+   "words": 90,
+   "text": "| ێ | ▄ ▄ ▄▄▄ ▄ ▄ |  |  | ک | ▄▄▄ ▄ ▄▄▄ | K |  | ق | ▄▄▄ ▄▄▄ ▄ ▄▄▄ | Q |  | ۊ | ▄ ▄ ▄▄▄ ▄▄▄ |  |  | د | ▄▄▄ ▄ ▄ | D | \n| ف | ▄ ▄ ▄▄▄ ▄ | F |  | ل | ▄ ▄▄▄ ▄ ▄ | L |  | ر | ▄ ▄▄▄ ▄ | R |  | ڤ | ▄ ▄ ▄ ▄▄▄ | V |  |  |  |  |"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Morse_code_for_non-Latin_alphabets",
+   "title": "Morse code for non-Latin alphabets - Wikipedia",
+   "start": 4914,
+   "context": "Arabic",
+   "header": "| Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU | \n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+   "words": 222,
+   "text": "| ا | ▄ ▄▄▄ | A |  | ذ | ▄▄▄ ▄▄▄ ▄ ▄ | Z |  | ط | ▄ ▄ ▄▄▄ | U |  | ل | ▄ ▄▄▄ ▄ ▄ | L | \n| ب | ▄▄▄ ▄ ▄ ▄ | B |  | ر | ▄ ▄▄▄ ▄ | R |  | ظ | ▄▄▄ ▄ ▄▄▄ ▄▄▄ | Y |  | م | ▄▄▄ ▄▄▄ | M | \n| ت | ▄▄▄ | T |  | ز | ▄▄▄ ▄▄▄ ▄▄▄ ▄ |  |  | ع | ▄ ▄▄▄ ▄ ▄▄▄ |  |  | ن | ▄▄▄ ▄ | N | \n| ث | ▄▄▄ ▄ ▄▄▄ ▄ | C |  | س | ▄ ▄ ▄ | S |  | غ | ▄▄▄ ▄▄▄ ▄ | G |  | ه | ▄ ▄ ▄▄▄ ▄ ▄ | É | \n| ج | ▄ ▄▄▄ ▄▄▄ ▄▄▄ | J |  | ش | ▄▄▄ ▄▄▄ ▄▄▄ ▄▄▄ |  |  | ف | ▄ ▄ ▄▄▄ ▄ | F |  | و | ▄ ▄▄▄ ▄▄▄ | W | \n| ح | ▄ ▄ ▄ ▄ | H |  | ص | ▄▄▄ ▄ ▄ ▄▄▄ | X |  | ق | ▄▄▄ ▄▄▄ ▄ ▄▄▄ | Q |  | ي | ▄ ▄ | I |"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Q_code",
+   "title": "Q code - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 113,
+   "text": "Q code\nThe Q-code is a standardised collection of three-letter codes that each start with the letter \"Q\". It is an operating signal initially developed for commercial radiotelegraph communication (used e. g. by the Maritime Mobile Service or Amateur Radio Service), later also for TeleTYpe (TTY. e. g. for AFTN, the Aeronautical Fixed Telecommunications Network) and RadioTeleTYpe (RTTY e.g. used by the Maritime Mobile Service or Amateur Radio Service) and in voice communications (e.g. Aeronautical mobile service). Most Q-codes defined in 1947 are still in use today, date back to the International Telecommunication Convention in Atlantic City, 1947 and are standardized in the ITU International Radio Regulations from 1947 (ITU-RR).[1]\nEarly development\n[edit]"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/American_Morse_code",
+   "title": "American Morse code - Wikipedia",
+   "start": 0,
+   "context": "",
+   "header": "",
+   "words": 108,
+   "text": "American Morse code\n\nAmerican Morse Code — also known as Railroad Morse — is the latter-day name for the original version of the Morse Code, developed in the mid-1840s by Samuel Morse and Alfred Vail for their electric telegraph. The \"American\" qualifier was added because, after most of the rest of the world adopted \"International Morse Code,\" the companies that continued to use the original Morse Code were mainly located in the United States. American Morse is now nearly extinct—it is most frequently seen in American railroad museums and American Civil War reenactments—and \"Morse Code\" today virtually always means the International Morse which supplanted American Morse.\nHistory\n[edit]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/American_Morse_code",
+   "title": "American Morse code - Wikipedia",
+   "start": 9261,
+   "context": "Common punctuation",
+   "header": "| Symbol | International Code | American Morse[9] |  | Symbol | International Code | American Morse[9] | \n|---|---|---|---|---|---|---|",
+   "words": 145,
+   "text": "| Ampersand [&] | ▄ ▄▄▄ ▄ ▄ ▄ [note 1] | ▄ ▄ ▄ ▄ (ES)[note 3] |  | Parenthesis (close) [)] | ▄▄▄ ▄ ▄▄▄ ▄▄▄ ▄ ▄▄▄ | ▄ ▄ ▄ ▄ ▄ ▄ ▄ ▄ ▄ (PII)[note 2] | \n| Paragraph break | ▄▄▄ ▄ ▄ ▄ ▄▄▄ | ▄▄ ▄▄ ▄▄ ▄▄ [note 3] |  | Quotation mark (open) [\"] | ▄ ▄▄▄ ▄ ▄ ▄▄▄ ▄ | ▄ ▄ ▄▄ ▄ ▄▄ ▄ (QN) | \n| Semicolon [;] | ▄▄▄ ▄ ▄▄▄ ▄ ▄▄▄ ▄ | ▄ ▄ ▄ ▄ ▄ (SI)[note 4] |  | Quotation mark (close) [\"] | ▄ ▄▄▄ ▄ ▄ ▄▄▄ ▄ | ▄ ▄ ▄▄ ▄ ▄▄ ▄ ▄▄ ▄ (QJ) | \n| Colon [:] | ▄▄▄ ▄▄▄ ▄▄▄ ▄ ▄ ▄ | ▄▄ ▄ ▄▄ ▄ ▄ (KEE) |  |  |  |  |"
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/American_Morse_code",
+   "title": "American Morse code - Wikipedia",
+   "start": 7493,
+   "context": "Comparison of American and International Morse",
+   "header": "| American (Railroad) vs. International Morse (similar codes highlighted) |  |  |  |  |  |  |  |  |  |  | \n|---|---|---|---|---|---|---|---|---|---|---|\n| Letter | International Code | American Morse |  | Letter | International Code | American Morse |  | Digit | International Code | American Morse | \n|---|---|---|---|---|---|---|---|---|---|---|",
+   "words": 182,
+   "text": "| A | ▄ ▄▄▄ | ▄ ▄▄ |  | N | ▄▄▄ ▄ | ▄▄ ▄ |  | 0 | ▄▄▄ ▄▄▄ ▄▄▄ ▄▄▄ ▄▄▄ | ▄▄▄▄▄▄▄▄▄▄▄ | \n| B | ▄▄▄ ▄ ▄ ▄ | ▄▄ ▄ ▄ ▄ |  | O | ▄▄▄ ▄▄▄ ▄▄▄ | ▄ ▄ (EE) |  | 1 | ▄ ▄▄▄ ▄▄▄ ▄▄▄ ▄▄▄ | ▄ ▄▄ ▄▄ ▄ | \n| C | ▄▄▄ ▄ ▄▄▄ ▄ | ▄ ▄ ▄ (IE) |  | P | ▄ ▄▄▄ ▄▄▄ ▄ | ▄ ▄ ▄ ▄ ▄ |  | 2 | ▄ ▄ ▄▄▄ ▄▄▄ ▄▄▄ | ▄ ▄ ▄▄ ▄ ▄ | \n| D | ▄▄▄ ▄ ▄ | ▄▄ ▄ ▄ |  | Q | ▄▄▄ ▄▄▄ ▄ ▄▄▄ | ▄ ▄ ▄▄ ▄ |  | 3 | ▄ ▄ ▄ ▄▄▄ ▄▄▄ | ▄ ▄ ▄ ▄▄ ▄ | \n| E | ▄ | ▄ |  | R | ▄ ▄▄▄ ▄ | ▄ ▄ ▄ (EI) |  | 4 | ▄ ▄ ▄ ▄ ▄▄▄ | ▄ ▄ ▄ ▄ ▄▄ |"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Q_code",
+   "title": "Q code - Wikipedia",
+   "start": 8263,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "Although Q-codes were created when radio used Morse code exclusively, they continued to be employed after the introduction of voice transmissions. To avoid confusion, transmitter call signs are restricted; countries can be issued unused Q-Codes as their ITU prefix e.g. Qatar is QAT.\n\"Q\" has no official meaning, but it is sometimes assigned a word with mnemonic value, such as \"question\" or \"query\", for example in QFE: \"query field elevation\".[17]\nListing according to service\n[edit]\n- QAA to QNZ – Assigned by the International Civil Aviation Organization (ICAO).[12][13][14]\n- QNA to QNZ – The American Radio Relay League (ARRL) has also developed its own QN Signals for message handling located in this range. Even though they overlap with other signals, the ARRL determined that their exclusive use in NTS nets limits confusion."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhat is the International Morse code for the letter Q?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Morse code for non-Latin alphabets - Wikipedia; Arabic)\n| Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU | \n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| ح | ▄ ▄ ▄ ▄ | H |  | ص | ▄▄▄ ▄ ▄ ▄▄▄ | X |  | ق | ▄▄▄ ▄▄▄ ▄ ▄▄▄ | Q |  | ي | ▄ ▄ | I | \n| خ | ▄▄▄ ▄▄▄ ▄▄▄ | O |  | ض | ▄ ▄ ▄ ▄▄▄ | V |  | ك | ▄▄▄ ▄ ▄▄▄ | K |  | ﺀ | ▄ | E | \n| د | ▄▄▄ ▄ ▄ | D |  |  |  |  |  |  |  |  |  |  |  |  |\n\n[P2] (from Morse code for non-Latin alphabets - Wikipedia; Kurdish)\n| Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU | \n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| ێ | ▄ ▄ ▄▄▄ ▄ ▄ |  |  | ک | ▄▄▄ ▄ ▄▄▄ | K |  | ق | ▄▄▄ ▄▄▄ ▄ ▄▄▄ | Q |  | ۊ | ▄ ▄ ▄▄▄ ▄▄▄ |  |  | د | ▄▄▄ ▄ ▄ | D | \n| ف | ▄ ▄ ▄▄▄ ▄ | F |  | ل | ▄ ▄▄▄ ▄ ▄ | L |  | ر | ▄ ▄▄▄ ▄ | R |  | ڤ | ▄ ▄ ▄ ▄▄▄ | V |  |  |  |  |\n\n[P3] (from Morse code for non-Latin alphabets - Wikipedia; Arabic)\n| Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU |  | Letter | Code | ITU | \n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| ا | ▄ ▄▄▄ | A |  | ذ | ▄▄▄ ▄▄▄ ▄ ▄ | Z |  | ط | ▄ ▄ ▄▄▄ | U |  | ل | ▄ ▄▄▄ ▄ ▄ | L | \n| ب | ▄▄▄ ▄ ▄ ▄ | B |  | ر | ▄ ▄▄▄ ▄ | R |  | ظ | ▄▄▄ ▄ ▄▄▄ ▄▄▄ | Y |  | م | ▄▄▄ ▄▄▄ | M | \n| ت | ▄▄▄ | T |  | ز | ▄▄▄ ▄▄▄ ▄▄▄ ▄ |  |  | ع | ▄ ▄▄▄ ▄ ▄▄▄ |  |  | ن | ▄▄▄ ▄ | N | \n| ث | ▄▄▄ ▄ ▄▄▄ ▄ | C |  | س | ▄ ▄ ▄ | S |  | غ | ▄▄▄ ▄▄▄ ▄ | G |  | ه | ▄ ▄ ▄▄▄ ▄ ▄ | É | \n| ج | ▄ ▄▄▄ ▄▄▄ ▄▄▄ | J |  | ش | ▄▄▄ ▄▄▄ ▄▄▄ ▄▄▄ |  |  | ف | ▄ ▄ ▄▄▄ ▄ | F |  | و | ▄ ▄▄▄ ▄▄▄ | W | \n| ح | ▄ ▄ ▄ ▄ | H |  | ص | ▄▄▄ ▄ ▄ ▄▄▄ | X |  | ق | ▄▄▄ ▄▄▄ ▄ ▄▄▄ | Q |  | ي | ▄ ▄ | I |\n\n[P4] (from Q code - Wikipedia)\nQ code\nThe Q-code is a standardised collection of three-letter codes that each start with the letter \"Q\". It is an operating signal initially developed for commercial radiotelegraph communication (used e. g. by the Maritime Mobile Service or Amateur Radio Service), later also for TeleTYpe (TTY. e. g. for AFTN, the Aeronautical Fixed Telecommunications Network) and RadioTeleTYpe (RTTY e.g. used by the Maritime Mobile Service or Amateur Radio Service) and in voice communications (e.g. Aeronautical mobile service). Most Q-codes defined in 1947 are still in use today, date back to the International Telecommunication Convention in Atlantic City, 1947 and are standardized in the ITU International Radio Regulations from 1947 (ITU-RR).[1]\nEarly development\n[edit]\n\n[P5] (from American Morse code - Wikipedia)\nAmerican Morse code\n\nAmerican Morse Code — also known as Railroad Morse — is the latter-day name for the original version of the Morse Code, developed in the mid-1840s by Samuel Morse and Alfred Vail for their electric telegraph. The \"American\" qualifier was added because, after most of the rest of the world adopted \"International Morse Code,\" the companies that continued to use the original Morse Code were mainly located in the United States. American Morse is now nearly extinct—it is most frequently seen in American railroad museums and American Civil War reenactments—and \"Morse Code\" today virtually always means the International Morse which supplanted American Morse.\nHistory\n[edit]\n\n[P6] (from American Morse code - Wikipedia; Common punctuation)\n| Symbol | International Code | American Morse[9] |  | Symbol | International Code | American Morse[9] | \n|---|---|---|---|---|---|---|\n| Ampersand [&] | ▄ ▄▄▄ ▄ ▄ ▄ [note 1] | ▄ ▄ ▄ ▄ (ES)[note 3] |  | Parenthesis (close) [)] | ▄▄▄ ▄ ▄▄▄ ▄▄▄ ▄ ▄▄▄ | ▄ ▄ ▄ ▄ ▄ ▄ ▄ ▄ ▄ (PII)[note 2] | \n| Paragraph break | ▄▄▄ ▄ ▄ ▄ ▄▄▄ | ▄▄ ▄▄ ▄▄ ▄▄ [note 3] |  | Quotation mark (open) [\"] | ▄ ▄▄▄ ▄ ▄ ▄▄▄ ▄ | ▄ ▄ ▄▄ ▄ ▄▄ ▄ (QN) | \n| Semicolon [;] | ▄▄▄ ▄ ▄▄▄ ▄ ▄▄▄ ▄ | ▄ ▄ ▄ ▄ ▄ (SI)[note 4] |  | Quotation mark (close) [\"] | ▄ ▄▄▄ ▄ ▄ ▄▄▄ ▄ | ▄ ▄ ▄▄ ▄ ▄▄ ▄ ▄▄ ▄ (QJ) | \n| Colon [:] | ▄▄▄ ▄▄▄ ▄▄▄ ▄ ▄ ▄ | ▄▄ ▄ ▄▄ ▄ ▄ (KEE) |  |  |  |  |\n\n[P7] (from American Morse code - Wikipedia; Comparison of American and International Morse)\n| American (Railroad) vs. International Morse (similar codes highlighted) |  |  |  |  |  |  |  |  |  |  | \n|---|---|---|---|---|---|---|---|---|---|---|\n| Letter | International Code | American Morse |  | Letter | International Code | American Morse |  | Digit | International Code | American Morse | \n|---|---|---|---|---|---|---|---|---|---|---|\n| A | ▄ ▄▄▄ | ▄ ▄▄ |  | N | ▄▄▄ ▄ | ▄▄ ▄ |  | 0 | ▄▄▄ ▄▄▄ ▄▄▄ ▄▄▄ ▄▄▄ | ▄▄▄▄▄▄▄▄▄▄▄ | \n| B | ▄▄▄ ▄ ▄ ▄ | ▄▄ ▄ ▄ ▄ |  | O | ▄▄▄ ▄▄▄ ▄▄▄ | ▄ ▄ (EE) |  | 1 | ▄ ▄▄▄ ▄▄▄ ▄▄▄ ▄▄▄ | ▄ ▄▄ ▄▄ ▄ | \n| C | ▄▄▄ ▄ ▄▄▄ ▄ | ▄ ▄ ▄ (IE) |  | P | ▄ ▄▄▄ ▄▄▄ ▄ | ▄ ▄ ▄ ▄ ▄ |  | 2 | ▄ ▄ ▄▄▄ ▄▄▄ ▄▄▄ | ▄ ▄ ▄▄ ▄ ▄ | \n| D | ▄▄▄ ▄ ▄ | ▄▄ ▄ ▄ |  | Q | ▄▄▄ ▄▄▄ ▄ ▄▄▄ | ▄ ▄ ▄▄ ▄ |  | 3 | ▄ ▄ ▄ ▄▄▄ ▄▄▄ | ▄ ▄ ▄ ▄▄ ▄ | \n| E | ▄ | ▄ |  | R | ▄ ▄▄▄ ▄ | ▄ ▄ ▄ (EI) |  | 4 | ▄ ▄ ▄ ▄ ▄▄▄ | ▄ ▄ ▄ ▄ ▄▄ |\n\n[P8] (from Q code - Wikipedia)\nAlthough Q-codes were created when radio used Morse code exclusively, they continued to be employed after the introduction of voice transmissions. To avoid confusion, transmitter call signs are restricted; countries can be issued unused Q-Codes as their ITU prefix e.g. Qatar is QAT.\n\"Q\" has no official meaning, but it is sometimes assigned a word with mnemonic value, such as \"question\" or \"query\", for example in QFE: \"query field elevation\".[17]\nListing according to service\n[edit]\n- QAA to QNZ – Assigned by the International Civil Aviation Organization (ICAO).[12][13][14]\n- QNA to QNZ – The American Radio Relay League (ARRL) has also developed its own QN Signals for message handling located in this range. Even though they overlap with other signals, the ARRL determined that their exclusive use in NTS nets limits confusion.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2914,
+ "input_tokens_system": 552,
+ "input_tokens_user": 2362,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 53.8
+}

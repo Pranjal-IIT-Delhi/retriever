@@ -1,0 +1,691 @@
+{
+ "id": "gen-029",
+ "question": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+  "Apollo astronaut first see Great Wall China naked eye Moon"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.194,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Apollo astronaut first see Great Wall China naked eye Moon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.346,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.836,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Apollo astronaut first see Great Wall China naked eye Moon",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 109.21,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 9,
+ "wikimedia_wait_seconds": 108.0,
+ "search_results": {
+  "Which Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+    "title": "Far side of the Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.scientificamerican.com/article/no-you-cant-see-the-great-wall-of-china-from-space/",
+    "title": "No, You Can’t See the Great Wall of China from... | Scientific American",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Moon",
+    "title": "Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.britannica.com/topic/Great-Wall-of-China",
+    "title": "Great Wall of China | Definition, History, Length, Map... | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Exploration_of_the_Moon",
+    "title": "Exploration of the Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.nasa.gov/image-article/great-wall/",
+    "title": "Great Wall - NASA",
+    "provider": "ddgs"
+   }
+  ],
+  "Apollo astronaut first see Great Wall China naked eye Moon": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+    "title": "Far side of the Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.scientificamerican.com/article/no-you-cant-see-the-great-wall-of-china-from-space/",
+    "title": "No, You Can’t See the Great Wall of China from... | Scientific American",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Moon",
+    "title": "Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.britannica.com/topic/Great-Wall-of-China",
+    "title": "Great Wall of China | Definition, History, Length, Map... | Britannica",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/Exploration_of_the_Moon",
+    "title": "Exploration of the Moon",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.airpano.com/360article/china-great-wall/",
+    "title": "Great Wall of China",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.britannica.com/topic/Great-Wall-of-China",
+   "site": "britannica.com",
+   "title": "Great Wall of China | Definition, History, Length, Map... | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://en.wikipedia.org/wiki/Exploration_of_the_Moon",
+   "site": "en.wikipedia.org",
+   "title": "Exploration of the Moon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 39853
+  },
+  {
+   "rank": 3,
+   "url": "https://www.nasa.gov/image-article/great-wall/",
+   "site": "nasa.gov",
+   "title": "Great Wall - NASA",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+   "site": "en.wikipedia.org",
+   "title": "Far side of the Moon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 27528
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Moon",
+   "site": "en.wikipedia.org",
+   "title": "Moon",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 147119
+  },
+  {
+   "rank": 6,
+   "url": "https://www.scientificamerican.com/article/no-you-cant-see-the-great-wall-of-china-from-space/",
+   "site": "scientificamerican.com",
+   "title": "No, You Can’t See the Great Wall of China from... | Scientific American",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://www.airpano.com/360article/china-great-wall/",
+   "site": "airpano.com",
+   "title": "Great Wall of China",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+   "title": "Far side of the Moon - Wikipedia",
+   "start": 11399,
+   "context": "",
+   "header": "",
+   "words": 144,
+   "text": "The far side was first seen directly by human eyes during the Apollo 8 mission in December, 1968. Astronaut William Anders described the view:\n\"The backside looks like a sand pile my kids have played in for some time. It's all beat up, no definition, just a lot of bumps and holes.\"\nIt has been seen directly by all 24 men who flew on Apollo 8 and Apollo 10 through Apollo 17 and the three men and one woman on Artemis II, and photographed by multiple lunar probes. Spacecraft passing behind the Moon were out of direct radio communication with the Earth, and had to wait until the orbit allowed transmission. During the Apollo missions, the main engine of the Service Module was fired when the vessel was behind the Moon, producing some tense moments in Mission Control before the craft reappeared.[citation needed ]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Exploration_of_the_Moon",
+   "title": "Exploration of the Moon - Wikipedia",
+   "start": 625,
+   "context": "",
+   "header": "",
+   "words": 150,
+   "text": "Human exploration of the Moon since Luna 2 has consisted of both crewed and uncrewed missions. NASA's Apollo program has been the only program to successfully land humans on the Moon, which it did six times on the near side in the late 20th century. The first human landing took place in 1969, when the Apollo 11 astronauts Buzz Aldrin and Neil Armstrong touched down on the surface in the region of Mare Tranquillitatis, leaving scientific instruments upon the mission's completion and returning lunar samples to Earth.[1] All lunar missions had taken place on the lunar near side until the first soft landing on the far side of the Moon was made by the CNSA robotic spacecraft Chang'e 4 in early 2019, which successfully deployed the Yutu-2 robotic lunar rover.[2][3] On 25 June 2024, CNSA's Chang'e 6 conducted the first lunar sample return from the far side of the Moon.[4]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Exploration_of_the_Moon",
+   "title": "Exploration of the Moon - Wikipedia",
+   "start": 11373,
+   "context": "",
+   "header": "",
+   "words": 155,
+   "text": "In 1966, the USSR accomplished the first soft landings and took the first pictures from the lunar surface during the Luna 9 and Luna 13 missions.\n\nThe U.S. followed Ranger with the Surveyor program[40] sending seven robotic spacecraft to the surface of the Moon. Five of the seven spacecraft soft-landed, investigating whether the regolith (dust) was shallow enough for astronauts to stand on the Moon.\nIn September 1968 the Soviet Union's Zond 5 sent tortoises on a circumlunar mission, followed by turtles aboard Zond 6 in November. On December 24, 1968, the crew of Apollo 8—Frank Borman, James Lovell and William Anders—became the first human beings to enter lunar orbit and see the far side of the Moon in person. Humans first landed on the Moon on July 20, 1969. The first humans to walk on the lunar surface were Neil Armstrong, commander of the U.S. mission Apollo 11 and his fellow astronaut Buzz Aldrin."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+   "title": "Far side of the Moon - Wikipedia",
+   "start": 889,
+   "context": "",
+   "header": "",
+   "words": 132,
+   "text": "About 18% of the far side is occasionally visible from Earth due to oscillation and libration. The remaining 82% remained unobserved until 1959, when it was photographed by the Soviet Luna 3 space probe.[6] The Soviet Academy of Sciences published the first atlas of the far side in 1960. The Apollo 8 astronauts were the first humans to see the far side in person when they orbited the Moon in December of 1968. Compared to the near side, the far side's terrain is rugged, with a multitude of impact craters and relatively few flat and dark lunar maria (\"seas\"), giving it an appearance closer to other barren places in the Solar System such as Mercury and Callisto. It has one of the largest craters in the Solar System, the South Pole–Aitken basin."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Far_side_of_the_Moon",
+   "title": "Far side of the Moon - Wikipedia",
+   "start": 14119,
+   "context": "",
+   "header": "",
+   "words": 157,
+   "text": "CNSA launched Chang'e 6 on 3 May 2024, which conducted the first lunar sample return from Apollo Basin on the far side of the Moon.[48] It was CNSA's second lunar sample return mission, the first achieved by Chang'e 5 from the lunar near side four years earlier.[49] It also carried a mini \"Jinchan\" rover to conduct infrared spectroscopy of lunar surface and imaged the Chang'e 6's lander on the lunar surface.[50] The lander-ascender-rover combination was separated with the orbiter and returner before landing on 1 June 2024 at 22:23 UTC. It landed on the Moon's surface on 1 June 2024.[51][52] The ascender was launched back to lunar orbit on 3 June 2024 at 23:38 UTC, carrying samples collected by the lander, and later completed another robotic rendezvous and docking in lunar orbit. The sample container was then transferred to the returner, which landed in Inner Mongolia on 25 June 2024, completing China's far side sample return mission.[53]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Exploration_of_the_Moon",
+   "title": "Exploration of the Moon - Wikipedia",
+   "start": 17466,
+   "context": "",
+   "header": "",
+   "words": 121,
+   "text": "The Chang'e 6 mission, launched on 3 May 2024, conducted the first sample return from the lunar far side, specifically the Apollo Basin.[56][57] It carried a small rover, Jinchan, which conducted infrared spectroscopy and captured imagery of the lander on the surface.[58]\nThe spacecraft’s lander-ascender-rover module separated from its orbiter and returner prior to landing on 1 June 2024 at 22:23 UTC.[59][60] The ascender lifted off from the lunar surface on 3 June 2024 at 23:38 UTC, conducted an automated rendezvous and docking in lunar orbit, and transferred its sample container to the return module. The returner successfully landed in Inner Mongolia on 25 June 2024, completing China’s second lunar sample return mission and the first from the Moon’s far side."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Moon",
+   "title": "Moon - Wikipedia",
+   "start": 4630,
+   "context": "",
+   "header": "",
+   "words": 175,
+   "text": "The Moon has been an important source of inspiration and knowledge in human history, having been crucial to cosmography, mythology, religion, art, time keeping, natural science and spaceflight. The first spaceflights to an extraterrestrial body were to the Moon, starting in 1959 with the flyby of Luna 1 (sent by the Soviet Union), and the intentional impact of Luna 2, followed in 1966 by the first soft landing (by Luna 9) and orbital insertion (by Luna 10). Humans first arrived in orbit with Apollo 8 (sent by the United States) on December 24, 1968, and then on the surface with Apollo 11 on July 20, 1969, making the Moon the only celestial body beyond Earth that humans have visited. By 1972, six Apollo missions had landed twelve people on the Moon and stayed up to three days. Renewed robotic exploration of the Moon, in particular to confirm the presence of water on the Moon, has fueled plans for further crewed visits. Among these are the Artemis program, including the Artemis II lunar flyby of 2026."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Moon",
+   "title": "Moon - Wikipedia",
+   "start": 131551,
+   "context": "References",
+   "header": "",
+   "words": 124,
+   "text": "- ↑ Gorman, Alice (July 1, 2022). \"#SpaceWatchGL Opinion: An ecofeminist approach to the sustainable use of the Moon\". SpaceWatch.Global. Archived from the original on July 4, 2022. Retrieved July 3, 2022. Note: see Val Plumwood which Alice Gorman cites regarding co-participation.\n- 1 2 3 Alvarez, Tamara (January 1, 2020). The Eighth Continent: An Ethnography of Twenty-First Century Euro-American Plans to Settle the Moon (Thesis). p. 109-115, 164–167, 176. Archived from the original on February 5, 2022. Retrieved November 1, 2021.\n- ↑ Carter, Jamie (February 27, 2022). \"As Chinese Rocket Strikes Moon This Week We Need To Act Now To Prevent New Space Junk Around The Moon Say Scientists\". Forbes. Archived from the original on April 9, 2022. Retrieved April 9, 2022."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich Apollo astronaut was the first to see the Great Wall of China with the naked eye from the Moon?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Far side of the Moon - Wikipedia)\nThe far side was first seen directly by human eyes during the Apollo 8 mission in December, 1968. Astronaut William Anders described the view:\n\"The backside looks like a sand pile my kids have played in for some time. It's all beat up, no definition, just a lot of bumps and holes.\"\nIt has been seen directly by all 24 men who flew on Apollo 8 and Apollo 10 through Apollo 17 and the three men and one woman on Artemis II, and photographed by multiple lunar probes. Spacecraft passing behind the Moon were out of direct radio communication with the Earth, and had to wait until the orbit allowed transmission. During the Apollo missions, the main engine of the Service Module was fired when the vessel was behind the Moon, producing some tense moments in Mission Control before the craft reappeared.[citation needed ]\n\n[P2] (from Exploration of the Moon - Wikipedia)\nHuman exploration of the Moon since Luna 2 has consisted of both crewed and uncrewed missions. NASA's Apollo program has been the only program to successfully land humans on the Moon, which it did six times on the near side in the late 20th century. The first human landing took place in 1969, when the Apollo 11 astronauts Buzz Aldrin and Neil Armstrong touched down on the surface in the region of Mare Tranquillitatis, leaving scientific instruments upon the mission's completion and returning lunar samples to Earth.[1] All lunar missions had taken place on the lunar near side until the first soft landing on the far side of the Moon was made by the CNSA robotic spacecraft Chang'e 4 in early 2019, which successfully deployed the Yutu-2 robotic lunar rover.[2][3] On 25 June 2024, CNSA's Chang'e 6 conducted the first lunar sample return from the far side of the Moon.[4]\n\n[P3] (from Exploration of the Moon - Wikipedia)\nIn 1966, the USSR accomplished the first soft landings and took the first pictures from the lunar surface during the Luna 9 and Luna 13 missions.\n\nThe U.S. followed Ranger with the Surveyor program[40] sending seven robotic spacecraft to the surface of the Moon. Five of the seven spacecraft soft-landed, investigating whether the regolith (dust) was shallow enough for astronauts to stand on the Moon.\nIn September 1968 the Soviet Union's Zond 5 sent tortoises on a circumlunar mission, followed by turtles aboard Zond 6 in November. On December 24, 1968, the crew of Apollo 8—Frank Borman, James Lovell and William Anders—became the first human beings to enter lunar orbit and see the far side of the Moon in person. Humans first landed on the Moon on July 20, 1969. The first humans to walk on the lunar surface were Neil Armstrong, commander of the U.S. mission Apollo 11 and his fellow astronaut Buzz Aldrin.\n\n[P4] (from Far side of the Moon - Wikipedia)\nAbout 18% of the far side is occasionally visible from Earth due to oscillation and libration. The remaining 82% remained unobserved until 1959, when it was photographed by the Soviet Luna 3 space probe.[6] The Soviet Academy of Sciences published the first atlas of the far side in 1960. The Apollo 8 astronauts were the first humans to see the far side in person when they orbited the Moon in December of 1968. Compared to the near side, the far side's terrain is rugged, with a multitude of impact craters and relatively few flat and dark lunar maria (\"seas\"), giving it an appearance closer to other barren places in the Solar System such as Mercury and Callisto. It has one of the largest craters in the Solar System, the South Pole–Aitken basin.\n\n[P5] (from Far side of the Moon - Wikipedia)\nCNSA launched Chang'e 6 on 3 May 2024, which conducted the first lunar sample return from Apollo Basin on the far side of the Moon.[48] It was CNSA's second lunar sample return mission, the first achieved by Chang'e 5 from the lunar near side four years earlier.[49] It also carried a mini \"Jinchan\" rover to conduct infrared spectroscopy of lunar surface and imaged the Chang'e 6's lander on the lunar surface.[50] The lander-ascender-rover combination was separated with the orbiter and returner before landing on 1 June 2024 at 22:23 UTC. It landed on the Moon's surface on 1 June 2024.[51][52] The ascender was launched back to lunar orbit on 3 June 2024 at 23:38 UTC, carrying samples collected by the lander, and later completed another robotic rendezvous and docking in lunar orbit. The sample container was then transferred to the returner, which landed in Inner Mongolia on 25 June 2024, completing China's far side sample return mission.[53]\n\n[P6] (from Exploration of the Moon - Wikipedia)\nThe Chang'e 6 mission, launched on 3 May 2024, conducted the first sample return from the lunar far side, specifically the Apollo Basin.[56][57] It carried a small rover, Jinchan, which conducted infrared spectroscopy and captured imagery of the lander on the surface.[58]\nThe spacecraft’s lander-ascender-rover module separated from its orbiter and returner prior to landing on 1 June 2024 at 22:23 UTC.[59][60] The ascender lifted off from the lunar surface on 3 June 2024 at 23:38 UTC, conducted an automated rendezvous and docking in lunar orbit, and transferred its sample container to the return module. The returner successfully landed in Inner Mongolia on 25 June 2024, completing China’s second lunar sample return mission and the first from the Moon’s far side.\n\n[P7] (from Moon - Wikipedia)\nThe Moon has been an important source of inspiration and knowledge in human history, having been crucial to cosmography, mythology, religion, art, time keeping, natural science and spaceflight. The first spaceflights to an extraterrestrial body were to the Moon, starting in 1959 with the flyby of Luna 1 (sent by the Soviet Union), and the intentional impact of Luna 2, followed in 1966 by the first soft landing (by Luna 9) and orbital insertion (by Luna 10). Humans first arrived in orbit with Apollo 8 (sent by the United States) on December 24, 1968, and then on the surface with Apollo 11 on July 20, 1969, making the Moon the only celestial body beyond Earth that humans have visited. By 1972, six Apollo missions had landed twelve people on the Moon and stayed up to three days. Renewed robotic exploration of the Moon, in particular to confirm the presence of water on the Moon, has fueled plans for further crewed visits. Among these are the Artemis program, including the Artemis II lunar flyby of 2026.\n\n[P8] (from Moon - Wikipedia; References)\n- ↑ Gorman, Alice (July 1, 2022). \"#SpaceWatchGL Opinion: An ecofeminist approach to the sustainable use of the Moon\". SpaceWatch.Global. Archived from the original on July 4, 2022. Retrieved July 3, 2022. Note: see Val Plumwood which Alice Gorman cites regarding co-participation.\n- 1 2 3 Alvarez, Tamara (January 1, 2020). The Eighth Continent: An Ethnography of Twenty-First Century Euro-American Plans to Settle the Moon (Thesis). p. 109-115, 164–167, 176. Archived from the original on February 5, 2022. Retrieved November 1, 2021.\n- ↑ Carter, Jamie (February 27, 2022). \"As Chinese Rocket Strikes Moon This Week We Need To Act Now To Prevent New Space Junk Around The Moon Say Scientists\". Forbes. Archived from the original on April 9, 2022. Retrieved April 9, 2022.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2316,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1764,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 113.6
+}

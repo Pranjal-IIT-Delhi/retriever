@@ -1,0 +1,701 @@
+{
+ "id": "gen-050",
+ "question": "On what date did climbers first reach the summit of K2?",
+ "category": "long_tail",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "On what date did climbers first reach the summit of K2?",
+  "climbers first reach summit K2"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "On what date did climbers first reach the summit of K2?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.152,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "climbers first reach summit K2",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.304,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "climbers first reach summit K2",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 42.68,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "On what date did climbers first reach the summit of K2?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 48.694,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 7,
+ "wikimedia_wait_seconds": 48.0,
+ "search_results": {
+  "climbers first reach summit K2": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/K2",
+    "title": "K2",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.outsideonline.com/1848126/few-false-moves.",
+    "title": "A Few False Moves | Outside Online",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Nirmal_Purja",
+    "title": "Nirmal Purja",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/2021_K2_disaster",
+    "title": "2021 K2 disaster",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.nytimes.com/2021/01/19/sports/summit-k2-nepalese-sherpas.html",
+    "title": "How Climbers Reached the Summit of K2 in Winter for the First Time...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://en.wikipedia.org/wiki/2008_K2_disaster",
+    "title": "2008 K2 disaster",
+    "provider": "wikipedia"
+   }
+  ],
+  "On what date did climbers first reach the summit of K2?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/K2",
+    "title": "K2",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://torontolife.com/memoir/this-year-at-62-i-became-the-oldest-woman-in-history-to-summit-k2/",
+    "title": "This year, at 62, I became the oldest woman in history to summit K2",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Nirmal_Purja",
+    "title": "Nirmal Purja",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://www.nytimes.com/2021/01/19/sports/summit-k2-nepalese-sherpas.html",
+    "title": "How Climbers Reached the Summit of K2 in Winter for the First...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/2021_K2_disaster",
+    "title": "2021 K2 disaster",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.ilcenacolosf.org/italian_culture/walter-bonatti-italian-mountain-climber/",
+    "title": "Walter Bonatti, renowned Italian mountain climber",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/2021_K2_disaster",
+   "site": "en.wikipedia.org",
+   "title": "2021 K2 disaster",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 5180
+  },
+  {
+   "rank": 2,
+   "url": "https://www.ilcenacolosf.org/italian_culture/walter-bonatti-italian-mountain-climber/",
+   "site": "ilcenacolosf.org",
+   "title": "Walter Bonatti, renowned Italian mountain climber",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.nytimes.com/2021/01/19/sports/summit-k2-nepalese-sherpas.html",
+   "site": "nytimes.com",
+   "title": "How Climbers Reached the Summit of K2 in Winter for the First...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://torontolife.com/memoir/this-year-at-62-i-became-the-oldest-woman-in-history-to-summit-k2/",
+   "site": "torontolife.com",
+   "title": "This year, at 62, I became the oldest woman in history to summit K2",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/2008_K2_disaster",
+   "site": "en.wikipedia.org",
+   "title": "2008 K2 disaster",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 32858
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/Nirmal_Purja",
+   "site": "en.wikipedia.org",
+   "title": "Nirmal Purja",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 37312
+  },
+  {
+   "rank": 7,
+   "url": "https://www.outsideonline.com/1848126/few-false-moves.",
+   "site": "outsideonline.com",
+   "title": "A Few False Moves | Outside Online",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/K2",
+   "site": "en.wikipedia.org",
+   "title": "K2",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 51408
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/K2",
+   "title": "K2 - Wikipedia",
+   "start": 9692,
+   "context": "",
+   "header": "",
+   "words": 149,
+   "text": "The first serious attempt to climb K2 was undertaken in 1902 by Oscar Eckenstein, Aleister Crowley, Jules Jacot-Guillarmod, Heinrich Pfannl, Victor Wessely, and Guy Knowles via the Northeast Ridge. In the early 1900s, modern transportation did not exist in the region: it took \"fourteen days just to reach the foot of the mountain\".[41] After five serious and costly attempts, the team reached 6,525 metres (21,407 ft)[42]—although considering the difficulty of the challenge, and the lack of modern climbing equipment or weatherproof fabrics, Crowley's statement that \"neither man nor beast was injured\" highlights the relative skill of the ascent. The failures were also attributed to sickness (Crowley was suffering the residual effects of malaria), a combination of questionable physical training, personality conflicts, and poor weather conditions—of 68 days spent on K2 (at the time, the record for the longest time spent at such an altitude) only eight provided clear weather.[43]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/2021_K2_disaster",
+   "title": "2021 K2 disaster - Wikipedia",
+   "start": 187,
+   "context": "",
+   "header": "",
+   "words": 130,
+   "text": "On 5 February 2021, three mountaineers went missing while attempting to summit K2 without supplementary oxygen, in extreme winter conditions.[1] After extensive search and rescue efforts, they were declared dead. The group consisted of four seasoned climbers: Ali Sadpara, a veteran mountaineer; his 21-year-old son, Sajid Sadpara; Icelandic mountaineer John Snorri Sigurjónsson; and Chilean climber Juan Pablo Mohr Prieto. Sajid Sadpara survived, while the others died during the expedition.[2][3][4][5]\nAscent\n[edit]\nOn 4 February 2021, the group of four mountaineers began a winter expedition of K2, with the intention of making history by conquering the mountain in the winter without supplementary oxygen.[6][7]\nWeeks before, Nepalese-British mountaineer Nirmal Purja and a group of nine Nepalese mountaineers had made history by ascending the mountain in the harsh weather for the first time.[8][9]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/2008_K2_disaster",
+   "title": "2008 K2 disaster - Wikipedia",
+   "start": 187,
+   "context": "",
+   "header": "",
+   "words": 167,
+   "text": "The 2008 K2 disaster occurred on 1 August 2008, when 11 mountaineers from international expeditions died on K2, the second-highest mountain on Earth.[1][2] Three others were seriously injured. The series of deaths, over the course of the Friday ascent and Saturday descent, was the worst single episode in the history of K2 mountaineering.[3][4] Some of the specific details remain uncertain, with different plausible scenarios having been given about different climbers' timing and actions, and different versions reported later via survivors' eyewitness accounts or via radio communications of climbers who died (sometimes minutes) later in the course of events on K2 that day.\nThe main problem was reported to be an ice avalanche which occurred at an area known as \"the Bottleneck\". This destroyed many of the climbers' rope lines leaving them unable to descend.[5] However, two climbers died on the way up to the summit prior to the avalanche.[5] Among the dead were climbers and support crew from France, Ireland, South Korea, Nepal, Norway, Pakistan, and Serbia.[5]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/K2",
+   "title": "K2 - Wikipedia",
+   "start": 15781,
+   "context": "",
+   "header": "",
+   "words": 122,
+   "text": "The first woman to summit K2 was Polish climber Wanda Rutkiewicz on 23 June 1986. Liliane and Maurice Barrard, who had summited later that day, fell during the descent; Liliane Barrard's body was found on 19 July 1986 at the foot of the south face.[58] On July 28, 2024, Japanese climber Naoko Watanabe became the first woman to summit K2 three times.[59] On 28 July 2024, Italian mountaineer Tommaso Lamantia summited K2 (8611m). The 42-year-old mountaineer, who is member of the CAI Biella expedition, climbed alone and without supplementary oxygen.[60]\nIn 1986, two Polish expeditions summited via two new routes, the Magic Line[61] and the Polish Line (Jerzy Kukuczka and Tadeusz Piotrowski). Piotrowski fell to his death as the two were descending."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Nirmal_Purja",
+   "title": "Nirmal Purja - Wikipedia",
+   "start": 739,
+   "context": "",
+   "header": "",
+   "words": 128,
+   "text": "Purja climbed all 14 eight-thousanders – peaks above 8,000 metres or 26,000 feet – in a then-record time of six months and six days with the aid of bottled oxygen between April and October 2019; the record stood until broken in 2023 by Kristin Harila and Tenjen Sherpa. Purja continues to hold the record for the fastest ascent of all eight-thousanders without supplementary oxygen at two years and 150 days.[7] Purja was the first person to reach the summits of Mount Everest, Lhotse, and Makalu within 48 hours. In 2021, he and a team of nine other Nepalese climbers completed the first winter ascent of K2. Considered one of the most accomplished climbers of his generation, Purja is widely regarded as a major figure in modern high-altitude mountaineering.[8][9][10][11][12]"
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Nirmal_Purja",
+   "title": "Nirmal Purja - Wikipedia",
+   "start": 31284,
+   "context": "References",
+   "header": "",
+   "words": 139,
+   "text": "- ↑ \"Nirmal Purja sets new record in climbing mountains higher than 8,000 meters\". myrepublica.nagariknetwork.com. 17 April 2024. Archived from the original on 17 April 2024. Retrieved 17 April 2024.\n- ↑ Purja 2020, p. 38.\n- ↑ Adam Skolnick; Bhadra Sharma (19 January 2021). \"How Climbers Reached the Summit of K2 in Winter for the First Time\". The New York Times. Archived from the original on 29 January 2021. Retrieved 28 January 2021.\n- ↑ \"Nirmal Purja\". Loughborough University. Archived from the original on 5 August 2026. Retrieved 5 August 2026.\n- 1 2 \"Nothing is Impossible: A Q&A with Nims Purja\". Climbing. 25 November 2021. Retrieved 5 August 2026.\n- ↑ Lawrence, Andrew (3 December 2021). \"14 Peaks: the quest to climb the world's highest mountains in less than a year\". The Guardian. Retrieved 5 August 2026."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/2021_K2_disaster",
+   "title": "2021 K2 disaster - Wikipedia",
+   "start": 4076,
+   "context": "References",
+   "header": "",
+   "words": 137,
+   "text": "- ↑ \"Pakistan's Ali Sadpara: The climber who never came back from K2\". BBC News. 13 February 2021. Retrieved 6 April 2024.\n- ↑ \"Pakistan's Ali Sadpara: The climber who never came back from K2\". 13 February 2021. Retrieved 23 September 2024.\n- ↑ Skolnick, Adam; Sharma, Bhadra (19 January 2021). \"How Climbers Reached the Summit of K2 in Winter for the First Time\". The New York Times. ISSN 0362-4331. Retrieved 6 April 2024.\n- ↑ Levy, Michael (4 January 2022). \"A Climber We Lost: Muhammad Ali Sadpara, February 5\". Climbing. Retrieved 23 September 2024.\n- ↑ Jajja, Sumaira (18 February 2021). \"Sadpara, two other mountaineers missing on K2 declared dead\". DAWN.COM. Retrieved 23 September 2024.\n- ↑ Jajja, Sumaira (18 February 2021). \"Sadpara, two other mountaineers missing on K2 declared dead\". DAWN.COM. Retrieved 23 September 2024."
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Nirmal_Purja",
+   "title": "Nirmal Purja - Wikipedia",
+   "start": 28801,
+   "context": "References",
+   "header": "",
+   "words": 140,
+   "text": "- ↑ \"First winter ascent of K2 achieved by Nirmal Purja and fellow Nepalese\". South China Morning Post. 16 January 2021. Archived from the original on 28 January 2021. Retrieved 29 January 2021.\n- ↑ \"Nirmal Purja's K2 winter summit proves ANYTHING is possible\". Red Bull. Archived from the original on 25 January 2021. Retrieved 29 January 2021.\n- ↑ Tomlinson, Hugh. \"Storm wrecks bid to reach K2 summit in winter\". The Times. ISSN 0140-0460. Archived from the original on 16 January 2021. Retrieved 16 January 2021.\n- ↑ Nismdai, Purja. \"Nimsdai completes 14 peaks, without the use of supplemental oxygen\". NIMSDAI. nimsdai.com. Archived from the original on 1 November 2024. Retrieved 22 October 2024.\n- ↑ Nimsdai, Purja. \"Nimsdai \"Nims\" Purja completes the Seven Summits\". NIMSDAI. nimsdai.com. Archived from the original on 1 November 2024. Retrieved 22 October 2024."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nOn what date did climbers first reach the summit of K2?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from K2 - Wikipedia)\nThe first serious attempt to climb K2 was undertaken in 1902 by Oscar Eckenstein, Aleister Crowley, Jules Jacot-Guillarmod, Heinrich Pfannl, Victor Wessely, and Guy Knowles via the Northeast Ridge. In the early 1900s, modern transportation did not exist in the region: it took \"fourteen days just to reach the foot of the mountain\".[41] After five serious and costly attempts, the team reached 6,525 metres (21,407 ft)[42]—although considering the difficulty of the challenge, and the lack of modern climbing equipment or weatherproof fabrics, Crowley's statement that \"neither man nor beast was injured\" highlights the relative skill of the ascent. The failures were also attributed to sickness (Crowley was suffering the residual effects of malaria), a combination of questionable physical training, personality conflicts, and poor weather conditions—of 68 days spent on K2 (at the time, the record for the longest time spent at such an altitude) only eight provided clear weather.[43]\n\n[P2] (from 2021 K2 disaster - Wikipedia)\nOn 5 February 2021, three mountaineers went missing while attempting to summit K2 without supplementary oxygen, in extreme winter conditions.[1] After extensive search and rescue efforts, they were declared dead. The group consisted of four seasoned climbers: Ali Sadpara, a veteran mountaineer; his 21-year-old son, Sajid Sadpara; Icelandic mountaineer John Snorri Sigurjónsson; and Chilean climber Juan Pablo Mohr Prieto. Sajid Sadpara survived, while the others died during the expedition.[2][3][4][5]\nAscent\n[edit]\nOn 4 February 2021, the group of four mountaineers began a winter expedition of K2, with the intention of making history by conquering the mountain in the winter without supplementary oxygen.[6][7]\nWeeks before, Nepalese-British mountaineer Nirmal Purja and a group of nine Nepalese mountaineers had made history by ascending the mountain in the harsh weather for the first time.[8][9]\n\n[P3] (from 2008 K2 disaster - Wikipedia)\nThe 2008 K2 disaster occurred on 1 August 2008, when 11 mountaineers from international expeditions died on K2, the second-highest mountain on Earth.[1][2] Three others were seriously injured. The series of deaths, over the course of the Friday ascent and Saturday descent, was the worst single episode in the history of K2 mountaineering.[3][4] Some of the specific details remain uncertain, with different plausible scenarios having been given about different climbers' timing and actions, and different versions reported later via survivors' eyewitness accounts or via radio communications of climbers who died (sometimes minutes) later in the course of events on K2 that day.\nThe main problem was reported to be an ice avalanche which occurred at an area known as \"the Bottleneck\". This destroyed many of the climbers' rope lines leaving them unable to descend.[5] However, two climbers died on the way up to the summit prior to the avalanche.[5] Among the dead were climbers and support crew from France, Ireland, South Korea, Nepal, Norway, Pakistan, and Serbia.[5]\n\n[P4] (from K2 - Wikipedia)\nThe first woman to summit K2 was Polish climber Wanda Rutkiewicz on 23 June 1986. Liliane and Maurice Barrard, who had summited later that day, fell during the descent; Liliane Barrard's body was found on 19 July 1986 at the foot of the south face.[58] On July 28, 2024, Japanese climber Naoko Watanabe became the first woman to summit K2 three times.[59] On 28 July 2024, Italian mountaineer Tommaso Lamantia summited K2 (8611m). The 42-year-old mountaineer, who is member of the CAI Biella expedition, climbed alone and without supplementary oxygen.[60]\nIn 1986, two Polish expeditions summited via two new routes, the Magic Line[61] and the Polish Line (Jerzy Kukuczka and Tadeusz Piotrowski). Piotrowski fell to his death as the two were descending.\n\n[P5] (from Nirmal Purja - Wikipedia)\nPurja climbed all 14 eight-thousanders – peaks above 8,000 metres or 26,000 feet – in a then-record time of six months and six days with the aid of bottled oxygen between April and October 2019; the record stood until broken in 2023 by Kristin Harila and Tenjen Sherpa. Purja continues to hold the record for the fastest ascent of all eight-thousanders without supplementary oxygen at two years and 150 days.[7] Purja was the first person to reach the summits of Mount Everest, Lhotse, and Makalu within 48 hours. In 2021, he and a team of nine other Nepalese climbers completed the first winter ascent of K2. Considered one of the most accomplished climbers of his generation, Purja is widely regarded as a major figure in modern high-altitude mountaineering.[8][9][10][11][12]\n\n[P6] (from Nirmal Purja - Wikipedia; References)\n- ↑ \"Nirmal Purja sets new record in climbing mountains higher than 8,000 meters\". myrepublica.nagariknetwork.com. 17 April 2024. Archived from the original on 17 April 2024. Retrieved 17 April 2024.\n- ↑ Purja 2020, p. 38.\n- ↑ Adam Skolnick; Bhadra Sharma (19 January 2021). \"How Climbers Reached the Summit of K2 in Winter for the First Time\". The New York Times. Archived from the original on 29 January 2021. Retrieved 28 January 2021.\n- ↑ \"Nirmal Purja\". Loughborough University. Archived from the original on 5 August 2026. Retrieved 5 August 2026.\n- 1 2 \"Nothing is Impossible: A Q&A with Nims Purja\". Climbing. 25 November 2021. Retrieved 5 August 2026.\n- ↑ Lawrence, Andrew (3 December 2021). \"14 Peaks: the quest to climb the world's highest mountains in less than a year\". The Guardian. Retrieved 5 August 2026.\n\n[P7] (from 2021 K2 disaster - Wikipedia; References)\n- ↑ \"Pakistan's Ali Sadpara: The climber who never came back from K2\". BBC News. 13 February 2021. Retrieved 6 April 2024.\n- ↑ \"Pakistan's Ali Sadpara: The climber who never came back from K2\". 13 February 2021. Retrieved 23 September 2024.\n- ↑ Skolnick, Adam; Sharma, Bhadra (19 January 2021). \"How Climbers Reached the Summit of K2 in Winter for the First Time\". The New York Times. ISSN 0362-4331. Retrieved 6 April 2024.\n- ↑ Levy, Michael (4 January 2022). \"A Climber We Lost: Muhammad Ali Sadpara, February 5\". Climbing. Retrieved 23 September 2024.\n- ↑ Jajja, Sumaira (18 February 2021). \"Sadpara, two other mountaineers missing on K2 declared dead\". DAWN.COM. Retrieved 23 September 2024.\n- ↑ Jajja, Sumaira (18 February 2021). \"Sadpara, two other mountaineers missing on K2 declared dead\". DAWN.COM. Retrieved 23 September 2024.\n\n[P8] (from Nirmal Purja - Wikipedia; References)\n- ↑ \"First winter ascent of K2 achieved by Nirmal Purja and fellow Nepalese\". South China Morning Post. 16 January 2021. Archived from the original on 28 January 2021. Retrieved 29 January 2021.\n- ↑ \"Nirmal Purja's K2 winter summit proves ANYTHING is possible\". Red Bull. Archived from the original on 25 January 2021. Retrieved 29 January 2021.\n- ↑ Tomlinson, Hugh. \"Storm wrecks bid to reach K2 summit in winter\". The Times. ISSN 0140-0460. Archived from the original on 16 January 2021. Retrieved 16 January 2021.\n- ↑ Nismdai, Purja. \"Nimsdai completes 14 peaks, without the use of supplemental oxygen\". NIMSDAI. nimsdai.com. Archived from the original on 1 November 2024. Retrieved 22 October 2024.\n- ↑ Nimsdai, Purja. \"Nimsdai \"Nims\" Purja completes the Seven Summits\". NIMSDAI. nimsdai.com. Archived from the original on 1 November 2024. Retrieved 22 October 2024.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2530,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1978,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 51.8
+}

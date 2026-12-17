@@ -1,0 +1,701 @@
+{
+ "id": "gen-069",
+ "question": "Who won the 1976 Formula One drivers' world championship?",
+ "category": "table",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Who won the 1976 Formula One drivers' world championship?",
+  "won 1976 Formula One drivers' world championship"
+ ],
+ "search_calls": [
+  {
+   "provider": "ddgs",
+   "query": "Who won the 1976 Formula One drivers' world championship?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.309,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "won 1976 Formula One drivers' world championship",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.333,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "won 1976 Formula One drivers' world championship",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 54.786,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Who won the 1976 Formula One drivers' world championship?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 60.765,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "ddgs": 2,
+  "wikipedia": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 9,
+ "wikimedia_wait_seconds": 60.0,
+ "search_results": {
+  "won 1976 Formula One drivers' world championship": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
+    "title": "List of Formula One World Drivers' Champions",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.formula1.com/en/results/1976/races",
+    "title": "1976 RACE RESULTS",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/1998_Formula_One_World_Championship",
+    "title": "1998 Formula One World Championship",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Formula_One_drivers_from_the_United_Kingdom",
+    "title": "Formula One drivers from the United Kingdom - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_drivers",
+    "title": "List of Formula One drivers",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.alamy.com/stock-photo/james-hunt-1976.html",
+    "title": "James hunt 1976 hi-res stock photography and images - Alamy",
+    "provider": "ddgs"
+   }
+  ],
+  "Who won the 1976 Formula One drivers' world championship?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
+    "title": "List of Formula One World Drivers' Champions",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.formula1.com/en/results/1976/races",
+    "title": "1976 RACE RESULTS",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/1998_Formula_One_World_Championship",
+    "title": "1998 Formula One World Championship",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://kids.kiddle.co/1976_Formula_One_season",
+    "title": "1976 Formula One season Facts for Kids",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_drivers",
+    "title": "List of Formula One drivers",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.britannica.com/biography/James-Hunt",
+    "title": "James Hunt | Formula 1, 1976 Champion, British | Britannica",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://www.alamy.com/stock-photo/james-hunt-1976.html",
+   "site": "alamy.com",
+   "title": "James hunt 1976 hi-res stock photography and images - Alamy",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 2,
+   "url": "https://kids.kiddle.co/1976_Formula_One_season",
+   "site": "kids.kiddle.co",
+   "title": "1976 Formula One season Facts for Kids",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://www.britannica.com/biography/James-Hunt",
+   "site": "britannica.com",
+   "title": "James Hunt | Formula 1, 1976 Champion, British | Britannica",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://www.formula1.com/en/results/1976/races",
+   "site": "formula1.com",
+   "title": "1976 RACE RESULTS",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://en.wikipedia.org/wiki/Formula_One_drivers_from_the_United_Kingdom",
+   "site": "en.wikipedia.org",
+   "title": "Formula One drivers from the United Kingdom - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 26920
+  },
+  {
+   "rank": 6,
+   "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_drivers",
+   "site": "en.wikipedia.org",
+   "title": "List of Formula One drivers",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 88214
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
+   "site": "en.wikipedia.org",
+   "title": "List of Formula One World Drivers' Champions",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 20786
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/1998_Formula_One_World_Championship",
+   "site": "en.wikipedia.org",
+   "title": "1998 Formula One World Championship",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 21561
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Formula_One_drivers_from_the_United_Kingdom",
+   "title": "Formula One drivers from the United Kingdom - Wikipedia",
+   "start": 8345,
+   "context": "",
+   "header": "",
+   "words": 147,
+   "text": "James Hunt was a British racing driver who won the Formula One World Championship in 1976. Hunt was notorious for his unconventional behaviour on and off the track, which earned him a reputation for cavalier indulgence in both alcohol and sex.[27] Having been part of Formula One when the series was consolidating its global popularity, Hunt's image was the epitome of the unruly, playboy driver, with a touch of English eccentricity. The movie Rush is centered on the rivalry between James Hunt and Niki Lauda during the 1976 Formula One motor-racing season.\nJohn Surtees was a multi-title winning motorcyclist before moving to four wheels. His 1960 debut saw him qualify in pole position in his third race and he would go on to win the championship title with Ferrari in 1964.[28] He remains the only person to have won world championships on both two and four wheels."
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Formula_One_drivers_from_the_United_Kingdom",
+   "title": "Formula One drivers from the United Kingdom - Wikipedia",
+   "start": 1387,
+   "context": "",
+   "header": "",
+   "words": 187,
+   "text": "There have been eleven Formula One World Drivers' Champions representing the United Kingdom, winning a total of 21 titles between them. The first British champion was Mike Hawthorn, who in 1958 became only the fourth different person to win the title. In the 15 seasons between 1962 and 1976 the title was won by a driver representing the UK nine times: Graham Hill (1962, 1968), Jim Clark (1963, 1965), John Surtees (1964), Jackie Stewart (1969, 1971, 1973), and James Hunt (1976). Despite these successes, it wasn't until 2015 that a champion representing the UK retained their title, when Lewis Hamilton achieved this, following on from his victory in 2014. Hunt's victory was the last title until 1992, Nigel Mansell's winning season. Graham Hill's son Damon won in 1996 before another lengthy period without a world champion representing the UK. Lewis Hamilton won by just one point in 2008, with Jenson Button winning the following year, in 2009.[1] Lewis Hamilton became the fourth multiple world champion representing the UK when he won his second title in 2014. Lando Norris won the title in 2025 by just 2 points."
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
+   "title": "List of Formula One World Drivers' Champions - Wikipedia",
+   "start": 506,
+   "context": "",
+   "header": "",
+   "words": 55,
+   "text": "The World Drivers' Championship is presented by the Fédération Internationale de l'Automobile (FIA), motorsport's world governing body, to the most successful driver over the course of the season of Formula One races, through a points system based on individual race results.[1][2][3][4] The World Championship is awarded at the FIA Prize Giving Ceremony after the season.[5][6]"
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Formula_One_drivers_from_the_United_Kingdom",
+   "title": "Formula One drivers from the United Kingdom - Wikipedia",
+   "start": 3114,
+   "context": "",
+   "header": "| List of British Formula One World Champions |  | \n|---|---|\n| Name | Year(s) of title(s) | \n|---|---|",
+   "words": 76,
+   "text": "| Mike Hawthorn | 1958 | \n| Graham Hill | 1962, 1968 | \n| Jim Clark | 1963, 1965 | \n| John Surtees | 1964 | \n| Jackie Stewart | 1969, 1971, 1973 | \n| James Hunt | 1976 | \n| Nigel Mansell | 1992 | \n| Damon Hill | 1996 | \n| Lewis Hamilton | 2008, 2014, 2015, 2017, 2018, 2019, 2020 | \n| Jenson Button | 2009 | \n| Lando Norris | 2025 |"
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/1998_Formula_One_World_Championship",
+   "title": "1998 Formula One World Championship - Wikipedia",
+   "start": 18312,
+   "context": "",
+   "header": "",
+   "words": 123,
+   "text": "Notes:\n- † – Driver did not finish the Grand Prix but was classified, as he completed more than 90% of the race distance.\nNotes\n[edit]\n- ↑ All Formula One Grands Prix held at the Nürburgring since 1984 have used the 5 km (3.1 mi) long GP-Strecke and not the 21 km (13 mi) long Nordschleife, which was last used by Formula One in 1976.\n- ↑ Michael Schumacher set the fastest qualifying time, but started the race from the back of the grid after stalling on the second formation lap. Pole position was left vacant on the grid. Mika Häkkinen, in the second slot, was the first driver on the grid, but Schumacher is still considered to have held pole position."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
+   "title": "List of Formula One World Drivers' Champions - Wikipedia",
+   "start": 4715,
+   "context": "",
+   "header": "",
+   "words": 27,
+   "text": "Where drivers have won more than one World Drivers' Championship, only their first win is noted here. Drivers in bold have competed in the 2026 World Championship."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
+   "title": "List of Formula One World Drivers' Champions - Wikipedia",
+   "start": 5554,
+   "context": "",
+   "header": "",
+   "words": 63,
+   "text": "Where drivers have won more than one World Drivers' Championship, only their last win is noted here. Drivers in bold have competed in the 2026 World Championship.\nConsecutive Drivers' championships\n[edit]\nA total of 11 drivers have achieved consecutive wins in the World Drivers' Championship. Of those, only Michael Schumacher and Lewis Hamilton have won two sets of consecutive Formula One Drivers' championships.[7]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/List_of_Formula_One_drivers",
+   "title": "List of Formula One drivers - Wikipedia",
+   "start": 101,
+   "context": "",
+   "header": "",
+   "words": 148,
+   "text": "Formula One (F1) is the highest class of open-wheeled auto racing defined by the Fédération Internationale de l'Automobile (FIA), motorsport's world governing body.[1] The \"formula\" in the name refers to a set of rules to which all participants and cars must conform.[2] Each year, the F1 World Championship season is held. It consists of a series of races, known as Grands Prix, held usually on purpose-built circuits, and in a few cases on closed city streets.[3] Drivers are awarded points based on their finishing position in each race, and the driver who accumulates the most points over each season is crowned that year's World Drivers' Champion.[4] As of the 2026 Abu Dhabi Grand Prix, there have been 784 Formula One drivers from 41 different nationalities who have started at least one of the 1,172 FIA World Championship races since the first such event,[5][6][7] the 1950 British Grand Prix.[8]"
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWho won the 1976 Formula One drivers' world championship?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Formula One drivers from the United Kingdom - Wikipedia)\nJames Hunt was a British racing driver who won the Formula One World Championship in 1976. Hunt was notorious for his unconventional behaviour on and off the track, which earned him a reputation for cavalier indulgence in both alcohol and sex.[27] Having been part of Formula One when the series was consolidating its global popularity, Hunt's image was the epitome of the unruly, playboy driver, with a touch of English eccentricity. The movie Rush is centered on the rivalry between James Hunt and Niki Lauda during the 1976 Formula One motor-racing season.\nJohn Surtees was a multi-title winning motorcyclist before moving to four wheels. His 1960 debut saw him qualify in pole position in his third race and he would go on to win the championship title with Ferrari in 1964.[28] He remains the only person to have won world championships on both two and four wheels.\n\n[P2] (from Formula One drivers from the United Kingdom - Wikipedia)\nThere have been eleven Formula One World Drivers' Champions representing the United Kingdom, winning a total of 21 titles between them. The first British champion was Mike Hawthorn, who in 1958 became only the fourth different person to win the title. In the 15 seasons between 1962 and 1976 the title was won by a driver representing the UK nine times: Graham Hill (1962, 1968), Jim Clark (1963, 1965), John Surtees (1964), Jackie Stewart (1969, 1971, 1973), and James Hunt (1976). Despite these successes, it wasn't until 2015 that a champion representing the UK retained their title, when Lewis Hamilton achieved this, following on from his victory in 2014. Hunt's victory was the last title until 1992, Nigel Mansell's winning season. Graham Hill's son Damon won in 1996 before another lengthy period without a world champion representing the UK. Lewis Hamilton won by just one point in 2008, with Jenson Button winning the following year, in 2009.[1] Lewis Hamilton became the fourth multiple world champion representing the UK when he won his second title in 2014. Lando Norris won the title in 2025 by just 2 points.\n\n[P3] (from List of Formula One World Drivers' Champions - Wikipedia)\nThe World Drivers' Championship is presented by the Fédération Internationale de l'Automobile (FIA), motorsport's world governing body, to the most successful driver over the course of the season of Formula One races, through a points system based on individual race results.[1][2][3][4] The World Championship is awarded at the FIA Prize Giving Ceremony after the season.[5][6]\n\n[P4] (from Formula One drivers from the United Kingdom - Wikipedia)\n| List of British Formula One World Champions |  | \n|---|---|\n| Name | Year(s) of title(s) | \n|---|---|\n| Mike Hawthorn | 1958 | \n| Graham Hill | 1962, 1968 | \n| Jim Clark | 1963, 1965 | \n| John Surtees | 1964 | \n| Jackie Stewart | 1969, 1971, 1973 | \n| James Hunt | 1976 | \n| Nigel Mansell | 1992 | \n| Damon Hill | 1996 | \n| Lewis Hamilton | 2008, 2014, 2015, 2017, 2018, 2019, 2020 | \n| Jenson Button | 2009 | \n| Lando Norris | 2025 |\n\n[P5] (from 1998 Formula One World Championship - Wikipedia)\nNotes:\n- † – Driver did not finish the Grand Prix but was classified, as he completed more than 90% of the race distance.\nNotes\n[edit]\n- ↑ All Formula One Grands Prix held at the Nürburgring since 1984 have used the 5 km (3.1 mi) long GP-Strecke and not the 21 km (13 mi) long Nordschleife, which was last used by Formula One in 1976.\n- ↑ Michael Schumacher set the fastest qualifying time, but started the race from the back of the grid after stalling on the second formation lap. Pole position was left vacant on the grid. Mika Häkkinen, in the second slot, was the first driver on the grid, but Schumacher is still considered to have held pole position.\n\n[P6] (from List of Formula One World Drivers' Champions - Wikipedia)\nWhere drivers have won more than one World Drivers' Championship, only their first win is noted here. Drivers in bold have competed in the 2026 World Championship.\n\n[P7] (from List of Formula One World Drivers' Champions - Wikipedia)\nWhere drivers have won more than one World Drivers' Championship, only their last win is noted here. Drivers in bold have competed in the 2026 World Championship.\nConsecutive Drivers' championships\n[edit]\nA total of 11 drivers have achieved consecutive wins in the World Drivers' Championship. Of those, only Michael Schumacher and Lewis Hamilton have won two sets of consecutive Formula One Drivers' championships.[7]\n\n[P8] (from List of Formula One drivers - Wikipedia)\nFormula One (F1) is the highest class of open-wheeled auto racing defined by the Fédération Internationale de l'Automobile (FIA), motorsport's world governing body.[1] The \"formula\" in the name refers to a set of rules to which all participants and cars must conform.[2] Each year, the F1 World Championship season is held. It consists of a series of races, known as Grands Prix, held usually on purpose-built circuits, and in a few cases on closed city streets.[3] Drivers are awarded points based on their finishing position in each race, and the driver who accumulates the most points over each season is crowned that year's World Drivers' Champion.[4] As of the 2026 Abu Dhabi Grand Prix, there have been 784 Formula One drivers from 41 different nationalities who have started at least one of the 1,172 FIA World Championship races since the first such event,[5][6][7] the 1950 British Grand Prix.[8]\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 1907,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1355,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 66.6
+}

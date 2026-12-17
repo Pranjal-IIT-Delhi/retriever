@@ -1,0 +1,701 @@
+{
+ "id": "gen-117",
+ "question": "Which Shakespeare play opened the Globe Theatre on Bankside in 1590?",
+ "category": "false_premise",
+ "as_of": null,
+ "mode": "rounds",
+ "budget": "standard",
+ "model": "openai/gpt-oss-120b",
+ "model_called": 1,
+ "queries": [
+  "Which Shakespeare play opened the Globe Theatre on Bankside in 1590?",
+  "Shakespeare play opened Globe Theatre Bankside 1590"
+ ],
+ "search_calls": [
+  {
+   "provider": "wikipedia",
+   "query": "Which Shakespeare play opened the Globe Theatre on Bankside in 1590?",
+   "outcome": "results",
+   "results": 2,
+   "seconds": 0.301,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Shakespeare play opened Globe Theatre Bankside 1590",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.089,
+   "error": ""
+  },
+  {
+   "provider": "ddgs",
+   "query": "Which Shakespeare play opened the Globe Theatre on Bankside in 1590?",
+   "outcome": "results",
+   "results": 6,
+   "seconds": 1.093,
+   "error": ""
+  },
+  {
+   "provider": "wikipedia",
+   "query": "Shakespeare play opened Globe Theatre Bankside 1590",
+   "outcome": "results",
+   "results": 2,
+   "seconds": 48.763,
+   "error": ""
+  }
+ ],
+ "search_calls_by_provider": {
+  "wikipedia": 2,
+  "ddgs": 2
+ },
+ "search_retries": 0,
+ "wikimedia_429": 1,
+ "wikimedia_wait_seconds": 48.0,
+ "search_results": {
+  "Which Shakespeare play opened the Globe Theatre on Bankside in 1590?": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Cuthbert_Burbage",
+    "title": "Cuthbert Burbage",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.guidelondon.org.uk/blog/around-london/10-locations-for-discovering-william-shakespeares-london/",
+    "title": "10 Locations For Discovering William Shakespeare’s London",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Theater_%28structure%29",
+    "title": "Theater (structure)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://en.wikipedia.org/wiki/Shakespeare's_Globe",
+    "title": "Shakespeare's Globe - Wikipedia",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://lovetovisitlondon.com/shakespeares-london-walking-bankside-the-globe-theatre-and-the-city-he-called-home/",
+    "title": "Shakespeare's London: Walking Bankside, the Globe Theatre, and...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://shakespeare-online.com/theatre/globe.html",
+    "title": "Globe Theatre: Information on the outside and inside of...",
+    "provider": "ddgs"
+   }
+  ],
+  "Shakespeare play opened Globe Theatre Bankside 1590": [
+   {
+    "rank": 1,
+    "url": "https://en.wikipedia.org/wiki/Cuthbert_Burbage",
+    "title": "Cuthbert Burbage",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 2,
+    "url": "https://www.guidelondon.org.uk/blog/around-london/10-locations-for-discovering-william-shakespeares-london/",
+    "title": "10 Locations For Discovering William Shakespeare’s London",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 3,
+    "url": "https://en.wikipedia.org/wiki/Theater_%28structure%29",
+    "title": "Theater (structure)",
+    "provider": "wikipedia"
+   },
+   {
+    "rank": 4,
+    "url": "https://shakespeare-online.com/theatre/globe.html",
+    "title": "Globe Theatre: Information on the outside and inside of...",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 5,
+    "url": "https://www.theaterseatstore.com/blog/history-globe-theater",
+    "title": "A History of the Globe Theater - TheaterSeatStore Blog",
+    "provider": "ddgs"
+   },
+   {
+    "rank": 6,
+    "url": "https://www.banksidehotel.com/neighbourhood/attractions/shakespeares-globe-theatre/",
+    "title": "Shakespeare's Globe Theatre | Bankside Hotel",
+    "provider": "ddgs"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "rank": 1,
+   "url": "https://en.wikipedia.org/wiki/Shakespeare's_Globe",
+   "site": "en.wikipedia.org",
+   "title": "Shakespeare's Globe - Wikipedia",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 19204
+  },
+  {
+   "rank": 2,
+   "url": "https://www.banksidehotel.com/neighbourhood/attractions/shakespeares-globe-theatre/",
+   "site": "banksidehotel.com",
+   "title": "Shakespeare's Globe Theatre | Bankside Hotel",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 3,
+   "url": "https://shakespeare-online.com/theatre/globe.html",
+   "site": "shakespeare-online.com",
+   "title": "Globe Theatre: Information on the outside and inside of...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 4,
+   "url": "https://lovetovisitlondon.com/shakespeares-london-walking-bankside-the-globe-theatre-and-the-city-he-called-home/",
+   "site": "lovetovisitlondon.com",
+   "title": "Shakespeare's London: Walking Bankside, the Globe Theatre, and...",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 5,
+   "url": "https://www.theaterseatstore.com/blog/history-globe-theater",
+   "site": "theaterseatstore.com",
+   "title": "A History of the Globe Theater - TheaterSeatStore Blog",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 6,
+   "url": "https://www.guidelondon.org.uk/blog/around-london/10-locations-for-discovering-william-shakespeares-london/",
+   "site": "guidelondon.org.uk",
+   "title": "10 Locations For Discovering William Shakespeare’s London",
+   "verdict": "failed",
+   "note": "ProxyError",
+   "via": "",
+   "chars": 0
+  },
+  {
+   "rank": 7,
+   "url": "https://en.wikipedia.org/wiki/Theater_%28structure%29",
+   "site": "en.wikipedia.org",
+   "title": "Theater (structure)",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 22761
+  },
+  {
+   "rank": 8,
+   "url": "https://en.wikipedia.org/wiki/Cuthbert_Burbage",
+   "site": "en.wikipedia.org",
+   "title": "Cuthbert Burbage",
+   "verdict": "read",
+   "note": "",
+   "via": "",
+   "chars": 15922
+  }
+ ],
+ "not_picked": [],
+ "passages": [
+  {
+   "id": "P1",
+   "url": "https://en.wikipedia.org/wiki/Shakespeare's_Globe",
+   "title": "Shakespeare's Globe - Wikipedia",
+   "start": 586,
+   "context": "",
+   "header": "",
+   "words": 168,
+   "text": "Shakespeare's Globe is a reconstruction of the Globe Theatre, an Elizabethan playhouse first built in 1599 for which William Shakespeare wrote his plays. Like the original, it is located on the south bank of the River Thames, in Southwark, London. The reconstruction was completed in 1997 and the theatre's official opening was attended by Queen Elizabeth II.\nWhile concentrating on Shakespeare's work, the theatre also hosts a variety of other theatrical productions in the summer months. Part of the Globe's complex also hosts the Sam Wanamaker Playhouse for smaller, indoor productions, in a setting which also recalls the period.\nBackground\n[edit]\nThe original globe theatre was built in 1599 by the Lord Chamberlain's Men, destroyed by a fire in 1613, rebuilt in 1614, and then demolished in 1644. The modern Globe Theatre is an academic approximation based on available evidence of the 1599 and 1614 buildings. It is considered quite realistic, though modern safety requirements mean that it accommodates only 1,400 spectators compared to the original theatre's 3,000.[1][2]"
+  },
+  {
+   "id": "P2",
+   "url": "https://en.wikipedia.org/wiki/Shakespeare's_Globe",
+   "title": "Shakespeare's Globe - Wikipedia",
+   "start": 4715,
+   "context": "",
+   "header": "",
+   "words": 170,
+   "text": "In 1994, the name \"Globe Theatre\" was used by one of the theatres in Shaftesbury Avenue; to make the name available and to avoid confusion, that year it was renamed as the Gielgud Theatre.[11]\nThe theatre opened in 1997[12] under the name \"Shakespeare's Globe Theatre\". Recalling travel in the Elizabethan Era, Queen Elizabeth II arrived at the opening by boat on the River Thames, accompanied by the royal barge.[13] The Globe stages plays every summer.\n- Indoor Panorama from the Shakespeare's Globe Theater in London\n- \n- \n- \n- \n- \nPersonnel\n[edit]\nMark Rylance became the first artistic director in 1995 and was succeeded by Dominic Dromgoole in 2006.[14] In January 2016, Emma Rice began her term as the Globe's third artistic director,[15] but in October 2016 announced her decision to resign from the position.[16][17] On 24 July 2017 her successor was announced to be the actor and writer Michelle Terry.[18] On 27 October 2026, Terry announced her intent to step down from the position at the end of 2027.[19]"
+  },
+  {
+   "id": "P3",
+   "url": "https://en.wikipedia.org/wiki/Shakespeare's_Globe",
+   "title": "Shakespeare's Globe - Wikipedia",
+   "start": 1667,
+   "context": "",
+   "header": "",
+   "words": 126,
+   "text": "The modern Shakespeare's Globe was founded by the actor and director Sam Wanamaker, and built about 230 metres (750 ft) from the site of the original theatre in the historic open-air style. It opened to the public in 1997, with a production of Henry V.\nMichelle Terry currently serves as artistic director. She is the second actor-manager in charge of the organisation, following Mark Rylance, the founding artistic director.\nThe site also includes the Sam Wanamaker Playhouse, an indoor theatre which opened in January 2014. This is a smaller, candle-lit space based on historic plans for an indoor playhouse of Jacobean era London (possibly Blackfriars Theatre).\nThe Shakespeare's Globe Studios, an educational and rehearsal studio complex, is situated just around the corner from the main site."
+  },
+  {
+   "id": "P4",
+   "url": "https://en.wikipedia.org/wiki/Theater_%28structure%29",
+   "title": "Theater (structure) - Wikipedia",
+   "start": 11253,
+   "context": "",
+   "header": "",
+   "words": 149,
+   "text": "Elizabethan England\n[edit]\n\nDuring the Elizabethan era in England, theaters were constructed of wooden framing, infilled with wattle and daub and roofed with thatch. Mostly the theaters were entirely open air. They consisted of several floors of covered galleries surrounding a courtyard which was open to the elements. A large portion of the audience would stand in the yard, directly in front of the stage. This layout is said to derive from the practice of holding plays in the yard of an inn. Archaeological excavations of The Rose theater at London's Bankside, built 1587, have shown that it had en external diameter of 72 feet (22 metres). The nearby Globe Theatre (1599) was larger, at 100 feet (30 metres). Other evidence for the round shape is a line in Shakespeare's Henry V which calls the building \"this wooden O\", and several rough woodcut illustrations of the city of London."
+  },
+  {
+   "id": "P5",
+   "url": "https://en.wikipedia.org/wiki/Cuthbert_Burbage",
+   "title": "Cuthbert Burbage - Wikipedia",
+   "start": 10218,
+   "context": "",
+   "header": "",
+   "words": 216,
+   "text": "After a last futile attempt to renew the lease, Burbage took action. He leased the Blackfriars to impresario Henry Evans, whose intended use of it for performances by children did not attract opposition. The situation regarding the Theatre was more problematic. The lease, however, gave him the right to use the framing timber of the building, if he did so before the expiration of the lease. When he did not do so, Alleyn announced his intention to use the timber for his own purposes. Looking for a place for his new theatre, Burbage made a verbal agreement with Nicholas Brend for a lease on a stretch of land on Maid Lane in Bankside, near Philip Henslowe's Rose Theatre. Burbage hired Peter Streete to take down the old Theatre and to build the new one from as much of the salvaged material as possible. On the night of 28 December 1598, Cuthbert, Richard, a certain William Smith \"of Waltham Cross, in the County of Hertford, gentleman\", Streete, and twelve others took down the Theatre, carried all the wood and timber across the River Thames and built it again there. This new theatre was renamed the Globe. It opened by September 1599. (The Chamberlain's Men, in the interim, appear to have performed at the Curtain Theatre in Shoreditch)."
+  },
+  {
+   "id": "P6",
+   "url": "https://en.wikipedia.org/wiki/Theater_%28structure%29",
+   "title": "Theater (structure) - Wikipedia",
+   "start": 12144,
+   "context": "",
+   "header": "",
+   "words": 128,
+   "text": "Around this time, the green room, a place for actors to wait until required on stage, became common terminology in English theaters.\nThe Globe has now been rebuilt as a fully working and producing theater near its original site (largely thanks to the efforts of film director Sam Wanamaker) to give modern audiences an idea of the environment for which Shakespeare and other playwrights of the period were writing.\nIndoor theaters\n[edit]\nRenaissance Europe\n[edit]\nDuring the Renaissance, the first modern enclosed theaters were constructed in Italy. Their structure was similar to that of ancient theaters, with a cavea and an architectural scenery, representing a city street. The oldest surviving examples of this style are the Teatro Olimpico in Vicenza (1580) and the Teatro all'antica in Sabbioneta (1590)."
+  },
+  {
+   "id": "P7",
+   "url": "https://en.wikipedia.org/wiki/Cuthbert_Burbage",
+   "title": "Cuthbert Burbage - Wikipedia",
+   "start": 4122,
+   "context": "",
+   "header": "",
+   "words": 90,
+   "text": "In the same year, 1582, Edmund Peckham sued Giles Allen over ownership of the ground on which the Theatre stood, and their dispute escalated to the point that, as Cuthbert Burbage later deposed in 1600, his father was forced to hire men to guard the Theatre both day and night. Performances were stopped, and Leicester's Men, who had been playing there, disbanded as a company. James Burbage then became Lord Hunsdon's man, and from 1583 on Hunsdon's Men, known as the Lord Chamberlain's Men from 1585, performed at the Theatre.[19]"
+  },
+  {
+   "id": "P8",
+   "url": "https://en.wikipedia.org/wiki/Cuthbert_Burbage",
+   "title": "Cuthbert Burbage - Wikipedia",
+   "start": 7184,
+   "context": "",
+   "header": "",
+   "words": 146,
+   "text": "Through his ownership of the ground lease, Cuthbert Burbage was drawn further into the ongoing battles between his father and the widow Brayne. On 4 November 1590 she obtained a court order sequestering the Theatre property until the hearing of the case; however on 13 November Cuthbert succeeded in having that order stayed, and obtained an order for performance of the 1578 arbitration. On 16 November Margaret Brayne, Robert Miles and his son Ralph, and a friend, Nicholas Bishop, took a copy of the order to the Theatre to enforce its terms by taking half the profits from the gallery that day. They arrived just as playgoers were flocking in for a performance. James Burbage, after an initial argument through a window of the Theatre, came down into the yard and called Robert Miles a knave and a rascal, and the widow Brayne a 'murdering whore'."
+  }
+ ],
+ "finding": {
+  "status": "error",
+  "note": "APIStatusError: Error code: 418 - round input dump: not sent to a model"
+ },
+ "prompt": {
+  "system": "You answer a question from source passages, for a reader who wants to understand quickly. Today's date is 2026-12-17. Write in the language the question is written in.\n\nYou get the question, passages (P1, P2, ...) and, after the first round, the answer so far and the facts it cites (C1, C2, ...). In one reply:\n\n1. facts: the quotes you rely on. For each, copy the exact words of ONE passage that state the fact, 6 to 40 words, character for character, without adding or changing anything; set passage_id to that passage and give it a new id (F1, F2, ...). A fact whose quote is not in the passage it names is thrown out, and so is every item that cites only it. Keep the subject exact: never take a fact about one thing for another thing the passage mentions.\n2. answer: the whole answer. Keep what is still right in the answer so far and extend or correct it with the new facts. Every item lists in `claims` the ids of the facts it relies on (new F ids or earlier C ids). Use only those facts: never add numbers, dates, names, causes or conclusions from memory. If the facts only partly answer the question, say so in caveats.\n   - When a number must be worked out from the facts' numbers (a difference between years, a total, a unit conversion), do not work it out: put the calculation in `calc` (\"2011 - 1969\", \"3.2 m to ft\") and write {result} in the text where the number goes. Code works it out.\n   - tldr: the direct answer first, at most 25 words. Then only the blocks that help, listed in `sections` in reading order: key_points (2-5; `term` in 1-4 words, `text` one or two short sentences), numbers, table (comparing 2+ things), steps, tradeoffs, example, caveats, details, glossary. Short sentences, everyday words, no filler. Leave unused blocks empty: [] for lists, null for table, tradeoffs and example.\n3. assumption: if the question takes for granted something unusual that may not be true (that a thing exists, that an event happened), that as one plain sentence (\"A human has walked on Mars.\"). Otherwise empty; most questions have none.\n4. follow_ups: what the question asks that the facts do not answer yet, as up to 3 standalone questions to search for (names spelled out, no search operators). Empty when the answer is complete.",
+  "user": "QUESTION:\nWhich Shakespeare play opened the Globe Theatre on Bankside in 1590?\n\nANSWER SO FAR:\n(none yet)\n\nFACTS ALREADY VERIFIED:\n(none yet)\n\nPASSAGES:\n[P1] (from Shakespeare's Globe - Wikipedia)\nShakespeare's Globe is a reconstruction of the Globe Theatre, an Elizabethan playhouse first built in 1599 for which William Shakespeare wrote his plays. Like the original, it is located on the south bank of the River Thames, in Southwark, London. The reconstruction was completed in 1997 and the theatre's official opening was attended by Queen Elizabeth II.\nWhile concentrating on Shakespeare's work, the theatre also hosts a variety of other theatrical productions in the summer months. Part of the Globe's complex also hosts the Sam Wanamaker Playhouse for smaller, indoor productions, in a setting which also recalls the period.\nBackground\n[edit]\nThe original globe theatre was built in 1599 by the Lord Chamberlain's Men, destroyed by a fire in 1613, rebuilt in 1614, and then demolished in 1644. The modern Globe Theatre is an academic approximation based on available evidence of the 1599 and 1614 buildings. It is considered quite realistic, though modern safety requirements mean that it accommodates only 1,400 spectators compared to the original theatre's 3,000.[1][2]\n\n[P2] (from Shakespeare's Globe - Wikipedia)\nIn 1994, the name \"Globe Theatre\" was used by one of the theatres in Shaftesbury Avenue; to make the name available and to avoid confusion, that year it was renamed as the Gielgud Theatre.[11]\nThe theatre opened in 1997[12] under the name \"Shakespeare's Globe Theatre\". Recalling travel in the Elizabethan Era, Queen Elizabeth II arrived at the opening by boat on the River Thames, accompanied by the royal barge.[13] The Globe stages plays every summer.\n- Indoor Panorama from the Shakespeare's Globe Theater in London\n- \n- \n- \n- \n- \nPersonnel\n[edit]\nMark Rylance became the first artistic director in 1995 and was succeeded by Dominic Dromgoole in 2006.[14] In January 2016, Emma Rice began her term as the Globe's third artistic director,[15] but in October 2016 announced her decision to resign from the position.[16][17] On 24 July 2017 her successor was announced to be the actor and writer Michelle Terry.[18] On 27 October 2026, Terry announced her intent to step down from the position at the end of 2027.[19]\n\n[P3] (from Shakespeare's Globe - Wikipedia)\nThe modern Shakespeare's Globe was founded by the actor and director Sam Wanamaker, and built about 230 metres (750 ft) from the site of the original theatre in the historic open-air style. It opened to the public in 1997, with a production of Henry V.\nMichelle Terry currently serves as artistic director. She is the second actor-manager in charge of the organisation, following Mark Rylance, the founding artistic director.\nThe site also includes the Sam Wanamaker Playhouse, an indoor theatre which opened in January 2014. This is a smaller, candle-lit space based on historic plans for an indoor playhouse of Jacobean era London (possibly Blackfriars Theatre).\nThe Shakespeare's Globe Studios, an educational and rehearsal studio complex, is situated just around the corner from the main site.\n\n[P4] (from Theater (structure) - Wikipedia)\nElizabethan England\n[edit]\n\nDuring the Elizabethan era in England, theaters were constructed of wooden framing, infilled with wattle and daub and roofed with thatch. Mostly the theaters were entirely open air. They consisted of several floors of covered galleries surrounding a courtyard which was open to the elements. A large portion of the audience would stand in the yard, directly in front of the stage. This layout is said to derive from the practice of holding plays in the yard of an inn. Archaeological excavations of The Rose theater at London's Bankside, built 1587, have shown that it had en external diameter of 72 feet (22 metres). The nearby Globe Theatre (1599) was larger, at 100 feet (30 metres). Other evidence for the round shape is a line in Shakespeare's Henry V which calls the building \"this wooden O\", and several rough woodcut illustrations of the city of London.\n\n[P5] (from Cuthbert Burbage - Wikipedia)\nAfter a last futile attempt to renew the lease, Burbage took action. He leased the Blackfriars to impresario Henry Evans, whose intended use of it for performances by children did not attract opposition. The situation regarding the Theatre was more problematic. The lease, however, gave him the right to use the framing timber of the building, if he did so before the expiration of the lease. When he did not do so, Alleyn announced his intention to use the timber for his own purposes. Looking for a place for his new theatre, Burbage made a verbal agreement with Nicholas Brend for a lease on a stretch of land on Maid Lane in Bankside, near Philip Henslowe's Rose Theatre. Burbage hired Peter Streete to take down the old Theatre and to build the new one from as much of the salvaged material as possible. On the night of 28 December 1598, Cuthbert, Richard, a certain William Smith \"of Waltham Cross, in the County of Hertford, gentleman\", Streete, and twelve others took down the Theatre, carried all the wood and timber across the River Thames and built it again there. This new theatre was renamed the Globe. It opened by September 1599. (The Chamberlain's Men, in the interim, appear to have performed at the Curtain Theatre in Shoreditch).\n\n[P6] (from Theater (structure) - Wikipedia)\nAround this time, the green room, a place for actors to wait until required on stage, became common terminology in English theaters.\nThe Globe has now been rebuilt as a fully working and producing theater near its original site (largely thanks to the efforts of film director Sam Wanamaker) to give modern audiences an idea of the environment for which Shakespeare and other playwrights of the period were writing.\nIndoor theaters\n[edit]\nRenaissance Europe\n[edit]\nDuring the Renaissance, the first modern enclosed theaters were constructed in Italy. Their structure was similar to that of ancient theaters, with a cavea and an architectural scenery, representing a city street. The oldest surviving examples of this style are the Teatro Olimpico in Vicenza (1580) and the Teatro all'antica in Sabbioneta (1590).\n\n[P7] (from Cuthbert Burbage - Wikipedia)\nIn the same year, 1582, Edmund Peckham sued Giles Allen over ownership of the ground on which the Theatre stood, and their dispute escalated to the point that, as Cuthbert Burbage later deposed in 1600, his father was forced to hire men to guard the Theatre both day and night. Performances were stopped, and Leicester's Men, who had been playing there, disbanded as a company. James Burbage then became Lord Hunsdon's man, and from 1583 on Hunsdon's Men, known as the Lord Chamberlain's Men from 1585, performed at the Theatre.[19]\n\n[P8] (from Cuthbert Burbage - Wikipedia)\nThrough his ownership of the ground lease, Cuthbert Burbage was drawn further into the ongoing battles between his father and the widow Brayne. On 4 November 1590 she obtained a court order sequestering the Theatre property until the hearing of the case; however on 13 November Cuthbert succeeded in having that order stayed, and obtained an order for performance of the 1578 arbitration. On 16 November Margaret Brayne, Robert Miles and his son Ralph, and a friend, Nicholas Bishop, took a copy of the order to the Theatre to enforce its terms by taking half the profits from the gallery that day. They arrived just as playgoers were flocking in for a performance. James Burbage, after an initial argument through a window of the Theatre, came down into the yard and called Robert Miles a knave and a rascal, and the widow Brayne a 'murdering whore'.\n"
+ },
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "RoundReply",
+    "schema": {
+     "$defs": {
+      "AnswerDraft": {
+       "properties": {
+        "title": {
+         "description": "Short title for the answer",
+         "title": "Title",
+         "type": "string"
+        },
+        "tldr": {
+         "$ref": "#/$defs/Cited",
+         "description": "The direct answer in at most 25 words"
+        },
+        "sections": {
+         "description": "Blocks to show, in display order. Only blocks that help.",
+         "items": {
+          "enum": [
+           "key_points",
+           "numbers",
+           "table",
+           "steps",
+           "tradeoffs",
+           "example",
+           "caveats",
+           "details",
+           "glossary"
+          ],
+          "type": "string"
+         },
+         "title": "Sections",
+         "type": "array"
+        },
+        "key_points": {
+         "items": {
+          "$ref": "#/$defs/KeyPoint"
+         },
+         "title": "Key Points",
+         "type": "array"
+        },
+        "numbers": {
+         "items": {
+          "$ref": "#/$defs/NumberFact"
+         },
+         "title": "Numbers",
+         "type": "array"
+        },
+        "table": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "steps": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Steps",
+         "type": "array"
+        },
+        "tradeoffs": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Tradeoffs"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "example": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Cited"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "caveats": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Caveats",
+         "type": "array"
+        },
+        "details": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Details",
+         "type": "array"
+        },
+        "glossary": {
+         "items": {
+          "$ref": "#/$defs/Term"
+         },
+         "title": "Glossary",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "tldr"
+       ],
+       "title": "AnswerDraft",
+       "type": "object"
+      },
+      "Cited": {
+       "properties": {
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of the verified facts used, e.g. C1",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "text"
+       ],
+       "title": "Cited",
+       "type": "object"
+      },
+      "KeyPoint": {
+       "properties": {
+        "term": {
+         "description": "The 1-4 word idea this point is about (shown in bold)",
+         "title": "Term",
+         "type": "string"
+        },
+        "text": {
+         "title": "Text",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "term",
+        "text"
+       ],
+       "title": "KeyPoint",
+       "type": "object"
+      },
+      "NumberFact": {
+       "properties": {
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "value": {
+         "title": "Value",
+         "type": "string"
+        },
+        "unit": {
+         "default": "",
+         "title": "Unit",
+         "type": "string"
+        },
+        "as_of": {
+         "default": "",
+         "description": "Date or period the figure applies to, if stated",
+         "title": "As Of",
+         "type": "string"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        },
+        "calc": {
+         "default": "",
+         "description": "Only for a number the facts do not state but give the inputs for: the calculation, using numbers from the cited facts, e.g. '2011 - 1969' or '3.2 m to ft'. Code works it out; put {result} in the text where it goes",
+         "title": "Calc",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "value"
+       ],
+       "title": "NumberFact",
+       "type": "object"
+      },
+      "RoundFact": {
+       "properties": {
+        "id": {
+         "description": "A new id for this fact: F1, F2, ...",
+         "title": "Id",
+         "type": "string"
+        },
+        "passage_id": {
+         "description": "The passage the quote is copied from: P1, P2, ...",
+         "title": "Passage Id",
+         "type": "string"
+        },
+        "quote": {
+         "description": "The exact words of that passage that state the fact, 6 to 40 words, copied character for character",
+         "title": "Quote",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "passage_id",
+        "quote"
+       ],
+       "title": "RoundFact",
+       "type": "object"
+      },
+      "Table": {
+       "properties": {
+        "title": {
+         "title": "Title",
+         "type": "string"
+        },
+        "columns": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Columns",
+         "type": "array"
+        },
+        "rows": {
+         "items": {
+          "$ref": "#/$defs/TableRow"
+         },
+         "title": "Rows",
+         "type": "array"
+        }
+       },
+       "required": [
+        "title",
+        "columns"
+       ],
+       "title": "Table",
+       "type": "object"
+      },
+      "TableRow": {
+       "properties": {
+        "cells": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Cells",
+         "type": "array"
+        },
+        "claims": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "title": "TableRow",
+       "type": "object"
+      },
+      "Term": {
+       "properties": {
+        "term": {
+         "title": "Term",
+         "type": "string"
+        },
+        "definition": {
+         "title": "Definition",
+         "type": "string"
+        },
+        "claims": {
+         "description": "Ids of facts that define the term; empty if the definition is general knowledge",
+         "items": {
+          "type": "string"
+         },
+         "title": "Claims",
+         "type": "array"
+        }
+       },
+       "required": [
+        "term",
+        "definition"
+       ],
+       "title": "Term",
+       "type": "object"
+      },
+      "Tradeoffs": {
+       "properties": {
+        "pros": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Pros",
+         "type": "array"
+        },
+        "cons": {
+         "items": {
+          "$ref": "#/$defs/Cited"
+         },
+         "title": "Cons",
+         "type": "array"
+        }
+       },
+       "title": "Tradeoffs",
+       "type": "object"
+      }
+     },
+     "description": "Rounds mode: everything the model does in one round, in one reply (rounds.py).",
+     "properties": {
+      "facts": {
+       "description": "The quotes the answer relies on",
+       "items": {
+        "$ref": "#/$defs/RoundFact"
+       },
+       "title": "Facts",
+       "type": "array"
+      },
+      "answer": {
+       "$ref": "#/$defs/AnswerDraft",
+       "description": "The whole answer so far; each item cites fact ids (F1, or C1 from earlier rounds) in `claims`"
+      },
+      "assumption": {
+       "default": "",
+       "description": "If the question takes for granted something unusual that may be false (that a thing exists, that an event happened), that assumption as one plain sentence, e.g. 'A human has walked on Mars.'; otherwise empty",
+       "title": "Assumption",
+       "type": "string"
+      },
+      "follow_ups": {
+       "description": "Standalone questions for what is still missing; empty when nothing is",
+       "items": {
+        "type": "string"
+       },
+       "title": "Follow Ups",
+       "type": "array"
+      }
+     },
+     "required": [
+      "answer"
+     ],
+     "title": "RoundReply",
+     "type": "object"
+    },
+    "strict": false
+   }
+  },
+  "temperature": 0
+ },
+ "input_tokens": 2298,
+ "input_tokens_system": 552,
+ "input_tokens_user": 1746,
+ "schema_tokens": 1782,
+ "tokens_method": "tokenizer of openai/gpt-oss-120b (system and user texts, no chat template)",
+ "errors": [],
+ "seconds": 50.8
+}
