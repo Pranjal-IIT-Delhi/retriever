@@ -350,14 +350,21 @@ class Settings(BaseSettings):
         description="A follow-up round chooses its passages from the pages earlier rounds read as well as from "
         "its own, against the follow-up question; passages already shown are left out",
     )
-    table_passage_words: int = Field(
-        default=400, ge=0, le=5000,
-        description="A table is a passage of its own: whole up to this many words, else windows of whole rows "
-        "of about this size, each with the table's header row as context. 0: tables are split like prose",
+    # 2026-12-17, gen-066: tables were whole up to 400 words (table_passage_words), and 400 words of
+    # table run to 800 tokens or more; the cross-encoder reads 512, and Japan's row lay past them in
+    # three of the five passages that held it. Sections are now sized in the cross-encoder's tokens.
+    table_sections: bool = Field(
+        default=True,
+        description="Every table is passages of its own, never merged with the prose around it: its header (header "
+        "row, its |---| line, any title row) and the heading line above it taken off, its other rows in sections of "
+        "whole rows (one row shared between neighbours) sized so the header and the rows fit in what the "
+        "cross-encoder reads (512 tokens, less 128 for the query), counted in its own tokens; each section shows "
+        "the header above its rows. false: tables are split like prose",
     )
     whole_page_words: int = Field(
         default=400, ge=0, le=5000,
-        description="A page of at most this many words is one passage, not split. 0: off",
+        description="A page of at most this many words is one passage, not split, unless it holds a table "
+        "(with table_sections on). 0: off",
     )
     rerank_query: Literal["joined", "question"] = Field(
         default="joined",
@@ -366,8 +373,8 @@ class Settings(BaseSettings):
     )
     table_headers: bool = Field(
         default=True,
-        description="A passage that starts inside a table or list carries the table's header row and the "
-        "heading above it, for ranking and for the extractor to read (never as quotable text)",
+        description="A passage that starts inside a list (or a table, with table_sections off) carries the heading "
+        "above it and the table's header row, for ranking and for the extractor to read (never as quotable text)",
     )
     page_rerank: Literal["onnx", "fuse", "off"] = Field(
         default="onnx",

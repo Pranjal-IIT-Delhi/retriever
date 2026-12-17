@@ -100,10 +100,10 @@ async def diagnose(fixture: dict, settings) -> dict | None:
 
 def split_all(docs: list, settings) -> list:
     """Every passage of the pages read, split as select_passages splits them."""
-    from retriever.evidence import split_passages
+    from retriever.evidence import split_passages, table_ruler
 
     return [p for d in docs for p in split_passages(d, settings.passage_words, settings.table_headers,
-                                                   settings.table_passage_words, settings.whole_page_words)]
+                                                   table_ruler(settings), settings.whole_page_words)]
 
 
 def ranked_lists(focus: str, passages: list, settings) -> tuple[list, list, list]:

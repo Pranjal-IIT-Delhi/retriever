@@ -31,7 +31,7 @@ import logging
 from dataclasses import dataclass, field
 
 from .context import BudgetExceeded, RunContext
-from .evidence import passage_body, passage_key, select_passages, source_label
+from .evidence import passage_body, passage_key, select_passages, shown_text, source_label
 from .fetch import forget_failures
 from .grounding import quote_found, statements
 from .models import AnswerDraft, Document, Finding, Passage, RoundFact, RoundReply, VerifiedClaim
@@ -236,7 +236,7 @@ def facts_text(ctx: RunContext) -> str:
 
 
 def passages_text(passages: list[Passage]) -> str:
-    return "\n\n".join(f"[{p.id}] {source_label(p)}\n{p.text}" for p in passages)
+    return "\n\n".join(f"[{p.id}] {source_label(p)}\n{shown_text(p)}" for p in passages)
 
 
 async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:

@@ -67,7 +67,7 @@ class Candidate:
 
 
 async def candidates(fixtures: list[dict], settings) -> list[Candidate]:
-    from retriever.evidence import hybrid_rank, passage_text, split_passages
+    from retriever.evidence import hybrid_rank, passage_text, split_passages, table_ruler
     from retriever.models import Document, SearchHit
     from retriever.pages import first_good
     from retriever.search import pick_pages
@@ -80,7 +80,7 @@ async def candidates(fixtures: list[dict], settings) -> list[Candidate]:
         pages = {u: Document(**p) for u, p in f["pages"].items()}
         docs = first_good(hits, pages, f.get("verdicts") or {}, settings.pages_per_subquestion)
         passages = [p for d in docs for p in split_passages(d, settings.passage_words, settings.table_headers,
-                                                             settings.table_passage_words, settings.whole_page_words)]
+                                                             table_ruler(settings), settings.whole_page_words)]
         for p in hybrid_rank(q, passages, settings):
             label = "yes" if states(p.text, f["expected"], f.get("aliases")) else "no"
             out.append(Candidate(f["id"], q, p.url, p.start, passage_text(p), label,

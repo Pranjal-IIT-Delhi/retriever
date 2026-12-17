@@ -317,7 +317,7 @@ async def dump_question(item: dict, settings, model: str, counter: TokenCounter,
     passages = []
     if result is not None:
         for pid, p in result.shown.passages.items():
-            passages.append({"id": pid, "url": p.url, "title": p.title, "start": p.start, "context": p.context,
+            passages.append({"id": pid, "url": p.url, "title": p.title, "start": p.start, "context": p.context, "header": p.header,
                              "words": len(p.text.split()), "text": p.text})
 
     searches = [t for t in report.stats.timings if t.get("step") == "search"]

@@ -22,7 +22,7 @@ import re
 from functools import lru_cache
 
 from .config import Settings
-from .cross_encoder import load_cross_encoder
+from .cross_encoder import MAX_TOKENS, QUERY_ROOM, TokenEstimate, load_cross_encoder
 from .models import Document, Passage
 from .semantic import fuse, load_embedder
 
@@ -96,57 +96,109 @@ def _table_blocks(text: str) -> list[tuple[int, int, list[tuple[int, int]]]]:
     return blocks
 
 
-def _table_units(text: str, rows: list[tuple[int, int]], max_words: int) -> list[tuple[int, int]]:
-    """A table as passages: whole when it has at most `max_words`; else windows of rows of about
-    `max_words`, one row shared between neighbours. The first window starts at the table's top, so
-    it shows the header; the others get it as context (`block_context`)."""
-    if _cell_words(text[rows[0][0] : rows[-1][1]]) <= max_words:
-        return [(rows[0][0], rows[-1][1])]
-    units: list[tuple[int, int]] = []
+def _header_end(text: str, rows: list[tuple[int, int]]) -> int | None:
+    """Index in `rows` of the last line of the table's header: the header row (as `_header_rows`
+    finds it, with any one-cell title rows above it) and the "|---|" line under it. None without
+    a header row."""
+    lines = [(a, text[a:b]) for a, b in rows]
+    _, header = _header_rows(lines, 0)
+    if header is None:
+        return None
+    return header + 1 if header + 1 < len(lines) and _is_separator(lines[header + 1][1]) else header
+
+
+def _table_sections(text: str, rows: list[tuple[int, int]], heading: str, ruler) -> list[tuple[int, int, str]]:
+    """A table as sections: its header (header row, its "|---|" line and any title row above;
+    the heading line above the table comes as `heading`) taken off, and its other rows in windows
+    of whole rows, one row shared between neighbours, each sized so the heading, the header and
+    its rows fit in what the cross-encoder reads (MAX_TOKENS less QUERY_ROOM for the query),
+    counted in the cross-encoder's own tokens (`ruler`). Each section is (start, end, header): its
+    rows' span in the page and the header shown above them, to the cross-encoder and to the model
+    alike. A table that fits is one section. A header taking more than half the room is cut to
+    that half, so rows still fit; a row longer than the room is a section of its own (the
+    cross-encoder reads its start). A table that is all header is one section of its own text.
+
+    gen-066 (2026-12-17): tables were whole up to 400 words, and 400 words of table run to 800 or
+    more tokens; the cross-encoder, reading 512, never saw Japan's row in three of the five
+    passages that held it (at tokens 503, 788 and 866)."""
+    end = _header_end(text, rows)
+    head, body = (rows[: end + 1], rows[end + 1 :]) if end is not None else ([], rows)
+    if not body:
+        return [(rows[0][0], rows[-1][1], "")]
+    header = text[head[0][0] : head[-1][1]].strip() if head else ""
+    budget = MAX_TOKENS - QUERY_ROOM
+    heading_tokens = ruler.count(heading)
+    if heading_tokens + ruler.count(header) > budget // 2:
+        header = ruler.cut(header, max(0, budget // 2 - heading_tokens)).rstrip()
+    room = budget - heading_tokens - ruler.count(header)
+    sizes = [ruler.count(text[a:b]) for a, b in body]
+    sections: list[tuple[int, int, str]] = []
     first = 0
-    while first < len(rows):
-        last, words = first, 0
-        while last < len(rows):
-            n = _cell_words(text[rows[last][0] : rows[last][1]])
-            if words and words + n > max_words:
+    while first < len(body):
+        last, used = first, 0
+        while last < len(body):
+            if used and used + sizes[last] > room:
                 break
-            words += n
+            used += sizes[last]
             last += 1
-        units.append((rows[first][0], rows[last - 1][1]))
-        if last >= len(rows):
+        sections.append((body[first][0], body[last - 1][1], header))
+        if last >= len(body):
             break
         first = last - 1 if last - 1 > first else last  # share a row, unless the window is one row
-    return units
+    return sections
 
 
-def _table_lead(text: str, group: list[tuple[int, int]]) -> list[tuple[int, int]]:
-    """The line just above a table when it is short (a heading such as "List of Deputy Speakers"):
-    it starts the table's passage instead of ending the prose before it. Alone, such a heading
-    was a passage of its own and outranked the table (simpleqa-2904, 2026-12-15)."""
-    if group and len(text[group[-1][0] : group[-1][1]].split()) <= MAX_HEADING_WORDS:
-        return group[-1:]
-    return []
+def _heading_lines(text: str, group: list[tuple[int, int]], heading: str) -> list[tuple[int, int]]:
+    """The lines at the end of `group` (the prose just above a table) that are the table's heading
+    or brackets only (Wikipedia's "[edit]"): they go with the table, not the prose."""
+    taken: list[tuple[int, int]] = []
+    for a, b in reversed(group):
+        line = text[a:b].strip()
+        if (heading and line == heading) or not _BRACKETED_RE.sub("", line).strip():
+            taken.insert(0, (a, b))
+            continue
+        break
+    return taken
+
+
+def table_ruler(settings: Settings):
+    """What table sections are measured with: the cross-encoder's own tokenizer when it reranks
+    (rerank=onnx), else an estimate; None when `table_sections` is off."""
+    if not settings.table_sections:
+        return None
+    if settings.rerank == "onnx":
+        model = load_cross_encoder(settings.rerank_onnx_model, settings.rerank_onnx_file, settings.rerank_onnx_tokenizer)
+        counter = getattr(model, "counter", None)  # a stand-in model in tests may have none
+        if counter is not None:
+            return counter
+    return TokenEstimate()
 
 
 def split_passages(
-    doc: Document, target_words: int, headers: bool = True, table_words: int = 0, whole_page_words: int = 0
+    doc: Document, target_words: int, headers: bool = True, tables=None, whole_page_words: int = 0
 ) -> list[Passage]:
-    """Passages of about `target_words`. No text is dropped: a short piece (a heading, a one-line
-    fact such as "Total: 184,000 euros.") joins the next passage, or the previous one at the end.
-    With `headers`, a passage that starts inside a table or list carries its heading and header row
-    as `context` (a table row alone, "| 13 | Mohammad Nawaz Khokhar | 1993 |", says nothing of what
-    the numbers are).
+    """Passages of about `target_words`. No text is dropped, but for a table's header and the
+    heading line above it, which every section of the table shows instead: a short piece (a
+    heading, a one-line fact such as "Total: 184,000 euros.") joins the next passage, or the
+    previous one at the end. With `headers`, a passage that starts inside a list (or a table, when
+    tables are split like prose) carries its heading and header row as `context` (a table row
+    alone, "| 13 | Mohammad Nawaz Khokhar | 1993 |", says nothing of what the numbers are).
 
-    `table_words` (0: off): a table is a passage of its own, whole up to that many words, else in
-    windows of rows, never cut in the middle of a row or merged with the prose around it; the short
-    line just above it (its heading) starts its first passage, so no heading is a passage alone.
-    simpleqa-2904 (2026-12-15): the Deputy Speakers table was cut after row 9, and the passage with
-    row 13 ranked 8th, behind three passages of the same page. `whole_page_words` (0: off): a page
-    of at most that many words is one passage."""
-    if whole_page_words and doc.text.strip() and _cell_words(doc.text) <= whole_page_words:
+    `tables` (None: tables are split like prose): a ruler from `table_ruler`. Every table, small or
+    large, is then split by `_table_sections`, never cut in the middle of a row or merged with the
+    prose around it: each section is a passage of its rows, with the table's header as `header` and
+    the heading above the table as `context`. simpleqa-2904 (2026-12-15): the Deputy Speakers table
+    was cut after row 9, and the passage with row 13 ranked 8th, behind three passages of the same
+    page. `whole_page_words` (0: off): a page of at most that many words is one passage, unless it
+    holds a table and `tables` is set."""
+    lines = _lines(doc.text)
+    tables_found = _table_blocks(doc.text) if tables is not None else []
+    if (whole_page_words and doc.text.strip() and not tables_found
+            and _cell_words(doc.text) <= whole_page_words):
         raw = doc.text
         return [Passage(url=doc.url, title=doc.title, text=raw.strip(), start=_lstrip_len(raw))]
     passages: list[Passage] = []
+    sections: set[int] = set()  # indexes in `passages` of table sections
     group: list[tuple[int, int]] = []
     words = 0
 
@@ -160,23 +212,31 @@ def split_passages(
             passages.append(passage(group[0][0], group[-1][1]))
         group, words = [], 0
 
-    tables = _table_blocks(doc.text) if table_words else []
+    def joins_previous() -> bool:
+        """Whether the prose gathered is too short alone and can join the passage before it."""
+        return bool(group) and words < MIN_PASSAGE_WORDS and bool(passages) and len(passages) - 1 not in sections
+
+    line_at = {offset: i for i, (offset, _) in enumerate(lines)}
     done_tables: set[int] = set()
     for span in _segments(doc.text, max_words=target_words * 2):
-        table = next((i for i, (a, b, _) in enumerate(tables) if a <= span[0] < b), None)
+        table = next((i for i, (a, b, _) in enumerate(tables_found) if a <= span[0] < b), None)
         if table is not None:
             if table not in done_tables:
                 done_tables.add(table)
-                lead = _table_lead(doc.text, group)
-                group = group[: len(group) - len(lead)]
+                start, _, rows = tables_found[table]
+                heading = _heading_above(lines, line_at[start])
+                taken = _heading_lines(doc.text, group, heading)
+                group = group[: len(group) - len(taken)]
                 words = sum(len(doc.text[a:b].split()) for a, b in group)
-                if group and words < MIN_PASSAGE_WORDS:  # too little left on its own: it goes too
-                    lead, group = group + lead, []
+                if joins_previous():
+                    passages[-1] = passage(passages[-1].start, group[-1][1])
+                    group, words = [], 0
                 flush()
-                units = _table_units(doc.text, tables[table][2], table_words)
-                if lead:
-                    units[0] = (lead[0][0], units[0][1])
-                passages.extend(passage(a, b) for a, b in units)
+                for a, b, header in _table_sections(doc.text, rows, heading, tables):
+                    section = passage(a, b)
+                    section.context, section.header = heading, header
+                    sections.add(len(passages))
+                    passages.append(section)
             continue
         n = len(doc.text[span[0] : span[1]].split())
         if group and words >= MIN_PASSAGE_WORDS and words + n > target_words * 1.5:
@@ -185,13 +245,14 @@ def split_passages(
         words += n
         if words >= target_words:
             flush()
-    if group and words < MIN_PASSAGE_WORDS and passages:  # a short end joins the passage before it
+    if joins_previous():  # a short end joins the passage before it
         passages[-1] = passage(passages[-1].start, group[-1][1])
         group = []
     flush()
     if headers:
-        for p in passages:
-            p.context = block_context(doc.text, p.start)
+        for i, p in enumerate(passages):
+            if i not in sections:
+                p.context = block_context(doc.text, p.start)
     return passages
 
 
@@ -359,8 +420,14 @@ def passage_body(doc_text: str, p: Passage) -> tuple[str, bool]:
 
 
 def passage_text(p: Passage) -> str:
-    """What the rankers read: the passage with its table or list context in front."""
-    return f"{p.context}\n{p.text}" if p.context else p.text
+    """What the rankers read: the passage with its table or list context and its table header in front."""
+    return "\n".join(x for x in (p.context, p.header, p.text) if x)
+
+
+def shown_text(p: Passage, text: str = "") -> str:
+    """The passage as the model reads it under its source label: a table section's header above
+    its rows. `text`: the passage text in another form (its numbered sentences)."""
+    return "\n".join(x for x in (p.header, text or p.text) if x)
 
 
 def source_label(p: Passage) -> str:
@@ -554,8 +621,9 @@ async def select_passages(
 ) -> list[Passage]:
     """The best passages for `query`. Passages whose key is in `exclude` are left out. The
     cross-encoder scores against `rerank_query` when given (settings.rerank_query)."""
+    ruler = await asyncio.to_thread(table_ruler, settings)
     passages = [p for doc in docs for p in split_passages(doc, settings.passage_words, settings.table_headers,
-                                                       settings.table_passage_words, settings.whole_page_words)]
+                                                       ruler, settings.whole_page_words)]
     if exclude:
         passages = [p for p in passages if passage_key(p) not in exclude]
     candidates = await asyncio.to_thread(hybrid_rank, query, passages, settings)

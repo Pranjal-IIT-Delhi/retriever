@@ -270,3 +270,38 @@ async def test_by_default_the_cross_encoder_scores_every_candidate(settings, key
                 for i, t in enumerate(["rain"] * 25 + ["khokhar khokhar khokhar"])]
     ranked = await evidence.rerank("who", passages, s)
     assert ranked[0].url == "u25"  # last of 26 candidates, scored and first
+
+
+# --- counting what the cross-encoder reads (table sections, gen-066, 2026-12-17) ---------------
+
+
+def test_the_token_counter_counts_past_the_limit_while_the_model_still_cuts():
+    model = CrossEncoder(FakeSession(), tiny_tokenizer(), max_tokens=8)
+    text = " ".join(["khokhar"] * 20)
+    assert model.counter.count(text) == 20  # no special tokens, no truncation
+    assert model.counter.count("") == 0
+    assert len(model.tokenizer.encode("who", text).ids) == 8  # the model itself still reads 8
+    assert model.counter.cut("who the name rain", 2) == "who the" and model.counter.cut("who", 5) == "who"
+    assert model.counter.cut("who the", 0) == ""
+
+
+def test_the_estimate_counts_words_and_marks():
+    from retriever.cross_encoder import TokenEstimate
+
+    ruler = TokenEstimate()
+    assert ruler.count("| 13 | Mohammad Nawaz Khokhar | 1993–1996 |") == 11
+    assert ruler.cut("| 13 | Mohammad Nawaz", 3) == "| 13 |" and ruler.cut("a b", 9) == "a b" and ruler.cut("a", 0) == ""
+
+
+def test_tables_are_measured_with_the_cross_encoders_tokenizer_when_it_reranks(settings, monkeypatch):
+    from retriever.cross_encoder import TokenEstimate
+
+    model = CrossEncoder(FakeSession(), tiny_tokenizer())
+    monkeypatch.setattr(evidence, "load_cross_encoder", lambda *a: model)
+    assert isinstance(evidence.table_ruler(settings), TokenEstimate)  # rerank off: an estimate
+    settings.rerank = "onnx"
+    assert evidence.table_ruler(settings) is model.counter
+    monkeypatch.setattr(evidence, "load_cross_encoder", lambda *a: None)
+    assert isinstance(evidence.table_ruler(settings), TokenEstimate)  # the model would not load
+    settings.table_sections = False
+    assert evidence.table_ruler(settings) is None  # tables split like prose

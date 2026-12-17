@@ -19,7 +19,7 @@ from typing import Protocol
 from rapidfuzz import fuzz
 
 from .context import BudgetExceeded, RunContext
-from .evidence import numbered_sentences, passage_key, select_passages, source_label
+from .evidence import numbered_sentences, passage_key, select_passages, shown_text, source_label
 from .models import (
     ClaimExtraction,
     Document,
@@ -251,9 +251,9 @@ async def _extract(
     Returns (kept, number extracted, what the passages did not answer)."""
     by_sentence = ctx.settings.extraction_citations == "sentence"
     if by_sentence:
-        passages_text = "\n\n".join(f"[{p.id}] {source_label(p)}\n{numbered_sentences(p)}" for p in passages)
+        passages_text = "\n\n".join(f"[{p.id}] {source_label(p)}\n{shown_text(p, numbered_sentences(p))}" for p in passages)
     else:
-        passages_text = "\n\n".join(f"[{p.id}] {source_label(p)}\n{p.text}" for p in passages)
+        passages_text = "\n\n".join(f"[{p.id}] {source_label(p)}\n{shown_text(p)}" for p in passages)
     extraction = await llm.structured(
         ctx,
         system=(EXTRACT_SENTENCES_SYSTEM if by_sentence else EXTRACT_SYSTEM).format(max_claims=MAX_CLAIMS_PER_SUBQUESTION),

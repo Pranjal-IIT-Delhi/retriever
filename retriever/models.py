@@ -286,6 +286,11 @@ class Passage(BaseModel):
         description="For a passage that starts inside a table or list: the heading above it and the table's "
         "header row. Used for ranking and shown beside the passage, never part of its quotable text",
     )
+    header: str = Field(
+        default="",
+        description="For a table section: the table's header (title, header row and its |---| line), shown above "
+        "the rows to the rankers and the model, never part of its quotable text",
+    )
 
 
 class SourceRef(BaseModel):

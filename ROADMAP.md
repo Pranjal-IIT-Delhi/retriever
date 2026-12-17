@@ -256,6 +256,27 @@ Built, each with tests:
     in 6 of 6, against 1 of 6 with `rerank_earlier_pages` off. Live, the retried targets page read
     through the Jina Reader 3 times in 3 (0.6 to 0.8 s); one earlier attempt that day read empty.
   - Not yet measured: whether the model asks these follow-ups. Only a rounds run with a model shows it.
+- **Table sections sized in the cross-encoder's tokens (2026-12-17).** gen-066 was lost choosing
+  passages, not reading: Japan's Annex B value was on 4 pages read (5 passages). Tables were whole up
+  to 400 words, and 400 words of table run to 800 tokens or more; the cross-encoder reads 512, and
+  Japan's row lay past them in 3 of the 5 (at tokens 503, 788 and 866 of the pair).
+  - Now every table, small or large, goes the same way (`table_sections`, replacing
+    `table_passage_words`): its header (header row, `|---|` line, any title row) and the heading line
+    above it are taken off, and its other rows go in sections of whole rows, one row shared, sized in
+    the cross-encoder's own tokens to 512 less 128 for the query less the header. Each section shows
+    the header above its rows, to the cross-encoder and to the model; the header is not quotable. A
+    header over half the room is cut to that half; a row longer than the room is a section alone. A
+    page holding a table is no longer kept whole by `whole_page_words`.
+  - gen-066, rebuilt from the pages readable here (the walled 2012 report, non-paper and targets page
+    missing): the Wikisource section with Japan's row is chosen in round 1 (score 2.47, 3rd; the real
+    run's 8th passage scored 1.80) and in round 2 (1.32, 5th; real 8th 1.12). Before: 0.96 (26th) and
+    -0.73. The flattened Doha PDF table (0.16) and Wikipedia's 40-country list (-0.84) are unchanged.
+  - Fixtures, before and after: SimpleQA 20 of 20 and web30 28 of 28 for every query set, unchanged.
+    Words sent per question (question and keyword query): SimpleQA 1,149 to 1,080, web30 1,103 to
+    1,103. Passages over 512 tokens with the question: 130 to 47 and 186 to 33. Questions with an answer
+    sentence past the cut on some page: 4 to 0 and 11 to 5; the 5 left are all prose pages kept whole
+    (Chinese text, markdown links), not tables. Splitting: 4.1 ms a page, was 3.9.
+  - Round 1 changes, so the round-1 inputs (135 and 138 of 141, 48 of 48) need dumping again.
 - **Removed after measuring:**
   - caption units (no N recovered an answer);
   - the page title in ranking;

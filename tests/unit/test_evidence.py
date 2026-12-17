@@ -1,6 +1,9 @@
+import itertools
+
 import pytest
 
-from retriever.evidence import bm25_rank, diversify, select_passages, split_passages
+from retriever.cross_encoder import MAX_TOKENS, QUERY_ROOM, TokenEstimate
+from retriever.evidence import bm25_rank, diversify, passage_text, select_passages, shown_text, split_passages
 from retriever.models import Document, Passage
 
 PARAS = [
@@ -179,52 +182,123 @@ DEPUTY = Document(url="https://en.wikipedia.org/wiki/Deputy_Speaker", title="Dep
     + "\n\nSee also\nSpeaker of the National Assembly of Pakistan."))
 
 
-def test_a_table_is_one_passage_of_its_own_with_every_row():
+RULER = TokenEstimate()
+ROOM = MAX_TOKENS - QUERY_ROOM
+TABLE_LINES = ("| Deputy Speakers of the National Assembly |  |  |  |\n|---|---|---|---|\n"
+               "| Order | Deputy Speaker | Time Duration | Party |")
+
+
+def is_row(line: str) -> bool:
+    return line.startswith("|") and line.endswith("|")
+
+
+def test_a_table_that_fits_is_one_section_its_header_shown_above_its_rows():
     """2904: the table was cut after row 9, and the passage holding row 13 ranked 8th of the page."""
-    passages = split_passages(DEPUTY, target_words=120, table_words=400)
+    passages = split_passages(DEPUTY, target_words=120, tables=RULER)
     tables = [p for p in passages if "| 13 | Mohammad Nawaz Khokhar" in p.text]
     assert len(tables) == 1
     table = tables[0]
-    # its heading starts it: alone, the heading was a passage of its own that outranked the table
-    assert table.text.startswith("List of Deputy Speakers [edit]\n| Deputy Speakers of the National Assembly")
-    assert "| 20 | Zahid Akram Durrani" in table.text
+    assert table.text.startswith("| 1 | Muhammad Hashim Gazdar") and "| 20 | Zahid Akram Durrani" in table.text
+    assert table.header == TABLE_LINES and table.context == "List of Deputy Speakers [edit]"
+    assert passage_text(table) == f"List of Deputy Speakers [edit]\n{TABLE_LINES}\n{table.text}"
+    assert shown_text(table) == f"{TABLE_LINES}\n{table.text}"  # what the model reads under the label
     assert "Role and responsibilities" not in table.text and "See also" not in table.text  # no prose merged in
+    # the heading went with the table: no passage holds it, so it is never a passage alone
+    assert not any("List of Deputy Speakers" in p.text for p in passages)
     for p in passages:
         assert DEPUTY.text[p.start : p.start + len(p.text)] == p.text
 
 
-def test_a_big_table_comes_in_windows_of_whole_rows_each_with_the_real_header():
-    passages = split_passages(DEPUTY, target_words=120, table_words=60)
-    windows = [p for p in passages if "\n|" in p.text or p.text.startswith("|")]
-    assert len(windows) > 2
-    assert windows[0].text.startswith("List of Deputy Speakers [edit]\n")  # the heading starts the first window
+def big_table(rows: int) -> Document:
+    body = "\n".join(f"| {i} | Officer number {i} of the assembly | {1900 + i} | Party {i % 5} |" for i in range(1, rows + 1))
+    text = (PARAS[0] + "\n" + "Officers of the assembly\n" + "| No. | Name | Year | Party |\n|---|---|---|---|\n"
+            + body + "\n" + PARAS[1])
+    return Document(url="https://a.org/officers", title="Officers", text=text)
+
+
+def test_a_big_table_comes_in_sections_of_whole_rows_that_fit_what_the_cross_encoder_reads():
+    doc = big_table(120)
+    sections = [p for p in split_passages(doc, target_words=40, tables=RULER) if p.header]
+    assert len(sections) > 2
     rows_seen = []
-    for w in windows:
-        rows = [line for line in w.text.splitlines() if line != "List of Deputy Speakers [edit]"]
-        assert all(line.startswith("|") and line.endswith("|") for line in rows)  # never cut in a row
-        rows_seen += rows
-    for i, name in enumerate(NAMES):
-        assert any(f"| {i + 1} | {name} |" in r for r in rows_seen)
-    first_rows = [w.text.splitlines()[0] for w in windows[1:]]
-    assert all(any(r == f for r in windows[k].text.splitlines()) for k, f in enumerate(first_rows))  # one row shared
-    # the header is the real one, not the one-cell title row above it
-    assert windows[1].context == ("List of Deputy Speakers [edit]; Deputy Speakers of the National Assembly; "
-                                  "| Order | Deputy Speaker | Time Duration | Party |")
-    assert windows[0].context == ""  # the first window shows the header itself
+    for p in sections:
+        assert p.header == "| No. | Name | Year | Party |\n|---|---|---|---|" and p.context == "Officers of the assembly"
+        assert RULER.count(passage_text(p)) <= ROOM  # heading, header and rows: all read
+        assert all(is_row(line) for line in p.text.splitlines())  # never cut in a row
+        assert "| No. |" not in p.text  # the header is shown, not repeated as a row
+        rows_seen += p.text.splitlines()
+        assert doc.text[p.start : p.start + len(p.text)] == p.text
+    for i in range(1, 121):
+        assert any(line.startswith(f"| {i} | Officer number {i} ") for line in rows_seen)
+    for before, after in itertools.pairwise(sections):  # neighbours share one row
+        assert before.text.splitlines()[-1] == after.text.splitlines()[0]
 
 
-def test_with_table_passages_off_a_table_is_split_like_prose():
-    passages = split_passages(DEPUTY, target_words=60, table_words=0)
+def test_the_sections_are_sized_by_the_ruler_given_not_by_words():
+    class Heavy:  # ten tokens a word: the same table needs many more sections
+        def count(self, text):
+            return 10 * len(text.split())
+
+        def cut(self, text, tokens):
+            return " ".join(text.split()[: tokens // 10])
+
+    doc = big_table(15)
+    light = [p for p in split_passages(doc, target_words=40, tables=RULER) if p.header]
+    heavy = [p for p in split_passages(doc, target_words=40, tables=Heavy()) if p.header]
+    assert len(light) == 1 and len(heavy) > 5
+    assert all(Heavy().count(passage_text(p)) <= ROOM for p in heavy)
+
+
+def test_a_header_too_wide_is_cut_so_rows_still_fit():
+    columns = [f"Column {i} with a long descriptive name" for i in range(1, 41)]
+    header = "| " + " | ".join(columns) + " |\n|" + "---|" * 40
+    rows = "\n".join("| " + " | ".join(f"{r}.{c}" for c in range(1, 41)) + " |" for r in range(1, 4))
+    doc = Document(url="u", text=f"{header}\n{rows}")
+    sections = split_passages(doc, target_words=40, tables=RULER)
+    assert RULER.count(header) > ROOM // 2
+    for p in sections:
+        assert RULER.count(p.header) <= ROOM // 2 and header.startswith(p.header)
+        assert p.text.startswith("| ") and all(is_row(line) for line in p.text.splitlines())
+    assert "".join(p.text for p in sections).count("| 1.1 |") == 1
+
+
+def test_a_row_longer_than_the_room_is_a_section_of_its_own():
+    long_row = "| 2 | " + " ".join(f"word{i}" for i in range(600)) + " |"
+    doc = Document(url="u", text=f"| No. | Text |\n|---|---|\n| 1 | short |\n{long_row}\n| 3 | short |")
+    sections = split_passages(doc, target_words=40, tables=RULER)
+    assert [p.text for p in sections] == ["| 1 | short |", long_row, "| 3 | short |"]
+    assert all(p.header == "| No. | Text |\n|---|---|" for p in sections)
+
+
+def test_a_table_without_a_header_row_shows_its_heading_only():
+    doc = Document(url="u", text=f"{PARAS[0]}\nPrices\n| apples | 3 |\n| pears | 4 |\n| plums | 5 |")
+    table = next(p for p in split_passages(doc, target_words=40, tables=RULER) if "| apples |" in p.text)
+    assert table.text == "| apples | 3 |\n| pears | 4 |\n| plums | 5 |" and table.header == "" and table.context == "Prices"
+
+
+def test_a_table_that_is_all_header_is_one_passage_of_its_own_text():
+    doc = Document(url="u", text=f"{PARAS[0]}\n| Name | Year |\n|---|---|")
+    table = [p for p in split_passages(doc, target_words=40, tables=RULER) if "| Name |" in p.text]
+    assert len(table) == 1 and table[0].text == "| Name | Year |\n|---|---|" and table[0].header == ""
+
+
+def test_with_table_sections_off_a_table_is_split_like_prose():
+    passages = split_passages(DEPUTY, target_words=60, tables=None)
     assert not any("| 1 | Muhammad Hashim Gazdar" in p.text and "| 20 | Zahid Akram Durrani" in p.text for p in passages)
+    assert not any(p.header for p in passages)
 
 
-def test_a_small_page_is_one_passage_and_a_long_one_is_split():
+def test_a_small_page_is_one_passage_unless_it_holds_a_table():
     small = Document(url="https://a.org", title="A", text="\n".join(PARAS))
-    assert len(split_passages(small, target_words=30, whole_page_words=400)) == 1
+    assert len(split_passages(small, target_words=30, tables=RULER, whole_page_words=400)) == 1
     assert split_passages(small, target_words=30, whole_page_words=400)[0].text == small.text.strip()
     long = Document(url="https://a.org", title="A", text="\n".join(PARAS * 20))
     assert len(split_passages(long, target_words=30, whole_page_words=400)) > 1
     assert len(split_passages(small, target_words=30, whole_page_words=0)) > 1
+    with_table = Document(url="https://a.org", title="A", text=PARAS[0] + "\n| No. | Name |\n|---|---|\n| 1 | Ada |")
+    parts = split_passages(with_table, target_words=30, tables=RULER, whole_page_words=400)
+    assert [p.text for p in parts] == [PARAS[0], "| 1 | Ada |"] and parts[1].header == "| No. | Name |\n|---|---|"
+    assert len(split_passages(with_table, target_words=30, tables=None, whole_page_words=400)) == 1
 
 
 async def test_the_cross_encoder_can_score_against_the_question_alone(settings, monkeypatch):
@@ -246,46 +320,113 @@ async def test_the_cross_encoder_can_score_against_the_question_alone(settings, 
     assert model.queries and set(model.queries) == {"How long do cats sleep?"}
 
 
+async def test_the_cross_encoder_scores_a_section_as_heading_header_and_rows(settings, monkeypatch):
+    from retriever import evidence
+
+    class Model:
+        counter = RULER
+
+        def __init__(self):
+            self.texts = []
+
+        def score(self, pairs):
+            self.texts += [t for _, t in pairs]
+            return [float("Khokhar" in t) for _, t in pairs]
+
+    model = Model()
+    monkeypatch.setattr(evidence, "load_cross_encoder", lambda *a: model)
+    settings.rerank, settings.embedding_model = "onnx", ""
+    chosen = await select_passages("Who was the 13th Deputy Speaker?", [DEPUTY], settings)
+    section = next(p for p in chosen if "| 13 | Mohammad Nawaz Khokhar" in p.text)
+    assert f"List of Deputy Speakers [edit]\n{TABLE_LINES}\n{section.text}" in model.texts
+
+
 @pytest.mark.parametrize("whole_page_words", [400, 0])
-async def test_row_13_reaches_the_extractor_with_the_table_whole(settings, whole_page_words):
-    """2904 with today's defaults: the table, header and row 13 included, is among the passages
-    sent, whether the small page is kept whole or split around the table."""
+async def test_row_13_reaches_the_extractor_with_its_header(settings, whole_page_words):
+    """2904 with today's defaults: the section with row 13, the header shown above it, is among
+    the passages sent, whether or not small pages are kept whole."""
     settings.whole_page_words, settings.embedding_model = whole_page_words, ""
     settings.passages_per_subquestion, settings.max_passages_per_source = 3, 3
     question = "Who was the 13th Deputy Speaker of the National Assembly of Pakistan?"
     chosen = await select_passages(question, [DEPUTY], settings)
     holder = [p for p in chosen if "| 13 | Mohammad Nawaz Khokhar" in p.text]
-    assert holder and "| Order | Deputy Speaker | Time Duration | Party |" in holder[0].text
+    assert holder and "| Order | Deputy Speaker | Time Duration | Party |" in holder[0].header
+
+
+def test_the_model_reads_the_header_above_the_rows_but_cannot_quote_it():
+    from retriever.rounds import passages_text, quote_found
+
+    section = next(p for p in split_passages(DEPUTY, target_words=120, tables=RULER) if p.header)
+    section.id = "P1"
+    shown = passages_text([section])
+    assert shown.startswith("[P1] (from Deputy Speaker; List of Deputy Speakers [edit])\n" + TABLE_LINES + "\n| 1 |")
+    assert quote_found("| 13 | Mohammad Nawaz Khokhar |", section.text)
+    assert not quote_found("| Order | Deputy Speaker |", section.text)
+
+
+KYOTO_COUNTRIES = ["Australia", "Austria", "Belarus[5]*", "Belgium", "Bulgaria*", "Croatia*", "Cyprus", "Czech Republic*",
+                   "Denmark", "Estonia*", "European Union", "Finland", "France", "Germany", "Greece", "Hungary*", "Iceland",
+                   "Ireland", "Italy", "Kazakhstan*", "Latvia*", "Liechtenstein", "Lithuania*", "Luxembourg", "Malta",
+                   "Monaco", "Netherlands", "Norway", "Poland*", "Portugal", "Romania*", "Slovakia*", "Slovenia*", "Spain",
+                   "Sweden", "Switzerland", "Ukraine*", "United Kingdom", "Canada[13]", "Japan[14]", "New Zealand[15]"]
+KYOTO_HEADER = ("| Party | Quantified emission limitation or reduction commitment (2008–2012) (percentage of base year or "
+                "period) | Quantified emission limitation or reduction commitment (2013–2020) (percentage of base year or "
+                "period) | Reference year[1] | Quantified emission limitation or reduction commitment (2013–2020) "
+                "(expressed as percentage of reference year)[1] | Pledges for the reduction of greenhouse gas emissions "
+                "by 2020 (percentage of reference year)[2] |\n|---|---|---|---|---|---|")
+
+
+def test_gen_066_japans_row_is_read_with_the_header_that_names_its_value():
+    """gen-066 (2026-12-17): the Doha amendment's Annex B table, whole up to 400 words, ran to 820
+    tokens; Japan's row sat at token 866 of the pair and the cross-encoder, reading 512, never saw it."""
+    rows = "\n".join(f"| {c} | {94 if c.startswith(('Japan', 'Canada', 'Hungary')) else 92} | 80[4] | NA | NA |  |"
+                      for c in KYOTO_COUNTRIES)
+    doc = Document(url="https://en.wikisource.org/doha", title="Doha Amendment",
+                   text=f"A. Annex B to the Kyoto Protocol\n{KYOTO_HEADER}\n{rows}\nB. Annex A to the Kyoto Protocol")
+    holder = [p for p in split_passages(doc, target_words=120, tables=RULER) if "| Japan[14] | 94 |" in p.text]
+    assert holder and all(RULER.count(passage_text(p)) <= ROOM for p in holder)
+    assert holder[0].header == KYOTO_HEADER and holder[0].context == "A. Annex B to the Kyoto Protocol"
 
 
 # --- headings with their tables, ordinals as numbers (simpleqa-2904, 2026-12-15) -----------------
 
 
-def test_a_short_heading_starts_the_table_below_it_and_is_never_a_passage_alone():
+def test_a_short_heading_goes_with_the_table_below_it_and_is_never_a_passage_alone():
     """2904: the pending text above a table was flushed on its own, so a heading of a few words
     became a passage and took the top ranks above the table it named."""
     prose = "The assembly elects its officers at the first sitting after a general election is held. " * 3
     table = "| Order | Name |\n|---|---|\n" + "".join(f"| {i} | Officer {i} |\n" for i in range(1, 6))
     text = f"{prose}\nDeputy Speakers\n{table}Former officers\n{table}Notes\nThe list ends here after five officers."
     doc = Document(url="https://a.org", title="A", text=text)
-    passages = split_passages(doc, target_words=40, table_words=400)
-    assert all(len(p.text.replace("|", " ").split()) >= 8 for p in passages)  # no heading alone
-    starts = [p.text.splitlines()[0] for p in passages if "| Order | Name |" in p.text]
-    assert starts == ["Deputy Speakers", "Former officers"]
+    passages = split_passages(doc, target_words=40, tables=RULER)
+    assert not any(p.text in ("Deputy Speakers", "Former officers") for p in passages)  # no heading alone
+    sections = [p for p in passages if p.header]
+    assert [p.context for p in sections] == ["Deputy Speakers", "Former officers"]
+    assert all(p.text.startswith("| 1 | Officer 1 |") and p.header == "| Order | Name |\n|---|---|" for p in sections)
     assert passages[0].text.startswith("The assembly") and "Deputy Speakers" not in passages[0].text
     for p in passages:
         assert text[p.start : p.start + len(p.text)] == p.text
     # a page that opens with its heading and table: the heading still goes with the table
-    top = split_passages(Document(url="u", text=f"Deputy Speakers\n{table}"), target_words=40, table_words=400)
-    assert len(top) == 1 and top[0].text.startswith("Deputy Speakers\n| Order")
+    top = split_passages(Document(url="u", text=f"Deputy Speakers\n{table}"), target_words=40, tables=RULER)
+    assert len(top) == 1 and top[0].context == "Deputy Speakers" and top[0].text.startswith("| 1 |")
 
 
 def test_a_long_line_above_a_table_stays_with_the_prose():
     sentence = "This long introduction explains in many words how the officers below were chosen by vote."
     table = "| Order | Name |\n|---|---|\n" + "".join(f"| {i} | Officer {i} |\n" for i in range(1, 6))
     text = f"{sentence} {sentence}\n{table}"
-    passages = split_passages(Document(url="u", text=text), target_words=40, table_words=400)
-    assert passages[0].text == f"{sentence} {sentence}" and passages[1].text.startswith("| Order")
+    passages = split_passages(Document(url="u", text=text), target_words=40, tables=RULER)
+    assert passages[0].text == f"{sentence} {sentence}" and passages[1].text.startswith("| 1 | Officer 1 |")
+    assert passages[1].context == "" and passages[1].header == "| Order | Name |\n|---|---|"
+
+
+def test_a_heading_ending_in_a_colon_stays_with_the_prose():
+    """Only a heading line (short, no sentence end) or a line of brackets goes with the table; a
+    lead-in such as "The officers were:" is prose, and no text but the header is ever dropped."""
+    table = "| Order | Name |\n|---|---|\n| 1 | Ada |\n| 2 | Bo |"
+    text = f"{PARAS[0]}\nThe officers were:\n{table}"
+    passages = split_passages(Document(url="u", text=text), target_words=40, tables=RULER)
+    assert passages[0].text == f"{PARAS[0]}\nThe officers were:" and passages[1].text == "| 1 | Ada |\n| 2 | Bo |"
 
 
 def test_bm25_text_gives_ordinals_their_number():

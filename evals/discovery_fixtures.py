@@ -141,7 +141,7 @@ async def measure(
     questions whose answer was on a page read but in no passage sent; `words`, the words of the
     passages sent, summed per query set. "unsearched" counts the questions with a query the fixture
     holds no search for: their numbers are a floor (`capture --add-queries` fills them in)."""
-    from retriever.evidence import select_passages
+    from retriever.evidence import select_passages, shown_text
 
     counts = {which: dict.fromkeys(STEPS, 0) | {"questions": 0, "unsearched": 0} for which in QUERY_SETS}
     for f in fixtures:
@@ -159,7 +159,7 @@ async def measure(
             counts[which]["pages"] += on_pages
             passages = await select_passages(focus, docs, settings, rerank_query=model_query) if docs else []
             if words is not None:
-                words[which] = words.get(which, 0) + sum(len(p.text.replace("|", " ").split()) for p in passages)
+                words[which] = words.get(which, 0) + sum(len(shown_text(p).replace("|", " ").split()) for p in passages)
             if any(states(p.text, expected, aliases) for p in passages):
                 counts[which]["passages"] += 1
             elif lost is not None:
