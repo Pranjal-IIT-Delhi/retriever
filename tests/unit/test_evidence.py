@@ -3,7 +3,15 @@ import itertools
 import pytest
 
 from retriever.cross_encoder import MAX_TOKENS, QUERY_ROOM, TokenEstimate
-from retriever.evidence import bm25_rank, diversify, passage_text, select_passages, shown_text, split_passages
+from retriever.evidence import (
+    bm25_rank,
+    diversify,
+    passage_text,
+    scored_text,
+    select_passages,
+    shown_text,
+    split_passages,
+)
 from retriever.models import Document, Passage
 
 PARAS = [
@@ -338,6 +346,9 @@ async def test_the_cross_encoder_scores_a_section_as_heading_header_and_rows(set
     settings.rerank, settings.embedding_model = "onnx", ""
     chosen = await select_passages("Who was the 13th Deputy Speaker?", [DEPUTY], settings)
     section = next(p for p in chosen if "| 13 | Mohammad Nawaz Khokhar" in p.text)
+    assert f"Deputy Speaker\nList of Deputy Speakers [edit]\n{TABLE_LINES}\n{section.text}" in model.texts  # title first
+    settings.table_section_titles, model.texts = False, []
+    await select_passages("Who was the 13th Deputy Speaker?", [DEPUTY], settings)
     assert f"List of Deputy Speakers [edit]\n{TABLE_LINES}\n{section.text}" in model.texts
 
 
@@ -386,6 +397,44 @@ def test_gen_066_japans_row_is_read_with_the_header_that_names_its_value():
     holder = [p for p in split_passages(doc, target_words=120, tables=RULER) if "| Japan[14] | 94 |" in p.text]
     assert holder and all(RULER.count(passage_text(p)) <= ROOM for p in holder)
     assert holder[0].header == KYOTO_HEADER and holder[0].context == "A. Annex B to the Kyoto Protocol"
+
+
+# --- the page title in front of a table section (simpleqa-4223, 2026-12-17) ----------------------
+
+CODD = Document(
+    url="https://en.wikipedia.org/wiki/SIGMOD_Edgar_F._Codd_Innovations_Award",
+    title="SIGMOD Edgar F. Codd Innovations Award",
+    text="The ACM SIGMOD Edgar F. Codd Innovations Award is a lifetime research achievement award given by the ACM "
+    "Special Interest Group on Management of Data at its yearly conference.\nRecipients\n| Year | Name |\n|---|---|\n"
+    + "\n".join(f"| {y} | Recipient {y} |" for y in range(2020, 1994, -1)) + "\n| 1995 | David DeWitt |\n"
+    "See also\nList of computer science awards",
+)
+
+
+def test_simpleqa_4223_a_table_section_is_scored_with_its_page_title_in_front():
+    """simpleqa-4223 (2026-12-17): the section holding "1995 | David DeWitt" read "Recipients",
+    the header and rows of years and names; nothing named the award, and the cross-encoder scored it
+    -1.67 (rank 14 to 17 of 19). With the page title in front, 2.50."""
+    section = next(p for p in split_passages(CODD, target_words=120, tables=RULER, titles=True) if p.header)
+    assert "| 1995 | David DeWitt |" in section.text
+    assert section.scored_title == CODD.title
+    assert scored_text(section) == f"{CODD.title}\nRecipients\n| Year | Name |\n|---|---|\n{section.text}"
+    assert passage_text(section) == f"Recipients\n| Year | Name |\n|---|---|\n{section.text}"  # BM25 and meaning
+    assert shown_text(section) == f"| Year | Name |\n|---|---|\n{section.text}"  # the model: the label names the page
+    assert CODD.title not in section.text  # never quotable
+    prose = [p for p in split_passages(CODD, target_words=120, tables=RULER, titles=True) if not p.header]
+    assert prose and all(p.scored_title == "" and scored_text(p) == passage_text(p) for p in prose)
+    off = next(p for p in split_passages(CODD, target_words=120, tables=RULER) if p.header)
+    assert off.scored_title == "" and scored_text(off) == passage_text(off)
+
+
+def test_the_title_is_counted_when_a_table_is_sized_so_its_rows_still_fit():
+    long_title = Document(url="https://a.org/officers", title=" ".join(["Officers"] * 150), text=big_table(120).text)
+    plain = [p for p in split_passages(big_table(120), target_words=40, tables=RULER, titles=True) if p.header]
+    titled = [p for p in split_passages(long_title, target_words=40, tables=RULER, titles=True) if p.header]
+    assert len(titled) > len(plain)  # the title takes room the rows had
+    assert all(RULER.count(scored_text(p)) <= ROOM for p in plain + titled)
+    assert all(p.scored_title == long_title.title for p in titled)
 
 
 # --- headings with their tables, ordinals as numbers (simpleqa-2904, 2026-12-15) -----------------

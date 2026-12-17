@@ -286,6 +286,11 @@ class Passage(BaseModel):
         description="For a passage that starts inside a table or list: the heading above it and the table's "
         "header row. Used for ranking and shown beside the passage, never part of its quotable text",
     )
+    scored_title: str = Field(
+        default="",
+        description="For a table section: its page's title, which the cross-encoder reads in front of the section "
+        "(table rows rarely name their subject); the model sees the page under the source label instead",
+    )
     header: str = Field(
         default="",
         description="For a table section: the table's header (title, header row and its |---| line), shown above "

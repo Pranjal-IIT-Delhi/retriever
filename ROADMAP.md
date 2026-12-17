@@ -276,7 +276,29 @@ Built, each with tests:
     1,103. Passages over 512 tokens with the question: 130 to 47 and 186 to 33. Questions with an answer
     sentence past the cut on some page: 4 to 0 and 11 to 5; the 5 left are all prose pages kept whole
     (Chinese text, markdown links), not tables. Splitting: 4.1 ms a page, was 3.9.
-  - Round 1 changes, so the round-1 inputs (135 and 138 of 141, 48 of 48) need dumping again.
+  - Round-1 inputs dumped again on the PC (2026-12-17), read by hand as before: held-out 139 of 141 to
+    140 of 141 (gen-066 now reaches the model, Japan's row under its header; gen-012 holds as
+    "Overall Country Ranking: 19"; gen-134 still missing; gen-088 as before, Tokyo in round 1). Old
+    set 48 of 48 to **47 of 48: simpleqa-4223 lost** (next bullet). Jina answered 402 Payment Required
+    in 33 held-out questions and Tavily 432 (plan limit) in 22 old ones: those searched with three
+    providers, not four.
+- **The page title in front of a table section, for the cross-encoder (2026-12-17).** simpleqa-4223
+  ("Who received the SIGMOD Edgar F. Codd Innovations Award in 1995?") was lost by table sections:
+  the short Wikipedia page had been kept whole (intro and table, 3.71, 1st); as sections, the one
+  holding "1995 | David DeWitt" read "Recipients", "| Year | Name |" and rows of years and names, with
+  nothing naming the award, and scored -1.67 (14th to 17th of 19; the 8th chosen, 0.53).
+  - Now the cross-encoder reads a table section with its page's title in front (`table_section_titles`;
+    `scored_text`), and sections are sized with the title counted. BM25, the meaning ranker and the
+    model are unchanged (the model sees the page under the source label). Unlike the page title in
+    ranking removed earlier (below), this is for table sections only, whose rows rarely name their subject.
+  - simpleqa-4223, rebuilt from the same pages: the three sections with DeWitt's row score 2.50, 2.55
+    and 2.49 (7th, 6th, 9th); the Wikipedia one is chosen (the 8th chosen, 1.68).
+  - gen-066, rebuilt as above: Japan's row still chosen in both rounds, round 1 2.26 (5th; and a
+    second page's row, 2.10, 9th, chosen too), round 2 1.16 (6th; was 1.32, 5th; the 8th chosen 1.07,
+    so the margin is thinner).
+  - Fixtures, titles off and on: SimpleQA 20 of 20 and web30 28 of 28 for every query set, unchanged;
+    passages over 512 tokens with the question 47 and 33, unchanged; words sent (question and keyword
+    query) SimpleQA 1,080 to 1,094, web30 1,103 to 1,098.
 - **Removed after measuring:**
   - caption units (no N recovered an answer);
   - the page title in ranking;

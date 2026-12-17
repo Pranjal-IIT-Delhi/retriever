@@ -361,6 +361,14 @@ class Settings(BaseSettings):
         "cross-encoder reads (512 tokens, less 128 for the query), counted in its own tokens; each section shows "
         "the header above its rows. false: tables are split like prose",
     )
+    # 2026-12-17, simpleqa-4223: the section of Wikipedia's Codd award table holding "1995 | David
+    # DeWitt" read "Recipients", "| Year | Name |" and rows of years and names; nothing named the
+    # award, and the cross-encoder scored it -1.67 (rank 14 to 17 of 19); with the page title, 2.50.
+    table_section_titles: bool = Field(
+        default=True,
+        description="The cross-encoder reads a table section with its page's title in front (table rows rarely name "
+        "their subject); sections are sized with the title counted. Only with table_sections on",
+    )
     whole_page_words: int = Field(
         default=400, ge=0, le=5000,
         description="A page of at most this many words is one passage, not split, unless it holds a table "

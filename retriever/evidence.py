@@ -175,7 +175,8 @@ def table_ruler(settings: Settings):
 
 
 def split_passages(
-    doc: Document, target_words: int, headers: bool = True, tables=None, whole_page_words: int = 0
+    doc: Document, target_words: int, headers: bool = True, tables=None, whole_page_words: int = 0,
+    titles: bool = False,
 ) -> list[Passage]:
     """Passages of about `target_words`. No text is dropped, but for a table's header and the
     heading line above it, which every section of the table shows instead: a short piece (a
@@ -232,9 +233,11 @@ def split_passages(
                     passages[-1] = passage(passages[-1].start, group[-1][1])
                     group, words = [], 0
                 flush()
-                for a, b, header in _table_sections(doc.text, rows, heading, tables):
+                title = doc.title.strip() if titles else ""
+                lead = "\n".join(x for x in (title, heading) if x)  # read by the cross-encoder before the header
+                for a, b, header in _table_sections(doc.text, rows, lead, tables):
                     section = passage(a, b)
-                    section.context, section.header = heading, header
+                    section.context, section.header, section.scored_title = heading, header, title
                     sections.add(len(passages))
                     passages.append(section)
             continue
@@ -424,6 +427,13 @@ def passage_text(p: Passage) -> str:
     return "\n".join(x for x in (p.context, p.header, p.text) if x)
 
 
+def scored_text(p: Passage) -> str:
+    """What the cross-encoder reads: `passage_text`, and for a table section its page's title in
+    front (simpleqa-4223: rows of years and names, with nothing naming the award, scored -1.67;
+    with the page title, 2.50)."""
+    return "\n".join(x for x in (p.scored_title, passage_text(p)) if x)
+
+
 def shown_text(p: Passage, text: str = "") -> str:
     """The passage as the model reads it under its source label: a table section's header above
     its rows. `text`: the passage text in another form (its numbered sentences)."""
@@ -574,7 +584,7 @@ async def rerank(query: str, passages: list[Passage], settings: Settings) -> lis
     if score is None:
         return passages
     passages, rest = (passages[: s.rerank_candidates], passages[s.rerank_candidates :]) if s.rerank_candidates else (passages, [])
-    scores = await asyncio.to_thread(score, [(query, passage_text(p)) for p in passages])
+    scores = await asyncio.to_thread(score, [(query, scored_text(p)) for p in passages])
     rescored = []
     for passage, score in zip(passages, scores):
         p = passage.model_copy()
@@ -623,7 +633,7 @@ async def select_passages(
     cross-encoder scores against `rerank_query` when given (settings.rerank_query)."""
     ruler = await asyncio.to_thread(table_ruler, settings)
     passages = [p for doc in docs for p in split_passages(doc, settings.passage_words, settings.table_headers,
-                                                       ruler, settings.whole_page_words)]
+                                                       ruler, settings.whole_page_words, settings.table_section_titles)]
     if exclude:
         passages = [p for p in passages if passage_key(p) not in exclude]
     candidates = await asyncio.to_thread(hybrid_rank, query, passages, settings)
