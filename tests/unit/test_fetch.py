@@ -171,3 +171,64 @@ def test_figure_captions_are_kept_as_text():
     text, _ = html_to_text(html, "https://www.academia.edu/figures/15185332/figure-5")
     assert "Figure 5: A MDS solution Top: dimensions 1 and 2; bottom: dimensions 1 and 3." in text
     assert "figure_005.jpg" not in text and "https://" not in text
+
+
+# What unfccc.int's Imperva bot wall served for gen-066's page (2026-12-17): 212 bytes, no text
+IMPERVA = ('<html>\n<head>\n<META NAME="robots" CONTENT="noindex,nofollow">\n<script src="/_Incapsula_Resource?'
+           'SWJIYLWA=5074a744e2e3d891814e9a2dace20bd4"></script>\n<body>\n</body></html>')
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_a_page_that_failed_in_an_earlier_round_is_tried_again_once_with_every_route(settings):
+    """gen-066: the page with Japan's Annex B target ranked below the pages allowed the fallbacks and
+    read empty (a bot wall), so round 1 never tried the Jina Reader, which gets through. A later
+    round's search returning it reads it again with every route, once."""
+    from retriever.executor import WebTools
+    from retriever.fetch import forget_failures
+
+    settings.min_document_chars = 10
+    settings.reader_fallback = "jina"
+    url = "https://unfccc.example/targets"
+    page = respx.get(url).mock(return_value=httpx.Response(200, html=IMPERVA))
+    reader = respx.get(f"https://r.jina.ai/{url}").mock(
+        return_value=httpx.Response(200, text="Japan, Hungary, Poland: -6% from the base year."))
+    tools = WebTools()
+    async with httpx.AsyncClient() as http:
+        ctx = RunContext(settings=settings, question="q", http=http)
+        ctx.extras["fallback_ok"] = {"https://better-ranked.example/"}  # round 1: allowed for the top results only
+        assert await tools.fetch(ctx, url) is None
+        assert ctx.page_verdicts[url].state == "short" and reader.call_count == 0
+        assert await tools.fetch(ctx, url) is None and page.call_count == 1  # the same round keeps the failure
+
+        assert forget_failures(ctx) == [url]  # a later round begins
+        doc = await tools.fetch(ctx, url)
+        assert doc is not None and "-6%" in doc.text and ctx.page_verdicts[url].via
+        assert page.call_count == 2 and reader.call_count == 1
+        assert forget_failures(ctx) == []  # read now: nothing to forget
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_a_page_gets_one_second_try_and_none_when_the_setting_is_off(settings):
+    from retriever.executor import WebTools
+    from retriever.fetch import forget_failures
+
+    settings.min_document_chars = 10
+    settings.reader_fallback = "none"
+    url = "https://unfccc.example/targets"
+    page = respx.get(url).mock(return_value=httpx.Response(200, html=IMPERVA))
+    tools = WebTools()
+    async with httpx.AsyncClient() as http:
+        ctx = RunContext(settings=settings, question="q", http=http)
+        assert await tools.fetch(ctx, url) is None
+        assert forget_failures(ctx) == [url]
+        assert await tools.fetch(ctx, url) is None and page.call_count == 2
+        assert forget_failures(ctx) == []  # failed twice: not tried a third time
+        assert await tools.fetch(ctx, url) is None and page.call_count == 2
+
+        settings.retry_failed_pages = False
+        other = "https://unfccc.example/other"
+        respx.get(other).mock(return_value=httpx.Response(200, html=IMPERVA))
+        assert await tools.fetch(ctx, other) is None
+        assert forget_failures(ctx) == []  # off: a failure stays a failure, as before
