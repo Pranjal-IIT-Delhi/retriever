@@ -234,6 +234,28 @@ Built, each with tests:
     0.42 to 0.29 s a search.
   - Not built: a seat kept for a table or caption. On the replay the table won a seat on its own
     score once it was heard; caption units were never chosen on the fixtures.
+- **Round 2 reads what round 1 missed (2026-12-17).** The held-out review counts 138 of 141 round-1
+  prompts with the answer (the multi-hop ones judged on the first hop), 135 of 141 when a multi-hop
+  question needs its last hop too. Replaying the six misses on their pages: search found a page
+  with the fact every time, and extraction kept it every time.
+  - **Five were lost choosing passages** (gen-027, 107, 126: the second hop's birthplace;
+    gen-088: the comparison's other side, 1 of 10 pages; gen-134: one row of a pictogram table).
+    Ranked against the first question they came 13th to 43rd by the cross-encoder; against the
+    follow-up the model would ask ("Where was César Pelli born?") 1st to 3rd. But a follow-up chose
+    only from the pages its own search returned. Now it also chooses from the pages earlier rounds
+    read (`rerank_earlier_pages`), passages already shown left out; parallel follow-ups see the same
+    earlier pages, not each other's.
+  - **One was lost reading a page** (gen-066). The page with Japan's Annex B target ranked 6th, below
+    the 5 allowed the fallbacks, and unfccc.int's Imperva bot wall served 212 bytes, no text. Only
+    the Jina Reader gets through. Now a page that failed in an earlier round is read once more, every
+    route allowed, when a later round's search returns it (`retry_failed_pages`, fetch.forget_failures).
+  - **Round 1 is unchanged by construction**, so the round-1 inputs (138 and 135 of 141, 48 of 48)
+    cannot move. Fixtures (question and keyword query): SimpleQA 20 of 20, web30 28 of 28, as before.
+  - Replay of round 1 then round 2 through `rounds.discover`, production settings, no model, the
+    follow-up search returning nothing new (gen-066: only the targets page): the fact reaches round 2
+    in 6 of 6, against 1 of 6 with `rerank_earlier_pages` off. Live, the retried targets page read
+    through the Jina Reader 3 times in 3 (0.6 to 0.8 s); one earlier attempt that day read empty.
+  - Not yet measured: whether the model asks these follow-ups. Only a rounds run with a model shows it.
 - **Removed after measuring:**
   - caption units (no N recovered an answer);
   - the page title in ranking;

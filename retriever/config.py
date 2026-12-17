@@ -274,6 +274,14 @@ class Settings(BaseSettings):
     blocked_site_limit: int = Field(
         default=2, ge=1, le=20, description="After this many walled pages from one site, its other results are skipped"
     )
+    # gen-066 (2026-12-17): the page with Japan's Annex B target ranked 6th of the search results, so
+    # it was not among the pages allowed the fallbacks, and its site (unfccc.int, an Imperva bot wall)
+    # served 0 characters; only the Jina Reader gets through. Round 1 is unchanged.
+    retry_failed_pages: bool = Field(
+        default=True,
+        description="A page that failed, was walled or read too short in an earlier round is tried once more, all "
+        "routes in `page_fallbacks` included whatever its rank, when a later round's search returns it again",
+    )
     provider_text: Literal["fallback", "off"] = Field(
         default="fallback",
         description="Ask search providers that can return page text (Exa, Tavily) for it, and use it when the page "
@@ -333,6 +341,14 @@ class Settings(BaseSettings):
         default=True,
         description="Each page read also sends its best passage by BM25 and by meaning to the cross-encoder, "
         "when neither top list holds it",
+    )
+    # 2026-12-17: five of six held-out facts round 1 missed (gen-027, 088, 107, 126, 134) were on pages
+    # round 1 read; ranked against the follow-up question their passages come 1st to 3rd, but a
+    # follow-up chose only from the pages its own search returned. Round 1 is unchanged.
+    rerank_earlier_pages: bool = Field(
+        default=True,
+        description="A follow-up round chooses its passages from the pages earlier rounds read as well as from "
+        "its own, against the follow-up question; passages already shown are left out",
     )
     table_passage_words: int = Field(
         default=400, ge=0, le=5000,
