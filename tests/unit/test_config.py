@@ -34,7 +34,7 @@ def test_budget_presets_set_the_model_budgets(clean_env, budget):
 def test_discovery_reads_the_same_at_every_budget(clean_env, budget):
     """Discovery is code: its amount of reading is fixed at the old standard values, whatever the model may spend."""
     s = load_settings(budget=budget)
-    assert (s.pages_per_subquestion, s.page_candidates, s.passages_per_subquestion) == (5, 15, 8)
+    assert (s.pages_per_subquestion, s.page_candidates, s.passages_per_subquestion) == (5, 12, 8)
 
 
 def test_an_old_depth_setting_no_longer_changes_anything(clean_env, monkeypatch):

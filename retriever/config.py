@@ -106,7 +106,7 @@ Budget = Literal["small", "standard", "large"]
 
 # Each budget is a set of limits on the model: calls, tokens, sub-questions, rounds. Settings given
 # explicitly always win over the preset. Discovery is not in it: it reads the same pages and
-# passages at any budget (pages_per_subquestion 5, page_candidates 15, passages_per_subquestion 8).
+# passages at any budget (pages_per_subquestion 5, page_candidates 12, passages_per_subquestion 8).
 # On the saved fixtures the smaller "quick" values lost answers and saved little (docs/history.md,
 # working notes, Phase 6).
 BUDGET_PRESETS: dict[str, dict[str, int]] = {
@@ -301,7 +301,7 @@ class Settings(BaseSettings):
         default="jina", description="Retry pages that fail locally through the Jina Reader service"
     )
     page_candidates: int = Field(
-        default=15, ge=1, le=50,
+        default=12, ge=1, le=50,
         description="Search results tried per sub-question, best first and many at once; a walled, duplicate or "
         "unreadable page gives its slot to the next",
     )

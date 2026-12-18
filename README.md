@@ -176,7 +176,7 @@ For your-files search, `evals/folder` holds the notes of a made-up company and `
 uv run --extra evals python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder --budget small --llm-concurrency 1
 ```
 
-Every run ends in the same report: each question gets one outcome (correct, incorrect, needs review, no answer, not graded, failed) and the counts come in that order, with the time, tokens and model calls per question; every other measure is in the results file. `--search-only` runs a set with no model call and reports whether a passage states the expected value (found, not found, no passages). The console runs the same sets: type `test` in `retriever`, then `test simpleqa`.
+Every run ends in the same report: each question gets one outcome (correct, incorrect, needs review, no answer, not graded, failed) and the counts come in that order, with the time, tokens and model calls per question; every other measure is in the results file. `--search-only` runs a set with no model call and reports whether a passage states the expected value (found, not found, no passages). The console runs the same sets: type `test` in `retriever`, then `test simpleqa`. `older48` is the older 48 questions with expected answers (the web set and the SimpleQA sample), and `verified` the 141 questions whose answers were checked against their sources (`heldout` is the same 141 without answers). Every set runs with the console's settings: model, mode, budget, search APIs and sources.
 
 ## Project layout
 

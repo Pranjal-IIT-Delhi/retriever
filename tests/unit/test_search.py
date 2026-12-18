@@ -569,11 +569,11 @@ async def test_a_query_keeps_page_candidates_results_and_only_the_free_scrapers_
     settings.search_providers = ["exa", "ddgs"]
     settings.exa_api_key = "k"
     settings.web_scraping = "on"
-    settings.search_results_per_query, settings.page_candidates = 6, 15
+    settings.search_results_per_query, settings.page_candidates = 6, 12
     ctx = RunContext(settings=settings, question="q")
     with patch.dict(search.PROVIDERS, {"exa": provider("exa"), "ddgs": provider("ddgs")}):
         free = await web_search(ctx, "scraped")
-        assert asked == {"ddgs": 15} and len(free) == 15
+        assert asked == {"ddgs": 12} and len(free) == 12
         settings.web_scraping = "off"
         asked.clear()
         paid = await web_search(ctx, "paid")
