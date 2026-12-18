@@ -1,0 +1,269 @@
+"""The question sets in evals/, run from the console (`test`), and one report for every run.
+
+    test                 the sets, with how many questions each holds
+    test simpleqa        run one set: the live board (each question's steps and page grid, 5 cards
+                         a row), then the report
+    test simpleqa 5      its first 5 questions
+
+Each question is run and measured by evals/run_evals.py (the same code as
+`uv run python evals/run_evals.py`), with the console's settings as they are now, so `mock_llm on`
+runs a set search-only and `budget small` a cheaper run. Results are saved to
+evals/results/<set>-<time>.json after every question.
+
+Every run, whatever its set, ends in the same report: each question gets exactly one outcome,
+counted in the same rows in the same order (OUTCOMES, or SEARCH_OUTCOMES for a search-only run),
+then the averages per question. A set with no expected answers (the held-out set) counts its
+answers as "not graded"; a question with no true answer (the unanswerable set) is correct when the
+answer says so.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import importlib.util
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from types import ModuleType
+from typing import Any
+
+from rich.console import Console, Group
+from rich.table import Table
+from rich.text import Text
+
+# One outcome per question: (name, mark, style, what it means).
+OUTCOMES = [
+    ("correct", "✓", "green", "the answer states the expected value (or says no answer, when none exists)"),
+    ("incorrect", "✗", "red", "the answer states something else"),
+    ("needs review", "?", "yellow", "graded incorrect by code; a person decides"),
+    ("no answer", "–", "yellow", "no direct reply"),
+    ("not graded", "·", "", "answered, but the set has no expected value"),
+    ("failed", "!", "bold red", "the run broke (model, search or page reading)"),
+]
+SEARCH_OUTCOMES = [
+    ("found", "✓", "green", "a passage states the expected value"),
+    ("not found", "✗", "red", "passages were found, none states it"),
+    ("no passages", "–", "yellow", "nothing relevant was found"),
+    ("not graded", "·", "", "passages found, but the set has no expected value"),
+    ("failed", "!", "bold red", "the run broke (search or page reading)"),
+]
+
+ABOUT = {
+    "questions": "web questions with expected answers",
+    "simpleqa": "short facts from SimpleQA",
+    "frames": "multi-hop questions from FRAMES",
+    "heldout": "held-out questions, no expected answers",
+    "mode_comparison": "the plan-against-rounds comparison set",
+    "folder": "a made-up company's files, and the web",
+    "unanswerable": "no true answer: the right reply says so",
+}
+FOLDERS = {"folder": "folder"}  # a set whose questions read a folder of evals/ before the web
+
+
+def evals_dir() -> Path | None:
+    """The evals folder: RETRIEVER_EVALS_DIR, ./evals, or the one beside the package (a checkout)."""
+    candidates = [os.environ.get("RETRIEVER_EVALS_DIR", ""), Path.cwd() / "evals",
+                  Path(__file__).resolve().parents[1] / "evals"]
+    for c in candidates:
+        if c and (Path(c) / "run_evals.py").is_file():
+            return Path(c)
+    return None
+
+
+def set_name(path: Path) -> str:
+    return path.stem.removesuffix("_questions").removesuffix("_sample")
+
+
+def question_sets(folder: Path | None = None) -> dict[str, Path]:
+    """name -> file, for every JSONL file in evals/ whose lines are questions (an id and a question)."""
+    folder = folder or evals_dir()
+    if folder is None:
+        return {}
+    sets = {}
+    for path in sorted(folder.glob("*.jsonl")):
+        try:
+            first = next(line for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+            row = json.loads(first)
+        except (StopIteration, ValueError, OSError):
+            continue
+        if isinstance(row, dict) and "id" in row and "question" in row:
+            sets[set_name(path)] = path
+    return sets
+
+
+def count_questions(path: Path) -> int:
+    return sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+
+
+def sets_table(sets: dict[str, Path]) -> Table:
+    table = Table.grid(padding=(0, 2))
+    table.add_column(style="bold", no_wrap=True)
+    table.add_column(justify="right", no_wrap=True)
+    table.add_column(style="dim")
+    for name, path in sets.items():
+        table.add_row(name, str(count_questions(path)), ABOUT.get(name, ""))
+    return table
+
+
+# --- one report for every run -------------------------------------------------------------------
+
+
+def outcome(row: dict) -> str:
+    """The one outcome of a question's row (a row of evals/run_evals.py)."""
+    if "error" in row:
+        return "failed"
+    if row.get("search_only"):
+        if not row.get("passages"):
+            return "no passages"
+        if row.get("found") is None:
+            return "not graded"
+        return "found" if row["found"] else "not found"
+    if row.get("correct") is True:
+        return "correct"
+    if row.get("needs_review"):
+        return "needs review"
+    if not row.get("answered") or row.get("grade") == "not_attempted":
+        return "no answer"
+    if row.get("correct") is False:
+        return "incorrect"
+    return "not graded"
+
+
+def outcome_counts(rows: list[dict]) -> dict[str, int]:
+    """Every outcome of the run's kind, in order, zeros included, so every report has the same rows."""
+    names = [o[0] for o in (SEARCH_OUTCOMES if any(r.get("search_only") for r in rows) else OUTCOMES)]
+    counts = dict.fromkeys(names, 0)
+    for row in rows:
+        counts[outcome(row)] = counts.get(outcome(row), 0) + 1
+    return counts
+
+
+def _avg(rows: list[dict], key: str) -> float | None:
+    values = [r[key] for r in rows if isinstance(r.get(key), (int, float)) and not isinstance(r.get(key), bool)]
+    return sum(values) / len(values) if values else None
+
+
+def averages_line(rows: list[dict]) -> str:
+    """Per question: time, then tokens and model calls (or pages and passages for a search-only run)."""
+    done = [r for r in rows if "error" not in r]
+    parts = []
+    if (s := _avg(done, "seconds")) is not None:
+        parts.append(f"{s:.0f} s")
+    if any(r.get("search_only") for r in rows):
+        if (p := _avg(done, "pages_read")) is not None:
+            parts.append(f"{p:.1f} pages read")
+        if (p := _avg(done, "passages")) is not None:
+            parts.append(f"{p:.1f} passages")
+        parts.append("0 model calls")
+    else:
+        if (t := _avg(done, "tokens")) is not None:
+            parts.append(f"{t:,.0f} tokens")
+        if (c := _avg(done, "llm_calls")) is not None:
+            parts.append(f"{c:.1f} model calls")
+    return "per question: " + " · ".join(parts) if parts else ""
+
+
+def report_view(rows: list[dict], *, title: str, total: int | None = None, saved: Path | None = None) -> Group:
+    """The report: a heading, one row per outcome (always the same rows), the averages, the file."""
+    search = any(r.get("search_only") for r in rows)
+    counts = outcome_counts(rows)
+    n = len(rows)
+    head = f"{title} · {n} question{'s' * (n != 1)}"
+    if total is not None and total != n:
+        head += f" of {total} (stopped)"
+    table = Table.grid(padding=(0, 2))
+    for justify in ("left", "left", "right", "right", "left"):
+        table.add_column(justify=justify, no_wrap=justify != "left" or None)
+    for name, mark, style, meaning in (SEARCH_OUTCOMES if search else OUTCOMES):
+        k = counts.get(name, 0)
+        row_style = style if k else "dim"
+        share = f"{100 * k / n:.0f}%" if n else ""
+        table.add_row(Text(mark, style=row_style), Text(name, style=row_style), Text(str(k), style=row_style),
+                      Text(share, style="dim"), Text(meaning, style="dim"))
+    parts: list = [Text(head, style="bold cyan"), table]
+    if line := averages_line(rows):
+        parts.append(Text(line, style="dim"))
+    if saved is not None:
+        parts.append(Text(f"saved to {saved}", style="dim"))
+        if counts.get("needs review"):
+            parts.append(Text(f"to decide: {saved.with_suffix('.review.jsonl')}", style="yellow"))
+    return Group(*parts)
+
+
+def run_title(name: str, settings) -> str:
+    if settings.mock_llm:
+        return f"{name} · search only (mock_llm)"
+    return f"{name} · {settings.mode} mode · budget {settings.budget} · {settings.llm_model or 'model'}"
+
+
+# --- running a set ------------------------------------------------------------------------------
+
+
+def load_runner(folder: Path) -> ModuleType:
+    """evals/run_evals.py as a module (it is a script, not part of the package)."""
+    if "run_evals" in sys.modules and Path(sys.modules["run_evals"].__file__ or "").parent == folder:
+        return sys.modules["run_evals"]
+    spec = importlib.util.spec_from_file_location("run_evals", folder / "run_evals.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["run_evals"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+async def run_items(runner: ModuleType, items: list[dict], settings, out: Console, out_file: Path,
+                    rows: list[dict]) -> None:
+    """Run each question with the live board, saving the results after each; `rows` fills as they end."""
+    from .cli import Board
+
+    if not settings.mock_llm:
+        from .endpoint import resolve_endpoint
+
+        endpoint = await resolve_endpoint(settings)  # one model for every question
+        settings.llm_base_url, settings.llm_model, settings.llm_api_key = endpoint.base_url, endpoint.model, endpoint.api_key
+    board = Board(out, len(items))
+    try:
+        for item in items:
+            row = await runner.evaluate(item, settings, board.start(item["id"], item["question"]))
+            rows.append(row)
+            runner.save(out_file, rows, settings)
+            board.finish(item["id"], runner.result_line(row), ok="error" not in row)
+    finally:
+        board.close()
+
+
+def run_set(out: Console, settings, name: str, limit: int | None = None) -> list[dict[str, Any]]:
+    """Run one set with the live board, then print the report. Ctrl+C stops it and reports what ended."""
+    folder = evals_dir()
+    sets = question_sets(folder)
+    if folder is None or name not in sets:
+        raise KeyError(name)
+    runner = load_runner(folder)
+    items = runner.load_items(sets[name])
+    for item in items:
+        if name in FOLDERS:
+            item.setdefault("folder", FOLDERS[name])
+    items = items[:limit] if limit else items
+    settings = settings.model_copy()
+    results = folder / "results"
+    results.mkdir(exist_ok=True)
+    out_file = results / f"{name}-{time.strftime('%Y%m%d-%H%M%S')}.json"
+    rows: list[dict] = []
+    try:
+        asyncio.run(run_items(runner, items, settings, out, out_file, rows))
+    except KeyboardInterrupt:
+        out.print("[yellow]Stopped.[/yellow]")
+    out.print()
+    out.print(report_view(rows, title=run_title(name, settings), total=len(items),
+                          saved=out_file if rows else None))
+    return rows
+
+
+def no_sets_line() -> str:
+    return ("No question sets here: they are in the evals folder of retriever's source. Run retriever from "
+            "that checkout, or set RETRIEVER_EVALS_DIR to its evals folder.")
+
+
+__all__ = ["OUTCOMES", "SEARCH_OUTCOMES", "evals_dir", "outcome", "outcome_counts", "question_sets",
+           "report_view", "run_set", "sets_table"]

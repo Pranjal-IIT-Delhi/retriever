@@ -97,6 +97,10 @@ async def run_checks(settings: Settings) -> list[Check]:
         checks.append(Check("Web scraping", "warn" if note else "info", SCRAPING_MODES[settings.web_scraping],
                             note or "Change it with `retriever config set web_scraping on|off|auto`, or type "
                             "`scraping off` in the console"))
+        checks.append(Check("Paid search", "info", "on: search APIs with a key are used" if settings.paid_search
+                            else "off: no search API with a paid key is asked (brave, exa, tavily, jina)",
+                            "Change it with `retriever config set paid_search true|false`, or type `paid off` in "
+                            "the console"))
 
         # 4. Who Wikimedia is told is asking (its User-Agent policy and rate-limit tiers)
         if settings.wikimedia_contact.strip():

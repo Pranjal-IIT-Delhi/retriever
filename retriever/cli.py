@@ -282,7 +282,7 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
         print(report.model_dump_json(indent=2))
     else:
         claims = {c.id: c for c in report.claims}
-        terminal_md = render_markdown(
+        terminal_md = report.markdown if pipeline.settings.mock_llm else render_markdown(
             report.question, report.draft, claims, report.findings, report.stats, collapsible=False, link_files=False,
             notices=report.notices,
         )

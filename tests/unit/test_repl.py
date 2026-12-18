@@ -144,7 +144,8 @@ def test_guide_shows_the_current_values_and_marks_session_changes(clean_env):
     "mode rounds", "rerank off", "engines yandex, bing", "engines", "engines nosuchengine", "settings",
     "settings search", "show rerank", "set web_scraping off", "set ddgs_backends yandex,bing", "reset",
     "reset budget", "unset web_scraping", "write answer.md", r"write C:\Users\me\answer.md", "/scraping off",
-    "/anything at all",
+    "/anything at all", "paid off", "paid", "paid_search on", "mock_llm on", "mock off", "test", "tests",
+    "test simpleqa", "test simpleqa 5",
 ])
 def test_these_lines_are_commands(line):
     from retriever.repl import parse_command
@@ -157,7 +158,8 @@ def test_these_lines_are_commands(line):
     "budget of the Indian railways in 2024", "scraping laws in the EU", "save the whales campaign history",
     "guide to Rome for three days", "show me the tallest building", "write a haiku about rain",
     "engines of the Boeing 747", "settings of the Lord of the Rings", "scraping off?", "quit smoking tips",
-    "ask guide", "providers of 5G in India",
+    "ask guide", "providers of 5G in India", "paid leave rules in India", "test cricket scores today",
+    "mock interview questions for data science", "test simpleqa?",
 ])
 def test_these_lines_are_questions(line):
     from retriever.repl import parse_command
@@ -201,3 +203,96 @@ def test_the_console_reads_lines_until_quit(clean_env, monkeypatch):
     monkeypatch.setattr(out, "input", lambda prompt="": next(lines))
     repl_module.run(out, {"budget": "small"}, lambda settings, question: None)
     assert "web_scraping → on" in buffer.getvalue() and "type guide" in buffer.getvalue()
+
+
+def test_paid_search_and_mock_llm_from_the_console(clean_env):
+    repl, out = make()
+    repl.handle("paid off")
+    repl.handle("mock_llm on")
+    assert repl.settings.paid_search is False and repl.settings.mock_llm is True
+    assert "paid_search → off" in out.getvalue() and "search only" in out.getvalue()
+    out.seek(0)
+    out.truncate(0)
+    repl.handle("guide")
+    lines = out.getvalue().splitlines()
+    assert "off •" in next(line for line in lines if line.strip().startswith("paid search"))
+    assert "on •" in next(line for line in lines if line.strip().startswith("mock llm"))
+    assert "not called" in next(line for line in lines if line.strip().startswith("model"))
+    repl.handle("mock off")
+    assert repl.settings.mock_llm is False
+
+
+def test_guide_says_where_the_mode_comes_from(clean_env):
+    repl, out = make()
+    repl.handle("guide")
+    mode = next(line for line in out.getvalue().splitlines() if line.strip().startswith("mode"))
+    assert "plan" in mode and "default" in mode
+    (clean_env / ".env").write_text("RETRIEVER_MODE=rounds\n", encoding="utf-8")
+    repl, out = make()
+    repl.handle("guide")
+    mode = next(line for line in out.getvalue().splitlines() if line.strip().startswith("mode"))
+    assert "rounds" in mode and "from .env" in mode and "default" not in mode
+
+
+FAKE_RUNNER = """
+import json
+from pathlib import Path
+
+
+def load_items(path):
+    return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+async def evaluate(item, settings, on_event=None):
+    if item["id"] == "q3":
+        return {"id": item["id"], "error": "search failed"}
+    found = item["id"] == "q1"
+    return {"id": item["id"], "search_only": True, "passages": 3, "pages_read": 2, "found": found,
+            "seconds": 1.0, "mode": "search only" if settings.mock_llm else settings.mode}
+
+
+def save(path, rows, settings):
+    Path(path).write_text(json.dumps({"rows": rows}), encoding="utf-8")
+
+
+def result_line(row):
+    return "done"
+"""
+
+
+def test_test_lists_the_sets_and_runs_one_with_one_report(clean_env, monkeypatch):
+    evals = clean_env / "evals"
+    evals.mkdir()
+    (evals / "run_evals.py").write_text(FAKE_RUNNER, encoding="utf-8")
+    (evals / "tiny_questions.jsonl").write_text("".join(
+        f'{{"id": "q{i}", "question": "Question {i}?", "expected_any": ["x"]}}\n' for i in range(1, 5)),
+        encoding="utf-8")
+    (evals / "cases.jsonl").write_text('{"statement": "not a question set"}\n', encoding="utf-8")
+    monkeypatch.setenv("RETRIEVER_EVALS_DIR", str(evals))
+    monkeypatch.delitem(__import__("sys").modules, "run_evals", raising=False)
+    repl, out = make()
+    repl.handle("test")
+    assert "tiny" in out.getvalue() and "cases" not in out.getvalue()
+    repl.handle("test nosuchset")
+    assert "No question set named nosuchset" in out.getvalue()
+    repl.handle("mock_llm on")
+    repl.handle("test tiny 3")
+    report = out.getvalue().split("tiny · search only")[-1]
+    for row in ("found        1", "not found    1", "no passages  0", "not graded   0", "failed       1"):
+        assert row in report
+    assert "0 model calls" in report and "saved to" in report
+    saved = list((evals / "results").glob("tiny-*.json"))
+    assert len(saved) == 1
+
+
+def test_every_run_reports_the_same_outcome_rows():
+    from retriever.suites import OUTCOMES, outcome, outcome_counts
+
+    rows = [{"id": "a", "answered": True, "correct": True}, {"id": "b", "answered": True, "correct": False},
+            {"id": "c", "answered": True, "correct": False, "needs_review": True},
+            {"id": "d", "answered": False, "correct": False}, {"id": "e", "answered": True},
+            {"id": "f", "error": "boom"}, {"id": "g", "answered": False, "correct": True, "abstained": True}]
+    assert [outcome(r) for r in rows] == ["correct", "incorrect", "needs review", "no answer", "not graded",
+                                          "failed", "correct"]
+    assert list(outcome_counts(rows)) == [o[0] for o in OUTCOMES]
+    assert list(outcome_counts(rows[:1])) == [o[0] for o in OUTCOMES]  # zeros included

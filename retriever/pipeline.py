@@ -14,6 +14,9 @@ plan, extraction, review and writing with one model call a round (rounds.py):
     discovery (code) -> round: quotes, answer, assumption, follow-ups (one call) -> quote check
           -> follow-ups: discovery and the next round ... -> assumption check (HHEM on the passages)
           -> answer check -> single-source note -> render
+
+`RETRIEVER_MOCK_LLM=true` (search only) runs round 1's discovery and extraction and stops there:
+no model is looked for or called, and the report lists the passages found (rounds.search_only).
 """
 
 from __future__ import annotations
@@ -37,9 +40,9 @@ from .local import LocalTools, is_local_server
 from .models import Plan, PlannedQuestion, Report
 from .planner import make_plan
 from .privacy import words_of
-from .render import render_markdown
+from .render import render_markdown, render_passages
 from .reviewer import review
-from .rounds import passage_claims, run_rounds
+from .rounds import passage_claims, run_rounds, search_only
 from .trust import (
     AssumptionCheck,
     KnowledgeBase,
@@ -101,6 +104,8 @@ class ResearchPipeline:
         headers = {"User-Agent": self.settings.user_agent}
         async with httpx.AsyncClient(headers=headers, follow_redirects=True) as http:
             ctx.http = http
+            if self.settings.mock_llm:
+                return await self._search_only(ctx, started)
             await self.ensure_model(http)
             if self.endpoint:
                 ctx.emit("stage", f"Model: {self.endpoint.model} ({self.endpoint.source})")
@@ -150,6 +155,23 @@ class ResearchPipeline:
             checklist=ctx.checklist.items,
             notices=notices,
         )
+
+    async def _search_only(self, ctx: RunContext, started: float) -> Report:
+        """`mock_llm`: discovery and extraction only; the model is never looked for or called."""
+        ctx.emit("stage", "Search only: the model is not called (mock_llm)")
+        passages = []
+        try:
+            local = await self._prepare_local(ctx)
+            passages = await search_only(ctx, self.tools, local)
+        finally:
+            ctx.checklist.close()
+            for task in ctx.extras.get("inflight_fetches", {}).values():
+                task.cancel()
+            await close_browser(ctx)
+        ctx.stats.seconds = time.monotonic() - started
+        findings = list(ctx.findings.values())
+        return Report(question=ctx.question, markdown=render_passages(ctx.question, passages, findings, ctx.stats),
+                      findings=findings, stats=ctx.stats, checklist=ctx.checklist.items, passages=passages)
 
     async def _write_and_check(self, ctx: RunContext, plan: Plan):
         """Write the answer, check each statement against its quotes, and say so when the direct

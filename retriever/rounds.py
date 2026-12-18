@@ -299,6 +299,20 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
     return result
 
 
+async def search_only(ctx: RunContext, tools, local=None) -> list[Passage]:
+    """Search only (`mock_llm`): round 1's discovery and extraction (code's queries, search, pages
+    read, passages selected), and no model call; returns the passages, best first."""
+    ctx.checklist.add("R1", ctx.question, "planned")
+    finding, passages = await discover(ctx, tools, "R1", ctx.question, Shown(), local)
+    if passages:
+        finding.note = f"{len(passages)} passage{'s' * (len(passages) != 1)} found, no model called"
+    ctx.findings["R1"] = finding
+    state = "done" if passages else ("error" if finding.status == "error" else "nothing")
+    ctx.checklist.update("R1", state=state, searches=list(finding.queries), pages=len(finding.pages_read),
+                         note=finding.note)
+    return passages
+
+
 def _finish(ctx: RunContext, findings: dict[str, Finding]) -> None:
     for unit, finding in findings.items():
         if finding.status == "answered" and not finding.claim_ids:
@@ -318,4 +332,5 @@ def passage_claims(shown: Shown) -> list[VerifiedClaim]:
     return out
 
 
-__all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "passage_claims", "run_rounds"]
+__all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "passage_claims", "run_rounds",
+           "search_only"]

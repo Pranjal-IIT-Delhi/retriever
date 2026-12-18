@@ -250,7 +250,7 @@ def resp_encoding(content_type: str) -> str:
 async def _reader_fetch(ctx: RunContext, url: str, title_hint: str) -> Document | None:
     s = ctx.settings
     headers = {"Accept": "text/plain", "X-Return-Format": "text"}
-    if s.jina_api_key:
+    if s.jina_api_key and s.paid_search:  # paid search off: the free tier, never the key
         headers["Authorization"] = f"Bearer {s.jina_api_key}"
     resp = await ctx.http.get(f"https://r.jina.ai/{url}", headers=headers, timeout=s.fetch_timeout + 15)
     if resp.status_code != 200:

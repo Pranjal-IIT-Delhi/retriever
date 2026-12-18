@@ -13,6 +13,8 @@ For heavier use, add a Brave Search API key or point to a SearXNG instance.
 `web_scraping` decides whether scraping providers (ddgs, SearXNG) take part: off leaves only the
 search APIs with a key and Wikipedia's API; on asks the free ones first and keeps the search APIs
 with a key as the fallback; auto (the default) is the rule in `primary_providers`.
+`paid_search` false leaves out the search APIs that take a paid key (brave, exa, tavily, jina)
+everywhere, the fallback included.
 """
 
 from __future__ import annotations
@@ -483,8 +485,8 @@ API_PROVIDERS = ("brave", "exa", "tavily", "jina")
 
 
 def enabled_providers(s: Settings) -> list[str]:
-    """The providers in `search_providers` that can run: those with their key or server set, and,
-    with `web_scraping` off, none that scrapes."""
+    """The providers in `search_providers` that can run: those with their key or server set, with
+    `web_scraping` off none that scrapes, and with `paid_search` off none that takes a paid key."""
     available = {
         "brave": bool(s.brave_api_key),
         "searxng": bool(s.searxng_url),
@@ -495,7 +497,8 @@ def enabled_providers(s: Settings) -> list[str]:
         "ddgs": True,
     }
     return [p for p in s.search_providers if available.get(p)
-            and not (s.web_scraping == "off" and p in SCRAPING_PROVIDERS)]
+            and not (s.web_scraping == "off" and p in SCRAPING_PROVIDERS)
+            and not (not s.paid_search and p in API_PROVIDERS)]
 
 
 # Providers that search the whole web with a key or a server of the user's own. Wikipedia only
@@ -544,7 +547,14 @@ def fallback_providers(s: Settings, asked: list[str] | None = None) -> list[str]
 
 
 def scraping_note(s: Settings) -> str:
-    """A warning when `web_scraping` off leaves no web search at all: no search API key is set."""
+    """A warning when `web_scraping` off leaves no web search at all: no search API key is set, or
+    `paid_search` is off."""
+    if s.web_scraping == "off" and not s.paid_search:
+        if "wikipedia" in enabled_providers(s):
+            return ("Web scraping and paid search are both off, so only Wikipedia is searched. Turn one of them "
+                    "on (RETRIEVER_WEB_SCRAPING=on or RETRIEVER_PAID_SEARCH=true).")
+        return ("Web scraping and paid search are both off, so the web is not searched. Turn one of them on "
+                "(RETRIEVER_WEB_SCRAPING=on or RETRIEVER_PAID_SEARCH=true).")
     if s.web_scraping == "off" and "wikipedia" in s.search_providers and not any(
             p in API_PROVIDERS for p in enabled_providers(s)):
         return ("Web scraping is off and no search API key is set (brave, exa, tavily, jina), so only Wikipedia "

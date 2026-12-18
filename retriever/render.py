@@ -13,7 +13,7 @@ from __future__ import annotations
 import html
 from urllib.parse import quote as urlquote
 
-from .models import AnswerDraft, Finding, RunStats, SourceRef, VerifiedClaim
+from .models import AnswerDraft, Finding, Passage, RunStats, SourceRef, VerifiedClaim
 
 FRAGMENT_MAX_WORDS = 8
 NOT_FROM_SOURCES = "general definition, not from the sources"
@@ -290,6 +290,44 @@ def _render_no_answer(question: str, findings: list[Finding], stats: RunStats, n
         lines.append(f"- {f.question} — {f.status.replace('_', ' ')} (searched: {queries})")
     lines += ["", _stats_line(stats)]
     return "\n".join(lines) + "\n"
+
+
+SEARCH_ONLY_TEXT = ("Search only: the model was not called (mock_llm is on), so no answer was written. These are "
+                    "the passages found for the question, best first.")
+PASSAGE_CHARS = 400  # of each passage, shown on the search-only page
+
+
+def _excerpt(text: str, limit: int = PASSAGE_CHARS) -> str:
+    text = " ".join(text.split())
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def render_passages(question: str, passages: list[Passage], findings: list[Finding], stats: RunStats) -> str:
+    """The page for a search-only run (`mock_llm`): the passages found, each with its source, and
+    what was searched. Nothing on it was written or checked by a model."""
+    lines = [f"# {question}", "", f"> **{SEARCH_ONLY_TEXT}**", ""]
+    if passages:
+        lines += ["## Passages found", ""]
+        for n, p in enumerate(passages, 1):
+            lines.append(f"{n}. “{_excerpt(p.text)}” — [{p.title or p.url}]({p.url})")
+    else:
+        lines += ["No passage was found."]
+    lines += ["", "## What was searched", ""]
+    for f in findings:
+        queries = "; ".join(f.queries) if f.queries else "no queries"
+        lines.append(f"- {f.question} — {len(f.pages_read)} pages read"
+                     + (f", {f.note}" if f.note else "") + f" (searched: {queries})")
+    lines += ["", (f"<sub>{stats.searches} searches \u00b7 {stats.pages_fetched} pages read \u00b7 "
+                   f"{len(passages)} passages \u00b7 0 model calls \u00b7 {stats.seconds:.0f}s</sub>")]
+    return "\n".join(lines) + "\n"
+
+
+def render_passages_html(question: str, passages: list[Passage], stats: RunStats) -> str:
+    items = "".join(f'<li>“{_e(_excerpt(p.text))}” <a href="{html.escape(p.url)}" target="_blank" '
+                    f'rel="noopener noreferrer">{_e(p.title or p.url)}</a></li>' for p in passages)
+    return (f"<h1>{_e(question)}</h1><p class=tldr><strong>{_e(SEARCH_ONLY_TEXT)}</strong></p>"
+            f"<ol>{items}</ol><p class=stats>{stats.searches} searches · {stats.pages_fetched} pages read · "
+            f"{len(passages)} passages · 0 model calls</p>")
 
 
 # ---------------------------------------------------------------------------

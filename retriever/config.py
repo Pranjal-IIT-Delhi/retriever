@@ -161,6 +161,12 @@ class Settings(BaseSettings):
         "answer, states what the question assumes and asks follow-up questions, which code researches for the "
         "next round",
     )
+    mock_llm: bool = Field(
+        default=False,
+        description="Search only: discovery and extraction run (code makes the queries, searches, reads the pages "
+        "and selects the passages, as round 1 of rounds mode does), and the model is never called. The answer "
+        "lists the passages found with their sources instead of a written answer. No model server is needed",
+    )
     reader_model: str = Field(
         default="onnx-community/roberta-base-squad2-ONNX",
         description="Framework mode: the extractive reader (SQuAD 2.0, ONNX) on Hugging Face. Empty: no reader",
@@ -219,6 +225,12 @@ class Settings(BaseSettings):
         "and SearXNG are asked first, beside Wikipedia, and the search APIs with a key only when they found nothing "
         "or failed (the paid fallback). auto: free search runs beside the search APIs while fewer than 2 of them "
         "work, and is otherwise kept for search_fallback (see ddgs_primary)",
+    )
+    paid_search: bool = Field(
+        default=True,
+        description="Use the search APIs that take a key and charge for it (brave, exa, tavily, jina). false: they "
+        "are never asked, even as the fallback, and the Jina Reader is used without your key (its free, slower "
+        "tier); only free search (ddgs), a SearXNG server and Wikipedia's API search",
     )
     ddgs_backends: list[str] = Field(
         default_factory=lambda: list(DEFAULT_DDGS_BACKENDS),

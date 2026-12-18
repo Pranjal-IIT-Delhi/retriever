@@ -91,7 +91,7 @@ retriever                                              # the console: type guide
 | `retriever add ~/notes` | Search this folder before the web (see below) |
 | `--folder PATH` | Also search a folder for this question only |
 | `--sources local` / `--sources web` | Only your folders / only the web (default: folders first, then the web) |
-| `retriever` (no question) | The console: ask questions one after another. Type `guide` to see your settings and the commands that change them, all plain words: `scraping on\|off\|auto`, `budget large`, `set NAME VALUE`, `save` |
+| `retriever` (no question) | The console: ask questions one after another. Type `guide` to see your settings and the commands that change them, all plain words: `scraping on\|off\|auto`, `paid off`, `mock_llm on`, `budget large`, `set NAME VALUE`, `save`. `test` runs a question set from `evals/` with the live page grid and one report |
 | `retriever config set NAME VALUE` | Change a setting in the config file (`retriever config` lists them, `get` and `unset` too) |
 | `retriever setup` | Pick a hosted model, add a search key, set a default model budget |
 | `retriever doctor` | Check the model, search and page reading, and say how to fix what fails |
@@ -122,7 +122,7 @@ Most people need none. The three that matter, as environment variables or via `r
 | `RETRIEVER_LLM_MODEL` | the first chat model offered | `qwen/qwen-2.5-72b-instruct` |
 | `RETRIEVER_LLM_API_KEY` | none | your provider's key |
 
-`RETRIEVER_BUDGET` (`small`, `standard`, `large`) sets every model budget at once; search reads the same amount at any budget. `RETRIEVER_WEB_SCRAPING` (`auto`, `on`, `off`) decides whether search may scrape search engines' result pages: `off` uses only search APIs with a key and Wikipedia; `on` scrapes first and keeps the APIs as the fallback. Any setting can also be changed in the console (`guide` shows how, `save` keeps it) or with `retriever config set`. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
+`RETRIEVER_BUDGET` (`small`, `standard`, `large`) sets every model budget at once; search reads the same amount at any budget. `RETRIEVER_WEB_SCRAPING` (`auto`, `on`, `off`) decides whether search may scrape search engines' result pages: `off` uses only search APIs with a key and Wikipedia; `on` scrapes first and keeps the APIs as the fallback. `RETRIEVER_PAID_SEARCH=false` never asks the search APIs that charge (exa, tavily, jina, brave). `RETRIEVER_MOCK_LLM=true` runs search only: pages are searched and read, passages chosen, and the model is never called. Any setting can also be changed in the console (`guide` shows how, `save` keeps it) or with `retriever config set`. Every other setting is listed in [docs/configuration.md](docs/configuration.md).
 
 ## Optional upgrades
 
@@ -174,6 +174,8 @@ For your-files search, `evals/folder` holds the notes of a made-up company and `
 uv run --extra evals python evals/run_evals.py --questions evals/folder_questions.jsonl --folder evals/folder --budget small --llm-concurrency 1
 ```
 
+Every run ends in the same report: each question gets one outcome (correct, incorrect, needs review, no answer, not graded, failed) and the counts come in that order, with the time, tokens and model calls per question; every other measure is in the results file. `--search-only` runs a set with no model call and reports whether a passage states the expected value (found, not found, no passages). The console runs the same sets: type `test` in `retriever`, then `test simpleqa`.
+
 ## Project layout
 
 ```
@@ -200,6 +202,7 @@ retriever/
   cli.py        command line
   repl.py       the console (`retriever` with no question): `guide`, and plain-word commands for settings
   settings_edit.py  settings by name: parse, check, save to the config file, tell where a value comes from
+  suites.py     the question sets in evals/ run from the console (`test`), and the one report every run ends in
   web.py        local web page (`retriever web`), standard library only
   wizard.py     `retriever setup`
   doctor.py     `retriever doctor`

@@ -464,3 +464,6 @@ class Report(BaseModel):
     notices: list[str] = Field(
         default_factory=list, description="Fixed sentences shown above the answer: a subject not found, an assumption not confirmed"
     )
+    passages: list[Passage] = Field(
+        default_factory=list, description="Search only (mock_llm): the passages found, best first; no answer is written"
+    )

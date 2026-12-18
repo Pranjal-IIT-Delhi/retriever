@@ -110,3 +110,49 @@ async def test_off_with_no_key_warns_once_a_run(settings, monkeypatch):
     await search.web_search(ctx, "two")
     assert asked == ["wikipedia", "wikipedia"]
     assert [kind for kind, message in events if "Web scraping is off" in message] == ["warning"]
+
+
+# --- paid_search: the search APIs that take a paid key ------------------------------------------
+
+
+def test_paid_search_off_leaves_out_every_search_api(settings):
+    s = settings.model_copy(update={"search_providers": ["exa", "tavily", "jina", "brave", "wikipedia", "ddgs"],
+                                    "exa_api_key": "k", "tavily_api_key": "k", "jina_api_key": "k",
+                                    "brave_api_key": "k", "search_fallback": ["wikipedia", "ddgs"],
+                                    "paid_search": False})
+    from retriever.search import enabled_providers, fallback_providers
+
+    assert enabled_providers(s) == ["wikipedia", "ddgs"]
+    for scraping in ("auto", "on", "off"):
+        s.web_scraping = scraping
+        assert not {"exa", "tavily", "jina", "brave"} & set(enabled_providers(s) + fallback_providers(s, []))
+
+
+def test_paid_and_scraping_both_off_warns_only_wikipedia_is_left(settings):
+    from retriever.search import scraping_note
+
+    s = settings.model_copy(update={"search_providers": ["exa", "wikipedia", "ddgs"], "exa_api_key": "k",
+                                    "web_scraping": "off", "paid_search": False})
+    assert "only Wikipedia" in scraping_note(s)
+    s.search_providers = ["exa", "ddgs"]
+    assert "not searched" in scraping_note(s)
+
+
+@pytest.mark.asyncio
+async def test_paid_search_off_sends_no_key_to_the_jina_reader(settings):
+    import httpx
+
+    from retriever.context import RunContext
+    from retriever.fetch import _reader_fetch
+
+    seen = []
+
+    def handler(request):
+        seen.append(request.headers.get("Authorization"))
+        return httpx.Response(200, text="Some page text that is long enough.")
+
+    for paid in (True, False):
+        s = settings.model_copy(update={"jina_api_key": "secret", "paid_search": paid})
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+            await _reader_fetch(RunContext(settings=s, question="q", http=http), "https://x.org/a", "")
+    assert seen == ["Bearer secret", None]

@@ -9,6 +9,9 @@ A line is a command only when its first word is a command and the rest has that 
 file name...), and it does not end with "?". Anything else is a question: "set theory in one
 paragraph" and "mode of transport in Delhi?" are researched. `ask` in front forces a question.
 
+`test` lists the question sets in evals/ and `test NAME` runs one with the live board and the one
+report every run ends in (suites.py).
+
 A change lasts for the session until `save` writes it to the user config file (the one
 `retriever setup` writes). Line editing and Tab completion come from the standard library's readline
 where it exists (Linux, macOS); Windows gets the same console without completion.
@@ -32,10 +35,12 @@ from . import settings_edit as edit
 from .config import Settings, config_file
 
 # The settings `guide` changes by name: command, setting, the choices shown, what it does.
-SHORTCUTS = {"scraping": "web_scraping", "engines": "ddgs_backends", "budget": "budget", "mode": "mode",
-             "rerank": "rerank"}
+SHORTCUTS = {"scraping": "web_scraping", "paid": "paid_search", "mock_llm": "mock_llm", "engines": "ddgs_backends",
+             "budget": "budget", "mode": "mode", "rerank": "rerank"}
 CHANGE = [
     ("scraping", "on | off | auto", "may search scrape engines' result pages"),
+    ("paid", "on | off", "may search use APIs that charge"),
+    ("mock_llm", "on | off", "on: search only, no model call"),
     ("engines", "yandex, bing, ...", "the free search engines"),
     ("budget", "small | standard | large", "how much the model may do"),
     ("mode", "plan | rounds | framework", "how research runs"),
@@ -43,6 +48,7 @@ CHANGE = [
     ("set", "NAME VALUE", "any other setting"),
 ]
 MORE = [
+    ("test [SET] [N]", "run a question set with the live grid, then its report"),
     ("settings [WORD]", "every setting (or those whose name holds WORD)"),
     ("show NAME", "one setting in full"),
     ("providers", "which search providers run first, which wait"),
@@ -56,15 +62,17 @@ MORE = [
     ("quit", "leave (or Ctrl+D)"),
 ]
 SCRAPING_SHORT = {
-    "auto": "free engines join while fewer than 2 API keys work",
+    "auto": "free engines join under 2 working API keys",
     "on": "free engines first, API keys as the fallback",
     "off": "API keys and Wikipedia only, no scraping",
 }
 ALONE = {"guide", "help", "save", "providers", "folders", "doctor", "config", "quit", "exit", "q", "?"}
-WORDS = sorted(ALONE | set(SHORTCUTS) | {"settings", "show", "get", "set", "reset", "unset", "write", "ask"})
+WORDS = sorted(ALONE | set(SHORTCUTS) | {"settings", "show", "get", "set", "reset", "unset", "write", "ask", "test", "tests",
+                                       "mock", "paid_search"})
 COMMANDS = WORDS  # Tab completion
 NAME_COMMANDS = ("show", "get", "set", "reset", "unset", "settings")
-ALIASES = {"help": "guide", "?": "guide", "get": "show", "exit": "quit", "q": "quit"}
+ALIASES = {"help": "guide", "?": "guide", "get": "show", "exit": "quit", "q": "quit", "tests": "test",
+           "mock": "mock_llm", "paid_search": "paid"}
 FILE_LIKE = re.compile(r"[\\/]|\.(md|markdown|txt)$", re.IGNORECASE)
 
 
@@ -95,7 +103,10 @@ def parse_command(line: str) -> tuple[str, list[str]] | None:
         return None
     if word in ALONE:
         fits = not rest
-    elif word in SHORTCUTS:
+    elif command == "test":
+        # `test`, `test SET` or `test SET N`; one word is taken as a set (an unknown one is refused with the names)
+        fits = len(rest) <= 1 or (len(rest) == 2 and rest[1].isdigit())
+    elif command in SHORTCUTS:
         if word == "engines":
             from .search import DDGS_ENGINES
 
@@ -176,8 +187,11 @@ class Repl:
         self.session = trial
         self.say(f"[bold]{name}[/bold] → {escape(edit.show(name, getattr(self.settings, name)))}   "
                  "[dim]for this session · type save to keep it[/dim]")
-        if name == "web_scraping":
+        if name in ("web_scraping", "paid_search"):
             self._scraping_line()
+        elif name == "mock_llm":
+            self.say("search only: questions search and read pages, and the model is never called" if value
+                     else "the model reads the passages and writes the answer", "dim")
 
     def cmd_guide(self, rest: list[str]) -> None:
         self.out.print(guide_view(self.settings, self.session))
@@ -275,9 +289,39 @@ class Repl:
     def _scraping_line(self) -> None:
         from .search import scraping_note
 
-        self.say(SCRAPING_SHORT[self.settings.web_scraping], "dim")
+        self.say(SCRAPING_SHORT[self.settings.web_scraping]
+                 + ("" if self.settings.paid_search else " · paid search off"), "dim")
         if scraping_note(self.settings):
-            self.say(NO_WEB, "yellow")
+            self.say(no_web_line(self.settings), "yellow")
+
+    def cmd_paid(self, rest: list[str]) -> None:
+        self._shortcut("paid_search", rest)
+
+    def cmd_mock_llm(self, rest: list[str]) -> None:
+        self._shortcut("mock_llm", rest)
+
+    def cmd_test(self, rest: list[str]) -> None:
+        from . import suites
+        from .endpoint import NoModelServer
+
+        sets = suites.question_sets()
+        if not sets:
+            self.say(suites.no_sets_line(), "yellow")
+            return
+        if not rest:
+            self.out.print(_heading("Question sets"))
+            self.out.print(Padding(suites.sets_table(sets), (0, 0, 0, 2)))
+            self.say("Type test NAME to run one, test NAME 5 for its first 5. It runs with your settings as they "
+                     "are now" + (": mock_llm is on, so search only." if self.settings.mock_llm
+                                  else "; mock_llm on runs it search only, with no model call."), "dim")
+            return
+        name = rest[0].lower()
+        if name not in sets:
+            raise edit.SettingError(f"No question set named {name}. The sets: {', '.join(sets)}")
+        try:
+            suites.run_set(self.out, self.settings, name, int(rest[1]) if len(rest) > 1 else None)
+        except NoModelServer as exc:
+            self.say(escape(str(exc)), "red")
 
     def cmd_engines(self, rest: list[str]) -> None:
         self._shortcut("ddgs_backends", rest)
@@ -347,7 +391,7 @@ def providers_table(settings: Settings) -> Table:
     """Each provider in search_providers: what it is, and whether it is asked first, as the
     fallback, or not at all (and why), under the current web_scraping."""
     from .context import RunContext
-    from .search import SCRAPING_PROVIDERS, enabled_providers, fallback_providers, primary_providers
+    from .search import API_PROVIDERS, SCRAPING_PROVIDERS, enabled_providers, fallback_providers, primary_providers
 
     first = primary_providers(RunContext(settings=settings, question=""))
     backup = fallback_providers(settings, first)
@@ -362,6 +406,8 @@ def providers_table(settings: Settings) -> Table:
             role = "[cyan]fallback[/cyan]"
         elif name in enabled:
             role = "[dim]not asked[/dim]"
+        elif not settings.paid_search and name in API_PROVIDERS:
+            role = "[yellow]off: paid search is off[/yellow]"
         elif settings.web_scraping == "off" and name in SCRAPING_PROVIDERS:
             role = "[yellow]off: web scraping is off[/yellow]"
         elif name in PROVIDER_KINDS:
@@ -390,7 +436,15 @@ def _heading(text: str) -> Text:
     return Text(text, style="bold cyan")
 
 
-NO_WEB = "Only Wikipedia is searched: add a search API key, or type scraping on."
+def no_web_line(settings: Settings) -> str:
+    """What to type when the web is not searched (search.scraping_note says why)."""
+    if not settings.paid_search:
+        return "Only Wikipedia is searched: type paid on, or scraping on."
+    return "Only Wikipedia is searched: add a search API key, or type scraping on."
+
+
+MODES = {"plan": "the model plans", "rounds": "one model call a round, experimental",
+         "framework": "templates, experimental"}
 
 
 def current_rows(settings: Settings, session: dict[str, Any]) -> list[tuple[str, str, str]]:
@@ -404,6 +458,8 @@ def current_rows(settings: Settings, session: dict[str, Any]) -> list[tuple[str,
     model = settings.llm_model or "found automatically"
     if settings.llm_base_url:
         model += f" at {settings.llm_base_url}"
+    where = edit.source("mode", session, settings)
+    mode_note = MODES[settings.mode] + {"default": " · default", "session": ""}.get(where, f" · from {where}")
     folders = f"{len(settings.folders)} folder{'s' if len(settings.folders) != 1 else ''}" if settings.folders else "no folders"
 
     def mark(name: str) -> str:
@@ -411,13 +467,17 @@ def current_rows(settings: Settings, session: dict[str, Any]) -> list[tuple[str,
 
     return [
         ("web scraping", settings.web_scraping + mark("web_scraping"), SCRAPING_SHORT[settings.web_scraping]),
+        ("paid search", ("on" if settings.paid_search else "off") + mark("paid_search"),
+         "exa, tavily, jina, brave if keyed" if settings.paid_search else "no API that charges is asked"),
         ("search", search, f"then {', '.join(backup)} if nothing is found" if backup else "asked on every search"),
         ("free engines", ", ".join(settings.ddgs_backends) + mark("ddgs_backends"),
          "used by ddgs" if "ddgs" in first + backup else "not used: ddgs is off"),
         ("budget", settings.budget + mark("budget"), f"up to {settings.max_llm_calls} model calls a question"),
-        ("mode", settings.mode + mark("mode"), "the default" if settings.mode == "plan" else "experimental"),
+        ("mode", settings.mode + mark("mode"), mode_note),
+        ("mock llm", ("on" if settings.mock_llm else "off") + mark("mock_llm"),
+         "search only, no model call" if settings.mock_llm else "the model writes the answer"),
         ("reranker", settings.rerank + mark("rerank"), "re-scores passages" if settings.rerank != "off" else "off"),
-        ("model", model + mark("llm_model"), ""),
+        ("model", model + mark("llm_model"), "not called: mock llm is on" if settings.mock_llm else ""),
         ("sources", settings.sources + mark("sources"), folders),
     ]
 
@@ -431,7 +491,7 @@ def guide_view(settings: Settings, session: dict[str, Any]) -> Group:
         parts.append(Padding(Text(f"• changed this session ({len(session)}): type save to keep "
                                   f"{'it' if len(session) == 1 else 'them'}", style="green"), (0, 0, 0, 2)))
     if scraping_note(settings):
-        parts.append(Padding(Text(NO_WEB, style="yellow"), (0, 0, 0, 2)))
+        parts.append(Padding(Text(no_web_line(settings), style="yellow"), (0, 0, 0, 2)))
     parts += ["", _heading("Change them"), Padding(_rows(CHANGE), (0, 0, 0, 2)),
               "", _heading("More"), Padding(_rows(MORE), (0, 0, 0, 2)),
               "", Text("Anything else you type is a question to research.", style="dim")]
@@ -455,8 +515,12 @@ def install_completion() -> None:
             options = [n for n in edit.names() if n.startswith(text)]
         elif first == "set" and len(words) >= 2 and words[1] in edit.names():
             options = [c for c in edit.choices(words[1]) if c.startswith(text)]
-        elif first in SHORTCUTS:
-            options = [c for c in edit.choices(SHORTCUTS[first]) if c.startswith(text)]
+        elif ALIASES.get(first, first) in SHORTCUTS:
+            options = [c for c in edit.choices(SHORTCUTS[ALIASES.get(first, first)]) if c.startswith(text)]
+        elif ALIASES.get(first, first) == "test" and len(words) <= 2:
+            from .suites import question_sets
+
+            options = [n for n in question_sets() if n.startswith(text)]
         else:
             options = []
         return options[state] if state < len(options) else None

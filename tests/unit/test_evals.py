@@ -578,3 +578,28 @@ async def test_the_runner_hands_the_pipeline_its_board_and_sums_a_question_up_in
     assert line.startswith("correct, answered: Ada Ada") and "..." in line
     assert line.endswith("(3,200 tokens, 2 model calls, 41.0 s)")
     assert run_evals.result_line({"answered": False, "short_answer": ""}).startswith("ungraded, no answer: -")
+
+
+async def test_a_search_only_run_is_graded_on_its_passages_with_no_model_call(settings, monkeypatch):
+    """mock_llm: no model is called, and a question counts as found when a passage states its value."""
+    from retriever.pipeline import ResearchPipeline
+    from tests.conftest import FakeTools
+    from tests.unit.test_rounds import PAGES, hits
+    from tests.unit.test_search_only import NoModel
+
+    run_evals = load_run_evals()
+    settings.mock_llm = True
+    tools = FakeTools({}, PAGES, default=hits("https://a.org/alpha", "https://n.org/northwind"))
+    monkeypatch.setattr(run_evals, "ResearchPipeline",
+                        lambda s, on_event=None: ResearchPipeline(s, llm=NoModel(), tools=tools))
+    item = {"id": "alpha", "kind": "fact", "question": "When was the Alpha Engine released?",
+            "expected_any": ["March 2019"]}
+    row = await run_evals.evaluate(item, settings)
+    assert row["search_only"] and row["found"] is True and row["found_in"] and row["llm_calls"] == 0
+    assert run_evals.result_line(row).startswith("found (passage ")
+    missed = await run_evals.evaluate({**item, "id": "x", "expected_any": ["1850"]}, settings)
+    assert missed["found"] is False
+    ungraded = await run_evals.evaluate({"id": "h", "kind": "long_tail", "question": item["question"]}, settings)
+    assert ungraded["found"] is None
+    summary = run_evals.summarize([row, missed, ungraded], settings)
+    assert summary["outcomes"] == {"found": 1, "not found": 1, "no passages": 0, "not graded": 1, "failed": 0}
