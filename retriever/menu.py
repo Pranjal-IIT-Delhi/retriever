@@ -4,10 +4,11 @@ Press Enter on an empty line (or type `guide`) and the menu opens in place: each
 current value. Up and Down move, Enter (or Right) opens a setting's choices just below it, Enter picks
 one, Esc closes them. A pick is saved to the config file at once, so there is no save step.
 
-- search type: paid, web scraping or auto (both). After paid or auto, the search APIs whose key is
-  set are listed to tick on or off; Wikipedia is always searched.
+- search with: Wikipedia, always, and the search APIs whose key is set, each ticked on or off. With
+  none ticked (or no key set), web scraping does the search: free search engines, no API that charges.
+- llm: the model picked below, or mock (search only, no model call).
 - model: the models the model server lists for your key, each with its limits, to pick from.
-- Tests: the question sets, with the model on or off and how many questions; Enter runs one.
+- Tests: the question sets and how many questions; a run follows the settings above.
 
 Esc leaves the menu for the prompt, where any line is still a question to research and every typed
 command still works. The reranker and the free search engines are not in the menu: they keep their
@@ -42,21 +43,15 @@ API_KEYS = {"brave": "brave_api_key", "exa": "exa_api_key", "tavily": "tavily_ap
 
 # (label, key, kind) of the menu's rows, in order
 ROWS = [
-    ("search type", "search_type", "setting"),
     ("search with", "search_with", "providers"),
-    ("mock llm", "mock_llm", "setting"),
+    ("llm", "mock_llm", "llm"),
+    ("model", "llm_model", "models"),
     ("mode", "mode", "setting"),
     ("budget", "budget", "setting"),
     ("sources", "sources", "setting"),
-    ("model", "llm_model", "models"),
     ("Tests", "tests", "tests"),
 ]
-LABELS = {"web_scraping": "web scraping"}
 NOTES = {
-    "search_type": {"auto": "both: search APIs, and free engines while under 2 APIs work",
-                    "paid": "search APIs with your keys, and Wikipedia; no scraping",
-                    "web_scraping": "free search engines and Wikipedia; no API that charges"},
-    "mock_llm": {"on": "search only, no model call", "off": "the model writes the answer"},
     "sources": {"auto": "your folders, then the web", "local": "your folders only", "web": "the web only"},
     "budget": {"small": "up to 20 model calls a question", "standard": "up to 50 model calls a question",
                "large": "up to 120 model calls a question"},
@@ -73,7 +68,7 @@ class Row:
 @dataclass
 class Menu:
     """The menu's state; `press` moves it, `view` draws it. `outcome` is set when the menu closes
-    with something to do at the prompt: ("run", set, limit, llm)."""
+    with something to do at the prompt: ("run", set, limit, llm), llm being the llm row's choice."""
 
     repl: Repl
     open: str | None = None  # the key of the row whose choices are shown
@@ -82,7 +77,6 @@ class Menu:
     ticked: set[str] = field(default_factory=set)  # search APIs being picked
     models: list[tuple[str, str]] | None = None  # (id, limits) from the model server
     models_from: str = ""  # the server they came from
-    llm: bool = True  # Tests: the model on or off for the run
     count: int = 0  # Tests: index in QUESTION_COUNTS
     status: list[tuple[str, str]] = field(default_factory=list)
     done: bool = False
@@ -90,7 +84,6 @@ class Menu:
     fetch_models: Callable[[Any], tuple[str, list[tuple[str, str]] | None]] | None = None
 
     def __post_init__(self) -> None:
-        self.llm = not self.repl.settings.mock_llm
         self.fetch_models = self.fetch_models or fetch_models
 
     @property
@@ -106,10 +99,12 @@ class Menu:
             return edit.choices(row.key)
         if row.kind == "providers":
             return ["wikipedia", *API_KEYS]
+        if row.kind == "llm":
+            return [self.settings.llm_model or "the model", "mock"]
         if row.kind == "models":
             return [m for m, _ in self.models or []]
         if row.kind == "tests":
-            return ["llm", "how many", *self.sets()]
+            return ["how many", *self.sets()]
         return []
 
     def sets(self) -> list[str]:
@@ -125,6 +120,9 @@ class Menu:
         return [p for p, key in API_KEYS.items() if getattr(self.settings, key)]
 
     def searched_apis(self) -> list[str]:
+        """The search APIs ticked on: listed in search_providers, keyed, and paid search on."""
+        if not self.settings.paid_search:
+            return []
         return [p for p in self.settings.search_providers if p in API_KEYS and p in self.keyed()]
 
     # --- keys ---
@@ -158,14 +156,11 @@ class Menu:
             self.pick(row, options)
 
     def cycles(self, row: Row) -> bool:
-        """On the Tests rows llm and how many, Left and Right change the value."""
-        return row.kind == "tests" and self.sub < 2
+        """On the Tests row how many, Left and Right change the value."""
+        return row.kind == "tests" and self.sub == 0
 
     def cycle(self, step: int) -> None:
-        if self.sub == 0:
-            self.llm = not self.llm
-        else:
-            self.count = (self.count + step) % len(QUESTION_COUNTS)
+        self.count = (self.count + step) % len(QUESTION_COUNTS)
 
     def choose_row(self, row: Row) -> None:
         if row.kind == "providers":
@@ -182,26 +177,23 @@ class Menu:
         options = self.choices(row)
         self.open = row.key
         if row.kind == "tests":
-            self.sub = 2 if len(options) > 2 else 0
+            self.sub = 1 if len(options) > 1 else 0
             if not self.sets():
                 from .suites import no_sets_line
 
                 self.status = [(no_sets_line(), "yellow")]
+            return
+        if row.kind == "llm":
+            self.sub = 1 if self.settings.mock_llm else 0
             return
         current = self.value(row.key)
         self.sub = options.index(current) if current in options else 0
 
     def open_providers(self) -> None:
         """The search APIs with a key, to tick; Wikipedia is always searched."""
-        kind = self.settings.search_type
-        if kind == "web_scraping":
-            self.status = [(("Search type is web scraping: free search engines and Wikipedia. Pick paid or auto "
-                             "to search with your API keys."), "dim")]
-            return
         if not self.keyed():
-            self.status = [("No search API key is set (brave, exa, tavily, jina), so "
-                            + ("only Wikipedia is searched. Pick auto or web scraping to search the web."
-                               if kind == "paid" else "web scraping does the search, with Wikipedia."), "yellow")]
+            self.status = [(("No search API key is set (brave, exa, tavily, jina), so web scraping does the search, "
+                             "with Wikipedia. Add a key with `retriever setup` to pick search APIs here."), "yellow")]
             return
         self.open = "search_with"
         self.cursor = next(i for i, row in enumerate(self.rows) if row.key == "search_with")
@@ -218,14 +210,17 @@ class Menu:
 
     def pick(self, row: Row, options: list[str]) -> None:
         if row.kind == "tests":
-            if self.sub < 2:
+            if self.sub == 0:
                 self.cycle(1)
                 return
-            self.outcome = ("run", options[self.sub], QUESTION_COUNTS[self.count], self.llm)
+            self.outcome = ("run", options[self.sub], QUESTION_COUNTS[self.count], not self.settings.mock_llm)
             self.done = True
             return
         if row.kind == "providers":  # Enter keeps the ticks
             self.keep_providers()
+            return
+        if row.kind == "llm":
+            self.keep({"mock_llm": self.sub == 1})
             return
         if row.kind == "models":
             changes: dict[str, Any] = {"llm_model": options[self.sub]}
@@ -233,25 +228,21 @@ class Menu:
                 changes["llm_base_url"] = self.models_from  # the local server the list came from
             self.keep(changes)
             return
-        value = edit.parse_value(row.key, options[self.sub])
-        if not self.keep({row.key: value}):
-            return
-        if row.key == "search_type" and value in ("paid", "auto"):
-            saved = self.status
-            self.open_providers()  # then which search APIs, when there are keys to pick from
-            if self.open:
-                self.status = [*saved, ("Tick the search APIs to use with Space, then Enter.", "dim")]
-            else:  # its own line says what is searched
-                self.status = [*(line for line in saved if not line[0].startswith("Only Wikipedia")), *self.status]
+        self.keep({row.key: edit.parse_value(row.key, options[self.sub])})
 
     def keep_providers(self) -> None:
+        """The ticked search APIs and Wikipedia, nothing else; none ticked: web scraping and Wikipedia."""
+        apis = [p for p in API_KEYS if p in self.ticked]
+        if not apis:
+            self.keep({"paid_search": False, "web_scraping": "on"})
+            return
         current = list(self.settings.search_providers)
         keyed = self.keyed()  # a provider with no key stays listed, so adding its key later turns it on
         chosen = [p for p in current if p not in keyed or p in self.ticked]
-        chosen += [p for p in API_KEYS if p in self.ticked and p not in chosen]
+        chosen += [p for p in apis if p not in chosen]
         if "wikipedia" not in chosen:
             chosen.append("wikipedia")
-        self.keep({"search_providers": chosen})
+        self.keep({"search_providers": chosen, "paid_search": True, "web_scraping": "off"})
 
     def keep(self, changes: dict[str, Any]) -> bool:
         """Save these settings to the config file now; False (and the reason shown) when refused."""
@@ -269,26 +260,32 @@ class Menu:
         """The value shown for a row, and the note after it."""
         s = self.settings
         if row.kind == "providers":
-            apis = self.searched_apis() if s.search_type != "web_scraping" else []
-            if s.search_type == "paid" and not apis:
-                return "wikipedia", "no search API key is set: only Wikipedia"
-            scraping = s.search_type != "paid"
-            value = ", ".join(["wikipedia", *apis]) + (" + web scraping" if scraping else "")
-            return value, "Enter to pick the search APIs" if self.keyed() and s.search_type != "web_scraping" else ""
+            apis = self.searched_apis()
+            if not apis:
+                return "web scraping, wikipedia", ("Enter to pick search APIs instead" if self.keyed()
+                                                   else "no search API key is set")
+            value = ", ".join([*apis, "wikipedia"]) + (" + web scraping" if s.web_scraping != "off" else "")
+            return value, "Enter to tick search APIs on or off"
+        if row.kind == "llm":
+            if s.mock_llm:
+                return "mock", "search only, no model call"
+            return s.llm_model or "the model", "the model below writes the answer"
         if row.kind == "models":
             model = s.llm_model or "found automatically"
             limits = dict(self.models or []).get(s.llm_model, "")
             where = s.llm_base_url.split("//")[-1].split("/")[0] if s.llm_base_url else "a local server"
+            if s.mock_llm:
+                return model, "not used: llm is mock"
             return model, " · ".join(p for p in (limits, where) if p)
         if row.kind == "tests":
-            return f"{len(self.sets())} question sets", "run one with the live grid, then its report"
+            return f"{len(self.sets())} question sets", "run one with the settings above, then its report"
         value = self.value(row.key)
         notes = NOTES.get(row.key, {})
         if row.key == "mode":
             from .repl import MODES
 
             notes = MODES
-        return LABELS.get(value, value), notes.get(value, "")
+        return value, notes.get(value, "")
 
     def view(self) -> Group:
         table = Table.grid(padding=(0, 2))
@@ -323,13 +320,11 @@ class Menu:
             found = question_sets()
             count = QUESTION_COUNTS[self.count]
             lines = [
-                (Text("llm", style=self._chosen(0)), Text("‹ on ›" if self.llm else "‹ off ›", style="cyan"),
-                 "the model answers" if self.llm else "search only, no model call"),
-                (Text("how many", style=self._chosen(1)), Text(f"‹ {count or 'all'} ›", style="cyan"),
+                (Text("how many", style=self._chosen(0)), Text(f"‹ {count or 'all'} ›", style="cyan"),
                  "the first of each set" if count else "every question in the set"),
             ]
             lines += [(Text(name, style=self._chosen(j)), Text(str(count_questions(found[name])), style="dim"),
-                       ABOUT.get(name, "")) for j, name in enumerate(options[2:], start=2)]
+                       ABOUT.get(name, "")) for j, name in enumerate(options[1:], start=1)]
         elif row.kind == "providers":
             keyed = self.keyed()
             for j, name in enumerate(options):
@@ -337,6 +332,11 @@ class Menu:
                 note = "always searched" if name == "wikipedia" else "key set" if name in keyed else "no key set"
                 style = self._chosen(j) or ("" if name in keyed or name == "wikipedia" else "dim")
                 lines.append(("", Text(f"{box} {name}", style=style), note))
+        elif row.kind == "llm":
+            for j, option in enumerate(options):
+                on = (j == 1) == self.settings.mock_llm
+                note = "search only, no model call" if j == 1 else "the model writes the answer"
+                lines.append(("", Text(f"{'●' if on else '○'} {option}", style=self._chosen(j)), note))
         elif row.kind == "models":
             current = self.settings.llm_model
             for j, (name, limits) in enumerate(self.models or []):
@@ -350,7 +350,7 @@ class Menu:
                 notes = MODES
             current = self.value(row.key)
             for j, option in enumerate(options):
-                lines.append(("", Text(f"{'●' if option == current else '○'} {LABELS.get(option, option)}",
+                lines.append(("", Text(f"{'●' if option == current else '○'} {option}",
                                        style=self._chosen(j)), notes.get(option, "")))
         rows = [(Text("▸", style="bold cyan") if j == self.sub else Text(" "), *line) for j, line in enumerate(lines)]
         if len(rows) <= SHOWN_OPTIONS:
@@ -370,7 +370,7 @@ class Menu:
         if self.open == "search_with":
             return "  ↑↓ move · Space tick · Enter keep · Esc cancel"
         if self.open == "tests":
-            return "  ↑↓ move · ←→ change llm and how many · Enter run a set · Esc close"
+            return "  ↑↓ move · ←→ change how many · Enter run a set · Esc close"
         if self.open:
             return "  ↑↓ move · Enter choose and save · Esc close"
         return "  ↑↓ move · Enter open · Esc back to the prompt, where you type a question"

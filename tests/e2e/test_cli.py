@@ -23,12 +23,21 @@ def fake():
         yield services
 
 
+def pick_model(config_dir) -> None:
+    """The model is read from the config file only, as the console's menu saves it."""
+    config_dir.mkdir(parents=True, exist_ok=True)
+    path = config_dir / "config.env"
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    if "RETRIEVER_LLM_MODEL=" not in text:
+        path.write_text(text + "RETRIEVER_LLM_MODEL=fake-model\n", encoding="utf-8")
+
+
 def run(fake: FakeServices, home, *args: str, mode: str | None = "plan") -> subprocess.CompletedProcess:
+    pick_model(home / "config")
     env = {k: v for k, v in os.environ.items() if not k.startswith("RETRIEVER_")}
     env.update({
         "RETRIEVER_CONFIG_DIR": str(home / "config"),
         "RETRIEVER_LLM_BASE_URL": f"{fake.base}/v1",
-        "RETRIEVER_LLM_MODEL": "fake-model",
         "RETRIEVER_MODE": "plan",  # these tests drive the plan path; test_rounds_is_the_default runs rounds
         "RETRIEVER_LLM_API_KEY": "not-needed",
         "RETRIEVER_SEARCH_PROVIDERS": '["searxng"]',
@@ -114,11 +123,11 @@ def test_in_auto_mode_a_question_the_files_answer_does_not_read_web_pages(fake, 
 
 def test_the_console_changes_a_setting_then_answers_with_it(fake, tmp_path):
     """`retriever` with no question, its lines piped in: two settings, a question, save, quit."""
+    pick_model(tmp_path / "config")
     env = {k: v for k, v in os.environ.items() if not k.startswith("RETRIEVER_")}
     env.update({
         "RETRIEVER_CONFIG_DIR": str(tmp_path / "config"),
         "RETRIEVER_LLM_BASE_URL": f"{fake.base}/v1",
-        "RETRIEVER_LLM_MODEL": "fake-model",
         "RETRIEVER_MODE": "plan",  # these tests drive the plan path; test_rounds_is_the_default runs rounds
         "RETRIEVER_SEARCH_PROVIDERS": '["searxng"]',
         "RETRIEVER_SEARCH_FALLBACK": "[]",

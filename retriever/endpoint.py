@@ -2,7 +2,8 @@
 
 With no configuration, retriever looks for a model server running on this computer
 (Ollama, LM Studio, llama.cpp, vLLM) and uses the first chat model it offers. A configured
-`RETRIEVER_LLM_BASE_URL` / `RETRIEVER_LLM_MODEL` always wins.
+`RETRIEVER_LLM_BASE_URL` and the model picked in the console (the config file's `RETRIEVER_LLM_MODEL`)
+always win.
 """
 
 from __future__ import annotations
@@ -131,11 +132,13 @@ async def _resolve(settings: Settings, http: httpx.AsyncClient) -> Endpoint:
         if models is None:
             raise NoModelServer(
                 f"Could not reach a model server at {url}.\n"
-                "Check that it is running, or set RETRIEVER_LLM_MODEL if the server cannot list its models."
+                "Check that it is running, or name the model with `retriever config set llm_model NAME` if the "
+                "server cannot list its models."
             )
         model = choose_model(models)
         if not model:
-            raise NoModelServer(f"The server at {url} offers no chat model. Set RETRIEVER_LLM_MODEL.")
+            raise NoModelServer(f"The server at {url} offers no chat model. "
+                                "Name one with `retriever config set llm_model NAME`.")
         return Endpoint(url, model, key, "configured server, model picked automatically", models)
 
     found = await detect_local_servers(http)

@@ -18,7 +18,7 @@ from typing import Any
 
 from pydantic import TypeAdapter, ValidationError
 
-from .config import BUDGET_PRESETS, Settings, config_file, load_settings
+from .config import BUDGET_PRESETS, CONSOLE_ONLY, Settings, config_file, load_settings
 
 # Settings whose values are never printed in full.
 SECRET_SUFFIXES = ("_api_key",)
@@ -146,6 +146,8 @@ def source(name: str, session: dict[str, Any], settings: Settings | None = None)
     key = env_name(name)
     if name in session:
         return "session"
+    if name in CONSOLE_ONLY:  # only the config file is read for it
+        return "config file" if key in _read_env_file(config_file()) else "default"
     if any(k.upper() == key for k in os.environ):
         return "environment"
     if key in _read_env_file(Path(".env")):
@@ -188,6 +190,8 @@ def unset(names_: list[str]) -> Path:
 def overridden(name: str) -> str:
     """Where a saved value would be hidden from: an environment variable or ./.env, else ""."""
     key = env_name(name)
+    if name in CONSOLE_ONLY:
+        return ""
     if any(k.upper() == key for k in os.environ):
         return f"the environment variable {key}"
     if key in _read_env_file(Path(".env")):

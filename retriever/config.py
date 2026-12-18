@@ -119,11 +119,6 @@ BUDGET_PRESETS: dict[str, dict[str, int]] = {
 }
 
 
-# search_type -> (web_scraping, paid_search)
-SEARCH_TYPES: dict[str, tuple[str, bool]] = {"auto": ("auto", True), "paid": ("off", True),
-                                             "web_scraping": ("on", False)}
-
-
 def config_dir() -> Path:
     """Per-user folder for the config file written by `retriever setup`."""
     if override := os.environ.get("RETRIEVER_CONFIG_DIR"):
@@ -150,7 +145,9 @@ class Settings(BaseSettings):
     # --- Language model (any OpenAI-compatible server: Ollama, LM Studio, vLLM, llama.cpp, OpenRouter, OpenAI) ---
     llm_base_url: str = Field(default="", description="Empty: detect a local server automatically")
     llm_api_key: str = "not-needed"
-    llm_model: str = Field(default="", description="Empty: use the first chat model the server offers")
+    llm_model: str = Field(default="", description="Empty: use the first chat model the server offers. Picked in "
+                           "the console's menu (or `retriever config set llm_model NAME`) and read from the config "
+                           "file only: RETRIEVER_LLM_MODEL in ./.env or the environment is ignored")
     llm_concurrency: int = Field(default=4, ge=1, le=64, description="Model calls allowed in flight at once")
     llm_timeout: float = Field(default=180.0, ge=5)
     llm_rate_limit_wait: float = Field(
@@ -236,14 +233,6 @@ class Settings(BaseSettings):
         description="Use the search APIs that take a key and charge for it (brave, exa, tavily, jina). false: they "
         "are never asked, even as the fallback, and the Jina Reader is used without your key (its free, slower "
         "tier); only free search (ddgs), a SearXNG server and Wikipedia's API search",
-    )
-    search_type: Literal["auto", "paid", "web_scraping"] = Field(
-        default="auto",
-        description="How the web is searched, in one choice. paid: the search APIs with a key (brave, exa, tavily, "
-        "jina) and Wikipedia, no scraping (web_scraping off, paid_search on); web_scraping: free search (ddgs), a "
-        "SearXNG server and Wikipedia, no API that charges (web_scraping on, paid_search off); auto: both, free "
-        "search joining while fewer than 2 search APIs work (web_scraping auto, paid_search on). web_scraping or "
-        "paid_search set on their own win over it, and it then shows what they amount to",
     )
     ddgs_backends: list[str] = Field(
         default_factory=lambda: list(DEFAULT_DDGS_BACKENDS),
@@ -507,18 +496,33 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _apply_budget(self) -> Settings:
-        if self.model_fields_set & {"web_scraping", "paid_search"}:  # the finer settings win
-            self.search_type = ("paid" if self.web_scraping == "off" and self.paid_search
-                                else "web_scraping" if not self.paid_search else "auto")
-        else:
-            self.web_scraping, self.paid_search = SEARCH_TYPES[self.search_type]
         for name, value in BUDGET_PRESETS[self.budget].items():
             if name not in self.model_fields_set:
                 setattr(self, name, value)
         return self
 
 
+# Settings picked only in the console (its menu, `set`, `retriever config set`, `retriever setup`), so they
+# live in the config file alone: RETRIEVER_LLM_MODEL in ./.env or the environment is not read, so it can't
+# quietly win over the model picked in the menu.
+CONSOLE_ONLY = ("llm_model",)
+
+
+def config_value(name: str) -> str | None:
+    """`name` as the config file has it, or None."""
+    from dotenv import dotenv_values
+
+    path = config_file()
+    if not path.exists():
+        return None
+    return dotenv_values(path, encoding="utf-8").get(f"RETRIEVER_{name.upper()}")
+
+
 def load_settings(**overrides) -> Settings:
-    """Settings from the user config file, `./.env`, `RETRIEVER_*` variables, then `overrides`."""
+    """Settings from the user config file, `./.env`, `RETRIEVER_*` variables, then `overrides`;
+    CONSOLE_ONLY settings from the config file and `overrides` only."""
     overrides = {k: v for k, v in overrides.items() if v is not None}
+    for name in CONSOLE_ONLY:
+        if name not in overrides:
+            overrides[name] = config_value(name) or Settings.model_fields[name].default
     return Settings(_env_file=(config_file(), Path(".env")), **overrides)

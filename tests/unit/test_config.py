@@ -55,33 +55,27 @@ def test_explicit_values_beat_the_preset(clean_env, monkeypatch):
 def test_sources_in_order_config_file_then_dotenv_then_env(clean_env, monkeypatch):
     config_file().parent.mkdir(parents=True)
     config_file().write_text("RETRIEVER_LLM_MODEL=from-file\nRETRIEVER_BRAVE_API_KEY=k\nRETRIEVER_BUDGET=small\n")
-    (clean_env / ".env").write_text("RETRIEVER_LLM_MODEL=from-dotenv\n")
+    (clean_env / ".env").write_text("RETRIEVER_BUDGET=large\n")
     s = load_settings()
-    assert s.llm_model == "from-dotenv"
+    assert s.budget == "large"
     assert s.brave_api_key == "k"
-    assert s.max_llm_calls == BUDGET_PRESETS["small"]["max_llm_calls"]
+    assert s.max_llm_calls == BUDGET_PRESETS["large"]["max_llm_calls"]
+    monkeypatch.setenv("RETRIEVER_BUDGET", "standard")
+    assert load_settings().budget == "standard"
+    assert load_settings(budget="small").budget == "small"
+
+
+def test_the_model_is_read_from_the_config_file_only(clean_env, monkeypatch):
+    (clean_env / ".env").write_text("RETRIEVER_LLM_MODEL=from-dotenv\n")
     monkeypatch.setenv("RETRIEVER_LLM_MODEL", "from-env")
-    assert load_settings().llm_model == "from-env"
-    assert load_settings(llm_model="from-arg", budget=None).llm_model == "from-arg"
+    assert load_settings().llm_model == ""  # picked in the console, never from .env or the environment
+    config_file().parent.mkdir(parents=True)
+    config_file().write_text("RETRIEVER_LLM_MODEL=from-file\n")
+    assert load_settings().llm_model == "from-file"
+    assert load_settings(llm_model="from-arg").llm_model == "from-arg"
 
 
 def test_unprefixed_names_are_ignored(clean_env, monkeypatch):
     monkeypatch.setenv("LLM_MODEL", "old-style")
     assert load_settings().llm_model == ""
 
-
-@pytest.mark.parametrize(("kind", "scraping", "paid"), [("auto", "auto", True), ("paid", "off", True),
-                                                        ("web_scraping", "on", False)])
-def test_search_type_sets_web_scraping_and_paid_search(clean_env, monkeypatch, kind, scraping, paid):
-    monkeypatch.setenv("RETRIEVER_SEARCH_TYPE", kind)
-    s = load_settings()
-    assert (s.search_type, s.web_scraping, s.paid_search) == (kind, scraping, paid)
-
-
-def test_web_scraping_or_paid_search_set_on_their_own_win_over_search_type(clean_env, monkeypatch):
-    assert load_settings().search_type == "auto"
-    monkeypatch.setenv("RETRIEVER_SEARCH_TYPE", "paid")
-    monkeypatch.setenv("RETRIEVER_PAID_SEARCH", "false")
-    s = load_settings()
-    assert s.paid_search is False and s.search_type == "web_scraping"
-    assert load_settings(web_scraping="off", paid_search=True).search_type == "paid"
