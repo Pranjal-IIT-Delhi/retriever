@@ -46,6 +46,7 @@ from .models import (
     RoundReply,
     RoundSentenceFact,
     RoundSentenceReply,
+    SiteRef,
     VerifiedClaim,
 )
 from .pages import mark_used, read_pages
@@ -70,6 +71,9 @@ class Shown:
     # this round's until the round ends (end_round), so parallel follow-ups see the same earlier set
     read: dict[str, dict[str, Document]] = field(default_factory=dict)
     reading: dict[str, dict[str, Document]] = field(default_factory=dict)
+    # the web pages the run tried to read, read or not: S id -> site; ids run on through the run
+    sites: dict[str, SiteRef] = field(default_factory=dict)
+    new_sites: list[str] = field(default_factory=list)  # S ids not listed to the model yet
 
     def end_round(self) -> None:
         for what, docs in self.reading.items():
@@ -87,6 +91,7 @@ class RoundsResult:
     shown: Shown
     dropped: int = 0  # items of the answer that cited no fact whose quote was found
     rounds: int = 0
+    more_sites: list[SiteRef] = field(default_factory=list)  # sites the last reply pointed the reader to
 
 
 # --- discovery: code only ------------------------------------------------------------------------
@@ -142,6 +147,8 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
     if hits:
         reading = await read_pages(ctx, tools, hits, grid=unit, title=question)
         docs = {d.url: d for d in reading.docs}
+        if what == "pages":
+            note_sites(shown, hits, reading.states, docs)
         finding.pages_read += [u for u in docs if u not in finding.pages_read]
         shown.reading.setdefault(what, {}).update(docs)
         ctx.emit("read", f"{unit}: read {len(docs)} of {len(hits)} {what}")
@@ -163,6 +170,46 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
         shown.unit[p.id] = unit
         shown.docs.setdefault(p.url, pool[p.url])
     return passages
+
+
+UNREAD = ("blocked", "failed", "skipped")  # read_pages states of a page that could not be read
+
+
+def note_sites(shown: Shown, hits, states: dict[str, str], docs: dict[str, Document]) -> None:
+    """Give each page read, or that could not be read, an S id, once a run."""
+    listed = {site.url for site in shown.sites.values()}
+    for hit in hits:
+        state = states.get(hit.url, "")
+        if hit.url in listed or not (hit.url in docs or state in UNREAD):
+            continue
+        sid = f"S{len(shown.sites) + 1}"
+        title = docs[hit.url].title if hit.url in docs else hit.title
+        shown.sites[sid] = SiteRef(url=hit.url, title=" ".join((title or "").split()), blocked=hit.url not in docs)
+        shown.new_sites.append(sid)
+        listed.add(hit.url)
+
+
+def sites_text(shown: Shown) -> str:
+    """The sites not listed before, one short line each; marks them listed."""
+    from .context import domain_of
+
+    lines = []
+    for sid in shown.new_sites:
+        site = shown.sites[sid]
+        title = site.title if len(site.title) <= 60 else site.title[:57].rsplit(" ", 1)[0] + "..."
+        lines.append(f"{sid} {title} ({domain_of(site.url)})" + (" - could not be read" if site.blocked else ""))
+    shown.new_sites = []
+    return "\n".join(lines) or NOTHING_YET
+
+
+def more_sites(ids: list[str], shown: Shown) -> list[SiteRef]:
+    """The listed sites the reply points to, at most 2, in its order."""
+    out = []
+    for raw in ids:
+        site = shown.sites.get(raw.strip().strip("[]").upper())
+        if site is not None and site not in out:
+            out.append(site)
+    return out[:2]
 
 
 # --- the model's reply, checked by code ----------------------------------------------------------
@@ -324,7 +371,7 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
                 ctx,
                 system=system,
                 user=ROUND_USER.format(question=ctx.question, draft=draft_text(result.draft), facts=facts_text(ctx),
-                                       passages=passages_text(new, by_sentence)),
+                                       sites=sites_text(shown), passages=passages_text(new, by_sentence)),
                 schema=RoundSentenceReply if by_sentence else RoundReply,
                 max_tokens=3000,
                 reserved=n == 1,  # the first round writes the answer; later ones stop at the research share
@@ -350,6 +397,7 @@ async def run_rounds(ctx: RunContext, llm, tools, local=None) -> RoundsResult:
             result.draft, result.dropped = draft, dropped
         if reply.assumption.strip():
             result.assumption = reply.assumption.strip()
+        result.more_sites = more_sites(reply.more_sites, shown)
         _finish(ctx, findings)
         follow_ups = list(dict.fromkeys(q.strip() for q in reply.follow_ups if q.strip()))[: s.max_followups_per_round]
         if not follow_ups:
@@ -394,5 +442,5 @@ def passage_claims(shown: Shown) -> list[VerifiedClaim]:
     return out
 
 
-__all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "passage_claims", "run_rounds",
-           "search_only"]
+__all__ = ["RoundsResult", "Shown", "cite_verified", "discover", "keep_facts", "more_sites", "note_sites",
+           "passage_claims", "run_rounds", "search_only", "sites_text"]

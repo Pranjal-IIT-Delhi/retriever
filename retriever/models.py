@@ -256,6 +256,17 @@ class RoundReply(ModelReply):
     )
     follow_ups: list[str] = Field(
         default_factory=list, description="Standalone questions for what is still missing; empty when nothing is")
+    more_sites: list[str] = Field(
+        default_factory=list, description="Ids (S1, ...) of at most 2 listed sites the reader could open for what the "
+        "facts do not answer, above all sites that could not be read; usually empty")
+
+
+class SiteRef(BaseModel):
+    """A site a round visited, offered to the reader to open (`more_sites`)."""
+
+    url: str
+    title: str = ""
+    blocked: bool = Field(default=False, description="The page could not be read (blocked, failed or skipped)")
 
 
 class RoundSentenceReply(RoundReply):
@@ -478,4 +489,7 @@ class Report(BaseModel):
     )
     passages: list[Passage] = Field(
         default_factory=list, description="Search only (mock_llm): the passages found, best first; no answer is written"
+    )
+    more_sites: list[SiteRef] = Field(
+        default_factory=list, description="Rounds mode: sites the model pointed the reader to for what the answer lacks"
     )

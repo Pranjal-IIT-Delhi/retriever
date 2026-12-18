@@ -128,12 +128,14 @@ def render_markdown(
     collapsible: bool = True,
     link_files: bool = True,
     notices: list[str] | tuple[str, ...] = (),
+    more_sites: list | tuple = (),
 ) -> str:
     """`link_files=False` shows citations to local files without links, for viewers (such as the
     terminal) that refuse `file:` links. `notices` are fixed sentences shown above the answer
-    (trust.py); with no answer they replace the general "no verified answer" sentence."""
+    (trust.py); with no answer they replace the general "no verified answer" sentence. `more_sites`
+    (models.SiteRef) are sites the model pointed the reader to for what the answer lacks."""
     if draft is None:
-        return _render_no_answer(question, findings, stats, notices)
+        return _render_no_answer(question, findings, stats, notices, more_sites)
 
     cite = _Citations(claims, collapsible, link_files)
     out: list[str] = [f"# {draft.title.strip() or question}", ""]
@@ -144,6 +146,7 @@ def render_markdown(
 
     for name in draft.sections:
         out += _SECTION_RENDERERS[name](draft, cite)
+    out += _more_sites(more_sites)
 
     evidence = []
     for n, cid in enumerate(cite.order, 1):
@@ -282,9 +285,23 @@ def _stats_line(stats: RunStats) -> str:
 NO_ANSWER_TEXT = "None of the pages read contained a quote that could be checked against this question."
 
 
-def _render_no_answer(question: str, findings: list[Finding], stats: RunStats, notices=()) -> str:
+BLOCKED_SITE_TEXT = "we were blocked from reading this site; you can open it to read about it"
+
+
+def _more_sites(sites) -> list[str]:
+    """Sites to open for more, under the answer: a site that could not be read says so."""
+    if not sites:
+        return []
+    lines = ["**Read more:**", ""]
+    for site in sites:
+        name = (site.title or site.url).replace("[", "(").replace("]", ")")
+        lines.append(f"- [{name}]({site.url})" + (f" ({BLOCKED_SITE_TEXT})" if site.blocked else ""))
+    return [*lines, ""]
+
+
+def _render_no_answer(question: str, findings: list[Finding], stats: RunStats, notices=(), more_sites=()) -> str:
     said = [f"> **{n}**" for n in notices] or [f"> **No verified answer.** {NO_ANSWER_TEXT}"]
-    lines = [f"# {question}", "", *said, "", "## What was tried", ""]
+    lines = [f"# {question}", "", *said, "", *_more_sites(more_sites), "## What was tried", ""]
     for f in findings:
         queries = "; ".join(f.queries) if f.queries else "no queries"
         lines.append(f"- {f.question} — {f.status.replace('_', ' ')} (searched: {queries})")

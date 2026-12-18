@@ -453,3 +453,34 @@ def test_the_round_prompt_asks_for_quotes_or_sentence_ids():
     for facts in (ROUND_QUOTE_FACTS, ROUND_SENTENCE_FACTS):
         text = ROUND_SYSTEM.format(today="2026-12-18", max_followups=2, sentence_note="", facts_step=facts)
         assert facts in text and "{facts_step}" not in text and "{today}" not in text
+
+
+@pytest.mark.asyncio
+async def test_sites_visited_are_listed_and_the_model_can_point_the_reader_to_one(rounds):
+    question = "When was the Alpha Engine released?"
+    blocked = SearchHit(url="https://walled.com/alpha", title="Alpha Engine news")
+
+    def handler(user):
+        assert "SITES VISITED:\nS1 Alpha (a.org)\nS2 Alpha Engine news (walled.com) - could not be read\n" in user
+        return {**reply(facts=[("F1", pid(user, "March 2019"), "first released in March 2019 by the Northwind group")],
+                        tldr="The Alpha Engine was released in March 2019.", tldr_claims=["F1"]),
+                "more_sites": ["S2", "S9"]}  # S9 was never listed
+
+    report, *_ = await run(rounds, handler, {question: [*hits("https://a.org/alpha"), blocked]}, question)
+    assert [(s.url, s.blocked) for s in report.more_sites] == [("https://walled.com/alpha", True)]
+    assert ("- [Alpha Engine news](https://walled.com/alpha) (we were blocked from reading this site; you can open "
+            "it to read about it)") in report.markdown
+
+
+def test_sites_are_numbered_once_and_listed_once():
+    from retriever.rounds import note_sites, sites_text
+
+    shown = Shown()
+    doc = PAGES["https://a.org/alpha"]
+    found = [SearchHit(url=doc.url, title="x"), SearchHit(url="https://b.org/gone", title="Gone"),
+             SearchHit(url="https://c.org/unused", title="Unused")]
+    note_sites(shown, found, {doc.url: "read", "https://b.org/gone": "blocked", "https://c.org/unused": "not needed"},
+               {doc.url: doc})
+    assert sites_text(shown) == "S1 Alpha (a.org)\nS2 Gone (b.org) - could not be read"
+    note_sites(shown, found[:1], {doc.url: "read"}, {doc.url: doc})  # read again in a later round
+    assert sites_text(shown) == "(none yet)" and list(shown.sites) == ["S1", "S2"]

@@ -143,7 +143,9 @@ class ResearchPipeline:
         ctx.stats.seconds = time.monotonic() - started
         findings = list(ctx.findings.values())
         notices = [n for n in (assumption_notice(assumption), subject_notice(subject, draft is not None)) if n]
-        markdown = render_markdown(ctx.question, draft, ctx.claims, findings, ctx.stats, notices=notices)
+        sites = ctx.extras.get("more_sites", [])
+        markdown = render_markdown(ctx.question, draft, ctx.claims, findings, ctx.stats, notices=notices,
+                                   more_sites=sites)
         return Report(
             question=ctx.question,
             markdown=markdown,
@@ -154,6 +156,7 @@ class ResearchPipeline:
             stats=ctx.stats,
             checklist=ctx.checklist.items,
             notices=notices,
+            more_sites=sites,
         )
 
     async def _search_only(self, ctx: RunContext, started: float) -> Report:
@@ -195,6 +198,7 @@ class ResearchPipeline:
         """Rounds mode: research and write in rounds of one model call, then judge the question's
         assumption against every passage shown and check the answer."""
         result = await run_rounds(ctx, self.llm, self.tools, local=local)
+        ctx.extras["more_sites"] = result.more_sites
         assumption = None
         if result.assumption and self.settings.assumption_check != "off":
             ctx.checklist.add("A1", f"Check the question's assumption: {result.assumption}", "planned")
