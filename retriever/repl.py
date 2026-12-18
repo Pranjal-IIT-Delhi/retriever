@@ -36,11 +36,10 @@ from . import settings_edit as edit
 from .config import Settings, config_file
 
 # The settings `guide` changes by name: command, setting, the choices shown, what it does.
-SHORTCUTS = {"scraping": "web_scraping", "paid": "paid_search", "mock_llm": "mock_llm", "engines": "ddgs_backends",
-             "budget": "budget", "mode": "mode", "rerank": "rerank"}
+SHORTCUTS = {"search": "search_type", "scraping": "web_scraping", "paid": "paid_search", "mock_llm": "mock_llm",
+             "engines": "ddgs_backends", "budget": "budget", "mode": "mode", "rerank": "rerank"}
 CHANGE = [
-    ("scraping", "on | off | auto", "may search scrape engines' result pages"),
-    ("paid", "on | off", "may search use APIs that charge"),
+    ("search", "paid | web_scraping | auto", "search APIs, free engines, or both"),
     ("mock_llm", "on | off", "on: search only, no model call"),
     ("engines", "yandex, bing, ...", "the free search engines"),
     ("budget", "small | standard | large", "how much the model may do"),
@@ -69,13 +68,18 @@ SCRAPING_SHORT = {
     "on": "free engines first, API keys as the fallback",
     "off": "API keys and Wikipedia only, no scraping",
 }
+SEARCH_TYPE_SHORT = {
+    "auto": "search APIs, and free engines while fewer than 2 APIs work",
+    "paid": "the search APIs with your keys, and Wikipedia",
+    "web_scraping": "free search engines and Wikipedia, no API that charges",
+}
 ALONE = {"guide", "help", "menu", "commands", "save", "providers", "folders", "doctor", "config", "quit", "exit", "q", "?"}
 WORDS = sorted(ALONE | set(SHORTCUTS) | {"settings", "show", "get", "set", "reset", "unset", "write", "ask", "test", "tests",
-                                       "mock", "paid_search"})
+                                       "mock", "paid_search", "search_type"})
 COMMANDS = WORDS  # Tab completion
 NAME_COMMANDS = ("show", "get", "set", "reset", "unset", "settings")
 ALIASES = {"help": "guide", "?": "guide", "menu": "guide", "get": "show", "exit": "quit", "q": "quit", "tests": "test",
-           "mock": "mock_llm", "paid_search": "paid"}
+           "mock": "mock_llm", "paid_search": "paid", "search_type": "search"}
 FILE_LIKE = re.compile(r"[\\/]|\.(md|markdown|txt)$", re.IGNORECASE)
 
 
@@ -191,11 +195,15 @@ class Repl:
         from .search import scraping_note
 
         check_known(name, value)
-        trial = {**self.session, name: value}
+        trial = {**self.session, **with_search_type(name, value)}
         self.settings = edit.build(trial)  # raises SettingError before anything changes
         self.session = trial
         lines = []
-        if name in ("web_scraping", "paid_search"):
+        if name == "search_type":
+            lines.append((SEARCH_TYPE_SHORT[self.settings.search_type], "dim"))
+            if scraping_note(self.settings):
+                lines.append((no_web_line(self.settings), "yellow"))
+        elif name in ("web_scraping", "paid_search"):
             lines.append((SCRAPING_SHORT[self.settings.web_scraping]
                           + ("" if self.settings.paid_search else " · paid search off"), "dim"))
             if scraping_note(self.settings):
@@ -221,6 +229,27 @@ class Repl:
         self.session = {}
         self.settings = edit.build(self.session)
         return path, overridden
+
+    def keep(self, changes: dict[str, Any]) -> list[tuple[str, str]]:
+        """Save these settings to the config file now (the menu's picks); the lines that say what it did."""
+        from .search import scraping_note
+
+        for name, value in changes.items():
+            check_known(name, value)
+        values: dict[str, Any] = {}
+        for name, value in changes.items():
+            values.update(with_search_type(name, value))
+        edit.build({**self.session, **values})  # raises SettingError before anything is written
+        edit.save(values)
+        for name in values:
+            self.session.pop(name, None)
+        self.settings = edit.build(self.session)
+        lines = [(f"{name} → {edit.show(name, getattr(self.settings, name))}, saved", "green") for name in changes]
+        lines += [(f"{name}: {where} is set too and wins over the config file.", "yellow")
+                  for name in values if (where := edit.overridden(name))]
+        if "search_type" in changes and scraping_note(self.settings):
+            lines.append((no_web_line(self.settings), "yellow"))
+        return lines
 
     def cmd_menu(self, rest: list[str], start: str | None = None) -> None:
         """The arrow-key menu (menu.py) where the terminal allows it, else the typed guide."""
@@ -344,6 +373,9 @@ class Repl:
         if scraping_note(self.settings):
             self.say(no_web_line(self.settings), "yellow")
 
+    def cmd_search(self, rest: list[str]) -> None:
+        self._shortcut("search_type", rest)
+
     def cmd_paid(self, rest: list[str]) -> None:
         self._shortcut("paid_search", rest)
 
@@ -428,6 +460,17 @@ class Repl:
         self.say(escape(str(path)) + ("" if path.exists() else "  [dim](not written yet)[/dim]"))
 
 
+def with_search_type(name: str, value: Any) -> dict[str, Any]:
+    """The settings to change for `name`: search_type also sets the web_scraping and paid_search it stands
+    for, since those win over it when set on their own."""
+    if name != "search_type":
+        return {name: value}
+    from .config import SEARCH_TYPES
+
+    scraping, paid = SEARCH_TYPES[value]
+    return {"search_type": value, "web_scraping": scraping, "paid_search": paid}
+
+
 def check_known(name: str, value: Any) -> None:
     """Search providers and free search engines are free text in the settings, and an unknown name
     is skipped quietly at run time: here it is refused, with the names that work."""
@@ -499,8 +542,8 @@ def _heading(text: str) -> Text:
 def no_web_line(settings: Settings) -> str:
     """What to type when the web is not searched (search.scraping_note says why)."""
     if not settings.paid_search:
-        return "Only Wikipedia is searched: type paid on, or scraping on."
-    return "Only Wikipedia is searched: add a search API key, or type scraping on."
+        return "Only Wikipedia is searched: type search auto, or scraping on."
+    return "Only Wikipedia is searched: add a search API key, or type search auto."
 
 
 MODES = {"plan": "the model plans", "rounds": "one model call a round",
@@ -526,17 +569,14 @@ def current_rows(settings: Settings, session: dict[str, Any]) -> list[tuple[str,
         return " •" if name in session else ""
 
     return [
-        ("web scraping", settings.web_scraping + mark("web_scraping"), SCRAPING_SHORT[settings.web_scraping]),
-        ("paid search", ("on" if settings.paid_search else "off") + mark("paid_search"),
-         "exa, tavily, jina, brave if keyed" if settings.paid_search else "no API that charges is asked"),
+        ("search type", settings.search_type.replace("_", " ")
+         + (" •" if session.keys() & {"search_type", "web_scraping", "paid_search"} else ""),
+         SEARCH_TYPE_SHORT[settings.search_type]),
         ("search", search, f"then {', '.join(backup)} if nothing is found" if backup else "asked on every search"),
-        ("free engines", ", ".join(settings.ddgs_backends) + mark("ddgs_backends"),
-         "used by ddgs" if "ddgs" in first + backup else "not used: ddgs is off"),
         ("budget", settings.budget + mark("budget"), f"up to {settings.max_llm_calls} model calls a question"),
         ("mode", settings.mode + mark("mode"), mode_note),
         ("mock llm", ("on" if settings.mock_llm else "off") + mark("mock_llm"),
          "search only, no model call" if settings.mock_llm else "the model writes the answer"),
-        ("reranker", settings.rerank + mark("rerank"), "re-scores passages" if settings.rerank != "off" else "off"),
         ("model", model + mark("llm_model"), "not called: mock llm is on" if settings.mock_llm else ""),
         ("sources", settings.sources + mark("sources"), folders),
     ]

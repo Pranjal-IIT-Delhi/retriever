@@ -1,10 +1,17 @@
-"""The console's menu: settings and question sets picked with the arrow keys.
+"""The console's menu: settings, the model and question sets picked with the arrow keys.
 
 Press Enter on an empty line (or type `guide`) and the menu opens in place: each setting with its
 current value. Up and Down move, Enter (or Right) opens a setting's choices just below it, Enter picks
-one, Esc closes it. `Tests` opens the question sets, with a choice of model on or off and how many
-questions; Enter on a set runs it with the live grid. Esc leaves the menu for the prompt, where any
-line is still a question to research and every typed command still works.
+one, Esc closes them. A pick is saved to the config file at once, so there is no save step.
+
+- search type: paid, web scraping or auto (both). After paid or auto, the search APIs whose key is
+  set are listed to tick on or off; Wikipedia is always searched.
+- model: the models the model server lists for your key, each with its limits, to pick from.
+- Tests: the question sets, with the model on or off and how many questions; Enter runs one.
+
+Esc leaves the menu for the prompt, where any line is still a question to research and every typed
+command still works. The reranker and the free search engines are not in the menu: they keep their
+saved values (`set rerank ...`, `set ddgs_backends ...` still change them).
 
 Keys are read without a dependency: msvcrt on Windows (PowerShell, Windows Terminal, the old
 console), termios on Linux and macOS. The menu is drawn with rich's Live display, so it redraws in
@@ -13,6 +20,7 @@ place. `Menu` itself only knows keys and state, so tests drive it with a list of
 
 from __future__ import annotations
 
+import asyncio
 import os
 import sys
 from collections.abc import Callable, Iterator
@@ -29,76 +37,79 @@ if TYPE_CHECKING:
     from .repl import Repl
 
 QUESTION_COUNTS = (None, 1, 5, 10, 25)  # the Tests menu's "how many" choice; None is all
+SHOWN_OPTIONS = 12  # a longer list of choices scrolls
+API_KEYS = {"brave": "brave_api_key", "exa": "exa_api_key", "tavily": "tavily_api_key", "jina": "jina_api_key"}
 
-# (label, setting) of the settings the menu changes, in order; their choices come from the settings
-SETTINGS = [
-    ("web scraping", "web_scraping"),
-    ("paid search", "paid_search"),
-    ("mock llm", "mock_llm"),
-    ("mode", "mode"),
-    ("budget", "budget"),
-    ("reranker", "rerank"),
-    ("free engines", "ddgs_backends"),
-    ("sources", "sources"),
+# (label, key, kind) of the menu's rows, in order
+ROWS = [
+    ("search type", "search_type", "setting"),
+    ("search with", "search_with", "providers"),
+    ("mock llm", "mock_llm", "setting"),
+    ("mode", "mode", "setting"),
+    ("budget", "budget", "setting"),
+    ("sources", "sources", "setting"),
+    ("model", "llm_model", "models"),
+    ("Tests", "tests", "tests"),
 ]
-INFO = [("search", "search"), ("model", "model")]  # shown, changed with a typed command
-ACTIONS = [
-    ("save", "Save changes"),
-    ("undo", "Undo changes"),
-    ("providers", "Search providers"),
-    ("doctor", "Check setup"),
-    ("back", "Back"),
-]
+LABELS = {"web_scraping": "web scraping"}
 NOTES = {
-    "paid_search": {"on": "exa, tavily, jina, brave if keyed", "off": "no API that charges is asked"},
+    "search_type": {"auto": "both: search APIs, and free engines while under 2 APIs work",
+                    "paid": "search APIs with your keys, and Wikipedia; no scraping",
+                    "web_scraping": "free search engines and Wikipedia; no API that charges"},
     "mock_llm": {"on": "search only, no model call", "off": "the model writes the answer"},
-    "rerank": {"onnx": "fast, on this computer", "auto": "sentence-transformers if installed", "off": "no re-scoring"},
     "sources": {"auto": "your folders, then the web", "local": "your folders only", "web": "the web only"},
+    "budget": {"small": "up to 20 model calls a question", "standard": "up to 50 model calls a question",
+               "large": "up to 120 model calls a question"},
 }
 
 
 @dataclass
 class Row:
-    kind: str  # setting, info, tests, action
-    key: str  # setting name, info name, action id
+    kind: str  # setting, providers, models, tests
+    key: str
     label: str
 
 
 @dataclass
 class Menu:
     """The menu's state; `press` moves it, `view` draws it. `outcome` is set when the menu closes
-    with something to do at the prompt: ("run", set, limit, llm), ("providers",), ("doctor",)."""
+    with something to do at the prompt: ("run", set, limit, llm)."""
 
     repl: Repl
     open: str | None = None  # the key of the row whose choices are shown
     cursor: int = 0
     sub: int = 0
-    ticked: set[str] = field(default_factory=set)  # free engines being picked
+    ticked: set[str] = field(default_factory=set)  # search APIs being picked
+    models: list[tuple[str, str]] | None = None  # (id, limits) from the model server
+    models_from: str = ""  # the server they came from
     llm: bool = True  # Tests: the model on or off for the run
     count: int = 0  # Tests: index in QUESTION_COUNTS
     status: list[tuple[str, str]] = field(default_factory=list)
     done: bool = False
     outcome: tuple | None = None
+    fetch_models: Callable[[Any], tuple[str, list[tuple[str, str]] | None]] | None = None
 
     def __post_init__(self) -> None:
         self.llm = not self.repl.settings.mock_llm
+        self.fetch_models = self.fetch_models or fetch_models
 
-    # --- the rows ---
+    @property
+    def settings(self):
+        return self.repl.settings
 
     @property
     def rows(self) -> list[Row]:
-        return ([Row("setting", name, label) for label, name in SETTINGS] + [Row("info", k, label) for label, k in INFO]
-                + [Row("tests", "tests", "Tests")] + [Row("action", k, label) for k, label in ACTIONS])
+        return [Row(kind, key, label) for label, key, kind in ROWS]
 
     def choices(self, row: Row) -> list[str]:
         if row.kind == "setting":
-            if row.key == "ddgs_backends":
-                from .search import DDGS_ENGINES
-
-                return ["auto", *DDGS_ENGINES]
             return edit.choices(row.key)
+        if row.kind == "providers":
+            return ["wikipedia", *API_KEYS]
+        if row.kind == "models":
+            return [m for m, _ in self.models or []]
         if row.kind == "tests":
-            return ["llm", "questions", *self.sets()]
+            return ["llm", "how many", *self.sets()]
         return []
 
     def sets(self) -> list[str]:
@@ -107,7 +118,14 @@ class Menu:
         return list(question_sets())
 
     def value(self, name: str) -> str:
-        return edit.show(name, getattr(self.repl.settings, name)).strip("[]").replace('"', "")
+        return edit.show(name, getattr(self.settings, name))
+
+    def keyed(self) -> list[str]:
+        """The search APIs whose key is set."""
+        return [p for p, key in API_KEYS.items() if getattr(self.settings, key)]
+
+    def searched_apis(self) -> list[str]:
+        return [p for p in self.settings.search_providers if p in API_KEYS and p in self.keyed()]
 
     # --- keys ---
 
@@ -134,7 +152,7 @@ class Menu:
             self.sub = (self.sub + 1) % max(len(options), 1)
         elif key in ("left", "right") and self.cycles(row):
             self.cycle(1 if key == "right" else -1)
-        elif key == "space" and row.key == "ddgs_backends":
+        elif key == "space" and row.kind == "providers":
             self.tick(options[self.sub])
         elif key in ("enter", "space") or (key == "right" and row.kind != "tests"):
             self.pick(row, options)
@@ -150,33 +168,53 @@ class Menu:
             self.count = (self.count + step) % len(QUESTION_COUNTS)
 
     def choose_row(self, row: Row) -> None:
-        if row.kind == "action":
-            self.act(row.key)
+        if row.kind == "providers":
+            self.open_providers()
             return
-        if row.kind == "info":
-            self.status = [(line, "dim") for line in self.info_lines(row.key)]
-            return
-        self.open = row.key
+        if row.kind == "models":
+            self.models_from, self.models = self.fetch_models(self.settings)
+            if not self.models:
+                self.status = [((f"Could not list the models at {self.models_from}. Check the address and key "
+                                 "with `retriever setup`, or type set llm_model NAME.") if self.models_from else
+                                ("No model server was found: start a local one (Ollama, LM Studio), or set an "
+                                 "address and key with `retriever setup`."), "yellow")]
+                return
         options = self.choices(row)
+        self.open = row.key
         if row.kind == "tests":
             self.sub = 2 if len(options) > 2 else 0
             if not self.sets():
                 from .suites import no_sets_line
 
                 self.status = [(no_sets_line(), "yellow")]
-        elif row.key == "ddgs_backends":
-            self.ticked = set(self.repl.settings.ddgs_backends)
-            self.sub = 0
-        else:
-            current = self.value(row.key)
-            self.sub = options.index(current) if current in options else 0
+            return
+        current = self.value(row.key)
+        self.sub = options.index(current) if current in options else 0
 
-    def tick(self, engine: str) -> None:
-        if engine == "auto":
-            self.ticked = {"auto"}
+    def open_providers(self) -> None:
+        """The search APIs with a key, to tick; Wikipedia is always searched."""
+        kind = self.settings.search_type
+        if kind == "web_scraping":
+            self.status = [(("Search type is web scraping: free search engines and Wikipedia. Pick paid or auto "
+                             "to search with your API keys."), "dim")]
+            return
+        if not self.keyed():
+            self.status = [("No search API key is set (brave, exa, tavily, jina), so "
+                            + ("only Wikipedia is searched. Pick auto or web scraping to search the web."
+                               if kind == "paid" else "web scraping does the search, with Wikipedia."), "yellow")]
+            return
+        self.open = "search_with"
+        self.cursor = next(i for i, row in enumerate(self.rows) if row.key == "search_with")
+        self.ticked = {"wikipedia", *self.searched_apis()}
+        self.sub = 1
+
+    def tick(self, name: str) -> None:
+        if name == "wikipedia":
+            self.status = [("Wikipedia is always searched.", "dim")]
+        elif name not in self.keyed():
+            self.status = [(f"No {name} key is set: add one with `retriever setup`.", "dim")]
         else:
-            self.ticked.discard("auto")
-            self.ticked ^= {engine}
+            self.ticked ^= {name}
 
     def pick(self, row: Row, options: list[str]) -> None:
         if row.kind == "tests":
@@ -186,141 +224,176 @@ class Menu:
             self.outcome = ("run", options[self.sub], QUESTION_COUNTS[self.count], self.llm)
             self.done = True
             return
-        if row.key == "ddgs_backends":
-            if not self.ticked:
-                self.status = [("Tick at least one engine with Space, or auto.", "yellow")]
-                return
-            value: Any = [e for e in options if e in self.ticked]
-        else:
-            value = edit.parse_value(row.key, options[self.sub])
+        if row.kind == "providers":  # Enter keeps the ticks
+            self.keep_providers()
+            return
+        if row.kind == "models":
+            changes: dict[str, Any] = {"llm_model": options[self.sub]}
+            if not self.settings.llm_base_url and self.models_from:
+                changes["llm_base_url"] = self.models_from  # the local server the list came from
+            self.keep(changes)
+            return
+        value = edit.parse_value(row.key, options[self.sub])
+        if not self.keep({row.key: value}):
+            return
+        if row.key == "search_type" and value in ("paid", "auto"):
+            saved = self.status
+            self.open_providers()  # then which search APIs, when there are keys to pick from
+            if self.open:
+                self.status = [*saved, ("Tick the search APIs to use with Space, then Enter.", "dim")]
+            else:  # its own line says what is searched
+                self.status = [*(line for line in saved if not line[0].startswith("Only Wikipedia")), *self.status]
+
+    def keep_providers(self) -> None:
+        current = list(self.settings.search_providers)
+        keyed = self.keyed()  # a provider with no key stays listed, so adding its key later turns it on
+        chosen = [p for p in current if p not in keyed or p in self.ticked]
+        chosen += [p for p in API_KEYS if p in self.ticked and p not in chosen]
+        if "wikipedia" not in chosen:
+            chosen.append("wikipedia")
+        self.keep({"search_providers": chosen})
+
+    def keep(self, changes: dict[str, Any]) -> bool:
+        """Save these settings to the config file now; False (and the reason shown) when refused."""
         try:
-            self.status = self.repl.apply(row.key, value)
+            self.status = self.repl.keep(changes)
         except edit.SettingError as exc:
             self.status = [(str(exc), "red")]
-            return
+            return False
         self.open = None
-
-    def act(self, action: str) -> None:
-        repl = self.repl
-        if action == "save":
-            if not repl.session:
-                self.status = [("Nothing changed this session.", "dim")]
-                return
-            names = ", ".join(repl.session)
-            path, overridden = repl.save()
-            self.status = [(f"Saved {names} to {path}", "green")] + [(line, "yellow") for line in overridden]
-        elif action == "undo":
-            dropped = list(repl.session)
-            repl.session = {}
-            repl.settings = edit.build(repl.session)
-            self.llm = not repl.settings.mock_llm
-            self.status = [(f"Back to the saved values: {', '.join(dropped)}" if dropped
-                            else "Nothing changed this session.", "dim")]
-        elif action == "back":
-            self.done = True
-        else:
-            self.outcome = (action,)
-            self.done = True
-
-    def info_lines(self, key: str) -> list[str]:
-        settings = self.repl.settings
-        if key == "model":
-            return ["Change it at the prompt: set llm_model NAME, set llm_base_url URL",
-                    "or run `retriever setup` to pick a model again."]
-        return ["Set by your API keys, paid search and web scraping above.",
-                "Change the order at the prompt: set search_providers " + ",".join(settings.search_providers)]
+        return True
 
     # --- drawing ---
 
-    def view(self) -> Group:
-        from .repl import current_rows
+    def row_value(self, row: Row) -> tuple[str, str]:
+        """The value shown for a row, and the note after it."""
+        s = self.settings
+        if row.kind == "providers":
+            apis = self.searched_apis() if s.search_type != "web_scraping" else []
+            if s.search_type == "paid" and not apis:
+                return "wikipedia", "no search API key is set: only Wikipedia"
+            scraping = s.search_type != "paid"
+            value = ", ".join(["wikipedia", *apis]) + (" + web scraping" if scraping else "")
+            return value, "Enter to pick the search APIs" if self.keyed() and s.search_type != "web_scraping" else ""
+        if row.kind == "models":
+            model = s.llm_model or "found automatically"
+            limits = dict(self.models or []).get(s.llm_model, "")
+            where = s.llm_base_url.split("//")[-1].split("/")[0] if s.llm_base_url else "a local server"
+            return model, " · ".join(p for p in (limits, where) if p)
+        if row.kind == "tests":
+            return f"{len(self.sets())} question sets", "run one with the live grid, then its report"
+        value = self.value(row.key)
+        notes = NOTES.get(row.key, {})
+        if row.key == "mode":
+            from .repl import MODES
 
-        repl = self.repl
-        now = {label: (value, note) for label, value, note in current_rows(repl.settings, repl.session)}
+            notes = MODES
+        return LABELS.get(value, value), notes.get(value, "")
+
+    def view(self) -> Group:
         table = Table.grid(padding=(0, 2))
-        table.add_column(no_wrap=True)
-        table.add_column(no_wrap=True)
+        table.add_column(no_wrap=True, min_width=1)
+        table.add_column(no_wrap=True, min_width=max(len(label) for label, _, _ in ROWS))
         table.add_column(no_wrap=True, max_width=46, overflow="ellipsis")
         table.add_column(style="dim", overflow="ellipsis", no_wrap=True)
-        last = None
         for i, row in enumerate(self.rows):
-            group = "setting" if row.kind == "info" else row.kind
-            if group != last and last is not None:
+            if row.kind == "tests":
                 table.add_row("", "", "", "")
-            last = group
             here = i == self.cursor and self.open is None
             pointer = Text("›", style="bold cyan") if i == self.cursor else Text(" ")
             label = Text(row.label, style="reverse bold" if here else ("bold" if i == self.cursor or row.kind == "tests"
-                                                                     else ""))
-            if row.kind == "action":
-                notes_for = {"save": f"keep {len(repl.session)} change{'s' if len(repl.session) != 1 else ''} for "
-                             "next time" if repl.session else "nothing changed yet",
-                             "undo": "back to the saved values", "providers": "which run first, which wait",
-                             "doctor": "check the model, search and page reading", "back": "or Esc: type a question"}
-                table.add_row(pointer, label, "", notes_for[row.key])
-            elif row.kind in ("setting", "info"):
-                value, note = now.get(row.label, ("", ""))
-                changed = value.endswith(" •")
-                table.add_row(pointer, label, Text(value.removesuffix(" •"), style="green" if changed else "cyan"),
-                              ("• changed  " if changed else "") + note)
-            elif row.kind == "tests":
-                sets = self.sets()
-                table.add_row(pointer, label, Text(f"{len(sets)} question sets", style="cyan"),
-                              "run one with the live grid, then its report")
+                                                                         else ""))
+            value, note = self.row_value(row)
+            table.add_row(pointer, label, Text(value, style="cyan"), note)
             if self.open == row.key:
-                for j, line in enumerate(self.option_rows(row)):
-                    mark = Text("▸", style="bold cyan") if j == self.sub else Text(" ")
-                    table.add_row(mark, *line)
+                for line in self.option_rows(row):
+                    table.add_row(*line)
         parts: list = [Text("Settings", style="bold cyan"), table]
-        if self.repl.session:
-            parts.append(Text(f"  {len(self.repl.session)} changed this session: Save changes keeps "
-                              f"{'it' if len(self.repl.session) == 1 else 'them'} for next time", style="green"))
         parts += [Text("  " + line, style=style) for line, style in self.status]
         parts.append(Text(self.keys_line(), style="dim"))
         return Group(*parts)
 
-    def option_rows(self, row: Row) -> list[tuple[Text, Text | str, str]]:
-        from .repl import MODES, SCRAPING_SHORT
-
+    def option_rows(self, row: Row) -> list[tuple]:
+        """The open row's choices, each (mark, label, value, note); a long list scrolls around the cursor."""
         options = self.choices(row)
+        lines: list[tuple] = []
         if row.kind == "tests":
             from .suites import ABOUT, count_questions, question_sets
 
             found = question_sets()
             count = QUESTION_COUNTS[self.count]
-            lines: list[tuple[Text, Text | str, str]] = [
+            lines = [
                 (Text("llm", style=self._chosen(0)), Text("‹ on ›" if self.llm else "‹ off ›", style="cyan"),
                  "the model answers" if self.llm else "search only, no model call"),
                 (Text("how many", style=self._chosen(1)), Text(f"‹ {count or 'all'} ›", style="cyan"),
                  "the first of each set" if count else "every question in the set"),
             ]
-            for j, name in enumerate(options[2:], start=2):
-                lines.append((Text(name, style=self._chosen(j)), Text(str(count_questions(found[name])), style="dim"),
-                              ABOUT.get(name, "")))
-            return lines
-        notes = {"web_scraping": SCRAPING_SHORT, "mode": MODES, **NOTES}.get(row.key, {})
-        if row.key == "ddgs_backends":
-            current = self.ticked
+            lines += [(Text(name, style=self._chosen(j)), Text(str(count_questions(found[name])), style="dim"),
+                       ABOUT.get(name, "")) for j, name in enumerate(options[2:], start=2)]
+        elif row.kind == "providers":
+            keyed = self.keyed()
+            for j, name in enumerate(options):
+                box = "[x]" if name in self.ticked else "[ ]"
+                note = "always searched" if name == "wikipedia" else "key set" if name in keyed else "no key set"
+                style = self._chosen(j) or ("" if name in keyed or name == "wikipedia" else "dim")
+                lines.append(("", Text(f"{box} {name}", style=style), note))
+        elif row.kind == "models":
+            current = self.settings.llm_model
+            for j, (name, limits) in enumerate(self.models or []):
+                mark = "●" if name == current else "○"
+                lines.append(("", Text(f"{mark} {name}", style=self._chosen(j)), limits))
         else:
-            current = {self.value(row.key)}
-        lines = []
-        for j, option in enumerate(options):
-            box = ("[x]" if option in current else "[ ]") if row.key == "ddgs_backends" else (
-                "●" if option in current else "○")
-            lines.append((Text(f"{box} {option}", style=self._chosen(j)), "", notes.get(option, "")))
-        return lines
+            notes = NOTES.get(row.key, {})
+            if row.key == "mode":
+                from .repl import MODES
+
+                notes = MODES
+            current = self.value(row.key)
+            for j, option in enumerate(options):
+                lines.append(("", Text(f"{'●' if option == current else '○'} {LABELS.get(option, option)}",
+                                       style=self._chosen(j)), notes.get(option, "")))
+        rows = [(Text("▸", style="bold cyan") if j == self.sub else Text(" "), *line) for j, line in enumerate(lines)]
+        if len(rows) <= SHOWN_OPTIONS:
+            return rows
+        start = min(max(self.sub - SHOWN_OPTIONS // 2, 0), len(rows) - SHOWN_OPTIONS)
+        shown = rows[start:start + SHOWN_OPTIONS]
+        if start:
+            shown.insert(0, (Text(" "), "", Text(f"↑ {start} more", style="dim"), ""))
+        if start + SHOWN_OPTIONS < len(rows):
+            shown.append((Text(" "), "", Text(f"↓ {len(rows) - start - SHOWN_OPTIONS} more", style="dim"), ""))
+        return shown
 
     def _chosen(self, j: int) -> str:
         return "reverse bold" if j == self.sub else ""
 
     def keys_line(self) -> str:
-        if self.open == "ddgs_backends":
+        if self.open == "search_with":
             return "  ↑↓ move · Space tick · Enter keep · Esc cancel"
         if self.open == "tests":
             return "  ↑↓ move · ←→ change llm and how many · Enter run a set · Esc close"
         if self.open:
-            return "  ↑↓ move · Enter choose · Esc close"
+            return "  ↑↓ move · Enter choose and save · Esc close"
         return "  ↑↓ move · Enter open · Esc back to the prompt, where you type a question"
+
+
+def fetch_models(settings) -> tuple[str, list[tuple[str, str]] | None]:
+    """(the server's address, its chat models with their limits): the configured server with your
+    key, else the first local server that answers."""
+    from .endpoint import detect_local_servers, list_model_details
+
+    async def go() -> tuple[str, list[tuple[str, str]] | None]:
+        if settings.llm_base_url:
+            return settings.llm_base_url, await list_model_details(settings.llm_base_url, settings.llm_api_key)
+        import httpx
+
+        async with httpx.AsyncClient() as http:
+            servers = await detect_local_servers(http)
+        if not servers:
+            return "", None
+        url = servers[0][1]
+        return url, await list_model_details(url, "")
+
+    return asyncio.run(go())
 
 
 # --- keys from the terminal ---

@@ -45,35 +45,114 @@ def go_to(m: Menu, key: str) -> None:
     m.cursor = next(i for i, row in enumerate(m.rows) if row.key == key)
 
 
-def test_each_setting_shows_its_value_and_enter_opens_its_choices_below_it(clean_env):
+def saved() -> str:
+    from retriever.config import config_file
+
+    path = config_file()
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def test_each_row_shows_its_value_and_enter_opens_its_choices_below_it(clean_env):
     repl, _ = make()
     m = Menu(repl)
     view = drawn(m)
-    for label in ("web scraping", "paid search", "mock llm", "mode", "budget", "free engines", "Tests"):
+    for label in ("search type", "search with", "mock llm", "mode", "budget", "sources", "model", "Tests"):
         assert label in view
-    assert "rounds" in view and "auto" in view
-    m.press("enter")  # web scraping
+    labels = [line[3:16].strip() for line in view.splitlines()]
+    for gone in ("reranker", "free engines", "web scraping", "paid search", "Save changes", "Back"):
+        assert gone not in labels  # internal settings and the old buttons are not in the menu
+    assert "rounds" in view and "wikipedia + web scraping" in view
+    m.press("enter")  # search type
     lines = drawn(m).splitlines()
-    at = next(i for i, line in enumerate(lines) if "web scraping" in line)
-    assert [o for o in ("on", "off", "auto") if any(f"○ {o}" in x or f"● {o}" in x for x in lines[at + 1:at + 4])]
-    assert "● auto" in lines[at + 1] + lines[at + 2] + lines[at + 3]
+    at = next(i for i, line in enumerate(lines) if "search type" in line)
+    assert "● auto" in lines[at + 1] and "○ paid" in lines[at + 2] and "○ web scraping" in lines[at + 3]
 
 
-def test_arrow_keys_pick_a_value_for_the_session_and_save_keeps_it(clean_env):
+def test_a_pick_is_saved_at_once_and_search_type_sets_scraping_and_paid_search(clean_env):
     repl, _ = make()
     m = Menu(repl)
-    for key in ("enter", "down", "enter"):  # web scraping: auto -> on, off, auto; down from auto wraps to on
+    for key in ("enter", "down", "down", "enter"):  # search type: auto -> web scraping
         m.press(key)
-    assert repl.settings.web_scraping == "on" and m.open is None
-    assert "web_scraping → on for this session" in drawn(m)
-    for key in ("down", "enter", "down", "enter"):  # paid search: on -> off
+    assert repl.settings.search_type == "web_scraping" and m.open is None
+    assert repl.settings.web_scraping == "on" and repl.settings.paid_search is False
+    assert "RETRIEVER_SEARCH_TYPE=web_scraping" in saved() and "RETRIEVER_PAID_SEARCH=false" in saved()
+    assert repl.session == {} and "search_type → web_scraping, saved" in drawn(m)
+    for key in ("enter", "up", "enter"):  # web scraping -> paid, with no key set: only Wikipedia
         m.press(key)
-    assert repl.settings.paid_search is False
-    go_to(m, "save")
+    assert repl.settings.web_scraping == "off" and repl.settings.paid_search is True
+    assert "only Wikipedia is searched" in drawn(m) and m.open is None
+    assert "RETRIEVER_SEARCH_TYPE=paid" in saved()
+
+
+def test_paid_lists_the_search_apis_with_a_key_and_wikipedia_stays_on(clean_env, monkeypatch):
+    monkeypatch.setenv("RETRIEVER_EXA_API_KEY", "exa-key")
+    monkeypatch.setenv("RETRIEVER_TAVILY_API_KEY", "tavily-key")
+    repl, _ = make()
+    m = Menu(repl)
+    for key in ("enter", "down", "enter"):  # search type: paid, then which search APIs
+        m.press(key)
+    assert m.open == "search_with" and m.ticked == {"wikipedia", "exa", "tavily"}
+    view = drawn(m)
+    assert "[x] wikipedia" in view and "always searched" in view and "[ ] brave" in view and "no key set" in view
+    m.sub = 0
+    m.press("space")
+    assert "wikipedia" in m.ticked and "always searched" in drawn(m)  # it can't be unticked
+    m.sub = 1  # brave
+    m.press("space")
+    assert "brave" not in m.ticked  # no key: it can't be ticked
+    m.sub = 3  # tavily
+    m.press("space")
     m.press("enter")
-    saved = (clean_env / "cfg" / "config.env").read_text(encoding="utf-8")
-    assert "RETRIEVER_WEB_SCRAPING=on" in saved and "RETRIEVER_PAID_SEARCH=false" in saved
-    assert repl.session == {} and "Saved" in drawn(m)
+    providers = repl.settings.search_providers
+    assert "tavily" not in providers and "exa" in providers and "wikipedia" in providers
+    assert "brave" in providers and "jina" in providers  # no key: left as they were, to search once keyed
+    assert "RETRIEVER_SEARCH_PROVIDERS=" in saved()
+    assert "wikipedia, exa" in drawn(m) and "web scraping" not in drawn(m).split("search with")[1].splitlines()[0]
+
+
+def test_search_with_says_web_scraping_does_the_search_without_keys(clean_env):
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "search_with")
+    m.press("enter")
+    assert m.open is None and "web scraping does the search" in drawn(m)
+
+
+def test_the_model_row_lists_the_servers_models_with_their_limits(clean_env, monkeypatch):
+    models = [("llama-3.1-8b", "131k context · 8k reply"), ("qwen-2.5-72b", "32k context")]
+    monkeypatch.setattr(menu, "fetch_models", lambda settings: ("http://localhost:8000/v1", models))
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "llm_model")
+    m.press("enter")
+    view = drawn(m)
+    assert m.open == "llm_model" and "llama-3.1-8b" in view and "131k context · 8k reply" in view
+    m.press("down")
+    m.press("enter")
+    assert repl.settings.llm_model == "qwen-2.5-72b" and repl.settings.llm_base_url == "http://localhost:8000/v1"
+    assert "RETRIEVER_LLM_MODEL=qwen-2.5-72b" in saved()
+    assert "32k context" in drawn(m)
+
+
+def test_the_model_row_says_so_when_no_list_comes(clean_env, monkeypatch):
+    monkeypatch.setattr(menu, "fetch_models", lambda settings: ("https://api.example.com/v1", None))
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "llm_model")
+    m.press("enter")
+    assert m.open is None and "Could not list the models at https://api.example.com/v1" in drawn(m)
+
+
+def test_a_long_list_scrolls(clean_env, monkeypatch):
+    models = [(f"model-{i:02}", "") for i in range(30)]
+    monkeypatch.setattr(menu, "fetch_models", lambda settings: ("http://x/v1", models))
+    repl, _ = make()
+    m = Menu(repl)
+    go_to(m, "llm_model")
+    m.press("enter")
+    m.sub = 20
+    view = drawn(m)
+    assert "model-20" in view and "model-00" not in view and "more" in view
 
 
 def test_esc_closes_the_choices_without_a_change_then_leaves_the_menu(clean_env):
@@ -82,27 +161,9 @@ def test_esc_closes_the_choices_without_a_change_then_leaves_the_menu(clean_env)
     go_to(m, "mode")
     for key in ("enter", "up", "esc"):
         m.press(key)
-    assert repl.settings.mode == "rounds" and m.open is None and not m.done
+    assert repl.settings.mode == "rounds" and m.open is None and not m.done and saved() == ""
     m.press("esc")
     assert m.done and m.outcome is None
-
-
-def test_free_engines_are_ticked_with_space_and_auto_stands_alone(clean_env):
-    repl, _ = make()
-    m = Menu(repl)
-    go_to(m, "ddgs_backends")
-    m.press("enter")
-    options = m.choices(m.rows[m.cursor])
-    m.sub = options.index("bing")
-    m.press("space")
-    m.press("enter")
-    assert repl.settings.ddgs_backends == ["bing", "yandex"]
-    m.press("enter")
-    m.sub = 0  # auto
-    m.press("space")
-    assert m.ticked == {"auto"}
-    m.press("enter")
-    assert repl.settings.ddgs_backends == ["auto"]
 
 
 def test_tests_lists_the_sets_and_runs_one_with_the_model_off(clean_env, monkeypatch):
@@ -110,7 +171,7 @@ def test_tests_lists_the_sets_and_runs_one_with_the_model_off(clean_env, monkeyp
     monkeypatch.setattr(suites, "run_set", lambda out, settings, name, limit: runs.append((name, limit,
                                                                                           settings.mock_llm)))
     repl, _ = make()
-    m = open_menu(repl, keys=iter(["up"] * 6 + ["enter"]))  # up from web scraping, past the actions, to Tests
+    m = open_menu(repl, keys=iter(["up", "enter"]))  # up from search type wraps to Tests
     assert m.open == "tests" and "alpha" in drawn(m) and "beta" in drawn(m)
     for key in ("up", "up", "right", "down", "right", "right", "down", "down", "enter"):  # llm off, 5 each, beta
         m.press(key)
@@ -125,7 +186,7 @@ def test_an_empty_line_opens_the_menu_in_a_terminal(clean_env, monkeypatch):
 
     def fake_open(repl, start=None):
         opened.append(start)
-        return real(repl, keys=iter(["enter"] if start else ["down", "enter", "down", "enter", "esc"]),
+        return real(repl, keys=iter(["enter"] if start else ["down", "down", "enter", "up", "enter", "esc"]),
                     start=start)
 
     monkeypatch.setattr(menu, "open_menu", fake_open)
@@ -135,9 +196,8 @@ def test_an_empty_line_opens_the_menu_in_a_terminal(clean_env, monkeypatch):
     repl.handle("")
     assert opened == [] and out.getvalue() == ""  # not a terminal: an empty line does nothing
     repl.interactive = True
-    repl.handle("")  # paid search: on -> off
-    assert opened == [None] and repl.settings.paid_search is False
-    assert "1 changed this session: paid_search" in out.getvalue()
+    repl.handle("")  # mock llm: off -> on, saved
+    assert opened == [None] and repl.settings.mock_llm is True and "RETRIEVER_MOCK_LLM=true" in saved()
     repl.handle("test")  # opens on Tests at the first set; Enter runs it
     assert opened == [None, "tests"] and runs and runs[0][0] == "alpha"
 

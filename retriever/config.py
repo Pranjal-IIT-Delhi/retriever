@@ -119,6 +119,11 @@ BUDGET_PRESETS: dict[str, dict[str, int]] = {
 }
 
 
+# search_type -> (web_scraping, paid_search)
+SEARCH_TYPES: dict[str, tuple[str, bool]] = {"auto": ("auto", True), "paid": ("off", True),
+                                             "web_scraping": ("on", False)}
+
+
 def config_dir() -> Path:
     """Per-user folder for the config file written by `retriever setup`."""
     if override := os.environ.get("RETRIEVER_CONFIG_DIR"):
@@ -231,6 +236,14 @@ class Settings(BaseSettings):
         description="Use the search APIs that take a key and charge for it (brave, exa, tavily, jina). false: they "
         "are never asked, even as the fallback, and the Jina Reader is used without your key (its free, slower "
         "tier); only free search (ddgs), a SearXNG server and Wikipedia's API search",
+    )
+    search_type: Literal["auto", "paid", "web_scraping"] = Field(
+        default="auto",
+        description="How the web is searched, in one choice. paid: the search APIs with a key (brave, exa, tavily, "
+        "jina) and Wikipedia, no scraping (web_scraping off, paid_search on); web_scraping: free search (ddgs), a "
+        "SearXNG server and Wikipedia, no API that charges (web_scraping on, paid_search off); auto: both, free "
+        "search joining while fewer than 2 search APIs work (web_scraping auto, paid_search on). web_scraping or "
+        "paid_search set on their own win over it, and it then shows what they amount to",
     )
     ddgs_backends: list[str] = Field(
         default_factory=lambda: list(DEFAULT_DDGS_BACKENDS),
@@ -494,6 +507,11 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _apply_budget(self) -> Settings:
+        if self.model_fields_set & {"web_scraping", "paid_search"}:  # the finer settings win
+            self.search_type = ("paid" if self.web_scraping == "off" and self.paid_search
+                                else "web_scraping" if not self.paid_search else "auto")
+        else:
+            self.web_scraping, self.paid_search = SEARCH_TYPES[self.search_type]
         for name, value in BUDGET_PRESETS[self.budget].items():
             if name not in self.model_fields_set:
                 setattr(self, name, value)

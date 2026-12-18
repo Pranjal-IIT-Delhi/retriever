@@ -120,7 +120,7 @@ def test_unknown_commands_guide_and_quit(clean_env):
     assert repl.handle("/frobnicate") is True and "Unknown command" in out.getvalue()
     repl.handle("guide")
     text = out.getvalue()
-    assert "Your settings" in text and "Change them" in text and "on | off | auto" in text
+    assert "Your settings" in text and "Change them" in text and "paid | web_scraping | auto" in text
     assert repl.handle("quit") is False and repl.handle("exit") is False and repl.handle("/quit") is False
     assert repl.handle("") is True
 
@@ -133,9 +133,9 @@ def test_guide_shows_the_current_values_and_marks_session_changes(clean_env):
     out.truncate(0)
     repl.handle("guide")
     lines = out.getvalue().splitlines()
-    scraping = next(line for line in lines if line.strip().startswith("web scraping"))
+    scraping = next(line for line in lines if line.strip().startswith("search type"))
     budget = next(line for line in lines if line.strip().startswith("budget") and "model calls" in line)
-    assert "off •" in scraping and "large •" in budget and "120 model calls" in budget
+    assert "paid •" in scraping and "large •" in budget and "120 model calls" in budget
     assert "changed this session (2)" in out.getvalue() and "Only Wikipedia is searched" in out.getvalue()
 
 
@@ -205,6 +205,17 @@ def test_the_console_reads_lines_until_quit(clean_env, monkeypatch):
     assert "web_scraping → on" in buffer.getvalue() and "type guide" in buffer.getvalue()
 
 
+def test_search_type_from_the_console_sets_scraping_and_paid_search(clean_env):
+    repl, out = make()
+    repl.handle("search paid")
+    assert (repl.settings.web_scraping, repl.settings.paid_search) == ("off", True)
+    assert "search_type → paid" in out.getvalue() and "Only Wikipedia is searched" in out.getvalue()
+    repl.handle("scraping on")  # the finer setting wins
+    assert repl.settings.search_type == "auto"
+    repl.handle("set search_type web_scraping")
+    assert (repl.settings.web_scraping, repl.settings.paid_search) == ("on", False)
+
+
 def test_paid_search_and_mock_llm_from_the_console(clean_env):
     repl, out = make()
     repl.handle("paid off")
@@ -215,7 +226,7 @@ def test_paid_search_and_mock_llm_from_the_console(clean_env):
     out.truncate(0)
     repl.handle("guide")
     lines = out.getvalue().splitlines()
-    assert "off •" in next(line for line in lines if line.strip().startswith("paid search"))
+    assert "web scraping •" in next(line for line in lines if line.strip().startswith("search type"))
     assert "on •" in next(line for line in lines if line.strip().startswith("mock llm"))
     assert "not called" in next(line for line in lines if line.strip().startswith("model"))
     repl.handle("mock off")

@@ -71,6 +71,40 @@ async def list_models(http: httpx.AsyncClient, base_url: str, api_key: str, time
     return [str(m.get("id")) for m in data if isinstance(m, dict) and m.get("id")]
 
 
+def model_limits(entry: dict) -> str:
+    """What a /models entry says a model can take, in a few words: its context window and longest
+    reply, under the names servers use (Groq, OpenRouter, vLLM, LM Studio); "" when it says neither."""
+    top = entry.get("top_provider") if isinstance(entry.get("top_provider"), dict) else {}
+    window = next((entry.get(k) for k in ("context_window", "context_length", "max_model_len", "max_context_length")
+                   if isinstance(entry.get(k), int)), None) or top.get("context_length")
+    reply = next((entry.get(k) for k in ("max_completion_tokens", "max_output_tokens")
+                  if isinstance(entry.get(k), int)), None) or top.get("max_completion_tokens")
+
+    def size(n: int) -> str:
+        return f"{n // 1000}k" if n >= 1000 else str(n)
+
+    parts = ([f"{size(window)} context"] if isinstance(window, int) else []) + (
+        [f"{size(reply)} reply"] if isinstance(reply, int) else [])
+    return " · ".join(parts)
+
+
+async def list_model_details(base_url: str, api_key: str, timeout: float = 8.0) -> list[tuple[str, str]] | None:
+    """(model id, its limits) for each chat model the server lists, or None if it cannot be reached."""
+    try:
+        async with httpx.AsyncClient() as http:
+            headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+            resp = await http.get(base_url.rstrip("/") + "/models", headers=headers, timeout=timeout)
+        if resp.status_code != 200:
+            return None
+        data = resp.json().get("data")
+    except (httpx.HTTPError, ValueError, AttributeError):
+        return None
+    if not isinstance(data, list):
+        return None
+    found = [(str(m["id"]), model_limits(m)) for m in data if isinstance(m, dict) and m.get("id")]
+    return sorted((m for m in found if is_chat_model(m[0])), key=lambda m: m[0].lower())
+
+
 async def detect_local_servers(http: httpx.AsyncClient) -> list[tuple[str, str, list[str]]]:
     """All local servers that answered, in preference order: (name, base_url, models)."""
     results = await asyncio.gather(*(list_models(http, url, "", timeout=1.5) for _, url in LOCAL_SERVERS))

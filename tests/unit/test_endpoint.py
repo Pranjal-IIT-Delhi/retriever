@@ -75,3 +75,28 @@ async def test_unreachable_configured_server(settings):
     respx.get("http://gpu-box:8000/v1/models").mock(return_value=httpx.Response(404))
     with pytest.raises(NoModelServer, match="Could not reach"):
         await resolve_endpoint(settings)
+
+
+def test_model_limits_reads_the_names_servers_use():
+    from retriever.endpoint import model_limits
+
+    assert model_limits({"id": "a", "context_window": 131072, "max_completion_tokens": 32768}) == "131k context · 32k reply"
+    assert model_limits({"id": "b", "context_length": 8192}) == "8k context"
+    assert model_limits({"id": "c", "top_provider": {"context_length": 200000, "max_completion_tokens": 4096}}) == (
+        "200k context · 4k reply")
+    assert model_limits({"id": "d", "max_model_len": 512}) == "512 context"
+    assert model_limits({"id": "e"}) == ""
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_list_model_details_sends_the_key_and_keeps_chat_models():
+    from retriever.endpoint import list_model_details
+
+    route = respx.get("https://api.example.com/v1/models").mock(return_value=httpx.Response(200, json={"data": [
+        {"id": "zeta-chat", "context_window": 32768}, {"id": "nomic-embed-text"}, {"id": "Alpha-8b"}]}))
+    found = await list_model_details("https://api.example.com/v1/", "sk-test")
+    assert found == [("Alpha-8b", ""), ("zeta-chat", "32k context")]
+    assert route.calls[0].request.headers["Authorization"] == "Bearer sk-test"
+    respx.get("https://down.example.com/v1/models").mock(side_effect=httpx.ConnectError("refused"))
+    assert await list_model_details("https://down.example.com/v1", "") is None

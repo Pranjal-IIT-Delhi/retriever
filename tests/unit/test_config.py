@@ -68,3 +68,20 @@ def test_sources_in_order_config_file_then_dotenv_then_env(clean_env, monkeypatc
 def test_unprefixed_names_are_ignored(clean_env, monkeypatch):
     monkeypatch.setenv("LLM_MODEL", "old-style")
     assert load_settings().llm_model == ""
+
+
+@pytest.mark.parametrize(("kind", "scraping", "paid"), [("auto", "auto", True), ("paid", "off", True),
+                                                        ("web_scraping", "on", False)])
+def test_search_type_sets_web_scraping_and_paid_search(clean_env, monkeypatch, kind, scraping, paid):
+    monkeypatch.setenv("RETRIEVER_SEARCH_TYPE", kind)
+    s = load_settings()
+    assert (s.search_type, s.web_scraping, s.paid_search) == (kind, scraping, paid)
+
+
+def test_web_scraping_or_paid_search_set_on_their_own_win_over_search_type(clean_env, monkeypatch):
+    assert load_settings().search_type == "auto"
+    monkeypatch.setenv("RETRIEVER_SEARCH_TYPE", "paid")
+    monkeypatch.setenv("RETRIEVER_PAID_SEARCH", "false")
+    s = load_settings()
+    assert s.paid_search is False and s.search_type == "web_scraping"
+    assert load_settings(web_scraping="off", paid_search=True).search_type == "paid"
