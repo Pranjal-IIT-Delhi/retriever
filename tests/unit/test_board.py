@@ -2,6 +2,7 @@
 
 import io
 import json
+import re
 
 from rich.console import Console
 
@@ -34,7 +35,7 @@ def test_piped_output_says_each_start_each_finished_grid_and_each_end():
     assert board.done == 2 and board.failed == 1
 
 
-def test_in_a_terminal_every_running_question_is_drawn_with_its_steps_and_cards():
+def test_in_a_terminal_each_question_is_drawn_in_its_own_box_with_its_steps_and_cards():
     out = io.StringIO()
     board = Board(Console(file=out, force_terminal=True, width=160, legacy_windows=False), total=3)
     board.start("q1", "Who?")("pages", grid("downloading"))
@@ -42,11 +43,13 @@ def test_in_a_terminal_every_running_question_is_drawn_with_its_steps_and_cards(
     drawn = io.StringIO()
     Console(file=drawn, width=160, legacy_windows=False).print(board._view())
     view = drawn.getvalue()
-    assert "0 of 3 done · 2 running" in view and "q1 (" in view and "q2 (" in view
+    assert "0 of 3 done" in view and "╭─ 1/3 · q1  Who?" in view and "╭─ 2/3 · q2  When?" in view
+    assert view.count("╰") == 2  # two boxes, one below the other
     assert "a.org" in view and "R1: reading pages" in view and "Search the year" in view
     board.finish("q1", "done")
     board.close()
-    assert "[1/3] q1: done" in out.getvalue() and "a.org" in out.getvalue()  # kept on screen
+    kept = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", out.getvalue())  # the finished box stays on screen, with its result at the foot
+    assert "1/3 · q1  Who?" in kept and "│ done" in kept and "a.org" in kept
 
 
 def test_with_grids_off_only_the_start_and_end_lines_are_printed():

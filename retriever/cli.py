@@ -24,6 +24,7 @@ from rich.console import Console, Group
 from rich.live import Live
 from rich.markdown import Markdown
 from rich.markup import escape
+from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
@@ -86,6 +87,15 @@ def checklist_table(items: list[dict]) -> Table:
     return table
 
 
+def question_box(question: str, parts: list, *, label: str = "", note: str = "", style: str = "cyan") -> Panel:
+    """One question's box: its steps, page cards and answer inside, the question as the title, so
+    the next question starts a new box below it."""
+    title = Text.assemble((label + "  ", "dim") if label else "", (question, "bold"))
+    return Panel(Group(*parts) if parts else Text("searching…", style="dim"), title=title, title_align="left",
+                 subtitle=Text(note, style="dim") if note else None, subtitle_align="right", border_style=style,
+                 padding=(0, 1))
+
+
 def view_parts(table: Table | None, grids: dict[str, dict]) -> list:
     """The checklist, then each sub-question's page cards; a finished grid keeps its cards under a
     line that sums them up."""
@@ -106,6 +116,8 @@ class Progress:
     def __init__(self, out: Console):
         self.console = out
         self.live: Live | None = None
+        self.question = ""  # the box's title (_run_once sets it)
+        self.final: list = []  # what the box held when the search ended: printed with the answer
         self.states: dict[str, str] = {}
         self.table: Table | None = None
         self.grids: dict[str, dict] = {}
@@ -152,13 +164,14 @@ class Progress:
         parts = view_parts(self.table, self.grids)
         if not parts:
             return
-        view = Group(*parts)
+        view = question_box(self.question, parts) if self.question else Group(*parts)
         if self.live is None:
-            self.live = Live(view, console=self.console, auto_refresh=False, transient=False)
+            self.live = Live(view, console=self.console, auto_refresh=False, transient=bool(self.question))
             self.live.start()
         self.live.update(view, refresh=True)
 
     def stop(self) -> None:
+        self.final = view_parts(self.table, self.grids)
         if self.live is not None:
             self.live.stop()
             self.live = None
@@ -169,10 +182,11 @@ class Progress:
 
 
 class Board:
-    """Progress of a script that runs many questions (evals/run_evals.py, evals/dump_round_inputs.py),
-    one or several at a time, in one live view: how many are done, then each running question with
-    its steps and page cards, redrawn as pages are tried. When a question ends, its page cards and
-    its result line are printed above the live view and stay on screen. When the output is not a
+    """Progress of a script that runs many questions one at a time (the console's tests,
+    evals/run_evals.py, evals/dump_round_inputs.py), in one live view: the running question in its
+    own box with its steps and page cards, redrawn as pages are tried, and how many are done below
+    it. When a question ends, its box, with the result line at the foot, is printed above the live
+    view and stays on screen, so the next question starts a new box below it. When the output is not a
     terminal: one line when a question starts, one when each of its page grids is done, one when it
     ends. With `grids` off, only the start and end lines and the count."""
 
@@ -232,11 +246,16 @@ class Board:
         head = f"[{self.done}/{self.total}] {qid}: {line}"
         style = "green" if ok else "bold red"
         if self.console.is_terminal and self.grids_on:
-            parts = [Text(f"{qid} {state['question']}", style="bold cyan")] if state else []
             if state:
-                parts += view_parts(None, state["grids"])
-            parts.append(Text(head, style=style))
-            (self.live.console if self.live else self.console).print(Group(*parts))
+                import time
+
+                box = question_box(state["question"], [*view_parts(None, state["grids"]), Text(line, style=style)],
+                                   label=f"{state['n']}/{self.total} · {qid}",
+                                   note=f"{int(time.monotonic() - state['since'])} s",
+                                   style="green" if ok else "red")
+            else:
+                box = Text(head, style=style)
+            (self.live.console if self.live else self.console).print(box)
             self._draw()
         else:
             self.console.print(head, highlight=False, markup=False, soft_wrap=True)
@@ -245,12 +264,13 @@ class Board:
         import time
 
         now = time.monotonic()
-        head = Text(f"{self.done} of {self.total} done" + (f", {self.failed} failed" if self.failed else "")
-                    + f" · {len(self.running)} running", style="bold")
-        parts: list = [head]
+        parts: list = []
         for qid, state in self.running.items():
-            parts.append(Text(f"{qid} ({int(now - state['since'])} s) {state['question']}", style="bold cyan"))
-            parts += view_parts(state["table"], state["grids"]) or [Text("  searching…", style="dim")]
+            parts.append(question_box(state["question"], view_parts(state["table"], state["grids"]),
+                                      label=f"{state['n']}/{self.total} · {qid}",
+                                      note=f"{int(now - state['since'])} s"))
+        parts.append(Text(f"{self.done} of {self.total} done" + (f", {self.failed} failed" if self.failed else "")
+                          + " · Ctrl+C stops", style="dim"))
         return Group(*parts)
 
     def _draw(self) -> None:
@@ -267,17 +287,38 @@ class Board:
             self.live = None
 
 
+def quiet_model_downloads() -> None:
+    """Hugging Face's own log lines (the "unauthenticated requests" warning when a model is fetched)
+    would print into the middle of the live view; -v shows them."""
+    import os
+    import warnings
+
+    os.environ.setdefault("HF_HUB_VERBOSITY", "error")  # read when huggingface_hub is first imported
+    logging.getLogger("huggingface_hub").setLevel(logging.ERROR)  # and if it already was
+    warnings.filterwarnings("ignore", message=".*(unauthenticated requests|HF_TOKEN).*")
+
+
 async def _ask_user(question: str) -> str:
     console.print(f"\n[bold yellow]Before researching:[/bold yellow] {question}")
     return await asyncio.to_thread(console.input, "[yellow]Your answer (Enter to skip): [/yellow]")
 
 
 async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Namespace):
+    progress = getattr(pipeline.on_event, "__self__", None)
+    progress = progress if isinstance(progress, Progress) else None
+    boxed = progress is not None and console.is_terminal
+    if progress is not None:
+        progress.question = question if boxed else ""
     try:
         report = await pipeline.run(question)
-    finally:
-        if isinstance(getattr(pipeline.on_event, "__self__", None), Progress):
-            pipeline.on_event.__self__.stop()
+    except BaseException:
+        if progress is not None:
+            progress.stop()
+            if boxed and progress.final:
+                console.print(question_box(question, progress.final, note="stopped", style="yellow"))
+        raise
+    if progress is not None:
+        progress.stop()
     if args.json:
         print(report.model_dump_json(indent=2))
     else:
@@ -286,8 +327,13 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
             report.question, report.draft, claims, report.findings, report.stats, collapsible=False, link_files=False,
             notices=report.notices,
         )
-        console.print()
-        console.print(Markdown(terminal_md, hyperlinks=True))
+        answer = Markdown(terminal_md, hyperlinks=True)
+        if boxed:
+            parts = [*progress.final, Text("")] if progress.final else []
+            console.print(question_box(question, [*parts, answer], style="green"))
+        else:
+            console.print()
+            console.print(answer)
     if args.output:
         await asyncio.to_thread(_write, args.output, report.markdown)
         console.print(f"\n[green]Saved to {args.output}[/green]")
@@ -326,6 +372,8 @@ def _ask(argv: list[str]) -> None:
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.ERROR, format="%(levelname)s %(name)s: %(message)s")
+    if not args.verbose:
+        quiet_model_downloads()
     for folder in args.folder:
         if not Path(folder).expanduser().is_dir():
             console.print(f"[red]Not a folder: {folder}[/red]")

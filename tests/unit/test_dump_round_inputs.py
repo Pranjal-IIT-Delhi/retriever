@@ -370,22 +370,22 @@ async def test_a_pause_runs_one_question_at_a_time_and_waits_between_them(tmp_pa
     log: list = []
     fake_dump, fake_sleep = _fake_run(log)
     items = [{"id": f"q{i}", "question": "?"} for i in range(3)]
-    await dump.dump_all(items, tmp_path, "m", None, concurrency=4, pause=20, dump=fake_dump, sleep=fake_sleep)
+    await dump.dump_all(items, tmp_path, "m", None, pause=20, dump=fake_dump, sleep=fake_sleep)
     assert log == [("start", "q0"), ("end", "q0"), ("pause", 20), ("start", "q1"), ("end", "q1"), ("pause", 20),
                    ("start", "q2"), ("end", "q2")]
     assert sorted(p.name for p in tmp_path.glob("*.json")) == ["q0.json", "q1.json", "q2.json"]
 
 
 @pytest.mark.asyncio
-async def test_no_pause_keeps_questions_running_side_by_side(tmp_path, monkeypatch):
+async def test_without_a_pause_questions_still_run_one_at_a_time(tmp_path, monkeypatch):
+    """Two questions never run at once: the parallel work is inside a question (2026-12-18)."""
     dump = load()
     monkeypatch.setattr(dump, "write_record", lambda r, out: None)
     log: list = []
     fake_dump, fake_sleep = _fake_run(log)
     items = [{"id": f"q{i}", "question": "?"} for i in range(2)]
-    await dump.dump_all(items, tmp_path, "m", None, concurrency=2, dump=fake_dump, sleep=fake_sleep)
-    assert log[:2] == [("start", "q0"), ("start", "q1")]
-    assert not any(e[0] == "pause" for e in log)
+    await dump.dump_all(items, tmp_path, "m", None, dump=fake_dump, sleep=fake_sleep)
+    assert log == [("start", "q0"), ("end", "q0"), ("start", "q1"), ("end", "q1")]
 
 
 @pytest.mark.asyncio
@@ -416,12 +416,10 @@ class _Board:
         self.log.append(("board closed",))
 
 
-@pytest.mark.parametrize("concurrency, pause", [(2, 0.0), (1, 5.0)])
+@pytest.mark.parametrize("pause", [0.0, 5.0])
 @pytest.mark.asyncio
-async def test_every_question_shows_on_the_board_one_at_a_time_or_side_by_side(tmp_path, monkeypatch, concurrency,
-                                                                                pause):
-    """The live grid was drawn only when questions ran one at a time: with the default of two at a
-    time the screen stayed blank until the first question ended (2026-12-17)."""
+async def test_every_question_shows_on_the_board(tmp_path, monkeypatch, pause):
+    """Each question's steps and page grid reach the board, with a pause between questions or not."""
     dump = load()
     monkeypatch.setattr(dump, "write_record", lambda r, out: None)
     log: list = []
@@ -434,7 +432,7 @@ async def test_every_question_shows_on_the_board_one_at_a_time_or_side_by_side(t
         pass
 
     items = [{"id": f"q{i}", "question": "?"} for i in range(2)]
-    await dump.dump_all(items, tmp_path, "m", None, concurrency=concurrency, pause=pause, dump=fake_dump,
+    await dump.dump_all(items, tmp_path, "m", None, pause=pause, dump=fake_dump,
                         sleep=fake_sleep, board=_Board(log))
     for qid in ("q0", "q1"):
         assert log.index(("board start", qid)) < log.index(("event", qid, "pages")) < log.index(("board finish", qid, True))
@@ -467,6 +465,7 @@ def test_only_the_grid_steps_and_warnings_are_shown_live_and_every_event_is_kept
 @pytest.mark.asyncio
 async def test_the_board_draws_the_cards_and_keeps_them_when_the_question_ends(rounds, no_endpoint):
     import io
+    import re
 
     from rich.console import Console
 
@@ -480,11 +479,11 @@ async def test_the_board_draws_the_cards_and_keeps_them_when_the_question_ends(r
                              tools=FakeTools(RESULTS, PAGES), show=show)
     live = io.StringIO()
     Console(file=live, width=160, legacy_windows=False).print(board._view())
-    assert "0 of 1 done · 1 running" in live.getvalue() and "a.org" in live.getvalue()
+    assert "0 of 1 done" in live.getvalue() and "1/1 · q1" in live.getvalue() and "a.org" in live.getvalue()
     board.finish("q1", "done")
     board.close()
-    kept = out.getvalue()  # printed above the live view, so it stays when the view goes
-    assert "R1 pages:" in kept and "[1/1] q1: done" in kept and "a.org" in kept
+    kept = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", out.getvalue())  # printed above the live view, so it stays when the view goes
+    assert "R1 pages:" in kept and "1/1 · q1" in kept and "│ done" in kept and "a.org" in kept
 
 
 def test_the_stand_in_refusal_is_not_printed_as_a_failure_but_other_warnings_are(caplog):

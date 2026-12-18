@@ -21,8 +21,9 @@ with the token minimum, median and maximum.
         --exclude open-rag open-monolith --out evals/round_inputs/old
     uv run python evals/dump_round_inputs.py --summary-only --out evals/round_inputs/heldout
 
---pause SECONDS runs one question at a time and waits that long between questions, for search
-providers with a rate limit (Wikipedia answers 429 when calls come back to back).
+Questions run one at a time; the parallel work is inside each question (searches and page reading).
+--pause SECONDS waits that long between questions, for search providers with a rate limit
+(Wikipedia answers 429 when calls come back to back).
 
 The system assumes you cache the prompt and schema where you host the model, so the tokens shown
 are the question's material: the user text (the question and the passages). The fixed system
@@ -57,7 +58,7 @@ STOP_STATUS = 418  # the stand-in transport's refusal: not retried by the client
 STOP_URL = "http://round-input-dump.invalid/v1"
 STOP_MESSAGE = "round input dump: not sent to a model"
 
-# The rounds result of the run in progress (one per asyncio task, so questions can run in parallel).
+# The rounds result of the run in progress (one per asyncio task).
 _captured: contextvars.ContextVar[dict | None] = contextvars.ContextVar("round_dump", default=None)
 
 
@@ -520,13 +521,13 @@ def round_settings(**overrides):
     return load_settings(mode="rounds", budget="standard", **overrides)
 
 
-async def dump_all(items: list[dict], out: Path, model: str, counter: TokenCounter, *, concurrency: int = 2,
-                   pause: float = 0.0, dump=None, sleep=asyncio.sleep, board=None) -> None:
-    """Dump each question into `out`. With a pause, questions run one at a time and the script waits
-    `pause` seconds after each one before the next starts, so search providers with a rate limit
+async def dump_all(items: list[dict], out: Path, model: str, counter: TokenCounter, *, pause: float = 0.0,
+                   dump=None, sleep=asyncio.sleep, board=None) -> None:
+    """Dump each question into `out`, one question at a time: the parallel work is inside a question
+    (its searches and page reading), never two questions at once. With a pause the script waits
+    `pause` seconds after each question before the next starts, so search providers with a rate limit
     (Wikipedia) are not sent the next question's calls back to back. `board` (retriever.cli.Board)
-    shows the progress: the count, each running question's steps and page grid, and a line as each
-    one ends, whether questions run one at a time or side by side."""
+    shows the progress: the running question's box with its steps and page grid, and the count."""
     dump = dump or dump_question
     hide_the_stand_in_refusal()
     if board is None:
@@ -553,19 +554,10 @@ async def dump_all(items: list[dict], out: Path, model: str, counter: TokenCount
                      f"{record['seconds']}s")
 
     try:
-        if pause > 0:
-            for i, item in enumerate(items):
-                if i:
-                    await sleep(pause)
-                await one(item)
-            return
-        slots = asyncio.Semaphore(max(1, concurrency))
-
-        async def held(item: dict) -> None:
-            async with slots:
-                await one(item)
-
-        await asyncio.gather(*(held(q) for q in items))
+        for i, item in enumerate(items):
+            if i and pause > 0:
+                await sleep(pause)
+            await one(item)
     finally:
         board.close()
 
@@ -577,9 +569,7 @@ async def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ids", nargs="*", help="only these question ids")
     ap.add_argument("--exclude", nargs="*", default=[])
     ap.add_argument("--skip-existing", action="store_true", help="leave questions already dumped in --out")
-    ap.add_argument("--concurrency", type=int, default=2)
-    ap.add_argument("--pause", type=float, default=0.0,
-                    help="seconds to wait between questions; with a pause, questions run one at a time")
+    ap.add_argument("--pause", type=float, default=0.0, help="seconds to wait between questions")
     ap.add_argument("--wikimedia-gap", type=float, default=WIKIMEDIA_GAP,
                     help="seconds between Wikimedia API requests (Wikipedia search, Wikidata); 0: no pause")
     ap.add_argument("--wikimedia-tries", type=int, default=WIKIMEDIA_TRIES,
@@ -606,10 +596,9 @@ async def main(argv: list[str] | None = None) -> int:
 
         from retriever.cli import Board
 
-        at_once = 1 if args.pause > 0 else max(1, args.concurrency)
-        print(f"Dumping {len(items)} questions to {args.out}, {at_once} at a time. The first one also loads the "
+        print(f"Dumping {len(items)} questions to {args.out}, one at a time. The first one also loads the "
               f"search, ranking and tokenizer models, so its first lines can take a minute.", flush=True)
-        await dump_all(items, args.out, model, counter, concurrency=args.concurrency, pause=args.pause,
+        await dump_all(items, args.out, model, counter, pause=args.pause,
                        board=Board(Console(), len(items), grids=not args.no_grid))
     print(write_summary(args.out))
     return 0
