@@ -244,7 +244,11 @@ class Settings(BaseSettings):
         "then others, two at a time, until it has enough results)",
     )
     wikipedia_language: str = Field(default="en", description="Wikipedia edition the wikipedia provider searches")
-    search_results_per_query: int = Field(default=6, ge=1, le=20)
+    search_results_per_query: int = Field(
+        default=6, ge=1, le=20,
+        description="Results each search API is asked for per query (a query keeps up to page_candidates, merged "
+        "from every provider; the free scrapers are asked for that many)",
+    )
     search_timeout: float = Field(default=15.0, ge=2)
     ddgs_retries: int = Field(default=2, ge=0, le=6, description="Retries with backoff when free search is rate-limited")
     ddgs_concurrency: int = Field(default=2, ge=1, le=8, description="Free searches in flight at once")

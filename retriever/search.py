@@ -603,6 +603,11 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
     if key in ctx.search_cache:
         return ctx.search_cache[key]
     s = ctx.settings
+    # a run tries up to page_candidates pages, so a query keeps that many results whatever answered
+    # (merged from every provider), and the free scrapers are asked for that many: they cost nothing
+    # a result, and give links only, so a walled page needs a next one. The search APIs are asked for
+    # search_results_per_query, so a paid search costs what it did.
+    cut = limit or max(s.search_results_per_query, s.page_candidates)
     limit = limit or s.search_results_per_query
     names = primary_providers(ctx)
     if (note := scraping_note(s)) and not ctx.extras.get("scraping_note_said"):
@@ -612,7 +617,7 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
     async def one(name: str) -> list[SearchHit]:
         with ctx.timed("search", provider=name, query=query) as t:
             try:
-                found = await PROVIDERS[name](ctx, query, limit)
+                found = await PROVIDERS[name](ctx, query, cut if name in SCRAPING_PROVIDERS else limit)
             except Exception as exc:  # one failing provider must not sink the search
                 logger.warning("search provider %s failed for %r: %s", name, query, exc)
                 t["outcome"], t["error"] = type(exc).__name__, str(exc)[:200]
@@ -631,7 +636,7 @@ async def web_search(ctx: RunContext, query: str, limit: int | None = None) -> l
             logger.info("no web results from %s for %r; trying %s", names, query, backup)
             result_lists += await asyncio.gather(*(one(n) for n in backup))
     keep_provider_text(ctx, result_lists)
-    hits = merge_results(result_lists, s, limit)
+    hits = merge_results(result_lists, s, cut)
     ctx.stats.searches += 1
     ctx.search_cache[key] = hits
     return hits

@@ -192,7 +192,7 @@ Where the reasoning count comes from:
 | `exa_api_key`, `tavily_api_key`, `jina_api_key` | empty | Other search APIs |
 | `ddgs_retries` | 2 | Retries with backoff when free search is rate-limited (with `ddgs_backends` set to `["auto"]`; a listed engine that is refused is not retried, the others go on) |
 | `ddgs_concurrency` | 2 | Free searches in flight at once, per engine (with `ddgs_backends` set to `["auto"]`, in all) |
-| `search_results_per_query` | 6 | Results kept per query |
+| `search_results_per_query` | 6 | Results each search API (brave, exa, tavily, jina) is asked for per query, so a paid search costs the same. A query keeps up to `page_candidates` results merged from every provider, and the free scrapers (ddgs, searxng) are asked for that many, since they give links only and a walled page needs a next one; both paths then try the same number of pages |
 | `search_timeout` | 15 | Seconds |
 | `skip_domains` | video and social sites, grokipedia.com | Never read these sites |
 | `unreliable_sources` | fan wikis and fan fiction, alternate-history forums, story subreddits, satire sites (`DEFAULT_UNRELIABLE_SOURCES` in `config.py`) | Never read as evidence. Each entry is a site with its subdomains (`fandom.com`) or a site and a path under it (`reddit.com/r/writingprompts`). Setting it replaces the list. Pages anywhere whose own schema.org metadata says they are satire or fiction (`SatiricalArticle`, or a `genre` such as satire, parody, fiction, fan fiction) are skipped too |
