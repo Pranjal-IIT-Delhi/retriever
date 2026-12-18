@@ -290,6 +290,25 @@ def _expected(row: dict, outcome: str, mark: str, style: str) -> Text:
     return shown
 
 
+def token_split(input_tokens: float, output_tokens: float, cached: float = 0) -> str:
+    """Tokens as a provider bills them: all the input the server counted (the fixed prompt and schema
+    included; the part read from its cache, often billed lower, said apart) and the output (hidden
+    reasoning included), kept apart because output costs several times more."""
+    text = f"{input_tokens:,.0f} in"
+    if cached:
+        text += f" ({cached:,.0f} cached)"
+    return text + f" · {output_tokens:,.0f} out tokens"
+
+
+def row_tokens(row: dict) -> tuple[int, int, int] | None:
+    """(input, output, cached) tokens of a row of evals/run_evals.py, None when it has no count."""
+    output = row.get("output_tokens")
+    if output is None:
+        return None
+    total_input = row.get("server_input_tokens", row.get("input_tokens", 0)) or 0
+    return total_input, output, row.get("cached_tokens", 0) or 0
+
+
 def _count(n: int, word: str) -> str:
     return f"{n} {word}" + ("" if n == 1 else ("es" if word.endswith("h") else "s"))
 
@@ -301,7 +320,9 @@ def _stats(row: dict) -> str:
         return " · ".join(_count(row.get(key, 0), word) for key, word in
                           (("passages", "passage"), ("pages_read", "page"), ("searches", "search")))
     parts = []
-    if row.get("tokens") is not None:
+    if (split := row_tokens(row)) is not None:
+        parts.append(token_split(*split))
+    elif row.get("tokens") is not None:
         parts.append(f"{row['tokens']:,} tokens")
     if row.get("llm_calls") is not None:
         parts.append(f"{row['llm_calls']} model calls")

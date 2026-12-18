@@ -39,6 +39,7 @@ from .boxes import (
     result_box,
     sources_part,
     step_line,
+    token_split,
 )
 from .checklist import describe
 from .config import config_file, load_settings
@@ -376,7 +377,10 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
             answer = Markdown(terminal_md, hyperlinks=True)
             if boxed:
                 parts = [*sources_part(progress.final_grids), Text("")] if progress.final_grids else []
-                console.print(question_box(question, [*parts, answer], style="green", width=width))
+                stats = report.stats
+                note = (f"{token_split(stats.prompt_tokens, stats.completion_tokens, stats.cached_tokens)} · "
+                        f"{stats.llm_calls} model calls · {stats.seconds:.0f} s")
+                console.print(question_box(question, [*parts, answer], note=note, style="green", width=width))
             else:
                 console.print()
                 console.print(answer)

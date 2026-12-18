@@ -129,3 +129,17 @@ def test_a_single_search_only_question_shows_the_top_passage_and_the_rest_one_li
     assert "Top pick   passage 1 of 2 · history.html" in shown and "founded in Bergen in 2011" in shown
     assert "Next       2. b.org  Second passage" in shown and "search only, no model called" in shown
     assert all(len(line) <= 110 for line in shown.splitlines())
+
+
+def test_tokens_show_input_and_output_apart_in_the_box_and_the_report():
+    from retriever.suites import report_view
+
+    row = {"id": "q1", "question": "Who?", "expected": ["Ada"], "short_answer": "Ada.", "tokens": 460,
+           "input_tokens": 400, "server_input_tokens": 1900, "output_tokens": 60, "cached_tokens": 1024,
+           "llm_calls": 1, "seconds": 16.4, "outcome": "correct"}
+    shown = draw(result_box(row, GRIDS, outcome="correct"), width=140)
+    assert "1,900 in (1,024 cached) · 60 out tokens · 1 model calls" in shown
+    other = {**row, "id": "q2", "server_input_tokens": 2100, "output_tokens": 140, "cached_tokens": 0}
+    report = draw(report_view([row, other], title="folder"), width=140)
+    assert "per question: 16 s · 2,000 in (512 cached) · 100 out tokens" in report
+    assert "total: 4,000 in (1,024 cached) · 200 out tokens (2 questions, every model call)" in report
