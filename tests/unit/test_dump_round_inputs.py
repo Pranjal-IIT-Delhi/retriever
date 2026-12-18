@@ -483,7 +483,7 @@ async def test_the_board_draws_the_cards_and_keeps_them_when_the_question_ends(r
     board.finish("q1", "done")
     board.close()
     kept = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", out.getvalue())  # printed above the live view, so it stays when the view goes
-    assert "R1 pages:" in kept and "1/1 · q1" in kept and "│ done" in kept and "a.org" in kept
+    assert "pages read" in kept and "1/1 · q1" in kept and "Result     done" in kept and "a.org" in kept
 
 
 def test_the_stand_in_refusal_is_not_printed_as_a_failure_but_other_warnings_are(caplog):

@@ -228,7 +228,7 @@ async def run_items(runner: ModuleType, items: list[dict], settings, out: Consol
             row = await runner.evaluate(item, settings, board.start(item["id"], item["question"]))
             rows.append(row)
             runner.save(out_file, rows, settings)
-            board.finish(item["id"], runner.result_line(row), ok="error" not in row)
+            board.finish(item["id"], runner.result_line(row), ok="error" not in row, row=row)
     finally:
         board.close()
 

@@ -28,6 +28,18 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
+from .boxes import (
+    CARD_ICONS,
+    CARD_STYLES,
+    box_width,
+    chars_label,
+    line_box,
+    live_box,
+    passages_box,
+    result_box,
+    sources_part,
+    step_line,
+)
 from .checklist import describe
 from .config import config_file, load_settings
 from .endpoint import NoModelServer
@@ -46,17 +58,7 @@ STYLES = {"stage": "bold cyan", "plan": "cyan", "error": "bold red", "warning": 
 ITEM_STYLES = {"done": "green", "nothing": "yellow", "error": "red", "skipped": "dim", "waiting": "dim"}
 
 
-CARD_STYLES = {"read": "green", "used": "bold green", "blocked": "red", "downloading": "cyan", "reading": "cyan",
-               "fallback": "cyan", "waiting": "dim", "duplicate": "dim", "short": "dim", "failed": "dim",
-               "skipped": "dim", "not needed": "dim"}
-CARD_ICONS = {"waiting": "○", "downloading": "↓", "reading": "◑", "fallback": "↻", "read": "✓", "used": "★",
-              "blocked": "⛔", "duplicate": "=", "short": "…", "failed": "✗", "skipped": "·", "not needed": "·"}
 GRID_COLUMNS = 5
-
-
-def chars_label(chars: int) -> str:
-    """60k chars, but 286 chars: a tiny page must not look like a real one rounded down to 0k."""
-    return f"{chars // 1000}k chars" if chars >= 1000 else f"{chars} chars"
 
 
 def page_grid(grid: dict) -> Table:
@@ -87,13 +89,29 @@ def checklist_table(items: list[dict]) -> Table:
     return table
 
 
-def question_box(question: str, parts: list, *, label: str = "", note: str = "", style: str = "cyan") -> Panel:
-    """One question's box: its steps, page cards and answer inside, the question as the title, so
+def question_box(question: str, parts: list, *, label: str = "", note: str = "", style: str = "cyan",
+                 width: int | None = None) -> Panel:
+    """One question's box: the question in bold on top, then its steps, page cards and answer, so
     the next question starts a new box below it."""
-    title = Text.assemble((label + "  ", "dim") if label else "", (question, "bold"))
-    return Panel(Group(*parts) if parts else Text("searching…", style="dim"), title=title, title_align="left",
+    body = [Text(question, style="bold"), Text(""), *parts] if parts else [Text(question, style="bold"),
+                                                                           Text("searching…", style="dim")]
+    return Panel(Group(*body), title=Text(label, style="dim") if label else None, title_align="left",
                  subtitle=Text(note, style="dim") if note else None, subtitle_align="right", border_style=style,
-                 padding=(0, 1))
+                 padding=(0, 1), width=width)
+
+
+def step_lines(items: list[dict], question: str = "") -> list[Text]:
+    """The plan checklist, one line a step, cut to the width (never wrapped). A step that searches
+    the question itself is named by its id only: the question is already on top of the box."""
+    lines = []
+    for item in items:
+        _, label, _ = describe(item)
+        if question and item.get("text") == question:
+            label = item["id"]
+            item = {**item, "searches": [q for q in item.get("searches") or [] if q != question]}
+        icon, _, detail = describe(item)
+        lines.append(step_line(icon, label, detail, item["state"]))
+    return lines
 
 
 def view_parts(table: Table | None, grids: dict[str, dict]) -> list:
@@ -109,16 +127,18 @@ def view_parts(table: Table | None, grids: dict[str, dict]) -> list:
 
 
 class Progress:
-    """Progress in the terminal: the plan checklist and the live page cards redrawn in place, with
-    other messages above them. When the output is piped, one plain line per checklist change, and
-    one line per sub-question when its pages are done, instead (decision 8)."""
+    """Progress in the terminal: the question's box, its steps one line each and the live page cards
+    redrawn in place, with other messages above it. When the output is piped, one plain line per
+    checklist change, and one line per sub-question when its pages are done, instead (decision 8)."""
 
     def __init__(self, out: Console):
         self.console = out
         self.live: Live | None = None
-        self.question = ""  # the box's title (_run_once sets it)
+        self.question = ""  # shown on top of the box (_run_once sets it)
         self.final: list = []  # what the box held when the search ended: printed with the answer
+        self.final_grids: dict[str, dict] = {}  # the page cards when the search ended
         self.states: dict[str, str] = {}
+        self.items: list[dict] = []
         self.table: Table | None = None
         self.grids: dict[str, dict] = {}
         self.grids_said: set[str] = set()
@@ -144,6 +164,7 @@ class Progress:
                                        soft_wrap=True)  # one line per change, however long
             self.states = {i["id"]: i["state"] for i in items}
             return
+        self.items = items
         self.table = checklist_table(items)
         self._draw()
 
@@ -158,13 +179,19 @@ class Progress:
             return
         self._draw()
 
+    def _view(self):
+        if self.question:  # the box: every line cut to its width, so a redraw always covers the last
+            return live_box(self.question, step_lines(self.items, self.question), self.grids,
+                            width=box_width(self.console.width))
+        parts = view_parts(self.table, self.grids)
+        return Group(*parts) if parts else None
+
     def _draw(self) -> None:
         """The checklist, then each sub-question's page cards. A finished grid keeps its cards, under a
         line that sums them up, so what happened to every page stays on screen after the search."""
-        parts = view_parts(self.table, self.grids)
-        if not parts:
+        view = self._view()
+        if view is None:
             return
-        view = question_box(self.question, parts) if self.question else Group(*parts)
         if self.live is None:
             self.live = Live(view, console=self.console, auto_refresh=False, transient=bool(self.question))
             self.live.start()
@@ -172,10 +199,12 @@ class Progress:
 
     def stop(self) -> None:
         self.final = view_parts(self.table, self.grids)
+        self.final_grids = dict(self.grids)
         if self.live is not None:
             self.live.stop()
             self.live = None
         self.states = {}
+        self.items = []
         self.table = None
         self.grids = {}
         self.grids_said = set()
@@ -184,9 +213,10 @@ class Progress:
 class Board:
     """Progress of a script that runs many questions one at a time (the console's tests,
     evals/run_evals.py, evals/dump_round_inputs.py), in one live view: the running question in its
-    own box with its steps and page cards, redrawn as pages are tried, and how many are done below
-    it. When a question ends, its box, with the result line at the foot, is printed above the live
-    view and stays on screen, so the next question starts a new box below it. When the output is not a
+    own box, its steps one line each and its page cards redrawn as pages are tried, and how many are
+    done below it. When a question ends, its result box (the question, the sites, the passage picked,
+    the expected answer and whether it was found, the model's answer) is printed above the live view
+    and stays on screen, so the next question starts a new box below it. When the output is not a
     terminal: one line when a question starts, one when each of its page grids is done, one when it
     ends. With `grids` off, only the start and end lines and the count."""
 
@@ -205,7 +235,7 @@ class Board:
         import time
 
         self.started += 1
-        self.running[qid] = {"question": question, "since": time.monotonic(), "table": None, "grids": {},
+        self.running[qid] = {"question": question, "since": time.monotonic(), "items": [], "grids": {},
                              "said": set(), "n": self.started}
         if self.console.is_terminal and self.grids_on:
             self._draw()
@@ -219,7 +249,7 @@ class Board:
         if state is None:
             return
         if kind == "checklist":
-            state["table"] = checklist_table(json.loads(message))
+            state["items"] = json.loads(message)
         elif kind == "pages":
             grid = json.loads(message)
             state["grids"][grid["grid"]] = grid
@@ -238,8 +268,10 @@ class Board:
         if self.console.is_terminal and self.grids_on:
             self._draw()
 
-    def finish(self, qid: str, line: str, ok: bool = True) -> None:
-        """`qid` ended: its cards and `line` go above the live view, and the count moves on."""
+    def finish(self, qid: str, line: str, ok: bool = True, row: dict | None = None) -> None:
+        """`qid` ended: its result box goes above the live view, and the count moves on. With `row`
+        (a row of evals/run_evals.py) the box shows what was picked and the expected answer;
+        without, `line` is its result."""
         state = self.running.pop(qid, None)
         self.done += 1
         self.failed += not ok
@@ -249,10 +281,17 @@ class Board:
             if state:
                 import time
 
-                box = question_box(state["question"], [*view_parts(None, state["grids"]), Text(line, style=style)],
-                                   label=f"{state['n']}/{self.total} · {qid}",
-                                   note=f"{int(time.monotonic() - state['since'])} s",
-                                   style="green" if ok else "red")
+                seconds = int(time.monotonic() - state["since"])
+                label = f"{state['n']}/{self.total} · {qid}"
+                width = box_width(self.console.width)
+                if row is not None:
+                    from .suites import outcome
+
+                    shown = {"question": state["question"], "seconds": seconds, **row}
+                    box = result_box(shown, state["grids"], label=label, outcome=outcome(row), width=width)
+                else:
+                    box = line_box(state["question"], state["grids"], line, label=label, ok=ok, seconds=seconds,
+                                   width=width)
             else:
                 box = Text(head, style=style)
             (self.live.console if self.live else self.console).print(box)
@@ -264,13 +303,14 @@ class Board:
         import time
 
         now = time.monotonic()
+        width = box_width(self.console.width)
         parts: list = []
         for qid, state in self.running.items():
-            parts.append(question_box(state["question"], view_parts(state["table"], state["grids"]),
-                                      label=f"{state['n']}/{self.total} · {qid}",
-                                      note=f"{int(now - state['since'])} s"))
+            parts.append(live_box(state["question"], step_lines(state["items"], state["question"]), state["grids"],
+                                  label=f"{state['n']}/{self.total} · {qid}", seconds=int(now - state["since"]),
+                                  width=width))
         parts.append(Text(f"{self.done} of {self.total} done" + (f", {self.failed} failed" if self.failed else "")
-                          + " · Ctrl+C stops", style="dim"))
+                          + " · Ctrl+C stops", style="dim", no_wrap=True, overflow="ellipsis"))
         return Group(*parts)
 
     def _draw(self) -> None:
@@ -314,8 +354,9 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
     except BaseException:
         if progress is not None:
             progress.stop()
-            if boxed and progress.final:
-                console.print(question_box(question, progress.final, note="stopped", style="yellow"))
+            if boxed and progress.final_grids:
+                console.print(question_box(question, sources_part(progress.final_grids), note="stopped", style="yellow",
+                                           width=box_width(console.width)))
         raise
     if progress is not None:
         progress.stop()
@@ -323,17 +364,22 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
         print(report.model_dump_json(indent=2))
     else:
         claims = {c.id: c for c in report.claims}
-        terminal_md = report.markdown if pipeline.settings.mock_llm else render_markdown(
-            report.question, report.draft, claims, report.findings, report.stats, collapsible=False, link_files=False,
-            notices=report.notices,
-        )
-        answer = Markdown(terminal_md, hyperlinks=True)
-        if boxed:
-            parts = [*progress.final, Text("")] if progress.final else []
-            console.print(question_box(question, [*parts, answer], style="green"))
+        width = box_width(console.width)
+        if boxed and pipeline.settings.mock_llm:  # search only: the passages picked, not the whole page
+            console.print(passages_box(question, report.passages, progress.final_grids, width=width,
+                                       seconds=report.stats.seconds, searches=report.stats.searches))
         else:
-            console.print()
-            console.print(answer)
+            terminal_md = report.markdown if pipeline.settings.mock_llm else render_markdown(
+                report.question, report.draft, claims, report.findings, report.stats, collapsible=False,
+                link_files=False, notices=report.notices,
+            )
+            answer = Markdown(terminal_md, hyperlinks=True)
+            if boxed:
+                parts = [*sources_part(progress.final_grids), Text("")] if progress.final_grids else []
+                console.print(question_box(question, [*parts, answer], style="green", width=width))
+            else:
+                console.print()
+                console.print(answer)
     if args.output:
         await asyncio.to_thread(_write, args.output, report.markdown)
         console.print(f"\n[green]Saved to {args.output}[/green]")

@@ -597,6 +597,10 @@ async def test_a_search_only_run_is_graded_on_its_passages_with_no_model_call(se
     row = await run_evals.evaluate(item, settings)
     assert row["search_only"] and row["found"] is True and row["found_in"] and row["llm_calls"] == 0
     assert run_evals.result_line(row).startswith("found (passage ")
+    # the passages the console's result box shows: the ranker's first ones, with their sources
+    top = row["top_passages"]
+    assert top[0]["n"] == 1 and top[0]["url"].startswith("https://") and top[0]["text"]
+    assert any(p["n"] == row["found_in"] and "March 2019" in p["text"] for p in top)
     missed = await run_evals.evaluate({**item, "id": "x", "expected_any": ["1850"]}, settings)
     assert missed["found"] is False
     ungraded = await run_evals.evaluate({"id": "h", "kind": "long_tail", "question": item["question"]}, settings)

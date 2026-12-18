@@ -43,13 +43,14 @@ def test_in_a_terminal_each_question_is_drawn_in_its_own_box_with_its_steps_and_
     drawn = io.StringIO()
     Console(file=drawn, width=160, legacy_windows=False).print(board._view())
     view = drawn.getvalue()
-    assert "0 of 3 done" in view and "╭─ 1/3 · q1  Who?" in view and "╭─ 2/3 · q2  When?" in view
+    assert "0 of 3 done" in view and "╭─ 1/3 · q1 ─" in view and "╭─ 2/3 · q2 ─" in view
+    assert "│ Who?" in view and "│ When?" in view  # the question on top, inside the box
     assert view.count("╰") == 2  # two boxes, one below the other
-    assert "a.org" in view and "R1: reading pages" in view and "Search the year" in view
+    assert "a.org" in view and "reading pages (1 of 2 done)" in view and "Search the year" in view
     board.finish("q1", "done")
     board.close()
-    kept = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", out.getvalue())  # the finished box stays on screen, with its result at the foot
-    assert "1/3 · q1  Who?" in kept and "│ done" in kept and "a.org" in kept
+    kept = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", out.getvalue())  # the finished box stays on screen, with its result
+    assert "1/3 · q1" in kept and "Question   Who?" in kept and "Result     done" in kept and "a.org" in kept
 
 
 def test_with_grids_off_only_the_start_and_end_lines_are_printed():

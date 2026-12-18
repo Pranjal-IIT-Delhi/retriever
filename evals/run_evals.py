@@ -234,10 +234,35 @@ def search_row(item: dict, report, seconds: float) -> dict:
         "searches": report.stats.searches, "llm_calls": 0, "tokens": 0,
         "found": (found_in is not None) if (expected or expected_all) else None, "found_in": found_in,
         "seconds": round(seconds, 1), "timings": report.stats.timings, "markdown": report.markdown,
+        "top_passages": shown_passages(report.passages, found_in),
     }
+    if item.get("aliases"):
+        row["aliases"] = item["aliases"]
     if finding is not None and finding.status == "error":
         row["error"] = f"R1: {finding.note}"
     return row
+
+
+SHOWN_CHARS = 1500  # of each passage kept in the row, for the console's result box
+
+
+def shown_passages(passages, found_in: int | None, top: int = 3) -> list[dict]:
+    """The first `top` passages (the ranker's order) and the one that states the expected value, for
+    the console's result box: number, site address, title and text."""
+    keep = list(range(1, min(top, len(passages)) + 1))
+    if found_in and found_in not in keep:
+        keep.append(found_in)
+    return [{"n": n, "url": passages[n - 1].url, "title": passages[n - 1].title,
+             "text": passages[n - 1].text[:SHOWN_CHARS]} for n in keep]
+
+
+def answer_quotes(report) -> list[dict]:
+    """The quotes the direct answer cites, with their pages: what the console's box shows under it."""
+    if report.draft is None:
+        return []
+    claims = {c.id: c for c in report.claims}
+    return [{"quote": claims[i].quote[:SHOWN_CHARS], "url": claims[i].url, "title": claims[i].title}
+            for i in report.draft.tldr.claims if i in claims]
 
 
 async def evaluate(item: dict, settings, on_event=None) -> dict:
@@ -341,6 +366,9 @@ async def evaluate(item: dict, settings, on_event=None) -> dict:
             row["understood"] = None
             row["reader_error"] = str(exc)
     row["markdown"] = report.markdown
+    row["answer_quotes"] = answer_quotes(report)
+    if item.get("aliases"):
+        row["aliases"] = item["aliases"]
     # retriever degrades gracefully when the model or the web fails (it says "no verified answer"),
     # but for an evaluation that is a failed run, not a result: mark it so --resume runs it again.
     failed = [f"{f.subquestion_id}: {f.note}" for f in report.findings if f.status == "error"]
@@ -551,7 +579,7 @@ async def main() -> None:
             row = await evaluate(item, settings, board.start(item["id"], item["question"]))
             rows.append(row)
             save(out_file, rows, settings)
-            board.finish(item["id"], result_line(row), ok="error" not in row)
+            board.finish(item["id"], result_line(row), ok="error" not in row, row=row)
     finally:
         board.close()
 
