@@ -161,6 +161,33 @@ def _heading_lines(text: str, group: list[tuple[int, int]], heading: str) -> lis
     return taken
 
 
+_warming: set[tuple] = set()
+
+
+def warm_models(settings: Settings) -> None:
+    """Load the models a search will use: the cross-encoder (page and passage reranking) and the
+    embedding model. Both are cached after the first load."""
+    if settings.rerank == "onnx" or settings.page_rerank == "onnx":
+        load_cross_encoder(settings.rerank_onnx_model, settings.rerank_onnx_file, settings.rerank_onnx_tokenizer)
+    if settings.embedding_model:
+        load_embedder(settings.embedding_model)
+
+
+def warm_soon(settings: Settings) -> None:
+    """Start loading the models and the page extraction processes in the background, once per
+    process, so they are ready when the search results arrive instead of loading one after another
+    after them (about 1.5 s on the first question, 2026-12-18)."""
+    from . import extract
+
+    extract.warm(settings.extract_workers)
+    key = (settings.rerank, settings.page_rerank, settings.rerank_onnx_model, settings.rerank_onnx_file,
+           settings.rerank_onnx_tokenizer, settings.embedding_model)
+    if key in _warming or not (settings.rerank == "onnx" or settings.page_rerank == "onnx" or settings.embedding_model):
+        return
+    _warming.add(key)
+    asyncio.get_running_loop().run_in_executor(None, warm_models, settings)
+
+
 def table_ruler(settings: Settings):
     """What table sections are measured with: the cross-encoder's own tokenizer when it reranks
     (rerank=onnx), else an estimate; None when `table_sections` is off."""

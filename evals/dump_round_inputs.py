@@ -200,7 +200,7 @@ def install_wikimedia_pacing(pacer: WikimediaPacer, tries: int = WIKIMEDIA_TRIES
     from retriever import trust
     from retriever.context import wikimedia_user_agent
 
-    async def paced_wikimedia_get(ctx, url: str, params: dict) -> dict:
+    async def paced_wikimedia_get(ctx, url: str, params: dict, max_wait: float = 0) -> dict:
         headers = {"User-Agent": wikimedia_user_agent(ctx.settings)}
         for attempt in range(tries):
             _note_wikimedia("wikimedia_wait_seconds", await pacer.turn())

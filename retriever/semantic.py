@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import logging
 import re
+import threading
 from functools import cache
 
 import numpy as np
@@ -50,15 +51,38 @@ class StaticEmbedder(Embedder):
         return self.model.encode(texts)
 
 
-@cache
+_LOADING = threading.Lock()
+
+
 def load_embedder(name: str) -> Embedder | None:
-    """The named Model2Vec model, or None (with one warning) if it cannot be loaded."""
+    """The named Model2Vec model, or None (with one warning) if it cannot be loaded. Callers at once
+    (a warm-up and a search) share one load."""
+    with _LOADING:
+        return _load_embedder(name)
+
+
+load_embedder.cache_clear = lambda: _load_embedder.cache_clear()  # type: ignore[attr-defined]
+
+
+def _cached_snapshot(name: str) -> str:
+    """The local folder of a Hugging Face model already downloaded, or `name` itself: loading from
+    the folder skips the network check Hugging Face makes on every load (0.3 to 0.8 s)."""
+    try:
+        from huggingface_hub import snapshot_download
+
+        return snapshot_download(name, local_files_only=True)
+    except Exception:  # not downloaded yet, or a local path: load as named
+        return name
+
+
+@cache
+def _load_embedder(name: str) -> Embedder | None:
     if not name:
         return None
     try:
         from model2vec import StaticModel
 
-        return StaticEmbedder(name, StaticModel.from_pretrained(name))
+        return StaticEmbedder(name, StaticModel.from_pretrained(_cached_snapshot(name)))
     except Exception as exc:  # no network, no package, a bad name: fall back to keywords
         logger.warning("search by meaning is off (could not load %s: %s); using keywords only", name, exc)
         return None

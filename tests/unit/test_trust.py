@@ -240,6 +240,37 @@ async def test_wikidata_waits_once_when_asked_to(settings, monkeypatch):
         assert await Wikidata().find(ctx, "zirconium") is None and waits == [3, 3]  # too long to wait
 
 
+@pytest.mark.asyncio
+@respx.mock
+async def test_wikipedia_search_does_not_wait_for_a_pause(settings, monkeypatch):
+    """A search goes on without Wikipedia while it asks for a pause, and asks again next time (many
+    calls during a pause are answered); a Wikidata lookup still waits once (above)."""
+    from retriever import trust
+    from retriever.search import _wikipedia
+
+    waits = []
+
+    async def no_wait(seconds):
+        waits.append(seconds)
+
+    monkeypatch.setattr("retriever.trust.asyncio.sleep", no_wait)
+    route = respx.get("https://en.wikipedia.org/w/api.php").mock(side_effect=[
+        httpx.Response(429, headers={"retry-after": "20"}),
+        httpx.Response(200, json={"query": {"search": [{"title": "Eiffel Tower"}]}}),
+    ])
+    async with httpx.AsyncClient() as http:
+        ctx = RunContext(settings=settings, question="q", http=http)
+        with pytest.raises(trust.WikimediaPaused):
+            await _wikipedia(ctx, "Eiffel Tower height", 5)
+        assert waits == [] and route.call_count == 1
+        assert [h.title for h in await _wikipedia(ctx, "Eiffel Tower height", 5)] == ["Eiffel Tower"]
+        route.side_effect = [httpx.Response(429, headers={"retry-after": "3"}),
+                             httpx.Response(200, json={"query": {"search": [{"title": "Eiffel Tower"}]}})]
+        ctx.settings = settings.model_copy(update={"wikipedia_search_wait": 5})  # set to wait: waits once
+        assert [h.title for h in await _wikipedia(ctx, "Eiffel Tower height", 5)] == ["Eiffel Tower"]
+        assert waits == [3]
+
+
 # --- the subject check ---------------------------------------------------------------------------
 
 

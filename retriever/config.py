@@ -301,6 +301,11 @@ class Settings(BaseSettings):
         default=10.0, ge=1,
         description="Reading stops after this long once at least one good page is in, without waiting for slow pages",
     )
+    extract_workers: int = Field(
+        default=-1, ge=-1, le=16,
+        description="Worker processes that turn downloaded pages into text, so pages read at once do not slow each "
+        "other down; -1 means one fewer than the CPUs, at most 4; 0 extracts in this process, one page at a time",
+    )
     page_fallbacks: list[Literal["provider", "doi", "browser", "reader", "archive"]] = Field(
         default_factory=lambda: ["provider", "doi", "browser", "reader", "archive"],
         description="Other routes to a page that is walled, failed or too short, in order, for the best-ranked "
@@ -331,6 +336,11 @@ class Settings(BaseSettings):
         default="",
         description="An email or web address Wikimedia can reach you at, added to the User-Agent sent to "
         "Wikipedia and Wikidata (their robot policy asks programs for contact details)",
+    )
+    wikipedia_search_wait: float = Field(
+        default=0, ge=0, le=30,
+        description="The longest pause (HTTP 429, Retry-After) Wikipedia's search may ask for that a search waits "
+        "out; 0 goes on with the other providers' results without waiting",
     )
     wikimedia_concurrency: int = Field(
         default=2, ge=1, le=8, description="Wikipedia and Wikidata API calls allowed in flight at once"

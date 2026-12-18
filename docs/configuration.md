@@ -186,6 +186,7 @@ Where the reasoning count comes from:
 | `wikipedia_language` | `en` | The Wikipedia edition the `wikipedia` provider searches |
 | `wikimedia_contact` | (empty) | Your email or web address, put first in the User-Agent sent to Wikipedia and Wikidata: `retriever-bot/<version> (<contact>; https://github.com/Pranjal-IIT-Delhi/retriever) httpx/<version>`, the format of [Wikimedia's User-Agent policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy). Wikimedia [rate-limits by tier](https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits): 10 API requests a minute for a client it cannot identify, 200 for a compliant User-Agent. The project's page is shared by everyone who runs retriever, so your own contact is what identifies you. `retriever setup` asks for it and `retriever doctor` warns when it is missing. Pages on Wikimedia sites are never read with the headless browser, which would ask under a browser's name |
 | `wikimedia_concurrency` | `2` | Wikipedia and Wikidata API calls allowed in flight at once |
+| `wikipedia_search_wait` | `0` | The longest pause (HTTP 429, Retry-After) Wikipedia's search may ask for that a search waits out. With 0 a search goes on with the other providers' results; before 2026-12-18 it waited up to 30 s, which made a no-model question take 20 to 35 s whenever Wikipedia asked for a pause |
 | `brave_api_key` | empty | [Brave Search API](https://brave.com/search/api/) |
 | `searxng_url` | empty | Your SearXNG instance; `json` must be listed under `search.formats` in its `settings.yml` |
 | `exa_api_key`, `tavily_api_key`, `jina_api_key` | empty | Other search APIs |
@@ -219,6 +220,7 @@ Free search (`ddgs`) and Wikipedia's own search (`wikipedia`) need no key and ar
 | `fetch_concurrency` | 16 | Pages downloaded at once (it was 8; a sub-question now tries up to `page_candidates` at once) |
 | `per_host_concurrency` | 2 | Pages downloaded at once from one site |
 | `fetch_timeout` | 15 | Seconds per page |
+| `extract_workers` | -1 | Worker processes that turn downloaded pages into text. Extraction holds Python's GIL, so pages extracted at once in threads slow each other down (8 large pages: 12.6 s in threads, 1.3 s in 4 processes). -1 means one fewer than the CPUs, at most 4; 0 extracts in this process, one page at a time |
 | `max_page_bytes` | 8000000 | Larger pages are skipped |
 | `max_pdf_pages` | 60 | PDF pages read |
 | `min_document_chars` | 200 | Pages with less text are treated as failed |

@@ -31,7 +31,7 @@ import logging
 from dataclasses import dataclass, field
 
 from .context import BudgetExceeded, RunContext
-from .evidence import passage_body, passage_key, select_passages, shown_text, source_label
+from .evidence import passage_body, passage_key, select_passages, shown_text, source_label, warm_soon
 from .fetch import forget_failures
 from .grounding import quote_found, statements
 from .models import AnswerDraft, Document, Finding, Passage, RoundFact, RoundReply, VerifiedClaim
@@ -116,6 +116,7 @@ async def _passages(ctx, tools, unit: str, question: str, queries: list[str], sh
     answers a follow-up (a multi-hop question's second hop, a comparison's other side) without
     choosing the passage, which the first question's wording ranks low."""
     s = ctx.settings
+    warm_soon(s)  # models and extraction processes get ready while the search runs
     hit_lists = await asyncio.gather(*(tools.search(ctx, q) for q in queries))
     focus = " ".join([question, *queries])
     model_query = question if s.rerank_query == "question" else focus

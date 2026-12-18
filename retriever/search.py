@@ -459,6 +459,7 @@ async def _wikipedia(ctx: RunContext, query: str, limit: int) -> list[SearchHit]
         f"https://{lang}.wikipedia.org/w/api.php",
         {"action": "query", "list": "search", "srsearch": keyword_query(query), "srlimit": limit, "format": "json",
          "utf8": 1},
+        max_wait=s.wikipedia_search_wait,  # by default the other providers' results go on without waiting
     )
     items = (data.get("query") or {}).get("search") or []
     return [

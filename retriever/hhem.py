@@ -58,9 +58,14 @@ def _resolve(name: str, filename: str) -> str:
         return str(path)
     if path.is_dir():
         return str(path / filename)
-    from huggingface_hub import hf_hub_download
+    from huggingface_hub import hf_hub_download, try_to_load_from_cache
 
     repo, _, revision = name.partition("@")
+    # a file already downloaded is used without asking Hugging Face first: that check costs 0.3 to
+    # 0.8 s on every load, before the first passage can be ranked
+    cached = try_to_load_from_cache(repo, filename, revision=revision or None)
+    if isinstance(cached, str):
+        return cached
     return hf_hub_download(repo, filename, revision=revision or None)
 
 

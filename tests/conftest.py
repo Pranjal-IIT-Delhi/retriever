@@ -52,6 +52,7 @@ def settings() -> Settings:
         rerank="off",  # unit tests stay offline; tests/unit/test_cross_encoder.py covers the reranker
         page_rerank="off",
         reader_fallback="none",
+        extract_workers=0,  # in this process; tests/unit/test_extract.py covers the worker processes
         page_fallbacks=["provider", "reader"],  # offline: no open-access or archive lookups unless a test asks
         search_providers=["ddgs"],
         search_fallback=[],  # unit tests stay offline; tests/unit/test_search.py covers the fallback

@@ -96,6 +96,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from answer_match import short_answer, states
+from timing_report import stages
 
 from retriever import ResearchPipeline, load_settings
 from retriever.cli import Board
@@ -371,8 +372,9 @@ def result_line(row: dict) -> str:
     if row.get("search_only"):
         verdict = outcome(row)
         where = f" (passage {row['found_in']})" if row.get("found_in") else ""
+        split = ", ".join(f"{k} {v} s" for k, v in stages(row.get("timings") or []).items())
         return (f"{verdict}{where}: {row.get('passages', 0)} passages from {row.get('pages_read', 0)} pages "
-                f"({row.get('searches', 0)} searches, {row.get('seconds', 0)} s)")
+                f"({row.get('searches', 0)} searches, {row.get('seconds', 0)} s" + (f": {split}" if split else "") + ")")
     verdict = {True: "correct", False: "incorrect"}.get(row.get("correct"), "ungraded")
     answer = (row.get("short_answer") or "").replace("\n", " ")
     answer = answer if len(answer) <= 120 else answer[:117] + "..."

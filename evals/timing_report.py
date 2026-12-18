@@ -64,6 +64,31 @@ def wall_clock(run: dict) -> float:
     return max((e["start"] + e["seconds"] for e in run["timings"]), default=0.0)
 
 
+def stages(timings: list[dict]) -> dict[str, float]:
+    """Seconds of one search-only question by stage, on the clock: search (first query sent to last
+    provider answer), pick (ranking the results), read (pick done to passage selection starting:
+    downloading and extracting pages) and passages (choosing them). Empty without timings."""
+    if not timings:
+        return {}
+    t0 = min(e["start"] for e in timings)
+
+    def span(step: str) -> tuple[float, float] | None:
+        es = [e for e in timings if e["step"] == step]
+        return (min(e["start"] for e in es) - t0, max(e["start"] + e["seconds"] for e in es) - t0) if es else None
+
+    search, pick, passages = span("search"), span("page_rerank"), span("passages")
+    out: dict[str, float] = {}
+    if search:
+        out["search"] = search[1] - search[0]
+    if pick:
+        out["pick"] = pick[1] - pick[0]
+    picked = (pick or search or (0.0, 0.0))[1]
+    if passages:
+        out["read"] = max(0.0, passages[0] - picked)
+        out["passages"] = passages[1] - passages[0]
+    return {k: round(v, 1) for k, v in out.items()}
+
+
 def spread(values: list[float]) -> dict:
     return {"count": len(values), "total": round(sum(values), 1), "median": round(median(values), 2) if values else 0,
             "p90": round(percentile(values, 0.9), 2), "max": round(max(values, default=0), 2)}

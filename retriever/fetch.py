@@ -30,6 +30,7 @@ from urllib.parse import quote
 
 import httpx
 
+from . import extract
 from .context import RunContext, domain_of, is_wikimedia, wikimedia_user_agent
 from .models import Document
 from .pages import PageVerdict, needs_javascript, preview, url_key, wall_reason
@@ -214,7 +215,7 @@ async def _local_fetch(ctx: RunContext, url: str, title_hint: str, *, source: st
         if dl.truncated:
             return Fetched(None, "PDF too large", dl.status, dl.final_url)  # a cut-off PDF cannot be parsed
         with ctx.timed("extract", url=url, kind="pdf") as t:
-            text, offsets = await asyncio.to_thread(pdf_to_text, dl.body, s.max_pdf_pages)
+            text, offsets = await extract.run(s.extract_workers, pdf_to_text, dl.body, s.max_pdf_pages)
             t["chars"] = len(text)
         return Fetched(Document(url=url, title=title_hint, text=text, kind="pdf", page_offsets=offsets), "",
                        dl.status, dl.final_url)
@@ -226,7 +227,7 @@ async def _local_fetch(ctx: RunContext, url: str, title_hint: str, *, source: st
             ctx.stats.pages_unreliable += 1
             return Fetched(None, f"marks itself as {genre}", dl.status, dl.final_url)
         with ctx.timed("extract", url=url, kind="html") as t:
-            text, title = await asyncio.to_thread(html_to_text, html, url)
+            text, title = await extract.run(s.extract_workers, html_to_text, html, url)
             t["chars"] = len(text)
         why = wall_reason(dl.status, dl.headers, text, html_title(html))
         if why:
@@ -367,7 +368,7 @@ async def _browser_fetch(ctx: RunContext, url: str, title_hint: str) -> Document
         html = await page.content()
     finally:
         await page.close()
-    text, title = await asyncio.to_thread(html_to_text, html, url)
+    text, title = await extract.run(s.extract_workers, html_to_text, html, url)
     return Document(url=url, title=title or title_hint, text=text, kind="html")
 
 
