@@ -49,6 +49,8 @@ question
   └─ Render     code drops anything uncited and renders Markdown with highlight links
 ```
 
+That is plan mode (`RETRIEVER_MODE=plan`). The default is rounds mode: no planner, extraction or review call. Code searches the question as written and its keyword query, reads the pages and picks passages; one model call a round copies the quotes it relies on, writes or extends the answer and asks follow-up questions, which code researches for the next round. Quotes are checked and the answer is checked the same way in both modes.
+
 There are no keyword rules deciding whether a question is "simple" or "deep". A plan with one sub-question *is* the fast path. Budgets (set by `--budget`) only stop runaway runs; search always reads the same amount.
 
 Pages are read in full **by code**, not by the model: only the best ~1,000 words of passages per sub-question are sent to the model, which keeps token use low enough for a 7B model.

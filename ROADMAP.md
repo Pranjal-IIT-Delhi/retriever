@@ -46,8 +46,9 @@ asked, it says clearly what it answered instead, and why.
 ## Design (since 2026-12-15)
 
 Discovery is all code; the main model is called once a round. Built behind
-`RETRIEVER_MODE=rounds` (Phase 7). Plan mode (planner, extraction calls, review call) stays the
-default until rounds mode is validated with the main model (Phase 8).
+`RETRIEVER_MODE=rounds` (Phase 7). Rounds mode is the default since 2026-12-18, by the owner's
+choice, ahead of Phase 8's validation; plan mode (planner, extraction calls, review call) stays
+available as `RETRIEVER_MODE=plan`, and Phase 8 still compares the two.
 
 1. **Discovery (code).** Round 1 searches the question as written and a keyword query code makes
    from it, picks and reads pages, and selects passages (BM25, meaning, and the jina-turbo
@@ -627,7 +628,7 @@ link to their source sentence.
    first part of Phase 8.
 2. **Phase 6's open items**, measured offline on the fixtures.
 3. **Phase 7's still-to-do items**: remarks, the matcher, near misses.
-4. **Phase 8's full run**, both modes. Rounds mode becomes the default if it holds.
+4. **Phase 8's full run**, both modes. Rounds mode is already the default (2026-12-18); if it does not hold, plan mode goes back to being the default.
 5. **Phases 9 to 14**, in order.
 
 ## Status

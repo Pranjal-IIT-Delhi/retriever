@@ -485,7 +485,7 @@ async def main() -> None:
     parser.add_argument("--resume", help="Continue an earlier results file")
     parser.add_argument("--folder", help="Search this folder before the web (for evals/folder_questions.jsonl)")
     parser.add_argument("--mode", choices=["plan", "rounds", "framework"],
-                        help="plan (default), rounds (being validated) or framework (experimental)")
+                        help="rounds (default), plan or framework (experimental)")
     parser.add_argument("--out", help="Results file (default: evals/results/<timestamp>.json)")
     parser.add_argument("--llm-log", help="Write every model call to this JSONL file (RETRIEVER_LLM_LOG_FILE)")
     parser.add_argument("--search-only", action="store_true",

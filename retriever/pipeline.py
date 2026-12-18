@@ -8,7 +8,7 @@
 With folders added (`retriever add`), each sub-question reads the user's files first and the
 web only for what they do not answer (`RETRIEVER_SOURCES`).
 
-`RETRIEVER_MODE=rounds` (experimental, kept beside the plan path until it is validated) replaces
+Rounds mode (the default since 2026-12-18; `RETRIEVER_MODE=plan` runs the path above) replaces
 plan, extraction, review and writing with one model call a round (rounds.py):
 
     discovery (code) -> round: quotes, answer, assumption, follow-ups (one call) -> quote check

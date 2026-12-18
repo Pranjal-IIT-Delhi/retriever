@@ -226,12 +226,17 @@ def test_guide_says_where_the_mode_comes_from(clean_env):
     repl, out = make()
     repl.handle("guide")
     mode = next(line for line in out.getvalue().splitlines() if line.strip().startswith("mode"))
-    assert "plan" in mode and "default" in mode
-    (clean_env / ".env").write_text("RETRIEVER_MODE=rounds\n", encoding="utf-8")
+    assert "rounds" in mode and "default" in mode
+    (clean_env / ".env").write_text("RETRIEVER_MODE=plan\n", encoding="utf-8")
     repl, out = make()
     repl.handle("guide")
     mode = next(line for line in out.getvalue().splitlines() if line.strip().startswith("mode"))
-    assert "rounds" in mode and "from .env" in mode and "default" not in mode
+    assert "plan" in mode and "from .env" in mode and "default" not in mode
+
+
+def test_rounds_is_the_default_mode(clean_env):
+    from retriever.config import Settings
+    assert Settings(_env_file=None).mode == "rounds"
 
 
 FAKE_RUNNER = """

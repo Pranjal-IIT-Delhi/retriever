@@ -153,13 +153,13 @@ class Settings(BaseSettings):
     )
     structured_output: Literal["auto", "json_schema", "json_object"] = "auto"
     mode: Literal["plan", "framework", "rounds"] = Field(
-        default="plan",
-        description="plan: the model plans the research and extracts facts (the default); framework "
-        "(experimental): the question is matched to a fixed template whose slots code searches for and a small "
-        "reader fills, with the model only classifying and writing; rounds (experimental, being validated): code "
+        default="rounds",
+        description="rounds (the default since 2026-12-18): code "
         "finds the passages, and one model call a round copies the quotes it relies on, writes or extends the "
         "answer, states what the question assumes and asks follow-up questions, which code researches for the "
-        "next round",
+        "next round; plan: the model plans the research and extracts facts; framework (experimental): the question "
+        "is matched to a fixed template whose slots code searches for and a small reader fills, with the model only "
+        "classifying and writing",
     )
     mock_llm: bool = Field(
         default=False,

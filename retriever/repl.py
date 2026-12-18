@@ -443,7 +443,7 @@ def no_web_line(settings: Settings) -> str:
     return "Only Wikipedia is searched: add a search API key, or type scraping on."
 
 
-MODES = {"plan": "the model plans", "rounds": "one model call a round, experimental",
+MODES = {"plan": "the model plans", "rounds": "one model call a round",
          "framework": "templates, experimental"}
 
 

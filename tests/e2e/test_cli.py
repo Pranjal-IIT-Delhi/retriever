@@ -23,12 +23,13 @@ def fake():
         yield services
 
 
-def run(fake: FakeServices, home, *args: str) -> subprocess.CompletedProcess:
+def run(fake: FakeServices, home, *args: str, mode: str | None = "plan") -> subprocess.CompletedProcess:
     env = {k: v for k, v in os.environ.items() if not k.startswith("RETRIEVER_")}
     env.update({
         "RETRIEVER_CONFIG_DIR": str(home / "config"),
         "RETRIEVER_LLM_BASE_URL": f"{fake.base}/v1",
         "RETRIEVER_LLM_MODEL": "fake-model",
+        "RETRIEVER_MODE": "plan",  # these tests drive the plan path; test_rounds_is_the_default runs rounds
         "RETRIEVER_LLM_API_KEY": "not-needed",
         "RETRIEVER_SEARCH_PROVIDERS": '["searxng"]',
         "RETRIEVER_SEARCH_FALLBACK": "[]",  # no real search engine from the tests
@@ -39,6 +40,8 @@ def run(fake: FakeServices, home, *args: str) -> subprocess.CompletedProcess:
         "no_proxy": "127.0.0.1,localhost",
         "PYTHONIOENCODING": "utf-8",
     })
+    if mode is None:  # no RETRIEVER_MODE at all: the built-in default
+        env.pop("RETRIEVER_MODE")
     return subprocess.run([sys.executable, "-m", "retriever", *args], cwd=home, env=env, capture_output=True, check=False,
                           text=True, encoding="utf-8", timeout=120)
 
@@ -69,6 +72,16 @@ def test_a_web_question_is_answered_with_a_checked_citation(fake, tmp_path):
     # the 429 was retried and the refused reasoning setting was replaced, without failing the run
     assert fake.refused[:2] == ["429", "reasoning_effort none"]
     assert fake.calls[:2] == ["Plan", "ClaimExtraction"] and fake.calls[-1] == "AnswerDraft"  # nothing after writing
+
+
+def test_rounds_is_the_default(fake, tmp_path):
+    """With no mode set, a question runs rounds mode: one RoundReply call, no plan."""
+    done = run(fake, tmp_path, "-b", "small", "--no-clarify", "-q", "--json", "How tall is the Eiffel Tower?", mode=None)
+    assert done.returncode == 0, done.stderr
+    report = json.loads(done.stdout)
+    assert "RoundReply" in fake.calls and "Plan" not in fake.calls
+    assert "330 metres tall" in report["markdown"]
+    assert [c["url"] for c in report["claims"]] == [f"{fake.base}/eiffel"]
 
 
 def test_folders_are_added_searched_without_the_web_and_removed(fake, tmp_path):
@@ -106,6 +119,7 @@ def test_the_console_changes_a_setting_then_answers_with_it(fake, tmp_path):
         "RETRIEVER_CONFIG_DIR": str(tmp_path / "config"),
         "RETRIEVER_LLM_BASE_URL": f"{fake.base}/v1",
         "RETRIEVER_LLM_MODEL": "fake-model",
+        "RETRIEVER_MODE": "plan",  # these tests drive the plan path; test_rounds_is_the_default runs rounds
         "RETRIEVER_SEARCH_PROVIDERS": '["searxng"]',
         "RETRIEVER_SEARCH_FALLBACK": "[]",
         "RETRIEVER_SEARXNG_URL": fake.base,
