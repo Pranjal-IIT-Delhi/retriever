@@ -38,6 +38,7 @@ from .boxes import (
     passages_box,
     result_box,
     sources_part,
+    stats_tokens,
     step_line,
     token_split,
 )
@@ -378,7 +379,7 @@ async def _run_once(pipeline: ResearchPipeline, question: str, args: argparse.Na
             if boxed:
                 parts = [*sources_part(progress.final_grids), Text("")] if progress.final_grids else []
                 stats = report.stats
-                note = (f"{token_split(stats.prompt_tokens, stats.completion_tokens, stats.cached_tokens)} · "
+                note = (f"{token_split(*stats_tokens(stats))} · "
                         f"{stats.llm_calls} model calls · {stats.seconds:.0f} s")
                 console.print(question_box(question, [*parts, answer], note=note, style="green", width=width))
             else:

@@ -147,12 +147,12 @@ def _avg(rows: list[dict], key: str) -> float | None:
     return sum(values) / len(values) if values else None
 
 
-def _token_totals(rows: list[dict]) -> tuple[int, int, int, int] | None:
-    """(input, output, cached) tokens over the rows that count them, and how many rows that is."""
+def _token_totals(rows: list[dict]) -> tuple[int, int, int, int, int] | None:
+    """token_split's four numbers summed over the rows that count them, and how many rows that is."""
     counted = [t for r in rows if (t := row_tokens(r)) is not None]
     if not counted:
         return None
-    return sum(t[0] for t in counted), sum(t[1] for t in counted), sum(t[2] for t in counted), len(counted)
+    return (*(sum(t[i] for t in counted) for i in range(4)), len(counted))
 
 
 def totals_line(rows: list[dict]) -> str:
@@ -160,7 +160,7 @@ def totals_line(rows: list[dict]) -> str:
     t = _token_totals([r for r in rows if "error" not in r])
     if t is None or any(r.get("search_only") for r in rows):
         return ""
-    return f"total: {token_split(*t[:3])} ({t[3]} question{'s' * (t[3] != 1)}, every model call)"
+    return f"total: {token_split(*t[:4])} ({t[4]} question{'s' * (t[4] != 1)}, every model call)"
 
 
 def averages_line(rows: list[dict]) -> str:
@@ -177,7 +177,7 @@ def averages_line(rows: list[dict]) -> str:
         parts.append("0 model calls")
     else:
         if (t := _token_totals(done)) is not None:
-            parts.append(token_split(*(v / t[3] for v in t[:3])))
+            parts.append(token_split(*(v / t[4] for v in t[:4])))
         elif (t := _avg(done, "tokens")) is not None:
             parts.append(f"{t:,.0f} tokens")
         if (c := _avg(done, "llm_calls")) is not None:
